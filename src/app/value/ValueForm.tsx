@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import FormConsent from '@/components/FormConsent'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { getUtmAndReferrer } from '@/lib/utm'
 
 interface FormValues {
@@ -71,7 +71,7 @@ export default function ValueForm() {
     trackEvent('value_form_submit', analyticsParams)
 
     try {
-      const { utmSource, utmMedium, utmCampaign, utmContent } = getUtmAndReferrer()
+      const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, referrer, attribution } = getUtmAndReferrer()
       const res = await fetch('/api/value-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -89,6 +89,9 @@ export default function ValueForm() {
           utmMedium,
           utmCampaign,
           utmContent,
+          utmTerm,
+          referrer,
+          attribution,
         }),
       })
       if (res.status === 400) {
@@ -105,6 +108,7 @@ export default function ValueForm() {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean }
       if (!res.ok || !data.ok) throw new Error(`Value lead submission failed (${res.status})`)
       setStatus('success')
+      trackLeadConversion({ form_type: 'value_page' })
       // No PII in params.
       trackEvent('value_form_success', analyticsParams)
     } catch (err) {

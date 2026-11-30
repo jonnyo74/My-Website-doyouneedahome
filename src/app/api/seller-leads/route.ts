@@ -12,6 +12,7 @@ import {
   splitName,
   type SellerLeadSubmission,
 } from '@/lib/sellerLeadHelpers'
+import { enrichFubEvent } from '@/lib/leads/enrich'
 
 export async function POST(req: NextRequest) {
   let body: SellerLeadSubmission
@@ -60,8 +61,11 @@ export async function POST(req: NextRequest) {
       email,
       address,
       agent: agent.name,
-      tags: buildSellerLeadTags(body, agent),
-      note: buildSellerLeadNote(body, agent),
+      event: JSON.stringify(enrichFubEvent(
+        { person: { tags: buildSellerLeadTags(body, agent) }, message: buildSellerLeadNote(body, agent) },
+        body,
+        { intent: 'Seller' },
+      )),
     })
     return NextResponse.json({ ok: true })
   }
@@ -73,7 +77,7 @@ export async function POST(req: NextRequest) {
       ? process.env.FUB_TEAM_ASSIGNED_TO?.trim() || undefined
       : agent.fubAssignedTo
 
-  const fubBody = {
+  const fubBody = enrichFubEvent({
     source: 'doyouneedahome.com',
     system: 'doyouneedahome.com',
     type: 'Seller Inquiry',
@@ -94,7 +98,7 @@ export async function POST(req: NextRequest) {
     // Consent time is stamped here, not taken from the client — a
     // self-reported timestamp is worthless as an audit record.
     message: buildSellerLeadNote({ ...body, consentCapturedAt: new Date().toISOString() }, agent),
-  }
+  }, body, { intent: 'Seller' })
 
   const res = await fetch('https://api.followupboss.com/v1/events', {
     method: 'POST',

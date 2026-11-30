@@ -8,6 +8,7 @@ import {
   PHONE_CONSENT_TAG,
 } from '@/lib/consent'
 import { isValidAddress, isValidEmail, isValidName, splitName } from '@/lib/sellerLeadHelpers'
+import { enrichFubEvent } from '@/lib/leads/enrich'
 
 // Lead capture for the mailed seller postcard (/value). Separate from
 // /api/seller-leads: that route is routed to an agent and requires a timeline;
@@ -25,6 +26,8 @@ interface ValueLeadBody {
   honeypot?: unknown
   phoneConsent?: unknown
   sourcePageUrl?: unknown
+  /** Visit attribution from lib/utm; validated by lib/leads/attribution. */
+  attribution?: unknown
   utmSource?: unknown
   utmMedium?: unknown
   utmCampaign?: unknown
@@ -133,7 +136,9 @@ export async function POST(req: NextRequest) {
     .filter(Boolean)
     .join('\n')
 
-  const fubBody = {
+  // This route's own source, campaign and pageUrl take precedence; attribution
+  // only adds the channel tag, intent tag and visit lines to the note.
+  const fubBody = enrichFubEvent({
     source: 'Seller Card QR',
     system: 'DYNAH Value Page',
     type: 'Seller Inquiry',
@@ -149,7 +154,7 @@ export async function POST(req: NextRequest) {
       tags,
     },
     ...(hasUtm ? { campaign: utm } : {}),
-  }
+  }, { attribution: body.attribution, sourcePageUrl: pageUrl }, { intent: 'Seller' })
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',

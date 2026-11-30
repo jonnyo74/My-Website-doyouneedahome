@@ -33,6 +33,8 @@ export interface SellerLeadSubmission {
   agentSlug?: string
   honeypot?: string
   sourcePageUrl?: string
+  /** Visit attribution from lib/utm; validated by lib/leads/attribution. */
+  attribution?: unknown
   utmSource?: string
   utmMedium?: string
   utmCampaign?: string

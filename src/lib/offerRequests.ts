@@ -297,6 +297,8 @@ export interface OfferRequestSubmission {
   honeypot?: string
   /** Full URL the visitor was on. */
   sourcePageUrl?: string
+  /** Visit attribution from lib/utm; validated by lib/leads/attribution. */
+  attribution?: unknown
   /** Where on that page the CTA sat, e.g. 'article', 'download-confirmation'. */
   ctaLocation?: string
   utmSource?: string

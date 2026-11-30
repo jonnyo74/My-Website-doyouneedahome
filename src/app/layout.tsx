@@ -9,6 +9,7 @@ import SiteLeadMagnets from '@/components/leadMagnet/SiteLeadMagnets'
 import ContactClickTracker from '@/components/ContactClickTracker'
 import ThirdPartyFrameTitles from '@/components/ThirdPartyFrameTitles'
 import MetaPixel from '@/components/MetaPixel'
+import AttributionCapture from '@/components/AttributionCapture'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -82,6 +83,7 @@ export default function RootLayout({
         <ContactClickTracker />
         <ThirdPartyFrameTitles />
         <MetaPixel />
+        <AttributionCapture />
         <Analytics />
       </body>
       <Script
@@ -92,7 +94,12 @@ export default function RootLayout({
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-24154P036M');
+        // The linker keeps one GA4 visitor across www and the Ylopo search
+        // site. It only joins the data if search.doyouneedahome.com reports
+        // to this same property.
+        gtag('config', 'G-24154P036M', {
+          linker: { domains: ['doyouneedahome.com', 'search.doyouneedahome.com'] }
+        });
       `}</Script>
       <Script id="fub-pixel" strategy="afterInteractive">{`
         (function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
