@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import FormConsent from '@/components/FormConsent'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { CURRENT_CONSENT_VERSION } from '@/lib/consent'
 import { getUtmAndReferrer } from '@/lib/utm'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
@@ -79,6 +79,19 @@ export default function ContactForm({
   const startedRef = useRef(false)
   const submittingRef = useRef(false)
 
+  // Listing pages link here with ?listing=<address>&action=schedule-showing.
+  // Pre-fill the message so the visitor sees we know which home they mean;
+  // the server matches the address to the listing and attaches it in FUB.
+  useEffect(() => {
+    if (ctaPlacement !== 'contact-page') return
+    const params = new URLSearchParams(window.location.search)
+    const listing = params.get('listing')?.trim()
+    if (!listing || params.get('action') !== 'schedule-showing') return
+    setValues((prev) =>
+      prev.message ? prev : { ...prev, message: `I'd like to schedule a private showing of ${listing}.` },
+    )
+  }, [ctaPlacement])
+
   const analyticsParams = {
     form_type: 'contact',
     cta_location: ctaPlacement,
@@ -113,7 +126,7 @@ export default function ContactForm({
     trackEvent('contact_form_submit', analyticsParams)
 
     try {
-      const { utmSource, utmMedium, utmCampaign, utmContent, referrer } = getUtmAndReferrer()
+      const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, referrer, attribution } = getUtmAndReferrer()
       const res = await fetch('/api/contact-requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -128,12 +141,18 @@ export default function ContactForm({
           inquiryType,
           propertyAddress: addressField?.value.trim() || undefined,
           sourcePageUrl: window.location.href,
+          ...(ctaPlacement === 'contact-page' && {
+            listingAddress: new URLSearchParams(window.location.search).get('listing') ?? undefined,
+            requestAction: new URLSearchParams(window.location.search).get('action') ?? undefined,
+          }),
           submittedAt: new Date().toISOString(),
           utmSource,
           utmMedium,
           utmCampaign,
           utmContent,
+          utmTerm,
           referrer,
+          attribution,
           consentVersion: CURRENT_CONSENT_VERSION,
           // undefined when no number was given — nothing to consent to.
           phoneConsent: values.phone.trim() ? phoneConsent : undefined,
@@ -155,7 +174,7 @@ export default function ContactForm({
       if (!data.ok) throw new Error('Contact request rejected')
       setStatus('success')
       trackEvent('contact_form_success', analyticsParams)
-      trackEvent('generate_lead', { ...analyticsParams, phone_provided: !!values.phone.trim() })
+      trackLeadConversion({ ...analyticsParams, phone_provided: !!values.phone.trim() })
     } catch (err) {
       console.error('Contact request error:', err)
       setStatus('error')

@@ -7,6 +7,7 @@
 import { formatConsentLine, NO_PHONE_CONSENT_TAG, PHONE_CONSENT_TAG } from '@/lib/consent'
 import { CLUB_INQUIRY_TYPES, inquiryClassification, isClubInquiryType } from '@/lib/clubInquiry'
 import { isLeadMagnetKey, leadMagnets } from '@/lib/leadMagnets'
+import { getActiveListings, type Listing } from '@/lib/listings'
 import { isValidEmail, isValidName, splitName } from '@/lib/showingRequestHelpers'
 
 export { isValidEmail, isValidName, splitName }
@@ -52,6 +53,12 @@ export interface ContactRequestSubmission {
   /** Full URL of /contact at submit time — carries `?from=<magnet key>` when the
    *  visitor arrived from a lead-magnet "next step" link. */
   sourcePageUrl?: string
+  /** From a listing page's "Schedule a showing" link: `?listing=<address>&action=schedule-showing`. */
+  listingAddress?: string
+  requestAction?: string
+  /** Visit attribution from lib/utm; validated by lib/leads/attribution. */
+  attribution?: unknown
+  utmTerm?: string
   utmSource?: string
   utmMedium?: string
   utmCampaign?: string
@@ -91,10 +98,25 @@ export function magnetFromSourceUrl(sourcePageUrl: string | undefined) {
   }
 }
 
+/**
+ * The listing a "Schedule a showing" request is about. The address comes from
+ * the query string, so it only counts when it matches one of our own active
+ * listings exactly; anything else is treated as a plain message.
+ */
+export function showingListingFor(sub: ContactRequestSubmission): Listing | undefined {
+  if (sub.requestAction !== 'schedule-showing' || typeof sub.listingAddress !== 'string') return undefined
+  const wanted = sub.listingAddress.trim().toLowerCase()
+  if (!wanted) return undefined
+  return getActiveListings().find((l) => l.address.toLowerCase() === wanted)
+}
+
 export function buildContactTags(sub: ContactRequestSubmission): string[] {
   const magnet = magnetFromSourceUrl(sub.sourcePageUrl)
+  const listing = showingListingFor(sub)
   const tags = [
     'Website Inquiry',
+    listing ? 'Showing Request' : null,
+    listing ? `Listing: ${listing.address}` : null,
     sub.ctaPlacement === 'community-inline' ? 'Community Inquiry' : 'Contact Form',
     // Club pages: one stable tag for automations, one that names the community.
     isClubInquiryType(sub.inquiryType) ? CLUB_INQUIRY_TYPES[sub.inquiryType].tag : null,
@@ -110,8 +132,15 @@ export function buildContactTags(sub: ContactRequestSubmission): string[] {
 
 export function buildContactNote(sub: ContactRequestSubmission): string {
   const magnet = magnetFromSourceUrl(sub.sourcePageUrl)
+  const listing = showingListingFor(sub)
   const lines = [
-    sub.ctaPlacement === 'community-inline' && sub.pageName
+    listing
+      ? `Asked to schedule a private showing of ${listing.address}, ${listing.city}` +
+        (listing.mlsNumber ? ` (MLS# ${listing.mlsNumber}).` : '.')
+      : null,
+    listing
+      ? null
+      : sub.ctaPlacement === 'community-inline' && sub.pageName
       ? `Asked a question from the ${sub.pageName} community page on doyouneedahome.com.`
       : 'Sent a message through the contact form on doyouneedahome.com.',
     isClubInquiryType(sub.inquiryType) ? `Inquiry type: ${inquiryClassification(sub.pageName, sub.inquiryType)}.` : null,

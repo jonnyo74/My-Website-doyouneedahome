@@ -14,6 +14,7 @@ import {
   splitName,
   type ShowingRequestSubmission,
 } from '@/lib/showingRequestHelpers'
+import { enrichFubEvent } from '@/lib/leads/enrich'
 
 export async function POST(req: NextRequest) {
   let body: ShowingRequestSubmission
@@ -76,7 +77,7 @@ export async function POST(req: NextRequest) {
 
   const { firstName, lastName } = splitName(name!)
 
-  const fubBody = {
+  const fubBody = enrichFubEvent({
     source: 'doyouneedahome.com',
     system: 'doyouneedahome.com',
     type: 'Property Inquiry',
@@ -100,7 +101,7 @@ export async function POST(req: NextRequest) {
     // Consent time is stamped here, not taken from the client — a
     // self-reported timestamp is worthless as an audit record.
     message: buildShowingNote({ ...body, consentCapturedAt: new Date().toISOString() }, listing),
-  }
+  }, body, { intent: 'Buyer' })
 
   const res = await fetch('https://api.followupboss.com/v1/events', {
     method: 'POST',

@@ -54,6 +54,8 @@ export interface LeadSubmission {
   honeypot?: string
   /** Full URL of the page where the conversion happened */
   sourcePageUrl?: string
+  /** Visit attribution from lib/utm; validated by lib/leads/attribution. */
+  attribution?: unknown
   /** Page category label, e.g. 'community', 'blog', 'landing-page' */
   pageCategory?: string
   /** Where on the page the CTA lived, e.g. 'sidebar', 'inline', 'exit-intent' */
