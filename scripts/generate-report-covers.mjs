@@ -36,6 +36,10 @@ const REPORTS = [
     file: 'private/reports/florida-condo-buyers-due-diligence-checklist-2026.pdf',
     coverSlug: 'condo-due-diligence-cover',
   },
+  {
+    file: 'private/reports/bears-club-buyer-membership-guide-2026.pdf',
+    coverSlug: 'bears-club-guide-cover',
+  },
 ]
 
 const OUT_DIR = 'public/images/reports'
@@ -62,7 +66,8 @@ async function writeSizes(source, coverSlug) {
   }
 }
 
-for (const report of REPORTS) {
+// Pass part of a cover slug to render only that one: `... bears-club`.
+for (const report of REPORTS.filter((r) => r.coverSlug.includes(process.argv[2] ?? ''))) {
   if (!(await exists(report.file))) {
     console.error(`Missing PDF: ${report.file}`)
     process.exitCode = 1

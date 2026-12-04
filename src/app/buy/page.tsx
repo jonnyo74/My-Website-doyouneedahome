@@ -143,7 +143,7 @@ export default function BuyPage() {
             </p>
             <div className="mt-3 flex flex-wrap gap-3">
               {publishedLeadMagnets
-                .filter((m) => m.key !== leadMagnets['relocation-decision-guide'].key)
+                .filter((m) => m.key !== leadMagnets['relocation-decision-guide'].key && m.key !== 'bears-club-buyer-guide')
                 .map((m) => (
                   <Link
                     key={m.key}

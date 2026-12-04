@@ -275,6 +275,8 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/mirasol',
   // Panther National's own listings, membership and tour requests replace the county report offers.
   '/communities/panther-national',
+  // The Bear's Club has its own inquiry topics and buyer guide; county report offers duplicated them.
+  '/communities/bears-club',
   // Jupiter Country Club's own listings, membership, sales and valuation requests replace the county report offers.
   '/communities/jupiter-country-club',
   ...Object.values(leadMagnets).map((m) => m.landingPage),

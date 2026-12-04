@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
 import { CLUB_INQUIRY_TYPES, isClubInquiryType, type ClubInquiryType } from '@/lib/clubInquiry'
 
-// Owner questions, the per-home cost check and newer topics belong to pages built
-// around them; a page has to ask for each by name.
-const BY_NAME_ONLY: ClubInquiryType[] = ['street-sales', 'home-costs', 'recent-sales', 'home-valuation']
+// Owner questions, the per-home cost check and topics added for one page have to
+// be asked for by name.
+const BY_NAME_ONLY: ClubInquiryType[] = ['street-sales', 'home-costs', 'recent-sales', 'home-valuation', 'private-consultation', 'closed-sales', 'estate-valuation']
 const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => !BY_NAME_ONLY.includes(t))
 const NO_TYPES: ClubInquiryType[] = []
 

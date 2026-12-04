@@ -1,0 +1,128 @@
+{
+ "retrieved": "2026-12-04",
+ "sources": {
+  "parcels": "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_INFO/MapServer/4",
+  "water": "https://gis.pbcgov.org/arcgis/rest/services/ENG/WATER/MapServer/34",
+  "centerline": "https://gis.pbcgov.org/arcgis/rest/services/ENG/CENTERLINE/MapServer/0"
+ },
+ "municipalities": [
+  "JUPITER"
+ ],
+ "counts": {
+  "houses": 63,
+  "vacantLots": 3,
+  "golfVillas": 16,
+  "cottages": 5
+ },
+ "golfAcres": 131,
+ "lots": {
+  "original": {
+   "count": 50,
+   "min": 0.87,
+   "median": 1.25,
+   "max": 3.05
+  },
+  "addition": {
+   "count": 13,
+   "min": 0.57,
+   "median": 0.58,
+   "max": 0.97
+  }
+ },
+ "streets": [
+  {
+   "name": "Bear’s Club Drive",
+   "houses": 50,
+   "vacant": 2,
+   "condos": 0,
+   "from": 110,
+   "to": 232,
+   "lotAcres": {
+    "min": 0.87,
+    "median": 1.25,
+    "max": 3.05
+   }
+  },
+  {
+   "name": "Via Del Orso",
+   "houses": 0,
+   "vacant": 0,
+   "condos": 16,
+   "from": 406,
+   "to": 448,
+   "lotAcres": null
+  },
+  {
+   "name": "West Bear’s Club Drive",
+   "houses": 13,
+   "vacant": 0,
+   "condos": 0,
+   "from": 103,
+   "to": 151,
+   "lotAcres": {
+    "min": 0.57,
+    "median": 0.58,
+    "max": 0.97
+   }
+  },
+  {
+   "name": "Villa Drive",
+   "houses": 0,
+   "vacant": 0,
+   "condos": 5,
+   "from": 302,
+   "to": 312,
+   "lotAcres": null
+  }
+ ],
+ "sales": [
+  {
+   "months": 24,
+   "from": "2024-12-04",
+   "to": "2026-12-04",
+   "homes": 17,
+   "homesites": 1,
+   "estate": {
+    "count": 12,
+    "low": 12000000,
+    "high": 48000000,
+    "median": 15419111,
+    "medianPerSqFt": 1647
+   },
+   "golfVilla": {
+    "count": 2,
+    "low": 5075000,
+    "high": 5350000
+   },
+   "cottage": {
+    "count": 3,
+    "low": 2150000,
+    "high": 5500000
+   }
+  },
+  {
+   "months": 36,
+   "from": "2023-12-04",
+   "to": "2026-12-04",
+   "homes": 22,
+   "homesites": 1,
+   "estate": {
+    "count": 15,
+    "low": 7500000,
+    "high": 48000000,
+    "median": 15350000,
+    "medianPerSqFt": 1584
+   },
+   "golfVilla": {
+    "count": 4,
+    "low": 4750000,
+    "high": 5600000
+   },
+   "cottage": {
+    "count": 3,
+    "low": 2150000,
+    "high": 5500000
+   }
+  }
+ ]
+}
