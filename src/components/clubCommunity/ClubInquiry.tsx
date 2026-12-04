@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
 import { CLUB_INQUIRY_TYPES, isClubInquiryType, type ClubInquiryType } from '@/lib/clubInquiry'
 
-// Street sales is an owner's question, and the per-home cost check belongs to
-// pages built around it; a page has to ask for either by name.
-const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => t !== 'street-sales' && t !== 'home-costs')
+// Owner questions, the per-home cost check and newer topics belong to pages built
+// around them; a page has to ask for each by name.
+const BY_NAME_ONLY: ClubInquiryType[] = ['street-sales', 'home-costs', 'recent-sales', 'home-valuation']
+const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => !BY_NAME_ONLY.includes(t))
 const NO_TYPES: ClubInquiryType[] = []
 
 /**
@@ -81,7 +82,7 @@ export default function ClubInquiry({
         idPrefix="club-inquiry"
         inquiryType={type}
         addressField={
-          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' } : undefined
+          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' || type === 'home-valuation' } : undefined
         }
         submitLabel={label(type)}
         messageLabel={ask?.label}

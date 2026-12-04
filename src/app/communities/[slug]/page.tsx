@@ -41,6 +41,9 @@ import MirasolLanding from '@/components/MirasolLanding'
 import { MIRASOL_SLUG } from '@/lib/mirasolScope'
 import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
 import { LOXCLUB_SLUG } from '@/lib/loxahatcheeClubScope'
+import JupiterCountryClubLanding from '@/components/JupiterCountryClubLanding'
+import { JCC_SLUG } from '@/lib/jupiterCountryClubScope'
+import { OG as JCC_OG } from '@/lib/jupiterCountryClub'
 import { PHOTOS as LOXCLUB_PHOTOS } from '@/lib/loxahatcheeClub'
 import WhatsNew from '@/components/WhatsNew'
 import { SITE_URL } from '@/lib/site'
@@ -194,13 +197,13 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [PANTHER_PHOTOS.og.url] },
     }
   }
-  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG) {
+  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG || slug === JCC_SLUG) {
     // Its own town (or, for Admirals Cove and Mirasol, its own club-community template), with its own page template. Title and description come
     // from the community entry so the directory and this page cannot drift.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
-    const og = slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : COLONY_OG
+    const og = slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : slug === JCC_SLUG ? JCC_OG : COLONY_OG
     return {
       title,
       description,
@@ -253,6 +256,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
+  if (slug === JCC_SLUG) return <JupiterCountryClubLanding />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []

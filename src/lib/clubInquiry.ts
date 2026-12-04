@@ -78,6 +78,18 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Showing Request',
     placeholder: 'What you want to see, and the days that suit you.',
   },
+  'recent-sales': {
+    label: 'Request Recent Community Sales',
+    crmLabel: 'Recent Sales Request',
+    tag: 'Recent Sales Request',
+    placeholder: 'Home type, size or street you are comparing, and your timing.',
+  },
+  'home-valuation': {
+    label: 'Request a Home Valuation',
+    crmLabel: 'Home Valuation Request (Owner)',
+    tag: 'Home Valuation Request',
+    placeholder: 'Your floor plan, lot setting, updates, membership level and timing.',
+  },
 } as const
 
 export type ClubInquiryType = keyof typeof CLUB_INQUIRY_TYPES
