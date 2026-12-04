@@ -4351,42 +4351,38 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
     // The MLS carries it as the Avenir pod it sits in, not the marketing name.
+    // The page itself uses the wider alias list in lib/pantherNationalScope.
     ylopoLocation: 'Panther National At Avenir Pod',
-    description: 'An emerging ultra-luxury golf community with championship design, custom estate homesites, and resort-caliber amenities.',
+    // The page has its own template (components/PantherNationalLanding); facts
+    // and sources are in lib/pantherNational. This entry feeds the directory,
+    // the city page and the sitemap.
+    metaTitle: 'Panther National Homes & Homesites for Sale | DO Homes Group',
+    metaDescription:
+      'Panther National in Palm Beach Gardens: homes and homesites for sale, a county-record lot map, developer starting prices, club status and ownership costs.',
+    dateModified: '2026-12-04',
+    description: 'A private golf community inside Avenir with a Jack Nicklaus and Justin Thomas course, resale and developer homes, and custom homesites.',
     overview:
-      'Panther National is one of the most anticipated new luxury communities in Palm Beach County — a limited-release golf and residential development offering custom estate homesites surrounding a world-class championship golf experience. With bespoke architecture, curated amenities, and a private club lifestyle, it represents one of the most exclusive address opportunities currently available in South Florida.',
-    placeNotes: [
-      {
-        heading: 'Ownership & development',
-        body: 'Ohana Real Estate Investors acquired Panther National from Centaur U.S. Investment Holdings in July 2026 for $191.2 million — South Florida\'s largest golf course trade of the year. If you are considering a homesite or a residence here, ask about club membership terms and the build-out timeline under the new ownership before you commit; both are the kind of thing that can be revisited when a community changes hands mid-development.',
-      },
-    ],
+      'Panther National is a gated private golf community inside the Avenir development in Palm Beach Gardens. Buyers can choose a completed resale, a developer Estate Home or a custom homesite. The golf facilities are open; the main clubhouse is scheduled for December 2027.',
     quickFacts: [
-      { label: 'Homes', value: 'Custom estate homesites and residences' },
-      { label: 'Amenities', value: 'Championship golf, resort clubhouse, luxury lifestyle amenities' },
-    ],
-    priceRanges: [
-      { type: 'Estate Homesites', range: '$1M – $5M+' },
-      { type: 'Custom Estate Residences', range: '$3M – $12M+', propertyTypes: ['house'] },
+      { label: 'Homes', value: 'Resales, developer Estate Homes and custom homesites' },
+      { label: 'Golf', value: '18-hole championship course and nine-hole par-3 course' },
+      { label: 'Membership', value: 'Required; subject to approval and fees' },
     ],
     highlights: [
-      'Limited-release homesites surrounding a championship-caliber golf experience',
-      'Fully custom estate home designs with premium architectural standards',
-      'Resort clubhouse, dining, spa, and wellness amenities',
-      'A newer address in a western Palm Beach County growth corridor',
-      'Contact DO Homes Group for pre-market access and VIP homesite selection',
+      'Championship course co-designed by Jack Nicklaus and Justin Thomas',
+      'Lake, Preserve and Golf Estates settings',
+      'Club membership is required, and is subject to approval and fees',
     ],
     photos: [
-      '/public/Panther National/panther-national-01.png',
-      '/public/Panther National/panther-national-02.png',
-      '/public/Panther National/panther-national-03.png',
-      '/public/Panther National/panther-national-04.png',
-      '/public/Panther National/panther-national-05.png',
-      '/public/Panther National/panther-national-06.png',
+      '/images/panther-national/pool-and-covered-patio.jpg',
+      '/images/panther-national/living-room-sliding-doors.jpg',
+      '/images/panther-national/dining-room.jpg',
+      '/images/panther-national/kitchen-island.jpg',
+      '/images/panther-national/pool-spa-and-loungers.jpg',
+      '/images/panther-national/golf-course-bunker-and-lake.jpg',
     ],
-    // John's own photos, AI-edited (per John, 2026-09-29). See public/public/Panther National/SOURCES.md.
-    photoCredits: ['Photo by John Oliver, AI-retouched'],
-    photoNote: 'Photos on this page were edited with AI tools and are illustrative. Tour the community before relying on them.',
+    // Unretouched stills from John's own video. See public/images/panther-national/SOURCES.md.
+    photoCredits: ['Photo by John Oliver'],
   },
   {
     slug: 'prado',

@@ -15,6 +15,8 @@ import InquiryLink from './InquiryLink'
 
 interface SoldRow {
   id?: number | string
+  mlsNumber?: string | null
+  listingPropertyType?: { displayPropertyType?: string }
   soldPrice?: string | null
   soldDate?: string | null
   price?: string | null
@@ -80,6 +82,8 @@ export default function SoldListings({
   count = 6,
   community,
   fullSearchUrl,
+  notes = {},
+  noun = 'sales',
   askAboutStreet = false,
 }: {
   /** The provider search, with `soldOnly: true`. Ask for more than `count`: duplicates are merged. */
@@ -87,6 +91,10 @@ export default function SoldListings({
   count?: number
   community: string
   fullSearchUrl: string
+  /** A caution printed on one card, keyed by MLS number: where the county record and the MLS entry differ. */
+  notes?: Record<string, string>
+  /** What the search returns, for the empty message. */
+  noun?: string
   /** Adds an owner's question under each card that carries its address into the page's form. */
   askAboutStreet?: boolean
 }) {
@@ -130,7 +138,7 @@ export default function SoldListings({
       <p className="rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-7 text-slate-600">
         {view.state === 'failed'
           ? 'The sales feed did not load just now.'
-          : `No recent sales in ${community} came back from the feed.`}{' '}
+          : `No recent ${noun} in ${community} came back from the feed.`}{' '}
         <a href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:underline">
           See every sale in the full search →
         </a>
@@ -181,6 +189,9 @@ export default function SoldListings({
                   {r.listingPropertySubType?.displayPropertySubType ? ` · ${r.listingPropertySubType.displayPropertySubType}` : ''}
                 </p>
                 {facts.length > 0 && <p className="mt-2 text-sm text-slate-700">{facts.join(' · ')}</p>}
+                {r.mlsNumber && notes[r.mlsNumber] && (
+                  <p className="mt-2 border-l-2 border-report-gold pl-3 text-xs leading-5 text-slate-700">{notes[r.mlsNumber]}</p>
+                )}
                 {r.listingOfficeName && (
                   <p className="mt-auto pt-4 text-xs text-slate-500">Listing courtesy of {r.listingOfficeName}</p>
                 )}
