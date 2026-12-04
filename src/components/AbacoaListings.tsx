@@ -132,6 +132,7 @@ export default function AbacoaListings({
   submitLabel,
   noun = 'homes',
   inquiryType,
+  inquiryAction,
 }: {
   slug: string
   children: React.ReactNode
@@ -145,6 +146,8 @@ export default function AbacoaListings({
   noun?: string
   /** Classifies the empty-state request in the CRM (see lib/clubInquiry). */
   inquiryType?: ClubInquiryType
+  /** Replaces the inline alert form, for pages that have their own inquiry form. */
+  inquiryAction?: React.ReactNode
 }) {
   const scope = scopeOverride ?? getAbacoaScope(slug)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -281,15 +284,17 @@ export default function AbacoaListings({
               : ''}
             We can tell you the day one comes up.
           </p>
-          <AlertRequest
-            scope={scope}
-            openLabel={inquiryType ? `Request current ${scope.name} ${noun}` : `Request ${scope.name} listing alerts`}
-            kind="alerts"
-            areaNote={areaNote}
-            submitLabel={submitLabel}
-            noun={noun}
-            inquiryType={inquiryType}
-          />
+          {inquiryAction ?? (
+            <AlertRequest
+              scope={scope}
+              openLabel={inquiryType ? `Request current ${scope.name} ${noun}` : `Request ${scope.name} listing alerts`}
+              kind="alerts"
+              areaNote={areaNote}
+              submitLabel={submitLabel}
+              noun={noun}
+              inquiryType={inquiryType}
+            />
+          )}
         </div>
       )}
 
@@ -324,15 +329,17 @@ export default function AbacoaListings({
           >
             Try loading the listings again
           </button>
-          <AlertRequest
-            scope={scope}
-            openLabel={`Ask about ${scope.name} ${noun}`}
-            kind="contact"
-            areaNote={areaNote}
-            submitLabel={submitLabel}
-            noun={noun}
-            inquiryType={inquiryType}
-          />
+          {inquiryAction ?? (
+            <AlertRequest
+              scope={scope}
+              openLabel={`Ask about ${scope.name} ${noun}`}
+              kind="contact"
+              areaNote={areaNote}
+              submitLabel={submitLabel}
+              noun={noun}
+              inquiryType={inquiryType}
+            />
+          )}
         </div>
       )}
     </div>

@@ -105,13 +105,13 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'loxahatchee-club': {
-    christineQuote: "The Loxahatchee Club is for serious golf buyers who want one of the most sought-after private golf addresses in America. Jack Nicklaus called this course one of his best and Forbes has recognized it as well — I work this market carefully and with complete discretion.",
-    johnQuote: "Loxahatchee Club buyers want the best private golf experience in Jupiter, full stop. Membership by referral, extremely limited inventory, and a course that consistently ranks among the finest in the country. This is a market where relationships are everything.",
+    christineQuote: "At The Loxahatchee Club I would settle membership first: what this address requires, who approves it and when, in writing, before the contract deadlines run.",
+    johnQuote: "Two homes on the same street here can look out on very different things. I check the lot against county mapping, then stand on the patio with you before we talk price.",
   },
 
   'jonathans-landing': {
-    christineQuote: "Jonathan's Landing works well for buyers who want multiple lifestyle options in one gated community — three golf courses, a full-service marina, and home types ranging from condos to custom estates. Strong value for the Jupiter market.",
-    johnQuote: "Jonathan's Landing is ideal for buyers who want golf and boating in the same address. Three courses, deep-water marina, great home variety — it's one of the most complete lifestyle communities in Jupiter and I've helped many buyers navigate it.",
+    christineQuote: "Jonathan's Landing has 27 villages, so I start with which one fits: house, townhome or condo, and whether you want golf, a dock or neither.",
+    johnQuote: "If a boat is part of the plan, check the dock, the depth and your route for that exact address before you buy. Then get the association costs and any club membership terms in writing.",
   },
 
   'trump-national-jupiter': {
@@ -135,8 +135,8 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'jupiter-country-club': {
-    christineQuote: "Jupiter Country Club works well for buyers who want true country club living without a stiff, formal atmosphere. The Greg Norman course is exceptional and the community has a welcoming social scene that keeps residents engaged long-term.",
-    johnQuote: "JCC is ideal for golf buyers who want a Greg Norman championship course, Mediterranean architecture, and a country club lifestyle that feels approachable rather than pretentious. I know which sections of this community offer the best views and value.",
+    christineQuote: "At Jupiter Country Club I start with the home you want, a single-family house or a condo, and how you expect to use the club.",
+    johnQuote: "The golf course is being reworked, so ask the club which holes are open and what is still scheduled. Then confirm membership and association terms for the address in writing.",
   },
 
   'prado': {
