@@ -267,6 +267,8 @@ const EXCLUDED_PATH_PREFIXES = [
   // Has its own Colony listings-and-sales form. On a phone the sticky bar also sat
   // directly under the Call/Text contact widget, each hiding the other.
   '/communities/jupiter-inlet-colony',
+  // Mirasol's own listings, membership and street-sales requests replace the county report offers.
+  '/communities/mirasol',
   ...Object.values(leadMagnets).map((m) => m.landingPage),
   // Blog posts that carry Discover The Palm Beaches photos: no sticky bar or exit-intent offer.
   ...DISCOVER_POST_PATHS,
