@@ -29,6 +29,13 @@ export function isValidInquiryType(t: unknown): boolean {
   return t === undefined || t === null || isClubInquiryType(t)
 }
 
+export const MAX_ADDRESS_LENGTH = 200
+
+/** Absent, or a short single-line string. */
+export function isValidPropertyAddress(a: unknown): boolean {
+  return a === undefined || a === null || (typeof a === 'string' && a.length <= MAX_ADDRESS_LENGTH)
+}
+
 export interface ContactRequestSubmission {
   name?: string
   email?: string
@@ -41,6 +48,8 @@ export interface ContactRequestSubmission {
   pageName?: string
   /** Club-page inquiry key (lib/clubInquiry). The labels come from the server's own table. */
   inquiryType?: string
+  /** Street or property address the question is about. */
+  propertyAddress?: string
   /** Full URL of /contact at submit time — carries `?from=<magnet key>` when the
    *  visitor arrived from a lead-magnet "next step" link. */
   sourcePageUrl?: string
@@ -135,6 +144,8 @@ export function buildContactNote(sub: ContactRequestSubmission): string {
       ? `Asked a question from the ${sub.pageName} community page on doyouneedahome.com.`
       : 'Sent a message through the contact form on doyouneedahome.com.',
     isClubInquiryType(sub.inquiryType) ? `Inquiry type: ${inquiryClassification(sub.pageName, sub.inquiryType)}.` : null,
+    // Line breaks removed so the field cannot imitate other lines of the note.
+    sub.propertyAddress?.trim() ? `Street or property address: ${sub.propertyAddress.replace(/\s+/g, ' ').trim()}` : null,
     sub.ctaPlacement ? `CTA placement: ${sub.ctaPlacement}.` : null,
     magnet ? `Arrived from the "${magnet.title}" download's next-step link.` : null,
     sub.message?.trim() ? `Message: ${sub.message.trim()}` : 'No message was included.',

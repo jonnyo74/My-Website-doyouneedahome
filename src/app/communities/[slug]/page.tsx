@@ -22,7 +22,6 @@ import GreatSchoolsCard, { greatSchoolsCity } from '@/components/GreatSchoolsCar
 import PaddleCommunityLink from '@/components/paddle/PaddleCommunityLink'
 import ContactForm from '@/components/ContactForm'
 import LeadMagnetCTA from '@/components/leadMagnet/LeadMagnetCTA'
-import { communityGuides } from '@/components/communityGuide'
 import { selectMagnetForCommunity } from '@/lib/leadMagnetRouting'
 import AbacoaLanding from '@/components/AbacoaLanding'
 import AbacoaVillageLanding from '@/components/AbacoaVillageLanding'
@@ -33,6 +32,8 @@ import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
+import MirasolLanding from '@/components/MirasolLanding'
+import { MIRASOL_SLUG } from '@/lib/mirasolScope'
 import WhatsNew from '@/components/WhatsNew'
 import { SITE_URL } from '@/lib/site'
 
@@ -52,6 +53,13 @@ const ADMIRALS_OG = {
  * sitewide og-image.jpg is a West Palm Beach condo tower, the wrong picture
  * for this town.
  */
+const MIRASOL_OG = {
+  url: '/images/mirasol/mirasol-sign-lake-fountain.jpg',
+  width: 2048,
+  height: 1536,
+  alt: 'The Mirasol sign wall beside a lake with a fountain in Palm Beach Gardens',
+}
+
 const COLONY_OG = {
   url: '/images/jupiter/jupiter-inlet-aerial-hero.webp',
   width: 2048,
@@ -165,13 +173,13 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [preview.url] },
     }
   }
-  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG) {
-    // Its own town (or, for Admirals Cove, its own club-community template), with its own page template. Title and description come
+  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG) {
+    // Its own town (or, for Admirals Cove and Mirasol, its own club-community template), with its own page template. Title and description come
     // from the community entry so the directory and this page cannot drift.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
-    const og = slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : COLONY_OG
+    const og = slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : COLONY_OG
     return {
       title,
       description,
@@ -220,6 +228,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
+  if (slug === MIRASOL_SLUG) return <MirasolLanding />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []
@@ -262,7 +271,6 @@ export default async function CommunityPage({ params }: Props) {
   // Every plain "search listings" button. Communities Ylopo can resolve by name
   // supply their own scoped URL; the rest fall back to the parent-city search.
   const listingsHref = community.listingsSearchUrl ?? searchUrl(searchName)
-  const guide = communityGuides[community.slug]
   const heroHeading = community.heroHeading ?? `${community.name} Real Estate`
   const heroSearchLabel = community.heroSearchLabel ?? `Search ${community.name} Listings`
   const heroSecondary = community.heroSecondaryCta ?? { label: 'Talk to an Agent', href: '/contact' }
@@ -652,8 +660,6 @@ export default async function CommunityPage({ params }: Props) {
                 <WhatsNew cityName={community.name} items={community.whatsNew} updated={community.dateModified} />
               )}
 
-              {/* Long-form buyer's guide, for the few communities that have one */}
-              {guide && <guide.Guide />}
 
               {/* Agent blurb — top */}
               <AgentBlurb
@@ -1159,7 +1165,6 @@ export default async function CommunityPage({ params }: Props) {
                 </div>
               )}
 
-              {guide?.Closing && <guide.Closing searchHref={listingsHref} />}
 
               {/* Quick Facts */}
               <div>
