@@ -148,11 +148,11 @@ export default function CountryClubHub() {
           <p className={eyebrow}>Start here</p>
           <h2 id="cc-membership" className={h2}>Do you have to join the club?</h2>
           <p className={lead}>
-            This decides your budget and your options at resale. Each community is placed only as far as a source
-            supports, as of {REVIEWED.facts}. Rules change, so get the answer for your address in writing.
+            This decides your budget and your options at resale. Each community is placed from a published source
+            or our own confirmation, as of {REVIEWED.facts}. Rules change, so get the answer for your address in writing.
           </p>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
-            {MEMBERSHIP_GROUPS.map((g) => (
+            {MEMBERSHIP_GROUPS.filter((g) => clubsInGroup(g.key).length > 0).map((g) => (
               <li key={g.key} className={card}>
                 <h3 className="font-serif text-xl font-semibold text-slate-900">{g.label}</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{g.body}</p>

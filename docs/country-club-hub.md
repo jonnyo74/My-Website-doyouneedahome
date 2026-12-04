@@ -45,8 +45,9 @@ existing `/api/contact-requests` path.
 ## Limitations
 
 - Covers only clubs with a page here. Frenchman's Creek and Frenchman's Reserve are not included (no page).
-- Membership rule not settled by a public source at Admirals Cove, Jupiter Country Club, The Bear's Club, Ibis and Boca West.
-- Panther National "required" rests on John's confirmation; Loxahatchee "required" on his ruling and an undated LINKS Magazine feature. No member-recommendation claim is made.
+- "Required" at Admirals Cove, Jupiter Country Club, The Bear's Club, Ibis, Boca West and Panther National rests on John's confirmation (December 4, 2026); no current club document we read states it.
+- The Admirals Cove page still says the club does not publish the rule, and the Jupiter Country Club, Ibis and Bear's Club pages say nothing either way.
+- Loxahatchee "required" on his ruling and an undated LINKS Magazine feature. No member-recommendation claim is made.
 - Broken Sound "required" rests on a 2021 appeals court opinion, not a current club page.
 - Several sources were read through a summarizing fetch tool; membership statements for Trump National, Jonathan's Landing, PGA National, Woodfield, Delaire, Royal Palm, Boca West and Broken Sound were re-checked against the raw page text.
 - `jonathanslandingpoa.com` and `panthernational.com` refuse script requests, so their links were not status-checked.

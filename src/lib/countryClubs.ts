@@ -5,13 +5,14 @@
 //  * Every club fact traces to a source in that club's `sources` list. Club,
 //    association, developer, court and Town documents only. Brokerage pages,
 //    ours included, are not evidence.
-//  * Panther National's requirement rests on John Oliver instead, and the copy
-//    says so (December 4, 2026).
+//  * The required-membership line for Admirals Cove, Jupiter Country Club, The
+//    Bear's Club, Ibis, Boca West and Panther National rests on John Oliver
+//    (December 4, 2026), and the copy says so.
 //  * The Loxahatchee Club: membership is stated as required for homeowners (John's
 //    ruling, December 4, 2026, backed by an undated LINKS Magazine feature). Never
 //    claim that a member recommendation is needed; sponsorship stays a question.
-//  * The membership group says only what a source says. Anything a source does
-//    not settle goes in 'ask', never in 'required' or 'optional'.
+//  * The membership group says only what a source or John has confirmed. Anything
+//    neither settles goes in 'ask', never in 'required' or 'optional'.
 //  * No fee, dues, assessment or price figure. No sale counts or medians.
 //  * Describe homes and amenities, never who ought to live there.
 //  * Admirals Cove, BallenIsles and Mirasol facts follow their own pages
@@ -96,13 +97,13 @@ export const CLUBS: Club[] = [
     name: 'Admirals Cove',
     area: 'Jupiter',
     location: 'Town of Jupiter, on both sides of Alternate A1A, east side on the Intracoastal Waterway',
-    group: 'ask',
-    membership: 'The club’s public pages do not state whether every property requires membership. Its fee schedule lists Golf, Sports, Tennis and Social.',
+    group: 'required',
+    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The club’s fee schedule lists Golf, Sports, Tennis and Social.',
     golf: '45 holes: the 18-hole East Course and three nines in Golf Village',
     boating: 'Private club marina for vessels up to 165 feet; many East Side house lots adjoin the canals',
     homes: 'Single-family houses, townhomes and condominiums',
     lifestyle: 'Two clubhouses, a private hotel, wellness and racquets. The club and the property owners associations are separate organizations.',
-    ask: 'Whether membership is required with this property, the minimum category, and for a boat, the dock rules and slip availability.',
+    ask: 'The minimum category for this property, any exceptions, and for a boat, the dock rules and slip availability.',
     sources: [
       { label: 'The Club at Admirals Cove: Sports', url: 'https://www.admiralscove.net/sports' },
       { label: 'The Club at Admirals Cove: Amenities', url: 'https://www.admiralscove.net/amenities' },
@@ -133,13 +134,13 @@ export const CLUBS: Club[] = [
     name: 'Jupiter Country Club',
     area: 'Jupiter',
     location: '300 Marsala Court, Jupiter',
-    group: 'ask',
-    membership: 'The current club pages we read list Full Golf, Associate Golf and Social memberships. We could not confirm the rule for owners on a current page.',
+    group: 'required',
+    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The current club pages we read list Full Golf, Associate Golf and Social memberships.',
     golf: '18 holes, par 72',
     boating: NO_MARINA,
     homes: 'Ask us: the current club pages we read do not set out the home types',
     lifestyle: 'Har-Tru tennis, pickleball, two heated pools, fitness and dining, in a club operated by Invited.',
-    ask: 'Whether owners must join, at what minimum level, and what happens to a membership on resale.',
+    ask: 'The minimum level for the address, and what happens to a membership on resale.',
     sources: [
       { label: 'Invited: Jupiter Country Club', url: 'https://www.invitedclubs.com/clubs/jupiter-country-club' },
       { label: 'Invited: Jupiter Country Club golf course', url: 'https://www.invitedclubs.com/clubs/jupiter-country-club/golf/golf-course/' },
@@ -187,13 +188,13 @@ export const CLUBS: Club[] = [
     name: 'The Bear’s Club',
     area: 'Jupiter',
     location: '250 Bear’s Club Drive, Jupiter',
-    group: 'ask',
-    membership: 'The club’s public pages offer a membership inquiry and state no rule for owners.',
+    group: 'required',
+    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The club’s public pages offer a membership inquiry and do not set out types or approval.',
     golf: '18-hole Jack Nicklaus course, 7,164 yards',
     boating: NO_MARINA,
     homes: 'Single-family homes and cottage or villa residences, per a 2022 Town of Jupiter staff report',
     lifestyle: 'A golf club founded in 1999 by Jack and Barbara Nicklaus, with a clubhouse.',
-    ask: 'Whether owning requires or permits membership, how an invitation or application works, and which amenities are open today.',
+    ask: 'The membership type, how an invitation or application works, and which amenities are open today.',
     sources: [
       { label: 'The Bear’s Club: Golf', url: 'https://www.thebearsclub.com/golf' },
       { label: 'The Bear’s Club: About', url: 'https://www.thebearsclub.com/about-us' },
@@ -278,13 +279,13 @@ export const CLUBS: Club[] = [
     name: 'Ibis Golf & Country Club',
     area: 'West Palm Beach',
     location: '8225 Ibis Boulevard, West Palm Beach',
-    group: 'ask',
-    membership: 'The club pages we read describe membership options, including Premier Golf, Signature Golf and Tennis, without stating a rule for owners.',
+    group: 'required',
+    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The club pages we read describe options including Premier Golf, Signature Golf and Tennis.',
     golf: '54 holes: courses by Jack Nicklaus, Jack Nicklaus II and Steve Nicklaus',
     boating: NO_MARINA,
     homes: 'Golf villas, condominiums, single-family and custom homes in 33 gated neighborhoods',
     lifestyle: 'Tennis, pickleball, a fitness and spa building, pools and several dining venues.',
-    ask: 'Whether membership is required for the address, the minimum level, and the neighborhood association rules.',
+    ask: 'The minimum level for the address, and the neighborhood association rules.',
     sources: [
       { label: 'The Club at Ibis: Membership', url: 'https://clubatibis.com/membership' },
       { label: 'The Club at Ibis: Golf', url: 'https://clubatibis.com/golf' },
@@ -316,13 +317,13 @@ export const CLUBS: Club[] = [
     name: 'Boca West',
     area: 'Boca Raton and Delray Beach',
     location: '20583 Boca West Drive, Boca Raton mailing address',
-    group: 'ask',
-    membership: 'The club says membership requires owning a residence in Boca West, plus a sponsor and vetting. We found no club statement that every owner must join.',
+    group: 'required',
+    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The club says membership requires owning a residence in Boca West, plus a sponsor and vetting.',
     golf: 'Four 18-hole courses by Arnold Palmer, Jim Fazio and Pete Dye',
     boating: NO_MARINA,
     homes: 'Townhomes, patio homes, villas, garden apartments and single-family homes in 55 villages',
     lifestyle: 'Tennis, pickleball, fitness, aquatics and dining.',
-    ask: 'Whether buying obliges you to join, who may sponsor you, and what to expect if an application is declined.',
+    ask: 'The minimum category, who may sponsor you, and what to expect if an application is declined.',
     sources: [
       { label: 'Boca West Country Club: Experience', url: 'https://www.bocawestcc.org/experience/' },
       { label: 'Boca West Country Club: Amenities', url: 'https://www.bocawestcc.org/amenities/' },
@@ -419,7 +420,7 @@ export const BEFORE_OFFER: string[] = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Which Palm Beach County country club communities require membership?',
-    a: 'Of the communities compared here, our sources show membership coming with the home at The Loxahatchee Club, BallenIsles, Mirasol, Panther National, Broken Sound, Woodfield Boca Raton and Delaire. Others are optional, by invitation or not stated publicly. Confirm the rule for the specific property.',
+    a: 'Most of those compared here: membership comes with the home at Admirals Cove, Jupiter Country Club, The Loxahatchee Club, The Bear’s Club, BallenIsles, Mirasol, Panther National, Ibis, Broken Sound, Boca West, Woodfield Boca Raton and Delaire. Jonathan’s Landing, Trump National Jupiter and PGA National are optional or vary by property, and Royal Palm Yacht & Country Club is by invitation. Confirm the rule for the specific property.',
   },
   {
     q: 'Which of these has a marina?',
@@ -437,12 +438,11 @@ export const FAQS: { q: string; a: string }[] = [
 
 /** Stated plainly on the page: what we looked for and could not confirm. */
 export const NOT_VERIFIED: string[] = [
-  'Whether owners must join at Admirals Cove, Jupiter Country Club, The Bear’s Club, Ibis or Boca West. The public pages we read do not settle it.',
+  'A current club document setting out the membership requirement at Admirals Cove, Jupiter Country Club, The Bear’s Club, Ibis, Boca West or Panther National. For those we rely on our own confirmation.',
   'Wait lists and category availability at every club listed.',
   'Home types at Jupiter Country Club from a current club page.',
   'The total number of courses at PGA National: the operators’ own pages disagree.',
   'Boating at clubs marked as having no marina described. That records what we read, not proof that no home there has water access.',
   'Marina slip availability and eligibility at Admirals Cove, Jonathan’s Landing and Royal Palm Yacht & Country Club.',
-  'A published club document setting out the Panther National membership requirement. We rely on our own confirmation for that line.',
   'A current club document setting out The Loxahatchee Club requirement. We rely on our own confirmation and an undated magazine feature.',
 ]
