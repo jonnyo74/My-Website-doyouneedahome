@@ -4,6 +4,10 @@ import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
 import { CLUB_INQUIRY_TYPES, isClubInquiryType, type ClubInquiryType } from '@/lib/clubInquiry'
 
+// Street sales is an owner's question; a page has to ask for it by name.
+const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => t !== 'street-sales')
+const NO_TYPES: ClubInquiryType[] = []
+
 /**
  * The one inquiry form on a club-community page. A topic menu sits above the
  * site's standard contact form; any InquiryLink on the page preselects it. The
@@ -14,26 +18,42 @@ export default function ClubInquiry({
   community,
   defaultType = 'membership-fees',
   /** Topics offered, in menu order. Leave out any that do not apply to the community. */
-  types = Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[],
+  types = DEFAULT_TYPES,
   /** Replaces a topic's menu and button label, e.g. to name the community. */
   labels = {},
+  /** Topics that ask for a street or property address. An InquiryLink with an address fills it in. */
+  addressTypes = NO_TYPES,
+  /** How the message box asks about a photo, after an InquiryLink with `askAboutPhotos`. */
+  photoAsk,
 }: {
   community: string
   defaultType?: ClubInquiryType
   types?: ClubInquiryType[]
   labels?: Partial<Record<ClubInquiryType, string>>
+  addressTypes?: ClubInquiryType[]
+  photoAsk?: { label: string; placeholder: string; suggestions: string[] }
 }) {
   const [type, setType] = useState<ClubInquiryType>(defaultType)
+  const [address, setAddress] = useState('')
+  // The topic the photo question belongs to, once a reader has asked from the photos.
+  const [photoType, setPhotoType] = useState<ClubInquiryType | null>(null)
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const link = (e.target as Element | null)?.closest?.('[data-inquiry]')
       const wanted = link?.getAttribute('data-inquiry')
-      if (isClubInquiryType(wanted) && types.includes(wanted)) setType(wanted)
+      if (isClubInquiryType(wanted) && types.includes(wanted)) {
+        setType(wanted)
+        setPhotoType(link?.hasAttribute('data-ask-photos') ? wanted : null)
+        const about = link?.getAttribute('data-address')
+        if (about) setAddress(about)
+      }
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
   }, [types])
+
+  const ask = photoType === type ? photoAsk : undefined
 
   const label = (t: ClubInquiryType) => labels[t] ?? CLUB_INQUIRY_TYPES[t].label
 
@@ -59,8 +79,13 @@ export default function ClubInquiry({
         pageName={community}
         idPrefix="club-inquiry"
         inquiryType={type}
+        addressField={
+          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' } : undefined
+        }
         submitLabel={label(type)}
-        messagePlaceholder={CLUB_INQUIRY_TYPES[type].placeholder}
+        messageLabel={ask?.label}
+        messageSuggestions={ask?.suggestions}
+        messagePlaceholder={ask?.placeholder ?? CLUB_INQUIRY_TYPES[type].placeholder}
       />
     </div>
   )

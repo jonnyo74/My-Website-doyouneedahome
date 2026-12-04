@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import InquiryLink from './InquiryLink'
 
 // Recently sold homes for a community, drawn by us instead of by the Ylopo
 // widget, because the widget prints the LIST price on a sold card and cannot be
@@ -83,6 +84,7 @@ export default function SoldListings({
   fullSearchUrl,
   notes = {},
   noun = 'sales',
+  askAboutStreet = false,
 }: {
   /** The provider search, with `soldOnly: true`. Ask for more than `count`: duplicates are merged. */
   search: Record<string, unknown>
@@ -93,6 +95,8 @@ export default function SoldListings({
   notes?: Record<string, string>
   /** What the search returns, for the empty message. */
   noun?: string
+  /** Adds an owner's question under each card that carries its address into the page's form. */
+  askAboutStreet?: boolean
 }) {
   const [view, setView] = useState<View>({ state: 'loading' })
   const searchKey = JSON.stringify(search)
@@ -159,7 +163,7 @@ export default function SoldListings({
         ].filter(Boolean)
         const href = r.id != null ? `https://search.doyouneedahome.com/search/detail/${r.id}` : fullSearchUrl
         return (
-          <li key={`${homeKey(r)}-${r.soldDate}`}>
+          <li key={`${homeKey(r)}-${r.soldDate}`} className="flex flex-col">
             <a
               href={href}
               target="_blank"
@@ -193,6 +197,11 @@ export default function SoldListings({
                 )}
               </div>
             </a>
+            {askAboutStreet && r.address?.fullStreetAddress && (
+              <InquiryLink type="street-sales" address={street.trim()} className="mt-2 self-start text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
+                Own on this street? Ask about its sales →
+              </InquiryLink>
+            )}
           </li>
         )
       })}

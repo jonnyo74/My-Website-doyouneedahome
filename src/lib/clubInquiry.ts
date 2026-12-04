@@ -42,6 +42,12 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Listing Alert Request',
     placeholder: 'Home type, price range and anything the home must have.',
   },
+  'street-sales': {
+    label: 'What Have Homes on My Street Sold For?',
+    crmLabel: 'Street Sales Request (Owner)',
+    tag: 'Street Sales Request',
+    placeholder: 'Anything we should know about your home: plan, lot setting, updates, and your timing.',
+  },
   'club-options': {
     label: 'Discuss Your Country Club Options',
     crmLabel: 'Club Comparison',

@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import type { ValuationRoute } from '@/lib/agents'
 import { TIMELINE_OPTIONS } from '@/lib/sellerLeadHelpers'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { getUtmAndReferrer } from '@/lib/utm'
 import FormConsent from '@/components/FormConsent'
 import { CURRENT_CONSENT_VERSION } from '@/lib/consent'
@@ -111,7 +111,7 @@ export default function SellerValuationForm({
     trackEvent('valuation_form_submit', analyticsParams)
 
     try {
-      const { utmSource, utmMedium, utmCampaign, utmContent, referrer } = getUtmAndReferrer()
+      const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, referrer, attribution } = getUtmAndReferrer()
       const res = await fetch('/api/seller-leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -130,7 +130,9 @@ export default function SellerValuationForm({
           utmMedium,
           utmCampaign,
           utmContent,
+          utmTerm,
           referrer,
+          attribution,
           consentVersion: CURRENT_CONSENT_VERSION,
           // undefined when no number was given — nothing to consent to.
           phoneConsent: values.phone.trim() ? phoneConsent : undefined,
@@ -157,7 +159,7 @@ export default function SellerValuationForm({
         page_path: pagePath,
         source: pagePath === '/sell' ? 'sell_page' : pagePath.replace(/^\//, ''),
       })
-      trackEvent('generate_lead', { ...analyticsParams, form_type: 'valuation', phone_provided: !!values.phone.trim() })
+      trackLeadConversion({ ...analyticsParams, form_type: 'valuation', phone_provided: !!values.phone.trim() })
     } catch (err) {
       console.error('Valuation request error:', err)
       setStatus('error')

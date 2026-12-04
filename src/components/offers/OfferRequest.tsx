@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from 'react'
 import FormConsent from '@/components/FormConsent'
 import { CURRENT_CONSENT_VERSION } from '@/lib/consent'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { getUtmAndReferrer } from '@/lib/utm'
 import { fieldProblem, OFFERS, type OfferField, type OfferKey } from '@/lib/offerRequests'
 
@@ -90,7 +90,7 @@ export default function OfferRequest({
     setServerError(null)
 
     try {
-      const { utmSource, utmMedium, utmCampaign, utmContent, referrer } = getUtmAndReferrer()
+      const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, referrer, attribution } = getUtmAndReferrer()
       const res = await fetch('/api/offer-requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -106,7 +106,9 @@ export default function OfferRequest({
           utmMedium,
           utmCampaign,
           utmContent,
+          utmTerm,
           referrer,
+          attribution,
           consentVersion: CURRENT_CONSENT_VERSION,
         }),
       })
@@ -129,6 +131,7 @@ export default function OfferRequest({
       // Server confirmed (res.ok && data.ok). submittingRef blocks re-entry, so
       // this fires once per accepted request.
       setStatus('success')
+      trackLeadConversion({ form_type: 'offer_request' })
       trackEvent('offer_form_success', analyticsParams())
     } catch (err) {
       console.error('Offer request error:', err)

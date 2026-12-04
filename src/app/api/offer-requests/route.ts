@@ -8,6 +8,7 @@ import {
   validateOfferDetails,
   type OfferRequestSubmission,
 } from '@/lib/offerRequests'
+import { enrichFubEvent } from '@/lib/leads/enrich'
 
 // Short "personal reply" offers: neighborhood shortlist, condo building review,
 // boat fit, Avenir move-in comparison. Each becomes one Follow Up Boss event
@@ -67,7 +68,7 @@ export async function POST(req: NextRequest) {
       'Content-Type': 'application/json',
       Authorization: `Basic ${Buffer.from(`${apiKey}:`).toString('base64')}`,
     },
-    body: JSON.stringify({
+    body: JSON.stringify(enrichFubEvent({
       source: 'doyouneedahome.com',
       system: 'doyouneedahome.com',
       type: 'General Inquiry',
@@ -76,7 +77,7 @@ export async function POST(req: NextRequest) {
         tags,
       },
       message: note,
-    }),
+    }, body)),
   })
 
   if (!res.ok) {

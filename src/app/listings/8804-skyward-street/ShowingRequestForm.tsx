@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { getUtmAndReferrer } from '@/lib/utm'
 import FormConsent from '@/components/FormConsent'
 import { CURRENT_CONSENT_VERSION } from '@/lib/consent'
@@ -86,7 +86,7 @@ export default function ShowingRequestForm() {
     trackEvent('showing_form_submit', ANALYTICS)
 
     try {
-      const { utmSource, utmMedium, utmCampaign, utmContent, referrer } = getUtmAndReferrer()
+      const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, referrer, attribution } = getUtmAndReferrer()
       const res = await fetch('/api/showing-requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -105,7 +105,9 @@ export default function ShowingRequestForm() {
           utmMedium,
           utmCampaign,
           utmContent,
+          utmTerm,
           referrer,
+          attribution,
           consentVersion: CURRENT_CONSENT_VERSION,
           phoneConsent,
         }),
@@ -125,6 +127,7 @@ export default function ShowingRequestForm() {
       const data = (await res.json()) as { ok?: boolean }
       if (!data.ok) throw new Error('Showing request rejected')
       setStatus('success')
+      trackLeadConversion({ form_type: 'showing_request' })
     } catch (err) {
       console.error('Showing request error:', err)
       setStatus('error')

@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { getUtmAndReferrer } from '@/lib/utm'
 import FormConsent from '@/components/FormConsent'
 import { CURRENT_CONSENT_VERSION } from '@/lib/consent'
@@ -98,7 +98,7 @@ export default function LotusAnalysisForm({
     setStatus('sending')
 
     try {
-      const { utmSource, utmMedium, utmCampaign, utmContent, referrer } = getUtmAndReferrer()
+      const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, referrer, attribution } = getUtmAndReferrer()
       const res = await fetch('/api/property-analysis', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -115,7 +115,9 @@ export default function LotusAnalysisForm({
           utmMedium,
           utmCampaign,
           utmContent,
+          utmTerm,
           referrer,
+          attribution,
           consentVersion: CURRENT_CONSENT_VERSION,
           phoneConsent,
         }),
@@ -135,6 +137,7 @@ export default function LotusAnalysisForm({
       const data = (await res.json()) as { ok?: boolean }
       if (!data.ok) throw new Error('Property analysis request rejected')
       setStatus('success')
+      trackLeadConversion({ form_type: 'lotus_analysis' })
       trackEvent('seller_form_submit', analytics)
       onSuccess?.()
     } catch (err) {

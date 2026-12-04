@@ -1,11 +1,12 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import FormConsent from '@/components/FormConsent'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { CURRENT_CONSENT_VERSION } from '@/lib/consent'
 import { getUtmAndReferrer } from '@/lib/utm'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
+import { hasPhrase, togglePhrase } from '@/lib/messagePhrases'
 
 interface FormValues {
   name: string
@@ -43,12 +44,18 @@ export interface ContactFormProps {
   /** Prefix that keeps element ids unique when the form is on a page that has another one. */
   idPrefix?: string
   messagePlaceholder?: string
+  /** Replaces the "How can we help?" label on the message box. */
+  messageLabel?: string
+  /** One-tap phrases that add themselves to the message box; the text stays editable. */
+  messageSuggestions?: string[]
   /** Pre-fills the message box, e.g. with the exact area a listing alert is for. */
   initialMessage?: string
   /** Replaces the "Send Message" button label. */
   submitLabel?: string
   /** What the visitor is asking for, on a club-community page. Sent as a key; the server maps it to CRM tags. */
   inquiryType?: ClubInquiryType
+  /** A street or property address, held by the parent so a page link can fill it in. */
+  addressField?: { value: string; onChange: (value: string) => void; required?: boolean }
   className?: string
 }
 
@@ -64,16 +71,33 @@ export default function ContactForm({
   idPrefix = 'contact',
   messagePlaceholder = 'The area or building you are looking at, your timing, or a question.',
   initialMessage,
+  messageLabel = 'How can we help?',
+  messageSuggestions,
   submitLabel = 'Send Message',
   inquiryType,
+  addressField,
   className = '',
 }: ContactFormProps) {
   const [values, setValues] = useState<FormValues>({ ...EMPTY, message: initialMessage ?? '' })
   const [phoneConsent, setPhoneConsent] = useState(false)
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({})
+  const [addressMissing, setAddressMissing] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
   const startedRef = useRef(false)
   const submittingRef = useRef(false)
+
+  // Listing pages link here with ?listing=<address>&action=schedule-showing.
+  // Pre-fill the message so the visitor sees we know which home they mean;
+  // the server matches the address to the listing and attaches it in FUB.
+  useEffect(() => {
+    if (ctaPlacement !== 'contact-page') return
+    const params = new URLSearchParams(window.location.search)
+    const listing = params.get('listing')?.trim()
+    if (!listing || params.get('action') !== 'schedule-showing') return
+    setValues((prev) =>
+      prev.message ? prev : { ...prev, message: `I'd like to schedule a private showing of ${listing}.` },
+    )
+  }, [ctaPlacement])
 
   const analyticsParams = {
     form_type: 'contact',
@@ -96,7 +120,9 @@ export default function ContactForm({
     e.preventDefault()
     const nextErrors = validate(values)
     setErrors(nextErrors)
-    const firstError = Object.keys(nextErrors)[0]
+    const needsAddress = !!addressField?.required && !addressField.value.trim()
+    setAddressMissing(needsAddress)
+    const firstError = Object.keys(nextErrors)[0] ?? (needsAddress ? 'address' : undefined)
     if (firstError) {
       document.getElementById(id(firstError))?.focus()
       return
@@ -107,7 +133,7 @@ export default function ContactForm({
     trackEvent('contact_form_submit', analyticsParams)
 
     try {
-      const { utmSource, utmMedium, utmCampaign, utmContent, referrer } = getUtmAndReferrer()
+      const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, referrer, attribution } = getUtmAndReferrer()
       const res = await fetch('/api/contact-requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -120,13 +146,20 @@ export default function ContactForm({
           ctaPlacement,
           pageName,
           inquiryType,
+          propertyAddress: addressField?.value.trim() || undefined,
           sourcePageUrl: window.location.href,
+          ...(ctaPlacement === 'contact-page' && {
+            listingAddress: new URLSearchParams(window.location.search).get('listing') ?? undefined,
+            requestAction: new URLSearchParams(window.location.search).get('action') ?? undefined,
+          }),
           submittedAt: new Date().toISOString(),
           utmSource,
           utmMedium,
           utmCampaign,
           utmContent,
+          utmTerm,
           referrer,
+          attribution,
           consentVersion: CURRENT_CONSENT_VERSION,
           // undefined when no number was given — nothing to consent to.
           phoneConsent: values.phone.trim() ? phoneConsent : undefined,
@@ -148,7 +181,7 @@ export default function ContactForm({
       if (!data.ok) throw new Error('Contact request rejected')
       setStatus('success')
       trackEvent('contact_form_success', analyticsParams)
-      trackEvent('generate_lead', { ...analyticsParams, phone_provided: !!values.phone.trim() })
+      trackLeadConversion({ ...analyticsParams, phone_provided: !!values.phone.trim() })
     } catch (err) {
       console.error('Contact request error:', err)
       setStatus('error')
@@ -263,10 +296,61 @@ export default function ContactForm({
         )}
       </div>
 
+      {addressField && (
+        <div>
+          <label htmlFor={id('address')} className={labelCls}>
+            Street or property address {addressField.required ? '*' : <span className="text-slate-500">(Optional)</span>}
+          </label>
+          <input
+            id={id('address')}
+            name="propertyAddress"
+            type="text"
+            required={addressField.required}
+            maxLength={200}
+            autoComplete="street-address"
+            value={addressField.value}
+            onFocus={handleFocus}
+            onChange={(e) => addressField.onChange(e.target.value)}
+            aria-invalid={addressMissing && !addressField.value.trim()}
+            aria-describedby={addressMissing && !addressField.value.trim() ? id('address-error') : undefined}
+            className={inputCls}
+            placeholder="Street name, or the full address"
+          />
+          {addressMissing && !addressField.value.trim() && (
+            <p id={id('address-error')} role="alert" className="mt-1 text-xs text-red-600">
+              Please enter the street or property address.
+            </p>
+          )}
+        </div>
+      )}
+
       <div>
         <label htmlFor={id('message')} className={labelCls}>
-          How can we help? <span className="text-slate-500">(Optional)</span>
+          {messageLabel} <span className="text-slate-500">(Optional)</span>
         </label>
+        {messageSuggestions && (
+          <div role="group" aria-label="Add to your answer" className="mb-2 flex flex-wrap gap-2">
+            {messageSuggestions.map((s) => {
+              const added = hasPhrase(values.message, s)
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={added}
+                  onClick={() => {
+                    handleFocus()
+                    update('message', togglePhrase(values.message, s))
+                  }}
+                  className={`min-h-10 rounded-full border px-3.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-report-gold-dark ${
+                    added ? 'border-navy-950 bg-navy-950 text-white' : 'border-slate-300 bg-white text-slate-800'
+                  }`}
+                >
+                  {s}
+                </button>
+              )
+            })}
+          </div>
+        )}
         <textarea
           id={id('message')}
           name="message"

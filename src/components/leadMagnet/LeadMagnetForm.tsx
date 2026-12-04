@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import type { LeadMagnet } from '@/lib/leadMagnets'
 import { markDownloaded } from '@/lib/leadMagnetState'
-import { trackEvent } from '@/lib/analytics'
+import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { getUtmAndReferrer } from '@/lib/utm'
 import FormConsent from '@/components/FormConsent'
 import { CURRENT_CONSENT_VERSION } from '@/lib/consent'
@@ -153,7 +153,7 @@ export default function LeadMagnetForm({
     trackEvent('lead_magnet_submit', analyticsParams)
 
     try {
-      const { utmSource, utmMedium, utmCampaign, utmContent, referrer } = getUtmAndReferrer()
+      const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, referrer, attribution } = getUtmAndReferrer()
       const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -173,7 +173,9 @@ export default function LeadMagnetForm({
           utmMedium,
           utmCampaign,
           utmContent,
+          utmTerm,
           referrer,
+          attribution,
           consentVersion: CURRENT_CONSENT_VERSION,
           // undefined when no number was given — nothing to consent to.
           phoneConsent: values.phone.trim() ? phoneConsent : undefined,
@@ -203,7 +205,7 @@ export default function LeadMagnetForm({
         lead_magnet_name: magnet.key,
         page_path: window.location.pathname,
       })
-      trackEvent('generate_lead', { ...analyticsParams, form_type: 'lead_magnet', phone_provided: !!values.phone.trim() })
+      trackLeadConversion({ ...analyticsParams, form_type: 'lead_magnet', phone_provided: !!values.phone.trim() })
       if (data.downloadUrl) {
         setDownloadUrl(data.downloadUrl)
         triggerDownload(data.downloadUrl)
