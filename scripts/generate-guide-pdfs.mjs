@@ -1,7 +1,8 @@
 // Builds the evergreen guide PDFs into private/reports/ from the same JSON the
 // website renders, so the download and the landing page can never disagree.
 //
-//   node scripts/generate-guide-pdfs.mjs
+//   node scripts/generate-guide-pdfs.mjs            (all guides)
+//   node scripts/generate-guide-pdfs.mjs bears-club (one guide)
 //
 // Then regenerate the cover images:
 //
@@ -15,6 +16,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { PdfDoc, COLORS } from './lib/pdf.mjs'
 import { installFonts } from './lib/fonts.mjs'
+import * as bears from '../src/lib/bearsClub.ts'
 
 const OUT_DIR = 'private/reports'
 const AUTHOR = 'Christine Dekant & John Oliver | DO Homes Group'
@@ -286,6 +288,103 @@ function buildCondoChecklist() {
 
 // ── Write everything ─────────────────────────────────────────────────────────
 
+// ── 3. The Bear's Club Buyer & Membership Guide ──────────────────────────────
+// Built from the same facts file and sale figures as the community page.
+
+const bearsData = JSON.parse(readFileSync('src/lib/bearsClubData.generated.json', 'utf8'))
+
+/** The PDF writer takes plain ASCII only. */
+const plain = (s) =>
+  s
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/\u2026/g, '...')
+
+const millions = (n) => {
+  const step = n < 10e6 ? 1e4 : 1e5
+  return `$${(Math.round(n / step) * step) / 1e6}M`
+}
+
+function buildBearsClubGuide() {
+  const doc = new PdfDoc({
+    title: "The Bear's Club Buyer & Membership Guide",
+    author: AUTHOR,
+    subject: "Residence types, membership questions, market context and due diligence for The Bear's Club, Jupiter",
+    runningHeader: "The Bear's Club Buyer & Membership Guide | 2026 Edition",
+  })
+  const p = (s) => doc.paragraph(plain(s))
+  const b = (t, body) => doc.bullet(plain(t), plain(body))
+  const page = (eyebrow, heading) => {
+    doc.newPage()
+    doc.eyebrow(plain(eyebrow))
+    doc.heading(plain(heading))
+  }
+
+  doc.cover({
+    eyebrow: '2026 Edition',
+    title: "The Bear's Club Buyer & Membership Guide",
+    subtitle: 'What you can own, what the club decides separately, and what to verify before you sign. Jupiter, Florida.',
+    statLines: ['Residence types', 'Membership questions', 'Closed-sale context', 'Due diligence and comparisons'],
+    byline: 'Christine Dekant & John Oliver, REALTORS(R)',
+    footnote: BRAND_FOOTNOTE,
+  })
+
+  page('Read this first', 'An independent guide')
+  p(`DO Homes Group is a real estate team. We are not affiliated with The Bear's Club, its brokerage or its associations, and we cannot grant, promise or influence membership. Facts were checked ${bears.REVIEWED.facts}.`)
+  for (const para of bears.LEGACY) p(para)
+
+  page('Residential collections', 'What you can own')
+  for (const c of bears.COLLECTIONS) {
+    doc.subheading(plain(c.name))
+    p(`${c.count}. ${c.where}.`)
+    p(c.known)
+    p(`Check: ${c.check}`)
+  }
+
+  page('Membership and ownership', 'Two separate decisions')
+  for (const o of bears.OWNERSHIP_VS_MEMBERSHIP) b(o.title, o.body)
+  doc.subheading('What we can say today')
+  for (const k of bears.MEMBERSHIP_KNOWN) p(k)
+  doc.subheading('Confirm with club management')
+  bears.MEMBERSHIP_QUESTIONS.forEach((q, i) => p(`${i + 1}. ${q}`))
+  doc.panel([plain(bears.MEMBERSHIP_NOTE)], { title: 'Please note', accent: COLORS.goldDark })
+
+  page('Closed MLS sales only', 'Market context')
+  p(`MLS closings as read ${bearsData.retrieved}. Asking prices are not used. Past sales do not predict the value of any property.`)
+  for (const s of bearsData.sales) {
+    doc.subheading(`Last ${s.months} months (from ${s.from}): ${s.homes} homes`)
+    for (const [label, key] of [['Estate houses', 'estate'], ['Golf villas', 'golfVilla'], ['Cottage units', 'cottage']]) {
+      const g = s[key]
+      doc.labelledRow(
+        label,
+        `${g.count} sold, ${millions(g.low)} to ${millions(g.high)}` +
+          (g.median ? `; median ${millions(g.median)}` : '') +
+          (g.medianPerSqFt ? `; median $${g.medianPerSqFt.toLocaleString('en-US')} per living sq ft` : ''),
+      )
+    }
+    doc.spacer(6)
+  }
+  for (const m of bears.MARKET_NOTES) b(m.title, m.body)
+
+  page('Before you sign', 'Due diligence')
+  for (const d of bears.DUE_DILIGENCE) b(d.item, d.look)
+
+  page('Competing communities', 'Nearby private golf communities')
+  for (const c of bears.COMPARE.slice(1)) {
+    b(c.name, `${c.where}. Golf: ${c.golf}. Homes: ${c.homes}. Membership: ${c.membership}. Consider it if ${c.consider}.`)
+  }
+  p('Club terms change. Confirm them with each club.')
+
+  page('Next step', 'A private conversation')
+  p("Tell us the residence you are weighing, the membership questions you have, or the home you own. Call (561) 783-7733 or use the form at doyouneedahome.com/communities/bears-club.")
+  doc.panel(
+    ['For information only; not legal, tax, insurance or financial advice. Verify with the club, the associations, the town and your own advisers. Equal Housing Opportunity.'],
+    { title: 'Important', accent: COLORS.goldDark },
+  )
+  return doc
+}
+
 const builds = [
   {
     fileName: 'palm-beach-county-treasure-coast-relocation-decision-guide-2026.pdf',
@@ -295,9 +394,11 @@ const builds = [
     fileName: 'florida-condo-buyers-due-diligence-checklist-2026.pdf',
     build: buildCondoChecklist,
   },
+  { fileName: 'bears-club-buyer-membership-guide-2026.pdf', build: buildBearsClubGuide },
 ]
 
-for (const { fileName, build } of builds) {
+// Pass part of a file name to rebuild only that guide: `... bears-club`.
+for (const { fileName, build } of builds.filter((b) => b.fileName.includes(process.argv[2] ?? ''))) {
   const doc = build()
   if (!doc) continue
   const buffer = doc.toBuffer()

@@ -1,0 +1,836 @@
+{
+ "active": [
+  {
+   "mlsNumber": "B26104343",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "137 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26103603",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "170 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "The Bears Club"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26103233",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "250 Bears Club Drive C1",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Bears Club"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26027514",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "441 Via Del Orso Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB GOLF VILLAS CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26080875",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "211 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26022266",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "135 W Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB ADDN PUD"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26022087",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "232 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11168397",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "215 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "M20053416",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "210 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB REPL PUD",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Bears Club Repl PUD"
+    ]
+   }
+  }
+ ],
+ "sold": [
+  {
+   "mlsNumber": "R10979343",
+   "soldDate": "2026-11-13T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "131 W Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11161438",
+   "soldDate": "2026-07-15T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "228 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11156222",
+   "soldDate": "2026-06-16T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "304 Villa Drive Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB VILLAS CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11158041",
+   "soldDate": "2026-03-20T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "156 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11141576",
+   "soldDate": "2026-03-20T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "124 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB PUD"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11037535",
+   "soldDate": "2026-03-12T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "136 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB PUD"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11138491",
+   "soldDate": "2026-02-27T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "118 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11149039",
+   "soldDate": "2026-02-23T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "308 Villa Drive Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB VILLAS CONDOMINIUM"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11127317",
+   "soldDate": "2026-02-12T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "150 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11024374",
+   "soldDate": "2025-05-01T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "437 Via Del Orso Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB GOLF VILLAS CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11067037",
+   "soldDate": "2025-04-29T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "306 Villa Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB VILLAS CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11013879",
+   "soldDate": "2025-04-03T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "426 Via Del Orso Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB GOLF VILLAS CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10990056",
+   "soldDate": "2025-03-27T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "107 W Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB ADDN PUD"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11017387",
+   "soldDate": "2025-03-27T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "185 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11032320",
+   "soldDate": "2025-02-18T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "152 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB PUD"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10982283",
+   "soldDate": "2024-12-27T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "158 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11017875",
+   "soldDate": "2024-12-04T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "162 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10920346",
+   "soldDate": "2024-04-11T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "148 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10894894",
+   "soldDate": "2024-03-28T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "430 Via Del Orso Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB GOLF VILLAS CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10937563",
+   "soldDate": "2024-03-27T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "103 W Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB ADDN PUD"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10892011",
+   "soldDate": "2023-12-15T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "418 Via Del Orso Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10916878",
+   "soldDate": "2023-12-13T00:00:00.000Z",
+   "address": {
+    "fullStreetAddress": "187 Bears Club Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "THE BEARS CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BEARS CLUB"
+    ]
+   }
+  }
+ ],
+ "other": [
+  {
+   "mlsNumber": "B26106764",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "173 N Village Way",
+    "city": "Jupiter",
+    "postalCode": "33458"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "COVE WEST - GOLF VILLAGE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26101146",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "120 Spyglass Lane",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ADMIRALS COVE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "A12123260",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "1602 Captains Way",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26099018",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "156 Spyglass Lane",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26097844",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "315 Eagle Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26096958",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "171 Spyglass Lane",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ADMIRALS COVE PAR C"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "A12111102",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "360 Spyglass Way",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26089112",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "360 Spyglass Way 360",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26088444",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "310 Spyglass Way",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "SPYGLASS AT ADMIRALS COVE CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "A12099717",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "193 Spyglass Court",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26051935",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "145 W Village Way",
+    "city": "Jupiter",
+    "postalCode": "33458"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "COVE WEST - GOLF VILLAGE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "GOLF VILLAGE AT ADMIRALS COVE PAR B"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26080679",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "130 Waters Edge Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ADMIRALS COVE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26050590",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "124 Golf Village Boulevard",
+    "city": "Jupiter",
+    "postalCode": "33458"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "COVE WEST - GOLF VILLAGE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26037509",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "4501 Captains Way",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "A12031947",
+   "soldDate": null,
+   "address": {
+    "fullStreetAddress": "404 Mariner Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "ADMIRALS COVE",
+    "neighborhoodName": "ADMIRALS COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Admirals Cove"
+    ]
+   }
+  }
+ ]
+}
