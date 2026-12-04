@@ -342,7 +342,7 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
     href: '/communities/mirasol',
     golf: 'Two 18-hole courses',
     membership: 'Comes with the home and is mandatory',
-    note: 'The closest like-for-like in Palm Beach Gardens. Our Mirasol guide explains its equity payment.',
+    note: 'The closest like-for-like in Palm Beach Gardens. Our Mirasol guide maps its streets and explains how membership attaches to each home.',
   },
   {
     name: 'PGA National',

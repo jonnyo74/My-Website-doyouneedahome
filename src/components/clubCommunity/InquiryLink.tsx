@@ -11,14 +11,17 @@ export default function InquiryLink({
   type,
   children,
   className = btnPrimary,
+  address,
 }: {
   type: ClubInquiryType
   /** Defaults to the topic's own label. */
   children?: React.ReactNode
   className?: string
+  /** A street or property address to carry into the form. */
+  address?: string
 }) {
   return (
-    <a href={`#${INQUIRY_ID}`} data-inquiry={type} className={className}>
+    <a href={`#${INQUIRY_ID}`} data-inquiry={type} data-address={address} className={className}>
       {children ?? CLUB_INQUIRY_TYPES[type].label}
     </a>
   )
