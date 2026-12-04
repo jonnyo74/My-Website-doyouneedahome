@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { inScope, type AbacoaScope, type ProviderListing } from '@/lib/abacoaScopes'
+import InquiryLink from './InquiryLink'
 
 // Recently sold homes for a community, drawn by us instead of by the Ylopo
 // widget, because the widget prints the LIST price on a sold card and cannot be
@@ -15,6 +16,8 @@ import { inScope, type AbacoaScope, type ProviderListing } from '@/lib/abacoaSco
 
 interface SoldRow {
   id?: number | string
+  mlsNumber?: string | null
+  listingPropertyType?: { displayPropertyType?: string }
   soldPrice?: string | null
   soldDate?: string | null
   price?: string | null
@@ -82,6 +85,9 @@ export default function SoldListings({
   fullSearchUrl,
   scope,
   emptyAction,
+  notes = {},
+  noun = 'sales',
+  askAboutStreet = false,
 }: {
   /** The provider search, with `soldOnly: true`. Ask for more than `count`: duplicates are merged. */
   search: Record<string, unknown>
@@ -92,6 +98,12 @@ export default function SoldListings({
   scope?: AbacoaScope
   /** Shown under the empty or failed message, e.g. a link to the page's form. */
   emptyAction?: React.ReactNode
+  /** A caution printed on one card, keyed by MLS number: where the county record and the MLS entry differ. */
+  notes?: Record<string, string>
+  /** What the search returns, for the empty message. */
+  noun?: string
+  /** Adds an owner's question under each card that carries its address into the page's form. */
+  askAboutStreet?: boolean
 }) {
   const [view, setView] = useState<View>({ state: 'loading' })
   const searchKey = JSON.stringify(search)
@@ -134,7 +146,7 @@ export default function SoldListings({
         <p>
           {view.state === 'failed'
             ? 'The sales feed did not load just now.'
-            : `No recent sales in ${community} came back from the feed.`}{' '}
+            : `No recent ${noun} in ${community} came back from the feed.`}{' '}
           <a href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:underline">
             See every sale in the full search →
           </a>
@@ -161,7 +173,7 @@ export default function SoldListings({
         ].filter(Boolean)
         const href = r.id != null ? `https://search.doyouneedahome.com/search/detail/${r.id}` : fullSearchUrl
         return (
-          <li key={`${homeKey(r)}-${r.soldDate}`}>
+          <li key={`${homeKey(r)}-${r.soldDate}`} className="flex flex-col">
             <a
               href={href}
               target="_blank"
@@ -187,11 +199,19 @@ export default function SoldListings({
                   {r.listingPropertySubType?.displayPropertySubType ? ` · ${r.listingPropertySubType.displayPropertySubType}` : ''}
                 </p>
                 {facts.length > 0 && <p className="mt-2 text-sm text-slate-700">{facts.join(' · ')}</p>}
+                {r.mlsNumber && notes[r.mlsNumber] && (
+                  <p className="mt-2 border-l-2 border-report-gold pl-3 text-xs leading-5 text-slate-700">{notes[r.mlsNumber]}</p>
+                )}
                 {r.listingOfficeName && (
                   <p className="mt-auto pt-4 text-xs text-slate-500">Listing courtesy of {r.listingOfficeName}</p>
                 )}
               </div>
             </a>
+            {askAboutStreet && r.address?.fullStreetAddress && (
+              <InquiryLink type="street-sales" address={street.trim()} className="mt-2 self-start text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
+                Own on this street? Ask about its sales →
+              </InquiryLink>
+            )}
           </li>
         )
       })}

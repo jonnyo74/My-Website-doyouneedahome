@@ -42,11 +42,35 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Listing Alert Request',
     placeholder: 'Home type, price range and anything the home must have.',
   },
+  'street-sales': {
+    label: 'What Have Homes on My Street Sold For?',
+    crmLabel: 'Street Sales Request (Owner)',
+    tag: 'Street Sales Request',
+    placeholder: 'Anything we should know about your home: plan, lot setting, updates, and your timing.',
+  },
   'club-options': {
     label: 'Discuss Your Country Club Options',
     crmLabel: 'Club Comparison',
     tag: 'Club Comparison Request',
     placeholder: 'What matters most: golf, the boat, the price, the membership terms?',
+  },
+  'current-inventory': {
+    label: 'Request Current Homes & Homesites',
+    crmLabel: 'Homes and Homesites',
+    tag: 'Current Inventory Request',
+    placeholder: 'Resale, developer Estate Home or custom homesite? Add a price range, timing, or a lot or street number.',
+  },
+  'membership-ownership': {
+    label: 'Get Membership & Ownership Costs',
+    crmLabel: 'Membership and Ownership Costs',
+    tag: 'Membership Ownership Cost Request',
+    placeholder: 'The address or lot you are weighing, and how you would use the club.',
+  },
+  'private-tour': {
+    label: 'Arrange a Private Tour',
+    crmLabel: 'Private Tour',
+    tag: 'Showing Request',
+    placeholder: 'What you want to see, and the days that suit you.',
   },
 } as const
 

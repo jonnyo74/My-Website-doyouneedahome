@@ -13,6 +13,7 @@ import {
   splitName,
   type LotusAnalysisSubmission,
 } from '@/lib/lotusAnalysisHelpers'
+import { enrichFubEvent } from '@/lib/leads/enrich'
 
 /**
  * Lotus homeowners who scan the Just Listed postcard for 8804 Skyward Street
@@ -83,7 +84,7 @@ export async function POST(req: NextRequest) {
 
   const { firstName, lastName } = splitName(name!)
 
-  const fubBody = {
+  const fubBody = enrichFubEvent({
     source: 'doyouneedahome.com',
     system: 'doyouneedahome.com',
     type: 'Seller Inquiry',
@@ -113,7 +114,7 @@ export async function POST(req: NextRequest) {
       { ...body, consentCapturedAt: new Date().toISOString() },
       isMobile
     ),
-  }
+  }, body, { intent: 'Seller', community: 'Lotus' })
 
   const res = await fetch('https://api.followupboss.com/v1/events', {
     method: 'POST',

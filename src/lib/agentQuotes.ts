@@ -91,7 +91,7 @@ export const agentQuotes: Record<string, AgentQuotes> = {
 
   'mirasol': {
     christineQuote: "Mirasol is for buyers at the top of the Palm Beach Gardens market — two championship courses by Tom Fazio and Arthur Hills, and a member-owned club. I work this market with the discretion it requires.",
-    johnQuote: "At Mirasol the membership on the home matters as much as the house. Before we tour, I confirm whether a home carries Golf, Sports or Social, and walk buyers through the dues and the upgrade waiting list, so nobody falls for a house that doesn't fit how they want to use the club.",
+    johnQuote: "At Mirasol the membership on the home matters as much as the house. Before we tour, I confirm whether a home carries Golf, Sports or Social, and walk buyers through what the club publishes and what its membership office has to confirm for that address, so nobody falls for a house that doesn't fit how they want to use the club.",
   },
 
   'ibis': {
@@ -125,8 +125,8 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'panther-national': {
-    christineQuote: "Panther National is perfect for buyers who want early positioning in one of the most anticipated new luxury golf communities in Palm Beach County. Limited homesites, championship golf — I help buyers get access before the best options are spoken for.",
-    johnQuote: "Panther National is a rare opportunity for buyers who want a premier address at the beginning of its appreciation curve. Championship golf, bespoke architecture, resort amenities — I stay closely connected to this project for my clients.",
+    christineQuote: "Panther National gives you three different purchases: a finished home, a developer home or a lot to build on. I start by asking which one you want, then what has to be confirmed in writing for that property.",
+    johnQuote: "Before you pick a home or a homesite here, stand on it and check the view and the way to the club. Then get membership, association and district costs for that exact address.",
   },
 
   'sonoma-isles': {

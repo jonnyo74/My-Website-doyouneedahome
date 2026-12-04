@@ -1,0 +1,174 @@
+{
+ "retrieved": "2026-12-04",
+ "sources": {
+  "parcels": "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_INFO/MapServer/4",
+  "water": "https://gis.pbcgov.org/arcgis/rest/services/ENG/WATER/MapServer/34",
+  "centerline": "https://gis.pbcgov.org/arcgis/rest/services/ENG/CENTERLINE/MapServer/0"
+ },
+ "platParcels": 206,
+ "pods": [
+  {
+   "pod": 12,
+   "lots": 139,
+   "countyHomes": 2,
+   "acres": {
+    "min": 0.31,
+    "median": 0.33,
+    "max": 0.5
+   },
+   "streets": {
+    "BERNINA DR": 114,
+    "BERNINA CT": 25
+   }
+  },
+  {
+   "pod": 14,
+   "lots": 52,
+   "countyHomes": 9,
+   "acres": {
+    "min": 0.49,
+    "median": 0.5,
+    "max": 1.4
+   },
+   "streets": {
+    "MONTE ROSA DR": 25,
+    "MONTE ROSA CT": 27
+   }
+  }
+ ],
+ "settings": [
+  {
+   "key": "lake",
+   "name": "Lake Estates",
+   "lots": 57,
+   "runs": [
+    [
+     13,
+     46
+    ],
+    [
+     188,
+     210
+    ]
+   ],
+   "acres": {
+    "min": 0.31,
+    "median": 0.5,
+    "max": 1.4
+   },
+   "underHalfAcre": 23,
+   "aboutHalfAcre": 25,
+   "aboutOneAcre": 9,
+   "streets": [
+    "BERNINA DR",
+    "MONTE ROSA CT",
+    "MONTE ROSA DR"
+   ],
+   "milesToClubhouse": {
+    "min": 0.19,
+    "max": 0.68
+   }
+  },
+  {
+   "key": "preserve",
+   "name": "Preserve Estates",
+   "lots": 18,
+   "runs": [
+    [
+     47,
+     64
+    ]
+   ],
+   "acres": {
+    "min": 0.49,
+    "median": 0.51,
+    "max": 0.54
+   },
+   "underHalfAcre": 0,
+   "aboutHalfAcre": 18,
+   "aboutOneAcre": 0,
+   "streets": [
+    "MONTE ROSA CT"
+   ],
+   "milesToClubhouse": {
+    "min": 0.46,
+    "max": 0.76
+   }
+  },
+  {
+   "key": "golf",
+   "name": "Golf Estates",
+   "lots": 32,
+   "runs": [
+    [
+     142,
+     165
+    ],
+    [
+     180,
+     187
+    ]
+   ],
+   "acres": {
+    "min": 0.33,
+    "median": 0.34,
+    "max": 0.47
+   },
+   "underHalfAcre": 28,
+   "aboutHalfAcre": 4,
+   "aboutOneAcre": 0,
+   "streets": [
+    "BERNINA CT",
+    "BERNINA DR"
+   ],
+   "milesToClubhouse": {
+    "min": 0.21,
+    "max": 0.5
+   }
+  }
+ ],
+ "facilities": [
+  {
+   "n": 1,
+   "name": "Clubhouse (under construction; opening projected December 2027)",
+   "planned": true
+  },
+  {
+   "n": 2,
+   "name": "Lifestyle Club and Racquet Center site (planned or phasing)",
+   "planned": true
+  },
+  {
+   "n": 3,
+   "name": "Design Gallery and South Gatehouse, 10391 Panther National Blvd",
+   "planned": false
+  },
+  {
+   "n": 4,
+   "name": "East Gatehouse, 10991 Panther National Blvd",
+   "planned": false
+  },
+  {
+   "n": 5,
+   "name": "Practice area",
+   "planned": false
+  },
+  {
+   "n": 6,
+   "name": "Nine-hole short course",
+   "planned": false
+  },
+  {
+   "n": 7,
+   "name": "Putting course",
+   "planned": false
+  },
+  {
+   "n": 8,
+   "name": "Red Door 14, on-course dining",
+   "planned": false
+  }
+ ],
+ "homeLots": 191,
+ "golfTractAcres": 246
+}

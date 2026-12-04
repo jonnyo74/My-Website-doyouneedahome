@@ -3674,73 +3674,22 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
     description: 'A gated residential country-club community with two championship golf courses and 23 neighborhoods, where every home carries a membership category that shapes your club access, your carrying costs and your resale appeal.',
-    // The membership guide, cost table and closing CTA live in
-    // src/components/communityGuide/MirasolGuide.tsx; facts there and here were
-    // checked against the club's site, its fee schedules and the City's
-    // FY2025 ACFR on 2026-09-26.
-    metaTitle: 'Mirasol Real Estate & Membership Guide | Palm Beach Gardens',
-    metaDescription: 'Mirasol, Palm Beach Gardens: two championship courses, membership tied to every home, reported fees and dues, amenities, and what to check before you offer.',
-    heroHeading: 'Mirasol Real Estate in Palm Beach Gardens',
-    heroSearchLabel: 'Search Mirasol Homes',
-    heroSecondaryCta: { label: 'Get the Current Membership Schedule', href: '#membership-schedule' },
-    // Ylopo files Mirasol as both a community and a subdivision (autocomplete, 2026-09-26).
-    listingsSearchUrl: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][community]=Mirasol&s[locations][0][city]=Palm%20Beach%20Gardens&s[locations][0][state]=FL&s[locations][1][subdivision]=Mirasol&s[locations][1][city]=Palm%20Beach%20Gardens&s[locations][1][state]=FL&s[minPrice]=400000',
     overview:
-      'Mirasol is a gated, member-owned country-club community north of PGA Boulevard in Palm Beach Gardens, with about 1,170 homes in 23 neighborhoods on roughly 2,300 acres, around 850 of them habitat and preserve. It has 36 holes of championship golf: the Sunrise course by Tom Fazio and the Sunset course by Arthur Hills. Club membership comes with every home and is mandatory with ownership. The category a home carries (Golf, Sports or Social) decides what the owner can use at the club and what they pay it each year, which makes the membership as important to the purchase as the house itself.',
+      'Mirasol is a gated country-club community north of PGA Boulevard in Palm Beach Gardens, with about 1,170 homes and two 18-hole golf courses. Club membership comes with ownership, and the category attached to each home affects what the owner can use and what they pay.',
     quickFacts: [
-      { label: 'Community type', value: 'Gated, member-owned residential country club' },
-      { label: 'Golf', value: '36 holes: Sunrise by Tom Fazio and Sunset by Arthur Hills' },
-      { label: 'Membership', value: 'Mandatory with ownership. Each home carries a Golf, Sports or Social category' },
-      { label: 'Size', value: 'About 1,170 homes in 23 neighborhoods on roughly 2,300 acres' },
+      { label: 'Community type', value: 'Gated residential country club' },
+      { label: 'Golf', value: 'Two 18-hole courses: Sunrise by Tom Fazio and Sunset by Arthur Hills' },
+      { label: 'Membership', value: 'Comes with ownership. Each home carries a Golf, Sports or Social category' },
     ],
-    faqs: [
-      {
-        q: 'Is membership required at Mirasol?',
-        a: 'Yes. Membership comes with the home and is mandatory with ownership. Every Mirasol title owner pays the membership contribution, dues and assessments for the category that goes with their home.',
-      },
-      {
-        q: 'Does every Mirasol home come with Golf membership?',
-        a: 'No. Each home carries its own category: Golf, Sports or Social. Golf is the category buyers ask for most, and it has a waiting list, so confirm the category of the specific home with the club before you make an offer.',
-      },
-      {
-        q: 'What happens if I buy a home without the membership category I want?',
-        a: 'You cannot buy an upgrade at closing. You can join the club\'s waiting list to upgrade, but availability and timing are not guaranteed. If Golf matters to you, focus on homes that already carry it.',
-      },
-      {
-        q: 'Can I downgrade a Mirasol membership?',
-        a: 'A buyer purchasing a home with a higher membership category may choose to downgrade, subject to club rules. Confirm the current rules, and how a downgrade affects your fees, directly with the club.',
-      },
-      {
-        q: 'How does the Mirasol equity payment work?',
-        a: 'The contribution paid at closing, the Recreational Facilities Maintenance Contribution (RFMC), has been split into a non-refundable initiation portion and a defined equity portion. Under the 2023 schedule, non-tenured owners were eligible, under the club\'s bylaws, for a return of 80% of the equity portion when they sold. That is 80% of the equity portion, not 80% of the whole payment. Eligibility, timing and the current split must be confirmed with the club.',
-      },
-      {
-        q: 'What is separate from club dues?',
-        a: 'Village association and MMMA dues and assessments (billed through Lang Management), property taxes, any property-specific improvement-district charges, the club\'s one-time capital contribution, and club special assessments such as the monthly Facilities Enhancement Project assessment. Ask for all of them together when you compare homes.',
-      },
-      {
-        q: 'Are the new golf and pickleball facilities open?',
-        a: 'As of September 2026 we have not been able to confirm that either has opened. The City of Palm Beach Gardens\' latest report (May 2026) said construction was underway on the golf amenities building, with completion anticipated by fall 2026, and on the seven-court indoor pickleball building, anticipated by spring 2026. Ask us for the current status.',
-      },
-    ],
-    keyLinks: [
-      { label: 'Mirasol membership categories', url: 'https://mirasolcc.com/membership/', category: 'Mirasol Country Club' },
-      { label: 'Golf at Mirasol', url: 'https://mirasolcc.com/golf/', category: 'Mirasol Country Club' },
-      { label: 'Racquet sports', url: 'https://mirasolcc.com/racquet-sports/', category: 'Mirasol Country Club' },
-      { label: 'Health and wellness', url: 'https://mirasolcc.com/health-wellness/', category: 'Mirasol Country Club' },
-      { label: 'Sports Complex', url: 'https://mirasolcc.com/sports-complex/', category: 'Mirasol Country Club' },
-      { label: 'The community', url: 'https://mirasolcc.com/community/', category: 'Mirasol Country Club' },
-    ],
+    // Rendered by its own template (components/MirasolLanding).
+    dateModified: '2026-12-04',
+    metaTitle: 'Mirasol Homes for Sale | Street Map & Membership Guide',
+    metaDescription:
+      'Mirasol homes for sale in Palm Beach Gardens: a street-by-street map and guide, active and sold listings, and how club membership attaches to each home.',
     photos: [
       '/images/mirasol/mirasol-sign-lake-fountain.jpg',
       '/images/mirasol/mirasol-fountain-roundabout.jpg',
       '/images/mirasol/mirasol-sign-lake-storm.jpg',
-      '/images/mirasol/mirasol-001.jpg',
-      '/images/mirasol/mirasol-002.jpeg',
-      '/images/mirasol/mirasol-005.jpeg',
-      '/images/mirasol/mirasol-003.jpeg',
-      '/images/mirasol/mirasol-004.jpeg',
-      '/images/mirasol/mirasol-006.jpeg',
     ],
   },
   {
@@ -4402,42 +4351,38 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
     // The MLS carries it as the Avenir pod it sits in, not the marketing name.
+    // The page itself uses the wider alias list in lib/pantherNationalScope.
     ylopoLocation: 'Panther National At Avenir Pod',
-    description: 'An emerging ultra-luxury golf community with championship design, custom estate homesites, and resort-caliber amenities.',
+    // The page has its own template (components/PantherNationalLanding); facts
+    // and sources are in lib/pantherNational. This entry feeds the directory,
+    // the city page and the sitemap.
+    metaTitle: 'Panther National Homes & Homesites for Sale | DO Homes Group',
+    metaDescription:
+      'Panther National in Palm Beach Gardens: homes and homesites for sale, a county-record lot map, developer starting prices, club status and ownership costs.',
+    dateModified: '2026-12-04',
+    description: 'A private golf community inside Avenir with a Jack Nicklaus and Justin Thomas course, resale and developer homes, and custom homesites.',
     overview:
-      'Panther National is one of the most anticipated new luxury communities in Palm Beach County — a limited-release golf and residential development offering custom estate homesites surrounding a world-class championship golf experience. With bespoke architecture, curated amenities, and a private club lifestyle, it represents one of the most exclusive address opportunities currently available in South Florida.',
-    placeNotes: [
-      {
-        heading: 'Ownership & development',
-        body: 'Ohana Real Estate Investors acquired Panther National from Centaur U.S. Investment Holdings in July 2026 for $191.2 million — South Florida\'s largest golf course trade of the year. If you are considering a homesite or a residence here, ask about club membership terms and the build-out timeline under the new ownership before you commit; both are the kind of thing that can be revisited when a community changes hands mid-development.',
-      },
-    ],
+      'Panther National is a gated private golf community inside the Avenir development in Palm Beach Gardens. Buyers can choose a completed resale, a developer Estate Home or a custom homesite. The golf facilities are open; the main clubhouse is scheduled for December 2027.',
     quickFacts: [
-      { label: 'Homes', value: 'Custom estate homesites and residences' },
-      { label: 'Amenities', value: 'Championship golf, resort clubhouse, luxury lifestyle amenities' },
-    ],
-    priceRanges: [
-      { type: 'Estate Homesites', range: '$1M – $5M+' },
-      { type: 'Custom Estate Residences', range: '$3M – $12M+', propertyTypes: ['house'] },
+      { label: 'Homes', value: 'Resales, developer Estate Homes and custom homesites' },
+      { label: 'Golf', value: '18-hole championship course and nine-hole par-3 course' },
+      { label: 'Membership', value: 'Required; subject to approval and fees' },
     ],
     highlights: [
-      'Limited-release homesites surrounding a championship-caliber golf experience',
-      'Fully custom estate home designs with premium architectural standards',
-      'Resort clubhouse, dining, spa, and wellness amenities',
-      'A newer address in a western Palm Beach County growth corridor',
-      'Contact DO Homes Group for pre-market access and VIP homesite selection',
+      'Championship course co-designed by Jack Nicklaus and Justin Thomas',
+      'Lake, Preserve and Golf Estates settings',
+      'Club membership is required, and is subject to approval and fees',
     ],
     photos: [
-      '/public/Panther National/panther-national-01.png',
-      '/public/Panther National/panther-national-02.png',
-      '/public/Panther National/panther-national-03.png',
-      '/public/Panther National/panther-national-04.png',
-      '/public/Panther National/panther-national-05.png',
-      '/public/Panther National/panther-national-06.png',
+      '/images/panther-national/pool-and-covered-patio.jpg',
+      '/images/panther-national/living-room-sliding-doors.jpg',
+      '/images/panther-national/dining-room.jpg',
+      '/images/panther-national/kitchen-island.jpg',
+      '/images/panther-national/pool-spa-and-loungers.jpg',
+      '/images/panther-national/golf-course-bunker-and-lake.jpg',
     ],
-    // John's own photos, AI-edited (per John, 2026-09-29). See public/public/Panther National/SOURCES.md.
-    photoCredits: ['Photo by John Oliver, AI-retouched'],
-    photoNote: 'Photos on this page were edited with AI tools and are illustrative. Tour the community before relying on them.',
+    // Unretouched stills from John's own video. See public/images/panther-national/SOURCES.md.
+    photoCredits: ['Photo by John Oliver'],
   },
   {
     slug: 'prado',

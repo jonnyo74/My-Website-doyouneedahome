@@ -10,10 +10,14 @@ import {
   isValidName,
   isValidPageName,
   isValidPlacement,
+  isValidPropertyAddress,
   isValidOptionalPhone,
+  showingListingFor,
   splitName,
   type ContactRequestSubmission,
 } from '@/lib/contactRequestHelpers'
+import { enrichFubEvent } from '@/lib/leads/enrich'
+import { SITE_URL } from '@/lib/site'
 
 export async function POST(req: NextRequest) {
   let body: ContactRequestSubmission
@@ -34,12 +38,54 @@ export async function POST(req: NextRequest) {
   if (!isValidName(name) || !isValidEmail(email)) {
     return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })
   }
-  if (!isValidOptionalPhone(phone) || !isValidMessage(body.message)) {
+  if (!isValidOptionalPhone(phone) || !isValidMessage(body.message) || !isValidPropertyAddress(body.propertyAddress)) {
     return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })
   }
   if (!isValidPlacement(body.ctaPlacement) || !isValidPageName(body.pageName) || !isValidInquiryType(body.inquiryType)) {
     return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })
   }
+
+  const { firstName, lastName } = splitName(name!)
+  // A "Schedule a showing" link from one of our listing pages: send it as a
+  // Property Inquiry with the home attached, not a generic message.
+  const listing = showingListingFor(body)
+
+  const fubBody = enrichFubEvent(
+    {
+      source: 'doyouneedahome.com',
+      system: 'doyouneedahome.com',
+      type: listing ? 'Property Inquiry' : 'General Inquiry',
+      person: {
+        firstName,
+        lastName,
+        emails: [{ value: email!.trim() }],
+        phones: phone?.trim() ? [{ value: phone.trim(), type: 'mobile' }] : [],
+        tags: buildContactTags(body),
+      },
+      ...(listing
+        ? {
+            property: {
+              street: listing.address,
+              city: listing.city,
+              state: listing.state,
+              code: listing.zip,
+              ...(listing.mlsNumber ? { mlsNumber: listing.mlsNumber } : {}),
+              ...(listing.price ? { price: listing.price } : {}),
+              type: listing.propertyType,
+              url: `${SITE_URL}/listings/${listing.slug}`,
+            },
+          }
+        : {}),
+      // Consent time is stamped here, not taken from the client — a
+      // self-reported timestamp is worthless as an audit record.
+      message: buildContactNote({ ...body, consentCapturedAt: new Date().toISOString() }),
+    },
+    body,
+    {
+      intent: listing ? 'Buyer' : undefined,
+      community: body.ctaPlacement === 'community-inline' ? body.pageName : undefined,
+    },
+  )
 
   const apiKey = process.env.FUB_API_KEY
   if (!apiKey) {
@@ -50,31 +96,8 @@ export async function POST(req: NextRequest) {
       console.error('FUB_API_KEY is not set — contact request dropped')
       return NextResponse.json({ error: 'Server misconfiguration' }, { status: 500 })
     }
-    console.warn('[dev] FUB_API_KEY not set — skipping CRM submission. Contact request:', {
-      name,
-      email,
-      tags: buildContactTags(body),
-      note: buildContactNote(body),
-    })
+    console.warn('[dev] FUB_API_KEY not set — skipping CRM submission. Contact request:', JSON.stringify(fubBody, null, 2))
     return NextResponse.json({ ok: true })
-  }
-
-  const { firstName, lastName } = splitName(name!)
-
-  const fubBody = {
-    source: 'doyouneedahome.com',
-    system: 'doyouneedahome.com',
-    type: 'General Inquiry',
-    person: {
-      firstName,
-      lastName,
-      emails: [{ value: email!.trim() }],
-      phones: phone?.trim() ? [{ value: phone.trim(), type: 'mobile' }] : [],
-      tags: buildContactTags(body),
-    },
-    // Consent time is stamped here, not taken from the client — a
-    // self-reported timestamp is worthless as an audit record.
-    message: buildContactNote({ ...body, consentCapturedAt: new Date().toISOString() }),
   }
 
   let res: Response

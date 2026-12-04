@@ -798,7 +798,11 @@ export default function AdmiralsCoveLanding() {
             </p>
           </div>
           <div className="rounded-3xl bg-white p-6 shadow-card sm:p-8">
-            <ClubInquiry community={NAME} labels={{ 'listing-alerts': ADMIRALS_LEAD_CTA }} />
+            <ClubInquiry
+              community={NAME}
+              types={['membership-fees', 'membership-check', 'ownership-costs', 'boat-fit', 'private-showing', 'listing-alerts', 'club-options']}
+              labels={{ 'listing-alerts': ADMIRALS_LEAD_CTA }}
+            />
           </div>
         </div>
       </section>

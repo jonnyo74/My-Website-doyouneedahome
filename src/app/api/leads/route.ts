@@ -14,6 +14,7 @@ import {
   type LeadSubmission,
 } from '@/lib/leadHelpers'
 import { leadMagnets, magnetDownloadApiPath } from '@/lib/leadMagnets'
+import { enrichFubEvent } from '@/lib/leads/enrich'
 
 async function sendToFub(apiKey: string, body: unknown): Promise<boolean> {
   const res = await fetch('https://api.followupboss.com/v1/events', {
@@ -126,26 +127,31 @@ export async function POST(req: NextRequest) {
       email,
       magnetKey,
       interest: body.interest,
-      tags: buildLeadTags(body),
-      note: buildLeadNote(body),
+      event: enrichFubEvent(
+        { person: { tags: buildLeadTags(body) }, message: buildLeadNote(body) },
+        body,
+      ),
     })
     return NextResponse.json({ ok: true, downloadUrl })
   }
 
-  const ok = await sendToFub(apiKey, {
-    source: 'doyouneedahome.com',
-    system: 'doyouneedahome.com',
-    type: 'Registration',
-    person: {
-      firstName: firstName!.trim(),
-      emails: [{ value: email!.trim() }],
-      phones: phone?.trim() ? [{ value: phone.trim(), type: 'mobile' }] : [],
-      tags: buildLeadTags(body),
-    },
-    // Consent time is stamped here, not taken from the client — a
+  const ok = await sendToFub(apiKey, enrichFubEvent(
+    {
+      source: 'doyouneedahome.com',
+      system: 'doyouneedahome.com',
+      type: 'Registration',
+      person: {
+        firstName: firstName!.trim(),
+        emails: [{ value: email!.trim() }],
+        phones: phone?.trim() ? [{ value: phone.trim(), type: 'mobile' }] : [],
+        tags: buildLeadTags(body),
+      },
+      // Consent time is stamped here, not taken from the client — a
       // self-reported timestamp is worthless as an audit record.
       message: buildLeadNote({ ...body, consentCapturedAt: new Date().toISOString() }),
-  })
+    },
+    body,
+  ))
 
   if (!ok) {
     return NextResponse.json({ error: 'Lead submission failed' }, { status: 500 })
