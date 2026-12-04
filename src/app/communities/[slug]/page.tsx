@@ -33,6 +33,8 @@ import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
+import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
+import { LOXCLUB_SLUG } from '@/lib/loxahatcheeClubScope'
 import WhatsNew from '@/components/WhatsNew'
 import { SITE_URL } from '@/lib/site'
 
@@ -148,9 +150,9 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
-  if (slug === BALLENISLES_SLUG) {
-    // Club-community template. No approved BallenIsles photograph yet, so the
-    // share image is the parent city's, as previewImage() picks for any
+  if (slug === BALLENISLES_SLUG || slug === LOXCLUB_SLUG) {
+    // Club-community templates. No approved photograph of either club yet, so
+    // the share image is the parent city's, as previewImage() picks for any
     // community without one.
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -220,6 +222,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
+  if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []

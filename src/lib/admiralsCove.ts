@@ -461,7 +461,7 @@ export const COMPARE: { name: string; href: string; where: string; golf: string;
     golf: 'One Jack Nicklaus course',
     boating: 'None',
     homes: 'Houses on golf and lake lots',
-    note: 'A golf club with homes around it, without the marina, hotel or racquets program.',
+    note: 'A golf club with homes around it, without a marina or hotel.',
   },
   {
     name: 'Jupiter Yacht Club',
