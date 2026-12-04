@@ -28,6 +28,28 @@ export const REVIEWED = {
 
 export const COUNTY = county
 
+// ── Photography ──────────────────────────────────────────────────────────
+// Stock, because the club allows no photos on its tour. It is a different golf
+// course, so every use says so. See public/images/loxahatchee-club/SOURCES.md.
+
+export const PHOTOS = {
+  hero: {
+    src: '/images/loxahatchee-club/golf-course-oaks-stock.jpg',
+    width: 2400,
+    height: 1800,
+    alt: 'Stock photo of live oaks casting long shadows across a Florida golf course near sunset',
+    caption: 'Stock photo of a golf course in St. Lucie County, Florida, not The Loxahatchee Club.',
+    credit: 'Photo: Tom Schaeffer / Unsplash',
+    creditUrl: 'https://unsplash.com/photos/a-golf-course-with-a-green-and-trees-ejl5WTeFT4M',
+  },
+  og: {
+    url: '/images/loxahatchee-club/golf-course-oaks-stock-og.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Stock photo of a Florida golf course near sunset, not The Loxahatchee Club',
+  },
+}
+
 // ── Sources ──────────────────────────────────────────────────────────────
 
 const CLUB = 'https://www.theloxahatcheeclub.org'
