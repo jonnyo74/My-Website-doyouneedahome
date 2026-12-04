@@ -129,6 +129,10 @@ describe('Panther National page', () => {
     assert.match(landing, /<InquiryLink type="membership-ownership" \/>/)
   })
 
+  it('shows both agent quotes with their authors', () => {
+    assert.match(landing, /<ReviewedBy [^>]*quotes=\{getAgentQuotes\(PANTHER_SLUG\)\}/)
+  })
+
   it('agrees with the generated county data', () => {
     const lots = mapData.settings.reduce((n: number, s: { lots: number }) => n + s.lots, 0)
     assert.equal(mapData.homeLots, 191)
