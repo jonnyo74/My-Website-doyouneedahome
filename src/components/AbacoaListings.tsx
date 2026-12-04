@@ -12,6 +12,7 @@ import {
   type AbacoaScope,
   type ProbeOutcome,
 } from '@/lib/abacoaScopes'
+import type { ClubInquiryType } from '@/lib/clubInquiry'
 
 // Wraps the Ylopo results widget for an Abacoa route and decides what the
 // visitor sees. The widget div is rendered by the server (AbacoaScopeWidget)
@@ -129,6 +130,8 @@ export default function AbacoaListings({
   scope: scopeOverride,
   areaNote = 'Abacoa, Jupiter',
   submitLabel,
+  noun = 'homes',
+  inquiryType,
 }: {
   slug: string
   children: React.ReactNode
@@ -138,6 +141,10 @@ export default function AbacoaListings({
   areaNote?: string
   /** Replaces the alert form's "Send Message" button label. */
   submitLabel?: string
+  /** What the scope lists, in visitor-facing copy. */
+  noun?: string
+  /** Classifies the empty-state request in the CRM (see lib/clubInquiry). */
+  inquiryType?: ClubInquiryType
 }) {
   const scope = scopeOverride ?? getAbacoaScope(slug)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -266,7 +273,7 @@ export default function AbacoaListings({
       {view === 'empty' && (
         <div role="status" className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
           <h3 className="font-serif text-xl font-semibold text-slate-900">
-            No active homes for sale in {scope.name} right now
+            No active {noun} for sale in {scope.name} right now
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
             {comingSoon > 0
@@ -276,10 +283,12 @@ export default function AbacoaListings({
           </p>
           <AlertRequest
             scope={scope}
-            openLabel={`Request ${scope.name} listing alerts`}
+            openLabel={inquiryType ? `Request current ${scope.name} ${noun}` : `Request ${scope.name} listing alerts`}
             kind="alerts"
             areaNote={areaNote}
             submitLabel={submitLabel}
+            noun={noun}
+            inquiryType={inquiryType}
           />
         </div>
       )}
@@ -287,7 +296,7 @@ export default function AbacoaListings({
       {view === 'unavailable' && (
         <div role="status" className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
           <h3 className="font-serif text-xl font-semibold text-slate-900">
-            {scope.name} listings are temporarily unavailable
+            {scope.name} {noun === 'homes' ? 'listings' : `${noun} listings`} are temporarily unavailable
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
             We could not confirm the current {scope.name} listings, so we are not showing a count. This
@@ -317,10 +326,12 @@ export default function AbacoaListings({
           </button>
           <AlertRequest
             scope={scope}
-            openLabel={`Ask about ${scope.name} homes`}
+            openLabel={`Ask about ${scope.name} ${noun}`}
             kind="contact"
             areaNote={areaNote}
             submitLabel={submitLabel}
+            noun={noun}
+            inquiryType={inquiryType}
           />
         </div>
       )}
@@ -334,18 +345,22 @@ function AlertRequest({
   kind,
   areaNote,
   submitLabel,
+  noun,
+  inquiryType,
 }: {
   scope: AbacoaScope
   openLabel: string
   kind: 'alerts' | 'contact'
   areaNote: string
   submitLabel?: string
+  noun: string
+  inquiryType?: ClubInquiryType
 }) {
   const [open, setOpen] = useState(false)
   const message =
     kind === 'alerts'
-      ? `Please send me new listing alerts for ${scope.name} (${areaNote}): active homes for sale only, any price, any property type.`
-      : `I would like to hear about ${scope.name} (${areaNote}) homes for sale.`
+      ? `Please send me new listing alerts for ${scope.name} (${areaNote}): active ${noun} for sale only, any price, any property type.`
+      : `I would like to hear about ${scope.name} (${areaNote}) ${noun} for sale.`
 
   if (!open) {
     return (
@@ -369,6 +384,7 @@ function AlertRequest({
         ctaPlacement="community-inline"
         pageName={scope.name}
         idPrefix={`alert-${scope.slug}`}
+        inquiryType={inquiryType}
         initialMessage={message}
         submitLabel={submitLabel}
       />

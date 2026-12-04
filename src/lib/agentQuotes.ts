@@ -125,8 +125,8 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'panther-national': {
-    christineQuote: "Panther National is perfect for buyers who want early positioning in one of the most anticipated new luxury golf communities in Palm Beach County. Limited homesites, championship golf — I help buyers get access before the best options are spoken for.",
-    johnQuote: "Panther National is a rare opportunity for buyers who want a premier address at the beginning of its appreciation curve. Championship golf, bespoke architecture, resort amenities — I stay closely connected to this project for my clients.",
+    christineQuote: "Panther National gives you three different purchases: a finished home, a developer home or a lot to build on. I start by asking which one you want, then what has to be confirmed in writing for that property.",
+    johnQuote: "Before you pick a home or a homesite here, stand on it and check the view and the way to the club. Then get membership, association and district costs for that exact address.",
   },
 
   'sonoma-isles': {

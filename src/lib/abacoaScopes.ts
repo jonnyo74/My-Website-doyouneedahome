@@ -57,6 +57,12 @@ export interface AbacoaScope {
    * entered as "BALLENISLES POD 8B" or "BallenIsles - Coral Cay".
    */
   prefixes?: string[]
+  /**
+   * Provider property types, where a page lists homes and vacant lots
+   * separately ('house', 'land'). Left unset, the provider returns its default
+   * residential results, which do not include land.
+   */
+  propertyTypes?: string[]
   status: ScopeStatus
   /** What was checked, and what is still open. Surfaced in the validation matrix. */
   evidence: string[]
@@ -271,7 +277,7 @@ export const PROVIDER_PAGE_SIZE = 10
  * qualify.
  */
 export function scopeSearch(scope: AbacoaScope, limit: number = CARD_LIMIT): Record<string, unknown> {
-  return { locations: scope.locations, limit, sortBy: 'listdate' }
+  return { locations: scope.locations, limit, sortBy: 'listdate', ...(scope.propertyTypes && { propertyTypes: scope.propertyTypes }) }
 }
 
 function locationParams(locations: ScopeLocation[]): string {
@@ -286,7 +292,8 @@ function locationParams(locations: ScopeLocation[]): string {
 export function scopeFullSearchUrl(scope: AbacoaScope): string {
   return (
     `https://search.doyouneedahome.com/search?area=${encodeURIComponent(scope.area ?? 'Jupiter')}&hvl=3&s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1` +
-    locationParams(scope.locations)
+    locationParams(scope.locations) +
+    (scope.propertyTypes ?? []).map((t, i) => `&s[propertyTypes][${i}]=${t}`).join('')
   )
 }
 
