@@ -37,6 +37,60 @@ export const PHOTOS = {
   storm: { src: '/images/mirasol/mirasol-sign-lake-storm.jpg', alt: 'The Mirasol sign wall and lake fountain under dark storm clouds', caption: 'The Mirasol sign wall and lake fountain on a storm-cloud afternoon.' },
 }
 
+// Individual private homes. Captions stay subject-only: no street, village or sale status.
+export const GALLERY_NOTE =
+  'Photographs of individual homes in Mirasol, shown for a feel of the neighborhood. A photo here does not mean that home is for sale, and views, pools and finishes differ from home to home.'
+
+export const GALLERIES = [
+  {
+    id: 'water',
+    title: 'Pools and lake views',
+    photos: [
+      { src: '/images/mirasol/mirasol-pool-lake-loungers.jpg', alt: 'A curved backyard pool with two dark loungers, a black fence and a lake beyond', caption: 'A pool and two loungers facing the lake.' },
+      { src: '/images/mirasol/mirasol-pool-lake-palms.jpg', alt: 'A turquoise pool, two clumps of palms and a lake with a wooded far bank', caption: 'A pool framed by palms, with the lake behind the fence.' },
+      { src: '/images/mirasol/mirasol-pool-spa-palms.jpg', alt: 'A free-form pool with entry steps and a raised spa surrounded by dense palms', caption: 'A free-form pool and spa under mature palms.' },
+      { src: '/images/mirasol/mirasol-pool-garden.jpg', alt: 'A kidney-shaped pool and spa on brick pavers with palms and tropical planting', caption: 'A planted backyard around the pool.' },
+      { src: '/images/mirasol/mirasol-lake-lawn.jpg', alt: 'A shaded lawn sloping to a wide lake with tile-roofed homes on the far side', caption: 'Open lawn running down to the water.' },
+      { src: '/images/mirasol/mirasol-lake-patio.jpg', alt: 'Two loungers and agave plants beside a black fence looking along a long lake', caption: 'A patio looking down the length of a lake.' },
+    ],
+  },
+  {
+    id: 'golf',
+    title: 'Golf views and outdoor living',
+    photos: [
+      { src: '/images/mirasol/mirasol-screened-pool-golf.jpg', alt: 'A screened pool and tiled spa facing a pond, marsh grass and a fairway', caption: 'A screened pool and spa looking over water toward the golf course.' },
+      { src: '/images/mirasol/mirasol-screened-spa-fairway.jpg', alt: 'A spa inside a screen enclosure with a fairway, sand bunker and pond beyond', caption: 'The fairway and bunker seen from a screened spa.' },
+      { src: '/images/mirasol/mirasol-screened-patio-seating.jpg', alt: 'A glass patio table and teal cushioned chairs beside a screened pool facing water', caption: 'Seating beside a screened pool.' },
+      { src: '/images/mirasol/mirasol-backyard-putting-green.jpg', alt: 'A backyard artificial putting green and sand bunker edged by hedges and palms', caption: 'A private backyard putting green with a sand bunker.' },
+      { src: '/images/mirasol/mirasol-covered-lanai-dining.jpg', alt: 'A long wooden dining table on a covered lanai looking out to the pool and palms', caption: 'A covered lanai set for a long dinner.' },
+      { src: '/images/mirasol/mirasol-outdoor-kitchen.jpg', alt: 'A covered outdoor kitchen with stone counters, a built-in grill and a small refrigerator', caption: 'An outdoor kitchen with a built-in grill.' },
+    ],
+  },
+  {
+    id: 'inside',
+    title: 'Kitchens and living spaces',
+    photos: [
+      { src: '/images/mirasol/mirasol-kitchen-white-marble.jpg', alt: 'A white kitchen with lit glass-front cabinets, a stone island and stainless appliances', caption: 'A white kitchen with a stone island.' },
+      { src: '/images/mirasol/mirasol-living-room-lake.jpg', alt: 'A living room with a dark sectional, a long linear fireplace and windows to a lake', caption: 'A living room with a linear fireplace and a lake view.' },
+      { src: '/images/mirasol/mirasol-kitchen-island.jpg', alt: 'A white kitchen with a cooktop island, stone counters and an arched doorway', caption: 'A kitchen with a cooktop island and a wraparound counter.' },
+      { src: '/images/mirasol/mirasol-living-room-arched-windows.jpg', alt: 'A formal living room with two white sofas, a white grand piano and three tall arched windows', caption: 'Tall arched windows in a formal living room.' },
+      { src: '/images/mirasol/mirasol-family-room-golf.jpg', alt: 'A family room with tan sofas and sliding doors to a screened pool, pond and golf view', caption: 'A family room opening to the screened pool.' },
+      { src: '/images/mirasol/mirasol-bath-soaking-tub.jpg', alt: 'A white freestanding tub in a marble-tiled bathroom with a glass block window', caption: 'A soaking tub beside a glass block window.' },
+    ],
+  },
+  {
+    id: 'street',
+    title: 'From the street',
+    photos: [
+      { src: '/images/mirasol/mirasol-exterior-two-story.jpg', alt: 'A large two-story cream Mediterranean home with a circular paver drive and royal palms', caption: 'A two-story Mediterranean home with a circular drive.' },
+      { src: '/images/mirasol/mirasol-exterior-courtyard-tower.jpg', alt: 'A yellow Mediterranean home with a columned tower entry and a brick paver drive', caption: 'A single-story home with a tower entry and paver motor court.' },
+      { src: '/images/mirasol/mirasol-exterior-palm-garden.jpg', alt: 'A front garden of large palms and colorful bromeliads before an arched front door', caption: 'Layered palms in front of an arched entry.' },
+      { src: '/images/mirasol/mirasol-exterior-paver-drive.jpg', alt: 'A curved paver driveway leading to a tile-roofed garage behind hedges and palms', caption: 'A long curved paver drive and clipped hedges.' },
+    ],
+  },
+]
+
+
 // ── Street guide ─────────────────────────────────────────────────────────
 
 export interface StreetCopy {

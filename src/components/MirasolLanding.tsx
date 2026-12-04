@@ -46,6 +46,8 @@ import {
   MEMBERSHIP_TABLE,
   MONEY,
   NOT_VERIFIED,
+  GALLERIES,
+  GALLERY_NOTE,
   PHOTOS,
   PRESERVE_ACRES,
   PRIORITIES,
@@ -86,6 +88,7 @@ const JUMP: [string, string][] = [
   ['#listings', 'Homes for Sale'],
   ['#street-map', 'Street Map'],
   ['#street-guide', 'Street Guide'],
+  ['#photos', 'Photos'],
   ['#membership', 'Membership and Costs'],
   ['#sales', 'Sales and Street Watch'],
   ['#faqs', 'FAQs'],
@@ -433,6 +436,36 @@ export default function MirasolLanding() {
               <figcaption className="mt-2 text-xs leading-5 text-slate-500">{PHOTOS.roundabout.caption} Photo: John Oliver.</figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      {/* Photo galleries: a swipeable row on phones, a grid on wider screens. */}
+      <section id="photos" className={`scroll-mt-24 border-b border-slate-200 ${section}`} aria-labelledby="mi-photos">
+        <div className={wrap}>
+          <p className={eyebrow}>Photos by John Oliver</p>
+          <h2 id="mi-photos" className={h2}>A look at Mirasol homes</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{GALLERY_NOTE}</p>
+          {GALLERIES.map((g) => (
+            <div key={g.id} className="mt-10">
+              <h3 className={h3}>{g.title}</h3>
+              <ul
+                tabIndex={0}
+                aria-label={`${g.title} photos`}
+                className={`mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 ${g.photos.length === 4 ? '' : 'lg:grid-cols-3'}`}
+              >
+                {g.photos.map((p) => (
+                  <li key={p.src} className="w-[85%] shrink-0 snap-start sm:w-auto">
+                    <figure>
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                        <Image src={p.src} alt={p.alt} fill sizes={g.photos.length === 4 ? '(min-width: 1280px) 40rem, (min-width: 640px) 50vw, 85vw' : '(min-width: 1280px) 27rem, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw'} className="object-cover" />
+                      </div>
+                      <figcaption className="mt-2 text-xs leading-5 text-slate-500">{p.caption}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
