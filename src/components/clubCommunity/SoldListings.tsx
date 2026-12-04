@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { inScope, type AbacoaScope, type ProviderListing } from '@/lib/abacoaScopes'
 import InquiryLink from './InquiryLink'
 
 // Recently sold homes for a community, drawn by us instead of by the Ylopo
@@ -82,6 +83,8 @@ export default function SoldListings({
   count = 6,
   community,
   fullSearchUrl,
+  scope,
+  emptyAction,
   notes = {},
   noun = 'sales',
   askAboutStreet = false,
@@ -91,6 +94,10 @@ export default function SoldListings({
   count?: number
   community: string
   fullSearchUrl: string
+  /** When given, rows outside this scope are dropped before anything is shown. A module-level constant. */
+  scope?: AbacoaScope
+  /** Shown under the empty or failed message, e.g. a link to the page's form. */
+  emptyAction?: React.ReactNode
   /** A caution printed on one card, keyed by MLS number: where the county record and the MLS entry differ. */
   notes?: Record<string, string>
   /** What the search returns, for the empty message. */
@@ -108,7 +115,7 @@ export default function SoldListings({
       if (!rows) return setView({ state: 'failed' })
       const seen = new Set<string>()
       const unique = rows
-        .filter((r) => r.soldDate)
+        .filter((r) => r.soldDate && (!scope || inScope(r as unknown as ProviderListing, scope)))
         .sort((a, b) => (b.soldDate ?? '').localeCompare(a.soldDate ?? ''))
         .filter((r) => {
           const k = homeKey(r)
@@ -121,7 +128,7 @@ export default function SoldListings({
     return () => {
       live = false
     }
-  }, [searchKey, count])
+  }, [searchKey, count, scope])
 
   if (view.state === 'loading') {
     return (
@@ -135,14 +142,17 @@ export default function SoldListings({
 
   if (view.state === 'failed' || view.rows.length === 0) {
     return (
-      <p className="rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-7 text-slate-600">
-        {view.state === 'failed'
-          ? 'The sales feed did not load just now.'
-          : `No recent ${noun} in ${community} came back from the feed.`}{' '}
-        <a href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:underline">
-          See every sale in the full search →
-        </a>
-      </p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-7 text-slate-600">
+        <p>
+          {view.state === 'failed'
+            ? 'The sales feed did not load just now.'
+            : `No recent ${noun} in ${community} came back from the feed.`}{' '}
+          <a href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:underline">
+            See every sale in the full search →
+          </a>
+        </p>
+        {emptyAction}
+      </div>
     )
   }
 

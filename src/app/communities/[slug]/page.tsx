@@ -37,6 +37,8 @@ import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
 import { PHOTOS as PANTHER_PHOTOS } from '@/lib/pantherNational'
 import MirasolLanding from '@/components/MirasolLanding'
 import { MIRASOL_SLUG } from '@/lib/mirasolScope'
+import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
+import { LOXCLUB_SLUG } from '@/lib/loxahatcheeClubScope'
 import WhatsNew from '@/components/WhatsNew'
 import { SITE_URL } from '@/lib/site'
 
@@ -159,9 +161,9 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
-  if (slug === BALLENISLES_SLUG) {
-    // Club-community template. No approved BallenIsles photograph yet, so the
-    // share image is the parent city's, as previewImage() picks for any
+  if (slug === BALLENISLES_SLUG || slug === LOXCLUB_SLUG) {
+    // Club-community templates. No approved photograph of either club yet, so
+    // the share image is the parent city's, as previewImage() picks for any
     // community without one.
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -246,6 +248,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
+  if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []
