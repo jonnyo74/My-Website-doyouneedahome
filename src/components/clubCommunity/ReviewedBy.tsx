@@ -1,13 +1,23 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { agents } from '@/lib/agents'
+import { HUB_PATH } from '@/lib/countryClubs'
 
 /**
  * Who stands behind a community guide. Names, designations and license
  * numbers come from lib/agents, the same record the team page uses. It makes
  * no claim about club membership or past sales in the community.
  */
-export default function ReviewedBy({ community, reviewed }: { community: string; reviewed: string }) {
+export default function ReviewedBy({
+  community,
+  reviewed,
+  /** Off on the comparison page itself. */
+  compareLink = true,
+}: {
+  community: string
+  reviewed: string
+  compareLink?: boolean
+}) {
   return (
     <div>
       <p className="max-w-3xl leading-8 text-slate-600">
@@ -16,6 +26,13 @@ export default function ReviewedBy({ community, reviewed }: { community: string;
         seller’s agents across northern Palm Beach County. We are not affiliated with the club or the
         associations, and nothing here speaks for them. Last reviewed {reviewed}.
       </p>
+      {compareLink && (
+        <p className="mt-4 text-sm">
+          <Link href={HUB_PATH} className="font-semibold text-gold-600 underline-offset-4 hover:underline">
+            Weighing other clubs? Compare Palm Beach County country club communities →
+          </Link>
+        </p>
+      )}
       <ul className="mt-8 grid gap-5 md:grid-cols-2">
         {agents.map((a) => (
           <li key={a.slug} className="flex items-center gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-card">

@@ -23,12 +23,15 @@ export default function ClubInquiry({
   labels = {},
   /** Topics that ask for a street or property address. An InquiryLink with an address fills it in. */
   addressTypes = NO_TYPES,
+  messagePrefix,
 }: {
   community: string
   defaultType?: ClubInquiryType
   types?: ClubInquiryType[]
   labels?: Partial<Record<ClubInquiryType, string>>
   addressTypes?: ClubInquiryType[]
+  /** Passed to the form: a first line for the message, such as the clubs being compared. */
+  messagePrefix?: string
 }) {
   const [type, setType] = useState<ClubInquiryType>(defaultType)
   const [address, setAddress] = useState('')
@@ -76,6 +79,7 @@ export default function ClubInquiry({
         }
         submitLabel={label(type)}
         messagePlaceholder={CLUB_INQUIRY_TYPES[type].placeholder}
+        messagePrefix={messagePrefix}
       />
     </div>
   )

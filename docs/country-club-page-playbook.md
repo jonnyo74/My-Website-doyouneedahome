@@ -123,3 +123,18 @@ instead: the Ylopo results widget with `soldOnly: true` in its `data-search`,
 and a link to the search site with `s[soldOnly]=true&s[orderBy]=soldDate,desc`.
 Both were tested against the live feed; see `soldSearch()` in
 `src/lib/admiralsCoveScope.ts`. Do not add sale counts or medians to page copy.
+
+## The comparison page
+
+`/palm-beach-county-country-clubs` compares the club communities that have a page.
+Facts, sources and the membership grouping are in `src/lib/countryClubs.ts`; the
+page is `components/CountryClubHub.tsx`.
+
+- When a club page is re-reviewed, update that club's record here too, and move
+  `REVIEWED` only when sources were actually re-read.
+- A club goes in `required` or `optional` only when a source says so. Otherwise it
+  stays in `ask`.
+- Adding a club: give it a community page first, then add one record.
+- Leads arrive tagged `Community: Palm Beach County Country Clubs` and
+  `Club Comparison Request` (or the topic chosen). The ticked clubs are the first
+  line of the message.

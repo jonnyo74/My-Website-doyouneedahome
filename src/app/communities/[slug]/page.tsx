@@ -36,6 +36,7 @@ import MirasolLanding from '@/components/MirasolLanding'
 import { MIRASOL_SLUG } from '@/lib/mirasolScope'
 import WhatsNew from '@/components/WhatsNew'
 import { SITE_URL } from '@/lib/site'
+import { HUB_PATH, isHubClub } from '@/lib/countryClubs'
 
 const SEARCH_URL = 'https://search.doyouneedahome.com'
 
@@ -623,6 +624,13 @@ export default async function CommunityPage({ params }: Props) {
                   About {community.name}
                 </h2>
                 <p className="mt-4 leading-8 text-slate-600">{community.overview}</p>
+                {(isHubClub(community.slug) || community.slug === 'jupiter' || community.slug === 'palm-beach-gardens') && (
+                  <p className="mt-4">
+                    <Link href={HUB_PATH} className="font-semibold text-gold-600 underline-offset-4 hover:underline">
+                      Compare Palm Beach County country club communities →
+                    </Link>
+                  </p>
+                )}
               </div>
 
               {/* Place explainer — only for communities whose county, boundaries
