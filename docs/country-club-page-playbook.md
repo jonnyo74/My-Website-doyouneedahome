@@ -89,7 +89,7 @@ production test is ever needed, John should send it and delete the contact after
 6. Copy the test file. Keep the "no dollar figures in copy" test.
 
 Candidates, in rough order of fit: Jonathan's Landing (golf + marina), Frenchman's
-Creek (no page yet), Mirasol (already a guide; move its fee table into
+Creek (built 2026-12-04: lib/frenchmansCreek, `node scripts/build-frenchmans-creek-data.mjs`), Mirasol (already a guide; move its fee table into
 `clubFees.ts`), The Bear's Club, The Loxahatchee Club, Trump National Jupiter,
 BallenIsles, Ibis, Old Palm (no page yet).
 

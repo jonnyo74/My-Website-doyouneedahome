@@ -32,6 +32,8 @@ import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
+import FrenchmansCreekLanding from '@/components/FrenchmansCreekLanding'
+import { FRENCHMANS_CREEK_SLUG } from '@/lib/frenchmansCreekScope'
 import PantherNationalLanding from '@/components/PantherNationalLanding'
 import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
 import { PHOTOS as PANTHER_PHOTOS } from '@/lib/pantherNational'
@@ -159,8 +161,8 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
-  if (slug === BALLENISLES_SLUG) {
-    // Club-community template. No approved BallenIsles photograph yet, so the
+  if (slug === BALLENISLES_SLUG || slug === FRENCHMANS_CREEK_SLUG) {
+    // Club-community template. No approved community photograph yet, so the
     // share image is the parent city's, as previewImage() picks for any
     // community without one.
     const title = community.metaTitle!
@@ -244,6 +246,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
+  if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
 
