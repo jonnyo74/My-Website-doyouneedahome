@@ -1,0 +1,1080 @@
+{
+ "retrieved": "2026-12-04",
+ "active": [
+  {
+   "mlsNumber": "B26106651",
+   "address": {
+    "fullStreetAddress": "2211 Marseilles Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK PAR C-1-B"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26102847",
+   "address": {
+    "fullStreetAddress": "13348 Verdun Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK PAR F-1"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26083286",
+   "address": {
+    "fullStreetAddress": "2025 La Porte Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK PAR C-2"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26076191",
+   "address": {
+    "fullStreetAddress": "13771 Le Bateau Isle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK PAR B"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26075022",
+   "address": {
+    "fullStreetAddress": "13101 Monet Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11166446",
+   "address": {
+    "fullStreetAddress": "3146 N Miro N Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26026836",
+   "address": {
+    "fullStreetAddress": "3667 Toulouse Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK PAR E-5"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26029130",
+   "address": {
+    "fullStreetAddress": "3566 Loire Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26019572",
+   "address": {
+    "fullStreetAddress": "2927 Rhone Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11135823",
+   "address": {
+    "fullStreetAddress": "13614 Rhone Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11135826",
+   "address": {
+    "fullStreetAddress": "2787 Calais Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  }
+ ],
+ "sold": [
+  {
+   "mlsNumber": "R11164112",
+   "address": {
+    "fullStreetAddress": "13765 Le Havre Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26087293",
+   "address": {
+    "fullStreetAddress": "13441 Provence Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11137635",
+   "address": {
+    "fullStreetAddress": "13315 Provence Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11147727",
+   "address": {
+    "fullStreetAddress": "13060 Monet Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK PAR E-2"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26062398",
+   "address": {
+    "fullStreetAddress": "13392 Provence Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11122600",
+   "address": {
+    "fullStreetAddress": "13840 Le Mans Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK BEACH AND COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Frenchmans Creek"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11127609",
+   "address": {
+    "fullStreetAddress": "13773 Le Havre Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11138141",
+   "address": {
+    "fullStreetAddress": "2499 Marseilles Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11110149",
+   "address": {
+    "fullStreetAddress": "3181 Miro N Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11129534",
+   "address": {
+    "fullStreetAddress": "3200 Burgundy N Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11145407",
+   "address": {
+    "fullStreetAddress": "13315 Deauville Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS CREEK PAR F-2"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11108863",
+   "address": {
+    "fullStreetAddress": "13795 Le Bateau Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS CREEK",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Frenchmans Creek"
+    ]
+   }
+  }
+ ],
+ "nearby": [
+  {
+   "mlsNumber": "B26069781",
+   "address": {
+    "fullStreetAddress": "636 Hermitage Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD F"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26084181",
+   "address": {
+    "fullStreetAddress": "2700 Donald Ross Road 503",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "AZURE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AZURE CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11164946",
+   "address": {
+    "fullStreetAddress": "432 Savoie Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Frenchmans Reserve"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26065291",
+   "address": {
+    "fullStreetAddress": "712 Sandy Point Lane",
+    "city": "North Palm Beach",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "PROSPERITY HARBOR NORTH",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PROSPERITY HARBOR NORTH"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26097724",
+   "address": {
+    "fullStreetAddress": "631 Hermitage Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD F"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26097745",
+   "address": {
+    "fullStreetAddress": "484 Savoie Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD D"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26097284",
+   "address": {
+    "fullStreetAddress": "737 Cote Azur Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD G"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26086440",
+   "address": {
+    "fullStreetAddress": "2700 Donald Ross Road 303",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "AZURE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Azure"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26097723",
+   "address": {
+    "fullStreetAddress": "111 Abondance Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26097519",
+   "address": {
+    "fullStreetAddress": "236 Montant Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD B"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26083954",
+   "address": {
+    "fullStreetAddress": "12886 La Rochelle Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMENS LANDING 3"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26076736",
+   "address": {
+    "fullStreetAddress": "12870 La Rochelle Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMENS LANDING PLAT 3",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMENS LANDING"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26105436",
+   "address": {
+    "fullStreetAddress": "2606 Monaco Terrace",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMENS LANDING 2"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26078079",
+   "address": {
+    "fullStreetAddress": "12871 La Rochelle Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMENS LANDING",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMENS LANDING PLAT 3"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "A11953371",
+   "address": {
+    "fullStreetAddress": "307 Charroux Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE POD C"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26004688",
+   "address": {
+    "fullStreetAddress": "742 Cable Beach Lane",
+    "city": "North Palm Beach",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PROSPERITY HARBOR NORTH"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26099559",
+   "address": {
+    "fullStreetAddress": "13815 Baycliff Drive",
+    "city": "North Palm Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS HARBOR",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PARCEL 32 PUD"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11156415",
+   "address": {
+    "fullStreetAddress": "13519 Treasure Cove Circle",
+    "city": "North Palm Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS HARBOUR",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "CARRIAGE HOMES AT FRENCHMANS HARBOR CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "A11981702",
+   "address": {
+    "fullStreetAddress": "13629 Treasure Cove Circle 13629",
+    "city": "North Palm Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS HARBOR",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Frenchmans Harbor"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11169284",
+   "address": {
+    "fullStreetAddress": "13629 Treasure Cove Circle",
+    "city": "North Palm Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS HARBOR",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "CARRIAGE HOMES AT FRENCHMANS HARBOR CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26051636",
+   "address": {
+    "fullStreetAddress": "1117 Marine E Way K4l",
+    "city": "North Palm Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": "OLD PORT COVE, HARBOR VILLAGE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PORT COVE HARBOR VILLAGE CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26102723",
+   "address": {
+    "fullStreetAddress": "1723 W Hemingway Drive",
+    "city": "Juno Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PRESERVE AT JUNO BEACH"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26019878",
+   "address": {
+    "fullStreetAddress": "1045 Harbor Villas Drive 5",
+    "city": "North Palm Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": "HARBOR VILLAS",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "HARBOR VILLAS PALM BEACH CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26059354",
+   "address": {
+    "fullStreetAddress": "1149 Marine E Way G3l",
+    "city": "North Palm Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": "OLD PORT COVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PORT COVE HARBOR VILLAGE CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26092246",
+   "address": {
+    "fullStreetAddress": "1132 Marine W Way E3l",
+    "city": "North Palm Beach",
+    "postalCode": "33408"
+   },
+   "addressStandard": {
+    "communityName": "OLD PORT COVE HARBOR VILLAGE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PORT COVE HARBOR VILLAGE CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11050784",
+   "address": {
+    "fullStreetAddress": "14638 Watermark Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "HARBOR PLACE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11002381",
+   "address": {
+    "fullStreetAddress": "634 Hermitage Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11122393",
+   "address": {
+    "fullStreetAddress": "320 Charroux Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE POD C"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11052872",
+   "address": {
+    "fullStreetAddress": "2720 Donald Ross Road 505",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "AZURE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AZURE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11025795",
+   "address": {
+    "fullStreetAddress": "427 Savoie Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD D"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11001029",
+   "address": {
+    "fullStreetAddress": "531 Les Jardin Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD E"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10953329",
+   "address": {
+    "fullStreetAddress": "2370 Palm Harbor Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PALM HARBOR"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10927619",
+   "address": {
+    "fullStreetAddress": "131 Abondance Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "FRENCHMANS RESERVE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11165659",
+   "address": {
+    "fullStreetAddress": "",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD E"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11058051",
+   "address": {
+    "fullStreetAddress": "2700 Donald Ross Road 501",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AZURE CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11081385",
+   "address": {
+    "fullStreetAddress": "736 Sandy Point Lane",
+    "city": "North Palm Beach",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "PROSPERITY HARBOR",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PROSPERITY HARBOR NORTH"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "A11992879",
+   "address": {
+    "fullStreetAddress": "114 Abondance Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "FRENCHMANS RESERVE PCD A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R10922024",
+   "address": {
+    "fullStreetAddress": "2720 Donald Ross Road 412",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "AZURE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Azure Condo"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11057845",
+   "address": {
+    "fullStreetAddress": "714 Sandy Point Lane",
+    "city": "North Palm Beach",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": "PROSPERITY HARBOR",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Prosperity Harbor"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11060179",
+   "address": {
+    "fullStreetAddress": "2700 Donald Ross Road 207",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33410"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AZURE"
+    ]
+   }
+  }
+ ]
+}

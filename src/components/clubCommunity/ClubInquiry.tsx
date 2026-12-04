@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
 import { CLUB_INQUIRY_TYPES, isClubInquiryType, type ClubInquiryType } from '@/lib/clubInquiry'
 
-// Street sales is an owner's question; a page has to ask for it by name.
-const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => t !== 'street-sales')
+// Street sales is an owner's question, and the per-home cost check belongs to
+// pages built around it; a page has to ask for either by name.
+const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => t !== 'street-sales' && t !== 'home-costs')
 const NO_TYPES: ClubInquiryType[] = []
 
 /**

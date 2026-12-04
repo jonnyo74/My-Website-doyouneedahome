@@ -422,7 +422,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -3563,6 +3563,24 @@ export const neighborhoods: CommunityItem[] = [
     metaTitle: 'BallenIsles Homes for Sale, Palm Beach Gardens | Membership Guide',
     metaDescription:
       'BallenIsles homes for sale in Palm Beach Gardens: how the mandatory club membership works, the four categories, 33 neighborhoods compared and the full cost of owning.',
+  },
+  {
+    slug: 'frenchmans-creek',
+    name: 'Frenchman’s Creek',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A gated golf and beach club community in Palm Beach Gardens with two golf courses, a new clubhouse, a private Beach Club in Juno Beach and mandatory equity membership.',
+    overview:
+      'Frenchman’s Creek Beach & Country Club is a gated community in Palm Beach Gardens with North and South golf courses, a main clubhouse completed in February 2026 and a separate private Beach Club on the ocean in Juno Beach. Homes include townhomes, villas, patio homes and custom estates, some on navigable water. Club membership is mandatory for residents.',
+    quickFacts: [
+      { label: 'Homes', value: 'Townhomes, villas, patio homes and custom estates' },
+      { label: 'Club', value: 'Mandatory equity membership; two golf courses, new clubhouse, private Juno Beach Club' },
+    ],
+    // Rendered by its own template (components/FrenchmansCreekLanding).
+    dateModified: '2026-12-04',
+    metaTitle: 'Frenchman’s Creek Homes for Sale, Palm Beach Gardens | Club Guide',
+    metaDescription:
+      'Frenchman’s Creek homes for sale in Palm Beach Gardens: live listings and sales, the Juno Beach Club, two golf courses, a county-record map, docks and membership.',
   },
   {
     slug: 'avenir',

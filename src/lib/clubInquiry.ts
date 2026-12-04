@@ -66,6 +66,12 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Membership Ownership Cost Request',
     placeholder: 'The address or lot you are weighing, and how you would use the club.',
   },
+  'home-costs': {
+    label: 'Check Costs for a Specific Home',
+    crmLabel: 'Costs for a Specific Home',
+    tag: 'Home Cost Check Request',
+    placeholder: 'The address or listing link, and how you would use the club.',
+  },
   'private-tour': {
     label: 'Arrange a Private Tour',
     crmLabel: 'Private Tour',
