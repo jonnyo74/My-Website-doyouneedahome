@@ -70,6 +70,11 @@ describe('BallenIsles copy rules', () => {
     guide.NEIGHBORHOODS, guide.HOME_TYPES, guide.COSTS, guide.BEFORE_OFFER, guide.COMPARE, guide.FAQS, guide.NOT_VERIFIED,
   ])
 
+  it('says the stock photo is not the club, wherever it is used', () => {
+    assert.match(guide.PHOTOS.hero.caption, /^Stock photo .*not BallenIsles\.$/)
+    assert.match(guide.PHOTOS.og.alt, /^Stock photo .*not BallenIsles$/)
+  })
+
   it('keeps dollar figures out of the copy, and publishes no fee record', () => {
     assert.equal(/\$\s?\d/.test(copy), false, 'a dollar figure is hard-coded in the copy')
     assert.deepEqual(publishableFees('ballen-isles'), [])

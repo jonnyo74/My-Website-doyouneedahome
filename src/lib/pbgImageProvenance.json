@@ -641,14 +641,13 @@
       "path": "/images/palm-beach-gardens/pbg-001.jpg",
       "width": 2048,
       "height": 1536,
-      "locality": "Unverified",
-      "landmark": null,
+      "locality": "Palm Beach Gardens",
+      "landmark": "PGA National resort pool",
       "source": "John Oliver library frame; provenance audited 2026-10-03 (public/images/palm-beach-gardens/SOURCES.md)",
-      "verification": null,
-      "rejectReason": "Which resort is not established; John to name it",
-      "license": "Owner-created, but location is not Palm Beach Gardens or not established, so it may not render on a Palm Beach Gardens article",
+      "verification": "John Oliver identified it on 2026-12-04 as the pool at PGA National, which agrees with the content (a resort pool deck with a lake behind).",
+      "license": "Owner-created",
       "shows": "A resort pool deck from a balcony; EXIF 2022-06-02, iPhone 12 Pro, no GPS",
-      "note": "Considered for article 10 (a resort pool deck). Not used: nothing records which resort it is. If John confirms it is PGA National Resort, add the verification here first."
+      "note": "Also saved as /images/pga-national/pga-national-resort-pool.jpg."
     },
     {
       "path": "/images/palm-beach-gardens/pbg-002.jpg",
