@@ -80,6 +80,11 @@ describe('Frenchman’s Creek copy rules', () => {
     assert.deepEqual(guide.COMPARE.map((c) => c.href), ['/communities/admirals-cove', '/communities/ballen-isles', '/communities/mirasol', '/communities/old-palm'])
   })
 
+  it('says the stock photo is not the club, wherever it is used', () => {
+    assert.match(guide.PHOTOS.hero.caption, /^Stock photo .*not Frenchman’s Creek\.$/)
+    assert.match(guide.PHOTOS.og.alt, /^Stock photo .*not Frenchman’s Creek$/)
+  })
+
   it('ships both maps', () => {
     for (const f of ['frenchmans-creek-map.svg', 'frenchmans-creek-beach-inset.svg']) {
       assert.ok(existsSync(new URL(`../../public/images/frenchmans-creek/${f}`, import.meta.url)), f)
