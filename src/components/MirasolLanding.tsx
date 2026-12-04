@@ -29,6 +29,7 @@ import {
 import MapDetail from '@/components/mirasol/MapDetail'
 import MirasolListings from '@/components/mirasol/MirasolListings'
 import MirasolMapLazy from '@/components/mirasol/MirasolMapLazy'
+import MirasolCompactContact from '@/components/mirasol/MirasolCompactContact'
 import StreetDirectory, { type DirectoryEntry } from '@/components/mirasol/StreetDirectory'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
 import { scopeSearch } from '@/lib/abacoaScopes'
@@ -56,6 +57,7 @@ import {
   REVIEWED,
   SOURCES,
   STREETS,
+  VIEW_CTA,
   URLS,
   lotText,
   milesText,
@@ -243,6 +245,7 @@ export default function MirasolLanding() {
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqSchema)} />
 
       <DeferredContactCta untilPast="mi-jump-links" />
+      <MirasolCompactContact />
 
       {/* Hero. The photograph sits beside the text, whole, so neither the sign nor the fountain is cropped away on a phone. */}
       <section id="mi-hero" className="bg-navy-950">
@@ -449,6 +452,8 @@ export default function MirasolLanding() {
             <div key={g.id} className="mt-10">
               <h3 className={h3}>{g.title}</h3>
               <ul
+                // Focusable so keyboard users can scroll the phone-width photo row.
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
                 tabIndex={0}
                 aria-label={`${g.title} photos`}
                 className={`mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 ${g.photos.length === 4 ? '' : 'lg:grid-cols-3'}`}
@@ -466,6 +471,9 @@ export default function MirasolLanding() {
               </ul>
             </div>
           ))}
+          <div className="mt-10">
+            <InquiryLink type="listing-alerts" askAboutPhotos className={btnPrimary}>{VIEW_CTA.button}</InquiryLink>
+          </div>
         </div>
       </section>
 
@@ -724,6 +732,7 @@ export default function MirasolLanding() {
               community={NAME}
               types={FORM_TYPES}
               addressTypes={ADDRESS_TYPES}
+              photoAsk={VIEW_CTA}
               labels={{ 'membership-check': CHECK_LABEL, 'private-showing': SHOWING_LABEL, 'listing-alerts': 'Receive New Mirasol Listings' }}
             />
           </div>
