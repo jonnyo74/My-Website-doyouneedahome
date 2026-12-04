@@ -50,6 +50,8 @@ export interface ContactFormProps {
   messageSuggestions?: string[]
   /** Pre-fills the message box, e.g. with the exact area a listing alert is for. */
   initialMessage?: string
+  /** Sent as the first line of the message, e.g. choices made in controls above the form. */
+  messagePrefix?: string
   /** Replaces the "Send Message" button label. */
   submitLabel?: string
   /** What the visitor is asking for, on a club-community page. Sent as a key; the server maps it to CRM tags. */
@@ -73,6 +75,7 @@ export default function ContactForm({
   initialMessage,
   messageLabel = 'How can we help?',
   messageSuggestions,
+  messagePrefix,
   submitLabel = 'Send Message',
   inquiryType,
   addressField,
@@ -141,7 +144,7 @@ export default function ContactForm({
           name: values.name.trim(),
           email: values.email.trim(),
           phone: values.phone.trim(),
-          message: values.message.trim(),
+          message: [messagePrefix, values.message.trim()].filter(Boolean).join('\n'),
           honeypot: values.honeypot,
           ctaPlacement,
           pageName,
@@ -355,7 +358,7 @@ export default function ContactForm({
           id={id('message')}
           name="message"
           rows={3}
-          maxLength={2000}
+          maxLength={2000 - (messagePrefix ? messagePrefix.length + 1 : 0)}
           value={values.message}
           onFocus={handleFocus}
           onChange={(e) => update('message', e.target.value)}

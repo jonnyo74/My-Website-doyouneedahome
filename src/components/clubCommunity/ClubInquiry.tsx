@@ -26,6 +26,7 @@ export default function ClubInquiry({
   addressTypes = NO_TYPES,
   /** How the message box asks about a photo, after an InquiryLink with `askAboutPhotos`. */
   photoAsk,
+  messagePrefix,
 }: {
   community: string
   defaultType?: ClubInquiryType
@@ -33,6 +34,8 @@ export default function ClubInquiry({
   labels?: Partial<Record<ClubInquiryType, string>>
   addressTypes?: ClubInquiryType[]
   photoAsk?: { label: string; placeholder: string; suggestions: string[] }
+  /** Passed to the form: a first line for the message, such as the clubs being compared. */
+  messagePrefix?: string
 }) {
   const [type, setType] = useState<ClubInquiryType>(defaultType)
   const [address, setAddress] = useState('')
@@ -87,6 +90,7 @@ export default function ClubInquiry({
         messageLabel={ask?.label}
         messageSuggestions={ask?.suggestions}
         messagePlaceholder={ask?.placeholder ?? CLUB_INQUIRY_TYPES[type].placeholder}
+        messagePrefix={messagePrefix}
       />
     </div>
   )
