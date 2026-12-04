@@ -17,7 +17,6 @@ export const DEFAULT_FILES = [
   'src/components/clubCommunity/ClubMembershipCta.tsx',
   'src/components/clubCommunity/SourceRegister.tsx',
   'src/components/clubCommunity/ReviewedBy.tsx',
-  'src/components/clubCommunity/RecordedSales.tsx',
   'src/components/clubCommunity/ClubQuickFacts.tsx',
 ]
 

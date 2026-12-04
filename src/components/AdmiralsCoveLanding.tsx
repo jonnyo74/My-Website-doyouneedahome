@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
+import DeferredContactCta from '@/components/DeferredContactCta'
 import AdmiralsCoveListings from '@/components/AdmiralsCoveListings'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import ClubMembershipCta from '@/components/clubCommunity/ClubMembershipCta'
 import ClubQuickFacts from '@/components/clubCommunity/ClubQuickFacts'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
-import RecordedSales from '@/components/clubCommunity/RecordedSales'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
+import SoldListings from '@/components/clubCommunity/SoldListings'
 import SourceRegister from '@/components/clubCommunity/SourceRegister'
 import {
   INQUIRY_ID,
@@ -20,6 +21,7 @@ import {
   h3,
   lead,
   section,
+  summaryCls,
   td,
   textLink,
   th,
@@ -33,9 +35,10 @@ import {
   GOLF_VILLAGE_SCOPE,
   PRICE_BANDS,
   admiralsSearchUrl,
+  admiralsSoldSearchUrl,
+  soldSearch,
 } from '@/lib/admiralsCoveScope'
 import {
-  AIRPORTS,
   AMENITIES,
   BOAT_CHECKLIST,
   BRIDGES,
@@ -44,23 +47,16 @@ import {
   COUNTS,
   DOCK_RULES,
   DUE_DILIGENCE,
-  ENCLAVES,
   FAQS,
   MAP_DESCRIPTION,
   MEMBERSHIP_QUESTIONS,
   MEMBERSHIP_STRUCTURE,
-  MIN_FOR_MEDIAN,
   NOT_VERIFIED,
-  PROJECTS,
   QUICK_FACTS,
   REVIEWED,
-  SALES,
-  SALES_PERIOD,
   SIDES,
   SOURCES,
   URLS,
-  salesSummary,
-  usd,
 } from '@/lib/admiralsCove'
 import { SITE_URL } from '@/lib/site'
 
@@ -141,13 +137,20 @@ function Photo({ src, alt, caption }: { src: string; alt: string; caption: strin
 
 const bullet = <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-report-gold" aria-hidden="true" />
 
+/** The eight facts a buyer wants first. The full sourced table sits in a panel below them. */
+const GLANCE: { label: string; value: string }[] = [
+  { label: 'Where', value: 'Town of Jupiter · ZIP 33477 (East Side) and 33458 (Golf Village)' },
+  { label: 'Residences', value: `${COUNTS.residences} in county records (${COUNTS.east} East Side, ${COUNTS.golfVillage} Golf Village), including ${COUNTS.eastCondos} condominiums` },
+  { label: 'On the water', value: `${COUNTS.waterLots.eastHouses} East Side house lots back onto the canals or Intracoastal` },
+  { label: 'Golf', value: '45 holes: the East Course and three Golf Village nines' },
+  { label: 'Marina', value: 'Private club marina for vessels up to 165 feet' },
+  { label: 'The club', value: 'Member-owned equity club since 1999' },
+  { label: 'Security', value: 'Gated, 24-hour security and a marine patrol' },
+  { label: 'Associations', value: 'Master POA, Golf Village POA and four condominium associations' },
+]
+
 export default function AdmiralsCoveLanding() {
-  const sales = salesSummary()
-  const medianOf = (label: string) => sales?.segments.find((s) => s.label === label)?.median
-  const waterMedian = medianOf('Houses on the canals or Intracoastal')
-  const dryMedian = medianOf('Houses and townhomes off the water')
   const allUrl = admiralsSearchUrl()
-  const bandCount = (min = 0, max = Infinity) => SALES.filter((s) => s.price >= min && s.price < max).length // half-open, so a $3.0M sale counts once
 
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
   const breadcrumbSchema = {
@@ -192,7 +195,9 @@ export default function AdmiralsCoveLanding() {
 
       {/* Hero. John Oliver's own photograph of the entrance, taken from the
           public road. The overlay keeps the white text at AA contrast. */}
-      <section className="relative isolate overflow-hidden bg-navy-950">
+      {/* Holds the call/text card back until the hero’s jump links have scrolled away. */}
+      <DeferredContactCta untilPast="ac-jump-links" />
+      <section id="ac-hero" className="relative isolate overflow-hidden bg-navy-950">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/admirals-cove/entrance.jpg"
@@ -225,17 +230,17 @@ export default function AdmiralsCoveLanding() {
             Admirals Cove Homes for Sale
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">
-            Admirals Cove is a gated club community of about 890 homes in
-            the Town of Jupiter, split in two. The East Side runs to the Intracoastal Waterway, with canals
-            behind most of its houses, the main clubhouse and a private marina. Golf Village, across Alternate
-            A1A, is houses and townhomes around 27 holes. Between them the club has 45 holes, and its members
-            have owned it since 1999.
+            {/* Residence count: county parcel records (East Side + Golf Village), vacant lots excluded. */}
+            Admirals Cove is a gated community in Jupiter with {COUNTS.residences} residences across two areas.
+            The East Side stretches to the Intracoastal Waterway, with canal-front homes, the main clubhouse and
+            a private marina. Across Alternate A1A, Golf Village has houses and townhomes around three nine-hole
+            courses. The member-owned club has 45 holes in all.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#listings" className={btnPrimary}>See Admirals Cove homes for sale</a>
             <InquiryLink type="membership-fees" className={btnGhostDark} />
           </div>
-          <nav aria-label="On this page" className="mt-10 border-t border-white/15 pt-5">
+          <nav id="ac-jump-links" aria-label="On this page" className="mt-10 border-t border-white/15 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
@@ -247,75 +252,14 @@ export default function AdmiralsCoveLanding() {
         </div>
       </section>
 
-      {/* Overview and quick facts */}
-      <section className={section} aria-labelledby="ac-overview">
-        <div className={wrap}>
-          <p className={eyebrow}>Overview</p>
-          <h2 id="ac-overview" className={h2}>What sets Admirals Cove apart</h2>
-          <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div className="space-y-5 leading-8 text-slate-600">
-              <p>
-                Admirals Cove puts three things in one address that usually come separately: a boat behind the
-                house, 45 holes of golf and a full-service club. On the East Side,{' '}
-                <strong className="text-slate-900">
-                  {COUNTS.waterLots.eastHouses} of the {COUNTS.waterLots.eastHousesTotal} house lots back onto
-                  the canal system or the Intracoastal
-                </strong>
-                . That count is ours, measured from county parcel and water maps. The run to the ocean is
-                north by the Intracoastal to Jupiter Inlet, past two drawbridges and no fixed bridge.
-              </p>
-              <p>
-                It is also two communities with one club. The East Side has the water, the marina, the main
-                clubhouse with its 32-room private hotel, and all {COUNTS.eastCondos} of the condominium
-                residences. Golf Village has {COUNTS.golfVillage} houses and townhomes, three nine-hole courses,
-                its own clubhouse and its own association, and no boat access. Prices, carrying costs and the
-                questions to ask differ between them.
-              </p>
-              <p>
-                The land was a 727-acre tract the MacArthur Foundation offered in 1985. Ben Frankel began
-                developing it in 1986, the first residents arrived in the winter of 1987–88, and full member
-                equity ownership of the club followed in November 1999. The name has no apostrophe.
-              </p>
-            </div>
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-7">
-              <h3 className="font-serif text-xl font-semibold text-slate-900">Is Admirals Cove the right fit?</h3>
-              <p className="mt-4 text-sm font-semibold text-slate-900">It makes sense if you want</p>
-              <ul className="mt-2 space-y-2.5 text-sm leading-7 text-slate-700">
-                <li className="flex gap-3">{bullet}<span>A boat at your own dock, with an Intracoastal route to Jupiter Inlet (East Side).</span></li>
-                <li className="flex gap-3">{bullet}<span>Golf as the main reason to join, with 45 holes to rotate through.</span></li>
-                <li className="flex gap-3">{bullet}<span>One club that also runs a marina, a private hotel, wellness, racquets and four dining venues.</span></li>
-              </ul>
-              <p className="mt-5 text-sm font-semibold text-slate-900">Weigh it against</p>
-              <ul className="mt-2 space-y-2.5 text-sm leading-7 text-slate-700">
-                <li className="flex gap-3">{bullet}<span>Club charges on top of the price and the association assessments, billed separately.</span></li>
-                <li className="flex gap-3">{bullet}<span>A membership rule the club does not state publicly. <a href={`#${INQUIRY_ID}`} data-inquiry="membership-fees" className={textLink}>Ask for the current schedule and terms.</a></span></li>
-                <li className="flex gap-3">{bullet}<span>Two drawbridges and a demanding inlet between the canals and the ocean.</span></li>
-                <li className="flex gap-3">{bullet}<span>Homes that began going up in the late 1980s, so roofs, windows and seawalls vary in age.</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <h3 className={`mt-12 ${h3}`}>Admirals Cove quick facts</h3>
-          <div className="mt-5">
-            {/* Sources are named but not linked here: outbound links to the club,
-                which runs its own brokerage, live only in the sources section. */}
-            <ClubQuickFacts facts={QUICK_FACTS.map(({ label, value, source }) => ({ label, value, source }))} caption="Admirals Cove quick facts, each with its source" />
-          </div>
-          <p className="mt-3 text-xs leading-6 text-slate-500">
-            The association’s home count and the county’s parcel count differ by a few homes. The county figure
-            counts improved residential parcels on the date shown; it is not a count of households.
-          </p>
-        </div>
-      </section>
-
       {/* Scoped listings */}
-      <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="ac-listings">
+      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="ac-listings">
         <div className={wrap}>
           <p className={eyebrow}>Live MLS feed · Admirals Cove only</p>
           <h2 id="ac-listings" className={h2}>Homes for sale in Admirals Cove</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Active listings in both parts of Admirals Cove, at any price. A home entered in more than one MLS
-            can appear twice; that is the feed, not two homes.
+            Active listings inside the gates only, East Side and Golf Village, at any price. Some homes are
+            entered in more than one MLS and can appear twice; that is the feed, not two homes.
           </p>
           <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Admirals Cove homes in the full search →
@@ -350,59 +294,79 @@ export default function AdmiralsCoveLanding() {
 
           <h3 className={`mt-12 ${h3}`}>Search by price</h3>
           <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-            Each band opens a search limited to Admirals Cove. The counts are recorded sales from{' '}
-            {SALES_PERIOD.from} to {SALES_PERIOD.to}, so you can see where homes have actually traded.
+            Each band opens the full search for Admirals Cove only.
           </p>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {PRICE_BANDS.map((b) => {
-              const n = bandCount(b.filter.minPrice, b.filter.maxPrice)
-              return (
-                <li key={b.label}>
-                  <a
-                    href={admiralsSearchUrl(ADMIRALS_COVE_SCOPE, b.filter)}
-                    {...ext}
-                    className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark"
-                  >
-                    <span className="font-serif text-lg font-semibold text-slate-900">{b.label}</span>
-                    <span className="mt-2 text-xs leading-5 text-slate-600">
-                      {n === 0 ? 'No recorded sales' : `${n} recorded sale${n === 1 ? '' : 's'}`}
-                      <span className="block">{SALES_PERIOD.short}</span>
-                    </span>
-                    <span className="mt-3 text-sm font-semibold text-gold-600">Search →</span>
-                  </a>
-                </li>
-              )
-            })}
+            {PRICE_BANDS.map((b) => (
+              <li key={b.label}>
+                <a
+                  href={admiralsSearchUrl(ADMIRALS_COVE_SCOPE, b.filter)}
+                  {...ext}
+                  className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark"
+                >
+                  <span className="font-serif text-lg font-semibold text-slate-900">{b.label}</span>
+                  <span className="mt-3 text-sm font-semibold text-gold-600">Search →</span>
+                </a>
+              </li>
+            ))}
           </ul>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <div className={card}>
-              <p className="font-semibold text-slate-900">Waterfront and private-dock homes</p>
-              <p className="mt-2 text-sm leading-7 text-slate-600">
-                There is no “waterfront” search link here, on purpose. The MLS waterfront flag lumps in Golf
-                Village lake homes, which have no boat access, and its Intracoastal flag missed most canal
-                homes when we tested it. Tell us about your boat and we’ll check each listing against the lot,
-                the dock and the association’s length rule.
-              </p>
-              <InquiryLink type="boat-fit" className={`mt-4 inline-block text-sm ${textLink}`}>
-                Find a waterfront home that fits your boat →
+          <div className="mt-8 rounded-3xl bg-white p-6 shadow-card sm:flex sm:items-center sm:justify-between sm:gap-8">
+            <div className="max-w-2xl">
+              <InquiryLink type="boat-fit" className="font-serif text-xl font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
+                Find a Waterfront Home That Fits Your Boat <span aria-hidden="true">→</span>
               </InquiryLink>
-            </div>
-            <div className={card}>
-              <p className="font-semibold text-slate-900">Golf-front homes</p>
-              <p className="mt-2 text-sm leading-7 text-slate-600">
-                The MLS has no reliable golf-frontage filter either; the one we tested returned every listing.
-                We’ll send you the homes that actually back onto the East Course or a Golf Village nine.
+              <p className="mt-1.5 text-sm leading-7 text-slate-600">
+                Send us your boat’s length, beam, draft and height, and we’ll check which listings are worth
+                touring.
               </p>
-              <InquiryLink type="listing-alerts" className={`mt-4 inline-block text-sm ${textLink}`}>
-                Ask for golf-front homes →
-              </InquiryLink>
             </div>
+            <InquiryLink type="listing-alerts" className={`mt-4 flex-shrink-0 text-sm sm:mt-0 ${textLink}`}>
+              Golf-front homes →
+            </InquiryLink>
           </div>
-          <p className="mt-6 text-xs leading-6 text-slate-500">
-            Listings come from the MLS feed on our search site and show active listings only. Open one for
-            its full details and the listing brokerage. Search links last tested {REVIEWED.facts}.
-          </p>
+        </div>
+      </section>
+
+      {/* Overview and quick facts */}
+      <section className={`bg-slate-50 ${section}`} aria-labelledby="ac-overview">
+        <div className={wrap}>
+          <p className={eyebrow}>Overview</p>
+          <h2 id="ac-overview" className={h2}>What sets Admirals Cove apart</h2>
+          <div className="mt-4 max-w-3xl space-y-5 leading-8 text-slate-600">
+            <p>
+              Few communities in Palm Beach County put a boat behind the house, 45 holes of golf and a full club
+              inside one set of gates. In Admirals Cove,{' '}
+              <strong className="text-slate-900">
+                {COUNTS.waterLots.eastHouses} of the {COUNTS.waterLots.eastHousesTotal} house lots on the East Side
+                back onto the canals or the Intracoastal
+              </strong>
+              , and the run to the ocean passes two drawbridges and no fixed bridge.
+            </p>
+            <p>
+              It is two communities with one club. The East Side has the water, the marina and the main clubhouse.
+              Golf Village, across Alternate A1A, has three nine-hole courses, its own clubhouse and no boat access.
+              The club has been member-owned since 1999.
+            </p>
+          </div>
+
+          <h3 className={`mt-10 ${h3}`}>At a glance</h3>
+          <dl className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+            {GLANCE.map((g) => (
+              <div key={g.label} className="border-l-2 border-report-gold pl-4">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">{g.label}</dt>
+                <dd className="mt-1 text-sm leading-6 text-slate-900">{g.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <details className="group mt-6">
+            <summary className={summaryCls}>All quick facts, with sources</summary>
+            <div className="mt-4">
+              {/* Sources are named but not linked here: outbound links to the club,
+                  which runs its own brokerage, live only in the sources section. */}
+              <ClubQuickFacts facts={QUICK_FACTS.map(({ label, value, source }) => ({ label, value, source }))} caption="Admirals Cove quick facts, each with its source" />
+            </div>
+          </details>
         </div>
       </section>
 
@@ -414,8 +378,8 @@ export default function AdmiralsCoveLanding() {
           <p className={lead}>
             Alternate A1A and the railway beside it split Admirals Cove in two. The East Side holds{' '}
             {COUNTS.east} residences and everything on the water. Golf Village holds {COUNTS.golfVillage}. They
-            share a club and little else: different associations, different home types and, judging by the
-            past year’s sales, different price ranges.
+            share one club and little else: different associations, different home types and different
+            prices.
           </p>
 
           <figure className="mt-8">
@@ -441,10 +405,8 @@ export default function AdmiralsCoveLanding() {
             </div>
             <p className="mt-2 text-xs text-slate-500 md:hidden">Swipe the map sideways to see the Intracoastal side.</p>
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
-              Drawn from Palm Beach County parcel, water and road data retrieved {REVIEWED.records}. Home areas
-              are county parcel shapes grouped by recorded plat, so the edges are approximate. The map does not
-              show gates, docks or lot lines, and it is not the club’s or the association’s map. The clubhouse
-              and marina markers sit at the center of each club-owned parcel.
+              Drawn from Palm Beach County parcel, water and road data ({REVIEWED.records}). Boundaries are
+              approximate, not a survey.
             </figcaption>
             <p className="sr-only">{MAP_DESCRIPTION}</p>
           </figure>
@@ -475,27 +437,7 @@ export default function AdmiralsCoveLanding() {
             <a href={admiralsSearchUrl(GOLF_VILLAGE_SCOPE)} {...ext} className={btnOutline}>Explore Golf Village Homes</a>
           </div>
 
-          <h3 className={`mt-14 ${h3}`}>Recognized enclaves and associations</h3>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            These are the areas with their own county plat or registered association. Listings and brokerage
-            sites use other names for sub-areas, and we have left out any we could not tie to a recorded plat
-            or an association. Most East Side houses belong to the master association alone.
-          </p>
-          <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {ENCLAVES.map((e) => (
-              <li key={e.name} className={card}>
-                <p className="font-semibold text-slate-900">{e.name}</p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-report-gold-text">{e.where}</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{e.what}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-600">
-            Getting there: the East Side entrance is on Alternate A1A at Admirals Cove Boulevard. In a straight
-            line from that entrance, {AIRPORTS.map((a) => `${a.name} is ${a.miles}`).join('; ')}. Those are map
-            distances, not drive times.
-          </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {PHOTOS.arrival.map((p) => (
               <Photo key={p.src} {...p} />
             ))}
@@ -510,48 +452,24 @@ export default function AdmiralsCoveLanding() {
           <h2 id="ac-membership" className={h2}>How Admirals Cove membership works</h2>
           <p className={lead}>
             The Club at Admirals Cove is a member-owned equity club, separate from the property owners
-            associations. It is a major part of what owning here costs, and the part with the least public
-            information. Below is what the club’s own materials establish, and what you will need to ask.
+            associations. Brokerages and listings describe membership as required with a purchase; the club’s
+            public pages do not state the rule. Get the club’s written answer for the specific home, and its
+            current fee schedule, <strong className="text-slate-900">before you sign a contract</strong>.
           </p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {MEMBERSHIP_STRUCTURE.map((m) => (
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {MEMBERSHIP_STRUCTURE.slice(0, 4).map((m) => (
               <div key={m.title} className={card}>
                 <h3 className="font-semibold text-slate-900">{m.title}</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{m.body}</p>
               </div>
             ))}
           </div>
-
-          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div>
-              <h3 className={h3}>Is membership mandatory?</h3>
-              <div className="mt-4 space-y-4 leading-8 text-slate-600">
-                <p>
-                  Brokerages and MLS listing remarks describe club membership as required with a purchase in
-                  Admirals Cove. The club’s public pages don’t state the rule, the minimum category or whether
-                  any property is treated differently, so we don’t present it as settled either.
-                </p>
-                <p>
-                  Treat it as a question about the specific property, not the community. Membership
-                  obligations can be written into the recorded documents for one section and not another, and
-                  club policies change. Get the club’s written confirmation of what applies to the home, along
-                  with its current fee schedule, <strong className="text-slate-900">before you sign a purchase
-                  agreement</strong>. Membership is the club’s decision, and no agent can promise it.
-                </p>
-                <p>
-                  One practical point when you compare homes: club charges follow the membership category, not
-                  what the home cost. Put the club, association and insurance costs beside the price before
-                  you decide which home is the better value.
-                </p>
-              </div>
-            </div>
-            <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-card">
-              <h3 className="font-serif text-xl font-semibold text-slate-900">Eight questions for the membership office</h3>
-              <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-7 text-slate-700">
-                {MEMBERSHIP_QUESTIONS.map((q) => <li key={q}>{q}</li>)}
-              </ol>
-            </div>
-          </div>
+          <details className="group mt-6">
+            <summary className={summaryCls}>Eight questions for the membership office</summary>
+            <ol className="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-sm leading-7 text-slate-700">
+              {MEMBERSHIP_QUESTIONS.map((q) => <li key={q}>{q}</li>)}
+            </ol>
+          </details>
 
           <div className="mt-10">
             <ClubMembershipCta community={NAME} slug="admirals-cove" />
@@ -566,60 +484,27 @@ export default function AdmiralsCoveLanding() {
           <h2 id="ac-costs" className={h2}>The total cost of owning in Admirals Cove</h2>
           <p className={lead}>
             Two homes at the same price can cost very different amounts to own. A canal-front house carries a
-            seawall, a dock and more insurance. A condominium adds a third association. Membership categories
-            are priced differently. Work through every line for the specific home.
+            seawall, a dock and more insurance; a condominium adds a third association; golf and social
+            memberships are priced far apart.
           </p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {COSTS.map((g) => (
               <div key={g.group} className={card}>
-                <h3 className="font-serif text-xl font-semibold text-slate-900">{g.group}</h3>
-                <dl className="mt-4 space-y-3">
-                  {g.items.map((i) => (
-                    <div key={i.name}>
-                      <dt className="text-sm font-semibold text-slate-900">{i.name}</dt>
-                      <dd className="text-sm leading-6 text-slate-600">{i.note}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <h3 className="font-semibold text-slate-900">{g.group}</h3>
+                <ul className="mt-3 space-y-1.5 text-sm leading-6 text-slate-600">
+                  {g.items.map((i) => <li key={i.name}>{i.name}</li>)}
+                </ul>
               </div>
             ))}
           </div>
-
-          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-            <div>
-              <h3 className={h3}>Why the seller’s tax bill is not your tax bill</h3>
-              <div className="mt-4 space-y-4 leading-8 text-slate-600">
-                <p>
-                  Florida limits how fast a property’s assessed value can rise while the same owner holds it:
-                  by 3 percent a year, or inflation if lower, for a homesteaded primary residence, and by 10
-                  percent a year for other property, except for school taxes. A long-time owner can be taxed
-                  on far less than the home is worth.
-                </p>
-                <p>
-                  A sale ends that. The county reassesses the property at market value as of January 1 after
-                  the purchase, and your first full tax bill follows from the new figure. The longer the seller
-                  has owned, the bigger the gap tends to be.
-                </p>
-                <p>
-                  If the home will be your permanent residence, you can apply for the Homestead exemption, due
-                  by March 1, and may be able to carry over part of a cap from a prior Florida homestead. A
-                  second home gets neither. The Property Appraiser publishes a tax estimator; use the purchase
-                  price, not the current bill.{' '}
-                  <a href={URLS.papaHomestead} {...ext} className={textLink}>Homestead exemption, Palm Beach County ↗</a>
-                </p>
-              </div>
-            </div>
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-7">
-              <h3 className="font-serif text-xl font-semibold text-slate-900">Estimates and obligations are different things</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-700">
-                Anything we send you about cost is an estimate until it is in a document: the club’s fee
-                schedule, an association estoppel letter, an insurer’s bound quote, the tax collector’s bill.
-                We will gather the current documents for the home you are weighing and set them side by side,
-                and tell you which lines are still estimates.
-              </p>
-              <InquiryLink type="ownership-costs" className={`mt-5 ${btnPrimary}`} />
-            </div>
-          </div>
+          <p className="mt-8 max-w-3xl leading-8 text-slate-600">
+            <strong className="text-slate-900">The seller’s tax bill is not yours.</strong> Florida caps how fast
+            an owner’s assessed value can rise, and a sale resets it to market value the next January 1. Use the
+            purchase price, not the current bill, and apply for the Homestead exemption by March 1 if it will be
+            your permanent home.{' '}
+            <a href={URLS.papaHomestead} {...ext} className={textLink}>Homestead, Palm Beach County ↗</a>
+          </p>
+          <InquiryLink type="ownership-costs" className={`mt-6 ${btnPrimary}`} />
         </div>
       </section>
 
@@ -629,36 +514,19 @@ export default function AdmiralsCoveLanding() {
           <p className={eyebrow}>On the water</p>
           <h2 id="ac-boating" className={h2}>Boating, docks and the marina</h2>
           <p className={lead}>
-            Canals open off the Intracoastal Waterway and branch through the East Side. The club puts the
-            community “just west of the Intracoastal Waterway and north of Channel Marker 21”. Whether a
-            particular home suits a particular boat comes down to four things: the lot, the dock, the depth and
-            the bridges.
+            Canals open off the Intracoastal Waterway and branch through the East Side. Whether a home suits your
+            boat comes down to the lot, the dock, the depth and the bridges.
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
             <div className="min-w-0">
               <h3 className={h3}>The route to the ocean</h3>
-              <div className="mt-4 space-y-4 leading-8 text-slate-600">
-                <p>
-                  North on the Intracoastal, under the Indiantown Road bridge, into the Loxahatchee River, east
-                  under the US-1 bridge, and out through Jupiter Inlet. Both bridges open. There is no fixed
-                  bridge on the way.
-                </p>
-                <p>
-                  The club describes the marina as “just two miles from the Jupiter Inlet”. Measured in a
-                  straight line on the map, the mouth of the inlet is about two and a half miles from the
-                  marina, and the channel is longer than that. Treat any distance as approximate and time the
-                  run yourself.
-                </p>
-                <p>
-                  Jupiter Inlet deserves respect. NOAA’s Coast Pilot calls it “dangerous and particularly
-                  hazardous to small boats not designed for the open seas” and says those using it “should be
-                  experienced boatmen and have local knowledge”, with conditions worst on an ebb tide against
-                  an easterly wind. The Jupiter Inlet District, a special district created in 1921, dredges it.
-                  The other way out is Lake Worth Inlet to the south, a federally maintained deep channel
-                  several drawbridges away.
-                </p>
-              </div>
+              <p className="mt-4 leading-8 text-slate-600">
+                North on the Intracoastal, under the Indiantown Road bridge, east under the US-1 bridge and out
+                through Jupiter Inlet: two drawbridges, no fixed bridge. NOAA calls the inlet hazardous for small
+                boats and advises local knowledge, worst on an ebb tide against an east wind. Lake Worth Inlet,
+                to the south, is the deep-water alternative.
+              </p>
             </div>
             <div className="min-w-0">
               <h3 className={h3}>Bridges between Admirals Cove and Jupiter Inlet</h3>
@@ -699,33 +567,22 @@ export default function AdmiralsCoveLanding() {
             <div className={card}>
               <h3 className="font-serif text-xl font-semibold text-slate-900">A dock behind the house</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                The master association decides what boat a lot may keep, case by case, and publishes these
-                rules:
+                The master association sets the boat length each lot may keep:
               </p>
               <ul className="mt-3 space-y-2.5 text-sm leading-6 text-slate-700">
-                {DOCK_RULES.map((r) => <li key={r} className="flex gap-3">{bullet}<span>{r}</span></li>)}
+                {DOCK_RULES.slice(0, 4).map((r) => <li key={r} className="flex gap-3">{bullet}<span>{r}</span></li>)}
               </ul>
               <p className="mt-4 text-sm leading-7 text-slate-600">
-                The association’s community map, dated July 2024, marks canal depths from 4 to 8 feet, with 8
-                feet only at the marina basin. The owner maintains the dock under a Dock License Agreement,
-                and boats carry an association transponder. Who dredges the canals, and who is responsible for
-                each seawall, isn’t published. Ask the association, and have the wall inspected.{' '}
-                <a href={URLS.mpoaDocks} {...ext} className={textLink}>Master POA dock rules ↗</a>
+                The association’s map marks canal depths of 4 to 8 feet. The owner maintains the dock.{' '}
+                <a href={URLS.mpoaDocks} {...ext} className={textLink}>Dock rules ↗</a>
               </p>
             </div>
             <div className={card}>
               <h3 className="font-serif text-xl font-semibold text-slate-900">The club marina</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                The club says its private marina “can accommodate vessels up to 165 feet”, and takes inquiries
-                for annual, seasonal and transient dockage. Its history page records that the original marina
-                opened in 1988 with 57 slips for yachts up to 120 feet.
-              </p>
-              <p className="mt-3 text-sm leading-7 text-slate-600">
-                Beyond that, the published numbers don’t agree. The club gives no current slip count.
-                Brokerage and directory pages say anything from 58 to 76 slips and a maximum of 130 feet, and
-                mention fuel, pump-out and shore power that the club’s own pages don’t detail. Because they
-                can’t be reconciled, we don’t print any of them as fact. Vessel fit, power, fuel, availability
-                and who may rent a slip are questions for the marina office.
+                The club says its marina takes vessels up to 165 feet, with annual, seasonal and transient
+                dockage. It publishes no slip count, and other sites disagree, so confirm fit, power and
+                availability with the marina office before you count on a slip.
               </p>
               <InquiryLink type="boat-fit" className={`mt-4 inline-block text-sm ${textLink}`}>
                 Ask us about marina dockage →
@@ -733,37 +590,18 @@ export default function AdmiralsCoveLanding() {
             </div>
           </div>
 
-          <div className="mt-12 rounded-3xl border border-slate-200 bg-white p-7 shadow-card">
-            <h3 className="font-serif text-xl font-semibold text-slate-900">Comparing two waterfront homes</h3>
-            <div className="mt-3 max-w-3xl space-y-3 text-sm leading-7 text-slate-700">
-              <p>
-                Look past the house. Dock configuration, canal depth, room to turn, seawall condition and the
-                run to the Intracoastal can matter more to a boat owner than square footage. The association
-                works from the width of the lot at the shoreline, so two houses on the same street can be
-                limited to different boats.
-              </p>
-              <p>
-                Then ask what happens if the boat doesn’t fit. The club marina is the fallback for a larger
-                vessel, but the club doesn’t publish whether a slip will be available to you, so settle that
-                before the boat decides the purchase.
-              </p>
-            </div>
-          </div>
-
-          <h3 className={`mt-12 ${h3}`}>Boating buyer’s checklist</h3>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-            Not every waterfront home takes a large boat, and no two docks have the same water. Check these for
-            the specific address before the inspection period ends.
-          </p>
-          <dl className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2 lg:grid-cols-3">
-            {BOAT_CHECKLIST.map((c) => (
-              <div key={c.item} className="border-l-2 border-report-gold pl-4">
-                <dt className="text-sm font-semibold text-slate-900">{c.item}</dt>
-                <dd className="text-sm leading-6 text-slate-600">{c.why}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-10 rounded-3xl bg-white p-7 shadow-card sm:flex sm:items-center sm:justify-between sm:gap-8">
+          <details className="group mt-8">
+            <summary className={summaryCls}>Boating buyer’s checklist</summary>
+            <dl className="mt-5 grid gap-x-8 gap-y-4 md:grid-cols-2 lg:grid-cols-3">
+              {BOAT_CHECKLIST.map((c) => (
+                <div key={c.item} className="border-l-2 border-report-gold pl-4">
+                  <dt className="text-sm font-semibold text-slate-900">{c.item}</dt>
+                  <dd className="text-sm leading-6 text-slate-600">{c.why}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+          <div className="mt-8 rounded-3xl bg-white p-7 shadow-card sm:flex sm:items-center sm:justify-between sm:gap-8">
             <p className="max-w-2xl text-sm leading-7 text-slate-700">
               No search filter can tell you whether your boat fits a dock. Send us the length, beam, draft and
               height, and we will go through the listings by hand and tell you which ones are worth a visit.
@@ -779,10 +617,8 @@ export default function AdmiralsCoveLanding() {
           <p className={eyebrow}>The club</p>
           <h2 id="ac-golf" className={h2}>Golf and club amenities</h2>
           <p className={lead}>
-            Forty-five holes for a community this size is a lot of golf, and next to a one-course club the
-            difference you feel is in tee times and variety. Add a marina, a hotel for guests and a racquets
-            program, and the club covers a good deal more than golf. Which of these your membership category
-            includes, and how often, is for the club to confirm.
+            Forty-five holes, a marina, a hotel for your guests and a racquets program. Which of these your
+            membership category includes is for the club to confirm.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {AMENITIES.map((a) => (
@@ -799,86 +635,36 @@ export default function AdmiralsCoveLanding() {
             ))}
           </div>
           <p className="mt-6 text-sm text-slate-600">
-            Club facts are taken from the club’s own pages, listed under{' '}
-            <a href="#sources" className={textLink}>sources</a>.{' '}
             <InquiryLink type="club-options" className={textLink}>Talk through the club with us →</InquiryLink>
           </p>
         </div>
       </section>
 
-      {/* Recorded sales */}
+      {/* Recently sold: a live MLS widget, so it never goes stale */}
       <section id="sales" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="ac-sales">
         <div className={wrap}>
-          <p className={eyebrow}>Market research · County records</p>
-          <h2 id="ac-sales" className={h2}>What has sold in Admirals Cove</h2>
-          {sales ? (
-            <>
-              <p className={lead}>
-                The county recorded <strong className="text-slate-900">{sales.all.count} qualified sales</strong>{' '}
-                in Admirals Cove between {SALES_PERIOD.from} and {SALES_PERIOD.to}, from{' '}
-                <strong className="text-slate-900">{usd(sales.all.low!)}</strong> to{' '}
-                <strong className="text-slate-900">{usd(sales.all.high!)}</strong>, with a median of{' '}
-                <strong className="text-slate-900">{usd(sales.all.median!)}</strong>. The overall median is the
-                least useful number here because it blends condominiums with canal-front estates. Read the
-                segments instead.
-              </p>
-              {waterMedian != null && dryMedian != null && (
-                <p className="mt-4 max-w-3xl leading-8 text-slate-600">
-                  The clearest pattern is the water. Houses on the canals or the Intracoastal sold for a median
-                  of {usd(waterMedian)}, against {usd(dryMedian)} for houses and townhomes off the water. When
-                  you compare prices, compare like with like.
-                </p>
-              )}
-              <div className="mt-8">
-                <RecordedSales
-                  community={NAME}
-                  period={SALES_PERIOD}
-                  segments={sales.segments}
-                  rows={sales.rows}
-                  stale={sales.stale}
-                  format={usd}
-                  minForMedian={MIN_FOR_MEDIAN}
-                />
-              </div>
-              <div className="mt-8 grid gap-8 lg:grid-cols-2">
-                <div className="text-sm leading-7 text-slate-600">
-                  <h3 className="font-semibold text-slate-900">How to read it</h3>
-                  <p className="mt-2">
-                    These are small samples from a single year. They show where homes traded, not a trend, and
-                    one sale can move a median. A recorded price also doesn’t tell you the home’s condition,
-                    whether it was bought to be rebuilt, or what the buyer paid the club.
-                  </p>
-                  <InquiryLink type="private-showing" className={`mt-5 ${btnPrimary}`} />
-                </div>
-                <div className="text-xs leading-6 text-slate-500">
-                  <h3 className="text-sm font-semibold text-slate-900">Method</h3>
-                  <p className="mt-2">
-                    Source: Palm Beach County Property Appraiser parcel records, retrieved {REVIEWED.records}.
-                    Geography: parcels whose recorded plat is an Admirals Cove or Golf Village at Admirals Cove
-                    plat. Counted: the latest recorded sale of each residential parcel in the period, where the
-                    county marks it a qualified sale by warranty deed for more than $100,000. A home that sold
-                    twice appears once. Left out: quit-claim and other non-warranty deeds, nominal transfers,
-                    and {SALES_PERIOD.pricedNotQualified} priced deed{SALES_PERIOD.pricedNotQualified === 1 ? '' : 's'}{' '}
-                    the county has not marked qualified. “On the water” means the lot adjoins a county-mapped
-                    canal or the Intracoastal; it does not mean a dock of any size.
-                    {SALES_PERIOD.latestQualified &&
-                      ` The county qualifies sales some months after recording: the latest qualified sale in the file is ${SALES_PERIOD.latestQualified}, so recent closings are missing.`}{' '}
-                    These are public records, not MLS data. We do not publish days on market, price per square
-                    foot or list-to-sale ratios here because the county file does not carry them; ask and we
-                    will pull them from the MLS for the homes you are comparing. Refreshed quarterly.
-                  </p>
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="mt-6 max-w-3xl">
-              <p className="leading-8 text-slate-600">
-                Too few Admirals Cove homes have a qualified recorded sale in the past twelve months to
-                describe a price range honestly. We will pull the closed sales for the streets you care about.
-              </p>
-              <InquiryLink type="private-showing" className={`mt-6 ${btnPrimary}`} />
-            </div>
-          )}
+          <p className={eyebrow}>Live MLS feed · Recently sold</p>
+          <h2 id="ac-sales" className={h2}>Recently sold in Admirals Cove</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+            The most recent closed sales inside the gates, East Side and Golf Village, newest first. This list
+            updates itself from the MLS as homes close.
+          </p>
+          <a href={admiralsSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+            See every Admirals Cove sale in the full search →
+          </a>
+          <div className="mt-6">
+            {/* Our own cards: the Ylopo widget shows the list price on sold homes. */}
+            <SoldListings search={soldSearch(12)} count={6} community={NAME} fullSearchUrl={admiralsSoldSearchUrl()} />
+          </div>
+          <div className="mt-8 rounded-3xl bg-white p-7 shadow-card sm:flex sm:items-center sm:justify-between sm:gap-8">
+            <p className="max-w-2xl text-sm leading-7 text-slate-700">
+              A sale price says nothing about condition, whether the house was bought to be rebuilt, or what the
+              buyer paid the club. We will walk you through the sales on the streets you are considering.
+            </p>
+            <InquiryLink type="private-showing" className={`mt-5 flex-shrink-0 sm:mt-0 ${btnPrimary}`}>
+              Ask for a sales review
+            </InquiryLink>
+          </div>
         </div>
       </section>
 
@@ -888,51 +674,28 @@ export default function AdmiralsCoveLanding() {
           <p className={eyebrow}>Before you buy</p>
           <h2 id="ac-dd" className={h2}>What to verify for any Admirals Cove address</h2>
           <p className={lead}>
-            Every item below has to be checked for the individual address. None of it is legal, engineering,
-            tax or insurance advice; use it to brief the attorney, inspector, marine contractor and insurance
-            agent you hire.
+            Check each of these for the specific home, with your attorney, inspector, marine contractor and
+            insurance agent. Tap one to open it.
           </p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-3 md:grid-cols-2">
             {DUE_DILIGENCE.map((d) => (
-              <div key={d.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                <h3 className="font-semibold text-slate-900">{d.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">{d.body}</p>
+              <details key={d.title} className="group rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4">
+                <summary className="cursor-pointer list-none font-semibold text-slate-900 marker:hidden [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-center justify-between gap-4">
+                    {d.title}
+                    <span aria-hidden="true" className="text-report-gold-text transition group-open:rotate-45">+</span>
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{d.body}</p>
                 {d.link && (
-                  <a href={d.link.url} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+                  <a href={d.link.url} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>
                     {d.link.label} ↗
                   </a>
                 )}
-              </div>
+              </details>
             ))}
           </div>
-
-          <h3 className={`mt-14 ${h3}`}>Projects, by status</h3>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-            From the club’s, the Town of Jupiter’s and Florida DOT’s pages as of {REVIEWED.facts}. We found no
-            announced clubhouse rebuild or course renovation; ask the club what its board has approved.
-          </p>
-          <ScrollTable label="Projects by status" className="mt-5">
-            <table className="w-full min-w-[36rem]">
-              <caption className="sr-only">Club, association and public projects affecting Admirals Cove, by status</caption>
-              <thead className="bg-slate-100">
-                <tr>
-                  <th scope="col" className={th}>Status</th>
-                  <th scope="col" className={th}>Project</th>
-                  <th scope="col" className={th}>Source</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {PROJECTS.map((p) => (
-                  <tr key={p.what}>
-                    <th scope="row" className={`${td} w-44 whitespace-nowrap text-left font-semibold text-slate-900`}>{p.status}</th>
-                    <td className={td}>{p.what}</td>
-                    <td className={`${td} w-40 text-xs text-slate-600`}>{p.source}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </ScrollTable>
-          <p className="mt-4 text-sm leading-7 text-slate-600">
+          <p className="mt-6 text-sm leading-7 text-slate-600">
             Schools follow the address and can change. Look up any address with the School District of Palm
             Beach County’s <a href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</a>.
           </p>
@@ -944,10 +707,6 @@ export default function AdmiralsCoveLanding() {
         <div className={wrap}>
           <p className={eyebrow}>Compare</p>
           <h2 id="ac-compare" className={h2}>If Admirals Cove is on your list, look at these too</h2>
-          <p className={lead}>
-            The real differences are what each club offers and what it requires of you. This table compares
-            structure, not fees, and does not rank the communities.
-          </p>
           <ScrollTable label="Admirals Cove compared with nearby communities" className="mt-8">
             <table className="w-full min-w-[52rem]">
               <caption className="sr-only">Admirals Cove compared with nearby club and waterfront communities</caption>
@@ -998,14 +757,19 @@ export default function AdmiralsCoveLanding() {
         <div className={wrap}>
           <p className={eyebrow}>Buyer questions</p>
           <h2 id="ac-faqs" className={h2}>Admirals Cove FAQs</h2>
-          <dl className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid gap-3 md:grid-cols-2">
             {FAQS.map((f) => (
-              <div key={f.q} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
-                <dt className="font-semibold text-slate-900">{f.q}</dt>
-                <dd className="mt-2 text-sm leading-7 text-slate-600">{f.a}</dd>
-              </div>
+              <details key={f.q} className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-card">
+                <summary className="cursor-pointer list-none font-semibold text-slate-900 marker:hidden [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-center justify-between gap-4">
+                    {f.q}
+                    <span aria-hidden="true" className="text-report-gold-text transition group-open:rotate-45">+</span>
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{f.a}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
@@ -1019,7 +783,7 @@ export default function AdmiralsCoveLanding() {
             </h2>
             <p className="mt-4 max-w-xl leading-8 text-white/90">
               Choose what you need and tell us a little about the home or the boat. We will reply with the
-              current documents, not a brochure: the club’s fee schedule, the association charges, the recorded
+              current documents, not a brochure: the club’s fee schedule, the association charges, the recent
               sales on the streets you like, and the listings that fit.
             </p>
             <ul className="mt-5 space-y-2 text-sm text-white/90">
@@ -1054,18 +818,17 @@ export default function AdmiralsCoveLanding() {
       <section id="sources" className={`scroll-mt-24 border-t border-slate-200 ${section}`} aria-labelledby="ac-sources">
         <div className={wrap}>
           <p className={eyebrow}>Research and sources</p>
-          <h2 id="ac-sources" className={h2}>Community Information &amp; Sources</h2>
-          <p className={lead}>
-            Facts about the club and the associations come from their own sites, read on {REVIEWED.facts}.
-            County figures come from Palm Beach County parcel data pulled on {REVIEWED.records}. Where
-            official sources disagree, both figures are shown. The membership structure is described from
-            the club’s fee schedule for the club year that began November 1, 2026, which the club does not
-            post publicly. We don’t print fees or dues because they change each year;{' '}
-            <a href={`#${INQUIRY_ID}`} data-inquiry="membership-fees" className={textLink}>ask for the current schedule</a>.
+          <h2 id="ac-sources" className={h2}>Where this page’s facts come from</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+            Every fact here comes from the club, the associations, a government body or a public record, checked{' '}
+            {REVIEWED.facts}.
           </p>
-          <div className="mt-8">
-            <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={REVIEWED.records} />
-          </div>
+          <details className="group mt-5">
+            <summary className={summaryCls}>Sources and what we could not confirm</summary>
+            <div className="mt-6">
+              <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={REVIEWED.records} />
+            </div>
+          </details>
           <p className="mt-10 text-xs leading-6 text-slate-500">
             This page is for information only and is not legal, tax, insurance, engineering or financial
             advice. Club rules, membership terms, fees, association assessments, flood maps, bridge schedules

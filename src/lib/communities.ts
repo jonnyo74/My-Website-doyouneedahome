@@ -3547,13 +3547,18 @@ export const neighborhoods: CommunityItem[] = [
     name: 'BallenIsles',
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
-    description: 'A premier private golf and country club community with three championship courses, luxury estates, and an active social scene.',
+    description: 'A gated country club community in Palm Beach Gardens with three golf courses, 33 neighborhoods and mandatory club membership.',
     overview:
-      'BallenIsles is a flagship gated community in Palm Beach Gardens featuring three championship golf courses, fine dining, a state-of-the-art sports complex, and estate homes on expansive lots. It\'s one of the most sought-after addresses in Northern Palm Beach County.',
+      'BallenIsles is a gated country club community in Palm Beach Gardens with three 18-hole golf courses, a racquets and fitness complex, and 33 neighborhoods of patio, single-family, estate and coach homes. Club membership is mandatory for residents, so buyers choose a membership category along with the home.',
     quickFacts: [
-      { label: 'Homes', value: 'Estate homes and custom residences' },
-      { label: 'Amenities', value: 'Three golf courses, tennis, spa, dining' },
+      { label: 'Homes', value: 'Patio, single-family, estate and coach homes in 33 neighborhoods' },
+      { label: 'Club', value: 'Mandatory equity membership; three golf courses, tennis, pickleball, fitness, dining' },
     ],
+    // Rendered by its own template (components/BallenIslesLanding).
+    dateModified: '2026-11-27',
+    metaTitle: 'BallenIsles Homes for Sale, Palm Beach Gardens | Membership Guide',
+    metaDescription:
+      'BallenIsles homes for sale in Palm Beach Gardens: how the mandatory club membership works, the four categories, 33 neighborhoods compared and the full cost of owning.',
   },
   {
     slug: 'avenir',
@@ -4164,7 +4169,7 @@ export const neighborhoods: CommunityItem[] = [
     metaDescription:
       'Explore Admirals Cove in Jupiter, Florida. Discover waterfront estates, Golf Village homes, club membership requirements, marina access, ownership costs and current homes for sale with DO Homes Group.',
     description:
-      'A gated club community of about 890 homes in Jupiter, in two parts: the East Side on the Intracoastal, with canal-front houses and a private marina, and Golf Village across Alternate A1A. 45 holes of golf.',
+      'A gated club community in Jupiter with 864 residences (county parcel records) in two parts: the East Side on the Intracoastal, with canal-front houses and a private marina, and Golf Village across Alternate A1A. 45 holes of golf.',
     overview:
       'Admirals Cove is a gated country club community in the Town of Jupiter. The East Side runs from Alternate A1A to the Intracoastal Waterway, with canals behind most of its houses, the main clubhouse, a private marina and four condominium associations. Golf Village, west of Alternate A1A, is houses and townhomes around three nine-hole courses. The Club at Admirals Cove has 45 holes of golf and has been owned by its members since 1999. The club and the property owners associations are separate organizations.',
     quickFacts: [
