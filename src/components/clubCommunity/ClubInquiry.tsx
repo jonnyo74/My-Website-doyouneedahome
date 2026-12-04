@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
 import { CLUB_INQUIRY_TYPES, isClubInquiryType, type ClubInquiryType } from '@/lib/clubInquiry'
 
-// These are offered only on pages that ask for them by name.
-const OPT_IN: ClubInquiryType[] = ['street-sales', 'closed-sales', 'consultation', 'estate-valuation']
+// These are offered only on pages that ask for them by name: they are owner
+// questions or belong to pages built around them.
+const OPT_IN: ClubInquiryType[] = ['street-sales', 'closed-sales', 'consultation', 'estate-valuation', 'home-costs']
 const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => !OPT_IN.includes(t))
 const NO_TYPES: ClubInquiryType[] = []
 

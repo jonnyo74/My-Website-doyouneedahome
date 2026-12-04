@@ -313,8 +313,8 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
     name: 'Jupiter Country Club',
     href: '/communities/jupiter-country-club',
     golf: '18 holes, par 72, 7,257 yards, run by Invited.',
-    membership: 'Full Golf, Associate Golf and Social memberships, priced on inquiry. The club’s page we read states no home-ownership requirement.',
-    differs: 'A club with published membership types and an operator, at 300 Marsala Court in Jupiter. Confirm what the home you like requires.',
+    membership: 'Required with ownership (confirmed by John Oliver of DO Homes Group, December 4, 2026). The club’s page lists Full Golf, Associate Golf and Social memberships, priced on inquiry.',
+    differs: 'A club with published membership types and an operator, at 300 Marsala Court in Jupiter. Ask what the requirement means for the home you like.',
   },
 ]
 

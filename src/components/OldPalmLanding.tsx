@@ -295,7 +295,7 @@ export default function OldPalmLanding() {
             ))}
             <li><a href="#golf-cottages" className={btnOutline}>Golf cottages</a></li>
           </ul>
-          <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
             <figure>
               {/* On a phone the map keeps a readable size and scrolls sideways. */}
               <div

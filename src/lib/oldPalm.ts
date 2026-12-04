@@ -356,7 +356,7 @@ export const COMPARE: { name: string; href?: string; golf: string; short: string
   { name: 'Admirals Cove', href: '/communities/admirals-cove', golf: '45 holes', short: 'Golf Village nines are part of the 45', membership: 'See our guide', note: 'Boating community with a marina' },
   { name: 'Mirasol', href: '/communities/mirasol', golf: 'Two 18s (Fazio, Hills)', short: 'Ask the club', membership: 'Mandatory', note: 'Wider range of home sizes' },
   { name: 'BallenIsles', href: '/communities/ballen-isles', golf: 'Three 18s', short: 'Announced; confirm it is open', membership: 'Mandatory equity', note: 'Large community, many village types' },
-  { name: 'Frenchman’s Creek', golf: 'Two 18s', short: 'Ask the club', membership: 'Mandatory, member-owned', note: 'Has its own beach club and docks' },
+  { name: 'Frenchman’s Creek', href: '/communities/frenchmans-creek', golf: 'Two 18s', short: 'Ask the club', membership: 'Mandatory, member-owned', note: 'Has its own beach club; some homes on navigable water' },
   { name: 'Frenchman’s Reserve', golf: 'Arnold Palmer 18', short: 'Three-hole practice area', membership: 'Mandatory equity', note: 'Palm Beach Gardens' },
   { name: 'The Loxahatchee Club', href: '/communities/loxahatchee-club', golf: 'Jack Nicklaus Signature 18 (1984)', short: 'Ask the club', membership: 'Required', note: 'Jupiter' },
 ]

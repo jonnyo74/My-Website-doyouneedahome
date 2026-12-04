@@ -7,7 +7,7 @@ No licensed ground photography of Old Palm was held when the page was built
 | File | What it is | Used as |
 |---|---|---|
 | old-palm-aerial-clubhouse.jpg | Crop of the Palm Beach County 2026 aerial | Hero |
-| old-palm-aerial-community.jpg | Same flight, whole community | Clubhouse and lifestyle section, PDF cover |
+| old-palm-aerial-community.jpg | Same flight, whole community | Clubhouse and lifestyle section |
 | old-palm-aerial-golf-estates.jpg | Same flight | Golf Estates |
 | old-palm-aerial-isle-estates.jpg | Same flight | Isle Estates |
 | old-palm-aerial-grand-estates.jpg | Same flight | Grand Estates |
