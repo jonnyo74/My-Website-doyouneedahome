@@ -23,15 +23,20 @@ export default function ClubInquiry({
   labels = {},
   /** Topics that ask for a street or property address. An InquiryLink with an address fills it in. */
   addressTypes = NO_TYPES,
+  /** How the message box asks about a photo, after an InquiryLink with `askAboutPhotos`. */
+  photoAsk,
 }: {
   community: string
   defaultType?: ClubInquiryType
   types?: ClubInquiryType[]
   labels?: Partial<Record<ClubInquiryType, string>>
   addressTypes?: ClubInquiryType[]
+  photoAsk?: { label: string; placeholder: string; suggestions: string[] }
 }) {
   const [type, setType] = useState<ClubInquiryType>(defaultType)
   const [address, setAddress] = useState('')
+  // The topic the photo question belongs to, once a reader has asked from the photos.
+  const [photoType, setPhotoType] = useState<ClubInquiryType | null>(null)
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -39,6 +44,7 @@ export default function ClubInquiry({
       const wanted = link?.getAttribute('data-inquiry')
       if (isClubInquiryType(wanted) && types.includes(wanted)) {
         setType(wanted)
+        setPhotoType(link?.hasAttribute('data-ask-photos') ? wanted : null)
         const about = link?.getAttribute('data-address')
         if (about) setAddress(about)
       }
@@ -46,6 +52,8 @@ export default function ClubInquiry({
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
   }, [types])
+
+  const ask = photoType === type ? photoAsk : undefined
 
   const label = (t: ClubInquiryType) => labels[t] ?? CLUB_INQUIRY_TYPES[t].label
 
@@ -75,7 +83,9 @@ export default function ClubInquiry({
           addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' } : undefined
         }
         submitLabel={label(type)}
-        messagePlaceholder={CLUB_INQUIRY_TYPES[type].placeholder}
+        messageLabel={ask?.label}
+        messageSuggestions={ask?.suggestions}
+        messagePlaceholder={ask?.placeholder ?? CLUB_INQUIRY_TYPES[type].placeholder}
       />
     </div>
   )
