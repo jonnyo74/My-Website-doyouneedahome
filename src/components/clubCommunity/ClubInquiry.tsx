@@ -28,6 +28,7 @@ export default function ClubInquiry({
   photoAsk,
   /** One-tap phrases offered with every topic, such as the community's residential collections. */
   choices,
+  messagePrefix,
 }: {
   community: string
   defaultType?: ClubInquiryType
@@ -36,6 +37,8 @@ export default function ClubInquiry({
   addressTypes?: ClubInquiryType[]
   photoAsk?: { label: string; placeholder: string; suggestions: string[] }
   choices?: { label: string; suggestions: string[] }
+  /** Passed to the form: a first line for the message, such as the clubs being compared. */
+  messagePrefix?: string
 }) {
   const [type, setType] = useState<ClubInquiryType>(defaultType)
   const [address, setAddress] = useState('')
@@ -90,6 +93,7 @@ export default function ClubInquiry({
         messageLabel={ask?.label ?? choices?.label}
         messageSuggestions={ask?.suggestions ?? choices?.suggestions}
         messagePlaceholder={ask?.placeholder ?? CLUB_INQUIRY_TYPES[type].placeholder}
+        messagePrefix={messagePrefix}
       />
     </div>
   )
