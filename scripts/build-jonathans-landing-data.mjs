@@ -490,32 +490,37 @@ ${legend.map((row, i) => `<g transform="translate(0 ${i * 22})">${row}</g>`).joi
 
 const OLD_TRAIL = [-80.2041, 26.9764] // 18505 SE Clubhouse Dr; census and Esri geocoders agree within about 0.5 mi.
 const VILLAGE = [-80.0897, 26.923]
-const iw = 900
-const ih = 420
-const IX = (lng) => (((lng - -80.235) / 0.185) * iw).toFixed(1)
-const IY = (lat) => (((27.0 - lat) / 0.1) * ih).toFixed(1)
+// Drawn narrow with large type: the figure is about 350px wide on a phone.
+const iw = 540
+const ih = 450
+const IX = (lng) => (((lng - -80.235) / 0.175) * iw).toFixed(1)
+const IY = (lat) => (((27.0 - lat) / 0.1) * 420).toFixed(1)
 const miles = Math.hypot((OLD_TRAIL[0] - VILLAGE[0]) * M_LNG, (OLD_TRAIL[1] - VILLAGE[1]) * M_LAT) / 1609.34
 const COUNTY_LINE = 26.9709
-const inset = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${iw} ${ih}" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0B1929">
+const halo = 'paint-order="stroke" stroke="#F8FAFC" stroke-width="6"'
+const word = (x, y, text, attrs = '') => `<text x="${x}" y="${y}" ${halo} ${attrs}>${text}</text>`
+const [ox, oy] = [+IX(OLD_TRAIL[0]), +IY(OLD_TRAIL[1])]
+const [vx, vy] = [+IX(VILLAGE[0]), +IY(VILLAGE[1])]
+const inset = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${iw} ${ih}" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#0B1929">
 <title>The two Jonathan's Landing golf campuses: the Village campus in the residential community and the Old Trail campus to the west</title>
 <rect width="${iw}" height="${ih}" fill="#F8FAFC"/>
 <rect x="${IX(-80.0765)}" y="0" width="${(iw - +IX(-80.0765)).toFixed(1)}" height="${ih}" fill="#DCEBF3"/>
-<path d="M${IX(-80.0815)} 0 L${IX(-80.0815)} ${ih}" stroke="#7FB2D9" stroke-width="9"/>
+<path d="M${IX(-80.0815)} 0 L${IX(-80.0815)} ${ih}" stroke="#7FB2D9" stroke-width="8"/>
 <path d="M0 ${IY(26.934)} H${IX(-80.0765)}" stroke="#94A3B8" stroke-width="5"/>
 <path d="M${IX(-80.128)} 0 L${IX(-80.118)} ${ih}" stroke="#64748B" stroke-width="5"/>
 <path d="M${IX(-80.178)} 0 L${IX(-80.134)} ${ih}" stroke="#64748B" stroke-width="5" stroke-dasharray="12 5"/>
 <path d="M0 ${IY(COUNTY_LINE)} H${IX(-80.13)}" stroke="#0B1929" stroke-width="1.5" stroke-dasharray="3 4"/>
-<text x="16" y="${+IY(COUNTY_LINE) - 8}" font-size="13">Martin County</text><text x="16" y="${+IY(COUNTY_LINE) + 18}" font-size="13">Palm Beach County</text>
-<path d="M${IX(OLD_TRAIL[0])} ${IY(OLD_TRAIL[1])} L${IX(VILLAGE[0])} ${IY(VILLAGE[1])}" stroke="#8A6E33" stroke-width="2" stroke-dasharray="6 6"/>
-<circle cx="${IX(OLD_TRAIL[0])}" cy="${IY(OLD_TRAIL[1])}" r="12" fill="#D5E5C8" stroke="#0B1929" stroke-width="2.5"/>
-<text x="${+IX(OLD_TRAIL[0]) + 20}" y="${+IY(OLD_TRAIL[1]) + 2}" font-weight="700" font-size="17" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">Old Trail campus</text>
-<text x="${+IX(OLD_TRAIL[0]) + 20}" y="${+IY(OLD_TRAIL[1]) + 22}" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">Medal and Match courses · no homes of this community</text>
-<circle cx="${IX(VILLAGE[0])}" cy="${IY(VILLAGE[1])}" r="12" fill="#F6C95F" stroke="#0B1929" stroke-width="2.5"/>
-<text x="${+IX(VILLAGE[0]) - 20}" y="${+IY(VILLAGE[1]) + 34}" text-anchor="end" font-weight="700" font-size="17" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">Village campus</text>
-<text x="${+IX(VILLAGE[0]) - 20}" y="${+IY(VILLAGE[1]) + 54}" text-anchor="end" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">The 27 villages and the Village course</text>
-<text x="${IX(-80.152)}" y="${+IY(26.947)}" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">about ${Math.round(miles)} miles apart in a straight line · about 12 by road</text>
-<g font-size="13" font-weight="600" fill="#475569"><text x="${+IX(-80.2) }" y="${+IY(26.934) - 8}">Indiantown Road</text><text x="${+IX(-80.1225) + 8}" y="40">I-95</text><text x="${+IX(-80.168) - 8}" y="40" text-anchor="end">Florida’s Turnpike</text><text x="${+IX(-80.072)}" y="40" fill="#23465F">Atlantic</text></g>
-<text x="16" y="${ih - 14}" font-size="12">Schematic. Roads and the county line are indicative; do not navigate by it.</text>
+<path d="M${ox} ${oy} L${vx} ${vy}" stroke="#8A6E33" stroke-width="2.5" stroke-dasharray="6 6"/>
+<circle cx="${ox}" cy="${oy}" r="12" fill="#D5E5C8" stroke="#0B1929" stroke-width="2.5"/>
+<circle cx="${vx}" cy="${vy}" r="12" fill="#F6C95F" stroke="#0B1929" stroke-width="2.5"/>
+<g font-size="15" fill="#475569">${word(14, 70, 'Martin County')}${word(14, +IY(COUNTY_LINE) + 22, 'Palm Beach County')}${word(14, +IY(26.934) - 9, 'Indiantown Road')}${word(+IX(-80.1225) + 8, 30, 'I-95')}${word(+IX(-80.168) - 6, 30, 'Turnpike', 'text-anchor="end"')}<text transform="translate(${iw - 14} 190) rotate(90)" text-anchor="middle" fill="#23465F">Atlantic Ocean</text></g>
+${word(ox + 20, oy - 18, 'Old Trail campus', 'font-weight="700" font-size="22"')}
+${word(ox + 20, oy + 6, 'Medal and Match courses')}
+${word(14, 212, `About ${Math.round(miles)} miles apart`, 'font-weight="700"')}
+${word(14, 235, 'about 12 miles by road')}
+${word(vx - 18, vy + 36, 'Village campus', 'text-anchor="end" font-weight="700" font-size="22"')}
+${word(vx - 18, vy + 60, 'The 27 villages', 'text-anchor="end"')}
+<text x="14" y="${ih - 12}" font-size="14" fill="#475569">Schematic. Do not navigate by it.</text>
 </svg>
 `
 

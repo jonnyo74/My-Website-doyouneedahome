@@ -396,8 +396,8 @@ export default function JonathansLandingLanding() {
                 <img
                   src="/images/jonathans-landing/old-trail-inset.svg"
                   alt={`Regional sketch showing the residential community and Village golf campus in Jupiter, and the separate Old Trail golf campus about 12 miles to the west in Martin County`}
-                  width={900}
-                  height={420}
+                  width={540}
+                  height={450}
                   loading="lazy"
                   decoding="async"
                   className="h-auto w-full rounded-2xl border border-slate-200"

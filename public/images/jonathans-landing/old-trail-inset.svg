@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#0B1929">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 450" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#0B1929">
 <title>The two Jonathan's Landing golf campuses: the Village campus in the residential community and the Old Trail campus to the west</title>
-<rect width="900" height="420" fill="#F8FAFC"/>
-<rect x="771.1" y="0" width="128.9" height="420" fill="#DCEBF3"/>
-<path d="M746.8 0 L746.8 420" stroke="#7FB2D9" stroke-width="9"/>
-<path d="M0 277.2 H771.1" stroke="#94A3B8" stroke-width="5"/>
-<path d="M520.5 0 L569.2 420" stroke="#64748B" stroke-width="5"/>
-<path d="M277.3 0 L491.4 420" stroke="#64748B" stroke-width="5" stroke-dasharray="12 5"/>
-<path d="M0 122.2 H510.8" stroke="#0B1929" stroke-width="1.5" stroke-dasharray="3 4"/>
-<text x="16" y="114.2" font-size="13">Martin County</text><text x="16" y="140.2" font-size="13">Palm Beach County</text>
-<path d="M150.3 99.1 L706.9 323.4" stroke="#8A6E33" stroke-width="2" stroke-dasharray="6 6"/>
-<circle cx="150.3" cy="99.1" r="12" fill="#D5E5C8" stroke="#0B1929" stroke-width="2.5"/>
-<text x="170.3" y="101.1" font-weight="700" font-size="17" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">Old Trail campus</text>
-<text x="170.3" y="121.1" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">Medal and Match courses · no homes of this community</text>
-<circle cx="706.9" cy="323.4" r="12" fill="#F6C95F" stroke="#0B1929" stroke-width="2.5"/>
-<text x="686.9" y="357.4" text-anchor="end" font-weight="700" font-size="17" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">Village campus</text>
-<text x="686.9" y="377.4" text-anchor="end" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">The 27 villages and the Village course</text>
-<text x="403.8" y="222.6" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#F8FAFC" stroke-width="5">about 8 miles apart in a straight line · about 12 by road</text>
-<g font-size="13" font-weight="600" fill="#475569"><text x="170.3" y="269.2">Indiantown Road</text><text x="555.3" y="40">I-95</text><text x="317.9" y="40" text-anchor="end">Florida’s Turnpike</text><text x="793" y="40" fill="#23465F">Atlantic</text></g>
-<text x="16" y="406" font-size="12">Schematic. Roads and the county line are indicative; do not navigate by it.</text>
+<rect width="540" height="450" fill="#F8FAFC"/>
+<rect x="489.1" y="0" width="50.9" height="450" fill="#DCEBF3"/>
+<path d="M473.7 0 L473.7 450" stroke="#7FB2D9" stroke-width="8"/>
+<path d="M0 277.2 H489.1" stroke="#94A3B8" stroke-width="5"/>
+<path d="M330.2 0 L361.0 450" stroke="#64748B" stroke-width="5"/>
+<path d="M175.9 0 L311.7 450" stroke="#64748B" stroke-width="5" stroke-dasharray="12 5"/>
+<path d="M0 122.2 H324.0" stroke="#0B1929" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M95.3 99.1 L448.4 323.4" stroke="#8A6E33" stroke-width="2.5" stroke-dasharray="6 6"/>
+<circle cx="95.3" cy="99.1" r="12" fill="#D5E5C8" stroke="#0B1929" stroke-width="2.5"/>
+<circle cx="448.4" cy="323.4" r="12" fill="#F6C95F" stroke="#0B1929" stroke-width="2.5"/>
+<g font-size="15" fill="#475569"><text x="14" y="70" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" >Martin County</text><text x="14" y="144.2" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" >Palm Beach County</text><text x="14" y="268.2" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" >Indiantown Road</text><text x="355.1" y="30" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" >I-95</text><text x="200.7" y="30" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" text-anchor="end">Turnpike</text><text transform="translate(526 190) rotate(90)" text-anchor="middle" fill="#23465F">Atlantic Ocean</text></g>
+<text x="115.3" y="81.1" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" font-weight="700" font-size="22">Old Trail campus</text>
+<text x="115.3" y="105.1" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" >Medal and Match courses</text>
+<text x="14" y="212" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" font-weight="700">About 8 miles apart</text>
+<text x="14" y="235" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" >about 12 miles by road</text>
+<text x="430.4" y="359.4" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" text-anchor="end" font-weight="700" font-size="22">Village campus</text>
+<text x="430.4" y="383.4" paint-order="stroke" stroke="#F8FAFC" stroke-width="6" text-anchor="end">The 27 villages</text>
+<text x="14" y="438" font-size="14" fill="#475569">Schematic. Do not navigate by it.</text>
 </svg>
