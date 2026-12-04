@@ -1,0 +1,2948 @@
+{
+ "retrieved": "2026-12-04",
+ "homes": 1170,
+ "preserveAcres": 410,
+ "streets": [
+  {
+   "id": "via-verde",
+   "village": "Via Verde",
+   "streets": [
+    "Via Verde Way"
+   ],
+   "plats": [
+    "MIRASOL PAR 2"
+   ],
+   "homes": 34,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.28,
+    "min": 0.26,
+    "max": 0.44
+   },
+   "settings": {
+    "lake": 17,
+    "golf": 12,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunset 4",
+      "lots": 4
+     },
+     {
+      "hole": "Sunset 6",
+      "lots": 4
+     },
+     {
+      "hole": "Sunset 5",
+      "lots": 4
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3819,
+     5139
+    ],
+    "year": [
+     2001,
+     2005
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.15469,
+    26.84209
+   ],
+   "lots": [
+    {
+     "number": 101,
+     "acres": 0.27,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 4"
+     ]
+    },
+    {
+     "number": 102,
+     "acres": 0.27,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 6"
+     ]
+    },
+    {
+     "number": 103,
+     "acres": 0.33,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 4"
+     ]
+    },
+    {
+     "number": 104,
+     "acres": 0.29,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 6"
+     ]
+    },
+    {
+     "number": 105,
+     "acres": 0.35,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunset 4"
+     ]
+    },
+    {
+     "number": 106,
+     "acres": 0.37,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunset 6"
+     ]
+    },
+    {
+     "number": 107,
+     "acres": 0.31,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunset 4"
+     ]
+    },
+    {
+     "number": 108,
+     "acres": 0.4,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunset 6"
+     ]
+    },
+    {
+     "number": 109,
+     "acres": 0.32,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 110,
+     "acres": 0.33,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 111,
+     "acres": 0.26,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 112,
+     "acres": 0.44,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 113,
+     "acres": 0.26,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 114,
+     "acres": 0.43,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 115,
+     "acres": 0.26,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 116,
+     "acres": 0.36,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 117,
+     "acres": 0.28,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 118,
+     "acres": 0.35,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 119,
+     "acres": 0.28,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 120,
+     "acres": 0.28,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 121,
+     "acres": 0.26,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 122,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 123,
+     "acres": 0.31,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 124,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 125,
+     "acres": 0.31,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 126,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 127,
+     "acres": 0.31,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 128,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 130,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 132,
+     "acres": 0.28,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 134,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 5"
+     ]
+    },
+    {
+     "number": 136,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 5"
+     ]
+    },
+    {
+     "number": 138,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 5"
+     ]
+    },
+    {
+     "number": 140,
+     "acres": 0.3,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunset 5"
+     ]
+    }
+   ],
+   "entrance": [
+    -80.1557,
+    26.84328
+   ],
+   "connectsTo": [
+    "Mirasol Blvd"
+   ],
+   "miles": {
+    "clubhouse": 0.4,
+    "westGate": 0.2,
+    "eastGate": 2
+   }
+  },
+  {
+   "id": "playa-rienta",
+   "village": "Playa Rienta",
+   "streets": [
+    "Playa Rienta Way"
+   ],
+   "plats": [
+    "MIRASOL PAR 8"
+   ],
+   "homes": 35,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.36,
+    "min": 0.33,
+    "max": 0.65
+   },
+   "settings": {
+    "lake": 19,
+    "golf": 8,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunset 13",
+      "lots": 8
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     4635,
+     8314
+    ],
+    "year": [
+     2003,
+     2007
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.16229,
+    26.85236
+   ],
+   "lots": [
+    {
+     "number": 101,
+     "acres": 0.34,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 102,
+     "acres": 0.34,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 13"
+     ]
+    },
+    {
+     "number": 103,
+     "acres": 0.37,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 104,
+     "acres": 0.37,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 13"
+     ]
+    },
+    {
+     "number": 105,
+     "acres": 0.38,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 106,
+     "acres": 0.39,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 13"
+     ]
+    },
+    {
+     "number": 107,
+     "acres": 0.37,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 108,
+     "acres": 0.39,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 109,
+     "acres": 0.4,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 110,
+     "acres": 0.35,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 111,
+     "acres": 0.33,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 112,
+     "acres": 0.33,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 113,
+     "acres": 0.33,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 114,
+     "acres": 0.33,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 115,
+     "acres": 0.33,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 116,
+     "acres": 0.35,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 117,
+     "acres": 0.36,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 118,
+     "acres": 0.33,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 119,
+     "acres": 0.33,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 120,
+     "acres": 0.33,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 121,
+     "acres": 0.33,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 122,
+     "acres": 0.33,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 13"
+     ]
+    },
+    {
+     "number": 123,
+     "acres": 0.33,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 124,
+     "acres": 0.33,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 13"
+     ]
+    },
+    {
+     "number": 125,
+     "acres": 0.48,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 126,
+     "acres": 0.38,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 13"
+     ]
+    },
+    {
+     "number": 127,
+     "acres": 0.51,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 128,
+     "acres": 0.36,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 13"
+     ]
+    },
+    {
+     "number": 129,
+     "acres": 0.52,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 130,
+     "acres": 0.65,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunset 13"
+     ]
+    },
+    {
+     "number": 131,
+     "acres": 0.48,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 133,
+     "acres": 0.43,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 135,
+     "acres": 0.49,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 137,
+     "acres": 0.52,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 139,
+     "acres": 0.45,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    }
+   ],
+   "entrance": [
+    -80.15966,
+    26.85176
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 0.3,
+    "westGate": 0.9,
+    "eastGate": 2.3
+   }
+  },
+  {
+   "id": "porto-vecchio",
+   "village": "Porto Vecchio",
+   "streets": [
+    "Porto Vecchio Dr",
+    "Porto Vecchio Way"
+   ],
+   "plats": [
+    "MIRASOL PAR 13",
+    "MIRASOL PAR 14"
+   ],
+   "homes": 135,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.2,
+    "min": 0.17,
+    "max": 0.27
+   },
+   "settings": {
+    "lake": 50,
+    "golf": 22,
+    "preserve": 21,
+    "holes": [
+     {
+      "hole": "Sunrise 3",
+      "lots": 12
+     },
+     {
+      "hole": "Sunrise 2",
+      "lots": 5
+     },
+     {
+      "hole": "Sunrise 4",
+      "lots": 5
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2501,
+     3034
+    ],
+    "year": [
+     2004,
+     2006
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.14836,
+    26.84451
+   ],
+   "lots": [
+    {
+     "number": 101,
+     "acres": 0.24,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 102,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 104,
+     "acres": 0.17,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 105,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 2"
+     ]
+    },
+    {
+     "number": 106,
+     "acres": 0.17,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 107,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 2"
+     ]
+    },
+    {
+     "number": 108,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 109,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 2"
+     ]
+    },
+    {
+     "number": 110,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 111,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 2"
+     ]
+    },
+    {
+     "number": 113,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 2"
+     ]
+    },
+    {
+     "number": 114,
+     "acres": 0.22,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 115,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 117,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 119,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 120,
+     "acres": 0.26,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 121,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 123,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 124,
+     "acres": 0.25,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 125,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 126,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 127,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 128,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 129,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 131,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 132,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 133,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 134,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 135,
+     "acres": 0.23,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 137,
+     "acres": 0.21,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 138,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 139,
+     "acres": 0.21,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 140,
+     "acres": 0.23,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 142,
+     "acres": 0.17,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 144,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 146,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 148,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 150,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 152,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 154,
+     "acres": 0.27,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 201,
+     "acres": 0.24,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 202,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 203,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 204,
+     "acres": 0.17,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 205,
+     "acres": 0.2,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 206,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 207,
+     "acres": 0.2,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 208,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 209,
+     "acres": 0.2,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 210,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 211,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 212,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 213,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 214,
+     "acres": 0.19,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 215,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 216,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 217,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 218,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 219,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 220,
+     "acres": 0.19,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 221,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 222,
+     "acres": 0.22,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 223,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 224,
+     "acres": 0.22,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 225,
+     "acres": 0.19,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 226,
+     "acres": 0.19,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 227,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": true,
+     "golf": [
+      "Sunrise 3"
+     ]
+    },
+    {
+     "number": 228,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 229,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 230,
+     "acres": 0.2,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 231,
+     "acres": 0.19,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 232,
+     "acres": 0.23,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 233,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 234,
+     "acres": 0.22,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 235,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 236,
+     "acres": 0.17,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 237,
+     "acres": 0.19,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 238,
+     "acres": 0.17,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 239,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 240,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 241,
+     "acres": 0.22,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 242,
+     "acres": 0.22,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 243,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 244,
+     "acres": 0.24,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 245,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 246,
+     "acres": 0.25,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 248,
+     "acres": 0.22,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 250,
+     "acres": 0.24,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 252,
+     "acres": 0.23,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 254,
+     "acres": 0.21,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 256,
+     "acres": 0.24,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 258,
+     "acres": 0.23,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 259,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 260,
+     "acres": 0.19,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 261,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 262,
+     "acres": 0.17,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 263,
+     "acres": 0.22,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 264,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 266,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 268,
+     "acres": 0.17,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 269,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 270,
+     "acres": 0.17,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 271,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 272,
+     "acres": 0.2,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 273,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 274,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 275,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 276,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 277,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 278,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 279,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 280,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 281,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 282,
+     "acres": 0.17,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 283,
+     "acres": 0.18,
+     "lake": false,
+     "preserve": true,
+     "golf": []
+    },
+    {
+     "number": 284,
+     "acres": 0.19,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 285,
+     "acres": 0.19,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 286,
+     "acres": 0.22,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 287,
+     "acres": 0.22,
+     "lake": false,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 290,
+     "acres": 0.22,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 291,
+     "acres": 0.21,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 4"
+     ]
+    },
+    {
+     "number": 292,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 293,
+     "acres": 0.2,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 4"
+     ]
+    },
+    {
+     "number": 294,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 295,
+     "acres": 0.23,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 4"
+     ]
+    },
+    {
+     "number": 296,
+     "acres": 0.23,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 297,
+     "acres": 0.25,
+     "lake": false,
+     "preserve": false,
+     "golf": [
+      "Sunrise 4"
+     ]
+    },
+    {
+     "number": 298,
+     "acres": 0.27,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 300,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 302,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 304,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 306,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 308,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 310,
+     "acres": 0.18,
+     "lake": true,
+     "preserve": false,
+     "golf": []
+    },
+    {
+     "number": 312,
+     "acres": 0.24,
+     "lake": true,
+     "preserve": false,
+     "golf": [
+      "Sunrise 4"
+     ]
+    }
+   ],
+   "entrance": [
+    -80.14787,
+    26.8473
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 0.9,
+    "westGate": 1.1,
+    "eastGate": 1.1
+   }
+  },
+  {
+   "id": "vizcaya-estates",
+   "village": "Vizcaya Estates",
+   "streets": [
+    "Trieste Dr",
+    "Via Emilia",
+    "Vizcaya Estates Dr"
+   ],
+   "plats": [
+    "MIRASOL PAR 18",
+    "MIRASOL PARS H & I"
+   ],
+   "homes": 54,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.26,
+    "min": 0.23,
+    "max": 0.41
+   },
+   "settings": {
+    "lake": 54,
+    "golf": 0,
+    "preserve": 0,
+    "holes": []
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3309,
+     4225
+    ],
+    "year": [
+     2002,
+     2005
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.13585,
+    26.84994
+   ],
+   "entrance": [
+    -80.13409,
+    26.85032
+   ],
+   "connectsTo": [
+    "Vizcaya Dr"
+   ],
+   "miles": {
+    "clubhouse": 2,
+    "westGate": 2.2,
+    "eastGate": 0.1
+   }
+  },
+  {
+   "id": "villa-vizcaya",
+   "village": "Villa Vizcaya",
+   "streets": [
+    "Via Placita",
+    "Via Toledo",
+    "Vizcaya Dr"
+   ],
+   "plats": [
+    "MIRASOL PARS H & I"
+   ],
+   "homes": 79,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.19,
+    "min": 0.17,
+    "max": 0.34
+   },
+   "settings": {
+    "lake": 78,
+    "golf": 0,
+    "preserve": 0,
+    "holes": []
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2934,
+     4060
+    ],
+    "year": [
+     2002,
+     2003
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.1341,
+    26.84793
+   ],
+   "entrance": [
+    -80.13383,
+    26.85104
+   ],
+   "connectsTo": [
+    "Andalusia Dr",
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.9,
+    "westGate": 2.2,
+    "eastGate": 0
+   }
+  },
+  {
+   "id": "villa-vasari",
+   "village": "Villa Vasari",
+   "streets": [
+    "Villa Vasari Dr"
+   ],
+   "plats": [
+    "VILLA VASARI AT MIRASOL CONDOMINIUM"
+   ],
+   "homes": 32,
+   "condo": true,
+   "lotAcres": null,
+   "settings": null,
+   "sample": {
+    "homes": 0,
+    "area": null,
+    "year": [
+     2004,
+     2005
+    ],
+    "stories": [
+     1,
+     1
+    ]
+   },
+   "position": [
+    -80.15692,
+    26.8471
+   ],
+   "entrance": [
+    -80.1577,
+    26.84723
+   ],
+   "connectsTo": [
+    "Mirasol Blvd"
+   ],
+   "miles": {
+    "clubhouse": 0.3,
+    "westGate": 0.5,
+    "eastGate": 1.9
+   }
+  },
+  {
+   "id": "via-capri",
+   "village": "Capri",
+   "streets": [
+    "Via Capri"
+   ],
+   "plats": [
+    "MIRASOL PAR 1"
+   ],
+   "homes": 18,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.34,
+    "min": 0.33,
+    "max": 0.62
+   },
+   "settings": {
+    "lake": 16,
+    "golf": 0,
+    "preserve": 0,
+    "holes": []
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     5121,
+     7902
+    ],
+    "year": [
+     2001,
+     2004
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.15589,
+    26.84488
+   ],
+   "entrance": [
+    -80.15743,
+    26.84421
+   ],
+   "connectsTo": [
+    "Mirasol Blvd"
+   ],
+   "miles": {
+    "clubhouse": 0.3,
+    "westGate": 0.3,
+    "eastGate": 1.9
+   }
+  },
+  {
+   "id": "via-palacio",
+   "village": "Palacio",
+   "streets": [
+    "Via Palacio"
+   ],
+   "plats": [
+    "MIRASOL PAR 10",
+    "MIRASOL PAR 9"
+   ],
+   "homes": 70,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.4,
+    "min": 0.31,
+    "max": 0.7
+   },
+   "settings": {
+    "lake": 30,
+    "golf": 8,
+    "preserve": 10,
+    "holes": [
+     {
+      "hole": "Sunset 15",
+      "lots": 6
+     },
+     {
+      "hole": "Sunset 17",
+      "lots": 2
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     4646,
+     8170
+    ],
+    "year": [
+     2005,
+     2012
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.15626,
+    26.85404
+   ],
+   "entrance": [
+    -80.15602,
+    26.85416
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 0.6,
+    "westGate": 1.2,
+    "eastGate": 2.6
+   }
+  },
+  {
+   "id": "terra-linda",
+   "village": "Terra Linda",
+   "streets": [
+    "Terra Linda Pl"
+   ],
+   "plats": [
+    "MIRASOL PAR 17"
+   ],
+   "homes": 31,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.24,
+    "min": 0.24,
+    "max": 0.42
+   },
+   "settings": {
+    "lake": 18,
+    "golf": 3,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunrise 7",
+      "lots": 3
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3622,
+     5262
+    ],
+    "year": [
+     2006,
+     2009
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.13824,
+    26.84909
+   ],
+   "entrance": [
+    -80.13953,
+    26.85034
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.5,
+    "westGate": 1.8,
+    "eastGate": 0.4
+   }
+  },
+  {
+   "id": "via-mariposa",
+   "village": "Mariposa",
+   "streets": [
+    "Via Mariposa"
+   ],
+   "plats": [
+    "MIRASOL PAR 7"
+   ],
+   "homes": 38,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.23,
+    "min": 0.23,
+    "max": 0.33
+   },
+   "settings": {
+    "lake": 25,
+    "golf": 17,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunset 12",
+      "lots": 14
+     },
+     {
+      "hole": "Sunset 13",
+      "lots": 3
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3656,
+     5037
+    ],
+    "year": [
+     2004,
+     2005
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.16213,
+    26.8501
+   ],
+   "entrance": [
+    -80.1599,
+    26.85044
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 0.2,
+    "westGate": 0.8,
+    "eastGate": 2.2
+   }
+  },
+  {
+   "id": "talavera",
+   "village": "Talavera",
+   "streets": [
+    "Talavera Pl"
+   ],
+   "plats": [
+    "MIRASOL PAR 11"
+   ],
+   "homes": 25,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.3,
+    "min": 0.3,
+    "max": 0.42
+   },
+   "settings": {
+    "lake": 15,
+    "golf": 4,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunrise 1",
+      "lots": 3
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     6153,
+     6421
+    ],
+    "year": [
+     2003,
+     2008
+    ],
+    "stories": [
+     2,
+     2
+    ]
+   },
+   "position": [
+    -80.15351,
+    26.84986
+   ],
+   "entrance": [
+    -80.15223,
+    26.8485
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 0.6,
+    "westGate": 0.8,
+    "eastGate": 1.4
+   }
+  },
+  {
+   "id": "via-quantera",
+   "village": "Quantera",
+   "streets": [
+    "Via Quantera"
+   ],
+   "plats": [
+    "MIRASOL PAR 12"
+   ],
+   "homes": 38,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.33,
+    "min": 0.26,
+    "max": 0.54
+   },
+   "settings": {
+    "lake": 18,
+    "golf": 3,
+    "preserve": 19,
+    "holes": [
+     {
+      "hole": "Sunrise 16",
+      "lots": 3
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3727,
+     4683
+    ],
+    "year": [
+     2004,
+     2005
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.14903,
+    26.85029
+   ],
+   "entrance": [
+    -80.14921,
+    26.84848
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 0.8,
+    "westGate": 1,
+    "eastGate": 1.2
+   }
+  },
+  {
+   "id": "remo-place",
+   "village": "San Remo",
+   "streets": [
+    "Remo Pl"
+   ],
+   "plats": [
+    "MIRASOL PAR 25"
+   ],
+   "homes": 56,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.32,
+    "min": 0.26,
+    "max": 0.46
+   },
+   "settings": {
+    "lake": 30,
+    "golf": 1,
+    "preserve": 27,
+    "holes": []
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3842,
+     4860
+    ],
+    "year": [
+     2006,
+     2010
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.14497,
+    26.85183
+   ],
+   "entrance": [
+    -80.14241,
+    26.84951
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.3,
+    "westGate": 1.6,
+    "eastGate": 0.6
+   }
+  },
+  {
+   "id": "olivera-way",
+   "village": "Olivera",
+   "streets": [
+    "Olivera Way"
+   ],
+   "plats": [
+    "MIRASOL PAR 6"
+   ],
+   "homes": 41,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.2,
+    "min": 0.2,
+    "max": 0.27
+   },
+   "settings": {
+    "lake": 9,
+    "golf": 21,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunset 11",
+      "lots": 12
+     },
+     {
+      "hole": "Sunset 12",
+      "lots": 9
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3163,
+     4259
+    ],
+    "year": [
+     2003,
+     2005
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.1618,
+    26.8482
+   ],
+   "entrance": [
+    -80.15973,
+    26.84833
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 0.1,
+    "westGate": 0.7,
+    "eastGate": 2
+   }
+  },
+  {
+   "id": "esperanza-way",
+   "village": "Esperanza",
+   "streets": [
+    "Esperanza Way"
+   ],
+   "plats": [
+    "MIRASOL PAR 3"
+   ],
+   "homes": 68,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.18,
+    "min": 0.16,
+    "max": 0.27
+   },
+   "settings": {
+    "lake": 46,
+    "golf": 25,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunset 6",
+      "lots": 19
+     },
+     {
+      "hole": "Sunset 7",
+      "lots": 6
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2490,
+     2985
+    ],
+    "year": [
+     2002,
+     2003
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.15881,
+    26.84193
+   ],
+   "entrance": [
+    -80.15703,
+    26.84379
+   ],
+   "connectsTo": [
+    "Mirasol Blvd"
+   ],
+   "miles": {
+    "clubhouse": 0.4,
+    "westGate": 0.3,
+    "eastGate": 1.9
+   }
+  },
+  {
+   "id": "via-paradisio",
+   "village": "Paradisio",
+   "streets": [
+    "Via Paradisio"
+   ],
+   "plats": [
+    "MIRASOL PAR 4"
+   ],
+   "homes": 46,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.21,
+    "min": 0.2,
+    "max": 0.27
+   },
+   "settings": {
+    "lake": 9,
+    "golf": 27,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunset 7",
+      "lots": 16
+     },
+     {
+      "hole": "Sunset 9",
+      "lots": 10
+     },
+     {
+      "hole": "Sunset 8",
+      "lots": 2
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3018,
+     4184
+    ],
+    "year": [
+     2001,
+     2003
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.15981,
+    26.84388
+   ],
+   "entrance": [
+    -80.15772,
+    26.84486
+   ],
+   "connectsTo": [
+    "Mirasol Blvd"
+   ],
+   "miles": {
+    "clubhouse": 0.3,
+    "westGate": 0.4,
+    "eastGate": 1.9
+   }
+  },
+  {
+   "id": "via-florenza",
+   "village": null,
+   "streets": [
+    "Via Florenza"
+   ],
+   "plats": [
+    "MIRASOL PAR 5"
+   ],
+   "homes": 33,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.23,
+    "min": 0.23,
+    "max": 0.36
+   },
+   "settings": {
+    "lake": 12,
+    "golf": 21,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunset 10",
+      "lots": 17
+     },
+     {
+      "hole": "Sunset 11",
+      "lots": 4
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3784,
+     5160
+    ],
+    "year": [
+     2002,
+     2004
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.16143,
+    26.8462
+   ],
+   "entrance": [
+    -80.15964,
+    26.84693
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 0,
+    "westGate": 0.6,
+    "eastGate": 1.9
+   }
+  },
+  {
+   "id": "bianca-drive",
+   "village": "Bianca",
+   "streets": [
+    "Bianca Dr"
+   ],
+   "plats": [
+    "MIRASOL PAR 15"
+   ],
+   "homes": 41,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.17,
+    "min": 0.17,
+    "max": 0.35
+   },
+   "settings": {
+    "lake": 13,
+    "golf": 11,
+    "preserve": 1,
+    "holes": [
+     {
+      "hole": "Sunrise 3",
+      "lots": 6
+     },
+     {
+      "hole": "Sunrise 4",
+      "lots": 5
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2500,
+     3323
+    ],
+    "year": [
+     2006,
+     2010
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.1462,
+    26.84535
+   ],
+   "entrance": [
+    -80.1463,
+    26.84696
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1,
+    "westGate": 1.3,
+    "eastGate": 1
+   }
+  },
+  {
+   "id": "viera-drive",
+   "village": "Riviera",
+   "streets": [
+    "Viera Dr"
+   ],
+   "plats": [
+    "MIRASOL PAR 16"
+   ],
+   "homes": 78,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.23,
+    "min": 0.18,
+    "max": 0.42
+   },
+   "settings": {
+    "lake": 0,
+    "golf": 7,
+    "preserve": 40,
+    "holes": [
+     {
+      "hole": "Sunrise 7",
+      "lots": 7
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2958,
+     4228
+    ],
+    "year": [
+     2006,
+     2012
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.13922,
+    26.8468
+   ],
+   "entrance": [
+    -80.14097,
+    26.84951
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.4,
+    "westGate": 1.7,
+    "eastGate": 0.6
+   }
+  },
+  {
+   "id": "andalusia",
+   "village": "Andalusia",
+   "streets": [
+    "Andalusia Dr",
+    "Andalusia Way"
+   ],
+   "plats": [
+    "MIRASOL PAR 20",
+    "MIRASOL PAR F"
+   ],
+   "homes": 70,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.14,
+    "min": 0.13,
+    "max": 0.2
+   },
+   "settings": {
+    "lake": 69,
+    "golf": 0,
+    "preserve": 0,
+    "holes": []
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2092,
+     2678
+    ],
+    "year": [
+     2003,
+     2005
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.13331,
+    26.85328
+   ],
+   "entrance": [
+    -80.13383,
+    26.85104
+   ],
+   "connectsTo": [
+    "Vizcaya Dr",
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.9,
+    "westGate": 2.2,
+    "eastGate": 0
+   }
+  },
+  {
+   "id": "dalena-way",
+   "village": "Magdalena",
+   "streets": [
+    "Dalena Way"
+   ],
+   "plats": [
+    "MIRASOL PAR 21"
+   ],
+   "homes": 29,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.18,
+    "min": 0.17,
+    "max": 0.27
+   },
+   "settings": {
+    "lake": 28,
+    "golf": 0,
+    "preserve": 0,
+    "holes": []
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2938,
+     4107
+    ],
+    "year": [
+     2006,
+     2006
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.1356,
+    26.85319
+   ],
+   "entrance": [
+    -80.13563,
+    26.85178
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.8,
+    "westGate": 2,
+    "eastGate": 0.2
+   }
+  },
+  {
+   "id": "siesta-way",
+   "village": "Siesta",
+   "streets": [
+    "Siesta Way"
+   ],
+   "plats": [
+    "MIRASOL PAR 22"
+   ],
+   "homes": 29,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.21,
+    "min": 0.2,
+    "max": 0.25
+   },
+   "settings": {
+    "lake": 29,
+    "golf": 0,
+    "preserve": 0,
+    "holes": []
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2947,
+     4107
+    ],
+    "year": [
+     2006,
+     2008
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.13753,
+    26.85328
+   ],
+   "entrance": [
+    -80.13714,
+    26.85193
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.7,
+    "westGate": 1.9,
+    "eastGate": 0.3
+   }
+  },
+  {
+   "id": "tranquilla-drive",
+   "village": null,
+   "streets": [
+    "Tranquilla Dr"
+   ],
+   "plats": [
+    "MIRASOL PAR 23"
+   ],
+   "homes": 40,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.2,
+    "min": 0.2,
+    "max": 0.34
+   },
+   "settings": {
+    "lake": 40,
+    "golf": 0,
+    "preserve": 0,
+    "holes": []
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     2893,
+     4042
+    ],
+    "year": [
+     2004,
+     2005
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.13943,
+    26.85289
+   ],
+   "entrance": [
+    -80.13841,
+    26.85129
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.6,
+    "westGate": 1.9,
+    "eastGate": 0.4
+   }
+  },
+  {
+   "id": "monte-carlo-drive",
+   "village": "Monte Carlo",
+   "streets": [
+    "Monte Carlo Dr"
+   ],
+   "plats": [
+    "MIRASOL PAR 24"
+   ],
+   "homes": 50,
+   "condo": false,
+   "lotAcres": {
+    "median": 0.2,
+    "min": 0.2,
+    "max": 0.26
+   },
+   "settings": {
+    "lake": 24,
+    "golf": 22,
+    "preserve": 0,
+    "holes": [
+     {
+      "hole": "Sunrise 8",
+      "lots": 12
+     },
+     {
+      "hole": "Sunrise 9",
+      "lots": 11
+     }
+    ]
+   },
+   "sample": {
+    "homes": 8,
+    "area": [
+     3115,
+     4292
+    ],
+    "year": [
+     2004,
+     2006
+    ],
+    "stories": [
+     1,
+     2
+    ]
+   },
+   "position": [
+    -80.14108,
+    26.85206
+   ],
+   "entrance": [
+    -80.13992,
+    26.85
+   ],
+   "connectsTo": [
+    "Mirasol Way"
+   ],
+   "miles": {
+    "clubhouse": 1.5,
+    "westGate": 1.7,
+    "eastGate": 0.5
+   }
+  }
+ ]
+}

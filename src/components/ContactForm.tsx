@@ -49,6 +49,8 @@ export interface ContactFormProps {
   submitLabel?: string
   /** What the visitor is asking for, on a club-community page. Sent as a key; the server maps it to CRM tags. */
   inquiryType?: ClubInquiryType
+  /** A street or property address, held by the parent so a page link can fill it in. */
+  addressField?: { value: string; onChange: (value: string) => void; required?: boolean }
   className?: string
 }
 
@@ -66,11 +68,13 @@ export default function ContactForm({
   initialMessage,
   submitLabel = 'Send Message',
   inquiryType,
+  addressField,
   className = '',
 }: ContactFormProps) {
   const [values, setValues] = useState<FormValues>({ ...EMPTY, message: initialMessage ?? '' })
   const [phoneConsent, setPhoneConsent] = useState(false)
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({})
+  const [addressMissing, setAddressMissing] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
   const startedRef = useRef(false)
   const submittingRef = useRef(false)
@@ -96,7 +100,9 @@ export default function ContactForm({
     e.preventDefault()
     const nextErrors = validate(values)
     setErrors(nextErrors)
-    const firstError = Object.keys(nextErrors)[0]
+    const needsAddress = !!addressField?.required && !addressField.value.trim()
+    setAddressMissing(needsAddress)
+    const firstError = Object.keys(nextErrors)[0] ?? (needsAddress ? 'address' : undefined)
     if (firstError) {
       document.getElementById(id(firstError))?.focus()
       return
@@ -120,6 +126,7 @@ export default function ContactForm({
           ctaPlacement,
           pageName,
           inquiryType,
+          propertyAddress: addressField?.value.trim() || undefined,
           sourcePageUrl: window.location.href,
           submittedAt: new Date().toISOString(),
           utmSource,
@@ -262,6 +269,34 @@ export default function ContactForm({
           </p>
         )}
       </div>
+
+      {addressField && (
+        <div>
+          <label htmlFor={id('address')} className={labelCls}>
+            Street or property address {addressField.required ? '*' : <span className="text-slate-500">(Optional)</span>}
+          </label>
+          <input
+            id={id('address')}
+            name="propertyAddress"
+            type="text"
+            required={addressField.required}
+            maxLength={200}
+            autoComplete="street-address"
+            value={addressField.value}
+            onFocus={handleFocus}
+            onChange={(e) => addressField.onChange(e.target.value)}
+            aria-invalid={addressMissing && !addressField.value.trim()}
+            aria-describedby={addressMissing && !addressField.value.trim() ? id('address-error') : undefined}
+            className={inputCls}
+            placeholder="Street name, or the full address"
+          />
+          {addressMissing && !addressField.value.trim() && (
+            <p id={id('address-error')} role="alert" className="mt-1 text-xs text-red-600">
+              Please enter the street or property address.
+            </p>
+          )}
+        </div>
+      )}
 
       <div>
         <label htmlFor={id('message')} className={labelCls}>

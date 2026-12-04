@@ -10,6 +10,7 @@ import {
   isValidName,
   isValidPageName,
   isValidPlacement,
+  isValidPropertyAddress,
   isValidOptionalPhone,
   splitName,
   type ContactRequestSubmission,
@@ -34,7 +35,7 @@ export async function POST(req: NextRequest) {
   if (!isValidName(name) || !isValidEmail(email)) {
     return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })
   }
-  if (!isValidOptionalPhone(phone) || !isValidMessage(body.message)) {
+  if (!isValidOptionalPhone(phone) || !isValidMessage(body.message) || !isValidPropertyAddress(body.propertyAddress)) {
     return NextResponse.json({ error: 'Invalid submission' }, { status: 400 })
   }
   if (!isValidPlacement(body.ctaPlacement) || !isValidPageName(body.pageName) || !isValidInquiryType(body.inquiryType)) {

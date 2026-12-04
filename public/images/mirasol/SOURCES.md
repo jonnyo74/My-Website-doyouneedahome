@@ -9,9 +9,9 @@ camera metadata stripped on export). The raws are **not committed**. The three b
 
 | File | From | Depicts | Used in |
 |---|---|---|---|
-| `mirasol-sign-lake-fountain.jpg` | `IMG_6906` | "Mirasol" sign wall beside a lake with a jet fountain, blue sky | Community **hero** and OG image; *Best Neighborhoods in Palm Beach Gardens* (Mirasol/BallenIsles/Old Palm section) |
-| `mirasol-fountain-roundabout.jpg` | `IMG_6905` | Tiered white fountain in a roundabout, date palms, coleus beds | Community gallery (tall bento tile); *Local Guide to Palm Beach Gardens* ("The gated golf communities") |
-| `mirasol-sign-lake-storm.jpg` | `IMG_6907` | Same sign wall and lake fountain, wider, under storm clouds | Community gallery |
+| `mirasol-sign-lake-fountain.jpg` | `IMG_6906` | "Mirasol" sign wall beside a lake with a jet fountain, blue sky | Mirasol page **hero** and OG image; *Best Neighborhoods in Palm Beach Gardens* (Mirasol/BallenIsles/Old Palm section) |
+| `mirasol-fountain-roundabout.jpg` | `IMG_6905` | Tiered white fountain in a roundabout, date palms, coleus beds | Mirasol page (street map section, "At the club"); *Local Guide to Palm Beach Gardens* ("The gated golf communities") |
+| `mirasol-sign-lake-storm.jpg` | `IMG_6907` | Same sign wall and lake fountain, wider, under storm clouds | Mirasol page (sales section) |
 
 No people, and no branding other than Mirasol's own sign.
 
@@ -36,4 +36,4 @@ re-export of a committed frame.
 elevation, kitchen, living room, bedroom and sitting area. They are the same frames as
 `public/public/Mirasol/IMG_0514`, `IMG_0547`–`0550` and `246F3DF6-….jpg`. Provenance was
 not recorded when they were added. Until 2026-09-26 they were the whole gallery, so the
-hero was a single house's pool. They now sit behind the three community shots.
+hero was a single house's pool. Since the December 2026 rebuild the Mirasol page does not use them.

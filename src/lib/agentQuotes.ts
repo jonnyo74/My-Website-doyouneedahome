@@ -91,7 +91,7 @@ export const agentQuotes: Record<string, AgentQuotes> = {
 
   'mirasol': {
     christineQuote: "Mirasol is for buyers at the top of the Palm Beach Gardens market — two championship courses by Tom Fazio and Arthur Hills, and a member-owned club. I work this market with the discretion it requires.",
-    johnQuote: "At Mirasol the membership on the home matters as much as the house. Before we tour, I confirm whether a home carries Golf, Sports or Social, and walk buyers through the dues and the upgrade waiting list, so nobody falls for a house that doesn't fit how they want to use the club.",
+    johnQuote: "At Mirasol the membership on the home matters as much as the house. Before we tour, I confirm whether a home carries Golf, Sports or Social, and walk buyers through what the club publishes and what its membership office has to confirm for that address, so nobody falls for a house that doesn't fit how they want to use the club.",
   },
 
   'ibis': {
