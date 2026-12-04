@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
 import { CLUB_INQUIRY_TYPES, isClubInquiryType, type ClubInquiryType } from '@/lib/clubInquiry'
 
-// Street sales is an owner's question; a page has to ask for it by name.
-const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => t !== 'street-sales')
+// These are offered only on pages that ask for them by name.
+const OPT_IN: ClubInquiryType[] = ['street-sales', 'closed-sales', 'consultation', 'estate-valuation']
+const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => !OPT_IN.includes(t))
 const NO_TYPES: ClubInquiryType[] = []
 
 /**
@@ -25,6 +26,8 @@ export default function ClubInquiry({
   addressTypes = NO_TYPES,
   /** How the message box asks about a photo, after an InquiryLink with `askAboutPhotos`. */
   photoAsk,
+  /** One-tap phrases offered with every topic, such as the community's residential collections. */
+  choices,
 }: {
   community: string
   defaultType?: ClubInquiryType
@@ -32,6 +35,7 @@ export default function ClubInquiry({
   labels?: Partial<Record<ClubInquiryType, string>>
   addressTypes?: ClubInquiryType[]
   photoAsk?: { label: string; placeholder: string; suggestions: string[] }
+  choices?: { label: string; suggestions: string[] }
 }) {
   const [type, setType] = useState<ClubInquiryType>(defaultType)
   const [address, setAddress] = useState('')
@@ -80,11 +84,11 @@ export default function ClubInquiry({
         idPrefix="club-inquiry"
         inquiryType={type}
         addressField={
-          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' } : undefined
+          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' || type === 'estate-valuation' } : undefined
         }
         submitLabel={label(type)}
-        messageLabel={ask?.label}
-        messageSuggestions={ask?.suggestions}
+        messageLabel={ask?.label ?? choices?.label}
+        messageSuggestions={ask?.suggestions ?? choices?.suggestions}
         messagePlaceholder={ask?.placeholder ?? CLUB_INQUIRY_TYPES[type].placeholder}
       />
     </div>

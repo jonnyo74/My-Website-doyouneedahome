@@ -72,6 +72,24 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Showing Request',
     placeholder: 'What you want to see, and the days that suit you.',
   },
+  'closed-sales': {
+    label: 'Request Recent Closed Sales',
+    crmLabel: 'Closed Sales Request',
+    tag: 'Closed Sales Request',
+    placeholder: 'The collection, street or home you want comparable sales for, and your timing.',
+  },
+  consultation: {
+    label: 'Schedule a Private Consultation',
+    crmLabel: 'Private Consultation',
+    tag: 'Consultation Request',
+    placeholder: 'Buying, selling or both? Tell us the days and times that suit you.',
+  },
+  'estate-valuation': {
+    label: 'Request a Confidential Estate Valuation',
+    crmLabel: 'Estate Valuation (Owner)',
+    tag: 'Valuation Request',
+    placeholder: 'Anything we should know about your home: collection, setting, updates, and your timing.',
+  },
 } as const
 
 export type ClubInquiryType = keyof typeof CLUB_INQUIRY_TYPES

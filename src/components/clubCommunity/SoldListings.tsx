@@ -36,7 +36,8 @@ type View = { state: 'loading' } | { state: 'ready'; rows: SoldRow[] } | { state
 const TIMEOUT_MS = 10_000
 let seq = 0
 
-function fetchSold(search: Record<string, unknown>): Promise<SoldRow[] | null> {
+/** The raw provider rows for one search, or null if the feed failed. */
+export function fetchSold(search: Record<string, unknown>): Promise<SoldRow[] | null> {
   return new Promise((resolve) => {
     const name = `__soldListings${seq++}`
     const w = window as unknown as Record<string, unknown>

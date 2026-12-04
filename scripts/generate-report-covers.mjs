@@ -36,6 +36,10 @@ const REPORTS = [
     file: 'private/reports/florida-condo-buyers-due-diligence-checklist-2026.pdf',
     coverSlug: 'condo-due-diligence-cover',
   },
+  {
+    file: 'private/reports/old-palm-golf-club-buyer-membership-guide-2026.pdf',
+    coverSlug: 'old-palm-guide-cover',
+  },
 ]
 
 const OUT_DIR = 'public/images/reports'
@@ -62,7 +66,8 @@ async function writeSizes(source, coverSlug) {
   }
 }
 
-for (const report of REPORTS) {
+const only = process.argv[2]
+for (const report of REPORTS.filter((r) => !only || r.coverSlug.includes(only))) {
   if (!(await exists(report.file))) {
     console.error(`Missing PDF: ${report.file}`)
     process.exitCode = 1

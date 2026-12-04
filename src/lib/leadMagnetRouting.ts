@@ -275,6 +275,7 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/mirasol',
   // Panther National's own listings, membership and tour requests replace the county report offers.
   '/communities/panther-national',
+  '/communities/old-palm',
   ...Object.values(leadMagnets).map((m) => m.landingPage),
   // Blog posts that carry Discover The Palm Beaches photos: no sticky bar or exit-intent offer.
   ...DISCOVER_POST_PATHS,
