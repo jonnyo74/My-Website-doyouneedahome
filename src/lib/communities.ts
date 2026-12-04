@@ -4185,6 +4185,8 @@ export const neighborhoods: CommunityItem[] = [
     region: 'Jupiter',
     ylopoLocation: 'Jonathans Landing', // the MLS drops the apostrophe
     dateModified: '2026-12-04',
+    metaTitle: "Jonathan's Landing Jupiter: Homes, Golf & Boating Guide",
+    metaDescription: "Jonathan's Landing homes for sale in Jupiter: all 27 villages, community map, optional golf membership, three courses, marina and docks, HOA and condo checks.",
     description: 'A gated Jupiter golf and boating community of 27 villages near the Intracoastal Waterway, with golf club and marina memberships that its property owners association calls optional.',
     overview:
       "Jonathan's Landing is a gated community of about 1,234 homes in 27 villages, according to its property owners association: 18 villages of single-family homes, four of townhomes and five of condominiums. It sits south of Indiantown Road, between Alternate A1A and the Intracoastal Waterway, and has a Jupiter mailing address, but the Town of Jupiter lists it as unincorporated Palm Beach County. The Jonathan's Landing Golf Club has three courses. The Village course, renovated by Beau Welling Design in 2024, is at the Village campus on Captain Kirle Drive. The other two are at the separate Old Trail campus on SE Clubhouse Drive: the Match course, renovated by Gil Hanse and Jim Wagner in 2021, and the Medal course by Tom Fazio, 2017. On the water, several villages have private docks, and others do not. The association's marina link goes to Loggerhead Marinas' Jupiter Marina on Casseekey Island Road, which lists 257 dry-stack slips for boat storage, a fuel dock and pump-out service. Check water depth, dock length, bridges on your route and slip availability for your own boat.",

@@ -56,6 +56,8 @@ export interface ContactFormProps {
   submitLabel?: string
   /** What the visitor is asking for, on a club-community page. Sent as a key; the server maps it to CRM tags. */
   inquiryType?: ClubInquiryType
+  /** Optional village, home type, golf and boating answers, as keys from lib/clubInterests. */
+  interests?: Record<string, string>
   /** A street or property address, held by the parent so a page link can fill it in. */
   addressField?: { value: string; onChange: (value: string) => void; required?: boolean }
   className?: string
@@ -79,6 +81,7 @@ export default function ContactForm({
   submitLabel = 'Send Message',
   inquiryType,
   addressField,
+  interests,
   className = '',
 }: ContactFormProps) {
   const [values, setValues] = useState<FormValues>({ ...EMPTY, message: initialMessage ?? '' })
@@ -149,6 +152,7 @@ export default function ContactForm({
           ctaPlacement,
           pageName,
           inquiryType,
+          interests,
           propertyAddress: addressField?.value.trim() || undefined,
           sourcePageUrl: window.location.href,
           ...(ctaPlacement === 'contact-page' && {

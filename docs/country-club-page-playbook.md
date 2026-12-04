@@ -138,3 +138,26 @@ page is `components/CountryClubHub.tsx`.
 - Leads arrive tagged `Community: Palm Beach County Country Clubs` and
   `Club Comparison Request` (or the topic chosen). The ticked clubs are the first
   line of the message.
+
+## Multi-village pages: Jonathan's Landing
+
+`/communities/jonathans-landing` (rebuilt 2026-12-04) covers 27 villages on one
+page; there are no village URLs.
+
+| Layer | File |
+|---|---|
+| Villages (type, setting, docks, pool, checks) | `src/lib/jonathansLandingVillages.ts` |
+| Copy, sources, open questions (`NOT_VERIFIED`) | `src/lib/jonathansLanding.ts` |
+| County counts, sales, map and campus sketch | `scripts/build-jonathans-landing-data.mjs` |
+| MLS subdivision aliases and search links | `src/lib/jonathansLandingScope.ts` |
+| Village, home type, golf and boating form answers | `src/lib/clubInterests.ts` |
+| Page and its client pieces | `src/components/JonathansLandingLanding.tsx`, `src/components/jonathansLanding/` |
+
+- The fee policy above applies. `jonathansLanding.test.ts` fails on any `$` in copy.
+- A dock is "described" only where the association says so; a mapped salt-water
+  lot never means a dock or ocean access.
+- The market table and village sales ranges are dated and come from the build
+  script (a range needs 5 or more sales). Re-run it to refresh them.
+- Bay Head and Jonathan's Island have no village search until the feed shows a
+  name for them.
+- Interest answers are sent as keys; the server turns known keys into CRM tags.
