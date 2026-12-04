@@ -12,7 +12,16 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`
  *
  *   <ClubMembershipCta community="Admirals Cove" slug="admirals-cove" />
  */
-export default function ClubMembershipCta({ community, slug }: { community: string; slug: string }) {
+export default function ClubMembershipCta({
+  community,
+  slug,
+  secondary = 'ownership-costs',
+}: {
+  community: string
+  slug: string
+  /** The second button: total ownership costs, or a membership check for one address. */
+  secondary?: 'ownership-costs' | 'membership-check'
+}) {
   const fees = publishableFees(slug)
   return (
     <aside
@@ -59,8 +68,8 @@ export default function ClubMembershipCta({ community, slug }: { community: stri
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
         <InquiryLink type="membership-fees" className={btnPrimary} />
-        <InquiryLink type="ownership-costs" className={btnGhostDark}>
-          Understand the Total Cost of Ownership
+        <InquiryLink type={secondary} className={btnGhostDark}>
+          {secondary === 'ownership-costs' ? 'Understand the Total Cost of Ownership' : undefined}
         </InquiryLink>
       </div>
       <p className="mt-5 text-xs leading-6 text-white/85">

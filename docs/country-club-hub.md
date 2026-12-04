@@ -55,14 +55,13 @@ existing `/api/contact-requests` path.
 
 ## Existing pages that disagree with what was found (not changed)
 
-- Loxahatchee Club page: Forbes "Platinum", "referral-only", price range. A rebuild is committed on `feat/loxahatchee-club`.
 - Jupiter Country Club page: Greg Norman design; the current Invited pages we read do not name Norman.
 - Jonathan's Landing page: "deep-water marina", "full-service marina", price ranges; not confirmed.
-- Panther National page: old copy and price ranges. A rebuild reached main (PR #191) after this branch was cut.
 - Several of these pages print home price ranges with no source.
 
-## Merging with other branches
+## Merge with main
 
-`feat/loxahatchee-club` and `feat/panther-national` also edit `package.json` (the
-test list) and `communities/[slug]/page.tsx`. Expect a small conflict on the
-`test` script line; keep every test file.
+Main, including the rebuilt Loxahatchee Club and Panther National pages, was
+merged into this branch on December 4, 2026. Conflicts in `package.json`,
+`ContactForm.tsx`, `ClubInquiry.tsx` and `ReviewedBy.tsx` were resolved by keeping
+both sides. Both rebuilt pages now show the link back to this comparison.

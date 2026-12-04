@@ -41,6 +41,14 @@ export const PHOTOS = {
 export const GALLERY_NOTE =
   'Photographs of individual homes in Mirasol, shown for a feel of the neighborhood. A photo here does not mean that home is for sale, and views, pools and finishes differ from home to home.'
 
+/** The call to action under the last gallery, and how the inquiry form asks about it. */
+export const VIEW_CTA = {
+  button: 'Find a Mirasol home with this kind of view',
+  label: 'What did you like in the photos?',
+  placeholder: 'A view, a pool, a room: anything the home should have, plus your price range.',
+  suggestions: ['Lake view', 'Fairway view', 'Screened pool'],
+}
+
 export const GALLERIES = [
   {
     id: 'water',
@@ -58,8 +66,8 @@ export const GALLERIES = [
     id: 'golf',
     title: 'Golf views and outdoor living',
     photos: [
-      { src: '/images/mirasol/mirasol-screened-pool-golf.jpg', alt: 'A screened pool and tiled spa facing a pond, marsh grass and a fairway', caption: 'A screened pool and spa looking over water toward the golf course.' },
       { src: '/images/mirasol/mirasol-screened-spa-fairway.jpg', alt: 'A spa inside a screen enclosure with a fairway, sand bunker and pond beyond', caption: 'The fairway and bunker seen from a screened spa.' },
+      { src: '/images/mirasol/mirasol-screened-pool-golf.jpg', alt: 'A screened pool and tiled spa facing a pond, marsh grass and a fairway', caption: 'A screened pool and spa looking over water toward the golf course.' },
       { src: '/images/mirasol/mirasol-screened-patio-seating.jpg', alt: 'A glass patio table and teal cushioned chairs beside a screened pool facing water', caption: 'Seating beside a screened pool.' },
       { src: '/images/mirasol/mirasol-backyard-putting-green.jpg', alt: 'A backyard artificial putting green and sand bunker edged by hedges and palms', caption: 'A private backyard putting green with a sand bunker.' },
       { src: '/images/mirasol/mirasol-covered-lanai-dining.jpg', alt: 'A long wooden dining table on a covered lanai looking out to the pool and palms', caption: 'A covered lanai set for a long dinner.' },

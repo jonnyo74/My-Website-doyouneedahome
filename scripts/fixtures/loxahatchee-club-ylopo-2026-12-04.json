@@ -1,0 +1,1725 @@
+{
+ "retrieved": "2026-12-04",
+ "active": [
+  {
+   "mlsNumber": "B26105846",
+   "address": {
+    "fullStreetAddress": "185 Birkdale Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26106074",
+   "address": {
+    "fullStreetAddress": "191 Birkdale Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26095723",
+   "address": {
+    "fullStreetAddress": "206 Locha Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "STONEBRIAR",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 7 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26094016",
+   "address": {
+    "fullStreetAddress": "210 Echo Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 9 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26093710",
+   "address": {
+    "fullStreetAddress": "136 Echo Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 3 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26089033",
+   "address": {
+    "fullStreetAddress": "151 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 8 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26090404",
+   "address": {
+    "fullStreetAddress": "198 Birkdale Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 4 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26081556",
+   "address": {
+    "fullStreetAddress": "204 Birkdale Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 4 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26079774",
+   "address": {
+    "fullStreetAddress": "252 Locha Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "INDIAN CREEK",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 7 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26077499",
+   "address": {
+    "fullStreetAddress": "115 Echo Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 3 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26075081",
+   "address": {
+    "fullStreetAddress": "116 Echo Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 3 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26073711",
+   "address": {
+    "fullStreetAddress": "116 Terrapin Trail",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26061593",
+   "address": {
+    "fullStreetAddress": "204 Chinook Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26053572",
+   "address": {
+    "fullStreetAddress": "114 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 5 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11146489",
+   "address": {
+    "fullStreetAddress": "195 Birkdale Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 4 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  }
+ ],
+ "sold": [
+  {
+   "mlsNumber": "R11143550",
+   "address": {
+    "fullStreetAddress": "154 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 8 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11135511",
+   "address": {
+    "fullStreetAddress": "266 Locha Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26016948",
+   "address": {
+    "fullStreetAddress": "123 Echo Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 3 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26021205",
+   "address": {
+    "fullStreetAddress": "113 Terrapin Trail",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11122226",
+   "address": {
+    "fullStreetAddress": "113 Echo Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 3 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11154797",
+   "address": {
+    "fullStreetAddress": "258 Locha Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "JUPITER VILLAGE",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 7 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26004729",
+   "address": {
+    "fullStreetAddress": "113 Caballo Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "MAPLEWOOD PH 1"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11167178",
+   "address": {
+    "fullStreetAddress": "194 Locha Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "STONEBRIAR",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD PL7 PH2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11123069",
+   "address": {
+    "fullStreetAddress": "133 Hawksbill Way",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11151367",
+   "address": {
+    "fullStreetAddress": "106 Micco Circle",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11164799",
+   "address": {
+    "fullStreetAddress": "127 Echo Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 3 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11166700",
+   "address": {
+    "fullStreetAddress": "104 Weomi Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 6 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11164019",
+   "address": {
+    "fullStreetAddress": "135 Terrapin Trail",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11151532",
+   "address": {
+    "fullStreetAddress": "224 Locha Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "STONEBRIAR",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 7 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11151578",
+   "address": {
+    "fullStreetAddress": "119 Hawksbill Way",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1B PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11166973",
+   "address": {
+    "fullStreetAddress": "107 Weomi Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "The Loxahatchee Club"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11149363",
+   "address": {
+    "fullStreetAddress": "105 Weomi Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "LOXOHATCHEE CLUB",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "THE LOXAHATCHEE CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11140154",
+   "address": {
+    "fullStreetAddress": "106 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 5 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11130935",
+   "address": {
+    "fullStreetAddress": "142 Terrapin Trail",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11065406",
+   "address": {
+    "fullStreetAddress": "108 Toteka Circle",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 6 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11073129",
+   "address": {
+    "fullStreetAddress": "102 Nocossa Circle",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11071429",
+   "address": {
+    "fullStreetAddress": "209 Birkdale Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD PL 4 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11086072",
+   "address": {
+    "fullStreetAddress": "107 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 8 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11064028",
+   "address": {
+    "fullStreetAddress": "126 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 5 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11051024",
+   "address": {
+    "fullStreetAddress": "147 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 8 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11083465",
+   "address": {
+    "fullStreetAddress": "208 Locha Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11021942",
+   "address": {
+    "fullStreetAddress": "122 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD PL 5 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R10987487",
+   "address": {
+    "fullStreetAddress": "201 Birkdale Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 4 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11008486",
+   "address": {
+    "fullStreetAddress": "121 Hawksbill Way",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1B PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R10958814",
+   "address": {
+    "fullStreetAddress": "219 Echo Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 9 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R10983838",
+   "address": {
+    "fullStreetAddress": "236 Locha Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "LOXAHTACHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "The Loxahatchee Club"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R10934075",
+   "address": {
+    "fullStreetAddress": "146 Terrapin Trail",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R10960947",
+   "address": {
+    "fullStreetAddress": "135 Sota Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 11 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R10926518",
+   "address": {
+    "fullStreetAddress": "206 Micmac Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "THE LOXAHATCHEE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 1 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R10918339",
+   "address": {
+    "fullStreetAddress": "204 Birkdale Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE CLUB AT MAPLEWOOD 4 PH 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  }
+ ],
+ "nearby33458": [
+  {
+   "mlsNumber": "B26098263",
+   "address": {
+    "fullStreetAddress": "143 St Michaels Court",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "INDIAN CREEK",
+    "communityName": "STONEBRIAR"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "STONEBRIAR AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26048890",
+   "address": {
+    "fullStreetAddress": "165 St Michaels Court",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "STONEBRIAR",
+    "communityName": "STONEBRIAR OF MAPLEWOOD"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "STONEBRIAR AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26071128",
+   "address": {
+    "fullStreetAddress": "123 Augusta Court",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "INDIAN CREEK",
+    "communityName": "STONEBRIAR"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Stonebriar"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11128719",
+   "address": {
+    "fullStreetAddress": "121 Egret Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "JUPITER VILLAGE",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EGRET COVE AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11161866",
+   "address": {
+    "fullStreetAddress": "163 Spoonbill Court",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "EGRET COVE",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EGRET COVE AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11163240",
+   "address": {
+    "fullStreetAddress": "125 Egret Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "EGRET COVE AT MAPLEWOOD"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EGRET COVE AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26106255",
+   "address": {
+    "fullStreetAddress": "190 Hampton Circle",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "HAMPTONS",
+    "communityName": "THE HAMPTONS AT MAPLEWOOD"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "HAMPTONS AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26106550",
+   "address": {
+    "fullStreetAddress": "196 Hampton Circle",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "HAMPTONS",
+    "communityName": "HAMPTONS AT MAPLEWOOD"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "HAMPTONS AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26022941",
+   "address": {
+    "fullStreetAddress": "178 Hampton Place",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "HAMPTONS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "HAMPTONS AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11140130",
+   "address": {
+    "fullStreetAddress": "104 Colony E Way",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "COLONY AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "A11848810",
+   "address": {
+    "fullStreetAddress": "221 W Colony W Way",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "COLONY AT MAPLEWOOD"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "COLONY AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R10977343",
+   "address": {
+    "fullStreetAddress": "108 Colony E Way",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "COLONY AT MAPLEWOOD"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "COLONY AT MAPLEWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26065667",
+   "address": {
+    "fullStreetAddress": "208 Jones Creek Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "MAPLE ISLE",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "MAPLE ISLAND"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26059503",
+   "address": {
+    "fullStreetAddress": "710 Oklawaha Street",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "MAPLE ISLE",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "JUPITER RIVER ESTATES REPLAT"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11116176",
+   "address": {
+    "fullStreetAddress": "101 Waterbridge Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "MAPLE ISLE/MAPLE ISLAND"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "MAPLE ISLAND"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26105898",
+   "address": {
+    "fullStreetAddress": "18928 Se Windward Island Lane",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "ISLANDS OF JUPITER"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "JUPITER RIVER ESTATES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Coming Soon"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26106115",
+   "address": {
+    "fullStreetAddress": "8571 Se Bristol Way",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "JUPITER RIVER ESTATES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26104200",
+   "address": {
+    "fullStreetAddress": "8757 Se Compass Island Way",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "JUPITER RIVER ESTATES"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "JUPITER RIVER ESTATES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26106128",
+   "address": {
+    "fullStreetAddress": "18323 Loxahatchee River Road",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "PENNOCK POINT"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Pennock Point"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26103956",
+   "address": {
+    "fullStreetAddress": "131 Pennock Landing Circle",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "EASTVIEW MANOR",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PENNOCK LANDING"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26103578",
+   "address": {
+    "fullStreetAddress": "5460 Old Fort Jupiter Road",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PENNOCK POINT"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26092736",
+   "address": {
+    "fullStreetAddress": "19874 Loxahatchee Pointe Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE POINTE"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11145916",
+   "address": {
+    "fullStreetAddress": "19850 Loxahatchee Pointe Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "LOXAHATCHEE POINTE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE POINTE"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11152538",
+   "address": {
+    "fullStreetAddress": "19954 Loxahatchee Pointe Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "LOXAHATCHEE POINTE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "LOXAHATCHEE POINTE"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "R11134581",
+   "address": {
+    "fullStreetAddress": "5936 Loxahatchee Pines Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "LOXAHATCHEE PINES"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Loxahatchee Pines"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26097567",
+   "address": {
+    "fullStreetAddress": "600 Douglas Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINE GARDENS NORTH",
+    "communityName": "IRONWOOD"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IRONWOOD"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26009846",
+   "address": {
+    "fullStreetAddress": "425 Hugh Street",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINE GARDENS NORTH",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PINE GARDENS"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "mlsNumber": "B26077045",
+   "address": {
+    "fullStreetAddress": "241 Clocktower Drive",
+    "city": "Jupiter"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINE GARDENS NORTH",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "CLOCKTOWER HAMMOCK"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  }
+ ]
+}

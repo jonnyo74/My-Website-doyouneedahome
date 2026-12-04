@@ -1,0 +1,826 @@
+{
+ "about": "Trimmed Ylopo answers for the Panther National scope on 2026-12-04, plus Avenir listings that are not Panther National.",
+ "activeHomes": [
+  {
+   "mlsNumber": "B26093540",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10425 Bernina Drive",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "PANTHER NATIONAL",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26090158",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10967 Monte Rosa Drive",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "PANTHER NATIONAL AT AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26090251",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10955 Monte Rosa Drive",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "PANTHER NATIONAL",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26087693",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10409 Bernina Drive",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "PANTHER NATIONAL",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26080037",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10951 Monte Rosa Drive",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "PANTHER NATIONAL",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26046995",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10959 Monte Rosa Drive",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "PANTHER NATIONAL",
+    "neighborhoodName": null
+   }
+  }
+ ],
+ "activeLand": [
+  {
+   "mlsNumber": "B26040220",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Land"
+   },
+   "address": {
+    "fullStreetAddress": "13101 Monte Rosa Court",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   }
+  }
+ ],
+ "soldHomes": [
+  {
+   "mlsNumber": "B26004734",
+   "soldDate": "2026-11-18T00:00:00.000Z",
+   "soldPrice": "10000000.00",
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "13089 Monte Rosa Court",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "PANTHER NATIONAL",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26006541",
+   "soldDate": "2026-07-10T00:00:00.000Z",
+   "soldPrice": "7800000.00",
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10428 Bernina Court",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "R11090334",
+   "soldDate": "2026-03-16T00:00:00.000Z",
+   "soldPrice": "4200000.00",
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "13112 Monte Rosa Court",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "R11040213",
+   "soldDate": "2025-11-18T00:00:00.000Z",
+   "soldPrice": "5516594.00",
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10960 Monte Rosa Drive",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "PANTHER NATIONAL",
+    "neighborhoodName": null
+   }
+  }
+ ],
+ "soldLand": [
+  {
+   "mlsNumber": "R11135011",
+   "soldDate": "2026-11-10T00:00:00.000Z",
+   "soldPrice": "2200000.00",
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Land"
+   },
+   "address": {
+    "fullStreetAddress": "13105 Monte Rosa Court",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "R11142388",
+   "soldDate": "2026-04-20T00:00:00.000Z",
+   "soldPrice": "1870000.00",
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Land & Docks"
+   },
+   "address": {
+    "fullStreetAddress": "13085 Monte Rosa Court",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD 14 LT 54"
+    ]
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "R11135914",
+   "soldDate": "2026-02-27T00:00:00.000Z",
+   "soldPrice": "1295000.00",
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Land & Docks"
+   },
+   "address": {
+    "fullStreetAddress": "10729 Bernina Court",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PANTHER NATIONAL AT AVENIR POD 12"
+    ]
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   }
+  }
+ ],
+ "otherAvenir": [
+  {
+   "mlsNumber": "B26105747",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10062 Heron Flock Drive",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Apex at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26101877",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "12172 Waterstone Circle",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "La Terre at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26101127",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "12164 Waterstone Circle",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "La Terre at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26098631",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10254 Timber Creek Way",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Regency at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26097608",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "9892 Migration Point",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AVENIR"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "APEX AT AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26097624",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "12676 Solana Bay Circle",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Solana Bay at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26096137",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "12656 Nautilus Circle",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Windgate at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26095471",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "12863 Soaring View",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Apex at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26094207",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "12854 Soaring View",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Apex at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26093737",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "9984 Migration Point",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Apex at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26089669",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "12538 Nautilus Circle",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Windgate"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26091676",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "10708 Northbrook Circle Prestige 18",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AVONDALE AT AVENIR"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26083348",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "13143 Feathering Way",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Apex at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26053707",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AVENIR SITE PLAN 2 POD"
+    ]
+   },
+   "addressStandard": {}
+  },
+  {
+   "mlsNumber": "B26058495",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "9264 Crestview Circle",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AVENIR SITE PLAN 1 POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26044313",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "13531 Nesting Pines Way",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Apex at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26039418",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "13559 Nesting Pines Way",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Apex at Avenir"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "B26037597",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "9116 Coral Isles Circle {Lot #05}",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AVENIR SITE PLAN 1 POD"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "R11159209",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "13225 Ridgewater Circle",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AVENIR"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "LAKE RIDGE",
+    "neighborhoodName": null
+   }
+  },
+  {
+   "mlsNumber": "R11083458",
+   "soldDate": null,
+   "soldPrice": null,
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "address": {
+    "fullStreetAddress": "9180 Coral Isles Circle Lot 21",
+    "city": "Palm Beach Gardens"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "AVENIR SITE PLAN 1 POD 4"
+    ]
+   },
+   "addressStandard": {
+    "communityName": "AVENIR",
+    "neighborhoodName": null
+   }
+  }
+ ]
+}

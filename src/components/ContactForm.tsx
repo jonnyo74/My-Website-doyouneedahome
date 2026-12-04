@@ -6,6 +6,7 @@ import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { CURRENT_CONSENT_VERSION } from '@/lib/consent'
 import { getUtmAndReferrer } from '@/lib/utm'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
+import { hasPhrase, togglePhrase } from '@/lib/messagePhrases'
 
 interface FormValues {
   name: string
@@ -43,6 +44,10 @@ export interface ContactFormProps {
   /** Prefix that keeps element ids unique when the form is on a page that has another one. */
   idPrefix?: string
   messagePlaceholder?: string
+  /** Replaces the "How can we help?" label on the message box. */
+  messageLabel?: string
+  /** One-tap phrases that add themselves to the message box; the text stays editable. */
+  messageSuggestions?: string[]
   /** Pre-fills the message box, e.g. with the exact area a listing alert is for. */
   initialMessage?: string
   /** Sent as the first line of the message, e.g. choices made in controls above the form. */
@@ -68,6 +73,8 @@ export default function ContactForm({
   idPrefix = 'contact',
   messagePlaceholder = 'The area or building you are looking at, your timing, or a question.',
   initialMessage,
+  messageLabel = 'How can we help?',
+  messageSuggestions,
   messagePrefix,
   submitLabel = 'Send Message',
   inquiryType,
@@ -322,8 +329,31 @@ export default function ContactForm({
 
       <div>
         <label htmlFor={id('message')} className={labelCls}>
-          How can we help? <span className="text-slate-500">(Optional)</span>
+          {messageLabel} <span className="text-slate-500">(Optional)</span>
         </label>
+        {messageSuggestions && (
+          <div role="group" aria-label="Add to your answer" className="mb-2 flex flex-wrap gap-2">
+            {messageSuggestions.map((s) => {
+              const added = hasPhrase(values.message, s)
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={added}
+                  onClick={() => {
+                    handleFocus()
+                    update('message', togglePhrase(values.message, s))
+                  }}
+                  className={`min-h-10 rounded-full border px-3.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-report-gold-dark ${
+                    added ? 'border-navy-950 bg-navy-950 text-white' : 'border-slate-300 bg-white text-slate-800'
+                  }`}
+                >
+                  {s}
+                </button>
+              )
+            })}
+          </div>
+        )}
         <textarea
           id={id('message')}
           name="message"

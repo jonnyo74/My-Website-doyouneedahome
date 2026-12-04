@@ -32,8 +32,13 @@ import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
+import PantherNationalLanding from '@/components/PantherNationalLanding'
+import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
+import { PHOTOS as PANTHER_PHOTOS } from '@/lib/pantherNational'
 import MirasolLanding from '@/components/MirasolLanding'
 import { MIRASOL_SLUG } from '@/lib/mirasolScope'
+import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
+import { LOXCLUB_SLUG } from '@/lib/loxahatcheeClubScope'
 import WhatsNew from '@/components/WhatsNew'
 import { SITE_URL } from '@/lib/site'
 import { HUB_PATH, isHubClub } from '@/lib/countryClubs'
@@ -157,9 +162,9 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
-  if (slug === BALLENISLES_SLUG) {
-    // Club-community template. No approved BallenIsles photograph yet, so the
-    // share image is the parent city's, as previewImage() picks for any
+  if (slug === BALLENISLES_SLUG || slug === LOXCLUB_SLUG) {
+    // Club-community templates. No approved photograph of either club yet, so
+    // the share image is the parent city's, as previewImage() picks for any
     // community without one.
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -172,6 +177,19 @@ export async function generateMetadata({ params }: Props) {
       other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
       openGraph: { title, description, url: `${SITE_URL}${url}`, images: [{ url: preview.url, width: 1200, height: 630, alt: preview.alt }] },
       twitter: { card: 'summary_large_image' as const, title, description, images: [preview.url] },
+    }
+  }
+  if (slug === PANTHER_SLUG) {
+    const title = community.metaTitle!
+    const description = community.metaDescription!
+    const url = `/communities/${slug}`
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [PANTHER_PHOTOS.og] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [PANTHER_PHOTOS.og.url] },
     }
   }
   if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG) {
@@ -229,7 +247,9 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
+  if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
+  if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []

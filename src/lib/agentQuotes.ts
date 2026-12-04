@@ -105,8 +105,8 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'loxahatchee-club': {
-    christineQuote: "The Loxahatchee Club is for serious golf buyers who want one of the most sought-after private golf addresses in America. Jack Nicklaus called this course one of his best and Forbes has recognized it as well — I work this market carefully and with complete discretion.",
-    johnQuote: "Loxahatchee Club buyers want the best private golf experience in Jupiter, full stop. Membership by referral, extremely limited inventory, and a course that consistently ranks among the finest in the country. This is a market where relationships are everything.",
+    christineQuote: "At The Loxahatchee Club I would settle membership first: what this address requires, who approves it and when, in writing, before the contract deadlines run.",
+    johnQuote: "Two homes on the same street here can look out on very different things. I check the lot against county mapping, then stand on the patio with you before we talk price.",
   },
 
   'jonathans-landing': {
@@ -125,8 +125,8 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'panther-national': {
-    christineQuote: "Panther National is perfect for buyers who want early positioning in one of the most anticipated new luxury golf communities in Palm Beach County. Limited homesites, championship golf — I help buyers get access before the best options are spoken for.",
-    johnQuote: "Panther National is a rare opportunity for buyers who want a premier address at the beginning of its appreciation curve. Championship golf, bespoke architecture, resort amenities — I stay closely connected to this project for my clients.",
+    christineQuote: "Panther National gives you three different purchases: a finished home, a developer home or a lot to build on. I start by asking which one you want, then what has to be confirmed in writing for that property.",
+    johnQuote: "Before you pick a home or a homesite here, stand on it and check the view and the way to the club. Then get membership, association and district costs for that exact address.",
   },
 
   'sonoma-isles': {
