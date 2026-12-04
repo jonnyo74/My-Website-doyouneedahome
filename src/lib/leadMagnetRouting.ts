@@ -179,6 +179,9 @@ interface CommunityLike {
   priceRanges?: Array<{ type: string; propertyTypes?: string[] }>
 }
 
+// Golf or boating communities whose name and meta title don't say so.
+const LIFESTYLE_SLUGS = ['jonathans-landing']
+
 /**
  * Community pages classify on name + meta title + description (plus price-range
  * rows for neighborhoods). `citySlug` is the parent city for a neighborhood, so
@@ -209,7 +212,8 @@ export function selectMagnetForCommunity(
   // matches above are already the more specific answer.
   if (
     selected === 'palm-beach-county-market-report' &&
-    LIFESTYLE_RE.test(`${nameAndTitle} ${priceRangeText}`)
+    (LIFESTYLE_SLUGS.includes(community.slug ?? '') ||
+      LIFESTYLE_RE.test(`${nameAndTitle} ${priceRangeText}`))
   ) {
     return 'relocation-decision-guide'
   }
