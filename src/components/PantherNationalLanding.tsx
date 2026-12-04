@@ -31,6 +31,7 @@ import {
   HOME_PRICE_BANDS,
   PANTHER_HOMES_SCOPE,
   PANTHER_LAND_SCOPE,
+  PANTHER_SLUG,
   SOLD_NOTES,
   pantherSearchUrl,
   pantherSoldSearch,
@@ -63,6 +64,7 @@ import {
   WAYS,
   type Status,
 } from '@/lib/pantherNational'
+import { getAgentQuotes } from '@/lib/agentQuotes'
 import { SITE_URL } from '@/lib/site'
 
 // The Panther National page, built from the club-community template
@@ -684,7 +686,7 @@ export default function PantherNationalLanding() {
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="pn-authors" className={h2}>Researched and reviewed by DO Homes Group</h2>
           <div className="mt-5">
-            <ReviewedBy community={NAME} reviewed={REVIEWED.facts} />
+            <ReviewedBy community={NAME} reviewed={REVIEWED.facts} quotes={getAgentQuotes(PANTHER_SLUG)} />
           </div>
         </div>
       </section>
