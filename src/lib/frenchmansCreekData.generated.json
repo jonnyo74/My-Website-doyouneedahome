@@ -1,0 +1,16 @@
+{
+ "retrieved": "2026-12-04",
+ "sources": {
+  "parcels": "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_INFO/MapServer/4",
+  "water": "https://gis.pbcgov.org/arcgis/rest/services/ENG/WATER/MapServer/34",
+  "centerline": "https://gis.pbcgov.org/arcgis/rest/services/ENG/CENTERLINE/MapServer/0"
+ },
+ "counts": {
+  "homes": 589,
+  "townhomes": 31,
+  "vacant": 18,
+  "golfAcres": 298,
+  "beachMiles": 2.2,
+  "canalLots": 98
+ }
+}

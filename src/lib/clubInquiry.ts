@@ -66,11 +66,35 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Membership Ownership Cost Request',
     placeholder: 'The address or lot you are weighing, and how you would use the club.',
   },
+  'home-costs': {
+    label: 'Check Costs for a Specific Home',
+    crmLabel: 'Costs for a Specific Home',
+    tag: 'Home Cost Check Request',
+    placeholder: 'The address or listing link, and how you would use the club.',
+  },
   'private-tour': {
     label: 'Arrange a Private Tour',
     crmLabel: 'Private Tour',
     tag: 'Showing Request',
     placeholder: 'What you want to see, and the days that suit you.',
+  },
+  'private-consultation': {
+    label: 'Request a Private Consultation',
+    crmLabel: 'Private Consultation',
+    tag: 'Private Consultation Request',
+    placeholder: 'Buying, selling or comparing? Tell us what you are weighing and your timing.',
+  },
+  'closed-sales': {
+    label: 'Request Recent Closed Sales',
+    crmLabel: 'Closed Sales Request',
+    tag: 'Closed Sales Request',
+    placeholder: 'The residence type, street or price range you want sales for.',
+  },
+  'estate-valuation': {
+    label: 'Request a Confidential Estate Valuation',
+    crmLabel: 'Estate Valuation (Owner)',
+    tag: 'Estate Valuation Request',
+    placeholder: 'Anything we should know about your home: residence type, updates and timing.',
   },
 } as const
 

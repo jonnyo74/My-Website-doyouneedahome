@@ -125,6 +125,11 @@ describe('Loxahatchee Club copy rules', () => {
     assert.ok(guide.HISTORY.some((h) => h.when === '1992' && /U\.S\. Senior Amateur/.test(h.what)))
   })
 
+  it('says the stock photo is not the club, wherever it is used', () => {
+    assert.match(guide.PHOTOS.hero.caption, /^Stock photo .*not The Loxahatchee Club\.$/)
+    assert.match(guide.PHOTOS.og.alt, /^Stock photo .*not The Loxahatchee Club$/)
+  })
+
   it('attributes and dates the Forbes listing', () => {
     const forbes = guide.RECOGNITION.filter((r) => /Forbes/.test(r))
     assert.equal(forbes.length, 1)

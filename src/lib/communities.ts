@@ -422,7 +422,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -3321,19 +3321,23 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Jupiter Country Club',
     type: 'Neighborhood',
     region: 'Jupiter',
-    description: 'A guard-gated golf community with a Greg Norman–designed championship course, Mediterranean architecture, and a true country club lifestyle without feeling overly formal.',
+    dateModified: '2026-12-04',
+    description: 'A gated Jupiter community of single-family homes and condominiums with an 18-hole golf course at a private club operated by Invited.',
     overview:
-      'Jupiter Country Club is a gated golf and country club community in Jupiter featuring a Greg Norman–designed 18-hole championship course with strategic layouts and water features throughout. The community is known for its consistent Mediterranean and Tuscan-inspired architecture, manicured palm-lined streets, and a balanced atmosphere — a true country club feel without being overly formal or restrictive. Home styles range from lower-maintenance residences to larger single-family homes, with golf course, lake, and preserve view options available. It appeals equally to full-time residents and seasonal buyers seeking a refined Jupiter lifestyle.',
+      'Jupiter Country Club is a gated golf community in the Town of Jupiter. Palm Beach County parcel records read in December 2026 show 407 single-family and 149 condominium parcels in its subdivisions. The association website names the Jupiter Country Club homeowners association and separate condominium associations, so ask which ones cover the home you are considering. The club, operated by Invited, has an 18-hole, par-72 course that measures 7,257 yards from the back tees. The club says the course is being reimagined in a multi-year project led by Agustín Pizá and Aspen Golf Construction. A May 2026 announcement scheduled work on the second nine holes for 2027, so ask which holes are open before you plan around golf. Club membership is required with ownership, as confirmed by John Oliver of DO Homes Group on December 4, 2026. Club pages list Full Golf, Associate Golf and Social memberships. Before you buy, ask the club what the requirement means for the specific home and what happens to the membership on resale, and get the answers in writing.',
     quickFacts: [
-      { label: 'Homes', value: 'Villas, townhomes, and single-family homes' },
-      { label: 'Amenities', value: 'Greg Norman golf, resort pools, tennis, fitness, clubhouse dining' },
+      { label: 'Homes', value: 'Single-family homes and condominiums' },
+      { label: 'Golf', value: '18 holes, par 72, being reimagined in a multi-year project led by Agustín Pizá' },
+      { label: 'Club amenities', value: 'Six Har-Tru tennis courts, five pickleball courts, two heated pools, a 24-hour fitness center and dining' },
+      { label: 'Membership', value: 'Required with ownership (confirmed by John Oliver, December 4, 2026). Club pages list Full Golf, Associate Golf and Social.' },
     ],
     highlights: [
-      'Greg Norman–designed 18-hole championship course with water features and strategic variety',
-      'Mediterranean and Tuscan-inspired architecture maintained consistently throughout',
-      'Guard-gated with manicured landscaping and palm-lined streets',
-      'Clubhouse, resort-style pools, tennis, and fitness center',
-      'Approachable country club atmosphere — elegant but not overly formal',
+      '18-hole, par-72 golf course, 7,257 yards from the back tees',
+      'Multi-year course reimagining led by Agustín Pizá and Aspen Golf Construction',
+      'Six Har-Tru tennis courts and five pickleball courts',
+      'Two heated pools, a 24-hour fitness center and clubhouse dining',
+      'Single-family homes and condominiums behind a gated entrance',
+      'Club membership required with ownership',
     ],
   },
   {
@@ -3559,6 +3563,24 @@ export const neighborhoods: CommunityItem[] = [
     metaTitle: 'BallenIsles Homes for Sale, Palm Beach Gardens | Membership Guide',
     metaDescription:
       'BallenIsles homes for sale in Palm Beach Gardens: how the mandatory club membership works, the four categories, 33 neighborhoods compared and the full cost of owning.',
+  },
+  {
+    slug: 'frenchmans-creek',
+    name: 'Frenchman’s Creek',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A gated golf and beach club community in Palm Beach Gardens with two golf courses, a new clubhouse, a private Beach Club in Juno Beach and mandatory equity membership.',
+    overview:
+      'Frenchman’s Creek Beach & Country Club is a gated community in Palm Beach Gardens with North and South golf courses, a main clubhouse completed in February 2026 and a separate private Beach Club on the ocean in Juno Beach. Homes include townhomes, villas, patio homes and custom estates, some on navigable water. Club membership is mandatory for residents.',
+    quickFacts: [
+      { label: 'Homes', value: 'Townhomes, villas, patio homes and custom estates' },
+      { label: 'Club', value: 'Mandatory equity membership; two golf courses, new clubhouse, private Juno Beach Club' },
+    ],
+    // Rendered by its own template (components/FrenchmansCreekLanding).
+    dateModified: '2026-12-04',
+    metaTitle: 'Frenchman’s Creek Homes for Sale, Palm Beach Gardens | Club Guide',
+    metaDescription:
+      'Frenchman’s Creek homes for sale in Palm Beach Gardens: live listings and sales, the Juno Beach Club, two golf courses, a county-record map, docks and membership.',
   },
   {
     slug: 'avenir',
@@ -4162,24 +4184,24 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Jupiter',
     ylopoLocation: 'Jonathans Landing', // the MLS drops the apostrophe
-    description: 'A prestigious gated golf and boating community with three championship courses, deep-water marina access, and a diverse range of luxury home styles.',
+    dateModified: '2026-12-04',
+    description: 'A gated Jupiter golf and boating community of 27 villages near the Intracoastal Waterway, with golf club and marina memberships that its property owners association calls optional.',
     overview:
-      "Jonathan's Landing is one of Jupiter's landmark private club communities, offering three championship golf courses, a full-service marina, and a wide variety of home types from condos to custom estates. The community spans lush waterways and preserves, delivering a resort lifestyle in one of Northern Palm Beach County's most established gated addresses.",
+      "Jonathan's Landing is a gated community of about 1,234 homes in 27 villages, according to its property owners association: 18 villages of single-family homes, four of townhomes and five of condominiums. It sits south of Indiantown Road, between Alternate A1A and the Intracoastal Waterway, and has a Jupiter mailing address, but the Town of Jupiter lists it as unincorporated Palm Beach County. The Jonathan's Landing Golf Club has three courses. The Village course, renovated by Beau Welling Design in 2024, is at the Village campus on Captain Kirle Drive. The other two are at the separate Old Trail campus on SE Clubhouse Drive: the Match course, renovated by Gil Hanse and Jim Wagner in 2021, and the Medal course by Tom Fazio, 2017. On the water, several villages have private docks, and others do not. The association's marina link goes to Loggerhead Marinas' Jupiter Marina on Casseekey Island Road, which lists 257 dry-stack slips for boat storage, a fuel dock and pump-out service. Check water depth, dock length, bridges on your route and slip availability for your own boat.",
     quickFacts: [
-      { label: 'Homes', value: 'Condos, townhomes, villas, and estate homes' },
-      { label: 'Amenities', value: 'Three golf courses, marina, tennis, fitness, dining' },
-    ],
-    priceRanges: [
-      { type: 'Condos & Villas', range: '$400K – $900K', propertyTypes: ['condo'] },
-      { type: 'Single-Family Homes', range: '$800K – $3M', propertyTypes: ['house'] },
-      { type: 'Waterfront Estates', range: '$2M – $8M+', propertyTypes: ['house'], amenities: ['sa_has_waterfront'] },
+      { label: 'Homes', value: 'About 1,234 homes in 27 villages: single-family, townhome and condominium' },
+      { label: 'Golf', value: 'Three courses: one at the Village campus and two at Old Trail' },
+      { label: 'Club amenities', value: '10 Har-Tru tennis courts, six pickleball courts, a 13,000-square-foot wellness center with spa, and dining' },
+      { label: 'Membership', value: 'The property owners association describes golf club and marina memberships as optional' },
+      { label: 'Boating', value: 'Private docks in some villages; Loggerhead’s Jupiter Marina on Casseekey Island Road lists dry-stack storage' },
+      { label: 'Jurisdiction', value: 'Unincorporated Palm Beach County, with a Jupiter mailing address' },
     ],
     highlights: [
-      'Three championship golf courses with varied terrain and stunning water views',
-      'Deep-water marina with direct Intracoastal access for boaters',
-      'Wide range of home types makes it accessible at multiple price points',
-      'Lush natural preserves and waterways throughout the community',
-      'Active social calendar and full club amenity program year-round',
+      'Three golf courses across the Village and Old Trail campuses',
+      'Private docks in villages including Barrow Island, Bay Head and The Harbour',
+      'Association kayak racks, with limited space and registration required',
+      '10 Har-Tru tennis courts, six pickleball courts and a wellness center at the club',
+      'Single-family, townhome and condominium villages, each with its own association',
     ],
   },
   {
@@ -4325,22 +4347,25 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Jupiter',
     ylopoLocation: 'The Bears Club', // the MLS drops the apostrophe
-    description: 'Jack Nicklaus\'s premier private golf community — guard-gated, intentionally discreet, and home to some of Jupiter\'s most significant custom estate residences.',
+    // The page has its own template (components/BearsClubLanding); facts and
+    // sources are in lib/bearsClub. This entry feeds the directory, the city
+    // page and the sitemap. Title and description match META in lib/bearsClub.
+    metaTitle: "The Bear's Club Jupiter: Homes for Sale & Golf Guide",
+    metaDescription:
+      "The Bear's Club in Jupiter: homes for sale, county-record map, residence types, recent closed sales, golf, membership questions and ownership checks.",
+    dateModified: '2026-12-04',
+    description: 'A private, non-equity Jack Nicklaus golf community in Jupiter with custom estates, golf villas and club cottages.',
     overview:
-      "The Bear's Club is an exclusive guard-gated residential golf community in Jupiter, designed by Jack Nicklaus and built around a championship-quality Signature course widely regarded as one of the premier private golf experiences in South Florida. The community is defined by its intentionally low-key, member-centric culture — generous lot sizes, thoughtful architectural diversity, mature landscaping, and a quiet atmosphere that has long attracted executives, entrepreneurs, and professional athletes who value privacy above all else. Custom estate residences offer expansive floor plans, high ceilings, private pools, and golf course, lake, or preserve views. Limited inventory and a long-term ownership culture make opportunities rare. Jupiter's beaches are 10 minutes away; Abacoa dining is 5 minutes; President Donald J. Trump International Airport is about 25 minutes.",
+      "Jack and Barbara Nicklaus founded The Bear's Club in 1999. It is a private golf community on the north side of Donald Ross Road in Jupiter, with an 18-hole Nicklaus championship course, a nine-hole par-3 course, custom estate houses, golf villas and cottage units. The club describes itself as non-equity. Buying a home and joining the club are separate matters, so confirm current membership terms with the club.",
     quickFacts: [
-      { label: 'Homes', value: 'Custom estate residences on oversized lots with golf, lake, or preserve views' },
-      { label: 'Amenities', value: 'Jack Nicklaus Signature golf, elegant clubhouse dining, practice facilities' },
-    ],
-    priceRanges: [
-      { type: 'Custom Estates', range: '$4M – $30M+', propertyTypes: ['house'] },
+      { label: 'Homes', value: 'Custom estate houses, golf villas and club cottages' },
+      { label: 'Golf', value: '18-hole Jack Nicklaus course and a nine-hole par-3 course' },
+      { label: 'Club', value: 'Private and non-equity, per the club' },
     ],
     highlights: [
-      'Jack Nicklaus Signature course — regarded as one of South Florida\'s premier private golf experiences',
-      'Guard-gated with private roads, controlled access, and a long-standing culture of privacy and discretion',
-      'Limited number of residences on oversized lots with generous spacing throughout',
-      'Custom estates with expansive floor plans, private pools, and high-end finishes',
-      'A private club community with limited inventory',
+      'Founded in 1999 by Jack and Barbara Nicklaus',
+      'Jack Nicklaus championship course and nine-hole par-3 course',
+      'Custom estates, golf villas and club cottages in a small private community',
     ],
   },
 

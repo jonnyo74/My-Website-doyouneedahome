@@ -32,6 +32,8 @@ import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
+import FrenchmansCreekLanding from '@/components/FrenchmansCreekLanding'
+import { FRENCHMANS_CREEK_SLUG } from '@/lib/frenchmansCreekScope'
 import PantherNationalLanding from '@/components/PantherNationalLanding'
 import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
 import { PHOTOS as PANTHER_PHOTOS } from '@/lib/pantherNational'
@@ -39,6 +41,10 @@ import MirasolLanding from '@/components/MirasolLanding'
 import { MIRASOL_SLUG } from '@/lib/mirasolScope'
 import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
 import { LOXCLUB_SLUG } from '@/lib/loxahatcheeClubScope'
+import { PHOTOS as LOXCLUB_PHOTOS } from '@/lib/loxahatcheeClub'
+import BearsClubLanding from '@/components/BearsClubLanding'
+import { BEARS_SLUG } from '@/lib/bearsClubScope'
+import { OG_IMAGE as BEARS_OG } from '@/lib/bearsClub'
 import WhatsNew from '@/components/WhatsNew'
 import { SITE_URL } from '@/lib/site'
 import { HUB_PATH, isHubClub } from '@/lib/countryClubs'
@@ -162,9 +168,9 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
-  if (slug === BALLENISLES_SLUG || slug === LOXCLUB_SLUG) {
-    // Club-community templates. No approved photograph of either club yet, so
-    // the share image is the parent city's, as previewImage() picks for any
+  if (slug === BALLENISLES_SLUG || slug === FRENCHMANS_CREEK_SLUG) {
+    // Club-community template. No approved community photograph yet, so the
+    // share image is the parent city's, as previewImage() picks for any
     // community without one.
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -192,13 +198,13 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [PANTHER_PHOTOS.og.url] },
     }
   }
-  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG) {
+  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG || slug === BEARS_SLUG) {
     // Its own town (or, for Admirals Cove and Mirasol, its own club-community template), with its own page template. Title and description come
     // from the community entry so the directory and this page cannot drift.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
-    const og = slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : COLONY_OG
+    const og = slug === BEARS_SLUG ? BEARS_OG : slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : COLONY_OG
     return {
       title,
       description,
@@ -247,9 +253,11 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
+  if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
+  if (slug === BEARS_SLUG) return <BearsClubLanding />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []

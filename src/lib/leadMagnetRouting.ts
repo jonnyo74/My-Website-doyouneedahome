@@ -179,6 +179,9 @@ interface CommunityLike {
   priceRanges?: Array<{ type: string; propertyTypes?: string[] }>
 }
 
+// Golf or boating communities whose name and meta title don't say so.
+const LIFESTYLE_SLUGS = ['jonathans-landing']
+
 /**
  * Community pages classify on name + meta title + description (plus price-range
  * rows for neighborhoods). `citySlug` is the parent city for a neighborhood, so
@@ -209,7 +212,8 @@ export function selectMagnetForCommunity(
   // matches above are already the more specific answer.
   if (
     selected === 'palm-beach-county-market-report' &&
-    LIFESTYLE_RE.test(`${nameAndTitle} ${priceRangeText}`)
+    (LIFESTYLE_SLUGS.includes(community.slug ?? '') ||
+      LIFESTYLE_RE.test(`${nameAndTitle} ${priceRangeText}`))
   ) {
     return 'relocation-decision-guide'
   }
@@ -271,6 +275,8 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/mirasol',
   // Panther National's own listings, membership and tour requests replace the county report offers.
   '/communities/panther-national',
+  // The Bear's Club has its own inquiry topics and buyer guide; county report offers duplicated them.
+  '/communities/bears-club',
   ...Object.values(leadMagnets).map((m) => m.landingPage),
   // Blog posts that carry Discover The Palm Beaches photos: no sticky bar or exit-intent offer.
   ...DISCOVER_POST_PATHS,
