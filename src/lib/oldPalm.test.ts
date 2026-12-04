@@ -141,7 +141,7 @@ describe('Old Palm page', () => {
     // Sold cards offer an owner's street question, so the form must carry that topic.
     assert.ok(types.includes('street-sales'))
     assert.equal(guide.MEMBERSHIP_CTA, 'Request Current Old Palm Membership & Ownership Information')
-    assert.equal(CLUB_INQUIRY_TYPES['estate-valuation'].tag, 'Valuation Request')
+    assert.equal(CLUB_INQUIRY_TYPES['estate-valuation'].tag, 'Estate Valuation Request')
     assert.equal(inquiryClassification('Old Palm', 'closed-sales'), 'Old Palm — Closed Sales Request')
   })
 })

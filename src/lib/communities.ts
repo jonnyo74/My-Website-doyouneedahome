@@ -4347,22 +4347,25 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Jupiter',
     ylopoLocation: 'The Bears Club', // the MLS drops the apostrophe
-    description: 'Jack Nicklaus\'s premier private golf community — guard-gated, intentionally discreet, and home to some of Jupiter\'s most significant custom estate residences.',
+    // The page has its own template (components/BearsClubLanding); facts and
+    // sources are in lib/bearsClub. This entry feeds the directory, the city
+    // page and the sitemap. Title and description match META in lib/bearsClub.
+    metaTitle: "The Bear's Club Jupiter: Homes for Sale & Golf Guide",
+    metaDescription:
+      "The Bear's Club in Jupiter: homes for sale, county-record map, residence types, recent closed sales, golf, membership questions and ownership checks.",
+    dateModified: '2026-12-04',
+    description: 'A private, non-equity Jack Nicklaus golf community in Jupiter with custom estates, golf villas and club cottages.',
     overview:
-      "The Bear's Club is an exclusive guard-gated residential golf community in Jupiter, designed by Jack Nicklaus and built around a championship-quality Signature course widely regarded as one of the premier private golf experiences in South Florida. The community is defined by its intentionally low-key, member-centric culture — generous lot sizes, thoughtful architectural diversity, mature landscaping, and a quiet atmosphere that has long attracted executives, entrepreneurs, and professional athletes who value privacy above all else. Custom estate residences offer expansive floor plans, high ceilings, private pools, and golf course, lake, or preserve views. Limited inventory and a long-term ownership culture make opportunities rare. Jupiter's beaches are 10 minutes away; Abacoa dining is 5 minutes; President Donald J. Trump International Airport is about 25 minutes.",
+      "Jack and Barbara Nicklaus founded The Bear's Club in 1999. It is a private golf community on the north side of Donald Ross Road in Jupiter, with an 18-hole Nicklaus championship course, a nine-hole par-3 course, custom estate houses, golf villas and cottage units. The club describes itself as non-equity. Buying a home and joining the club are separate matters, so confirm current membership terms with the club.",
     quickFacts: [
-      { label: 'Homes', value: 'Custom estate residences on oversized lots with golf, lake, or preserve views' },
-      { label: 'Amenities', value: 'Jack Nicklaus Signature golf, elegant clubhouse dining, practice facilities' },
-    ],
-    priceRanges: [
-      { type: 'Custom Estates', range: '$4M – $30M+', propertyTypes: ['house'] },
+      { label: 'Homes', value: 'Custom estate houses, golf villas and club cottages' },
+      { label: 'Golf', value: '18-hole Jack Nicklaus course and a nine-hole par-3 course' },
+      { label: 'Club', value: 'Private and non-equity, per the club' },
     ],
     highlights: [
-      'Jack Nicklaus Signature course — regarded as one of South Florida\'s premier private golf experiences',
-      'Guard-gated with private roads, controlled access, and a long-standing culture of privacy and discretion',
-      'Limited number of residences on oversized lots with generous spacing throughout',
-      'Custom estates with expansive floor plans, private pools, and high-end finishes',
-      'A private club community with limited inventory',
+      'Founded in 1999 by Jack and Barbara Nicklaus',
+      'Jack Nicklaus championship course and nine-hole par-3 course',
+      'Custom estates, golf villas and club cottages in a small private community',
     ],
   },
 

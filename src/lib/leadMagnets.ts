@@ -29,6 +29,7 @@ export type LeadMagnetKey =
   | 'st-lucie-county-market-report'
   | 'relocation-decision-guide'
   | 'condo-due-diligence'
+  | 'bears-club-buyer-guide'
   | 'old-palm-guide'
 
 /**
@@ -717,6 +718,103 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/contact?from=st-lucie-county-market-report#contact-form',
     },
     related: ['relocation-decision-guide', 'condo-due-diligence'],
+    published: true,
+  },
+  // A single-community guide. Its landing page adds the residence types and
+  // membership questions from lib/bearsClub (kept out of this file so they are
+  // not bundled into every page). It is never routed sitewide.
+  'bears-club-buyer-guide': {
+    key: 'bears-club-buyer-guide',
+    id: 'bears-club-buyer-membership-guide-2026',
+    kind: 'guide',
+    title: 'The Bear’s Club Buyer & Membership Guide',
+    shortTitle: 'Bear’s Club Buyer Guide',
+    category: 'Private Golf Communities',
+    edition: GUIDE_EDITION,
+    fileName: 'bears-club-buyer-membership-guide-2026.pdf',
+    coverImage: '/images/reports/bears-club-guide-cover.webp',
+    coverImageLarge: '/images/reports/bears-club-guide-cover-lg.webp',
+    coverAlt: 'Cover of The Bear’s Club Buyer & Membership Guide, 2026 Edition, from DO Homes Group',
+    crmTag: 'Lead Magnet - Bears Club Buyer Guide',
+    landingPage: '/bears-club-buyer-membership-guide',
+    ctaEyebrow: 'Free Buyer Guide',
+    ctaHeadline: 'The Bear’s Club Buyer & Membership Guide',
+    ctaDescription:
+      'Residence types, ownership considerations, the membership questions to put to the club, dated market context and the competing communities.',
+    ctaButtonLabel: 'Get the Guide',
+    benefits: [
+      'The residence types and how to tell them apart',
+      'The membership questions to settle before your deadlines',
+      'Closed-sale context with the period and sample size stated',
+    ],
+    keyStats: [],
+    subheadline:
+      'A quiet, factual starting point for buyers: what you can own, what the club decides separately, and what to verify before you sign. Independent of the club.',
+    metaTitle: 'The Bear’s Club Buyer & Membership Guide | Free PDF',
+    metaDescription:
+      'Free guide for The Bear’s Club in Jupiter: residence types, ownership checks, membership questions, closed-sale context and competing golf communities.',
+    summaryHeading: 'Two Decisions, Not One',
+    summary:
+      'Buying a home at The Bear’s Club and joining the club are separate matters. The home comes with a deed, documents and carrying costs you can examine. Membership belongs to a private, non-equity club whose terms are its own. This guide keeps the two apart and lists what to ask about each.',
+    takeaways: [
+      'Residence types differ in ownership form: houses, golf villa condominiums, cottage condominiums and new condominium residences.',
+      'Do not assume a home carries club admission. Ask the club, in writing.',
+      'Closed sales are shown with their period and count. Estates and villas are never blended.',
+      'A due-diligence list covering documents, design review, insurance, flood zone, systems and taxes.',
+      'Eight nearby golf communities, and who each tends to suit.',
+    ],
+    audienceColumns: [
+      {
+        heading: 'If You Are Buying',
+        points: [
+          'Decide which residence type fits before you compare prices.',
+          'Start the membership questions early, so the answers arrive before your deadlines.',
+          'Ask for the documents for the exact address, not a general figure.',
+        ],
+      },
+      {
+        heading: 'If You Own There',
+        points: [
+          'See how closed sales divide between estates, golf villas and cottage units.',
+          'Have association documents, permits and system records ready before you list.',
+          'Ask us for a confidential valuation of your own property.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is this guide published by The Bear’s Club?',
+        a: 'No. It is written by DO Homes Group, an independent real estate team. We do not represent the club and cannot grant or influence membership.',
+      },
+      {
+        q: 'Does it list membership fees?',
+        a: 'No. The club does not publish them on the pages we read, and we do not repeat unconfirmed figures. The guide lists the questions to ask club management.',
+      },
+      {
+        q: 'How current is it?',
+        a: 'Facts and sale figures were checked December 4, 2026. Listings, rules and prices change, so confirm anything that matters.',
+      },
+      {
+        q: 'What happens after I download it?',
+        a: 'The PDF downloads right away. One of us may follow up about your request. Phone calls and texts depend on the consent you give on the form.',
+      },
+    ],
+    internalLinks: [
+      { label: 'The Bear’s Club Homes & Guide', href: '/communities/bears-club' },
+      { label: 'Admirals Cove', href: '/communities/admirals-cove' },
+      { label: 'The Loxahatchee Club', href: '/communities/loxahatchee-club' },
+      { label: 'Panther National', href: '/communities/panther-national' },
+      { label: 'Jupiter Real Estate', href: '/communities/jupiter' },
+    ],
+    disclaimer:
+      'For information only; not legal, tax, insurance or financial advice. DO Homes Group at Premier Brokers International is not affiliated with The Bear’s Club or its associations. Equal Housing Opportunity.',
+    nextStep: {
+      headline: 'You already have the guide',
+      description: 'Ask us about a residence, current membership questions or a confidential valuation.',
+      label: 'Request a Private Consultation',
+      href: '/communities/bears-club#club-inquiry',
+    },
+    related: ['relocation-decision-guide'],
     published: true,
   },
   // Community buyer guide. The PDF is typeset from lib/oldPalm, the same record

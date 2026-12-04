@@ -113,7 +113,7 @@ const JUMP: [string, string][] = [
   ['#faqs', 'FAQs'],
 ]
 
-const TYPES = ['membership-ownership', 'listing-alerts', 'closed-sales', 'street-sales', 'consultation', 'club-options', 'estate-valuation'] as const
+const TYPES = ['membership-ownership', 'listing-alerts', 'closed-sales', 'street-sales', 'private-consultation', 'club-options', 'estate-valuation'] as const
 const MEMBERSHIP_LABEL = MEMBERSHIP_CTA
 const ALERTS_LABEL = 'Receive New Old Palm Listings'
 
