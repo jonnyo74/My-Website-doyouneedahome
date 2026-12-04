@@ -3324,12 +3324,12 @@ export const neighborhoods: CommunityItem[] = [
     dateModified: '2026-12-04',
     description: 'A gated Jupiter community of single-family homes and condominiums with an 18-hole golf course at a private club operated by Invited.',
     overview:
-      'Jupiter Country Club is a gated golf community in the Town of Jupiter. Palm Beach County parcel records read in December 2026 show 407 single-family and 149 condominium parcels in its subdivisions. The association website names the Jupiter Country Club homeowners association and separate condominium associations, so ask which ones cover the home you are considering. The club, operated by Invited, has an 18-hole, par-72 course that measures 7,257 yards from the back tees. The club says the course is being reimagined in a multi-year project led by Agustín Pizá and Aspen Golf Construction. A May 2026 announcement scheduled work on the second nine holes for 2027, so ask which holes are open before you plan around golf. Club pages list Full Golf, Associate Golf and Social memberships. The pages we read do not say whether owners must join, so confirm that in writing for the specific home.',
+      'Jupiter Country Club is a gated golf community in the Town of Jupiter. Palm Beach County parcel records read in December 2026 show 407 single-family and 149 condominium parcels in its subdivisions. The association website names the Jupiter Country Club homeowners association and separate condominium associations, so ask which ones cover the home you are considering. The club, operated by Invited, has an 18-hole, par-72 course that measures 7,257 yards from the back tees. The club says the course is being reimagined in a multi-year project led by Agustín Pizá and Aspen Golf Construction. A May 2026 announcement scheduled work on the second nine holes for 2027, so ask which holes are open before you plan around golf. Club membership is required with ownership, as confirmed by John Oliver of DO Homes Group on December 4, 2026. Club pages list Full Golf, Associate Golf and Social memberships. Before you buy, ask the club what the requirement means for the specific home and what happens to the membership on resale, and get the answers in writing.',
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes and condominiums' },
       { label: 'Golf', value: '18 holes, par 72, being reimagined in a multi-year project led by Agustín Pizá' },
       { label: 'Club amenities', value: 'Six Har-Tru tennis courts, five pickleball courts, two heated pools, a 24-hour fitness center and dining' },
-      { label: 'Membership', value: 'Full Golf, Associate Golf and Social. Confirm with the club and the association what applies to the address.' },
+      { label: 'Membership', value: 'Required with ownership (confirmed by John Oliver, December 4, 2026). Club pages list Full Golf, Associate Golf and Social.' },
     ],
     highlights: [
       '18-hole, par-72 golf course, 7,257 yards from the back tees',
@@ -3337,6 +3337,7 @@ export const neighborhoods: CommunityItem[] = [
       'Six Har-Tru tennis courts and five pickleball courts',
       'Two heated pools, a 24-hour fitness center and clubhouse dining',
       'Single-family homes and condominiums behind a gated entrance',
+      'Club membership required with ownership',
     ],
   },
   {
