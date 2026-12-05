@@ -96,6 +96,30 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Estate Valuation Request',
     placeholder: 'Anything we should know about your home: residence type, updates and timing.',
   },
+  'collection-comparison': {
+    label: 'Compare the Home Collections',
+    crmLabel: 'Collection Comparison',
+    tag: 'Collection Comparison Request',
+    placeholder: 'How you will use the home, the size you need and your price range.',
+  },
+  'villas-interest': {
+    label: 'Ask About the Villas',
+    crmLabel: 'Villas Interest',
+    tag: 'Collection Inquiry',
+    placeholder: 'Timing, price range and anything a villa must have.',
+  },
+  'residences-interest': {
+    label: 'Ask About the Residences',
+    crmLabel: 'Residences Interest',
+    tag: 'Collection Inquiry',
+    placeholder: 'Timing, price range and anything a residence must have.',
+  },
+  'estates-interest': {
+    label: 'Ask About the Estates',
+    crmLabel: 'Estates Interest',
+    tag: 'Collection Inquiry',
+    placeholder: 'Timing, price range and anything an estate home must have.',
+  },
   'buyer-guide': {
     label: 'Get the Buyer Guide',
     crmLabel: 'Buyer Guide',

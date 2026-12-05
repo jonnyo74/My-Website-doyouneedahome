@@ -40,6 +40,10 @@ const REPORTS = [
     file: 'private/reports/bears-club-buyer-membership-guide-2026.pdf',
     coverSlug: 'bears-club-guide-cover',
   },
+  {
+    file: 'private/reports/trump-national-jupiter-eagle-tree-buyer-guide-2026.pdf',
+    coverSlug: 'trump-national-guide-cover',
+  },
 ]
 
 const OUT_DIR = 'public/images/reports'
