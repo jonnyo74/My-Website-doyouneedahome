@@ -45,7 +45,7 @@ existing `/api/contact-requests` path.
 ## Limitations
 
 - Covers only clubs that had a page when it was built. Frenchman's Creek gained a page afterwards and is not yet in the comparison; Frenchman's Reserve has none.
-- The rebuilt Bear's Club page says no public club statement on owner membership was found and that MLS entries generally mark it not required. The hub says required, on John's confirmation. Settle this before merging.
+- The rebuilt Bear's Club page says no public club statement on owner membership was found and that MLS entries generally mark it not required. John confirmed on December 4, 2026 that it is required for homeowners; the Bear's Club page, its buyer guide and the comparison rows on the Loxahatchee and Admirals Cove pages were updated to match.
 - "Required" at Admirals Cove, Jupiter Country Club, The Bear's Club, Ibis, Boca West and Panther National rests on John's confirmation (December 4, 2026); no current club document we read states it.
 - The Admirals Cove page still says the club does not publish the rule, and the Jupiter Country Club, Ibis and Bear's Club pages say nothing either way.
 - Loxahatchee "required" on his ruling and an undated LINKS Magazine feature. No member-recommendation claim is made.

@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
 import { CLUB_INQUIRY_TYPES, isClubInquiryType, type ClubInquiryType } from '@/lib/clubInquiry'
+import { CLUB_INTERESTS } from '@/lib/clubInterests'
 
 // Owner questions and topics added for one page have to be asked for by name.
-const BY_NAME_ONLY: ClubInquiryType[] = ['street-sales', 'home-costs', 'private-consultation', 'closed-sales', 'estate-valuation']
+const BY_NAME_ONLY: ClubInquiryType[] = ['street-sales', 'home-costs', 'private-consultation', 'closed-sales', 'estate-valuation', 'buyer-guide', 'village-comparison', 'boating-guide', 'condo-checklist', 'home-valuation']
 const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => !BY_NAME_ONLY.includes(t))
 const NO_TYPES: ClubInquiryType[] = []
 
@@ -41,6 +42,9 @@ export default function ClubInquiry({
   const [address, setAddress] = useState('')
   // The topic the photo question belongs to, once a reader has asked from the photos.
   const [photoType, setPhotoType] = useState<ClubInquiryType | null>(null)
+  // Village, home type, golf and boating interest, on pages that ask for them.
+  const interestFields = CLUB_INTERESTS[community]
+  const [interests, setInterests] = useState<Record<string, string>>({})
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -51,6 +55,8 @@ export default function ClubInquiry({
         setPhotoType(link?.hasAttribute('data-ask-photos') ? wanted : null)
         const about = link?.getAttribute('data-address')
         if (about) setAddress(about)
+        const village = link?.getAttribute('data-village')
+        if (village) setInterests((prev) => ({ ...prev, village }))
       }
     }
     document.addEventListener('click', onClick)
@@ -78,7 +84,27 @@ export default function ClubInquiry({
           </option>
         ))}
       </select>
+      {interestFields && (
+        <div className="mb-4 grid gap-3 sm:grid-cols-2">
+          {interestFields.map((f) => (
+            <label key={f.key} className="block text-xs font-medium text-slate-600">
+              {f.label} <span className="font-normal">(optional)</span>
+              <select
+                value={interests[f.key] ?? ''}
+                onChange={(e) => setInterests((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-report-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-report-gold-dark"
+              >
+                <option value="">No preference</option>
+                {Object.entries(f.options).map(([value, text]) => (
+                  <option key={value} value={value}>{text}</option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+      )}
       <ContactForm
+        interests={interestFields ? interests : undefined}
         ctaPlacement="community-inline"
         pageName={community}
         idPrefix="club-inquiry"
