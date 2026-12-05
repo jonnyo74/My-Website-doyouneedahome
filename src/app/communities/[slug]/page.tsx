@@ -32,6 +32,8 @@ import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
+import IbisLanding from '@/components/IbisLanding'
+import { IBIS_SLUG } from '@/lib/ibisScope'
 import FrenchmansCreekLanding from '@/components/FrenchmansCreekLanding'
 import TrumpNationalLanding from '@/components/TrumpNationalLanding'
 import { TNJ_SLUG } from '@/lib/trumpNationalScope'
@@ -191,7 +193,7 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [image.url] },
     }
   }
-  if (slug === EASTPOINTE_SLUG) {
+  if (slug === IBIS_SLUG || slug === EASTPOINTE_SLUG) {
     // Club-community template. No approved community photograph yet, so the
     // share image is the parent city's, as previewImage() picks for any
     // community without one.
@@ -276,6 +278,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
+  if (slug === IBIS_SLUG) return <IbisLanding />
   if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />
   if (slug === EASTPOINTE_SLUG) return <EastpointeLanding />
   if (slug === TNJ_SLUG) return <TrumpNationalLanding />
