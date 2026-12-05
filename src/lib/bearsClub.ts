@@ -330,7 +330,7 @@ export const COMPARE: Club[] = [
     where: 'Jupiter, to the north',
     golf: '45 holes, including work by Robert von Hagge',
     homes: '893 homes by the property owners’ count, houses to condos',
-    membership: 'Member-owned equity club. Confirm what applies to the address',
+    membership: 'Required; member-owned equity club. Confirm the category for the address',
     water: 'Marina, canals and Intracoastal access',
     consider: 'a boat behind the house or several courses matter',
   },

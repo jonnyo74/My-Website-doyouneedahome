@@ -49,7 +49,7 @@ existing `/api/contact-requests` path.
 - Old Palm was added on `feat/old-palm`. It is grouped as optional or varies, on the club’s December 2010 membership plan.
 - The rebuilt Bear's Club page says no public club statement on owner membership was found and that MLS entries generally mark it not required. John confirmed on December 4, 2026 that it is required for homeowners; the Bear's Club page, its buyer guide and the comparison rows on the Loxahatchee and Admirals Cove pages were updated to match.
 - "Required" at Admirals Cove, Jupiter Country Club, The Bear's Club, Ibis, Boca West and Panther National rests on John's confirmation (December 4, 2026); no current club document we read states it.
-- The Admirals Cove page still says the club does not publish the rule, and the Jupiter Country Club, Ibis and Bear's Club pages say nothing either way.
+- The Admirals Cove page and the comparison rows that name Admirals Cove were updated on December 4, 2026 to say membership is required, on the same confirmation.
 - Loxahatchee "required" on his ruling and an undated LINKS Magazine feature. No member-recommendation claim is made.
 - Broken Sound "required" rests on a 2021 appeals court opinion, not a current club page.
 - Several sources were read through a summarizing fetch tool; membership statements for Trump National, Jonathan's Landing, PGA National, Woodfield, Delaire, Royal Palm, Boca West and Broken Sound were re-checked against the raw page text.

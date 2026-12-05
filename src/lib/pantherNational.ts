@@ -284,7 +284,7 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
   { name: 'BallenIsles', href: '/communities/ballen-isles', golf: 'Three 18-hole courses', membership: 'Mandatory; every new resident becomes a member' },
   { name: 'Mirasol', href: '/communities/mirasol', golf: 'Two 18-hole courses', membership: 'Comes with the home and is mandatory' },
   { name: 'Old Palm', href: '/communities/old-palm', golf: 'Raymond Floyd 18, bye hole and a new nine-hole par 3', membership: 'Member-owned; requirement depends on the property' },
-  { name: 'Admirals Cove (Jupiter)', href: '/communities/admirals-cove', golf: '45 holes, plus a marina', membership: 'See our guide for what a buyer must confirm' },
+  { name: 'Admirals Cove (Jupiter)', href: '/communities/admirals-cove', golf: '45 holes, plus a marina', membership: 'Required (confirmed by John Oliver, December 4, 2026)' },
 ]
 
 export const FAQS: { q: string; a: string }[] = [

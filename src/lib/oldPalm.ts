@@ -356,10 +356,10 @@ export const DRIVE_NOTE =
 
 export const COMPARE: { name: string; href?: string; golf: string; short: string; membership: string; note: string }[] = [
   { name: 'Old Palm', golf: 'Raymond Floyd 18, plus bye hole', short: 'New nine-hole par 3', membership: 'Equity; requirement depends on the property', note: 'Estate lots from about a quarter acre to two acres' },
-  { name: 'The Bear’s Club', href: '/communities/bears-club', golf: 'Jack Nicklaus 18', short: 'Nine-hole par 3', membership: 'Non-equity, by invitation', note: 'Jupiter; about 370 acres' },
+  { name: 'The Bear’s Club', href: '/communities/bears-club', golf: 'Jack Nicklaus 18', short: 'Nine-hole par 3', membership: 'Required for homeowners; non-equity, by invitation', note: 'Jupiter; about 370 acres' },
   { name: 'Old Marsh', golf: 'Pete Dye 18', short: 'Ask the club', membership: 'Capped equity, by invitation', note: 'Palm Beach Gardens' },
   { name: 'Panther National', href: '/communities/panther-national', golf: 'Nicklaus and Justin Thomas 18', short: 'Nine-hole par 3 and putting course', membership: 'Required', note: 'New construction; some amenities still planned' },
-  { name: 'Admirals Cove', href: '/communities/admirals-cove', golf: '45 holes', short: 'Golf Village nines are part of the 45', membership: 'See our guide', note: 'Boating community with a marina' },
+  { name: 'Admirals Cove', href: '/communities/admirals-cove', golf: '45 holes', short: 'Golf Village nines are part of the 45', membership: 'Required', note: 'Boating community with a marina' },
   { name: 'Mirasol', href: '/communities/mirasol', golf: 'Two 18s (Fazio, Hills)', short: 'Ask the club', membership: 'Mandatory', note: 'Wider range of home sizes' },
   { name: 'BallenIsles', href: '/communities/ballen-isles', golf: 'Three 18s', short: 'Announced; confirm it is open', membership: 'Mandatory equity', note: 'Large community, many village types' },
   { name: 'Frenchman’s Creek', href: '/communities/frenchmans-creek', golf: 'Two 18s', short: 'Ask the club', membership: 'Mandatory, member-owned', note: 'Has its own beach club; some homes on navigable water' },
