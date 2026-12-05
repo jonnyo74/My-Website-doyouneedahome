@@ -21,7 +21,7 @@ import {
 const link = 'font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline'
 const POA_COMMUNITIES = 'https://pga-poa.com/communities/'
 
-type SwatchKind = 'guide' | 'selected' | 'other' | 'golf' | 'water' | 'boundary' | 'pin' | 'entrance'
+type SwatchKind = 'guide' | 'selected' | 'golf' | 'water' | 'boundary' | 'pin' | 'entrance'
 
 function Swatch({ kind }: { kind: SwatchKind }) {
   const base = 'inline-block shrink-0 align-middle'
@@ -30,8 +30,6 @@ function Swatch({ kind }: { kind: SwatchKind }) {
       return <span aria-hidden="true" className={`${base} h-4 w-8 rounded-full border-2 border-report-gold bg-report-gold/40`} />
     case 'selected':
       return <span aria-hidden="true" className={`${base} h-4 w-8 rounded-full border-[3px] border-report-gold bg-navy-950`} />
-    case 'other':
-      return <span aria-hidden="true" className={`${base} h-4 w-8 rounded-full border border-dashed border-slate-400 bg-slate-200`} />
     case 'golf':
       return <span aria-hidden="true" className={`${base} h-4 w-8 rounded-sm bg-[#3f7d4e]/50`} />
     case 'water':
@@ -49,8 +47,7 @@ function Legend({ view }: { view: PgaMapView }) {
   const items: [SwatchKind, string][] =
     view.view === 'hub'
       ? [
-          ['guide', 'Neighborhood with a guide (label opens it)'],
-          ['other', 'Other neighborhood'],
+          ['guide', 'Neighborhood (tap the outline or label for its guide)'],
           ['golf', 'Golf course'],
           ['water', 'Lake or canal'],
           ['boundary', 'Community outline (approximate)'],
@@ -59,8 +56,7 @@ function Legend({ view }: { view: PgaMapView }) {
         ]
       : [
           ['selected', 'This neighborhood (dark label, star, thick outline)'],
-          ['guide', 'Other neighborhoods with a guide'],
-          ['other', 'Other neighborhood'],
+          ['guide', 'Other neighborhoods'],
           ['golf', 'Golf course'],
           ['water', 'Lake or canal'],
           ['entrance', 'Road entrance'],
@@ -94,7 +90,7 @@ export default function PgaMapSection({ view, id, intro }: { view: PgaMapView; i
         <PgaMapLazy view={view} description={description} />
         <figcaption className="sr-only">{description}</figcaption>
         <Legend view={view} />
-        <p className="mt-2 text-xs text-slate-600 sm:hidden">On a small screen some names appear only when you zoom in. Every guide is listed below.</p>
+        <p className="mt-2 text-xs text-slate-600 sm:hidden">On a small screen some names appear only when you zoom in. Tap any gold area for its name, or open the list below.</p>
       </figure>
 
       {view.view === 'neighborhood' && (
@@ -106,24 +102,26 @@ export default function PgaMapSection({ view, id, intro }: { view: PgaMapView; i
       )}
 
       {/* Ordinary links: the same destinations, available without the map. */}
-      <nav aria-label="PGA National neighborhood guides" className="mt-4">
-        <p className="text-sm font-semibold text-slate-900">Neighborhood guides</p>
-        <ul className="mt-2 flex flex-wrap gap-2">
-          {GUIDES.map((n) => (
-            <li key={n.key}>
-              <Link
-                href={`/communities/${n.key}`}
-                aria-current={selected?.key === n.key ? 'page' : undefined}
-                className={`inline-flex rounded-full border px-4 py-1.5 text-sm font-semibold transition hover:border-report-gold hover:text-gold-600 ${
-                  selected?.key === n.key ? 'border-slate-900 bg-slate-900 text-white hover:text-white' : 'border-slate-200 text-slate-800'
-                }`}
-              >
-                {selected?.key === n.key ? `★ ${n.name}` : n.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <details className="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+        <summary className="cursor-pointer font-semibold text-slate-900">All {GUIDES.length} neighborhood guides, A to Z</summary>
+        <nav aria-label="PGA National neighborhood guides" className="mt-3">
+          <ul className="flex flex-wrap gap-2">
+            {[...GUIDES].sort((a, b) => a.name.localeCompare(b.name)).map((n) => (
+              <li key={n.key}>
+                <Link
+                  href={`/communities/${n.key}`}
+                  aria-current={selected?.key === n.key ? 'page' : undefined}
+                  className={`inline-flex rounded-full border px-4 py-1.5 text-sm font-semibold transition hover:border-report-gold hover:text-gold-600 ${
+                    selected?.key === n.key ? 'border-slate-900 bg-slate-900 text-white hover:text-white' : 'border-slate-200 text-slate-800'
+                  }`}
+                >
+                  {selected?.key === n.key ? `★ ${n.name}` : n.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
 
       <details className="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
         <summary className="cursor-pointer font-semibold text-slate-900">Map sources and limits</summary>

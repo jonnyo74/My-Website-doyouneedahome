@@ -389,20 +389,11 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
               </li>
             ))}
           </ul>
-          <ul className="mt-6 flex flex-wrap gap-3">
-            {GUIDE_LIST.filter((x) => x.slug !== slug && !g.related.includes(x.slug)).map((x) => (
-              <li key={x.slug}>
-                <Link href={x.path} className="inline-flex rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-card transition hover:border-report-gold hover:text-gold-600">
-                  {x.n.name}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href={`${HUB_PATH}#compare`} className="inline-flex rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700">
-                Compare all {GUIDE_LIST.length} neighborhood guides →
-              </Link>
-            </li>
-          </ul>
+          <p className="mt-6">
+            <Link href={`${HUB_PATH}#compare`} className="inline-flex rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700">
+              Compare all {GUIDE_LIST.length} neighborhoods →
+            </Link>
+          </p>
         </div>
       </section>
 

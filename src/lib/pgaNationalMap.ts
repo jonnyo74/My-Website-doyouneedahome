@@ -138,7 +138,7 @@ export const MAP_HEADINGS = {
 export function mapDescription(v: PgaMapView): string {
   const roads = 'PGA Boulevard on the north, Northlake Boulevard on the south, Florida’s Turnpike on the east and the Bee Line Highway to the southwest'
   if (v.view === 'hub') {
-    return `Map of PGA National in Palm Beach Gardens, Florida, between ${roads}. It outlines the community, its golf courses and lakes, the resort and clubhouse, ${MAP_ENTRANCES.length} road entrances, and ${NEIGHBORHOODS.length} neighborhoods. The ${GUIDES.length} neighborhoods with a guide are highlighted: ${GUIDES.map((g) => g.name).join(', ')}.`
+    return `Map of PGA National in Palm Beach Gardens, Florida, between ${roads}. It outlines the community, its golf courses and lakes, the resort and clubhouse, ${MAP_ENTRANCES.length} road entrances, and ${NEIGHBORHOODS.length} neighborhoods. Each has its own guide: ${GUIDES.map((g) => g.name).join(', ')}.`
   }
   const sel = getNeighborhood(v.slug)
   return `Map showing ${sel?.name ?? 'the neighborhood'} highlighted inside PGA National, with the golf courses, lakes, neighboring neighborhoods and main community roads around it.`
