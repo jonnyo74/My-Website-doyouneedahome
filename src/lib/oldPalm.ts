@@ -43,8 +43,8 @@ export const PHOTOS = {
   // John's own photo, at his request. Caption the person; it makes no claim
   // about where it was taken. See public/images/old-palm/SOURCES.md.
   hero: {
-    ...shot('john-golf-tee-hero.jpg', 'John Oliver of DO Homes Group lining up a drive on a golf tee box', 720, 900),
-    caption: 'John Oliver, DO Homes Group, on the tee.',
+    ...shot('john-oliver-backswing-hero.jpg', 'John Oliver of DO Homes Group at the top of a golf backswing on a tee box', 520, 650),
+    caption: 'John Oliver, DO Homes Group, mid-backswing.',
   },
   clubhouse: shot('old-palm-aerial-clubhouse.jpg', 'Aerial view of the Old Palm clubhouse, pools, the island green beside it and surrounding homes and lakes', 1200, 1500),
   community: shot('old-palm-aerial-community.jpg', 'Aerial view of the whole Old Palm community showing the golf course, lakes, preserve and homes', 1600, 1800),
@@ -53,7 +53,7 @@ export const PHOTOS = {
   isle: shot('old-palm-aerial-isle-estates.jpg', 'Aerial view of homes along Plantation Way, the Isle Estates street at Old Palm', 1200, 800),
   grand: shot('old-palm-aerial-grand-estates.jpg', 'Aerial view of larger homes on the courts of the Grand Estates area at Old Palm', 1200, 800),
   custom: shot('old-palm-aerial-custom-estates.jpg', 'Aerial view of large custom homes on lots of about an acre at Old Palm', 1200, 800),
-  og: { url: `${PHOTO_DIR}/john-golf-tee-og.jpg`, width: 1200, height: 630, alt: 'John Oliver of DO Homes Group lining up a drive on a golf tee box' },
+  og: { url: `${PHOTO_DIR}/john-oliver-backswing-og.jpg`, width: 1200, height: 630, alt: 'John Oliver of DO Homes Group mid-backswing on a tee box' },
 } as const
 
 export const MAP = { src: `${PHOTO_DIR}/old-palm-map.svg`, width: 1000, height: 1386 }
