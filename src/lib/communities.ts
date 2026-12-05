@@ -3457,96 +3457,191 @@ export const neighborhoods: CommunityItem[] = [
     name: 'PGA National',
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
-    description: 'One of Palm Beach Gardens\' most established and recognizable golf communities — dozens of individual neighborhoods within a gated master-planned setting anchored by PGA National Resort & Spa.',
+    description: 'A gated golf community of more than 40 neighborhoods around PGA National Resort and its five golf courses, between PGA Boulevard and Northlake Boulevard. Club membership is optional.',
     overview:
-      'PGA National is one of the most established and recognizable golf communities in Palm Beach Gardens, offering a wide range of homes within a gated, master-planned setting. Unlike newer planned communities, PGA National is made up of dozens of individual neighborhoods, each with its own character, architecture, and price point — from custom estate homes on championship golf course lots to condos and townhomes built for seasonal and lock-and-leave buyers.\n\nThe centerpiece is PGA National Resort & Spa, which recently completed a full renovation including redesigned public spaces, The Butcher\'s Club steakhouse, and updated spa and wellness facilities. Resort and club memberships are optional for homeowners, giving buyers flexibility on how much of the lifestyle they want to participate in.',
-    lifestyle: 'PGA National is a championship golf address with lower membership costs and fewer formal requirements than several of Palm Beach Gardens\' private clubs. The community has a mature, established feel — well-landscaped streets, consistent architecture, and a housing mix spanning condos, townhomes, and single-family homes, with a substantial share of seasonal ownership.',
-    subNeighborhoods: [
-      { name: 'Eagleton', description: 'Custom estate homes with a strong luxury presence. One of the most sought-after single-family enclaves within PGA National.' },
-      { name: 'Preston', description: 'Wide streets, mature landscaping, and golf course views. A consistently popular neighborhood for buyers wanting single-family living.' },
-      { name: 'Marlwood Estates', description: 'Larger homes with established character and a quiet, residential feel within the community.' },
-      { name: 'Monterey Pointe', description: 'Upscale single-family homes with strong curb appeal and proximity to community amenities.' },
-      { name: 'Cypress Island', description: 'Smaller exclusive enclave with limited inventory and a more private setting.' },
-      { name: 'Burwick', description: 'Custom homes on larger lots with consistently limited turnover — a strong long-term hold in the community.' },
-      { name: 'Windermere', description: 'Larger condos with golf views and renovation potential. Popular with seasonal residents and second-home buyers.' },
-      { name: 'Lexington Green', description: 'Townhome community with consistent resale demand, HOA-maintained exteriors, and low-maintenance lock-and-leave ownership.' },
-    ],
-    priceRanges: [
-      { type: 'Condos & Townhomes', range: '$400K – $700K', minPrice: 400000, maxPrice: 700000, propertyTypes: ['condo', 'townhouse'] },
-      { type: 'Single-Family Homes', range: '$700K – $2M', minPrice: 700000, maxPrice: 2000000, propertyTypes: ['house'] },
-      { type: 'Custom Golf Course Estates', range: '$2M – $5M+', minPrice: 2000000, propertyTypes: ['house'] },
-    ],
-    highlights: [
-      'PGA National Resort & Spa recently fully renovated — The Butcher\'s Club, redesigned spa, updated resort facilities',
-      'Five championship golf courses including the legendary Champion Course host of The Honda Classic',
-      'Dozens of distinct neighborhoods within one gated community — something for every buyer profile',
-      'Optional resort and club memberships — flexibility to participate in as much or as little of the lifestyle as you want',
-      'Minutes to PGA Boulevard dining, I-95, and President Donald J. Trump International Airport',
-      'Strong year-round and seasonal rental demand from golf buyers and snowbirds',
-    ],
+      'PGA National is a gated golf community in Palm Beach Gardens, built around a resort and its golf courses between PGA Boulevard and Northlake Boulevard. The master association describes it as 2,340 acres and almost 40 neighborhood associations, with homes from condominiums to custom houses on golf lots. Every owner belongs to the master association and a neighborhood association; club membership is separate and optional.',
     quickFacts: [
-      { label: 'Community type', value: 'Gated master-planned community within Palm Beach Gardens' },
-      { label: 'Best for', value: 'Championship golf courses, resort and spa amenities, condos through single-family homes, lock-and-leave ownership' },
-      { label: 'Club membership', value: 'Optional — resort and golf memberships available but not required for residents' },
-      { label: 'Anchor amenity', value: 'PGA National Resort & Spa — recently fully renovated' },
+      { label: 'Homes', value: 'Condominiums, townhomes, patio homes and single-family homes in more than 40 neighborhoods' },
+      { label: 'Club', value: 'Optional. The club lists Golf, Junior Executive, Sports and Resort Social memberships' },
+      { label: 'Golf', value: 'Five courses on the resort\'s list, including The Champion, host of the Cognizant Classic in The Palm Beaches' },
     ],
-    commuteTimes: [
-      { destination: 'PGA Blvd / Downtown Gardens', time: '< 10 min' },
-      { destination: 'Florida Turnpike', time: '5 min' },
-      { destination: 'I-95', time: '5–10 min' },
-      { destination: 'DJT Airport', time: '20–25 min' },
-      { destination: 'Juno Beach', time: '15 min' },
-      { destination: 'Jupiter', time: '20 min' },
-    ],
+    // Rendered by its own template (components/PgaNationalLanding). Copy, the
+    // map and every figure live in lib/pgaNational and lib/pgaNationalMap.
+    dateModified: '2026-12-05',
+    metaTitle: 'PGA National Homes for Sale & Neighborhood Guide | Palm Beach Gardens',
+    metaDescription:
+      'PGA National in Palm Beach Gardens: a map of every neighborhood, live homes for sale, golf courses, club membership, gates and 24-month sales by neighborhood.',
     photos: [
       '/images/pga-national/pga-national-001.jpg',
       '/images/pga-national/pga-national-sign-wide.jpg',
       '/images/pga-national/pga-national-006.jpg',
       '/images/pga-national/pga-national-sign-closeup.jpg',
     ],
-    schoolOverview: 'PGA National is zoned for Palm Beach Gardens public schools and falls within the Palm Beach Gardens Community High School attendance area. Buyers should verify current Florida Department of Education school grades and confirm boundaries with Palm Beach County Schools.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Timber Trace Elementary School', url: 'https://www.palmbeachschools.org/fs/pages/15576' },
-          { name: 'Watson B. Duncan Middle School', url: 'https://www.palmbeachschools.org/fs/pages/15581' },
-          { name: 'Palm Beach Gardens Community High School', url: 'https://www.palmbeachschools.org/fs/pages/15572' },
-        ],
-      },
-      {
-        category: 'Nearby Private Schools',
-        schools: [
-          { name: 'The Benjamin School', url: 'https://www.thebenjaminschool.org' },
-          { name: 'Palm Beach Day Academy', url: 'https://www.pbda.org' },
-          { name: 'Oxbridge Academy', url: 'https://www.oxbridgeacademy.org' },
-        ],
-      },
-    ],
-    outdoorActivities: [
-      'Five championship golf courses within PGA National — open to members and resort guests',
-      'PGA National Resort & Spa pool and wellness complex',
-      'Hobe Sound National Wildlife Refuge — 30 minutes north',
-      'Jonathan Dickinson State Park — kayaking, paddleboarding, river tours',
-      'Juno Beach and Jupiter Beach — 15 minutes',
-      'Riverbend Park and Loxahatchee River access nearby',
-    ],
-    dining: [
-      'The Butcher\'s Club at PGA National Resort — upscale steakhouse, recently renovated',
-      'Ironwood at PGA National — resort casual dining with course views',
-      'PGA Boulevard corridor — dozens of restaurants within 5–10 minutes',
-      'Alton Town Center — new dining and retail hub nearby',
-      'Gardens Mall and Downtown at the Gardens — shopping and dining 10 min away',
-    ],
-    localLoves: [
-      'PGA National Resort & Spa — completely renovated, world-class destination right in the community',
-      'The Honda Classic golf tournament hosted at the Champion Course each spring',
-      'Optional memberships — get the full lifestyle or just enjoy the location',
-      'Mature landscaping and established neighborhood feel unlike newer PUDs',
-      'Strong seasonal rental demand — the address sells itself',
-      'Quick I-95 and Turnpike access without the western commute',
-    ],
     lat: 26.8371, lng: -80.1582,
+  },
+  // PGA National neighborhood guides. Each is rendered by
+  // components/PgaNeighborhoodLanding from lib/pgaNational; the entry here
+  // registers the URL, the sitemap line and the directory card. Titles and
+  // descriptions must match GUIDE_COPY (lib/pgaNational.test.ts checks).
+  {
+    slug: 'preston-estates-pga-national',
+    name: 'Preston Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'Gated custom homes on the largest lots in PGA National, at the southern end of the community behind a 24-hour gate.',
+    overview: 'Gated custom homes on the largest lots in PGA National, at the southern end of the community behind a 24-hour gate.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'Preston Estates at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Preston at PGA National: live listings matched by address, lot and home sizes from county records, 24-month sales, the Preston gate and a neighborhood map.',
+  },
+  {
+    slug: 'grand-cay-pga-national',
+    name: 'Grand Cay',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'One street of 1990s estate homes inside the Eagleton gate at PGA National, on the lakes beside The Champion course.',
+    overview: 'One street of 1990s estate homes inside the Eagleton gate at PGA National, on the lakes beside The Champion course.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'Grand Cay at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Grand Cay at PGA National: one gated street of estate homes by The Champion course. Live listings by address, county lot and home sizes and 24-month sales.',
+  },
+  {
+    slug: 'marlwood-estates-pga-national',
+    name: 'Marlwood Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'The largest of PGA National’s original custom-home neighborhoods, in the northwest corner around The Match course.',
+    overview: 'The largest of PGA National’s original custom-home neighborhoods, in the northwest corner around The Match course.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'Marlwood Estates at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Marlwood Estates at PGA National: live listings matched by address, county lot and home sizes, 24-month sales, The Match course and a neighborhood map.',
+  },
+  {
+    slug: 'the-island-pga-national',
+    name: 'The Island',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'Estate homes on three streets on the west side of PGA National, ringed by preserve behind their own manned gate.',
+    overview: 'Estate homes on three streets on the west side of PGA National, ringed by preserve behind their own manned gate.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'The Island at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'The Island at PGA National: a privately gated enclave surrounded by preserve. Live listings matched by address, county home and lot sizes and 24-month sales.',
+  },
+  {
+    slug: 'thurston-estates-pga-national',
+    name: 'Thurston Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'One of the first neighborhoods built at PGA National, on the lakes and The Fazio course near the resort.',
+    overview: 'One of the first neighborhoods built at PGA National, on the lakes and The Fazio course near the resort.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'Thurston Estates at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Thurston at PGA National: custom homes on The Fazio course near the resort. Live listings matched by address, county lot and home sizes and 24-month sales.',
+  },
+  {
+    slug: 'burwick-pga-national',
+    name: 'Burwick',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'Custom homes on quarter- to half-acre lots on the north side of PGA National.',
+    overview: 'Custom homes on quarter- to half-acre lots on the north side of PGA National.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'Burwick at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Burwick at PGA National: custom homes on larger lots. Live listings matched by address, lot and home sizes from county records, 24-month sales and a map.',
+  },
+  {
+    slug: 'glengary-pga-national',
+    name: 'Glengary',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'An original custom-home neighborhood on the east side of PGA National, near Fairway Drive.',
+    overview: 'An original custom-home neighborhood on the east side of PGA National, near Fairway Drive.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'Glengary at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Glengary at PGA National: original custom homes on the east side. Live listings matched by address, county lot and home sizes, 24-month sales and a map.',
+  },
+  {
+    slug: 'eagleton-estates-pga-national',
+    name: 'Eagleton Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'Two streets of single-family homes built around 1990 inside the Eagleton gate at PGA National.',
+    overview: 'Two streets of single-family homes built around 1990 inside the Eagleton gate at PGA National.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'Eagleton Estates at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Eagleton Estates at PGA National: 58 homes inside the Eagleton gate. Live listings matched by address, county home and lot sizes, 24-month sales and a map.',
+  },
+  {
+    slug: 'eagleton-cove-pga-national',
+    name: 'Eagleton Cove',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'Sixty-one homes on two streets inside the Eagleton gate at PGA National, about half of them on a lake.',
+    overview: 'Sixty-one homes on two streets inside the Eagleton gate at PGA National, about half of them on a lake.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'Eagleton Cove at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Eagleton Cove at PGA National: 61 homes inside the Eagleton gate, half on the water. Live listings matched by address, county sizes and 24-month sales.',
+  },
+  {
+    slug: 'general-pointe-pga-national',
+    name: 'General Pointe',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'Eleven golf-course homes on one cul-de-sac inside the Eagleton gate at PGA National.',
+    overview: 'Eleven golf-course homes on one cul-de-sac inside the Eagleton gate at PGA National.',
+    quickFacts: [
+      { label: 'Community', value: 'A neighborhood inside PGA National, Palm Beach Gardens' },
+      { label: 'Club', value: 'PGA National club membership is optional' },
+    ],
+    dateModified: '2026-12-05',
+    metaTitle: 'General Pointe at PGA National Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'General Pointe at PGA National: eleven golf-course homes on one street inside the Eagleton gate. Live listings by address, county sizes and recent sales.',
   },
   {
     slug: 'ballen-isles',

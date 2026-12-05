@@ -1,0 +1,207 @@
+// Run with: npm test
+//
+// Guards the PGA National hub and its ten neighborhood pages: the dataset built
+// by scripts/build-pga-national-data.py, the copy in pgaNational.ts, the entries
+// in communities.ts that route and index the pages, and the address matching
+// that decides which listing belongs to which neighborhood. Offline: it reads
+// the committed files, never the county or the MLS.
+
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { describe, it } from 'node:test'
+import addressIndex from './pgaNationalAddresses.generated.json' with { type: 'json' }
+import {
+  AMENITIES,
+  COURSES,
+  GOLF_NOTES,
+  GUIDE_COPY,
+  GUIDE_LIST,
+  HEROES,
+  HUB_FAQS,
+  HUB_INTRO,
+  HUB_META,
+  HUB_SLUG,
+  MEMBERSHIP,
+  NEARBY,
+  getGuide,
+} from './pgaNational.ts'
+import { bandsFrom, inBand, looseIndex, neighborhoodFor, normalizeAddress, toPgaListings } from './pgaNationalListings.ts'
+import { BOUNDARY, GUIDES, MAP_ENTRANCES, NEIGHBORHOODS, RESORT_PIN, boundsOf, getNeighborhood, viewBounds, type LngLat } from './pgaNationalMap.ts'
+
+const TEN = [
+  'preston-estates-pga-national',
+  'grand-cay-pga-national',
+  'marlwood-estates-pga-national',
+  'the-island-pga-national',
+  'thurston-estates-pga-national',
+  'burwick-pga-national',
+  'glengary-pga-national',
+  'eagleton-estates-pga-national',
+  'eagleton-cove-pga-national',
+  'general-pointe-pga-national',
+]
+
+const communities = readFileSync(new URL('./communities.ts', import.meta.url), 'utf8')
+const INDEX = addressIndex as Record<string, string>
+const LOOSE = looseIndex(INDEX)
+// A frame around PGA National; anything outside it is a data error.
+const inFrame = ([lng, lat]: LngLat) => lng > -80.19 && lng < -80.11 && lat > 26.8 && lat < 26.86
+
+describe('the approved ten', () => {
+  it('is exactly the ten neighborhoods in the brief, each with data, copy and a guide', () => {
+    assert.deepEqual([...GUIDE_LIST.map((g) => g.slug)].sort(), [...TEN].sort())
+    assert.deepEqual([...GUIDES.map((g) => g.key)].sort(), [...TEN].sort())
+    for (const slug of TEN) {
+      assert.ok(GUIDE_COPY[slug], `${slug} copy`)
+      assert.ok(getGuide(slug), `${slug} guide`)
+      assert.ok((getNeighborhood(slug)?.homes ?? 0) > 0, `${slug} homes`)
+    }
+  })
+
+  it('has a communities.ts entry for the hub and each of the ten, so they route and reach the sitemap', () => {
+    for (const slug of [HUB_SLUG, ...TEN]) {
+      assert.equal(communities.split(`\n    slug: '${slug}',`).length, 2, `${slug} appears once in communities.ts`)
+    }
+  })
+
+  it('gives every page a unique title and description of a sane length', () => {
+    const metas = [HUB_META, ...GUIDE_LIST.map((g) => ({ title: g.metaTitle, description: g.metaDescription }))]
+    assert.equal(new Set(metas.map((m) => m.title)).size, 11)
+    assert.equal(new Set(metas.map((m) => m.description)).size, 11)
+    for (const m of metas) {
+      assert.ok(m.title.length <= 70, m.title)
+      assert.ok(m.description.length >= 120 && m.description.length <= 160, `${m.title}: ${m.description.length}`)
+    }
+  })
+
+  it('has six to ten FAQs per neighborhood and links only to neighborhoods that have a page', () => {
+    for (const g of GUIDE_LIST) {
+      assert.ok(g.allFaqs.length >= 6 && g.allFaqs.length <= 10, `${g.slug} has ${g.allFaqs.length} FAQs`)
+      assert.equal(new Set(g.allFaqs.map((f) => f.q)).size, g.allFaqs.length, `${g.slug} repeats a question`)
+      for (const r of g.related) assert.ok(TEN.includes(r) && r !== g.slug, `${g.slug} related ${r}`)
+    }
+    assert.ok(HUB_FAQS.length >= 6)
+  })
+})
+
+describe('copy rules', () => {
+  it('prints no dollar figure for dues, initiation or association fees', () => {
+    // Recorded sale prices come from the dataset, never from typed copy, so no
+    // hand-written passage should carry a dollar sign at all.
+    const typed = [
+      ...Object.values(GUIDE_COPY).flatMap((c) => [c.tagline, c.distinguishing, c.gate, c.story, c.golfNote, c.location, ...c.notVerified].flat()),
+      ...HUB_INTRO,
+      ...GOLF_NOTES,
+      JSON.stringify(MEMBERSHIP),
+      JSON.stringify(AMENITIES),
+    ]
+    for (const t of typed) assert.ok(!String(t).includes('$'), String(t).slice(0, 90))
+  })
+
+  it('labels every stock hero as illustrative and not PGA National', () => {
+    for (const [key, h] of Object.entries(HEROES)) {
+      const caption = (h as { caption: string }).caption
+      if (key === 'bearTrap') continue
+      assert.match(caption, /illustrative/i, key)
+      assert.match(caption, /not PGA National/i, key)
+    }
+  })
+
+  it('lists five courses on site and says the sixth is off site', () => {
+    const onSite = COURSES.filter((c) => c.where === 'On site').map((c) => c.name)
+    assert.deepEqual(onSite, ['The Champion', 'The Palmer', 'The Fazio', 'The Match', 'The Wee Bear'])
+    assert.equal(COURSES.length, 6)
+    assert.match(COURSES[5].where, /^Off site/)
+  })
+
+  it('links nearby communities that exist', () => {
+    for (const c of NEARBY) assert.ok(communities.includes(`\n    slug: '${c.slug}',`), c.slug)
+  })
+})
+
+describe('map data', () => {
+  it('keeps every shape, label, entrance and pin inside the PGA National frame', () => {
+    const [[s, w], [n, e]] = boundsOf([BOUNDARY])
+    assert.ok(inFrame([w, s]) && inFrame([e, n]), 'boundary')
+    for (const nb of NEIGHBORHOODS) {
+      assert.ok(inFrame(nb.position), `${nb.key} label`)
+      const [[s2, w2], [n2, e2]] = boundsOf([nb.outline])
+      assert.ok(inFrame([w2, s2]) && inFrame([e2, n2]), `${nb.key} outline`)
+    }
+    for (const en of MAP_ENTRANCES) assert.ok(inFrame(en.position), en.label)
+    assert.ok(inFrame(RESORT_PIN.position))
+  })
+
+  it('frames a neighborhood view around the neighborhood, inside the hub view', () => {
+    const [[hs, hw], [hn, he]] = viewBounds({ view: 'hub' })
+    for (const slug of TEN) {
+      const [[s, w], [n, e]] = viewBounds({ view: 'neighborhood', slug })
+      const [lng, lat] = getNeighborhood(slug)!.position
+      assert.ok(lat > s && lat < n && lng > w && lng < e, slug)
+      assert.ok(n - s < hn - hs + 0.02 && e - w < he - hw + 0.02, slug)
+    }
+  })
+
+  it('counts every address in the index toward a known neighborhood', () => {
+    const keys = new Set(NEIGHBORHOODS.map((n) => n.key))
+    for (const k of Object.values(INDEX)) assert.ok(keys.has(k), k)
+    assert.ok(Object.keys(INDEX).length > 4000)
+  })
+})
+
+describe('matching a listing to its neighborhood', () => {
+  // Any real address from the index, so the test follows the data.
+  const sample = (key: string) => Object.entries(INDEX).find(([, k]) => k === key)![0]
+
+  it('normalizes case, punctuation and street-type words the same way the build script does', () => {
+    assert.equal(normalizeAddress('12 Alnwick Rd.'), normalizeAddress('12 ALNWICK ROAD'))
+    for (const slug of TEN) assert.equal(neighborhoodFor(sample(slug), INDEX, LOOSE), slug)
+  })
+
+  it('matches when the MLS adds a street directional the county leaves out', () => {
+    const cambria = Object.keys(INDEX).find((a) => / CAMBRIA /.test(` ${a} `))
+    assert.ok(cambria, 'a Cambria address is in the index')
+    const [num, ...rest] = cambria.split(' ')
+    assert.equal(neighborhoodFor(`${num} ${rest[0]} W ${rest.slice(1).join(' ')}`, INDEX, LOOSE), INDEX[cambria])
+  })
+
+  it('refuses a withheld address and an address outside PGA National', () => {
+    assert.equal(neighborhoodFor('.. Alford Court', INDEX, LOOSE), undefined)
+    assert.equal(neighborhoodFor('100 Bears Club Drive', INDEX, LOOSE), undefined)
+    assert.equal(neighborhoodFor('', INDEX, LOOSE), undefined)
+  })
+
+  it('keeps only active homes, once each, most expensive first', () => {
+    const [a1, a2, a3, a4] = Object.entries(INDEX).filter(([, k]) => k === 'burwick-pga-national').map(([a]) => a)
+    const row = (id: number, price: number, street: string, displayStatus: string, isComingSoonStatus = false) => ({
+      id,
+      price,
+      listingStatus: { displayStatus, isComingSoonStatus },
+      address: { fullStreetAddress: street, city: 'Palm Beach Gardens', postalCode: '33418' },
+    })
+    const out = toPgaListings(
+      [row(1, 900_000, a1, 'Active'), row(2, 1_500_000, a2, 'Active'), row(5, 1_500_000, a2, 'Active'), row(3, 2_000_000, a3, 'Pending'), row(4, 3_000_000, a4, 'Active', true), row(6, 800_000, '1 Nowhere Lane', 'Active')],
+      INDEX,
+      LOOSE,
+    )
+    assert.deepEqual(out.map((l) => l.id), [2, 1])
+    for (const l of out) assert.equal(l.neighborhood, 'burwick-pga-national')
+  })
+})
+
+describe('price bands', () => {
+  it('covers every price exactly once', () => {
+    const bands = bandsFrom([1_000_000, 1_250_000, 1_750_000])
+    assert.equal(bands.length, 4)
+    for (const p of [1, 999_999, 1_000_000, 1_249_999, 1_250_000, 1_750_000, 9_000_000]) {
+      assert.equal(bands.filter((b) => inBand(p, b)).length, 1, String(p))
+    }
+  })
+
+  it('gives each neighborhood its own bands in rising order', () => {
+    for (const g of GUIDE_LIST) {
+      assert.ok(g.bands.length >= 3, g.slug)
+      assert.deepEqual([...g.priceCuts].sort((a, b) => a - b), g.priceCuts, g.slug)
+    }
+  })
+})
