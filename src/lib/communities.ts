@@ -180,7 +180,7 @@ export const cities: CommunityItem[] = [
         headline: 'The Club at Ibis starts a $63 million renovation',
         take: 'Members approved a phased plan that adds a new spa, a larger fitness center, padel and pickleball courts, a casual restaurant, and a course renovation. It is a real amenity upgrade. Before you buy, ask how it is being paid for and whether dues or assessments are going up.',
         source: { name: 'Club + Resort Business', url: 'https://clubandresortbusiness.com/south-floridas-the-club-at-ibis-moves-ahead-with-63m-capital-investment-plan/' },
-        link: { label: 'Ibis Golf & Country Club', href: '/communities/ibis' },
+        link: { label: 'The Club at Ibis', href: '/communities/ibis' },
       },
       {
         date: '2026-05-28',
@@ -3746,18 +3746,22 @@ export const neighborhoods: CommunityItem[] = [
   // ── WEST PALM BEACH ──────────────────────────────────────────
   {
     slug: 'ibis',
-    name: 'Ibis Golf & Country Club',
+    name: 'The Club at Ibis',
     type: 'Neighborhood',
     region: 'West Palm Beach',
-    description: 'A premier gated golf community with three Nicklaus-family-designed courses, luxury residences, and a full country club lifestyle.',
+    dateModified: '2026-12-04',
+    metaTitle: 'The Club at Ibis Homes for Sale | Golf, Membership & 33 Neighborhoods',
+    metaDescription: 'Homes for sale in The Club at Ibis, West Palm Beach. All 33 neighborhoods mapped and compared, three Nicklaus-family golf courses, membership categories, the capital plan and ownership costs.',
+    description: 'A gated, member-owned country club community in West Palm Beach (also known as Ibis Golf & Country Club) with three Nicklaus-family golf courses and 33 neighborhoods beside Grassy Waters Preserve.',
     overview:
-      'Ibis is one of West Palm Beach\'s finest private club communities, featuring three Nicklaus-family-designed golf courses, a lavish clubhouse, resort pools, and an active social calendar.',
+      'The Club at Ibis is a gated country club community at the west end of Northlake Boulevard in the City of West Palm Beach. County parcel records read in December 2026 show about 1,860 homes in 33 neighborhoods: single-family homes, two townhouse neighborhoods and two condominiums. The club has three 18-hole courses by Jack Nicklaus, Jack Nicklaus II and Steve Nicklaus, and three membership categories. Membership is required with a home, so a buyer chooses a neighborhood, a membership category and a set of costs together.',
     quickFacts: [
-      { label: 'Homes', value: 'Estates, custom homes, cottages, villas' },
-      { label: 'Amenities', value: 'Three golf courses, pools, tennis, fitness, dining' },
+      { label: 'Homes', value: 'Single-family homes, townhouses and condominiums in 33 neighborhoods' },
+      { label: 'Golf', value: 'Three 18-hole courses: Legend, Heritage and Tradition' },
+      { label: 'Membership', value: 'Premier Golf, Signature Golf or Tennis; required with a home' },
     ],
     photos: [
-      '/images/ibis/ibis-photos-001.png',
+      '/images/ibis/ibis-photos-001.jpg',
       '/images/ibis/ibis-photos-002.jpg',
       '/images/ibis/ibis-photos-003.jpg',
       '/images/ibis/ibis-photos-004.jpg',
@@ -4137,7 +4141,7 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Jupiter',
     ylopoLocation: 'Admirals Cove',
-    dateModified: '2026-11-24',
+    dateModified: '2026-12-04',
     metaTitle: 'Admirals Cove Jupiter Homes for Sale | Membership, Golf & Marina',
     metaDescription:
       'Explore Admirals Cove in Jupiter, Florida. Discover waterfront estates, Golf Village homes, club membership requirements, marina access, ownership costs and current homes for sale with DO Homes Group.',
@@ -4187,6 +4191,8 @@ export const neighborhoods: CommunityItem[] = [
     region: 'Jupiter',
     ylopoLocation: 'Jonathans Landing', // the MLS drops the apostrophe
     dateModified: '2026-12-04',
+    metaTitle: "Jonathan's Landing Jupiter: Homes, Golf & Boating Guide",
+    metaDescription: "Jonathan's Landing homes for sale in Jupiter: all 27 villages, community map, optional golf membership, three courses, marina and docks, HOA and condo checks.",
     description: 'A gated Jupiter golf and boating community of 27 villages near the Intracoastal Waterway, with golf club and marina memberships that its property owners association calls optional.',
     overview:
       "Jonathan's Landing is a gated community of about 1,234 homes in 27 villages, according to its property owners association: 18 villages of single-family homes, four of townhomes and five of condominiums. It sits south of Indiantown Road, between Alternate A1A and the Intracoastal Waterway, and has a Jupiter mailing address, but the Town of Jupiter lists it as unincorporated Palm Beach County. The Jonathan's Landing Golf Club has three courses. The Village course, renovated by Beau Welling Design in 2024, is at the Village campus on Captain Kirle Drive. The other two are at the separate Old Trail campus on SE Clubhouse Drive: the Match course, renovated by Gil Hanse and Jim Wagner in 2021, and the Medal course by Tom Fazio, 2017. On the water, several villages have private docks, and others do not. The association's marina link goes to Loggerhead Marinas' Jupiter Marina on Casseekey Island Road, which lists 257 dry-stack slips for boat storage, a fuel dock and pump-out service. Check water depth, dock length, bridges on your route and slip availability for your own boat.",
@@ -4324,24 +4330,25 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Trump National Jupiter',
     type: 'Neighborhood',
     region: 'Jupiter',
-    description: 'A purpose-built luxury golf destination centered on a Jack Nicklaus Signature course, with estate homes, courtyard residences, and resort-caliber club amenities in Jupiter.',
+    dateModified: '2026-12-04',
+    description: 'Eagle Tree at Trump National Jupiter: 82 Ritz-Carlton-built homes in three collections beside a Jack Nicklaus Signature course, with optional club membership.',
     overview:
-      'Trump National Golf Club Jupiter is a gated luxury residential community built around an 18-hole Jack Nicklaus Signature championship course. The development offers a curated range of home types — estate homes on large lots, courtyard homes designed for low-maintenance living, and golf residences with direct course views. Classic Mediterranean and refined contemporary architectural styles define the community, with generous spacing and privacy throughout. Club amenities include a full clubhouse with dining, resort-style pool and spa, tennis, fitness center, golf practice facilities, and a year-round member events calendar. Located in Jupiter with easy access to beaches, I-95, and President Donald J. Trump International Airport.',
+      'Eagle Tree is the 82-home residential community beside Trump National Golf Club Jupiter, on Donald Ross Road. The Ritz-Carlton Development Corporation built the homes from 2002 through 2006 as part of The Ritz-Carlton Golf Club & Spa; Ritz-Carlton no longer manages them. There are three collections: Villas on White Pelican Way, Residences on Red Hawk Drive and Estates on Bald Eagle Drive. The property owners’ association runs its own home-care team, and membership in the adjoining club is optional.',
     quickFacts: [
-      { label: 'Homes', value: 'Estate homes, courtyard homes, and golf residences' },
-      { label: 'Amenities', value: 'Jack Nicklaus Signature golf, resort pool, spa, tennis, fitness, pro shop' },
+      { label: 'Homes', value: '82: Villas, Residences and Estates' },
+      { label: 'Golf', value: 'Jack Nicklaus Signature course, 18 holes' },
+      { label: 'Membership', value: 'Optional for homeowners' },
     ],
-    priceRanges: [
-      { type: 'Courtyard & Golf Residences', range: '$800K – $2M' },
-      { type: 'Estate Homes', range: '$2M – $6M+', propertyTypes: ['house'] },
-    ],
+    priceRanges: [],
     highlights: [
-      'Jack Nicklaus Signature 18-hole championship golf course',
-      'Diverse home types: estate homes, courtyard homes, and golf-front residences',
-      'Resort-style pool, spa, tennis, fitness center, and pro shop',
-      'Full member events calendar and clubhouse dining',
-      'Minutes to Jupiter beaches, Abacoa dining, and President Donald J. Trump International Airport',
+      '82 homes in three collections',
+      'Jack Nicklaus Signature 18-hole course',
+      'Optional club membership',
+      'Association residential coordinators and engineers',
+      'About three miles from Juno Beach Park',
     ],
+    metaTitle: 'Trump National Jupiter & Eagle Tree Homes for Sale',
+    metaDescription: 'Eagle Tree at Trump National Jupiter: homes for sale, community map, Villas, Residences and Estates, optional membership, HOA questions and recent sales.',
   },
   {
     slug: 'bears-club',

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -76,7 +77,8 @@ import { SITE_URL } from '@/lib/site'
 // (docs/country-club-page-playbook.md). Facts live in lib/bearsClub, listing
 // scopes in lib/bearsClubScope, county and sale figures in the generated JSON
 // (scripts/build-bears-club-data.mjs). There is no photograph of the club on
-// this page: none that we own or are licensed to use exists yet.
+// this page: none that we own or are licensed to use exists yet. The hero
+// portrait is John's own golf photo, captioned with the person and no venue.
 
 const PAGE = `${SITE_URL}/communities/${BEARS_SLUG}`
 const GUIDE = '/bears-club-buyer-membership-guide'
@@ -178,18 +180,35 @@ export default function BearsClubLanding() {
               <li aria-current="page" className="text-white">{NAME}</li>
             </ol>
           </nav>
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-report-gold-light">Jupiter, Florida · An independent guide</p>
-          <h1 className="mt-4 max-w-5xl font-serif text-4xl font-semibold leading-[1.12] text-white sm:text-5xl">
-            The Bear’s Club Jupiter — Luxury Homes for Sale &amp; Private Golf Community Guide
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-white/90">
-            Founded by Jack and Barbara Nicklaus in 1999, The Bear’s Club is a small, private golf community off Donald
-            Ross Road: a Nicklaus championship course in sandy, wooded ground, custom estates and a limited number of
-            villas and cottages, and a culture that values discretion.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <a href="#listings" className={btnPrimary}>Explore Available Residences</a>
-            <InquiryLink type="private-consultation" className={btnGhostDark}>Request a Private Consultation</InquiryLink>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center lg:gap-14">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-report-gold-light">Jupiter, Florida · An independent guide</p>
+              <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.12] text-white sm:text-5xl">
+                The Bear’s Club Jupiter — Luxury Homes for Sale &amp; Private Golf Community Guide
+              </h1>
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-white/90">
+                Founded by Jack and Barbara Nicklaus in 1999, The Bear’s Club is a small, private golf community off Donald
+                Ross Road: a Nicklaus championship course in sandy, wooded ground, custom estates and a limited number of
+                villas and cottages, and a culture that values discretion.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                <a href="#listings" className={btnPrimary}>Explore Available Residences</a>
+                <InquiryLink type="private-consultation" className={btnGhostDark}>Request a Private Consultation</InquiryLink>
+              </div>
+            </div>
+            <figure className="mx-auto w-full max-w-xs lg:max-w-none">
+              <Image
+                src="/images/bears-club/john-oliver-backswing-hero.jpg"
+                alt="John Oliver of DO Homes Group at the top of a golf backswing on a tee box"
+                width={520}
+                height={650}
+                sizes="320px"
+                loading="eager"
+                fetchPriority="high"
+                className="h-auto w-full rounded-2xl border border-white/15"
+              />
+              <figcaption className="mt-3 text-center text-xs text-white/85">John Oliver, DO Homes Group, mid-backswing</figcaption>
+            </figure>
           </div>
           <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
             {[

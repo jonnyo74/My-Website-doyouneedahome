@@ -24,6 +24,29 @@ export const REVIEWED = {
 
 export const COUNTS = data.counts
 
+// ── Photography ──────────────────────────────────────────────────────────
+// Stock, because no cleared photograph of the community is on file. It is a
+// different golf course, so every use says so.
+// See public/images/frenchmans-creek/SOURCES.md.
+
+export const PHOTOS = {
+  hero: {
+    src: '/images/frenchmans-creek/golf-flag-pond-stock.jpg',
+    width: 1600,
+    height: 1000,
+    alt: 'Stock photo of a red and white checkered golf flag on a green beside a pond under an overcast sky',
+    caption: 'Stock photo of a golf course in Florida, not Frenchman’s Creek.',
+    credit: 'Photo: Brandon Williams / Unsplash',
+    creditUrl: 'https://unsplash.com/photos/a-red-and-white-checkered-flag-on-a-golf-course-WTdnXuF16vA',
+  },
+  og: {
+    url: '/images/frenchmans-creek/golf-flag-pond-stock-og.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Stock photo of a golf flag beside a pond, not Frenchman’s Creek',
+  },
+}
+
 // ── Sources ──────────────────────────────────────────────────────────────
 
 const CLUB = 'https://www.frenchmanscreek.com'
@@ -235,7 +258,7 @@ export const INCLUDED_IN_DUES: { area: string; items: string }[] = [
 // ── Compare ───────────────────────────────────────────────────────────────
 
 export const COMPARE: { name: string; href: string; where: string; golf: string; water: string; membership: string; note: string }[] = [
-  { name: 'Admirals Cove', href: '/communities/admirals-cove', where: 'Jupiter', golf: '45 holes', water: 'Canals and a club marina; the run to Jupiter Inlet passes two drawbridges', membership: 'Member-owned equity club; whether every property requires it is not stated on its public pages', note: 'Look here first if the boat leads the decision.' },
+  { name: 'Admirals Cove', href: '/communities/admirals-cove', where: 'Jupiter', golf: '45 holes', water: 'Canals and a club marina; the run to Jupiter Inlet passes two drawbridges', membership: 'Required (confirmed by John Oliver, December 4, 2026); member-owned equity club', note: 'Look here first if the boat leads the decision.' },
   { name: 'BallenIsles', href: '/communities/ballen-isles', where: 'Palm Beach Gardens', golf: '54 holes on three courses', water: 'Lake settings; boating is not part of our guide', membership: 'Mandatory equity membership, in four categories', note: 'Look here if you want a choice of membership categories.' },
   { name: 'Mirasol', href: '/communities/mirasol', where: 'Palm Beach Gardens', golf: 'Two 18-hole courses, by Tom Fazio and Arthur Hills', water: 'Lake and preserve settings; boating is not part of our guide', membership: 'Mandatory; Golf, Sports or Social, tied to the home', note: 'Look here if you want a smaller commitment than full golf, on a home that carries it.' },
 ]

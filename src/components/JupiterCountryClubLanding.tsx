@@ -790,6 +790,7 @@ export default function JupiterCountryClubLanding() {
               types={['membership-fees', 'membership-check', 'recent-sales', 'private-tour', 'listing-alerts', 'club-options', 'home-valuation', 'ownership-costs']}
               labels={LABELS}
               addressTypes={['membership-check', 'home-valuation', 'ownership-costs']}
+              requiredAddressTypes={['home-valuation']}
             />
           </div>
         </div>

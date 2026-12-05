@@ -123,3 +123,41 @@ instead: the Ylopo results widget with `soldOnly: true` in its `data-search`,
 and a link to the search site with `s[soldOnly]=true&s[orderBy]=soldDate,desc`.
 Both were tested against the live feed; see `soldSearch()` in
 `src/lib/admiralsCoveScope.ts`. Do not add sale counts or medians to page copy.
+
+## The comparison page
+
+`/palm-beach-county-country-clubs` compares the club communities that have a page.
+Facts, sources and the membership grouping are in `src/lib/countryClubs.ts`; the
+page is `components/CountryClubHub.tsx`.
+
+- When a club page is re-reviewed, update that club's record here too, and move
+  `REVIEWED` only when sources were actually re-read.
+- A club goes in `required` or `optional` only when a source says so. Otherwise it
+  stays in `ask`.
+- Adding a club: give it a community page first, then add one record.
+- Leads arrive tagged `Community: Palm Beach County Country Clubs` and
+  `Club Comparison Request` (or the topic chosen). The ticked clubs are the first
+  line of the message.
+
+## Multi-village pages: Jonathan's Landing
+
+`/communities/jonathans-landing` (rebuilt 2026-12-04) covers 27 villages on one
+page; there are no village URLs.
+
+| Layer | File |
+|---|---|
+| Villages (type, setting, docks, pool, checks) | `src/lib/jonathansLandingVillages.ts` |
+| Copy, sources, open questions (`NOT_VERIFIED`) | `src/lib/jonathansLanding.ts` |
+| County counts, sales, map and campus sketch | `scripts/build-jonathans-landing-data.mjs` |
+| MLS subdivision aliases and search links | `src/lib/jonathansLandingScope.ts` |
+| Village, home type, golf and boating form answers | `src/lib/clubInterests.ts` |
+| Page and its client pieces | `src/components/JonathansLandingLanding.tsx`, `src/components/jonathansLanding/` |
+
+- The fee policy above applies. `jonathansLanding.test.ts` fails on any `$` in copy.
+- A dock is "described" only where the association says so; a mapped salt-water
+  lot never means a dock or ocean access.
+- The market table and village sales ranges are dated and come from the build
+  script (a range needs 5 or more sales). Re-run it to refresh them.
+- Bay Head and Jonathan's Island have no village search until the feed shows a
+  name for them.
+- Interest answers are sent as keys; the server turns known keys into CRM tags.

@@ -9,8 +9,9 @@
 //    lib/clubFees.ts for the policy.
 //  * What could NOT be confirmed from a primary source is written as a question
 //    for the buyer to put to the club or the association, never as a fact:
-//      - whether club membership is required with a given property, and from
-//        when (the club's public pages do not say; brokerages and listings do)
+//      - the minimum membership category, joining deadline and any exceptions
+//        (that membership is required rests on John Oliver's confirmation of
+//        December 4, 2026; the club's public pages we read do not state it)
 //      - the marina's current slip count (the club publishes none)
 //      - "more than 500 private docks" (brokerage figure only)
 //      - golf wait lists, upgrade and downgrade rules, transfer on resale
@@ -79,6 +80,12 @@ export const URLS = {
 
 export const SOURCES: { group: string; items: { label: string; url: string; used: string }[] }[] = [
   {
+    group: 'Our own confirmation',
+    items: [
+      { label: 'John Oliver, REALTOR®: confirmation (December 4, 2026)', url: '/team', used: 'Club membership is required' },
+    ],
+  },
+  {
     group: 'The club and the associations',
     items: [
       { label: 'The Club at Admirals Cove: About (history)', url: URLS.clubAbout, used: 'Land, developer, dates, equity ownership, original marina' },
@@ -117,7 +124,7 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
 
 /** Stated plainly on the page: what we looked for and could not confirm. */
 export const NOT_VERIFIED: string[] = [
-  'Whether club membership is required with every property. Brokerages and listing remarks say it is; the club’s public pages do not state the rule or any exceptions.',
+  'A club document setting out the membership requirement, the minimum category, the deadline to join or any exceptions. That membership is required rests on John Oliver’s confirmation of December 4, 2026.',
   'The marina’s current number of slips. The club publishes no count. Its history page says the original marina had 57. Brokerage and directory figures range from 58 to 76.',
   'The number of private docks. “More than 500” appears only on brokerage pages. County maps show the lots that adjoin the canals, not the docks.',
   'Golf wait lists, rules for moving between membership categories, and what happens to a membership on resale.',
@@ -230,8 +237,8 @@ export const SIDES: { row: string; east: string; golfVillage: string }[] = [
   },
   {
     row: 'Club membership',
-    east: 'Confirm the requirement and the category choices for the specific property, in writing, with the club',
-    golfVillage: 'The same. Do not assume the terms match the East Side, or the home next door.',
+    east: 'Required (confirmed by John Oliver, December 4, 2026). Confirm the minimum category for the specific property, in writing, with the club',
+    golfVillage: 'Required as well. Do not assume the terms match the East Side, or the home next door.',
   },
 ]
 
@@ -265,7 +272,7 @@ export const MEMBERSHIP_STRUCTURE: { title: string; body: string }[] = [
 ]
 
 export const MEMBERSHIP_QUESTIONS: string[] = [
-  'Is membership required with this property? If so, which is the minimum category?',
+  'What is the minimum membership category for this property, and by when must the buyer join?',
   'Is the category I want open now, or is there a wait?',
   'What is the initiation fee today, when is it due, and is any part refundable?',
   'What are this year’s operating dues, capital dues, assessments and minimums for that category?',
@@ -412,7 +419,7 @@ export const DUE_DILIGENCE: { title: string; body: string; link?: { label: strin
   },
   {
     title: 'Club obligations',
-    body: 'Before you sign, get the club’s current fee schedule, its written answer on whether membership is required with this property, and any approved or proposed assessment. A buyer who learns the joining fee after contract has little room to negotiate.',
+    body: 'Before you sign, get the club’s current fee schedule, its written statement of the minimum category for this property, and any approved or proposed assessment. A buyer who learns the joining fee after contract has little room to negotiate.',
   },
   {
     title: 'Association documents',
@@ -452,7 +459,7 @@ export const COMPARE: { name: string; href: string; where: string; golf: string;
     golf: 'One Jack Nicklaus course',
     boating: 'None',
     homes: 'Custom estates',
-    note: 'For a buyer who wants golf first and no boat. Membership is by the club’s own process.',
+    note: 'For a buyer who wants golf first and no boat. Membership is required for homeowners; admission follows the club’s own process.',
   },
   {
     name: 'The Loxahatchee Club',
@@ -496,8 +503,8 @@ export const COMPARE: { name: string; href: string; where: string; golf: string;
     where: 'Jupiter, inland',
     golf: 'One Jack Nicklaus course',
     boating: 'None',
-    homes: 'Houses and courtyard homes',
-    note: 'A privately owned club rather than a member-owned one. Ask how that changes fees and control.',
+    homes: '82 Eagle Tree homes in three collections',
+    note: 'A privately owned club rather than a member-owned one, and homeowners are not required to join. Ask how that changes fees and control.',
   },
 ]
 
@@ -514,7 +521,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is club membership mandatory in Admirals Cove?',
-    a: 'Brokerages and listing remarks describe membership in The Club at Admirals Cove as required with a purchase. The club’s public pages do not state the rule, the minimum category or any exceptions, so we do not state them either. Ask the club’s membership office to confirm, in writing, what applies to the specific property before you sign a contract.',
+    a: 'Yes. Membership in The Club at Admirals Cove is required with a purchase, as John Oliver confirmed on December 4, 2026. The club’s public pages we read do not set out the minimum category, the deadline to join or any exceptions. Ask the membership office to put what applies to the specific property in writing before you sign a contract.',
   },
   {
     q: 'How much does Admirals Cove membership cost?',

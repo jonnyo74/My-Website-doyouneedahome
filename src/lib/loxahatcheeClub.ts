@@ -299,14 +299,14 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
     name: 'The Bear’s Club',
     href: '/communities/bears-club',
     golf: '18-hole Jack Nicklaus course, 7,164 yards, on 369 acres; founded 1999 by Jack and Barbara Nicklaus.',
-    membership: 'Terms not stated on the public pages we read. Ask the club.',
+    membership: 'Required for homeowners. Types and terms are not stated on the public pages we read.',
     differs: 'A second Nicklaus address, in a later club. Compare the age of the homes, the setting and each club’s joining terms.',
   },
   {
     name: 'Admirals Cove',
     href: '/communities/admirals-cove',
     golf: '45 holes, with a member-owned equity club and a private marina.',
-    membership: 'The club’s membership page we read states no rule for owners. Ask the club.',
+    membership: 'Required with ownership (confirmed by John Oliver of DO Homes Group, December 4, 2026). The club’s page we read does not set out the terms.',
     differs: 'The choice if you want a boat behind the house or more than one course. It is much larger, at 893 homes by its property owners association’s count, including condominiums.',
   },
   {

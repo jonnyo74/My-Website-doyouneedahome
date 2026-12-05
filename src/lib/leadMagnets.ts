@@ -30,6 +30,7 @@ export type LeadMagnetKey =
   | 'relocation-decision-guide'
   | 'condo-due-diligence'
   | 'bears-club-buyer-guide'
+  | 'trump-national-jupiter-guide'
 
 /**
  * What a CTA or the sitewide layer decided to offer. Everything resolves to
@@ -754,7 +755,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       'Free guide for The Bear’s Club in Jupiter: residence types, ownership checks, membership questions, closed-sale context and competing golf communities.',
     summaryHeading: 'Two Decisions, Not One',
     summary:
-      'Buying a home at The Bear’s Club and joining the club are separate matters. The home comes with a deed, documents and carrying costs you can examine. Membership belongs to a private, non-equity club whose terms are its own. This guide keeps the two apart and lists what to ask about each.',
+      'Membership is required for homeowners at The Bear’s Club, but buying a home and joining the club are separate matters. The home comes with a deed, documents and carrying costs you can examine. Membership belongs to a private, non-equity club whose terms are its own. This guide keeps the two apart and lists what to ask about each.',
     takeaways: [
       'Residence types differ in ownership form: houses, golf villa condominiums, cottage condominiums and new condominium residences.',
       'Do not assume a home carries club admission. Ask the club, in writing.',
@@ -814,6 +815,89 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/communities/bears-club#club-inquiry',
     },
     related: ['relocation-decision-guide'],
+    published: true,
+  },
+  // A single-community guide. Never routed sitewide.
+  'trump-national-jupiter-guide': {
+    key: 'trump-national-jupiter-guide',
+    id: 'trump-national-jupiter-eagle-tree-buyer-guide-2026',
+    kind: 'guide',
+    title: 'The Complete Trump National Jupiter & Eagle Tree Buyer and Ownership Guide',
+    shortTitle: 'Trump National Jupiter Guide',
+    category: 'Private Golf Communities',
+    edition: GUIDE_EDITION,
+    fileName: 'trump-national-jupiter-eagle-tree-buyer-guide-2026.pdf',
+    coverImage: '/images/reports/trump-national-guide-cover.webp',
+    coverImageLarge: '/images/reports/trump-national-guide-cover-lg.webp',
+    coverAlt: 'Cover of the Trump National Jupiter and Eagle Tree Buyer and Ownership Guide, 2026 Edition, from DO Homes Group',
+    crmTag: 'Lead Magnet - Trump National Jupiter Guide',
+    landingPage: '/trump-national-jupiter-eagle-tree-buyer-guide',
+    ctaEyebrow: 'Free Buyer Guide',
+    ctaHeadline: 'Trump National Jupiter & Eagle Tree Buyer and Ownership Guide',
+    ctaDescription:
+      'The community map, three home collections, membership questions, home care, golf, ownership costs, recent closed sales and competing communities.',
+    ctaButtonLabel: 'Get the Guide',
+    benefits: [
+      'The map and the three home collections',
+      'Optional membership and the questions to confirm',
+      'Recent closed sales with their period and count',
+    ],
+    keyStats: [],
+    subheadline:
+      'A factual starting point for buyers and owners: what the association does, what the club decides separately, and what to verify before you sign. Independent of both.',
+    metaTitle: 'Trump National Jupiter & Eagle Tree Buyer Guide | Free PDF',
+    metaDescription:
+      'Free guide to Eagle Tree at Trump National Jupiter: map, Villas, Residences and Estates, optional membership, home care, ownership costs and recent sales.',
+    summaryHeading: 'One Place, Two Organizations',
+    summary:
+      'Eagle Tree is the 82-home residential community with its own property owners association. Trump National Golf Club Jupiter is the adjoining club, and joining it is optional. This guide keeps the two apart and lists what to ask each.',
+    takeaways: [
+      'The Villas, Residences and Estates differ in size, lot and street.',
+      'Owning a home does not include club use; membership is separate and optional.',
+      'Association services are described from its 2019 package and need current confirmation.',
+      'Closed sales are shown with their period and count; the sample is small.',
+      'No membership fee or association fee figures are printed. Ask for current schedules.',
+    ],
+    audienceColumns: [
+      {
+        heading: 'If You Are Buying',
+        points: [
+          'Choose the collection before you compare prices.',
+          'Ask for the current association fee schedule and, if you want the club, membership terms.',
+          'Check roof, openings, pool and design-review history for the exact home.',
+        ],
+      },
+      {
+        heading: 'If You Own There',
+        points: [
+          'See how recent closed sales divide between the collections.',
+          'Gather permits, system records and association documents before listing.',
+          'Ask us for a confidential valuation of your home.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is this guide published by the club or the association?', a: 'No. It is written by DO Homes Group, an independent real estate team that represents neither.' },
+      { q: 'Does it list membership or association fees?', a: 'No. We do not print figures that may be out of date. We will help you request the current schedules.' },
+      { q: 'How current is it?', a: 'Facts and sales were checked December 4, 2026. Rules, listings and prices change, so confirm anything that matters.' },
+      { q: 'What happens after I download it?', a: 'The PDF downloads right away. One of us may follow up about your request. Phone calls and texts depend on the consent you give on the form.' },
+    ],
+    internalLinks: [
+      { label: 'Trump National Jupiter & Eagle Tree Homes', href: '/communities/trump-national-jupiter' },
+      { label: 'The Bear\u2019s Club', href: '/communities/bears-club' },
+      { label: 'Admirals Cove', href: '/communities/admirals-cove' },
+      { label: 'Frenchman\u2019s Creek', href: '/communities/frenchmans-creek' },
+      { label: 'Jupiter Real Estate', href: '/communities/jupiter' },
+    ],
+    disclaimer:
+      'For information only; not legal, tax, insurance or financial advice. DO Homes Group at Premier Brokers International is not affiliated with Trump National Golf Club Jupiter, any Trump or Ritz-Carlton company, or the Eagle Tree associations. Equal Housing Opportunity.',
+    nextStep: {
+      headline: 'You already have the guide',
+      description: 'Ask us about a home, current membership questions or a confidential valuation.',
+      label: 'Request a Private Consultation',
+      href: '/communities/trump-national-jupiter#club-inquiry',
+    },
+    related: ['relocation-decision-guide', 'condo-due-diligence'],
     published: true,
   },
 }

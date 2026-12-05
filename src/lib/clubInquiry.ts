@@ -72,6 +72,12 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Home Cost Check Request',
     placeholder: 'The address or listing link, and how you would use the club.',
   },
+  'neighborhood-match': {
+    label: 'Help Me Choose a Neighborhood',
+    crmLabel: 'Neighborhood Match',
+    tag: 'Neighborhood Match Request',
+    placeholder: 'Home type, budget, lake or golf, how often you will play, and any neighborhoods you already like.',
+  },
   'private-tour': {
     label: 'Arrange a Private Tour',
     crmLabel: 'Private Tour',
@@ -83,12 +89,6 @@ export const CLUB_INQUIRY_TYPES = {
     crmLabel: 'Recent Sales Request',
     tag: 'Recent Sales Request',
     placeholder: 'Home type, size or street you are comparing, and your timing.',
-  },
-  'home-valuation': {
-    label: 'Request a Home Valuation',
-    crmLabel: 'Home Valuation Request (Owner)',
-    tag: 'Home Valuation Request',
-    placeholder: 'Your floor plan, lot setting, updates, membership level and timing.',
   },
   'private-consultation': {
     label: 'Request a Private Consultation',
@@ -107,6 +107,60 @@ export const CLUB_INQUIRY_TYPES = {
     crmLabel: 'Estate Valuation (Owner)',
     tag: 'Estate Valuation Request',
     placeholder: 'Anything we should know about your home: residence type, updates and timing.',
+  },
+  'collection-comparison': {
+    label: 'Compare the Home Collections',
+    crmLabel: 'Collection Comparison',
+    tag: 'Collection Comparison Request',
+    placeholder: 'How you will use the home, the size you need and your price range.',
+  },
+  'villas-interest': {
+    label: 'Ask About the Villas',
+    crmLabel: 'Villas Interest',
+    tag: 'Collection Inquiry',
+    placeholder: 'Timing, price range and anything a villa must have.',
+  },
+  'residences-interest': {
+    label: 'Ask About the Residences',
+    crmLabel: 'Residences Interest',
+    tag: 'Collection Inquiry',
+    placeholder: 'Timing, price range and anything a residence must have.',
+  },
+  'estates-interest': {
+    label: 'Ask About the Estates',
+    crmLabel: 'Estates Interest',
+    tag: 'Collection Inquiry',
+    placeholder: 'Timing, price range and anything an estate home must have.',
+  },
+  'buyer-guide': {
+    label: 'Get the Buyer Guide',
+    crmLabel: 'Buyer Guide',
+    tag: 'Buyer Guide Request',
+    placeholder: 'What you are looking for, your timing and anything the home must have.',
+  },
+  'village-comparison': {
+    label: 'Request a Village Comparison',
+    crmLabel: 'Village Comparison',
+    tag: 'Village Comparison Request',
+    placeholder: 'The villages you are weighing, your price range and how you would use the home.',
+  },
+  'boating-guide': {
+    label: 'Request the Waterfront & Boating Guide',
+    crmLabel: 'Waterfront and Boating Guide',
+    tag: 'Boating Guide Request',
+    placeholder: 'Your boat, if you have one, and what you want from the water.',
+  },
+  'condo-checklist': {
+    label: 'Request the Condo Buyer Checklist',
+    crmLabel: 'Condo Buyer Checklist',
+    tag: 'Condo Checklist Request',
+    placeholder: 'The condominium village or unit you are looking at.',
+  },
+  'home-valuation': {
+    label: 'Request a Home Valuation',
+    crmLabel: 'Home Valuation (Owner)',
+    tag: 'Home Valuation Request',
+    placeholder: 'Your plan, setting, updates and timing.',
   },
 } as const
 

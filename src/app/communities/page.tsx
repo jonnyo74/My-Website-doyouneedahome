@@ -53,6 +53,25 @@ export default function CommunitiesPage() {
         </div>
       </section>
 
+      {/* Country club comparison */}
+      <section className="px-6 pb-10 sm:px-8">
+        <div className="mx-auto max-w-7xl rounded-3xl border border-slate-200 bg-slate-50 p-7 sm:flex sm:items-center sm:justify-between sm:gap-8">
+          <div>
+            <h2 className="font-serif text-2xl font-semibold text-slate-900">Comparing country clubs?</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">
+              See which Palm Beach County club communities require membership, and how their golf, boating and
+              home types differ.
+            </p>
+          </div>
+          <Link
+            href="/palm-beach-county-country-clubs"
+            className="mt-5 inline-block flex-shrink-0 rounded-full bg-report-gold px-6 py-3 text-sm font-semibold text-navy-950 transition hover:bg-report-gold-light sm:mt-0"
+          >
+            Compare Country Clubs
+          </Link>
+        </div>
+      </section>
+
       {/* Market report CTA */}
       <section className="px-6 pb-16 sm:px-8">
         <div className="mx-auto max-w-7xl">

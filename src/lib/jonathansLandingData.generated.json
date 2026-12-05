@@ -1,0 +1,1054 @@
+{
+ "retrieved": "2026-12-04",
+ "rollYear": 2026,
+ "totals": {
+  "countyHomes": 1225,
+  "types": {
+   "house": 586,
+   "townhouse": 147,
+   "condo": 492
+  },
+  "vacant": 2
+ },
+ "docks": [
+  {
+   "name": "Casseekey Island Dock Condominium",
+   "units": 25
+  },
+  {
+   "name": "Jonathan's Landing Marina Condominium",
+   "units": 30
+  }
+ ],
+ "marinaOwner": [
+  "MHC JUPITER LLC"
+ ],
+ "oldTrailMiles": 8,
+ "facilities": [
+  {
+   "key": "A",
+   "label": "Village golf clubhouse",
+   "approx": false
+  },
+  {
+   "key": "B",
+   "label": "Tennis, pickleball and fitness (approximate)",
+   "approx": true
+  },
+  {
+   "key": "C",
+   "label": "Marina",
+   "approx": false
+  },
+  {
+   "key": "D",
+   "label": "Property owners association office",
+   "approx": false
+  }
+ ],
+ "villages": [
+  {
+   "slug": "barrow-island",
+   "group": "estate",
+   "countyHomes": 22,
+   "vacant": 0,
+   "types": {
+    "house": 22
+   },
+   "built": {
+    "first": 1987,
+    "last": 2005,
+    "median": 1992
+   },
+   "livingArea": {
+    "low": 3108,
+    "median": 4361,
+    "high": 5444,
+    "count": 22
+   },
+   "lots": 22,
+   "saltLots": 20,
+   "inlandLots": 0,
+   "golfLots": 3,
+   "streets": [
+    "BRIDGEGATE DR"
+   ],
+   "flood": {
+    "X-shaded": 14,
+    "X": 8
+   },
+   "n": 1
+  },
+  {
+   "slug": "bay-head",
+   "group": "estate",
+   "countyHomes": 6,
+   "vacant": 0,
+   "types": {
+    "house": 6
+   },
+   "built": {
+    "first": 1992,
+    "last": 1993,
+    "median": 1992
+   },
+   "livingArea": {
+    "low": 2883,
+    "median": 3008,
+    "high": 3468,
+    "count": 6
+   },
+   "lots": 6,
+   "saltLots": 6,
+   "inlandLots": 0,
+   "golfLots": 1,
+   "streets": [
+    "BAY ST"
+   ],
+   "flood": {
+    "X": 6
+   },
+   "n": 2
+  },
+  {
+   "slug": "baytowne",
+   "group": "single",
+   "countyHomes": 51,
+   "vacant": 0,
+   "types": {
+    "townhouse": 16,
+    "house": 35
+   },
+   "built": {
+    "first": 1979,
+    "last": 2022,
+    "median": 1979
+   },
+   "livingArea": {
+    "low": 1931,
+    "median": 2284,
+    "high": 3728,
+    "count": 51
+   },
+   "lots": 51,
+   "saltLots": 27,
+   "inlandLots": 0,
+   "golfLots": 24,
+   "streets": [
+    "BAY ST"
+   ],
+   "flood": {
+    "X-shaded": 41,
+    "X": 10
+   },
+   "n": 3
+  },
+  {
+   "slug": "bridgegate",
+   "group": "single",
+   "countyHomes": 27,
+   "vacant": 0,
+   "types": {
+    "house": 27
+   },
+   "built": {
+    "first": 1991,
+    "last": 1995,
+    "median": 1993
+   },
+   "livingArea": {
+    "low": 1886,
+    "median": 2284,
+    "high": 2644,
+    "count": 27
+   },
+   "lots": 27,
+   "saltLots": 0,
+   "inlandLots": 27,
+   "golfLots": 0,
+   "streets": [
+    "SHOALS DR",
+    "CROSSGATE DR"
+   ],
+   "flood": {
+    "X-shaded": 27
+   },
+   "n": 4
+  },
+  {
+   "slug": "cape-pointe",
+   "group": "attached",
+   "countyHomes": 71,
+   "vacant": 0,
+   "types": {
+    "townhouse": 71
+   },
+   "built": {
+    "first": 1981,
+    "last": 1985,
+    "median": 1982
+   },
+   "livingArea": {
+    "low": 1313,
+    "median": 1392,
+    "high": 1586,
+    "count": 71
+   },
+   "lots": 71,
+   "saltLots": 0,
+   "inlandLots": 32,
+   "golfLots": 0,
+   "streets": [
+    "CAPE POINTE CIR",
+    "RANDALL TER",
+    "HILLIARD TER",
+    "FOWNES CRES"
+   ],
+   "flood": {
+    "X-shaded": 71
+   },
+   "n": 5
+  },
+  {
+   "slug": "casseekey-island",
+   "group": "estate",
+   "countyHomes": 63,
+   "vacant": 2,
+   "types": {
+    "house": 63
+   },
+   "built": {
+    "first": 1988,
+    "last": 2015,
+    "median": 1993
+   },
+   "livingArea": {
+    "low": 2965,
+    "median": 4001,
+    "high": 6525,
+    "count": 63
+   },
+   "lots": 63,
+   "saltLots": 28,
+   "inlandLots": 0,
+   "golfLots": 0,
+   "streets": [
+    "PORT ROYAL CIR",
+    "CHANNEL CIR",
+    "TIDEGATE CIR",
+    "CASSEEKEY ISLAND RD",
+    "BAY CIR",
+    "PILOTS POINT CIR"
+   ],
+   "flood": {
+    "X": 34,
+    "X-shaded": 28,
+    "AE": 1
+   },
+   "n": 6
+  },
+  {
+   "slug": "cresson-island",
+   "group": "single",
+   "countyHomes": 22,
+   "vacant": 0,
+   "types": {
+    "house": 22
+   },
+   "built": {
+    "first": 1991,
+    "last": 1993,
+    "median": 1992
+   },
+   "livingArea": {
+    "low": 2482,
+    "median": 2625,
+    "high": 2899,
+    "count": 22
+   },
+   "lots": 22,
+   "saltLots": 0,
+   "inlandLots": 22,
+   "golfLots": 0,
+   "streets": [
+    "OUTLOOK CT"
+   ],
+   "flood": {
+    "X": 22
+   },
+   "n": 7
+  },
+  {
+   "slug": "crosswinds",
+   "group": "single",
+   "countyHomes": 34,
+   "vacant": 0,
+   "types": {
+    "house": 34
+   },
+   "built": {
+    "first": 1983,
+    "last": 1984,
+    "median": 1984
+   },
+   "livingArea": {
+    "low": 1752,
+    "median": 2014,
+    "high": 2280,
+    "count": 34
+   },
+   "lots": 34,
+   "saltLots": 0,
+   "inlandLots": 1,
+   "golfLots": 16,
+   "streets": [
+    "FRESHWIND CIR"
+   ],
+   "flood": {
+    "X": 29,
+    "X-shaded": 5
+   },
+   "n": 8
+  },
+  {
+   "slug": "greens-cay",
+   "group": "single",
+   "countyHomes": 37,
+   "vacant": 0,
+   "types": {
+    "house": 37
+   },
+   "built": {
+    "first": 1980,
+    "last": 1980,
+    "median": 1980
+   },
+   "livingArea": {
+    "low": 1554,
+    "median": 1760,
+    "high": 1976,
+    "count": 37
+   },
+   "lots": 37,
+   "saltLots": 0,
+   "inlandLots": 1,
+   "golfLots": 22,
+   "streets": [
+    "TRAVERSE CIR"
+   ],
+   "flood": {
+    "X-shaded": 31,
+    "X": 6
+   },
+   "n": 9
+  },
+  {
+   "slug": "hidden-cove",
+   "group": "single",
+   "countyHomes": 33,
+   "vacant": 0,
+   "types": {
+    "house": 33
+   },
+   "built": {
+    "first": 1985,
+    "last": 1987,
+    "median": 1986
+   },
+   "livingArea": {
+    "low": 1975,
+    "median": 2271,
+    "high": 2652,
+    "count": 33
+   },
+   "lots": 33,
+   "saltLots": 1,
+   "inlandLots": 10,
+   "golfLots": 13,
+   "streets": [
+    "HIDDEN COVE DR"
+   ],
+   "flood": {
+    "X": 15,
+    "X-shaded": 18
+   },
+   "n": 10
+  },
+  {
+   "slug": "jonathans-island",
+   "group": "estate",
+   "countyHomes": 17,
+   "vacant": 0,
+   "types": {
+    "house": 17
+   },
+   "built": {
+    "first": 1990,
+    "last": 2012,
+    "median": 1993
+   },
+   "livingArea": {
+    "low": 3794,
+    "median": 4455,
+    "high": 5636,
+    "count": 17
+   },
+   "lots": 17,
+   "saltLots": 14,
+   "inlandLots": 0,
+   "golfLots": 4,
+   "streets": [
+    "BARROW ISLAND RD"
+   ],
+   "flood": {
+    "X": 15,
+    "X-shaded": 2
+   },
+   "n": 11
+  },
+  {
+   "slug": "lantern-bay",
+   "group": "single",
+   "countyHomes": 40,
+   "vacant": 0,
+   "types": {
+    "house": 40
+   },
+   "built": {
+    "first": 1987,
+    "last": 1988,
+    "median": 1987
+   },
+   "livingArea": {
+    "low": 2295,
+    "median": 2558,
+    "high": 2720,
+    "count": 40
+   },
+   "lots": 40,
+   "saltLots": 0,
+   "inlandLots": 24,
+   "golfLots": 0,
+   "streets": [
+    "LANTERN BAY DR"
+   ],
+   "flood": {
+    "X": 10,
+    "X-shaded": 30
+   },
+   "n": 12
+  },
+  {
+   "slug": "longshore",
+   "group": "single",
+   "countyHomes": 24,
+   "vacant": 0,
+   "types": {
+    "house": 24
+   },
+   "built": {
+    "first": 1993,
+    "last": 1995,
+    "median": 1995
+   },
+   "livingArea": {
+    "low": 1968,
+    "median": 2245,
+    "high": 2612,
+    "count": 24
+   },
+   "lots": 24,
+   "saltLots": 0,
+   "inlandLots": 18,
+   "golfLots": 0,
+   "streets": [
+    "LONGVIEW CT",
+    "LONGVIEW DR"
+   ],
+   "flood": {
+    "X-shaded": 10,
+    "X": 14
+   },
+   "n": 13
+  },
+  {
+   "slug": "passage-island",
+   "group": "estate",
+   "countyHomes": 20,
+   "vacant": 0,
+   "types": {
+    "house": 20
+   },
+   "built": {
+    "first": 1982,
+    "last": 2018,
+    "median": 1985
+   },
+   "livingArea": {
+    "low": 2554,
+    "median": 3186,
+    "high": 3884,
+    "count": 20
+   },
+   "lots": 20,
+   "saltLots": 20,
+   "inlandLots": 0,
+   "golfLots": 0,
+   "streets": [
+    "PASSAGE"
+   ],
+   "flood": {
+    "X-shaded": 13,
+    "AE": 7
+   },
+   "n": 14
+  },
+  {
+   "slug": "port-dickinson",
+   "group": "attached",
+   "countyHomes": 20,
+   "vacant": 0,
+   "types": {
+    "townhouse": 20
+   },
+   "built": {
+    "first": 1991,
+    "last": 1994,
+    "median": 1993
+   },
+   "livingArea": {
+    "low": 2020,
+    "median": 2589,
+    "high": 3638,
+    "count": 20
+   },
+   "lots": 20,
+   "saltLots": 2,
+   "inlandLots": 2,
+   "golfLots": 8,
+   "streets": [
+    "PORT DICKINSON DR"
+   ],
+   "flood": {
+    "X": 14,
+    "X-shaded": 6
+   },
+   "n": 15
+  },
+  {
+   "slug": "riverwind",
+   "group": "single",
+   "countyHomes": 23,
+   "vacant": 0,
+   "types": {
+    "house": 23
+   },
+   "built": {
+    "first": 1989,
+    "last": 1994,
+    "median": 1989
+   },
+   "livingArea": {
+    "low": 1870,
+    "median": 2280,
+    "high": 2385,
+    "count": 23
+   },
+   "lots": 23,
+   "saltLots": 0,
+   "inlandLots": 15,
+   "golfLots": 0,
+   "streets": [
+    "RIVERWIND CT"
+   ],
+   "flood": {
+    "X": 21,
+    "X-shaded": 2
+   },
+   "n": 16
+  },
+  {
+   "slug": "shearwater",
+   "group": "single",
+   "countyHomes": 48,
+   "vacant": 0,
+   "types": {
+    "house": 48
+   },
+   "built": {
+    "first": 1987,
+    "last": 1989,
+    "median": 1988
+   },
+   "livingArea": {
+    "low": 1887,
+    "median": 2218,
+    "high": 2413,
+    "count": 48
+   },
+   "lots": 48,
+   "saltLots": 0,
+   "inlandLots": 24,
+   "golfLots": 0,
+   "streets": [
+    "SHEARWATER DR"
+   ],
+   "flood": {
+    "X-shaded": 35,
+    "X": 13
+   },
+   "n": 17
+  },
+  {
+   "slug": "southern-cay",
+   "group": "single",
+   "countyHomes": 37,
+   "vacant": 0,
+   "types": {
+    "house": 37
+   },
+   "built": {
+    "first": 1989,
+    "last": 1992,
+    "median": 1990
+   },
+   "livingArea": {
+    "low": 2710,
+    "median": 2805,
+    "high": 3467,
+    "count": 37
+   },
+   "lots": 37,
+   "saltLots": 12,
+   "inlandLots": 14,
+   "golfLots": 0,
+   "streets": [
+    "SOUTHERN CAY DR"
+   ],
+   "flood": {
+    "X": 37
+   },
+   "n": 18
+  },
+  {
+   "slug": "southporte",
+   "group": "condo",
+   "countyHomes": 50,
+   "vacant": 0,
+   "types": {
+    "condo": 50
+   },
+   "built": {
+    "first": 1984,
+    "last": 1984,
+    "median": 1984
+   },
+   "livingArea": {
+    "low": 1763,
+    "median": 2024,
+    "high": 2024,
+    "count": 50
+   },
+   "lots": 0,
+   "saltLots": null,
+   "inlandLots": null,
+   "golfLots": null,
+   "streets": [
+    "CASSEEKEY ISLAND RD"
+   ],
+   "flood": {
+    "X-shaded": 50
+   },
+   "n": 19
+  },
+  {
+   "slug": "the-anchorage",
+   "group": "condo",
+   "countyHomes": 48,
+   "vacant": 0,
+   "types": {
+    "condo": 48
+   },
+   "built": {
+    "first": 1981,
+    "last": 1982,
+    "median": 1981
+   },
+   "livingArea": {
+    "low": 1470,
+    "median": 1688,
+    "high": 1895,
+    "count": 48
+   },
+   "lots": 0,
+   "saltLots": null,
+   "inlandLots": null,
+   "golfLots": null,
+   "streets": [
+    "BAY ST"
+   ],
+   "flood": {
+    "AE": 48
+   },
+   "n": 20
+  },
+  {
+   "slug": "the-harbour",
+   "group": "estate",
+   "countyHomes": 11,
+   "vacant": 0,
+   "types": {
+    "house": 11
+   },
+   "built": {
+    "first": 1997,
+    "last": 2010,
+    "median": 2001
+   },
+   "livingArea": {
+    "low": 3888,
+    "median": 4840,
+    "high": 5924,
+    "count": 11
+   },
+   "lots": 11,
+   "saltLots": 5,
+   "inlandLots": 5,
+   "golfLots": 2,
+   "streets": [
+    "JONATHANS HARBOUR DR"
+   ],
+   "flood": {
+    "X": 11
+   },
+   "n": 21
+  },
+  {
+   "slug": "the-narrows",
+   "group": "single",
+   "countyHomes": 27,
+   "vacant": 0,
+   "types": {
+    "house": 27
+   },
+   "built": {
+    "first": 1984,
+    "last": 2022,
+    "median": 1986
+   },
+   "livingArea": {
+    "low": 2593,
+    "median": 3067,
+    "high": 3275,
+    "count": 27
+   },
+   "lots": 27,
+   "saltLots": 0,
+   "inlandLots": 17,
+   "golfLots": 11,
+   "streets": [
+    "NARROWS DR"
+   ],
+   "flood": {
+    "X-shaded": 13,
+    "X": 14
+   },
+   "n": 22
+  },
+  {
+   "slug": "traders-crossing",
+   "group": "condo",
+   "countyHomes": 110,
+   "vacant": 0,
+   "types": {
+    "condo": 110
+   },
+   "built": {
+    "first": 1986,
+    "last": 1989,
+    "median": 1988
+   },
+   "livingArea": {
+    "low": 1478,
+    "median": 1796,
+    "high": 1796,
+    "count": 110
+   },
+   "lots": 0,
+   "saltLots": null,
+   "inlandLots": null,
+   "golfLots": null,
+   "streets": [
+    "TRADERS XING"
+   ],
+   "flood": {
+    "X-shaded": 110
+   },
+   "n": 23
+  },
+  {
+   "slug": "waterbend",
+   "group": "condo",
+   "countyHomes": 154,
+   "vacant": 0,
+   "types": {
+    "condo": 154
+   },
+   "built": {
+    "first": 1982,
+    "last": 1986,
+    "median": 1985
+   },
+   "livingArea": {
+    "low": 1452,
+    "median": 1522,
+    "high": 1818,
+    "count": 154
+   },
+   "lots": 0,
+   "saltLots": null,
+   "inlandLots": null,
+   "golfLots": null,
+   "streets": [
+    "WATERBEND DR"
+   ],
+   "flood": {
+    "X-shaded": 154
+   },
+   "n": 24
+  },
+  {
+   "slug": "west-bay",
+   "group": "condo",
+   "countyHomes": 130,
+   "vacant": 0,
+   "types": {
+    "condo": 130
+   },
+   "built": {
+    "first": 1989,
+    "last": 1996,
+    "median": 1990
+   },
+   "livingArea": {
+    "low": 1478,
+    "median": 1839,
+    "high": 1839,
+    "count": 130
+   },
+   "lots": 0,
+   "saltLots": null,
+   "inlandLots": null,
+   "golfLots": null,
+   "streets": [
+    "BACK BAY DR",
+    "BAY DR",
+    "ISLAND COVE DR",
+    "SCHOONER POINTE DR"
+   ],
+   "flood": {
+    "X-shaded": 130
+   },
+   "n": 25
+  },
+  {
+   "slug": "windrift",
+   "group": "single",
+   "countyHomes": 60,
+   "vacant": 0,
+   "types": {
+    "house": 60
+   },
+   "built": {
+    "first": 1988,
+    "last": 1993,
+    "median": 1988
+   },
+   "livingArea": {
+    "low": 2308,
+    "median": 2511,
+    "high": 2700,
+    "count": 60
+   },
+   "lots": 60,
+   "saltLots": 0,
+   "inlandLots": 16,
+   "golfLots": 15,
+   "streets": [
+    "NORTHWIND CT",
+    "WINDRIFT DR",
+    "WESTERLY TER"
+   ],
+   "flood": {
+    "X": 54,
+    "X-shaded": 6
+   },
+   "n": 26
+  },
+  {
+   "slug": "windward-village",
+   "group": "attached",
+   "countyHomes": 40,
+   "vacant": 0,
+   "types": {
+    "townhouse": 40
+   },
+   "built": {
+    "first": 1980,
+    "last": 1981,
+    "median": 1981
+   },
+   "livingArea": {
+    "low": 1430,
+    "median": 1430,
+    "high": 1430,
+    "count": 39
+   },
+   "lots": 40,
+   "saltLots": 0,
+   "inlandLots": 0,
+   "golfLots": 18,
+   "streets": [
+    "FRESHWATER DR"
+   ],
+   "flood": {
+    "X-shaded": 32,
+    "X": 8
+   },
+   "n": 27
+  }
+ ],
+ "market": {
+  "from": "2025-12-05",
+  "to": "2026-12-04",
+  "all": {
+   "count": 64,
+   "medianPrice": 887500,
+   "low": 360000,
+   "high": 7500000,
+   "medianPpsf": 487,
+   "medianDays": 78
+  },
+  "byType": {
+   "single": {
+    "count": 33,
+    "medianPrice": 1675000,
+    "low": 540000,
+    "high": 7500000,
+    "medianPpsf": 700,
+    "medianDays": 73
+   },
+   "attached": {
+    "count": 7,
+    "medianPrice": 700000,
+    "low": 612000,
+    "high": 1650000,
+    "medianPpsf": 453,
+    "medianDays": 69
+   },
+   "condo": {
+    "count": 24,
+    "medianPrice": 721250,
+    "low": 360000,
+    "high": 945000,
+    "medianPpsf": 414,
+    "medianDays": 88
+   }
+  },
+  "unassigned": 2,
+  "minSample": 5,
+  "villages": {
+   "barrow-island": {
+    "count": 0
+   },
+   "bay-head": {
+    "count": 0
+   },
+   "baytowne": {
+    "count": 3
+   },
+   "bridgegate": {
+    "count": 4
+   },
+   "cape-pointe": {
+    "count": 2
+   },
+   "casseekey-island": {
+    "count": 2
+   },
+   "cresson-island": {
+    "count": 0
+   },
+   "crosswinds": {
+    "count": 1
+   },
+   "greens-cay": {
+    "count": 3
+   },
+   "hidden-cove": {
+    "count": 2
+   },
+   "jonathans-island": {
+    "count": 0
+   },
+   "lantern-bay": {
+    "count": 4
+   },
+   "longshore": {
+    "count": 0
+   },
+   "passage-island": {
+    "count": 0
+   },
+   "port-dickinson": {
+    "count": 1
+   },
+   "riverwind": {
+    "count": 1
+   },
+   "shearwater": {
+    "count": 4
+   },
+   "southern-cay": {
+    "count": 2
+   },
+   "southporte": {
+    "count": 2
+   },
+   "the-anchorage": {
+    "count": 2
+   },
+   "the-harbour": {
+    "count": 3
+   },
+   "the-narrows": {
+    "count": 2
+   },
+   "traders-crossing": {
+    "count": 8,
+    "medianPrice": 707500,
+    "low": 620000,
+    "high": 770000,
+    "medianPpsf": 424,
+    "medianDays": 82
+   },
+   "waterbend": {
+    "count": 3
+   },
+   "west-bay": {
+    "count": 8,
+    "medianPrice": 767500,
+    "low": 552750,
+    "high": 860000,
+    "medianPpsf": 419,
+    "medianDays": 64
+   },
+   "windrift": {
+    "count": 1
+   },
+   "windward-village": {
+    "count": 4
+   }
+  }
+ }
+}

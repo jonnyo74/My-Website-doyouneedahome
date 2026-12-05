@@ -50,10 +50,14 @@ export interface ContactFormProps {
   messageSuggestions?: string[]
   /** Pre-fills the message box, e.g. with the exact area a listing alert is for. */
   initialMessage?: string
+  /** Sent as the first line of the message, e.g. choices made in controls above the form. */
+  messagePrefix?: string
   /** Replaces the "Send Message" button label. */
   submitLabel?: string
   /** What the visitor is asking for, on a club-community page. Sent as a key; the server maps it to CRM tags. */
   inquiryType?: ClubInquiryType
+  /** Optional village, home type, golf and boating answers, as keys from lib/clubInterests. */
+  interests?: Record<string, string>
   /** A street or property address, held by the parent so a page link can fill it in. */
   addressField?: { value: string; onChange: (value: string) => void; required?: boolean }
   className?: string
@@ -73,9 +77,11 @@ export default function ContactForm({
   initialMessage,
   messageLabel = 'How can we help?',
   messageSuggestions,
+  messagePrefix,
   submitLabel = 'Send Message',
   inquiryType,
   addressField,
+  interests,
   className = '',
 }: ContactFormProps) {
   const [values, setValues] = useState<FormValues>({ ...EMPTY, message: initialMessage ?? '' })
@@ -141,11 +147,12 @@ export default function ContactForm({
           name: values.name.trim(),
           email: values.email.trim(),
           phone: values.phone.trim(),
-          message: values.message.trim(),
+          message: [messagePrefix, values.message.trim()].filter(Boolean).join('\n'),
           honeypot: values.honeypot,
           ctaPlacement,
           pageName,
           inquiryType,
+          interests,
           propertyAddress: addressField?.value.trim() || undefined,
           sourcePageUrl: window.location.href,
           ...(ctaPlacement === 'contact-page' && {
@@ -355,7 +362,7 @@ export default function ContactForm({
           id={id('message')}
           name="message"
           rows={3}
-          maxLength={2000}
+          maxLength={2000 - (messagePrefix ? messagePrefix.length + 1 : 0)}
           value={values.message}
           onFocus={handleFocus}
           onChange={(e) => update('message', e.target.value)}
