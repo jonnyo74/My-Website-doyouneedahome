@@ -3133,7 +3133,7 @@ The [neighborhood guide](/blog/best-neighborhoods-in-west-palm-beach-florida) li
 
 ## Parking, transportation and everyday costs
 
-We don't publish West Palm Beach figures for groceries, fuel or dining, because we haven't found a current local source that supports them, and your spending depends on your habits. Some costs are set by the City or an operator and can be checked:
+We don't publish West Palm Beach figures for groceries, fuel or dining. Your spending depends on your habits, so budget from your own receipts. Some costs are set by the City or an operator and can be checked:
 
 - **Downtown parking.** The City's [rates page](https://www.wpb.org/Departments/Parking-Mobility-Administration/Rates-Payment), checked September 23, 2026, lists monthly garage permits at $100 plus tax and a downtown residential garage permit at $80 plus tax (with proof of residency), and meters at $1.00 to $2.50 an hour depending on the zone.
 - **Local transit.** The City's West Palm MOVE lists a $1 fixed-route fare and $2 on-demand rides.
@@ -3872,7 +3872,7 @@ Hours, menus and booking systems vary from place to place. Several of the listin
 
 ## How this list was put together
 
-We started from the Downtown Development Authority and CityPlace directories, the Northwood Village, Nora District, Antique Row and Caroline Station sites, and the MICHELIN Guide's West Palm Beach listings. We kept only places whose own website showed current operation: posted hours, live ordering or reservations, or dated 2026 menus or events. The one exception is Isla & Co., whose current hours come from the Caroline Station directory. We checked every address against the City of West Palm Beach's parcel data, and left out places we couldn't confirm, including restaurants whose websites were for sale, parked, or showed a closure notice. There are no rankings, ratings or paid placements here.
+We started from the Downtown Development Authority and CityPlace directories, the Northwood Village, Nora District, Antique Row and Caroline Station sites, and the MICHELIN Guide's West Palm Beach listings. We kept only places whose own website showed current operation: posted hours, live ordering or reservations, or dated 2026 menus or events. The one exception is Isla & Co., whose current hours come from the Caroline Station directory. We checked every address against the City of West Palm Beach's parcel data, and left out restaurants whose websites were for sale, parked, or showed a closure notice. There are no rankings, ratings or paid placements here.
 
 ## Next steps
 
@@ -7369,11 +7369,11 @@ Boca is running this in public — a funded scope, a defined set of phases, and 
                 'Roughly $3 million to American Ramp Company through a Sourcewell cooperative purchasing contract, approved May 4, 2026 — with construction to proceed only after permitting and City approvals.',
             },
           ],
-          unconfirmedLabel: 'Not confirmed by any primary source',
+          unconfirmedLabel: 'Questions to put to the District',
           unconfirmed: [
-            'The City’s share of the cost. The District says the City committed to two-thirds of construction, but no council vote, resolution or executed interlocal agreement for the skatepark is on the record.',
-            'A total project cost. The $3.6 million figure in circulation appears only in press coverage; the District’s own approved contract is about $3 million.',
-            'The facility’s size. Figures from 42,000 to 60,000 square feet have been reported, with no single official number published.',
+            'The City’s share of the cost. The District says the City committed to two-thirds of construction. Ask for the council vote or executed interlocal agreement before treating that split as settled.',
+            'A total project cost. The District’s own approved contract is about $3 million; ask for the all-in project budget.',
+            'The facility’s size. Ask the District for the official square footage.',
             'Building permits, a construction start, and an opening date.',
             'Final parking arrangements for the skatepark, and whether it gets its own address.',
           ],
@@ -7475,11 +7475,11 @@ That split explains why this project keeps appearing in two places. The District
 
 Practically: **if you want to know whether the project moved, watch the District.** City agendas tell you about permits and land use.
 
-## What we still don't know
+## What to ask the District
 
-- **Who is paying for what.** The District says the City committed to two-thirds of construction cost. We could not find a council vote, a resolution, a budget line or an executed interlocal agreement for it, so treat the split as asserted rather than settled.
-- **The total cost.** The District's own approved contract is about $3 million. The $3.6 million total quoted in press coverage does not appear in any primary document we could find.
-- **How big it is.** Reported sizes run from 42,000 to 60,000 square feet. The District does not publish a figure on its project page.
+- **Who is paying for what.** The District says the City committed to two-thirds of construction cost. Ask for the council vote, budget line or executed interlocal agreement before treating the split as settled.
+- **The total cost.** The District's own approved contract is about $3 million. Ask for the all-in project budget.
+- **How big it is.** Ask the District for the official square footage.
 - **When.** No permit issuance, construction start or opening date is on the record.
 
 ## If you live nearby, or are buying nearby
@@ -7497,7 +7497,7 @@ Further along than most people realize, and further from opening than the Septem
 The honest position is still: watch it at the source, and don't assume a build date exists until the District publishes one.`,
     faqs: [
       { q: 'What is being built at North Park in Boca Raton?', a: 'A skatepark and pump track. The Greater Boca Raton Beach & Park District board approved the design in January 2026 — a multi-use street course, pump tracks, and transition and bowl areas, with shaded green space, landscape buffering and low-impact lighting — and the City cleared the site plan on September 3, 2026. Separately, North Park already has a traffic garden that opened in 2025, a pickleball and padel complex under construction, and trails, a dog park and a playground that broke ground in September 2026.' },
-      { q: 'Has the North Park skatepark been approved and funded?', a: 'The design is approved and a construction contract of roughly $3 million was awarded to American Ramp Company in May 2026, conditioned on permitting and City approvals. The funding split is less clear: the District says the City committed to two-thirds of construction cost, but no council vote, resolution or executed interlocal agreement for that is on the public record, so treat it as asserted rather than confirmed.' },
+      { q: 'Has the North Park skatepark been approved and funded?', a: 'The design is approved and a construction contract of roughly $3 million was awarded to American Ramp Company in May 2026, conditioned on permitting and City approvals. On the funding split, the District says the City committed to two-thirds of construction cost. Ask for the council vote or executed interlocal agreement before treating that as settled.' },
       { q: 'Has construction started on the North Park skatepark?', a: 'No. The District broke ground at North Park on September 3, 2026, but that was for the east-side trails, dog park and playground — a separate phase. No permit issuance, construction start or opening date for the skatepark is on the record.' },
       { q: "Who manages Boca Raton's parks?", a: "The Greater Boca Raton Beach & Park District, an independently elected special taxing district with its own board, budget and millage rate — separate from City Council and Palm Beach County. It owns North Park, which it bought as a defunct golf course in 2018. The City of Boca Raton is the land-use and permitting authority for projects on District land, which is why approvals for this project happen at both." },
       { q: 'Where is North Park located in Boca Raton?', a: 'It is the former Ocean Breeze golf course property in the Boca Teeca area. City records identify the site as roughly 69.49 acres of a 74.72-acre property at 5800 NW 2nd Avenue, with the skatepark on the southern portion. A separate address for the skatepark itself has not been published.' },
@@ -7603,7 +7603,7 @@ The honest position is still: watch it at the source, and don't assume a build d
                 'The City uses ParkMobile on downtown meters, where the space number is the zone number. Some private garages, including The Mark at Cityscape and Royal Palm Place, use a different system.',
             },
           ],
-          unconfirmedLabel: 'Not supported by any current official source',
+          unconfirmedLabel: 'Do not assume these without asking the City',
           unconfirmed: [
             'Different parking rules east versus west of Federal Highway. The adopted fee schedule sets one downtown rate, and the staff phrase about areas "mainly west of Federal Highway" applies only to where new license agreements might be granted.',
             'Any downtown resident or condo parking permit program. None appears on the City parking pages or in the fee schedule.',
@@ -8981,7 +8981,7 @@ If your top two point to different places, that's the tradeoff to resolve before
     h1: "Best Places to Eat, Drink & Hang Out in Boynton Beach, Florida",
     body: `Boynton Beach has less concentrated dining and nightlife than Delray Beach, but it offers something of its own: restaurants right on the Intracoastal, established independents, and a broad everyday mix of cooking along its main corridors. The simplest way to use it is the marina for the view, the corridors for everyday variety.
 
-This guide names places only where we could confirm them on the venue's own website and a current tourism or City source. Menus, hours, music schedules and reservation policies change, so check each venue's site before you go.
+This guide names places confirmed on the venue's own website and a current tourism or City source. Menus, hours, music schedules and reservation policies change, so check each venue's site before you go.
 
 ## Waterfront and marina dining
 
@@ -9600,7 +9600,7 @@ Next: see what ownership costs in the [cost of living guide](/blog/cost-of-livin
     h1: "Best Things to Do in Lake Worth Beach, Florida: A Resident's Guide",
     body: `Lake Worth Beach packs an ocean beach, a lagoon shoreline, a compact downtown, public parks and a long-running arts and events scene into one small city. That combination sets the rhythm of an ordinary week here, and it's what this guide covers. It isn't a top-ten list; it's how residents can actually use the place.
 
-Details such as hours, fees and event dates change, so this page links to the official source for each and only states specifics we could verify.
+Details such as hours, fees and event dates change, so this page links to the official source for each.
 
 ## The oceanfront: beach, pier and the Casino Building
 
@@ -10039,7 +10039,7 @@ For a condominium or HOA property, get the budget, reserve funding, meeting minu
 
 ## Everyday costs
 
-We don't publish Lake Worth Beach-specific figures for groceries, fuel or dining, because we haven't found a current, local source that supports them. Your own spending depends on your habits. A few costs are City-set and verifiable:
+We don't publish Lake Worth Beach-specific figures for groceries, fuel or dining. Your own spending depends on your habits, so budget from your own receipts. A few costs are City-set and verifiable:
 
 - **Beach parking.** The City's [parking page](https://lakeworthbeachfl.gov/parking/parking-rates-and-permits), as of September 2026, lists resident beach permits at $65 plus tax (year-round) and $110 plus tax (seasonal), and beach meters at $3.50 an hour on weekdays and $4.00 on weekends.
 - **Transit.** If you'd use Tri-Rail, price your own trip with [Tri-Rail's fares](https://www.tri-rail.com/pages/view/fares) and schedule rather than assuming a saving.
@@ -10578,11 +10578,11 @@ For Lake Worth Beach itself, read [what it's really like living there](/blog/wha
 - **Parking:** the City meters parking downtown, at the beach and in parks, and lists enforcement 24/7. As of September 2026, the Bohemian Parking Garage downtown is listed at $2.50 an hour on levels 1 and 2, and beach lots have a 2:00–6:00 a.m. tow zone. Check current rates on the City's [parking page](https://lakeworthbeachfl.gov/parking/parking-rates-and-permits).
 - **Events:** street events can close downtown blocks. For the 2026 Street Painting Festival, the City closed Lake and Lucerne Avenues to vehicles for the weekend. Check the City's [events calendar](https://lakeworthbeachfl.gov/calendar) before you drive in.
 - **Hours and reservations:** these vary by venue and season. Use each venue's own site, linked above.
-- **Turnover:** independent restaurants change. If a link above stops working, treat the listing as unconfirmed.
+- **Turnover:** independent restaurants change. If a link above stops working, contact the business before you go.
 
 ## How this list was put together
 
-We started from local sources, including the Lake Worth Beach CRA's dining listings. We then kept only places whose own website showed current operation (posted hours, live ordering, or dated events), and whose address falls within the City of Lake Worth Beach. We left out places we couldn't confirm, including some long-standing names whose websites were down, unfinished, or listed for sale. There are no rankings, ratings or paid placements here.
+We started from local sources, including the Lake Worth Beach CRA's dining listings. We then kept only places whose own website showed current operation (posted hours, live ordering, or dated events), and whose address falls within the City of Lake Worth Beach. We left out some places, including some long-standing names whose websites were down, unfinished, or listed for sale. There are no rankings, ratings or paid placements here.
 
 ## Next steps
 
@@ -11125,7 +11125,7 @@ Gating is not one product. A guard-gated community, a keypad-gated one and a com
 - **The Isles at Wellington.** Described as a large guard-gated community of roughly 750 single-family homes built from about 1999 to 2005 in about eleven villages. A smaller enclave called The Estates is described as having larger footprints.
 - **Black Diamond.** Described as a guard-gated community of about 475 one- and two-story single-family homes built in the 2000s, in six sub-developments near State Road 7. The sources describe no townhomes.
 - **VillageWalk.** Described as a gated community of about 950 homes, including single-family homes, villas and townhomes, mostly built in the early to mid 2000s. Dues are described as bundling services, but the bundle and its cost change, so read the current budget.
-- **Castellina.** Described as a guard-gated community of about 260 single-story homes built by DiVosta/Pulte in the 2010s, on Stribling Way. One source calls it age-restricted and others do not mention it. Treat that as unverified until the association confirms it in writing.
+- **Castellina.** Described as a guard-gated community of about 260 single-story homes built by DiVosta/Pulte in the 2010s, on Stribling Way. Ask the association whether it is age-restricted and get the answer in writing.
 
 These are not interchangeable. The sources used here describe no age restriction for Olympia, Versailles, The Isles, Black Diamond or VillageWalk, but the declaration is the record, so confirm. Buena Vida is different, as below.
 
@@ -11149,7 +11149,7 @@ These are different things and the words are used loosely.
 
 **The Wanderers Club** is a separate private golf and country club in the Village with its own membership process, distinct from the residential communities above.
 
-None of the figures that circulate for initiation fees or dues are repeated here. They differ by source and date, so ask each club for its current schedule.
+Initiation fees and dues are not listed here, so ask each club for its current schedule.
 
 ## Equestrian communities
 
@@ -11159,7 +11159,7 @@ Equestrian neighborhoods are defined by what the land is zoned and approved for,
 - **Saddle Trail Park.** Described as a non-gated equestrian neighborhood with bridle-path access and a mix of parcel sizes.
 - **Palm Beach Point.** Described as equestrian estates on large parcels, with one source describing guard-gated access.
 - **Palm Beach Little Ranches.** Described as a non-gated neighborhood of acreage parcels, described as ranging from about two acres to more than ten, with no central association.
-- **Rustic Ranches.** Described as an equestrian-area neighborhood where lot size and existing homes vary widely. The sources do not establish its zoning, so verify it with the Village.
+- **Rustic Ranches.** Described as an equestrian-area neighborhood where lot size and existing homes vary widely. Verify its zoning with the Village.
 
 For all of them, check which trails are public and which are private easements using the Village's [Equestrian Trails page](https://www.wellingtonfl.gov/582/Equestrian-Trails), what structures and animal counts the zoning allows, and who maintains the road and the drainage. The [local guide](/blog/local-guide-to-wellington-florida) covers trail rules and venue access, and the [hidden gems guide](/blog/hidden-gems-in-wellington-florida) covers public places. Buyers' costs for animals and land are in the [cost guide](/blog/cost-of-living-in-wellington-florida).
 
@@ -11171,7 +11171,7 @@ If you are looking for non-gated streets, smaller lots, townhomes or villas, or 
 - **Sugar Pond Manor.** Described as a non-gated mix of single-family homes and condominiums or townhomes, about 2,000 homes started in the early 1980s, with lots often around a quarter acre and several neighborhood parks. Sources describe no formal association, which makes recorded easements, roads and drainage the questions that matter.
 - **VillageWalk's villas and townhomes** are the low-maintenance option inside a gated community.
 
-"Wellington's Edge" is sometimes mentioned as a neighborhood. We could not verify it in the sources used for this guide, so it is not profiled.
+"Wellington's Edge" is sometimes mentioned as a neighborhood. It is not profiled here, so if a home is marketed that way, ask for its recorded subdivision name.
 
 Non-gated and no-association descriptions come from agent pages, and they are the easiest facts to get wrong. Confirm both against the recorded plat and the Property Appraiser's records.
 
@@ -11213,7 +11213,7 @@ Neighborhood facts are not parcel facts. For the specific property, get these in
 
 ## New construction in Wellington
 
-Check the claims about new development carefully. Related Ross announced in August 2026 that it had [closed on the land for Village Landing](https://www.relatedross.com/press-releases/2026-08-31/related-ross-closes-land-acquisition-village-landing-wellington), a planned mixed-use project at Stribling Way and State Road 7 on the site the Village previously called K-Park, and said it anticipated a fall groundbreaking. Its [May 2026 announcement](https://www.relatedross.com/press-releases/2026-05-12/related-ross-introduces-village-landing-71-acre-mixed-use-destination) describes retail, dining, office, hospitality and residential uses. We could not verify a unit count or a delivery date from official sources, and we could not verify the current status of the project earlier materials called Lotis Wellington. A land purchase or a zoning approval is not a completed building, and there is no inventory to buy. Read the Village's planning record for current status, and see our [communities page](/communities).
+Check the claims about new development carefully. Related Ross announced in August 2026 that it had [closed on the land for Village Landing](https://www.relatedross.com/press-releases/2026-08-31/related-ross-closes-land-acquisition-village-landing-wellington), a planned mixed-use project at Stribling Way and State Road 7 on the site the Village previously called K-Park, and said it anticipated a fall groundbreaking. Its [May 2026 announcement](https://www.relatedross.com/press-releases/2026-05-12/related-ross-introduces-village-landing-71-acre-mixed-use-destination) describes retail, dining, office, hospitality and residential uses. Ask the Village for the current unit count and delivery date, and for the status of the project earlier materials called Lotis Wellington. A land purchase or a zoning approval is not a completed building, and there is no inventory to buy. Read the Village's planning record for current status, and see our [communities page](/communities).
 
 > **Not sure which Wellington neighborhood fits your home search?** DO Homes Group can help you compare property types, HOA requirements, equestrian considerations, amenities and available listings across Wellington. [Browse Wellington homes](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Wellington&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000), see the [Wellington community page](/communities/wellington) or [talk with us](/contact). No sign-up needed.
 
@@ -12035,7 +12035,7 @@ In each pair, the cheaper listing can be the more expensive home to own, or the 
 
 ## What do Wellington homes cost to buy?
 
-Redfin, which calculates its figures from MLS and public records, reported a median sale price of $649,570 for all home types in the city of Wellington in August 2026, with 257 sales that month and a median of 73 days on market. That is a closed-sales figure, not a listing price. It blends townhomes, single-family homes and equestrian properties, so it describes none of them. This guide does not give a median listing price, because we found no reliable, dated source for one.
+Redfin, which calculates its figures from MLS and public records, reported a median sale price of $649,570 for all home types in the city of Wellington in August 2026, with 257 sales that month and a median of 73 days on market. That is a closed-sales figure, not a listing price. It blends townhomes, single-family homes and equestrian properties, so it describes none of them. This guide does not give a median listing price. For current asking prices, ask for a dated pull of active listings.
 
 For wider context, a brokerage's August 2026 update reported county-wide Palm Beach County medians of about $650,000 for single-family homes and about $300,000 for condominiums and townhomes. That is county data, not Wellington data, and the two are not comparable.
 
@@ -12043,13 +12043,13 @@ Typical Wellington property types are covered in the [neighborhood guide](/blog/
 
 ## What does renting cost?
 
-Zillow's Wellington page, updated July 31, 2026, showed about $3,441 a month. Zillow describes this kind of figure as a typical asking rent that blends property types, and we could not confirm its exact definition for this page. Asking rents are not what tenants pay, and a townhome and a large house rent very differently. Older apartment-only figures from other sites were lower and dated 2025, which reflects different property types and dates, so they are not shown. Check current rental listings for the property type you would actually rent.
+Zillow's Wellington page, updated July 31, 2026, showed about $3,441 a month. Zillow describes this kind of figure as a typical asking rent that blends property types. Asking rents are not what tenants pay, and a townhome and a large house rent very differently. Check current rental listings for the property type you would actually rent.
 
 ## Everyday living expenses
 
-Wellington's costs beyond housing depend on the household. We give no averages for what we could not source, and we say so.
+Wellington's costs beyond housing depend on the household. Where this guide gives no average, price that cost against your own household.
 
-- **Groceries.** We found no reliable Wellington-level benchmark, so we give none. Regional price indexes exist from the Bureau of Labor Statistics, but they cover the Miami to West Palm Beach area, not Wellington. The Village's own planning pages describe the commercial centers along State Road 7 and around Wellington Green ([Village page](https://www.wellingtonfl.gov/2125/Wellington-Green-State-Road-7)), and the retailers there change.
+- **Groceries.** Budget from your own receipts. Regional price indexes exist from the Bureau of Labor Statistics, but they cover the Miami to West Palm Beach area, not Wellington. The Village's own planning pages describe the commercial centers along State Road 7 and around Wellington Green ([Village page](https://www.wellingtonfl.gov/2125/Wellington-Green-State-Road-7)), and the retailers there change.
 - **Utilities.** The Village's Utilities Department provides water and wastewater to most properties ([About Utilities](https://www.wellingtonfl.gov/240/About-Utilities), [billing](https://www.wellingtonfl.gov/825/Billing-Information)), and Florida Power & Light is the electric provider, with its [rate page](https://www.fpl.com/rates.html). Other utilities are listed on the Village's [private utilities page](https://www.wellingtonfl.gov/2161/Private-Utility-Companies). Solid waste collection appears among the non-ad valorem assessments in the Village's [FY2026 budget summary](https://wellingtonfl.gov/DocumentCenter/View/5458/Wellington-Fiscal-Year-2026-Budget-in-Brief) instead of as a separate monthly bill, which is one more reason to read the tax bill. Internet providers vary by address. Summer air conditioning is typically the swing cost, and your usage history or the seller's records are better than an estimate. Do not assume every parcel has the same service arrangement.
 - **Transportation.** Wellington is car-oriented, so fuel, auto insurance, maintenance and any tolls follow your own routes. We give no figures or drive times. [Palm Tran](https://www.palmtran.org/maps-schedules/bus-routes/) lists bus routes serving parts of the Village.
 - **Healthcare.** Wellington Regional Medical Center is at 10101 Forest Hill Boulevard ([directions](https://wellingtonregional.com/patients-visitors/directions-and-map/)). Insurance premiums, deductibles and out-of-pocket costs are set by your coverage, not your address, and we make no claim about cost or quality.
@@ -12093,7 +12093,7 @@ Amenities and fee obligations differ by community, so request current documents 
 
 These are **hypothetical** scenarios for illustration. They are not Wellington averages, not listings, and not a statement of what you would qualify for. Every assumption can be changed in the calculator below.
 
-Common assumptions: a 30-year fixed loan at 7.40% (the Freddie Mac national average of October 8, 2026, which your quote will not match exactly), 20% down, property tax at an assumed 1.8% of price a year, and an Acme assessment of $275 per unit. The tax rate is an assumption: the Village, county, library, fire-rescue and school levies we could confirm already add up to about 17 mills, roughly 1.7% of taxable value, before the other districts' levies and any exemption, so your actual rate depends on the parcel. Insurance, association dues, utilities and upkeep are placeholders to replace with your own figures.
+Common assumptions: a 30-year fixed loan at 7.40% (the Freddie Mac national average of October 8, 2026, which your quote will not match exactly), 20% down, property tax at an assumed 1.8% of price a year, and an Acme assessment of $275 per unit. The tax rate is an assumption: the Village, county, library, fire-rescue and school levies alone already add up to about 17 mills, roughly 1.7% of taxable value, before the other districts' levies and any exemption, so your actual rate depends on the parcel. Insurance, association dues, utilities and upkeep are placeholders to replace with your own figures.
 
 | | A: Townhome or villa | B: Single-family home | C: Equestrian or larger lot |
 |---|---|---|---|
@@ -12255,7 +12255,7 @@ Only matched figures are compared. Redfin city pages reported these median sale 
         }
       }
     },
-    body: `**The hidden gems in Wellington, Florida** are mostly public places that sit in plain sight: a 30-acre wetland park with an elevated boardwalk inside Village Park, a large preserve with a six-story observation tower, an ocean-themed playground with a submarine and a pirate ship, a fenced dog park and a handful of smaller parks. "Hidden" here means overlooked, not secret and not private. Every place below is public and run by the Village, and the guide says where to confirm access, because hours, closures and rules change. It also says what we could not verify, and it does not guarantee any wildlife sighting. For the headline attractions and events, see [best things to do in Wellington](/blog/best-things-to-do-in-wellington-florida). Facts were last checked against Village pages on October 8, 2026.
+    body: `**The hidden gems in Wellington, Florida** are mostly public places that sit in plain sight: a 30-acre wetland park with an elevated boardwalk inside Village Park, a large preserve with a six-story observation tower, an ocean-themed playground with a submarine and a pirate ship, a fenced dog park and a handful of smaller parks. "Hidden" here means overlooked, not secret and not private. Every place below is public and run by the Village, and the guide says where to confirm access, because hours, closures and rules change. It also flags what to confirm before you go, and it does not guarantee any wildlife sighting. For the headline attractions and events, see [best things to do in Wellington](/blog/best-things-to-do-in-wellington-florida). Facts were last checked against Village pages on October 8, 2026.
 
 | Hidden gem | Why visit | Access | Check before you go |
 |---|---|---|---|
@@ -12274,7 +12274,7 @@ How it differs from the larger Environmental Preserve: Peaceful Waters is smalle
 
 **What to know before you go**
 - There is no admission fee, and the Village says it closes daily at dusk.
-- The Village's facility page lists a monthly maintenance closure on the second Tuesday of each month from 7 a.m. to noon. We could not confirm that this schedule is still current, so check before you plan around it.
+- The Village's facility page lists a monthly maintenance closure on the second Tuesday of each month from 7 a.m. to noon. Check that this schedule is still current before you plan around it.
 - The Village's rules list prohibits dogs (except service animals), bicycles, fishing and feeding wildlife, swimming, rollerblades, scooters and skateboards, jogging on the boardwalk and littering.
 - Alligators live on the grounds, and it is against the law to feed, harass or entice them. Keep your distance, stay on the boardwalk and do not expect a particular sighting.
 - Village pages differ on details. One Acme Improvement District page calls it a 26-acre wetland, and the address appears as 11676 and 11700 Pierson Road. Use the Village Park address to find it, and confirm on a map.
@@ -12287,10 +12287,10 @@ Think of it as a place to walk slowly and read the signs. The tower is the draw 
 
 **What to expect and what to bring.** Bring water, sun protection and insect repellent, and wear walking shoes. Binoculars or a camera are optional. Birdwatching and photography are reasonable things to try, but no one can promise what you will see.
 
-**What we could not verify, and a conflict to know about**
+**What to confirm before you go**
 - **Acreage.** The facility page says 410 acres, while older Village pages say 365. The Village says an adjacent 45-acre parcel acquired in December 2021 expanded the preserve to 410 ([Acme page](https://acme.wellingtonfl.gov/wellington-environmental-preserve-expansion)), so the larger figure is the current one.
 - **Address.** The facility page lists 3491 Flying Cow Ranch Road, while the Village's expansion notice gives 3501. Check a map before you drive.
-- **Hours and rules.** We found no posted regular hours or rules for this preserve. The dog and bicycle rules at Peaceful Waters do not necessarily apply here, and the Village's e-bike enforcement notice does not say whether the preserve's own paths count, so confirm with the Village.
+- **Hours and rules.** Ask the Village for current hours and rules. The dog and bicycle rules at Peaceful Waters do not necessarily apply here, and the Village's e-bike enforcement notice does not say whether the preserve's own paths count, so confirm with the Village.
 
 ## Tiger Shark Cove
 
@@ -12298,7 +12298,7 @@ Think of it as a place to walk slowly and read the signs. The tower is the draw 
 
 ## Scott's Place
 
-[Scott's Place](https://www.wellingtonfl.gov/facilities/facility/details/Scotts-Place-BarrierFree-Playground-23), a barrier-free playground at 12190 Forest Hill Boulevard beside the amphitheater, is a full acre of play equipment that the Village describes as designed to meet the needs of all children, with swings, slides, sensory items, shade and ramps. It is a neighborhood playground, not a specialty attraction. A 2023 Village notice listed Monday-to-Saturday and Sunday hours, and the playground has closed for maintenance and construction before, so check the Village's current notices. We found no splash pad.
+[Scott's Place](https://www.wellingtonfl.gov/facilities/facility/details/Scotts-Place-BarrierFree-Playground-23), a barrier-free playground at 12190 Forest Hill Boulevard beside the amphitheater, is a full acre of play equipment that the Village describes as designed to meet the needs of all children, with swings, slides, sensory items, shade and ramps. It is a neighborhood playground, not a specialty attraction. A 2023 Village notice listed Monday-to-Saturday and Sunday hours, and the playground has closed for maintenance and construction before, so check the Village's current notices.
 
 ## Village Park beyond the ball fields
 
@@ -12310,7 +12310,7 @@ The [Wellington Dog Park](https://www.wellingtonfl.gov/facilities/facility/detai
 
 ## Pine Valley Preserve: not yet recommended
 
-The Village lists [Pine Valley Preserve](https://www.wellingtonfl.gov/facilities/facility/details/Pine-Valley-Preserve-20) with a pavilion at 1465 Birkdale Drive, and an Acme document gives a different address. We found no hours, parking or visitor rules, so we are not recommending a visit. Call the Village before you go, and see its [nature preserves page](https://www.wellingtonfl.gov/649/Nature-Preserves) and [preserve maintenance page](https://www.wellingtonfl.gov/609/Preserve-Maintenance).
+The Village lists [Pine Valley Preserve](https://www.wellingtonfl.gov/facilities/facility/details/Pine-Valley-Preserve-20) with a pavilion at 1465 Birkdale Drive, and an Acme document gives a different address. We are not recommending a visit yet. Call the Village about hours, parking and visitor rules before you go, and see its [nature preserves page](https://www.wellingtonfl.gov/649/Nature-Preserves) and [preserve maintenance page](https://www.wellingtonfl.gov/609/Preserve-Maintenance).
 
 ## The bridle trails: a feature of the landscape, not an open invitation
 
@@ -12326,7 +12326,7 @@ This is a suggested route, not a promise of access. Confirm that each place is o
 
 1. **Peaceful Waters Sanctuary** ([map](https://www.google.com/maps/search/?api=1&query=11700%20Pierson%20Road%2C%20Wellington%2C%20FL%2033414)). Walk the boardwalk and trails early, and avoid the maintenance closure.
 2. **Village Park.** Take the walking trail if you want more distance.
-3. **Tiger Shark Cove or the Wellington Dog Park** ([map](https://www.google.com/maps/search/?api=1&query=13800%20Greenbriar%20Boulevard%2C%20Wellington%2C%20FL%2033414)). Choose by who is coming along. Check a map, since we have not verified how close they are to Village Park.
+3. **Tiger Shark Cove or the Wellington Dog Park** ([map](https://www.google.com/maps/search/?api=1&query=13800%20Greenbriar%20Boulevard%2C%20Wellington%2C%20FL%2033414)). Choose by who is coming along. Check a map for how close they are to Village Park.
 4. **The Environmental Preserve** ([map](https://www.google.com/maps/search/?api=1&query=3491%20Flying%20Cow%20Ranch%20Road%2C%20Wellington%2C%20FL%2033414)), as a separate excursion rather than a fourth stop.
 
 **If it rains or a place is closed:** the County's [Wellington Branch library](https://www.pbclibrary.org/locations/wellington/) and the [Mall at Wellington Green](https://shopwellingtongreen.com/dining/) are indoor options, and the [activities guide](/blog/best-things-to-do-in-wellington-florida) has more.
@@ -12724,7 +12724,7 @@ Wellington has no walkable downtown nightlife district, so the plan is simple: p
 | [Raja Indian Cuisine & Bar](https://rajawellington.com/) | Lunch buffet, patio bar | West Forest Hill Boulevard |
 | [Thursday Nights](https://www.wellingtonfl.gov/2183/Thursday-Nights-in-Wellington) | Food trucks, live music | Amphitheater |
 
-**How we chose.** Each place had to be open on its own page as of October 9, 2026, have a Wellington address, and offer something distinct on this list. This is an occasion-by-occasion guide, not a ranking or an award, and we have not reviewed the food. Names link to the operator's page, and we left out places we could not confirm that way.
+**How we chose.** Each place had to be open on its own page as of October 9, 2026, have a Wellington address, and offer something distinct on this list. This is an occasion-by-occasion guide, not a ranking or an award, and we have not reviewed the food. Names link to the operator's page, and places that did not meet that test were left out.
 
 ## Best Restaurants for a Nice Dinner
 
@@ -12814,7 +12814,7 @@ A Greek-American menu with gyros, platters, moussaka and meze, serving breakfast
 
 - **Cuisine and area:** Greek-American. South Shore Boulevard, Suite 900.
 - **Best for:** Gyros, breakfast through dinner.
-- **Good to know:** Its Wellington address is 12020 South Shore Boulevard, #900. We did not find hours on its site.
+- **Good to know:** Its Wellington address is 12020 South Shore Boulevard, #900. Call ahead for hours.
 - **Official site:** [spirostaverna.com](https://spirostaverna.com/spiroswellington)
 
 ### Flanigan's
@@ -12880,7 +12880,7 @@ A neighborhood tavern. Its site describes elevated comfort food, craft beer and 
 
 - **Cuisine and area:** Tavern food, craft beer, cocktails. West Forest Hill Boulevard.
 - **Best for:** Drinks, weekend live music.
-- **Good to know:** At 12771 West Forest Hill Boulevard. A Wellington magazine feature describes a covered, dog-friendly patio. We did not find a current music calendar, so check the site for who is playing.
+- **Good to know:** At 12771 West Forest Hill Boulevard. A Wellington magazine feature describes a covered, dog-friendly patio. Check the site for who is playing.
 - **Official site:** [kickbacktavern.com](https://kickbacktavern.com/)
 
 **Other places to sit at a bar or patio:**
@@ -12920,13 +12920,13 @@ Event dining and everyday restaurants are different things, and the venues set t
 
 - **Wellington International** says admission to its horse shows is free, with paid parking, and that free parking and a shuttle are offered at Equestrian Village for Saturday Night Lights. Its [visitor page](https://www.wellingtoninternational.com/plan-your-visit/) lists food vendors on site and says no outside food or drink is allowed. Its Gallery and Wellington Club are paid table reservations that include a buffet, and its [International Club](https://wellingtoninternational.com/hospitality) is a members-only pavilion, so none of those are open to a walk-in. For a sit-down meal, the visitor page points to Wellington's restaurants.
 - **National Polo Center** sells tickets for box seats, tailgate tents and a Sunday brunch in the Pavilion. Brunch tables are bought online in full, and the [FAQ](https://www.nationalpolocenter.com/frequently-asked-questions) says the venue is outdoors. See its [site](https://www.nationalpolocenter.com/) for the 2027 season, where tickets are due to go on sale in November.
-- **Seasonal demand.** The Winter Equestrian Festival calendar runs in the winter ([schedule](https://www.wellingtoninternational.com/plan-your-visit/winter-equestrian-festival/event-schedule/)), and show days can bring traffic and busier restaurants. We found no published data on restaurant prices or wait times in season, so we do not claim them. For a specific night, reserve a table where the restaurant takes reservations.
+- **Seasonal demand.** The Winter Equestrian Festival calendar runs in the winter ([schedule](https://www.wellingtoninternational.com/plan-your-visit/winter-equestrian-festival/event-schedule/)), and show days can bring traffic and busier restaurants. For a specific night, reserve a table where the restaurant takes reservations.
 
 ## Food Trucks and Community Events
 
 The Village's [Thursday Nights in Wellington](https://www.wellingtonfl.gov/2183/Thursday-Nights-in-Wellington) runs weekly at the Wellington Amphitheater, 12100 Forest Hill Boulevard, with food trucks and market vendors from 5 to 9 p.m. and live music starting at 6:30 p.m. A Village sponsorship page describes about 18 food trucks and more than 35 vendors and says the series runs year-round. The trucks change each week, and some Thursdays are special events. Check the [events calendar](https://www.wellingtonfl.gov/392/Events) for the band and the lineup, and the Village page for parking and weather notices.
 
-The Village's [Lakeside Market](https://www.wellingtonfl.gov/834/Lakeside-Market-at-Wellington-Town-Cente) is a weekly Thursday market at the same amphitheater from September through May, per its sponsorship page, held alongside the food truck series. We could not find a posted 2026 season, so confirm the dates on the calendar. For more of the Village calendar, see [Things to Do](/blog/best-things-to-do-in-wellington-florida).
+The Village's [Lakeside Market](https://www.wellingtonfl.gov/834/Lakeside-Market-at-Wellington-Town-Cente) is a weekly Thursday market at the same amphitheater from September through May, per its sponsorship page, held alongside the food truck series. Confirm the current season's dates on the calendar. For more of the Village calendar, see [Things to Do](/blog/best-things-to-do-in-wellington-florida).
 
 ## Dining Around Wellington Green
 
@@ -12936,7 +12936,7 @@ The densest cluster of named restaurants sits around the Mall at Wellington Gree
 - **Forest Hill Boulevard, near the mall:** [Kaluz](https://www.kaluzrestaurant.com/kaluz-wellington/), [Oli's Fashion Cuisine](https://www.olisfashioncuisine.com/), [Sicilian Oven](https://www.sicilianoven.com/locations/wellington), [Keke's Breakfast Cafe](https://www.kekes.com/locations/kekes-wellington), [Carmela Coffee](https://www.carmelacoffee.com/locations) and [Lemongrass Asian Bistro](https://lemongrassasianbistro.com/wellington).
 - **Inside the mall:** the [mall directory](https://shopwellingtongreen.com/dining/) lists its sit-down restaurants and food court, such as California Pizza Kitchen and Kelly's Cajun Grill. Tenants change, so use the directory for the current list.
 
-**Other corridors.** Further west on Forest Hill Boulevard and on Wellington Trace you find [Kickback Neighborhood Tavern](https://kickbacktavern.com/), [Raja Indian Cuisine & Bar](https://rajawellington.com/), [A la Cruz (Alacruz Grill)](https://alacruzgrill.com/), the Wellington Trace [Agliolio](http://www.agliolio.com/locations) and [Lindburgers](https://www.lindburgers.com/locations/wellington/). South Shore Boulevard, which leads toward Equestrian Village, has [Spiro's Taverna](https://spirostaverna.com/spiroswellington) and [Taylor Made Cafe](https://www.taylormadecafe.com/cafe-menus.html). All of these addresses are listed under Wellington. We did not map each parcel to the Village boundary, so use the Village's map to confirm if it matters to you.
+**Other corridors.** Further west on Forest Hill Boulevard and on Wellington Trace you find [Kickback Neighborhood Tavern](https://kickbacktavern.com/), [Raja Indian Cuisine & Bar](https://rajawellington.com/), [A la Cruz (Alacruz Grill)](https://alacruzgrill.com/), the Wellington Trace [Agliolio](http://www.agliolio.com/locations) and [Lindburgers](https://www.lindburgers.com/locations/wellington/). South Shore Boulevard, which leads toward Equestrian Village, has [Spiro's Taverna](https://spirostaverna.com/spiroswellington) and [Taylor Made Cafe](https://www.taylormadecafe.com/cafe-menus.html). All of these addresses are listed under Wellington. Use the Village's map to confirm the boundary if it matters to you.
 
 ## Where Should You Go? A Wellington Dining Cheat Sheet
 
@@ -13011,7 +13011,7 @@ We checked each of the 17 places against its own page, or the Village's, on Octo
         a: "Cooper's Hawk, DeVine Bistro, Flanigan's, First Watch and Agliolio on State Road 7, and Kaluz, Oli's, Sicilian Oven, Keke's, Carmela Coffee and Lemongrass on Forest Hill Boulevard, plus the mall's own restaurants and food court."
       }
     ],
-    funFact: "Events at the equestrian venues can change how busy the roads and restaurants are on some days, but we found no published data on seasonal restaurant prices or wait times, so this guide does not make that claim. If a particular dinner matters, reserve it for the specific night where the restaurant takes reservations.",
+    funFact: "Events at the equestrian venues can change how busy the roads and restaurants are on some days. If a particular dinner matters, reserve it for the specific night where the restaurant takes reservations.",
     author: "christine",
     published: true,
     updated: "2026-10-09"
@@ -14532,7 +14532,7 @@ Whether a particular property is inside the town is worth confirming for the exa
 
 Three names come up again and again when people talk about horse properties in the area: Deer Run, White Fences and Fox Trail. Listing descriptions are consistent on the big picture. These are multi-acre horse properties set up with barns, paddocks and riding in mind.
 
-The details are less settled. Descriptions differ between sources, including exactly where each one sits and which jurisdiction it falls in, and we have not confirmed boundaries from an official map. Treat these as names to ask about, not a verified map.
+Descriptions differ between sources, including exactly where each one sits and which jurisdiction it falls in. Treat these as names to ask about, and check boundaries on an official map.
 - **Deer Run.** Described in listings as a gated equestrian community in the Loxahatchee area, with lots commonly described at roughly five acres and up and riding easements mentioned.
 - **White Fences.** Described in listings as a gated equestrian community in western Loxahatchee, with larger lots that are often five acres or more.
 - **Fox Trail.** Described in listings as a non-gated area of roughly five-acre equestrian lots, which tends to feel more independent than a more organized pocket.
@@ -15678,7 +15678,7 @@ Conditions aren't uniform across the city. Street layout, landscaping, sidewalks
 
 ## Westlake's villages and collections
 
-The table below lists names we could confirm through the City of Westlake or the builders. The city publishes its master plan and subdivision maps on its [Projects, Progress & Maps](https://www.westlakegov.com/community/page/projects-progress-maps) page, and Minto lists its current offerings on its [Westlake collections](https://www.minto.com/usa/florida/new-homes/Westlake/collections.html) page. Availability changes quickly, so treat the status column as a starting point and confirm it with the builder or the MLS.
+The table below lists names found through the City of Westlake or the builders. The city publishes its master plan and subdivision maps on its [Projects, Progress & Maps](https://www.westlakegov.com/community/page/projects-progress-maps) page, and Minto lists its current offerings on its [Westlake collections](https://www.minto.com/usa/florida/new-homes/Westlake/collections.html) page. Availability changes quickly, so treat the status column as a starting point and confirm it with the builder or the MLS.
 
 | Section | Housing type | Builder or resale context | Status to confirm | What to verify |
 |---|---|---|---|---|
@@ -16814,7 +16814,7 @@ For the rest of the week, our [guide to things to do in and around Westlake](/bl
       { q: "Are there restaurants in Westlake, Florida?", a: "Yes. As of the last-verified date on this page, businesses listing Westlake addresses include Chipotle, The Habit Burger & Grill, Taco Bell, KFC, 3Natives, Fusion Fresh and Il Pomodoro. Carmela Coffee, Chicken Salad Chick and Marco's Pizza sit on Persimmon Boulevard nearby with Loxahatchee mailing addresses. Westlake does not have a walkable downtown restaurant district." },
       { q: "Where can I get coffee or breakfast near Westlake?", a: "Carmela Coffee on Persimmon Boulevard (a Loxahatchee mailing address) is a coffee café. Fusion Fresh on Seminole Pratt Whitney Road serves made-to-order breakfast, lunch and dinner, and 3Natives Westlake serves açaí bowls, smoothies and juices. Check each official page for current hours." },
       { q: "What are the current casual dining options in Westlake?", a: "Chipotle, The Habit Burger & Grill, Taco Bell, KFC and 3Natives list Westlake addresses on Seminole Pratt Whitney Road, and Chicken Salad Chick is on Persimmon Boulevard nearby. The list on this page shows the date it was last checked against each business's own site." },
-      { q: "Is there a bar or nightlife district in Westlake?", a: "No. We have not verified a dedicated bar or nightlife corridor in Westlake. Il Pomodoro's online menu lists beer and wine, but it is a restaurant, not a bar. Gator's Shack, a bar and grille, and Lewis Prime Grill, a steakhouse with a cocktail and wine list, both list Loxahatchee addresses." },
+      { q: "Is there a bar or nightlife district in Westlake?", a: "Plan on restaurants rather than a bar or nightlife district. Il Pomodoro's online menu lists beer and wine, but it is a restaurant, not a bar. Gator's Shack, a bar and grille, and Lewis Prime Grill, a steakhouse with a cocktail and wine list, both list Loxahatchee addresses." },
       { q: "Where should I go near Westlake for dinner and drinks?", a: "In Westlake, Il Pomodoro serves Italian food with beer and wine. Nearby, Gator's Shack and Lewis Prime Grill list Loxahatchee addresses on Seminole Pratt Whitney Road. For a much wider choice, see our Royal Palm Beach and Wellington dining guides." },
       { q: "How often does this restaurant list get updated?", a: "The list is checked against each business's own website or brand location page, and the date of the last check is shown at the top of the guide. We update it when we re-check, not on a fixed schedule, so if the date is old, confirm a venue on its official page before you go. Planned and coming-soon businesses are added only once they open." },
     ],
@@ -20276,7 +20276,7 @@ If Singer Island makes your shortlist, our [community guide](/communities/singer
             tag: 'Best for: a casual beach-bar stop',
             priorities: 'A casual bar and restaurant on the Ocean Avenue strip, for a drink or a bite after the beach.',
             questions: 'Ocean Avenue, by Riviera Beach Municipal Beach.',
-            daily: "We couldn't verify an official website, so this card stays brief.",
+            daily: "A casual stop, so this card stays brief.",
             singer: 'Confirm current hours and menu with the restaurant before you go.',
           },
         ],
@@ -21999,7 +21999,7 @@ It suits someone less well if they expect restaurants outside the front door, a 
 
 Open today: restaurants and cafés along Martin Downs Boulevard, independent dining through the commercial plazas, restaurant and club bars, private golf-club dining, the Patio at Palm City Place, Newfield Farm programs, Newfield community events, and nearby access to downtown Stuart.
 
-Still developing: Downtown Newfield, where construction is underway and restaurants, shops and a grocery store are planned but the initial tenants and precise opening schedule have not been publicly confirmed.
+Still developing: Downtown Newfield, where construction is underway and restaurants, shops and a grocery store are planned. Ask about initial tenants and opening dates before you count on them.
 
 ## The Bottom Line
 
@@ -25292,7 +25292,7 @@ The version told locally, and repeated on the community's own site and most trav
 
 The version in the encyclopedic sources is that an early visitor thought the setting *resembled* the Italian city, and the name stuck from there.
 
-Both are plausible. Neither is well documented in anything we could verify, and the founding date has the same problem — **1894** is the year given by the community and by regional travel sources, while other references place the settlement's establishment in the 1920s. The 1909 post office sits awkwardly between them.
+Both are plausible. Neither is well documented, and the founding date has the same problem — **1894** is the year given by the community and by regional travel sources, while other references place the settlement's establishment in the 1920s. The 1909 post office sits awkwardly between them.
 
 We'd rather say that plainly than pick the more charming version. If you want the documented spine: the inlet opened in 1892, the post office existed by 1909, and a photograph of boats in the Manatee Pocket at Salerno was presented to federal engineers in **1923**.
 
@@ -25330,7 +25330,7 @@ The name change is the messiest fact in the record.
 
 The postal evidence is clean enough: the **Salerno** post office closed in **1959** and a **Port Salerno** post office opened the same year. Several sources date the formal change to **1960**, explaining it as a way to avoid confusion with the Italian city. Others claim the "Port" was added as early as 1924 or 1925.
 
-The 1959–60 window has the better documentary support. Treat the 1920s date as unconfirmed.
+The 1959–60 window has the better documentary support.
 
 ## Growth, and a different kind of money
 
@@ -25406,8 +25406,8 @@ If you're looking at a specific property in Port Salerno, its history is part of
 Send us the address. We'll tell you honestly what era the house is from, what that usually means for insurance and inspections, what the location is like at six in the morning as well as at six at night, and anything else we'd want to know if we were buying it ourselves. No charge, no obligation.`,
     faqs: [
       { q: "When was Port Salerno founded?", a: "There isn't a clean answer. The community's own site and most regional sources say 1894; other references place the settlement's establishment in the 1920s. The firmest documentary markers are the St. Lucie Inlet's opening in 1892 and a Salerno post office operating from 1909." },
-      { q: "Why is it called Salerno?", a: "Two accounts circulate. One holds that early settlers and landowners were Italian immigrants from Salerno, Italy, and named the place after home. The other says an early visitor thought the setting resembled the Italian city. Neither is firmly documented." },
-      { q: "When did Salerno become Port Salerno?", a: "Around 1959–60. The Salerno post office closed in 1959 and a Port Salerno post office opened the same year, and several sources date the formal change to 1960. Claims that the \"Port\" was added in the 1920s are unconfirmed." },
+      { q: "Why is it called Salerno?", a: "There are two accounts. One holds that early settlers and landowners were Italian immigrants from Salerno, Italy, and named the place after home. The other says an early visitor thought the setting resembled the Italian city. Treat both as local tradition." },
+      { q: "When did Salerno become Port Salerno?", a: "Around 1959–60. The Salerno post office closed in 1959 and a Port Salerno post office opened the same year, and several sources date the formal change to 1960." },
       { q: "Was Port Salerno really a shark fishing town?", a: "Yes, and it was a substantial industry. From the mid-1930s to 1950 the operation processed roughly 25,000 sharks a year, mainly for vitamin A extracted from the livers, with hides going to leather and carcasses to animal feed. The Borden Company bought the plant in 1944. When vitamin A was synthesized in 1950 the market disappeared and the plant closed that July." },
       { q: "What happened to Port Salerno's commercial fishing industry?", a: "Florida voters banned entangling nets in November 1994, effective July 1995. Port Salerno had 253 full-time commercial fishermen before the ban; roughly 40 remained afterward. The marine trades, charter fishing, and recreational boating largely took its place." },
       { q: "Is there still a working fishing dock in Port Salerno?", a: "Yes — the last one in Martin County. It survives because of deliberate public action in the 2000s, including a state submerged land lease that the county passes through to a nonprofit dock authority, and a 2011 state grant that funded land for the Historic Salerno Fishing Village." },
@@ -28114,7 +28114,7 @@ Before the neighborhoods, one distinction that saves a lot of confusion. On a ho
 - **The incorporated Village of Tequesta.** This is the actual municipality, and it is the geography this guide centers on.
 - **Tequesta-addressed or nearby communities.** Some homes show up in a Tequesta search because of a mailing address, a ZIP code or local market language, even though they may sit outside Village limits or in another jurisdiction.
 
-The two overlap, but they are not the same. When a listing says Tequesta, confirm the exact municipal and county jurisdiction for that property. The Village's own site and the county Property Appraiser are the places to check, and a quick look at a map often settles it. We label each area below accordingly, and where we could not confirm a place's jurisdiction, we say so.
+The two overlap, but they are not the same. When a listing says Tequesta, confirm the exact municipal and county jurisdiction for that property. The Village's own site and the county Property Appraiser are the places to check, and a quick look at a map often settles it. We label each area below accordingly, and we flag the places where you should check it.
 
 ## Riverside Drive and the River-Oriented Streets
 
@@ -28146,13 +28146,13 @@ The daily feel is coastal and open, with more exposure to wind and water than th
 
 ## A Few Condo Names You Will See
 
-Tequesta is not only riverfront estates and golf homes. It also has meaningful low-rise and condominium options. Listing sources show a number of buildings with Beach Road addresses, including Ocean Villas, Ocean Towers, Tequesta Towers and Island House. We list them as names you are likely to encounter, not as a directory or a recommendation, and we have not confirmed each building's municipal jurisdiction, so check that for any building you are considering.
+Tequesta is not only riverfront estates and golf homes. It also has meaningful low-rise and condominium options. Buildings with Beach Road addresses that you are likely to encounter include Ocean Villas, Ocean Towers, Tequesta Towers and Island House. These are names, not a directory or a recommendation, so check the municipal jurisdiction of any building you are considering.
 
 What distinguishes them is mostly setting and scale: some are closer to the Intracoastal, some are low-rise, and each has its own character. A visit tells you more than a description does.
 
 ## Nearby and Tequesta-Addressed: Confirm Before You Assume
 
-Some communities near Tequesta carry a Tequesta mailing address but may sit outside the Village, in another municipality or in unincorporated county territory. We do not list them here as Village neighborhoods, because we have not verified each one's jurisdiction, and a wrong label would only add to the search confusion. If a community catches your eye, check its municipality on the Village's site or with the Property Appraiser before you assume it is part of the Village. Our [comparison of Tequesta with nearby communities](/blog/tequesta-vs-nearby-cities) covers the neighbors.
+Some communities near Tequesta carry a Tequesta mailing address but may sit outside the Village, in another municipality or in unincorporated county territory. We do not list them here as Village neighborhoods, because a wrong label would only add to the search confusion. If a community catches your eye, check its municipality on the Village's site or with the Property Appraiser before you assume it is part of the Village. Our [comparison of Tequesta with nearby communities](/blog/tequesta-vs-nearby-cities) covers the neighbors.
 
 ## Which Part of Tequesta Fits Your Life?
 
@@ -28512,7 +28512,7 @@ Tequesta is not one market, and the checks above weigh differently from place to
 
 **Tequesta Country Club.** A golf-oriented community within the Village of Tequesta, with homes of varied ages and sizes. Because it sits inside the Village, Village permitting and services apply. How any club arrangement applies to a particular home is specific to that home, so ask us about the property you are considering.
 
-**Turtle Creek.** A gated golf community that listings place in the Tequesta area, often with Jupiter mailing addresses. We have not confirmed its municipality and county from an official source, and listings disagree. Confirm county and jurisdiction for any specific parcel.
+**Turtle Creek.** A gated golf community in the Tequesta area, often with Jupiter mailing addresses. Confirm county and jurisdiction for any specific parcel.
 
 **River Ridge.** Marketed as a waterfront community in Tequesta, but listing data points toward Martin County and a Jupiter mailing address rather than the incorporated Village. It is a good example of why a Tequesta address does not settle the jurisdiction question. Confirm for the parcel.
 
@@ -28575,7 +28575,7 @@ For paddling and water access beyond a single property, see [communities with th
     bodyTool: { kind: 'tequesta-ownership-calculator', beforeSection: 'Property Taxes in Tequesta: The Palm Beach–Martin County Distinction' },
     body: `Most of what makes a Tequesta home expensive or affordable has little to do with the mortgage rate. It comes down to which county the parcel sits in, how old the roof is, what flood and wind insurance costs for that address, what comes attached to the home, and whether the house touches the water. This guide walks through each of those, shows where the real numbers come from, and includes a calculator so you can run your own.
 
-Everything numeric below is sourced and dated. Where a current figure could not be verified, the page says so and points to the official source rather than guessing. This is a cost guide, not a lifestyle guide. For fit, see [who should move to Tequesta](/blog/who-should-move-to-tequesta-florida), and for trade-offs, the [pros and cons of living in Tequesta](/blog/pros-and-cons-of-living-in-tequesta-florida).
+Everything numeric below is sourced and dated. Where you need a current figure that is not here, the page points to the official source rather than guessing. This is a cost guide, not a lifestyle guide. For fit, see [who should move to Tequesta](/blog/who-should-move-to-tequesta-florida), and for trade-offs, the [pros and cons of living in Tequesta](/blog/pros-and-cons-of-living-in-tequesta-florida).
 
 ## Is Tequesta Expensive? The Quick Answer
 
@@ -28636,7 +28636,7 @@ What we can do is help you work out what applies to a specific home before you m
 
 ## Water, Electricity, Internet, and Other Utilities
 
-**Water.** The Village operates its own water utility. The Village's [Water Service Rates](https://www.tequesta.org/1330/Water-Service-Rates) page says water rates, fees and charges are set to increase on October 1, 2026, and that the Council adopted a rate increase and a capital recovery charge in July. Per that page as we retrieved it on October 15, 2026, the capital recovery charge is described as about $10 per month on an average resident's bill, spread over 20 years. Treat that as a summary and confirm the current schedule, including base charges and usage tiers, on the Village page, because we could not verify a final rate table. Village water may not extend to every address with a Tequesta mailing address, so confirm the provider for the specific home.
+**Water.** The Village operates its own water utility. The Village's [Water Service Rates](https://www.tequesta.org/1330/Water-Service-Rates) page says water rates, fees and charges are set to increase on October 1, 2026, and that the Council adopted a rate increase and a capital recovery charge in July. Per that page as we retrieved it on October 15, 2026, the capital recovery charge is described as about $10 per month on an average resident's bill, spread over 20 years. Treat that as a summary and confirm the current schedule, including base charges and usage tiers, on the Village page. Village water may not extend to every address with a Tequesta mailing address, so confirm the provider for the specific home.
 
 **Stormwater.** The Village adopted stormwater fees for the fiscal year ending September 30, 2026, a 5% increase from the prior year per Resolution 13-25. The per-unit amount is on the Village's [stormwater page](https://www.tequesta.org/1295/Stormwater).
 
@@ -28734,7 +28734,7 @@ Retirees weighing the cost often point to Florida's lack of a state income tax. 
 
 One thing to sort out first, because it trips people up: "Tequesta" on a map or an address is not always the incorporated Village of Tequesta. Some places here have a Tequesta address but sit in Martin County. Others are in Jupiter, Juno Beach or on Jupiter Island. We label each one, and we say plainly when a place is outside the Village. The big-name sights are covered in our [guide to the best things to do in Tequesta](/blog/best-things-to-do-in-tequesta-florida), and the restaurants in our [dining guide](/blog/best-places-to-eat-drink-hang-out-in-tequesta-florida). This page is the quieter layer.
 
-Hours, fees and access change, and some of what we found came from older listings. Every entry says what to confirm before you go.
+Hours, fees and access change. Every entry says what to confirm before you go.
 
 ## Quick-Reference Hidden Gems Table
 
@@ -28758,7 +28758,7 @@ Hours, fees and access change, and some of what we found came from older listing
 
 ## Arts, Boutiques, and Village Discoveries
 
-The village center runs along Tequesta Drive, with Gallery Square North at the corner of Tequesta Drive and Seabrook Road. It is small, and it is genuinely local. There are independent shops in the area, but we have not verified individual boutique names or hours, so we have not listed any. Check current listings or just walk it.
+The village center runs along Tequesta Drive, with Gallery Square North at the corner of Tequesta Drive and Seabrook Road. It is small, and it is genuinely local. There are independent shops in the area, and the simplest way to find them is to walk it.
 
 ### Lighthouse ArtCenter Gallery
 
@@ -28786,7 +28786,7 @@ Source: [Lighthouse ArtCenter](https://www.lighthousearts.org/about-us)
 
 ## Independent Cafés and Food Favorites
 
-These are independent places that residents mention, not a restaurant ranking. We checked what we could and flagged what we could not.
+These are independent places that residents mention, not a restaurant ranking. Confirm details before you go.
 
 ### Perk Coffee House
 
@@ -28817,7 +28817,7 @@ Source: [Restaurant listing](https://www.restaurantji.com/fl/tequesta/hog-snappe
 A local microbrewery with a tasting room and growler fills.
 
 - **Where:** 287 S US Highway 1, Tequesta (Village of Tequesta)
-- **Best time:** Afternoons and evenings. A directory lists noon openings, but we could not confirm current hours.
+- **Best time:** Afternoons and evenings. Check current hours before you go.
 - **Access:** On US-1. Check the brewery’s site for hours and current taps.
 - **Local tip:** Bring a clean growler if you want to take something home.
 - **Confirm first:** That the taproom is open and its current hours.
@@ -28896,7 +28896,7 @@ Source: [Waterfront guide (AOL)](https://www.aol.com/articles/best-restaurants-w
 
 **Manatees and wildlife.** Manatees are protected, and Florida Fish and Wildlife's guidance is simple: look, but do not touch, feed or offer them water, and give them room. See FWC's [manatee viewing guidelines](https://myfwc.com/education/wildlife/manatee/viewing-guidelines/) and its [guidance for paddlers](https://myfwc.com/education/wildlife/manatee/for-paddlers/). Boaters should follow posted manatee protection zones.
 
-**A note on the water near Cato's Bridge.** Cato's Bridge is a small drawbridge in Jupiter over the Intracoastal, and the stretch known as the Jupiter Narrows is busy, with boats, paddlers, jet skis and swimmers sharing a narrow channel. FWC has proposed a slow-speed zone there, and we could not confirm whether it has been adopted, so check FWC for current rules. Do not navigate unfamiliar shallow water by following other boats. If you want to paddle, use a known public launch and check conditions first. Our [kayak launch map](/kayak-launches-jupiter-tequesta) lists public access points, and the page on [communities with their own kayak launch](/communities-with-kayak-launches) is a different route to the water.
+**A note on the water near Cato's Bridge.** Cato's Bridge is a small drawbridge in Jupiter over the Intracoastal, and the stretch known as the Jupiter Narrows is busy, with boats, paddlers, jet skis and swimmers sharing a narrow channel. FWC has proposed a slow-speed zone there, so check with FWC for its status and the current rules. Do not navigate unfamiliar shallow water by following other boats. If you want to paddle, use a known public launch and check conditions first. Our [kayak launch map](/kayak-launches-jupiter-tequesta) lists public access points, and the page on [communities with their own kayak launch](/communities-with-kayak-launches) is a different route to the water.
 
 ## Nearby Gems Worth the Short Trip
 
@@ -28982,7 +28982,7 @@ Where a place sits affects how it fits into daily life. Homes near the village c
 
 > **Love These Local Spots? Explore Living in Tequesta.** DO Homes Group helps buyers understand the neighborhoods behind the lifestyle, including which parts of Tequesta put you closest to the places you care about. [Explore Tequesta Homes](/communities/tequesta), [Compare Tequesta Neighborhoods](/blog/best-neighborhoods-in-tequesta-florida), or [Ask a Local Real Estate Question](/contact).
 
-*Hours, fees, access and operating status change, and some sources we used were older listings. This guide is for general information, is not an endorsement of any business, and was checked on October 15, 2026. Confirm details with the operator or agency before you go.*`,
+*Hours, fees, access and operating status change. This guide is for general information, is not an endorsement of any business, and was checked on October 15, 2026. Confirm details with the operator or agency before you go.*`,
     faqs: [
       { q: "What are the hidden gems in Tequesta, Florida?", a: "Local favorites include the Lighthouse ArtCenter on Tequesta Drive, independent cafés and restaurants, small Village parks such as Remembrance Park, Coral Cove Park on Beach Road, and nearby natural areas like Blowing Rocks Preserve, Riverbend Park and Hobe Mountain. Some are outside the Village, and this guide labels each one." },
       { q: "Where is Blowing Rocks Preserve?", a: "On Jupiter Island in Martin County, north of Tequesta. It is a Nature Conservancy preserve, so it is not inside the Village. The Conservancy lists daily hours, free parking, and no lifeguards. Check its page for current hours, admission and conditions." },
@@ -29155,7 +29155,7 @@ If you are narrowing between the village and its neighbors, our [neighborhood gu
     bodyTool: { kind: 'tequesta-dining-explorer', beforeSection: 'Insider Tips for Dining in Season' },
     body: `Tequesta has a real dining and hangout scene, and it is built around three things: a handful of independent restaurants and coffee shops, waterfront bars with live music, and a brewery. What it does not have is a nightlife district. The evenings here happen on patios, docks and marina decks.
 
-One thing to sort out first. Some of the best-known waterfront spots carry a Tequesta address but sit in Martin County, and a few well-loved restaurants people associate with Tequesta are in Jupiter. We label every place, and we say when something is not in the Village. Hours and operating status change, and several sources we used were older listings, so each entry tells you what to confirm.
+One thing to sort out first. Some of the best-known waterfront spots carry a Tequesta address but sit in Martin County, and a few well-loved restaurants people associate with Tequesta are in Jupiter. We label every place, and we say when something is not in the Village. Hours and operating status change, so each entry tells you what to confirm.
 
 ## Quick Picks: Where to Go and Why
 
@@ -29179,8 +29179,8 @@ A long-running local favorite that pairs a sushi bar with a seafood-and-American
 - **The experience:** Sushi and seafood in a casual, funky setting
 - **Suits:** Families, groups, and anyone who wants sushi without dressing up.
 - **On the menu:** Sushi rolls, including the Tequesta roll, plus appetizers and main courses, per reviewers and the restaurant listing.
-- **Seating:** A casual dining room. We could not confirm outdoor seating.
-- **Reservations:** We could not verify a reservation policy. Call ahead for larger groups.
+- **Seating:** A casual dining room. Ask about outdoor seating.
+- **Reservations:** Call ahead for larger groups.
 - **Local tip:** Hours differ between sources, with Friday and Saturday closing reported later than weeknights, so check before you drive over.
 - **Confirm first:** Current hours and menu.
 
@@ -29190,12 +29190,12 @@ A long-running local favorite that pairs a sushi bar with a seafood-and-American
 
 A taqueria that grew from a Jupiter flagship opened in 2018 around tacos, tequila and a beachy mood. The Tequesta location is reported to be on US-1 and to get crowded.
 
-- **Where:** On US-1 in Tequesta. We could not confirm the street address. (Tequesta (US-1 or Tequesta Drive))
+- **Where:** On US-1 in Tequesta. (Tequesta (US-1 or Tequesta Drive))
 - **The experience:** Mexican street-style tacos and tequila
 - **Suits:** Casual, quick dinners and groups, and a taco-and-margarita night.
 - **On the menu:** Tacos and margaritas. Reviews of the original Jupiter location mention Taco Tuesday margaritas and a dog-friendly patio, so confirm both for Tequesta.
 - **Seating:** Confirm patio and seating details with the restaurant.
-- **Reservations:** We could not verify a reservation policy.
+- **Reservations:** Call to ask about reservations.
 - **Local tip:** Because it can get crowded, plan for a wait at peak times.
 - **Confirm first:** The Tequesta street address, hours and menu.
 
@@ -29205,7 +29205,7 @@ A taqueria that grew from a Jupiter flagship opened in 2018 around tacos, tequil
 
 A neighborhood pizzeria described as serving hearty pastas and classic pizzas.
 
-- **Where:** Tequesta Village Square, on US-1 (241 to 289 US Highway 1). We could not confirm the unit. (Tequesta (US-1 or Tequesta Drive))
+- **Where:** Tequesta Village Square, on US-1 (241 to 289 US Highway 1). (Tequesta (US-1 or Tequesta Drive))
 - **On the menu:** Pastas and pizzas, per a local guide.
 - **Local tip:** It shares the Village Square center with Bellini’s Eatery. Confirm that both are open.
 - **Confirm first:** That it is open, its hours and its exact address.
@@ -29216,7 +29216,7 @@ A neighborhood pizzeria described as serving hearty pastas and classic pizzas.
 
 An eatery described as serving pizza, pasta, wings and comfort-food favorites, including risotto and chicken parmigiana.
 
-- **Where:** Tequesta Village Square, on US-1. We could not confirm the unit. (Tequesta (US-1 or Tequesta Drive))
+- **Where:** Tequesta Village Square, on US-1. (Tequesta (US-1 or Tequesta Drive))
 - **On the menu:** Pizza, pasta, wings, risottos, gnocchi and chicken parmigiana, per local guides.
 - **Local tip:** Confirm hours first.
 - **Confirm first:** That it is open, its hours and its exact address.
@@ -29242,8 +29242,8 @@ Blue Pointe is built around the water and the crowd. Listings describe covered o
 - **The experience:** A family-friendly waterfront bar and grill with a pool and music
 - **Suits:** Families, boaters, and groups that want a lively day on the water rather than a quiet dinner.
 - **On the menu:** Reviewers mention ahi tuna nachos, mahi tacos, a blackened mahi reuben and coconut shrimp, along with tropical cocktails and draft beer.
-- **Seating:** Covered outdoor seating with a pool. A listing says the pool is heated, which we could not confirm with the venue.
-- **Reservations:** We could not verify a reservation policy.
+- **Seating:** Covered outdoor seating with a pool. Ask the venue whether the pool is heated.
+- **Reservations:** Call to ask about reservations.
 - **Local tip:** Listings say there are five boat slips to the north for arriving by water, and that a golf cart shuttles guests between the parking lot and the bar. Confirm slip rules and parking before you go. Live music frequency varies by source, from daily to nightly, so check the schedule.
 - **Confirm first:** Hours, music schedule, slip and visitor rules, and municipal location. The address points to Martin County, not the Village.
 
@@ -29258,7 +29258,7 @@ Where Blue Pointe is about the pool and the crowd, Tiki 52 is about the marina. 
 - **Suits:** Boaters, anglers, and people who like a marina-bar feel with music and a Caribbean mood.
 - **On the menu:** Seafood, sandwiches, burgers and cocktails, with steaks, shrimp, fish tacos, tuna nachos and coconut shrimp mentioned by reviewers.
 - **Seating:** Open-air patio with palapa roofs overlooking the marina and Intracoastal.
-- **Reservations:** We could not verify a reservation policy.
+- **Reservations:** Call to ask about reservations.
 - **Local tip:** A guide says the kitchen will cook your catch, and guides report live music Thursday through Sunday, with trivia nights mentioned elsewhere. Confirm both with the restaurant. Listings carry two different phone numbers, so verify before you call.
 - **Confirm first:** Hours, live-music nights, contact details and the marina’s current service. The address points to Martin County.
 
@@ -29284,7 +29284,7 @@ Locals are reported to love it for breakfast, with a Cuban Benedict and a Floren
 A neighborhood coffee shop on Tequesta Drive, reported to host live music on its patio on Sunday mornings.
 
 - **Where:** 384 Tequesta Drive, Tequesta (Tequesta (US-1 or Tequesta Drive))
-- **On the menu:** Coffee and café fare. We have not verified specific items.
+- **On the menu:** Coffee and café fare.
 - **Local tip:** Reported hours differ between sources, so check before you go.
 - **Confirm first:** Hours, and whether Sunday music is running.
 
@@ -29294,9 +29294,9 @@ A neighborhood coffee shop on Tequesta Drive, reported to host live music on its
 
 A locally owned shop founded in 2018 that serves Panther Coffee espresso drinks and Rishi teas, with vegan and gluten-free pastries, a surf-club membership and surfboard rentals, per a guide.
 
-- **Where:** Tequesta. We could not confirm the street address. (Tequesta (US-1 or Tequesta Drive))
+- **Where:** Tequesta. (Tequesta (US-1 or Tequesta Drive))
 - **On the menu:** Panther Coffee drinks and Rishi teas, plus vegan and gluten-free pastries, per the guide.
-- **Local tip:** Confirm the address and hours first, since we could not verify either.
+- **Local tip:** Confirm the address and hours first.
 - **Confirm first:** The address, hours and whether it is open.
 
 [Source](https://wanderlog.com/place/details/10856103/carve-surf--coffee)
@@ -29307,7 +29307,7 @@ A local shop with a Tequesta location and a second in Jupiter, described as in b
 
 - **Where:** 239 S US Highway 1, Tequesta (Tequesta (US-1 or Tequesta Drive))
 - **On the menu:** Ice cream, yogurt, sorbets and sherbets, including no-sugar-added and seasonal flavors, per a review site.
-- **Local tip:** Check hours first, since we could not verify them.
+- **Local tip:** Check hours first.
 - **Confirm first:** Hours and that the Tequesta shop is open.
 
 [Source](https://www.waterfront-properties.com/blog/ice-cream-shops-to-try-in-jupiter.html)
@@ -29319,15 +29319,15 @@ A local shop with a Tequesta location and a second in Jupiter, described as in b
 A microbrewery with a tasting room and growler fills on the US-1 corridor.
 
 - **Where:** 287 S US Highway 1, Tequesta (Tequesta (US-1 or Tequesta Drive))
-- **On the menu:** House beers and growler fills. We have not verified the current taps.
-- **Local tip:** A directory lists noon openings and late-evening closings, but we could not confirm current hours, so check the brewery’s site.
+- **On the menu:** House beers and growler fills. Ask about the current taps.
+- **Local tip:** Check the brewery’s site for current hours.
 - **Confirm first:** That the taproom is open and its current hours.
 
 [Website](https://tequestabrewingco.com)
 
 **Live music.** The most reliable places to find it are the two waterfront bars. Blue Pointe is reported to have music most days, Tiki 52 Thursday through Sunday, and Perk Coffee House on Sunday mornings. Schedules differ between sources, so check each venue before you plan an evening around it.
 
-**Happy hours.** We have not verified any happy-hour specials or prices, so we do not list them. Call or check the venue's own channels.
+**Happy hours.** Specials and prices change, so call or check the venue's own channels.
 
 ## Date-Night Restaurants
 
@@ -29338,7 +29338,7 @@ A dinner restaurant on the US-1 corridor with a smart-casual dress code, led by 
 - **Where:** 150 N US Highway 1, Suites 11-13, Tequesta (Tequesta (US-1 or Tequesta Drive))
 - **The experience:** A dinner-only Italian restaurant
 - **Suits:** A planned dinner out or a date.
-- **On the menu:** We have not verified specific dishes. Check the current menu.
+- **On the menu:** Check the current menu.
 - **Seating:** Indoor dining.
 - **Reservations:** Reservations are available through OpenTable, and takeout is by phone at (561) 745-2444, per the listing.
 - **Local tip:** Listed dinner hours run roughly 4:30 to 10 p.m. Monday through Thursday and until 11 p.m. Friday and Saturday. Confirm before you go.
@@ -29357,7 +29357,7 @@ These are in Jupiter, not Tequesta, and we label them that way. How long it take
 A Jupiter favorite that Diners, Drive-ins and Dives fans list among their recommendations. It is in Jupiter, not Tequesta.
 
 - **Where:** 103 S US Highway 1, Unit D3, Jupiter (Jupiter (not Tequesta))
-- **On the menu:** Seafood, per local guides. We have not verified specific dishes.
+- **On the menu:** Seafood, per local guides.
 - **Local tip:** There are related Little Moir’s locations, so make sure your directions point to the right one.
 - **Confirm first:** Which location, hours and the menu.
 
@@ -29368,8 +29368,8 @@ A Jupiter favorite that Diners, Drive-ins and Dives fans list among their recomm
 Leftovers Cafe is in Jupiter’s Abacoa neighborhood, not in Tequesta. It has appeared on PBS’s Check Please! South Florida.
 
 - **Where:** 451 University Boulevard, Jupiter (Abacoa) (Jupiter (not Tequesta))
-- **On the menu:** We have not verified specific dishes.
-- **Local tip:** Older write-ups sometimes place it in Tequesta, but it is in Jupiter.
+- **On the menu:** Check the current menu.
+- **Local tip:** It is in Jupiter, not Tequesta, so set your directions there.
 - **Confirm first:** Hours and the menu.
 
 [Source](https://www.pbs.org/video/leftovers-cafe-check-please-south-florida-kz9n3p/)
@@ -29379,7 +29379,7 @@ Leftovers Cafe is in Jupiter’s Abacoa neighborhood, not in Tequesta. It has ap
 A Jupiter waterfront spot described as tropical and Old Florida in feel, on the Intracoastal near the Jupiter Inlet Lighthouse.
 
 - **Where:** 960 N Highway A1A, Jupiter (Jupiter (not Tequesta))
-- **On the menu:** We have not verified specific dishes.
+- **On the menu:** Check the current menu.
 - **Local tip:** It is in Jupiter, so treat it as a short trip from Tequesta, and check hours first.
 - **Confirm first:** Hours, the menu and reservations.
 
@@ -29389,7 +29389,7 @@ A Jupiter waterfront spot described as tropical and Old Florida in feel, on the 
 
 - **Confirm hours.** Several venues have conflicting hours across sources, so check before you drive.
 - **Parking is not uniform.** At Blue Pointe, a listing mentions a golf cart shuttle from the parking lot, which suggests the lot is not at the door. Ask about parking when you call.
-- **Reservations vary.** The only reservation policy we could verify is EVO Italian's, through OpenTable. For the others, call ahead for groups.
+- **Reservations vary.** EVO Italian takes reservations through OpenTable. For the others, call ahead for groups.
 - **Arriving by boat.** Slips and dockage are venue-specific and change, so confirm with the marina or restaurant before you tie up. We do not give navigation advice here.
 - **Expect it busier in the cooler months.** Waterfront spots across the region can be busier when seasonal residents are in town, so plan ahead for weekend evenings.
 
@@ -29405,13 +29405,13 @@ If that sounds like your kind of week, our [local guide to Tequesta](/blog/local
 
 Water access matters to many people who love this scene, and our list of [communities with their own kayak launch](/communities-with-kayak-launches) is one route to it that does not require owning a dock.
 
-*Hours, menus and operating status change, and some sources we used were older listings. This guide is for general information, is not an endorsement of any business, and was checked on October 16, 2026. Confirm details with each venue before you go.*`,
+*Hours, menus and operating status change. This guide is for general information, is not an endorsement of any business, and was checked on October 16, 2026. Confirm details with each venue before you go.*`,
     faqs: [
       { q: "Does Tequesta have a restaurant scene?", a: "Yes, a small one. Tequesta has independent restaurants and coffee shops, a brewery, and waterfront bars with live music. It does not have a nightlife district, and some well-known spots are in Martin County or Jupiter." },
       { q: "Where can I hear live music in Tequesta?", a: "The waterfront bars are the most reliable. Blue Pointe Bar & Grill and Tiki 52 are both reported to have regular live music, and Perk Coffee House has been reported to host Sunday-morning music. Schedules vary by source, so check each venue." },
       { q: "Are Blue Pointe and Tiki 52 in the Village of Tequesta?", a: "They have Tequesta mailing addresses, but their SE Federal Highway addresses point to Martin County rather than the incorporated Village. Confirm the municipality for any specific parcel." },
       { q: "Where is Leftovers Cafe?", a: "Leftovers Cafe, also known as Little Moir’s Leftovers, is in Jupiter’s Abacoa neighborhood at 451 University Boulevard, not in Tequesta." },
-      { q: "Do I need reservations in Tequesta?", a: "It varies by venue. EVO Italian takes reservations through OpenTable, and we could not verify reservation policies for the others, so call ahead for groups and weekend evenings." },
+      { q: "Do I need reservations in Tequesta?", a: "It varies by venue. EVO Italian takes reservations through OpenTable. Call the others ahead for groups and weekend evenings." },
       { q: "Where should I go for breakfast or coffee in Tequesta?", a: "The Tequesta Drive area around Gallery Square North has Gallery Grille for breakfast and Perk Coffee House for coffee, and Carve Surf & Coffee is another local option. Confirm hours first." },
       { q: "What are the best restaurants near Tequesta in Jupiter?", a: "Little Moir’s Food Shack, Leftovers Cafe and the waterfront Guanabanas are three Jupiter options this guide covers. They are in Jupiter, not Tequesta, so check hours and directions for each." },
     ],
@@ -33693,7 +33693,7 @@ Water organizes this Village, but the word covers very different things. These t
 
 The [North Palm Beach Country Club](https://www.village-npb.org/453/North-Palm-Beach-Country-Club) is owned by the Village and open to the public year-round. Its golf course was redesigned by Nicklaus Design in 2006, with Jack Nicklaus donating his design services, and a new clubhouse followed in 2018. The Village lists a lighted Har-Tru tennis center, a renovated pool and The Clubhouse restaurant, run by Lessing's Hospitality Group and open to the public.
 
-**Membership is not the same as access.** Golf membership is currently sold out, with a waitlist, but the course stays open to public play, and residents can get a resident card for lower rates. Tennis and pool memberships have separate resident and nonresident categories, and the Village's [membership classifications](https://www.village-npb.org/705/Membership-Classifications) explain the proof of residency it requires. Prices change each fiscal year, so use the Village's [membership page](https://www.village-npb.org/493/Memberships) rather than a figure in an article. A membership is one way to meet people, not a requirement for a social life here. We did not find pickleball listed at the club. The public courts at Anchorage Park do list it.
+**Membership is not the same as access.** Golf membership is currently sold out, with a waitlist, but the course stays open to public play, and residents can get a resident card for lower rates. Tennis and pool memberships have separate resident and nonresident categories, and the Village's [membership classifications](https://www.village-npb.org/705/Membership-Classifications) explain the proof of residency it requires. Prices change each fiscal year, so use the Village's [membership page](https://www.village-npb.org/493/Memberships) rather than a figure in an article. A membership is one way to meet people, not a requirement for a social life here. For pickleball, Anchorage Park lists public courts.
 
 ## Parks, Recreation and Everyday Outdoor Life
 
@@ -33713,7 +33713,7 @@ Errands cluster along US-1 and Northlake Boulevard, the Village's main commercia
 
 ## What Changes With the Seasons?
 
-The Village's own figures show the seasonal swing: about 13,000 year-round residents, about 15,000 in winter. Beyond that we found no published data on traffic, boat-ramp wait times or crowding, so we make no comparative claims. The ramp is resident-permit only, which limits one kind of crowding. Summer is hot and wet, and Atlantic hurricane season runs June 1 to November 30, which is why flood zone, wind mitigation and insurance belong in every offer.
+The Village's own figures show the seasonal swing: about 13,000 year-round residents, about 15,000 in winter. We make no comparative claims about traffic, boat-ramp wait times or crowding. The ramp is resident-permit only, which limits one kind of crowding. Summer is hot and wet, and Atlantic hurricane season runs June 1 to November 30, which is why flood zone, wind mitigation and insurance belong in every offer.
 
 ## The Tradeoffs of Living Here
 
@@ -33778,7 +33778,7 @@ Facts come from the Village of North Palm Beach, Palm Beach County, the U.S. Coa
       },
       {
             "q": "Does North Palm Beach get busier in winter?",
-            "a": "The Village reports about 13,000 year-round residents and about 15,000 in winter. We found no published data on traffic or crowding beyond that."
+            "a": "The Village reports about 13,000 year-round residents and about 15,000 in winter. To judge traffic and crowding, visit in both seasons."
       }
     ],
     internalLinks: ["best-neighborhoods-in-north-palm-beach-florida", "north-palm-beach-vs-nearby-cities", "pros-and-cons-of-living-in-north-palm-beach-florida", "cost-of-living-in-north-palm-beach-florida", "who-should-move-to-north-palm-beach-florida", "best-places-to-eat-drink-hang-out-in-north-palm-beach-florida", "best-things-to-do-in-north-palm-beach-florida"],
@@ -33874,7 +33874,7 @@ The Village's [recreation facilities page](https://www.village-npb.org/274/Recre
 
 ## The North Palm Beach Country Club
 
-The [North Palm Beach Country Club](https://northpalmbeachcc.com/) at 951 US-1 is owned by the Village and open to the public. It is not a private club, though not every amenity is open on the same terms to everyone. The golf course was redesigned by Nicklaus Design (a 2006 project), is open for public play seven days a week, and golf membership is currently sold out with a waitlist. The ten-court lighted Har-Tru [Tennis Center](https://www.village-npb.org/265/Tennis-Center) and the pool have memberships with separate resident and nonresident categories. The Grill Room serves the public daily, and the club's [dining page](https://northpalmbeachcc.com/dining/) has the current menus and hours. We found no pickleball at the club. The public courts are at Anchorage Park, Osborne Park and the Community Center.
+The [North Palm Beach Country Club](https://northpalmbeachcc.com/) at 951 US-1 is owned by the Village and open to the public. It is not a private club, though not every amenity is open on the same terms to everyone. The golf course was redesigned by Nicklaus Design (a 2006 project), is open for public play seven days a week, and golf membership is currently sold out with a waitlist. The ten-court lighted Har-Tru [Tennis Center](https://www.village-npb.org/265/Tennis-Center) and the pool have memberships with separate resident and nonresident categories. The Grill Room serves the public daily, and the club's [dining page](https://northpalmbeachcc.com/dining/) has the current menus and hours. For pickleball, the public courts are at Anchorage Park, Osborne Park and the Community Center.
 
 **On funding.** The Village budgets the club as an enterprise fund, and its own documents describe transfers from the General Fund to the club and a $1.7 million General Fund advance for the 2018 golf renovation. So the club is neither simply self-supporting nor simply tax-funded. See the Village's [budget summary](https://www.village-npb.org/DocumentCenter/View/12749/FY25-Budget-in-Brief) for current figures. Using it is optional. It is one amenity among many, and the [living guide](/blog/what-its-really-like-living-in-north-palm-beach-florida) covers its social role.
 
@@ -33899,7 +33899,7 @@ Errands cluster on US-1 and Northlake Boulevard, a corridor the Village shares w
 
 North Palm Beach is a waterfront Village, but its water is the Intracoastal, the lagoon and canals. The Atlantic beaches are a separate trip, and the Singer Island ones are outside the Village.
 
-- **[John D. MacArthur Beach State Park](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park)** at 10900 Jack Nicklaus Drive is run by the state, with posted hours (8 a.m. to sundown daily), per-vehicle entrance fees and a nature center. It carries a North Palm Beach mailing address, but it is a state park under state rules, not a Village facility. We could not confirm from the state's pages whether the parcel lies inside the Village limits, so check the County's boundary layer if that matters to you.
+- **[John D. MacArthur Beach State Park](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park)** at 10900 Jack Nicklaus Drive is run by the state, with posted hours (8 a.m. to sundown daily), per-vehicle entrance fees and a nature center. It carries a North Palm Beach mailing address, but it is a state park under state rules, not a Village facility. If it matters to you whether the parcel lies inside the Village limits, check the County's boundary layer.
 - **Singer Island** has county beach parks, including [Ocean Reef Park](https://discover.pbc.gov/parks/Locations/Ocean-Reef.aspx) at 3860 North Ocean Drive and [Phil Foster Park](https://discover.pbc.gov/parks/Locations/Phil-Foster.aspx) at 900 East Blue Heron Boulevard. Both list sunrise-to-sunset beach hours, and Phil Foster requires a permit for boat-trailer parking. Check each page for parking and fees.
 
 We give no drive times, which change with traffic, bridges and season. Test the route you would actually take.
@@ -33988,7 +33988,7 @@ Addresses, amenities and access rules come from the Village of North Palm Beach,
       },
       {
             "q": "Is North Palm Beach walkable?",
-            "a": "We found no source measuring walkability. Errands cluster along US-1 and Northlake Boulevard, and most households drive for them. Test the specific address on foot at the hours you would walk."
+            "a": "Walkability depends on the address. Errands cluster along US-1 and Northlake Boulevard, and most households drive for them. Test the specific address on foot at the hours you would walk."
       },
       {
             "q": "What is the difference between North Palm Beach and Palm Beach Gardens?",
@@ -34023,7 +34023,7 @@ Addresses, amenities and access rules come from the Village of North Palm Beach,
     marketTrendsCaption: 'Live list-market data from the local MLS, shown as the data provider publishes it. It describes current market conditions, not what any one property costs to own.',
     editorial: {
       eyebrow: "North Palm Beach · Neighborhoods",
-      deck: "How the Village of North Palm Beach breaks down by community and property type, which named communities are inside the Village and which only share its mailing address, and what to verify on each.",
+      deck: "How the Village of North Palm Beach breaks down by community and property type, which named communities to check on the parcel record before assuming they are inside the Village, and what to verify on each.",
       heroLayout: 'split',
       heroTone: 'guide',
       panelImage: { src: "/images/north-palm-beach/npb-neighborhoods-panel.webp", width: 960, height: 1200 },
@@ -34035,7 +34035,7 @@ Addresses, amenities and access rules come from the Village of North Palm Beach,
       magnetPlacement: 'after-expert-note',
       closingStep: { eyebrow: 'Next step', text: "Comparing North Palm Beach neighborhoods? Explore available homes, compare waterfront, golf and inland properties, and ask DO Homes Group to help you confirm the municipality, dockage and association details for the ones you like. No sign-up needed.", cta: { label: 'Talk with us', href: '/contact' } },
     },
-    body: `**The best neighborhood in North Palm Beach depends on which kind of home you are comparing, and on whether the address is inside the Village at all.** The Village of North Palm Beach has Intracoastal condominium towers around a marina, single-family homes on canals, older homes on regular interior streets and houses near the Village-owned country club. Several well-known communities carry a North Palm Beach mailing address without being confirmed inside the Village, so this guide separates the ones we could confirm from the ones to check. We do not rank neighborhoods by price. We found no matched, dated sales data that would support a ranking, and a condominium and a canal-front house are different products.
+    body: `**The best neighborhood in North Palm Beach depends on which kind of home you are comparing, and on whether the address is inside the Village at all.** The Village of North Palm Beach has Intracoastal condominium towers around a marina, single-family homes on canals, older homes on regular interior streets and houses near the Village-owned country club. A North Palm Beach mailing address does not by itself place a community inside the Village, so this guide separates out the well-known ones to check first. We do not rank neighborhoods by price. A ranking would need matched, dated sales data, and a condominium and a canal-front house are different products.
 
 ## North Palm Beach Neighborhoods at a Glance
 
@@ -34045,14 +34045,14 @@ Addresses, amenities and access rules come from the Village of North Palm Beach,
 | Canal-front streets | Single-family homes on canals. Dockage varies | Route, bridges, depth, seawall |
 | Country Club area | Homes near the Village-owned club | Which lots adjoin the course |
 | Interior streets | Older single-family homes on regular lots | Roof, systems, insurance, flood zone |
-| Lost Tree Village, Harbour Isles | Gated communities with a North Palm Beach address | Which city (not confirmed here) |
+| Lost Tree Village, Harbour Isles | Gated communities with a North Palm Beach address | Which city the parcel is in |
 | Hidden Key, Portage Landing | County areas the Village has studied annexing | County or Village rules |
 
 ## First, Understand the Village Boundaries
 
 A neighborhood name and a mailing address do not tell you the municipality. The Village publishes an official [zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF), Palm Beach County publishes a [municipal boundary layer](https://discover.pbc.gov/pzb/Maps/Boundary-Maps.aspx), and the County's [zoning FAQ](https://discover.pbc.gov/pzb/FAQPages/Zoning.aspx) says a parcel number starting with 00 is unincorporated. Palm Beach Gardens borders the Village to the north, and Northlake Boulevard marks much of the line with Lake Park ([overview](https://en.wikipedia.org/wiki/Northlake_Boulevard)).
 
-The Village itself shows how fuzzy this is. A November 2023 [council agenda](https://www.village-npb.org/AgendaCenter/ViewFile/Agenda/_11152023-971) describes annexation work on nearby unincorporated areas, including Portage Landing (North and South) and Hidden Key, and a separate ordinance covering Pirate's Cove and adjacent properties on Canal Road and Easy Street. We did not confirm the outcome of any of them. The practical rule is the same everywhere: before you compare two homes, confirm the municipality of each on the parcel record. It sets your zoning, permits, services and recreation rates. For the broader map, see our [local guide](/blog/local-guide-to-north-palm-beach-florida).
+The Village itself shows how fuzzy this is. A November 2023 [council agenda](https://www.village-npb.org/AgendaCenter/ViewFile/Agenda/_11152023-971) describes annexation work on nearby unincorporated areas, including Portage Landing (North and South) and Hidden Key, and a separate ordinance covering Pirate's Cove and adjacent properties on Canal Road and Easy Street. Ask the Village or check the parcel record for where each one stands now. The practical rule is the same everywhere: before you compare two homes, confirm the municipality of each on the parcel record. It sets your zoning, permits, services and recreation rates. For the broader map, see our [local guide](/blog/local-guide-to-north-palm-beach-florida).
 
 ## Named Residential Communities
 
@@ -34064,10 +34064,10 @@ Old Port Cove is a gated Intracoastal community of condominium towers and low-ri
 
 ### Lost Tree Village and Harbour Isles (confirm the municipality)
 
-Both are gated communities widely marketed with North Palm Beach addresses. **We could not confirm from public sources whether either lies inside the Village limits, and we will not guess.** Check the parcel on the Property Appraiser site and the County's boundary layer.
+Both are gated communities widely marketed with North Palm Beach addresses. **Do not assume either one lies inside the Village limits.** Check the parcel on the Property Appraiser site and the County's boundary layer.
 
-- **Lost Tree Village** is off Jack Nicklaus Drive (A1A). The member-owned [Lost Tree Club](https://www.losttreeclub.com/map) (11520 Lost Tree Way) was founded in 1961. Club membership is a separate application and decision, so do not assume a home purchase includes it, and ask the club for current terms. We make no claim that it is the highest-priced area, because we found no dated comparable sales to support one. Boaters should also know that bridge-opening rules can change: a May 2026 Village board [meeting](https://www.village-npb.org/AgendaCenter/ViewFile/Minutes/_05192026-1340) recorded public comment on Coast Guard restrictions for the PGA Boulevard bridge.
-- **Harbour Isles** is described in listings as a gated Intracoastal community of roughly 100 homes with a 33410 ZIP code. A ZIP code is not a jurisdiction.
+- **Lost Tree Village** is off Jack Nicklaus Drive (A1A). The member-owned [Lost Tree Club](https://www.losttreeclub.com/map) (11520 Lost Tree Way) was founded in 1961. Club membership is a separate application and decision, so do not assume a home purchase includes it, and ask the club for current terms. Boaters should also know that bridge-opening rules can change: a May 2026 Village board [meeting](https://www.village-npb.org/AgendaCenter/ViewFile/Minutes/_05192026-1340) recorded public comment on Coast Guard restrictions for the PGA Boulevard bridge.
+- **Harbour Isles** carries a 33410 ZIP code, and a ZIP code is not a jurisdiction. Ask for the home count, the parcel's municipality and the association documents.
 
 ### Unincorporated areas near the Village
 
@@ -34079,7 +34079,7 @@ These are single-family streets on the Village's canals, such as the North Palm 
 
 ## Country Club and Golf-Course Areas
 
-The Village-owned [North Palm Beach Country Club](https://www.village-npb.org/453/North-Palm-Beach-Country-Club) at 951 US-1 has a Nicklaus-redesigned public golf course. Homes near the course may adjoin it, but we could not identify official subdivisions from public sources, so treat this as a geographic description. Check which hole a lot backs onto, where tees and netting sit, and whether an association adds rules. Owning a home does not confer club membership: golf membership is currently sold out with a waitlist, and tennis and pool memberships have resident and nonresident categories ([Village membership page](https://www.village-npb.org/493/Memberships)). The course stays open to the public, so membership is not required to play.
+The Village-owned [North Palm Beach Country Club](https://www.village-npb.org/453/North-Palm-Beach-Country-Club) at 951 US-1 has a Nicklaus-redesigned public golf course. Homes near the course may adjoin it. Treat this as a geographic description rather than a subdivision name. Check which hole a lot backs onto, where tees and netting sit, and whether an association adds rules. Owning a home does not confer club membership: golf membership is currently sold out with a waitlist, and tennis and pool memberships have resident and nonresident categories ([Village membership page](https://www.village-npb.org/493/Memberships)). The course stays open to the public, so membership is not required to play.
 
 ## Established Interior Residential Streets
 
@@ -34139,7 +34139,7 @@ Compare homes of the same type. A median that mixes condominiums and waterfront 
 
 ## How We Checked This Guide
 
-Facts come from the Village of North Palm Beach, Palm Beach County, the Florida Statutes and DBPR, the Coast Guard and the clubs' own pages, reviewed October 10, 2026. We could not access the Village's boundary map or County parcel data from our research environment, which is why Lost Tree Village and Harbour Isles are flagged for you to confirm. We publish no association fees or price rankings. Spot an error? [Tell us](/contact).
+Facts come from the Village of North Palm Beach, Palm Beach County, the Florida Statutes and DBPR, the Coast Guard and the clubs' own pages, reviewed October 10, 2026. Check the parcel record for Lost Tree Village and Harbour Isles before relying on a municipality. We publish no association fees or price rankings. Spot an error? [Tell us](/contact).
 
 ## Continue exploring North Palm Beach
 
@@ -34167,7 +34167,7 @@ Facts come from the Village of North Palm Beach, Palm Beach County, the Florida 
       },
       {
             "q": "Is Lost Tree Village within the Village of North Palm Beach?",
-            "a": "It is marketed with a North Palm Beach address, but we could not confirm from public sources whether it lies inside the Village limits. Check the parcel on the Property Appraiser site and the County's municipal boundary layer. Its member-owned club is a separate membership decision."
+            "a": "It is marketed with a North Palm Beach address, which does not settle the question. Check the parcel on the Property Appraiser site and the County's municipal boundary layer. Its member-owned club is a separate membership decision."
       },
       {
             "q": "Are there golf-course homes in North Palm Beach?",
@@ -34266,13 +34266,13 @@ The Village's [Parks & Recreation](https://www.village-npb.org/1081/Parks-Recrea
 
 **Construction notice.** The Village has posted work at the park starting October 12, 2026, tied to a Seacoast Utility Authority force-main project, with the west-side fishing pier and the large pavilion closed meanwhile and the tennis courts and east-side pier open. The Village expects the park portion to finish by the end of October. Check the park page for the current status before a visit.
 
-**The marina is not a visitor attraction.** The Village's marina at Anchorage Park is a launch and storage facility for permit holders and residents. We found no public dining or visitor docks there. For transient slips, commercial operators such as [Safe Harbor North Palm Beach](https://safeharbor.com/locations/safe-harbor-north-palm-beach) set their own rules.
+**The marina is not a visitor attraction.** The Village's marina at Anchorage Park is a launch and storage facility for permit holders and residents. Do not plan on dining or visitor docks there. For transient slips, commercial operators such as [Safe Harbor North Palm Beach](https://safeharbor.com/locations/safe-harbor-north-palm-beach) set their own rules.
 
 ## Visit Lakeside Park
 
 [Lakeside Park](https://www.village-npb.org/facilities/facility/details/Lakeside-Park-4) is the waterside-and-play park, not a boating one. The Village lists beach access, a playground, swings, pull-up bars, a sand volleyball court, a basketball court and a tiki-hut picnic shelter that is open to public use and cannot be reserved privately. The Village lists it as open sunrise to sunset, with the parking gate opening on a posted schedule. Its facility page gives 805 Lakeside Drive while an older page gives 680, so use the Village's [park page](https://www.village-npb.org/532/Lakeside-Park) and your map app to confirm.
 
-**Why choose it over Anchorage Park?** Choose Lakeside Park for a short playground-and-picnic stop by the water, without courts, piers or boat traffic. Choose Anchorage Park when you want a trail, piers, the dog parks or a paddle. Check the Village page for swimming rules before you plan around the water, because we found no lifeguard or swim-area detail.
+**Why choose it over Anchorage Park?** Choose Lakeside Park for a short playground-and-picnic stop by the water, without courts, piers or boat traffic. Choose Anchorage Park when you want a trail, piers, the dog parks or a paddle. Check the Village page for swimming rules, swim areas and lifeguard coverage before you plan around the water.
 
 ## Play Sports at Osborne Park and the Community Center
 
@@ -34287,8 +34287,8 @@ The [North Palm Beach Country Club](https://northpalmbeachcc.com/) at 951 US-1 i
 - **Golf:** public play is offered, and golf memberships are currently sold out with a waitlist, per the Village. Residents get resident rates with a resident card. See the [club](https://northpalmbeachcc.com/) for tee times and current rates. We make no price comparison with other courses.
 - **Tennis:** a ten-court lighted Har-Tru [Tennis Center](https://www.village-npb.org/265/Tennis-Center) with lessons and clinics. Memberships have separate resident and nonresident categories.
 - **Pool:** a 50-meter [pool](https://www.village-npb.org/278/Pool) with membership categories. Call before you plan a visit, because hours, classes and day access vary.
-- **Pickleball:** we found no pickleball at the club. The public courts are at Anchorage Park, Osborne Park and the Community Center.
-- **Dining:** the club's [dining page](https://northpalmbeachcc.com/dining/) lists a Grill Room, a Snack Shack and a Clubhouse restaurant open to the public. We did not confirm water views from the restaurant, so do not plan a meal around them.
+- **Pickleball:** the public courts are at Anchorage Park, Osborne Park and the Community Center.
+- **Dining:** the club's [dining page](https://northpalmbeachcc.com/dining/) lists a Grill Room, a Snack Shack and a Clubhouse restaurant open to the public. Ask about the view before you plan a meal around water views.
 
 You do not need a membership to enjoy North Palm Beach or to meet people, and the club is one option among several. See our [living guide](/blog/what-its-really-like-living-in-north-palm-beach-florida) for how residents actually use it.
 
@@ -34317,7 +34317,7 @@ The Village lists its recurring [classes and programs](https://www.village-npb.o
 - the **Tree Lighting Ceremony** on December 2, 2026, 7 p.m. at Veterans Memorial Park, 303 Anchorage Drive
 - **Santa's Trolley Rides** on December 18, 2026 at Veterans Memorial Park
 
-The Village also holds recurring or seasonal events such as Beats & Eats (live music and food trucks), Garden Fest, an Earth Day event and a Heritage Festival. We found no current date for several of them, so check the [special events page](https://www.village-npb.org/230/Special-Events). These are annual or seasonal, not weekly. Dates change, so confirm before you go.
+The Village also holds recurring or seasonal events such as Beats & Eats (live music and food trucks), Garden Fest, an Earth Day event and a Heritage Festival. For current dates, check the [special events page](https://www.village-npb.org/230/Special-Events). These are annual or seasonal, not weekly. Dates change, so confirm before you go.
 
 ## Explore the North Palm Beach Library
 
@@ -34334,7 +34334,7 @@ North Palm Beach is on the mainland and has no Atlantic beach. The places below 
 ![A long wooden boardwalk pier over a coastal lagoon lined with mangroves](/images/north-palm-beach/macarthur-beach-lagoon-pier.webp "A boardwalk over the lagoon's mangroves. || Photo: Discover The Palm Beaches")
 :::
 
-- **[John D. MacArthur Beach State Park](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park)**, 10900 Jack Nicklaus Drive, is a state park with a nature center, trails and an entrance fee; see the [hours and fees page](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park/hours-fees). It carries a North Palm Beach mailing address, but it is a state facility. We could not confirm from the state's pages whether the land lies inside the Village.
+- **[John D. MacArthur Beach State Park](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park)**, 10900 Jack Nicklaus Drive, is a state park with a nature center, trails and an entrance fee; see the [hours and fees page](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park/hours-fees). It carries a North Palm Beach mailing address, but it is a state facility. Check the County's boundary layer if the municipality matters to you.
 - **Singer Island** has county beach parks, including [Ocean Reef Park](https://discover.pbc.gov/parks/Locations/Ocean-Reef.aspx) and [Phil Foster Park](https://discover.pbc.gov/parks/Locations/Phil-Foster.aspx), which are outside the Village. Phil Foster requires a permit for boat-trailer parking; check each page for parking and fees.
 - **Juno Beach** is a separate town to the north. The county's [Juno Beach Pier](https://www.pbcgov.org/parks/Locations/JunoBeach-Pier.aspx) page lists the pier, which Loggerhead Marinelife Center manages, and its bait and tackle shop. Check the page for current closures and hours.
 - **[Peanut Island](https://discover.pbc.gov/parks/Locations/Peanut-Island.aspx)** is a Palm Beach County park in the Lake Worth Lagoon, reached by boat or by independently operated water taxis. It has a snorkeling lagoon and a reservation-only campground, and day use runs sunrise to sunset.
@@ -34385,7 +34385,7 @@ For more of the Village, see the [hidden gems guide](/blog/hidden-gems-in-north-
       },
       {
             "q": "Is North Palm Beach Country Club open to the public?",
-            "a": "Yes for golf. The Village owns the club, and the golf course offers public play, though golf memberships are currently sold out. The Tennis Center and pool use membership categories with separate resident and nonresident terms, so check the club for day access. We found no pickleball at the club."
+            "a": "Yes for golf. The Village owns the club, and the golf course offers public play, though golf memberships are currently sold out. The Tennis Center and pool use membership categories with separate resident and nonresident terms, so check the club for day access."
       },
       {
             "q": "Can visitors use Anchorage Park?",
@@ -34489,11 +34489,11 @@ We make no promise of a short or unrestricted route to the ocean for any home. O
 
 ## A Strong Match If You Value Established Residential Streets
 
-Many buyers are drawn to older streets with mature landscaping, a local government they can reach and a scale that feels different from a newer master-planned community. The Village's single-family district has its own rules on lot size and building height, summarized in its [R-1 homeowner handout](https://village-npb.org/DocumentCenter/View/2399/Single-Family-Homeowner-Handout---R-1), and the Village reviews renovations through its own process. Older homes can mean character and lot sizes that newer communities rarely match, and they can also mean older roofs, wiring, plumbing and insurance questions. We found no Village-wide year-built figure, so check each address's year built on the [Property Appraiser](https://pbcpao.gov) record and ask for the permit history and insurance quote early.
+Many buyers are drawn to older streets with mature landscaping, a local government they can reach and a scale that feels different from a newer master-planned community. The Village's single-family district has its own rules on lot size and building height, summarized in its [R-1 homeowner handout](https://village-npb.org/DocumentCenter/View/2399/Single-Family-Homeowner-Handout---R-1), and the Village reviews renovations through its own process. Older homes can mean character and lot sizes that newer communities rarely match, and they can also mean older roofs, wiring, plumbing and insurance questions. Check each address's year built on the [Property Appraiser](https://pbcpao.gov) record and ask for the permit history and insurance quote early.
 
 ## A Strong Match If You Enjoy Golf, Parks and Recreation
 
-The Village owns the [North Palm Beach Country Club](https://northpalmbeachcc.com/) at 951 US-1, and the golf course is open to the public. Nicklaus Design redid it in 2006 ([course page](https://nicklausdesign.com/course/npbcc/)). Golf memberships are currently sold out with a waitlist, per the Village, and the tennis center and pool have membership categories with separate resident and nonresident terms. We found no pickleball at the club, and the club is not required for social life here: it is one amenity among several, and its terms differ by amenity.
+The Village owns the [North Palm Beach Country Club](https://northpalmbeachcc.com/) at 951 US-1, and the golf course is open to the public. Nicklaus Design redid it in 2006 ([course page](https://nicklausdesign.com/course/npbcc/)). Golf memberships are currently sold out with a waitlist, per the Village, and the tennis center and pool have membership categories with separate resident and nonresident terms. The club is not required for social life here: it is one amenity among several, and its terms differ by amenity.
 
 Recreation extends well beyond it. [Anchorage Park](https://www.village-npb.org/533/Anchorage-Park) at 603 Anchorage Drive has fishing piers, a fitness trail, tennis and pickleball courts, volleyball, dog parks, a playground and a kayak launch that needs no permit. Its trailered boat ramp and boat storage are restricted to permit holders and residents. There are also [Lakeside Park](https://www.village-npb.org/facilities/facility/details/Lakeside-Park-4), [Osborne Park](https://www.village-npb.org/facilities/facility/details/Osborne-Park-5), the [Community Center](https://www.village-npb.org/535/Community-Center) and the [library](https://www.village-npb.org/1079/Library). Our [things-to-do guide](/blog/best-things-to-do-in-north-palm-beach-florida) has the details and access rules.
 
@@ -34517,7 +34517,7 @@ The Village is on the mainland, and its water is the Intracoastal, the lagoon, t
 
 ## Consider Other Areas If Walkability Is Essential
 
-The Village's commercial activity runs along **US-1** and **Northlake Boulevard**, corridors it shares with neighboring municipalities, and its parks, club and library are in separate locations rather than one pedestrian district. The Village has described plans to improve pedestrian and bicycle conditions along US-1, but we found no current status, so check with the Village. If walking to restaurants and shops daily matters, test a specific address on foot: sidewalks, road crossings and distances vary by street, and we make no universal walkability claim. If you cite a Walk Score, use the address and date.
+The Village's commercial activity runs along **US-1** and **Northlake Boulevard**, corridors it shares with neighboring municipalities, and its parks, club and library are in separate locations rather than one pedestrian district. The Village has described plans to improve pedestrian and bicycle conditions along US-1, so ask the Village for their current status. If walking to restaurants and shops daily matters, test a specific address on foot: sidewalks, road crossings and distances vary by street, and we make no universal walkability claim. If you cite a Walk Score, use the address and date.
 
 ## Consider Other Areas If New Construction Is a Priority
 
@@ -34596,7 +34596,7 @@ Neighborhoods are where people live, not attractions, so please do not tour priv
       },
       {
             "q": "Are there newer homes in North Palm Beach?",
-            "a": "Newer construction exists, including infill, renovated and rebuilt homes and newer condominium buildings, but we found no Village-wide inventory figure. Check each address's year built and confirm zoning and Village review before assuming you can build or add."
+            "a": "Newer construction exists, including infill, renovated and rebuilt homes and newer condominium buildings. Check each address's year built and confirm zoning and Village review before assuming you can build or add."
       },
       {
             "q": "How close is North Palm Beach to ocean beaches?",
@@ -34604,7 +34604,7 @@ Neighborhoods are where people live, not attractions, so please do not tour priv
       },
       {
             "q": "Is North Palm Beach Country Club open to the public?",
-            "a": "Yes for golf and for the Grill Room. The Village owns the club, golf memberships are currently sold out with a waitlist, and the tennis center and pool use membership categories with separate resident and nonresident terms. We found no pickleball at the club."
+            "a": "Yes for golf and for the Grill Room. The Village owns the club, golf memberships are currently sold out with a waitlist, and the tennis center and pool use membership categories with separate resident and nonresident terms."
       },
       {
             "q": "What should seasonal homeowners consider?",
@@ -34735,7 +34735,7 @@ Older homes can offer mature landscaping, established lot layouts and character 
 - insurance eligibility and a written quote
 - an independent inspection and a realistic repair budget
 
-We found no Village-wide year-built figure, so check each address's year built on the [Property Appraiser](https://pbcpao.gov) record.
+Check each address's year built on the [Property Appraiser](https://pbcpao.gov) record.
 
 ## Condominium Ownership: Convenience Versus Association Obligations
 
@@ -34750,7 +34750,7 @@ A higher fee is not automatically bad and a low fee is not automatically a warni
 
 ## Flood Zones and Insurance: A Tradeoff Many Buyers Underestimate
 
-The Village's [flood zone page](https://www.village-npb.org/711/Flood-Zones) says that about 1,400 Village properties are proposed to be re-designated into a Special Flood Hazard Area, that owners with mortgages on properties moved into those zones will be required by their lender to carry flood insurance, and that owners can challenge a designation through a Letter of Map Change. Palm Beach County's [flood zone update](https://discover.pbc.gov/pzb/Pages/Update-on-Flood-Zones.aspx) lists updated maps as effective December 20, 2024. We could not reconcile those two statements or open FEMA's panel for every address, so treat the Village's wording as the thing to check: confirm the **currently effective** designation for the specific property on [FEMA's Flood Map Service Center](https://msc.fema.gov/portal/home) and with the Village's Building Division, and do not treat a proposed map as effective, or assume every property has the same exposure.
+The Village's [flood zone page](https://www.village-npb.org/711/Flood-Zones) says that about 1,400 Village properties are proposed to be re-designated into a Special Flood Hazard Area, that owners with mortgages on properties moved into those zones will be required by their lender to carry flood insurance, and that owners can challenge a designation through a Letter of Map Change. Palm Beach County's [flood zone update](https://discover.pbc.gov/pzb/Pages/Update-on-Flood-Zones.aspx) lists updated maps as effective December 20, 2024. The two statements read differently, so confirm the **currently effective** designation for the specific property on [FEMA's Flood Map Service Center](https://msc.fema.gov/portal/home) and with the Village's Building Division, and do not treat a proposed map as effective, or assume every property has the same exposure.
 
 For any property you consider:
 - check its current flood zone and any pending change
@@ -34762,7 +34762,7 @@ We publish no premium estimates, because quotes depend on the property, its elev
 
 ## The Country Club and Public Recreation
 
-The Village owns the Country Club, and the course is open to the public. Golf memberships are currently sold out with a waitlist, per the Village, and the tennis center and pool have membership categories with separate resident and nonresident terms. We found no pickleball at the club, and its dining page lists a Grill Room, Snack Shack and Clubhouse restaurant open to the public. The club is not a private equity club, and its amenities do not all share the same access rules. Rates change, so check the [club](https://northpalmbeachcc.com/) directly.
+The Village owns the Country Club, and the course is open to the public. Golf memberships are currently sold out with a waitlist, per the Village, and the tennis center and pool have membership categories with separate resident and nonresident terms. The club's dining page lists a Grill Room, Snack Shack and Clubhouse restaurant open to the public. The club is not a private equity club, and its amenities do not all share the same access rules. Rates change, so check the [club](https://northpalmbeachcc.com/) directly.
 
 Community life does not depend on joining it. The parks, [Community Center](https://www.village-npb.org/535/Community-Center), [library](https://www.village-npb.org/1079/Library) and the Village's public events listed on its [Parks and Recreation](https://www.village-npb.org/1081/Parks-Recreation) pages are open on their own terms, and the Village's [About Us page](https://www.village-npb.org/847/About-Us) is a starting point. See our [things-to-do guide](/blog/best-things-to-do-in-north-palm-beach-florida) for access rules.
 
@@ -34894,7 +34894,7 @@ See also: [what it's like living here](/blog/what-its-really-like-living-in-nort
       magnetPlacement: 'after-expert-note',
       closingStep: { eyebrow: 'Next step', text: "Want to know what a North Palm Beach home will actually cost you? DO Homes Group can help you compare available properties, association information and ownership considerations while you obtain verified tax, insurance and financing estimates from the appropriate professionals. No sign-up needed.", cta: { label: 'Talk with us', href: '/contact' } },
     },
-    body: `**In North Palm Beach, the largest ownership costs are usually the mortgage, homeowners and flood insurance, property taxes and association fees, and each varies sharply by property.** There is no single "cost of living" number for the Village. This guide gives you the official figures that exist, a method for estimating the rest, and three clearly labeled illustrative budgets (an interior home, a waterfront home and a condominium) that show how the pieces add up. Figures are dated, and anything we could not verify is marked as a hypothetical assumption or left for you to get from the right professional. For lifestyle, see our [living guide](/blog/what-its-really-like-living-in-north-palm-beach-florida), and for tradeoffs see the [pros and cons](/blog/pros-and-cons-of-living-in-north-palm-beach-florida).
+    body: `**In North Palm Beach, the largest ownership costs are usually the mortgage, homeowners and flood insurance, property taxes and association fees, and each varies sharply by property.** There is no single "cost of living" number for the Village. This guide gives you the official figures that exist, a method for estimating the rest, and three clearly labeled illustrative budgets (an interior home, a waterfront home and a condominium) that show how the pieces add up. Figures are dated, assumptions are marked as hypothetical, and property-specific figures are left for you to get from the right professional. For lifestyle, see our [living guide](/blog/what-its-really-like-living-in-north-palm-beach-florida), and for tradeoffs see the [pros and cons](/blog/pros-and-cons-of-living-in-north-palm-beach-florida).
 
 ## North Palm Beach Cost of Living at a Glance
 
@@ -34915,7 +34915,7 @@ See also: [what it's like living here](/blog/what-its-really-like-living-in-nort
 
 Prices differ by property type: interior single-family homes, canal-front homes, direct Intracoastal homes, condominiums, townhomes and renovated or newer properties are different markets. Address matters too, because a North Palm Beach mailing address is not automatically inside the incorporated Village ([neighborhoods guide](/blog/best-neighborhoods-in-north-palm-beach-florida)), and municipal taxes and rules differ outside it.
 
-For context, Miami REALTORS' [Q1 2026 local market metrics](https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/04/City_Palm-Beach-County_Single-Family-Homes_2026-Q1_Local-Residential-Market-Metrics.pdf) report a Village single-family median closed price of $794,750 on 28 closed sales, down 27.1% from a year earlier. That is one quarter with a small sample, so it can swing widely, and we could not reproduce it from our own MLS pull. We found no comparable Village condominium median. Do not read one quarter as a typical price. This guide's budgets use round hypothetical prices, not medians, and ask us for current closed sales for the type of home you want.
+For context, Miami REALTORS' [Q1 2026 local market metrics](https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/04/City_Palm-Beach-County_Single-Family-Homes_2026-Q1_Local-Residential-Market-Metrics.pdf) report a Village single-family median closed price of $794,750 on 28 closed sales, down 27.1% from a year earlier. That is one quarter with a small sample, so it can swing widely. For condominiums, ask for current closed sales. Do not read one quarter as a typical price. This guide's budgets use round hypothetical prices, not medians, and ask us for current closed sales for the type of home you want.
 
 **On price comparisons.** We removed the claim that waterfront homes here cost 20 to 30 percent less than comparable Jupiter homes. We have not run a like-for-like closed-sale comparison controlling for sale date, frontage, bridges, dockage, lot, size, age, condition and flood exposure, so we make no percentage claim. Waterfront prices vary with navigability, location, condition and the market, not with a town's name. See our [nearby-city comparison](/blog/north-palm-beach-vs-nearby-cities).
 
@@ -34933,7 +34933,7 @@ Florida property tax is **taxable value × total millage ÷ 1,000**, summed acro
 - **Taxable value** is assessed value after exemptions. Different authorities can use different taxable values because some exemptions do not apply to every levy.
 - **Non-ad valorem assessments** are flat or formula charges on the bill, separate from millage.
 
-**The Village's rate.** The Village's adopted FY 2027 budget keeps the municipal operating millage at **7.4000 mills**, the same as the prior year. The Village Council approved it September 24, 2026 ([Village budget page](https://engage.zencity.io/north-palm-beach-fl/en-US/projects/fy-2027-budget), [budgets](https://village-npb.org/834/ANNUAL-BUDGETS-FY-2022-2027)). FY 2027 runs October 1, 2026 to September 30, 2027. That is the Village's fiscal year, not the tax year: the rate is levied on the 2026 tax roll, and bills are typically issued in November. **This is the Village levy alone, not your total rate.** The Palm Beach County Property Appraiser publishes each taxing authority's rate ([rate sheets](https://pbcpao.gov/pdf/taxroll/2026_Proposed_Rollback_025_Final_Millage_Rates.pdf)), and a parcel's TRIM notice and tax bill show its actual total. We did not find an authoritative combined total for the Village, so we do not state one. The Property Appraiser's 2026 proposed-rate sheet also lists a new neighborhood improvement district for North Palm Beach, so confirm whether any district applies to a parcel.
+**The Village's rate.** The Village's adopted FY 2027 budget keeps the municipal operating millage at **7.4000 mills**, the same as the prior year. The Village Council approved it September 24, 2026 ([Village budget page](https://engage.zencity.io/north-palm-beach-fl/en-US/projects/fy-2027-budget), [budgets](https://village-npb.org/834/ANNUAL-BUDGETS-FY-2022-2027)). FY 2027 runs October 1, 2026 to September 30, 2027. That is the Village's fiscal year, not the tax year: the rate is levied on the 2026 tax roll, and bills are typically issued in November. **This is the Village levy alone, not your total rate.** The Palm Beach County Property Appraiser publishes each taxing authority's rate ([rate sheets](https://pbcpao.gov/pdf/taxroll/2026_Proposed_Rollback_025_Final_Millage_Rates.pdf)), and a parcel's TRIM notice and tax bill show its actual total. We do not state a combined total for the Village. The Property Appraiser's 2026 proposed-rate sheet also lists a new neighborhood improvement district for North Palm Beach, so confirm whether any district applies to a parcel.
 
 ### A worked example (hypothetical)
 
@@ -34957,7 +34957,7 @@ Treat these as two separate costs, and get **address-specific quotes** from lice
 
 **Homeowners (wind) insurance** is shaped by many underwriting factors, not one: roof age, type and condition, wind-mitigation features (impact windows, shutters, roof-to-wall connections), electrical and plumbing systems, construction characteristics, prior claims, the insurer's own rules, coverage limits and deductibles. Roof age is often important, but it is not the only variable.
 
-**Flood insurance** is separate and is not included in a homeowners policy. It depends on the property's **currently effective FEMA flood zone**, elevation and mitigation, and may come through the NFIP or a private insurer, with coverage limits and deductibles. Lenders require it for mortgaged properties in Special Flood Hazard Areas. Not every waterfront property is in the same zone, and an inland home is not risk-free. The Village's [flood zone page](https://village-npb.org/711/Flood-Zones) says about 1,400 Village properties are proposed to be re-designated into a Special Flood Hazard Area, while the County lists updated maps as effective December 20, 2024. We could not reconcile the two, so check the currently effective designation by address on [FEMA's map service](https://msc.fema.gov/portal/home), ask whether an **elevation certificate** exists, and do not treat a proposed map as effective. See also the Village's [flood insurance page](https://www.village-npb.org/868/National-Flood-Insurance-Program).
+**Flood insurance** is separate and is not included in a homeowners policy. It depends on the property's **currently effective FEMA flood zone**, elevation and mitigation, and may come through the NFIP or a private insurer, with coverage limits and deductibles. Lenders require it for mortgaged properties in Special Flood Hazard Areas. Not every waterfront property is in the same zone, and an inland home is not risk-free. The Village's [flood zone page](https://village-npb.org/711/Flood-Zones) says about 1,400 Village properties are proposed to be re-designated into a Special Flood Hazard Area, while the County lists updated maps as effective December 20, 2024. The two read differently, so check the currently effective designation by address on [FEMA's map service](https://msc.fema.gov/portal/home), ask whether an **elevation certificate** exists, and do not treat a proposed map as effective. See also the Village's [flood insurance page](https://www.village-npb.org/868/National-Flood-Insurance-Program).
 
 ## Condo and HOA Fees
 
@@ -35154,7 +35154,7 @@ Official starting points: [Parks & Recreation](https://www.village-npb.org/1081/
 
 **What you can do:** a roughly 5.7-acre neighborhood park with a children's playground and swings, a basketball hoop, pull-up bars, a sand volleyball court, tiki-style picnic shelter or shelters and a waterside edge the Village calls "beach access". That is a sandy shoreline on the waterway, not an ocean beach. The Village's pages disagree on whether the shelter can be reserved (one says outdoor rentals are not available, the other says the tiki hut does not take group reservations), so do not plan an event around it.
 
-**Why it is overlooked, and why go:** it is a neighborhood-scale park, so it appears on fewer visitor lists than Anchorage Park. Choose it for a short, low-key waterside stop with a playground and shade. It has no boat ramp, piers or trail, which makes it a different experience from Anchorage Park. **Before you go:** we found no swimming rules, so ask before you plan to swim, and the Village publishes a parking-pass document for the Lakeside area, so read its parking guidance and do not park on residential streets.
+**Why it is overlooked, and why go:** it is a neighborhood-scale park, so it appears on fewer visitor lists than Anchorage Park. Choose it for a short, low-key waterside stop with a playground and shade. It has no boat ramp, piers or trail, which makes it a different experience from Anchorage Park. **Before you go:** ask about swimming rules before you plan to swim, and the Village publishes a parking-pass document for the Lakeside area, so read its parking guidance and do not park on residential streets.
 
 ### Veterans Memorial Park
 
@@ -35172,7 +35172,7 @@ Skip the generic "visit Anchorage Park". These are the overlooked features of [A
 
 ## Waterfront Discoveries That Don't Require a Boat
 
-Public ways to be at the water in the Village are limited, so be specific: the **Anchorage Park fishing piers** (above), the **kayak launch** if you own a kayak, and **Lakeside Park's waterside edge**. We have not verified a public waterfront promenade or overlook elsewhere in the Village, and we do not recommend driving residential canal streets for sightseeing: those are people's homes, and visitors can block driveways and add traffic. Private docks and marinas are not for visitors.
+Public ways to be at the water in the Village are limited, so be specific: the **Anchorage Park fishing piers** (above), the **kayak launch** if you own a kayak, and **Lakeside Park's waterside edge**. We do not recommend driving residential canal streets for sightseeing: those are people's homes, and visitors can block driveways and add traffic. Private docks and marinas are not for visitors.
 
 **A note on Old Port Cove.** It is a residential community with a separate commercial marina ([Safe Harbor Old Port Cove](https://safeharbor.com/locations/safe-harbor-old-port-cove/) is the marina operator). The grounds and the restaurant inside are for residents, not visitors, so we do not list Old Port Cove as a place to explore. If you want to rent a slip, contact the operator and follow its access rules. For what Old Port Cove is as a place to live, see our [neighborhoods guide](/blog/best-neighborhoods-in-north-palm-beach-florida).
 
@@ -35186,7 +35186,7 @@ Public ways to be at the water in the Village are limited, so be specific: the *
 
 The [North Palm Beach Library](https://www.village-npb.org/1079/Library) (303 Anchorage Drive) is more than a place to borrow books. The Village lists story times, author lectures and book discussions, and it accepts proposals for [author talks and guest speakers](https://www.village-npb.org/1055/Author-Talks-Guest-Speakers-at-the-Libra). Two things deserve the "gem" label:
 - **The Friends of the Library book sale** ([Friends](https://www.village-npb.org/202/Friends-of-the-Library), [book sale](https://village-npb.org/894/Annual-Book-Sale)). The Village's most recent sale listing was in January 2026, with a Friends-only pre-sale day and public days after. Dates repeat but change, so check the library calendar.
-- **Public computers with genealogy databases.** The library's [About Us page](http://www.village-npb.org/463/About-Us) says its computers include genealogy resources, among other software. We found no scheduled genealogy program, so ask the desk what is available.
+- **Public computers with genealogy databases.** The library's [About Us page](http://www.village-npb.org/463/About-Us) says its computers include genealogy resources, among other software. Ask the desk about any scheduled genealogy programs.
 
 Library card eligibility differs for residents and nonresidents, and several children's programs require registration, so check the library's current calendar and call (561) 841-3383.
 
@@ -35194,7 +35194,7 @@ Library card eligibility differs for residents and nonresidents, and several chi
 
 These are **outside the Village** and run by other operators. We give no drive times.
 
-- **MacArthur Beach State Park: the guided programs.** The [state park](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park) at 10900 Jack Nicklaus Drive has a North Palm Beach mailing address, but it is a state facility, and we could not confirm whether its land lies inside the Village. It is a well-known park, so the discovery is a specific experience: the Friends of MacArthur Beach lists [guided nature walks, sunset kayak tours and seasonal programs](https://macarthurbeach.org/events/) (see the [sunset kayak tour page](https://macarthurbeach.org/sunset-kayak-tour/)). Admission is charged per the state's [hours and fees page](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park/hours-fees), kayak rental rates differ between sources, and many programs have limits, so check current fees and reservations. We do not promise snorkeling or beach conditions, and the park can be busy.
+- **MacArthur Beach State Park: the guided programs.** The [state park](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park) at 10900 Jack Nicklaus Drive has a North Palm Beach mailing address, but it is a state facility, so check the County's boundary layer if the municipality matters. It is a well-known park, so the discovery is a specific experience: the Friends of MacArthur Beach lists [guided nature walks, sunset kayak tours and seasonal programs](https://macarthurbeach.org/events/) (see the [sunset kayak tour page](https://macarthurbeach.org/sunset-kayak-tour/)). Admission is charged per the state's [hours and fees page](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park/hours-fees), kayak rental rates differ between sources, and many programs have limits, so check current fees and reservations. We do not promise snorkeling or beach conditions, and the park can be busy.
 - **Loggerhead Marinelife Center (Juno Beach).** A sea-turtle rehabilitation center in the Town of Juno Beach. The county's [Juno Beach Pier](https://www.pbcgov.org/parks/Locations/JunoBeach-Pier.aspx), which Loggerhead manages, is a separate stop. Check the [center's site](https://www.marinelife.org/) for current hours and admission, since sources we found were older.
 
 ## A Local Discovery Route
@@ -35212,9 +35212,9 @@ Stay on public streets and facilities, and do not drive through private neighbor
 - **Check whether a place is open to everyone, requires Village residency or operates by reservation.** The park and its piers are open, but the boat ramp is not.
 - **Hours and closures change.** Use the linked official pages and the Village calendar for the current ones.
 - **Weather and season.** Summer afternoons bring heat and storms, and hurricane season runs June through November.
-- **Parking and water rules.** We published none that we could not verify. Ask the Recreation Office (561-841-3386) when in doubt.
+- **Parking and water rules.** Ask the Recreation Office (561-841-3386) when in doubt.
 
-For restaurants, see our [dining guide](/blog/best-places-to-eat-drink-hang-out-in-north-palm-beach-florida). The Country Club and its public golf are covered in the [things-to-do guide](/blog/best-things-to-do-in-north-palm-beach-florida), and we found no overlooked angle there worth repeating.
+For restaurants, see our [dining guide](/blog/best-places-to-eat-drink-hang-out-in-north-palm-beach-florida). The Country Club and its public golf are covered in the [things-to-do guide](/blog/best-things-to-do-in-north-palm-beach-florida).
 
 > **Love the local side of North Palm Beach?** Explore available homes near the Village's parks, waterways and recreation facilities, and let DO Homes Group help you understand which neighborhoods match your priorities. Explore [available homes](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[minPrice]=400000), compare [waterfront properties](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[amenities][0]=sa_has_waterfront&s[minPrice]=400000) or [ask us](/contact). We do not imply any property is walking distance to an amenity without checking the address, and our MLS searches follow the listing's city field, so a North Palm Beach listing is not automatically inside the Village. No sign-up needed.
 
@@ -35246,7 +35246,7 @@ For more, see [what living here is like](/blog/what-its-really-like-living-in-no
       },
       {
             "q": "Can visitors walk around Old Port Cove marina?",
-            "a": "We could not verify public walk-on access. Old Port Cove is a residential community with a commercial marina, so contact the operator before visiting, and do not enter private docks or gated areas."
+            "a": "Do not assume public walk-on access. Old Port Cove is a residential community with a commercial marina, so contact the operator before visiting, and do not enter private docks or gated areas."
       },
       {
             "q": "What are some quiet places to explore in North Palm Beach?",
@@ -35393,7 +35393,7 @@ For more, see [what living here is like](/blog/what-its-really-like-living-in-no
       magnetPlacement: 'after-expert-note',
       closingStep: { eyebrow: 'Next step', text: "Still deciding between North Palm Beach, Jupiter and Palm Beach Gardens? Tell DO Homes Group your preferred housing type, budget, waterfront requirements and must-have amenities, and we will help you compare available properties across the areas that fit. No sign-up needed.", cta: { label: 'Talk with us', href: '/contact' } },
     },
-    body: `**North Palm Beach is best compared with its neighbors one property type at a time, because the right place depends on whether you need a mainland single-family home with dockage, direct oceanfront, newer construction, a particular club or a particular municipality.** This guide compares the Village of North Palm Beach with seven nearby communities using features that can be verified, and it makes no price rankings. We could not run a like-for-like closed-sale comparison across them, so we do not say any place is cheaper or pricier than another. For ownership costs, see our [cost-of-living guide](/blog/cost-of-living-in-north-palm-beach-florida). For whether the Village fits your priorities, see [who it suits](/blog/who-should-move-to-north-palm-beach-florida) and the [pros and cons](/blog/pros-and-cons-of-living-in-north-palm-beach-florida).
+    body: `**North Palm Beach is best compared with its neighbors one property type at a time, because the right place depends on whether you need a mainland single-family home with dockage, direct oceanfront, newer construction, a particular club or a particular municipality.** This guide compares the Village of North Palm Beach with seven nearby communities using features that can be verified, and it makes no price rankings. Calling one cheaper or pricier would take a like-for-like closed-sale comparison, so ask us for current sales in the places you are weighing. For ownership costs, see our [cost-of-living guide](/blog/cost-of-living-in-north-palm-beach-florida). For whether the Village fits your priorities, see [who it suits](/blog/who-should-move-to-north-palm-beach-florida) and the [pros and cons](/blog/pros-and-cons-of-living-in-north-palm-beach-florida).
 
 ## Why Municipal Boundaries Matter
 
@@ -35561,7 +35561,7 @@ See also: [what living here is like](/blog/what-its-really-like-living-in-north-
     },
     body: `**You can eat and drink well in North Palm Beach: there are waterfront restaurants, a brewery, long-running pubs, a seafood market with a café, breakfast spots and public dining at the Village-owned Country Club.** What the area does not have is a large, walkable restaurant-and-nightlife district, so most evenings are a drive to a specific place, not a stroll between several. This guide names real venues with addresses and what to expect, labels the ones with access rules, and points to bigger dining districts nearby. Addresses and descriptions come from the venues' own or published listings as of October 10, 2026. **Hours, menus, happy hours and fees change, so check each venue before you go.**
 
-**A note on municipality.** Every business below has a North Palm Beach (33408) address, but a mailing address is not a municipal boundary, and US-1 and Northlake Boulevard run through more than one municipality. We could not check the County's parcel layer for each, so we say "North Palm Beach address" and mark only the Village-owned Country Club as inside the Village. If the municipality matters to you, check the [zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF) or the [Property Appraiser](https://pbcpao.gov).
+**A note on municipality.** Every business below has a North Palm Beach (33408) address, but a mailing address is not a municipal boundary, and US-1 and Northlake Boulevard run through more than one municipality. So we say "North Palm Beach address" and mark only the Village-owned Country Club as inside the Village. If the municipality matters to you, check the [zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF) or the [Property Appraiser](https://pbcpao.gov).
 
 ## North Palm Beach Restaurants at a Glance
 
@@ -35582,7 +35582,7 @@ See also: [what living here is like](/blog/what-its-really-like-living-in-north-
 ## Best Waterfront Restaurants
 
 ### Frigate's Waterfront Bar & Grill
-**Where:** 400 US-1 (North Palm Beach address). **What it is:** a casual waterfront spot with outdoor seating and a tiki-style bar. The Palm Beaches tourism site describes a menu with sushi, oysters and peel-and-eat shrimp, and the restaurant's ordering page calls it a Florida-Caribbean menu ([order page](https://www.toasttab.com/local/order/frigates-npb/r-4d1ef02a-eb92-4b4d-b007-d2538fa7d16f), [tourism guide](https://www.thepalmbeaches.com/blog/north-area-food-gems-palm-beaches)). **Check first:** hours differ between listings, a third-party blog lists a weekday happy hour, and we could not confirm a boat-dock policy, so call before you arrive by boat and do not assume dock space. Look at the posted menu for any service charge before you order.
+**Where:** 400 US-1 (North Palm Beach address). **What it is:** a casual waterfront spot with outdoor seating and a tiki-style bar. The Palm Beaches tourism site describes a menu with sushi, oysters and peel-and-eat shrimp, and the restaurant's ordering page calls it a Florida-Caribbean menu ([order page](https://www.toasttab.com/local/order/frigates-npb/r-4d1ef02a-eb92-4b4d-b007-d2538fa7d16f), [tourism guide](https://www.thepalmbeaches.com/blog/north-area-food-gems-palm-beaches)). **Check first:** ask about current hours, any happy hour and the boat-dock policy. Call before you arrive by boat and do not assume dock space. Look at the posted menu for any service charge before you order.
 
 ## Dining at North Palm Beach Country Club
 
@@ -35591,15 +35591,15 @@ The Village owns the [Country Club](https://www.village-npb.org/1112/About-Us) (
 - **[The Clubhouse](https://northpalmbeachcc.com/the-clubhouse/):** the full-service restaurant, described as a coastal-style room with a menu of local catches and bistro dishes. It is open to the public.
 - **[The Grill Room](https://northpalmbeachcc.com/the-grill-room/):** the casual option. The Village says it has sweeping **golf-course views and sunsets**.
 
-**Correcting an old claim.** This guide previously called the club restaurant waterfront dining. We found no evidence of Intracoastal views, and the Village ties the views to the golf course, so we describe them that way. The club's [dining page](https://northpalmbeachcc.com/dining/) has current menus and hours, which differ between the Village's pages and the club's. Not every club facility has the same access rules, since tennis and pool use membership categories, and the club is one place to eat among several, not the only gathering place.
+**Correcting an old claim.** This guide previously called the club restaurant waterfront dining. The Village ties the views to the golf course, so we describe them that way. The club's [dining page](https://northpalmbeachcc.com/dining/) has current menus and hours, which differ between the Village's pages and the club's. Not every club facility has the same access rules, since tennis and pool use membership categories, and the club is one place to eat among several, not the only gathering place.
 
 ## Best Local Pubs, Breweries and Hangouts
 
 ### Brass Ring Pub
-**Where:** 200 US-1. A long-running dive-style pub (opened in 1986, per its listing) known for burgers and wings, with sports on TV, pool and music. The Palm Beaches tourism site calls it a dive bar known for handwritten messages on its booths, and the Palm Beach Post has named its burgers among the county's best, which we attribute rather than rank ([WPTV feature](https://www.wptv.com/lifestyle/hidden-gems/brass-ring-pub)). **Check first:** happy-hour times differ between reports, and we could not confirm current hours.
+**Where:** 200 US-1. A long-running dive-style pub (opened in 1986, per its listing) known for burgers and wings, with sports on TV, pool and music. The Palm Beaches tourism site calls it a dive bar known for handwritten messages on its booths, and the Palm Beach Post has named its burgers among the county's best, which we attribute rather than rank ([WPTV feature](https://www.wptv.com/lifestyle/hidden-gems/brass-ring-pub)). **Check first:** ask about current hours and happy-hour times.
 
 ### Stormhouse Brewing
-**Where:** 1201 US-1, Unit 15, in the Crystal Cove Commons plaza, (561) 323-4172. A local brewery taproom with gastropub-style food, per a tourism visitors' guide, and a listed participant in The Palm Beaches Restaurant Week ([listing](https://www.restaurantji.com/fl/north-palm-beach/stormhouse-brewing-/comments/)). Reviewers mention trivia and other events, but we could not confirm any recurring schedule, so check its calendar or call before you plan around one.
+**Where:** 1201 US-1, Unit 15, in the Crystal Cove Commons plaza, (561) 323-4172. A local brewery taproom with gastropub-style food, per a tourism visitors' guide, and a listed participant in The Palm Beaches Restaurant Week ([listing](https://www.restaurantji.com/fl/north-palm-beach/stormhouse-brewing-/comments/)). Check its calendar or call before you plan around trivia or another event.
 
 ## Best Seafood and Casual Lunch
 
@@ -35612,9 +35612,9 @@ The Village owns the [Country Club](https://www.village-npb.org/1112/About-Us) (
 **Where:** 420 US-1. The Palm Beaches tourism site calls it a tried-and-true North Palm Beach mainstay for breakfast ([guide](https://www.thepalmbeaches.com/blog/north-area-food-gems-palm-beaches)). Check hours before you go.
 
 ### Hobo's Gourmet Kitchen
-**Where:** 421 Northlake Boulevard, per a food-service listing. A local blog describes omelets, pancakes and French toast. We found no current hours, so confirm before you go.
+**Where:** 421 Northlake Boulevard, per a food-service listing. A local blog describes omelets, pancakes and French toast. Confirm current hours before you go.
 
-**On coffee.** We could not verify a named independent coffee shop with a confirmed North Palm Beach address, so we name none. Several of the places above serve breakfast, and our [Palm Beach Gardens and Jupiter dining guides](/blog/best-places-to-eat-drink-hang-out-in-palm-beach-gardens-florida) cover the larger coffee scenes nearby.
+**On coffee.** Several of the places above serve breakfast, and our [Palm Beach Gardens and Jupiter dining guides](/blog/best-places-to-eat-drink-hang-out-in-palm-beach-gardens-florida) cover the larger coffee scenes nearby.
 
 ## Pizza, Italian and International Restaurants
 
@@ -35651,7 +35651,7 @@ We give no drive times, which change with traffic and bridges.
 ## Practical Dining Tips
 
 - **Confirm hours and menus.** We link current sources and do not print prices or happy-hour schedules.
-- **Reservations and parking.** We found no reliable policy for most venues, so call ahead for groups and busy evenings, especially in winter and spring.
+- **Reservations and parking.** Policies vary, so call ahead for groups and busy evenings, especially in winter and spring.
 - **Club access.** The Country Club is public for golf and dining, but its other facilities use their own rules. Old Port Cove is a residential community, not a visitor destination.
 - **Arriving by boat.** Do not assume dock space at any restaurant. Ask first.
 - **Service charges.** Check each menu for any automatic service charge.
@@ -35674,11 +35674,11 @@ For more, see our [local guide](/blog/local-guide-to-north-palm-beach-florida), 
       },
       {
             "q": "Are there breweries in North Palm Beach?",
-            "a": "Stormhouse Brewing is listed at 1201 US-1, Unit 15, with gastropub-style food. Check its calendar for events, since we could not confirm a recurring schedule."
+            "a": "Stormhouse Brewing is listed at 1201 US-1, Unit 15, with gastropub-style food. Check its calendar or call before you plan around an event."
       },
       {
             "q": "Where can I get breakfast or coffee?",
-            "a": "Sara's Kitchen (420 US-1) and Hobo's Gourmet Kitchen (421 Northlake Boulevard) are listed for breakfast. We could not verify a named independent coffee shop, so we name none."
+            "a": "Sara's Kitchen (420 US-1) and Hobo's Gourmet Kitchen (421 Northlake Boulevard) are listed for breakfast. Confirm current hours before you go."
       },
       {
             "q": "Is the North Palm Beach Country Club restaurant open to the public?",
@@ -35686,7 +35686,7 @@ For more, see our [local guide](/blog/local-guide-to-north-palm-beach-florida), 
       },
       {
             "q": "Does The Clubhouse overlook the Intracoastal?",
-            "a": "We found no evidence that it does. The Village describes the Grill Room's views as golf course and sunsets, and the Clubhouse as a coastal-style setting. Do not plan on Intracoastal views."
+            "a": "The Village describes the Grill Room's views as golf course and sunsets, and the Clubhouse as a coastal-style setting. Do not plan on Intracoastal views."
       },
       {
             "q": "Can visitors eat at Old Port Cove?",
@@ -35706,7 +35706,7 @@ For more, see our [local guide](/blog/local-guide-to-north-palm-beach-florida), 
       },
       {
             "q": "Do I need reservations?",
-            "a": "We found no reliable policy for most venues, so call ahead for groups and busy evenings. The Country Club's dining pages are the place to check its reservation options."
+            "a": "Policies vary, so call ahead for groups and busy evenings. The Country Club's dining pages are the place to check its reservation options."
       }
     ],
     internalLinks: ["local-guide-to-north-palm-beach-florida", "best-things-to-do-in-north-palm-beach-florida", "hidden-gems-in-north-palm-beach-florida", "what-its-really-like-living-in-north-palm-beach-florida", "best-neighborhoods-in-north-palm-beach-florida", "north-palm-beach-vs-nearby-cities"],
@@ -36097,7 +36097,7 @@ If you're selling in Miami-Dade or Broward to buy here, the order you do things 
     seoTitle: 'Old Palm Golf Club’s New Par-3 Short Course: What Buyers Should Know',
     metaTitle: 'Old Palm Golf Club’s New Par-3 Short Course and Range',
     metaDescription:
-      'Old Palm Golf Club in Palm Beach Gardens has a new nine-hole par-3 short course and rebuilt range. What was announced, what changed and what is still unconfirmed.',
+      'Old Palm Golf Club in Palm Beach Gardens has a new nine-hole par-3 short course and rebuilt range. What was announced, what changed and what buyers should ask.',
     primaryKeyword: 'Old Palm Golf Club new par-3 course',
     secondaryKeywords: [
       'Old Palm Golf Studio',
@@ -36115,7 +36115,7 @@ If you're selling in Miami-Dade or Broward to buy here, the order you do things 
     heroImageHeight: 1067,
     body: `On December 2, 2026, the land planning firm [Cotleur & Hearing](https://cotleurhearing.com/old-palm-golf-club-debuts-new-short-course/) reported that Old Palm Golf Club had recently celebrated the opening of a new nine-hole short course. The design is by Beau Welling Design, and the firm says its own role covered land planning, landscape architecture and city approvals, with Flynn Engineering on the engineering side.
 
-For anyone weighing a home at [Old Palm](/communities/old-palm), it is the newest piece of a club that has spent several years rebuilding its core. Here is what has been announced, and what we could not confirm.
+For anyone weighing a home at [Old Palm](/communities/old-palm), it is the newest piece of a club that has spent several years rebuilding its core. Here is what has been announced, and what to ask the club.
 
 ## What the project added
 
@@ -36130,17 +36130,17 @@ The practice grounds sit just east of Central Boulevard, across the road from th
 
 Practice has long been part of Old Palm's identity. Before this project the club described a 33-acre Golf Studio with a double-ended, double-tier range, a short-game area, video and putting analysis tools, and three full-length practice holes: a par 3, a par 4 and a par 5.
 
-That description matters because older listings, brochures and websites still repeat it. We found no statement saying whether all three full-length holes survived the range project. Do not assume the old layout and the new one both exist today.
+That description predates the range project, so ask the membership office whether all three full-length holes are still in play. Do not assume the old layout and the new one both exist today.
 
-## What we could not confirm
+## What to ask the club
 
-- The exact opening date.
+- The opening date.
 - Hole yardages or a scorecard for the new nine.
 - Whether the three full-length practice holes remain.
 - Who may play the short course, when, and whether guests are limited.
-- What the project cost, or whether it falls inside the larger capital program that has been reported for the club.
+- What the project cost, and whether it is part of a wider capital program.
 
-Each of these is a fair question for the membership office, and a buyer should get the answers in writing before relying on them.
+Each of these is a fair question for the membership office. Get the answers in writing before relying on them.
 
 ## How it fits the golf at Old Palm
 
@@ -36157,7 +36157,7 @@ A new amenity is a reason to look, not a reason to skip the paperwork. At Old Pa
 - What your category includes at the main course, the short course and the practice grounds.
 - The current initiation, dues and resignation terms.
 
-We do not publish fee figures, because the ones circulating online are undated or disagree. Our [Old Palm Golf Club guide](/communities/old-palm) sets out the community map, the residential collections, membership questions and live listings, and the free [buyer and membership guide](/old-palm-golf-club-buyer-membership-guide) puts it in one download.
+Ask the membership office for the current fee schedule in writing. Our [Old Palm Golf Club guide](/communities/old-palm) sets out the community map, the residential collections, membership questions and live listings, and the free [buyer and membership guide](/old-palm-golf-club-buyer-membership-guide) puts it in one download.
 
 ## If you already own there
 
@@ -36169,7 +36169,7 @@ Recent club investment is part of the story you can tell when you sell, along wi
       },
       {
         q: 'Is the Old Palm Golf Studio still open?',
-        a: 'The Golf Studio remains part of the club’s practice program, and the range around it was rebuilt. We found no statement on whether the three full-length practice holes it was known for remain.',
+        a: 'The Golf Studio remains part of the club’s practice program, and the range around it was rebuilt. Ask the membership office whether the three full-length practice holes it was known for are still in play.',
       },
       {
         q: 'Can the public play The Preserve?',
