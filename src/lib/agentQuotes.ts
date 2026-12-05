@@ -95,8 +95,8 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'ibis': {
-    christineQuote: "Ibis works beautifully for buyers who want three championship golf courses and a genuine country club lifestyle in West Palm Beach at a range of price points. I know every sub-community inside Ibis and where the value sits right now.",
-    johnQuote: "Ibis is one of the most complete private club communities in West Palm Beach — three Nicklaus-family courses, a world-class clubhouse, and home options from cottages to custom estates. Great for golf buyers at multiple budget levels.",
+    christineQuote: "Ibis works for buyers who want three golf courses and a full country club in West Palm Beach across a wide range of prices. The 33 neighborhoods are not alike, so we start with how you will use the club and narrow from there.",
+    johnQuote: "Ibis is one of the most complete private club communities in West Palm Beach: three Nicklaus-family courses and homes from condominiums to large-lot estates. Ask about the membership and the capital plan before you fall for a house.",
   },
 
   'admirals-cove': {

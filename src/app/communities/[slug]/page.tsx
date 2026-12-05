@@ -35,6 +35,8 @@ import OldPalmLanding from '@/components/OldPalmLanding'
 import { OLDPALM_SLUG } from '@/lib/oldPalmScope'
 import { PHOTOS as OLDPALM_PHOTOS } from '@/lib/oldPalm'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
+import IbisLanding from '@/components/IbisLanding'
+import { IBIS_SLUG } from '@/lib/ibisScope'
 import FrenchmansCreekLanding from '@/components/FrenchmansCreekLanding'
 import TrumpNationalLanding from '@/components/TrumpNationalLanding'
 import { TNJ_SLUG } from '@/lib/trumpNationalScope'
@@ -205,6 +207,23 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [image.url] },
     }
   }
+  if (slug === IBIS_SLUG) {
+    // Club-community template. No approved community photograph yet, so the
+    // share image is the parent city's, as previewImage() picks for any
+    // community without one.
+    const title = community.metaTitle!
+    const description = community.metaDescription!
+    const url = `/communities/${slug}`
+    const preview = previewImage(community, slug)
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [{ url: preview.url, width: 1200, height: 630, alt: preview.alt }] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [preview.url] },
+    }
+  }
   if (slug === PANTHER_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -274,6 +293,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
   if (slug === OLDPALM_SLUG) return <OldPalmLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
+  if (slug === IBIS_SLUG) return <IbisLanding />
   if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />
   if (slug === TNJ_SLUG) return <TrumpNationalLanding />
   if (slug === JL_SLUG) return <JonathansLandingLanding />
