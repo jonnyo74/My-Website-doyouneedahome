@@ -1,0 +1,33 @@
+{
+ "retrieved": "2026-12-04",
+ "periodStart": "2025-12-05",
+ "periodEnd": "2026-12-04",
+ "minForMedian": 5,
+ "all": {
+  "active": 14,
+  "sold": 30,
+  "medianSoldPrice": 1817500,
+  "lowSoldPrice": 829000,
+  "highSoldPrice": 4284028,
+  "medianPricePerSqFt": 576,
+  "medianDaysToClose": 82
+ },
+ "single": {
+  "active": 13,
+  "sold": 18,
+  "medianSoldPrice": 2045000,
+  "lowSoldPrice": 1463500,
+  "highSoldPrice": 4284028,
+  "medianPricePerSqFt": 689,
+  "medianDaysToClose": 88
+ },
+ "condo": {
+  "active": 1,
+  "sold": 12,
+  "medianSoldPrice": 900000,
+  "lowSoldPrice": 829000,
+  "highSoldPrice": 1260000,
+  "medianPricePerSqFt": 423,
+  "medianDaysToClose": 73
+ }
+}

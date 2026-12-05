@@ -284,6 +284,8 @@ const EXCLUDED_PATH_PREFIXES = [
   // Jonathan's Landing carries its own buyer guide, boating and membership requests.
   '/communities/jonathans-landing',
   '/communities/old-palm',
+  // Jupiter Country Club's own listings, membership, sales and valuation requests replace the county report offers.
+  '/communities/jupiter-country-club',
   ...Object.values(leadMagnets).map((m) => m.landingPage),
   // Blog posts that carry Discover The Palm Beaches photos: no sticky bar or exit-intent offer.
   ...DISCOVER_POST_PATHS,

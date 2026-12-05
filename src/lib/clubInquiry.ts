@@ -84,6 +84,12 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Showing Request',
     placeholder: 'What you want to see, and the days that suit you.',
   },
+  'recent-sales': {
+    label: 'Request Recent Community Sales',
+    crmLabel: 'Recent Sales Request',
+    tag: 'Recent Sales Request',
+    placeholder: 'Home type, size or street you are comparing, and your timing.',
+  },
   'private-consultation': {
     label: 'Request a Private Consultation',
     crmLabel: 'Private Consultation',

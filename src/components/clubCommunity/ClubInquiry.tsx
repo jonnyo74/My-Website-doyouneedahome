@@ -24,6 +24,7 @@ const BY_NAME_ONLY: ClubInquiryType[] = [
   'condo-checklist',
   'home-valuation',
   'market-report',
+  'recent-sales',
 ]
 const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => !BY_NAME_ONLY.includes(t))
 const NO_TYPES: ClubInquiryType[] = []
@@ -43,6 +44,7 @@ export default function ClubInquiry({
   labels = {},
   /** Topics that ask for a street or property address. An InquiryLink with an address fills it in. */
   addressTypes = NO_TYPES,
+  requiredAddressTypes = NO_TYPES,
   /** How the message box asks about a photo, after an InquiryLink with `askAboutPhotos`. */
   photoAsk,
   /** One-tap phrases offered with every topic, such as the community's residential collections. */
@@ -54,6 +56,8 @@ export default function ClubInquiry({
   types?: ClubInquiryType[]
   labels?: Partial<Record<ClubInquiryType, string>>
   addressTypes?: ClubInquiryType[]
+  /** Address topics that cannot be sent without one. Street sales always needs it. */
+  requiredAddressTypes?: ClubInquiryType[]
   photoAsk?: { label: string; placeholder: string; suggestions: string[] }
   choices?: { label: string; suggestions: string[] }
   /** Passed to the form: a first line for the message, such as the clubs being compared. */
@@ -131,7 +135,7 @@ export default function ClubInquiry({
         idPrefix="club-inquiry"
         inquiryType={type}
         addressField={
-          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' || type === 'estate-valuation' } : undefined
+          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' || type === 'estate-valuation' || requiredAddressTypes.includes(type) } : undefined
         }
         submitLabel={label(type)}
         messageLabel={ask?.label ?? choices?.label}
