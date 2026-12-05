@@ -45,10 +45,20 @@ export const META = {
 }
 
 export const OG = {
-  url: '/images/jupiter-country-club/jupiter-country-club-og.png',
+  url: '/images/jupiter-country-club/jupiter-country-club-aerial-og.jpg',
   width: 1200,
   height: 630,
-  alt: 'Jupiter Country Club real estate guide, with a map of the community drawn from county records',
+  alt: 'Jupiter Country Club real estate guide, over a county aerial of the clubhouse, golf holes and homes',
+}
+
+/** Palm Beach County aerial of the community itself. See public/images/jupiter-country-club/SOURCES.md. */
+export const HERO = {
+  src: '/images/jupiter-country-club/jupiter-country-club-aerial.jpg',
+  small: '/images/jupiter-country-club/jupiter-country-club-aerial-1000.jpg',
+  width: 2000,
+  height: 1140,
+  alt: 'Aerial view of Jupiter Country Club showing the clubhouse, practice ground, golf holes, lakes and rows of homes',
+  caption: 'Jupiter Country Club clubhouse, golf holes and homes from above. Aerial: Palm Beach County, 2026.',
 }
 
 export const MAP = {

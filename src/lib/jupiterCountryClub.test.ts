@@ -80,8 +80,12 @@ describe('Jupiter Country Club county data and market snapshot', () => {
     }
   })
 
-  it('ships the map and share image', () => {
-    for (const p of [guide.MAP.src, guide.OG.url]) assert.ok(existsSync(new URL(`../../public${p}`, import.meta.url)), p)
+  it('captions the hero as a county aerial', () => {
+    assert.match(guide.HERO.caption, /Aerial: Palm Beach County, 2026\.$/)
+  })
+
+  it('ships the map, hero and share image', () => {
+    for (const p of [guide.MAP.src, guide.OG.url, guide.HERO.src, guide.HERO.small]) assert.ok(existsSync(new URL(`../../public${p}`, import.meta.url)), p)
     const svg = readFileSync(new URL(`../../public${guide.MAP.src}`, import.meta.url), 'utf8')
     for (const label of ['Gatehouse', 'Grand Clubhouse', 'practice ground', 'Sports Club', 'pickleball', 'Tresana Blvd', 'CARRIAGE HOMES']) {
       assert.ok(svg.includes(label), label)

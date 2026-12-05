@@ -47,7 +47,7 @@ import {
   COMPARE_LEAD,
   COSTS,
   DRIVES,
-  FAQS,
+  FAQS, HERO,
   FEE_CTA,
   GOLF_PROGRAM,
   GOLF_STATS,
@@ -187,10 +187,21 @@ export default function JupiterCountryClubLanding() {
 
       <DeferredContactCta untilPast="jcc-jump-links" />
 
-      {/* Hero. No photograph: we have none of this community yet, and another club's would mislead. */}
+      {/* Hero: county aerial of the community itself. A band above the headline until lg, then full bleed. */}
       <section id="jcc-hero" className="relative isolate overflow-hidden bg-navy-950">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy-950 via-navy-950 to-navy-900" aria-hidden="true" />
-        <div className={`${wrap} w-full px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={HERO.src}
+          srcSet={`${HERO.small} 1000w, ${HERO.src} ${HERO.width}w`}
+          sizes="100vw"
+          alt={HERO.alt}
+          width={HERO.width}
+          height={HERO.height}
+          fetchPriority="high"
+          className="block h-56 w-full object-cover object-[68%_30%] sm:h-80 lg:absolute lg:inset-0 lg:-z-20 lg:h-full lg:object-[center_28%]"
+        />
+        <div className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(11,25,41,0.96)_0%,rgba(11,25,41,0.9)_36%,rgba(11,25,41,0.45)_56%,rgba(11,25,41,0)_74%),linear-gradient(0deg,rgba(11,25,41,0.9)_0%,rgba(11,25,41,0.7)_18%,rgba(11,25,41,0)_34%)] lg:block" aria-hidden="true" />
+        <div className={`${wrap} w-full px-6 pb-6 pt-8 sm:px-8 lg:pt-16`}>
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-white/85">
               <li><Link href="/" className="hover:text-white">Home</Link></li>
@@ -202,27 +213,20 @@ export default function JupiterCountryClubLanding() {
               <li aria-current="page" className="text-white">{NAME}</li>
             </ol>
           </nav>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-report-gold-light">Guard-gated golf community · Jupiter, Florida</p>
-              <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.1] text-white sm:text-5xl">
-                Jupiter Country Club Homes for Sale &amp; Real Estate Guide
-              </h1>
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">
-                Toll Brothers carriage homes, villas and single-family residences around a golf course first designed by
-                Greg Norman and now being reimagined, with resort-style pools, racquets, fitness and dining behind a
-                guard gate. Membership comes with ownership, with golf and social levels to choose from.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-                <a href="#listings" className={btnPrimary}>View Jupiter Country Club Homes for Sale</a>
-                <InquiryLink type="membership-fees" className={btnGhostDark}>{INFO_LABEL}</InquiryLink>
-              </div>
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-report-gold-light">Guard-gated golf community · Jupiter, Florida</p>
+            <h1 className="mt-3 max-w-[40rem] font-serif text-4xl font-semibold leading-[1.1] text-white sm:text-5xl">
+              Jupiter Country Club Homes for Sale &amp; Real Estate Guide
+            </h1>
+            <p className="mt-5 max-w-3xl text-lg lg:max-w-[32rem] leading-8 text-white/90">
+              Toll Brothers carriage homes, villas and single-family residences around a golf course first designed by
+              Greg Norman and now being reimagined, with resort-style pools, racquets, fitness and dining behind a
+              guard gate. Membership comes with ownership, with golf and social levels to choose from.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+              <a href="#listings" className={btnPrimary}>View Jupiter Country Club Homes for Sale</a>
+              <InquiryLink type="membership-fees" className={btnGhostDark}>{INFO_LABEL}</InquiryLink>
             </div>
-            <a href="#map" className="hidden overflow-hidden rounded-3xl border border-white/20 bg-white lg:block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={MAP.src} alt="Preview of our Jupiter Country Club community map" width={MAP.width} height={MAP.height} loading="lazy" className="h-[26rem] w-full object-cover object-[center_58%]" />
-              <span className="block bg-navy-900 px-5 py-3 text-sm font-semibold text-white">Explore the community map →</span>
-            </a>
           </div>
           <nav id="jcc-jump-links" aria-label="On this page" className="mt-10 border-t border-white/15 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
@@ -233,6 +237,7 @@ export default function JupiterCountryClubLanding() {
               ))}
             </ul>
           </nav>
+          <p className="mt-6 text-xs text-white/75 lg:text-right">{HERO.caption}</p>
         </div>
       </section>
 

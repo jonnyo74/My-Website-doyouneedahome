@@ -273,22 +273,6 @@ ${LEGEND.map(([mark, label], i) => `  <g transform="translate(610 ${H + 22 + i *
 mkdirSync(new URL('../public/images/jupiter-country-club/', import.meta.url), { recursive: true })
 writeFileSync(new URL('../public/images/jupiter-country-club/jupiter-country-club-map.svg', import.meta.url), svg)
 
-// ── Social share image: the same map beside the name ─────────────────────
-const { default: sharp } = await import('sharp')
-const mapCrop = await sharp(Buffer.from(svg), { density: 96 })
-  .resize({ width: 560 })
-  .toBuffer()
-  .then((b) => sharp(b).extract({ left: 0, top: Math.round(Y(26.9353) * 0.56), width: 560, height: 630 }).toBuffer())
-const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="Georgia, serif">
-<rect width="1200" height="630" fill="#0B1929"/>
-<g fill="#fff" font-size="58" font-weight="700"><text x="56" y="230">Jupiter</text><text x="56" y="302">Country Club</text></g>
-<text x="56" y="372" font-size="30" fill="#E2C581">Homes for sale and real estate guide</text>
-<text x="56" y="560" font-size="24" fill="#CBD5E1" font-family="Arial, sans-serif">DO Homes Group · Map drawn from county records</text>
-</svg>`
-await sharp(Buffer.from(card)).composite([{ input: mapCrop, left: 640, top: 0 }]).png({ palette: true }).toFile(
-  (await import('node:url')).fileURLToPath(new URL('../public/images/jupiter-country-club/jupiter-country-club-og.png', import.meta.url)),
-)
-
 console.log(`${single.length} single-family, ${condos.length} condo, golf ${data.golfAcres} ac, north ${data.northClubAcres} ac, ${data.municipalities}`)
 console.log(data.singleFamily, data.condominium)
 for (const s of streets) console.log(s.name, s.parcels, s.sized, s.areaMin, s.areaMedian, s.areaMax, s.yearMin, s.yearMax, s.oneStory, s.twoStory)

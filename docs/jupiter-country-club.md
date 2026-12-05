@@ -24,7 +24,7 @@ The full list, with what each was used for, is `SOURCES` in `src/lib/jupiterCoun
 
 ## Photography needed
 
-There is no photograph of this community in the repo or in the local photo folders that carry GPS data (cloud-only files were not scanned). No other club's photos or stock were substituted, so there is no gallery. Wanted, with permission where on club property:
+The hero and share image are Palm Beach County 2026 aerials of the community (`scripts/build-jupiter-country-club-aerial.mjs`). There is still no ground photograph in the repo or in the local photo folders that carry GPS data (cloud-only files were not scanned). No other club's photos or stock were substituted, so there is no gallery. Wanted, with permission where on club property:
 
 1. Hero: gatehouse or clubhouse from the course, landscape, 2400 px wide or more.
 2. Entrance and streets: Cortona Boulevard gate, one cul-de-sac, Tresana Boulevard.
