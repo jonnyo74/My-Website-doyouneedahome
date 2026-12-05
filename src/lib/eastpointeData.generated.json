@@ -1,0 +1,19 @@
+{
+ "retrieved": "2026-12-04",
+ "sources": {
+  "parcels": "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_INFO/MapServer/4",
+  "water": "https://gis.pbcgov.org/arcgis/rest/services/ENG/WATER/MapServer/34",
+  "centerline": "https://gis.pbcgov.org/arcgis/rest/services/ENG/CENTERLINE/MapServer/0"
+ },
+ "counts": {
+  "houses": 648,
+  "townhomes": 81,
+  "briarwoodCondos": 112,
+  "pinewoodCondos": 36,
+  "reserveLots": 75,
+  "reserveBuilt": 15,
+  "reserveBuilderOwned": 48,
+  "golfAcres": 219,
+  "residences": 952
+ }
+}

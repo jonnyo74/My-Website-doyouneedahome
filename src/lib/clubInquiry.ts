@@ -72,11 +72,23 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Home Cost Check Request',
     placeholder: 'The address or listing link, and how you would use the club.',
   },
+  'neighborhood-match': {
+    label: 'Help Me Choose a Neighborhood',
+    crmLabel: 'Neighborhood Match',
+    tag: 'Neighborhood Match Request',
+    placeholder: 'Home type, budget, lake or golf, how often you will play, and any neighborhoods you already like.',
+  },
   'private-tour': {
     label: 'Arrange a Private Tour',
     crmLabel: 'Private Tour',
     tag: 'Showing Request',
     placeholder: 'What you want to see, and the days that suit you.',
+  },
+  'recent-sales': {
+    label: 'Request Recent Community Sales',
+    crmLabel: 'Recent Sales Request',
+    tag: 'Recent Sales Request',
+    placeholder: 'Home type, size or street you are comparing, and your timing.',
   },
   'private-consultation': {
     label: 'Request a Private Consultation',
@@ -89,6 +101,12 @@ export const CLUB_INQUIRY_TYPES = {
     crmLabel: 'Closed Sales Request',
     tag: 'Closed Sales Request',
     placeholder: 'The residence type, street or price range you want sales for.',
+  },
+  'market-report': {
+    label: 'Request a Market Report',
+    crmLabel: 'Market Report',
+    tag: 'Market Report Request',
+    placeholder: 'The home type, street or price range you want recent sales and current competition for.',
   },
   'estate-valuation': {
     label: 'Request a Confidential Estate Valuation',

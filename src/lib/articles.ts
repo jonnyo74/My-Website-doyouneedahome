@@ -31827,7 +31827,7 @@ The largest share of the City's housing is inside planned communities, and the s
 | [BallenIsles](/communities/ballen-isles) | A country club community with three courses | Mandatory. [BallenIsles](https://www.ballenisles.org/membership) describes itself as a mandatory-membership community with several membership levels | Club site |
 | Frenchman's Reserve | A golf community on Hood Road with an Arnold Palmer course | Equity membership in two forms, full golf and social/sport; see the [club's FAQ](https://www.frenchmansreservecc.com/public/membership/membership-faqs) for which applies | Club site |
 | Frenchman's Creek | A beach and country club community at 13495 Tournament Drive with two courses | Mandatory. [Frenchman's Creek](https://www.frenchmanscreek.com/membership) says membership is required of residents, with an equity fee at purchase | Club site |
-| Old Palm | A private golf community off PGA Boulevard west of the Turnpike, Raymond Floyd course | Private golf club community; current membership terms are on [Old Palm's site](https://www.oldpalmgolfclub.com/) | Club site |
+| [Old Palm](/communities/old-palm) | A private golf community north of PGA Boulevard and east of the Turnpike, with a Raymond Floyd course | Member-owned equity club; whether membership is required depends on the property’s history | Our community guide |
 | Evergrene | A gated community with a clubhouse, pool, courts and a 36-acre lake. **Not a golf community** | No club membership of the golf kind; association amenities per [Evergrene](https://evergrene.com/Amenities) | Community site |
 | [Avenir](/communities/avenir) | A master-planned development along Northlake Boulevard, still being built, with [Panther National](/communities/panther-national) as its golf club component | Varies by neighborhood within it | Community pages |
 
@@ -31887,8 +31887,8 @@ What this article does not claim is how full the restaurants are, how PGA Boulev
 People shopping here tend to narrow the map before they narrow the house, and the useful axis is geographic rather than a price rule. Working from the coast inward:
 
 - **East of I-95** puts you nearest the neighboring beach towns, the Intracoastal Waterway, Alternate A1A and the older subdivisions, with Alton and the Donald Ross corridor at the north end.
-- **Between I-95 and the Turnpike** is the PGA corridor and the largest concentration of established planned and club communities: PGA National, BallenIsles, Mirasol, Frenchman's Reserve and their neighbors.
-- **West of the Turnpike** is Avenir, Old Palm, the natural area, the City golf course, and, outside the City line, the unincorporated acreage.
+- **Between I-95 and the Turnpike** is the PGA corridor and the largest concentration of established planned and club communities: PGA National, BallenIsles, Mirasol, Frenchman's Reserve, [Old Palm](/communities/old-palm) and their neighbors.
+- **West of the Turnpike** is Avenir, the natural area, the City golf course, and, outside the City line, the unincorporated acreage.
 
 We do not publish an east-versus-west price rule, because the spread inside each band is wider than the spread between them, and a sentence about price per square foot goes stale in a season. The listings on the [community page](/communities/palm-beach-gardens) show what is on the market today, and the [cost of living guide](/blog/cost-of-living-in-palm-beach-gardens-florida) builds the ownership number for one address.
 
@@ -31948,7 +31948,7 @@ Read the map in this order: find the City line for any address you are serious a
     author: 'christine',
     published: true,
     publishedDate: '2026-06-01',
-    updated: '2026-10-03',
+    updated: '2026-12-04',
   },
   {
     slug: 'best-neighborhoods-in-palm-beach-gardens-florida',
@@ -32014,7 +32014,7 @@ The largest share of the City's housing sits inside club communities, and the th
 
 **Frenchman's Reserve.** An inland golf community on Hood Road with an 18-hole Arnold Palmer Signature course, a clubhouse, clay tennis courts, pickleball, a pool, fitness and a spa, per the [club's site](https://www.frenchmansreservecc.com/public/amenities). The club offers equity memberships in two forms, full golf and social/sport; its [membership FAQ](https://www.frenchmansreservecc.com/public/membership/membership-faqs) explains which attaches to a purchase. It is not a waterfront or dockage community, whatever an older version of this page implied.
 
-**Old Palm.** A private golf community off PGA Boulevard west of the Turnpike, built around a Raymond Floyd course, with four neighborhoods of estate homes on quarter-acre to half-acre and larger sites, per [Old Palm's site](https://www.oldpalmgolfclub.com/neighborhoods). Its [membership page](https://www.oldpalmgolfclub.com/equity-membership) says equity membership is extended to each property owner, capped at 330 memberships, with most of the equity fee returned when a membership is sold. Current amounts are on that page and change; the structure is what matters here.
+**[Old Palm](/communities/old-palm).** A private golf community north of PGA Boulevard and east of Florida's Turnpike, built around a Raymond Floyd course, with estate homes grouped as Golf, Isle, Grand and Custom Estates. The club is member-owned, and what a buyer must join depends on the property's history, so confirm it for the address. Our [Old Palm Golf Club guide](/communities/old-palm) has the community map, the collections compared and the membership questions to ask.
 
 What these have in common is that the club obligation is part of the purchase in most of them and separate from it in at least one. What they do not have in common is the amount, the category, the equity or initiation structure, the capital assessments, any food minimum, or the transfer rules on resale. The comparison section below lists what to pull for each.
 
@@ -32132,7 +32132,7 @@ Spend a weekday and a weekend evening in any community you are serious about, an
     author: 'john',
     published: true,
     publishedDate: '2026-06-01',
-    updated: '2026-10-03',
+    updated: '2026-12-04',
   },
   {
     slug: 'best-things-to-do-in-palm-beach-gardens-florida',
@@ -32402,7 +32402,7 @@ Palm Beach Gardens is not one kind of community. Inside the City you will find p
 - At [PGA National](/communities/pga-national), the [Members Club](https://www.pgamembersclub.com/) with its five courses offers memberships to residents and non-residents, so owning a home there does not itself obligate you to the club. The property owners association and the village sub-association are the obligations that come with the deed.
 - At [Mirasol](/communities/mirasol), [the club](https://mirasolcc.com/membership/) says membership is mandatory with ownership and is held by the title owner, in a category that correlates with the home.
 - At [BallenIsles](/communities/ballen-isles), the club describes itself as a [mandatory-membership community](https://www.ballenisles.org/membership) with several levels.
-- At Frenchman's Reserve, Old Palm and Frenchman's Creek, equity membership structures apply, each set out on the club's own site.
+- At Frenchman's Reserve, [Old Palm](/communities/old-palm) and Frenchman's Creek, equity membership structures apply. Each has its own rules, and at Old Palm what is required depends on the property.
 - The City's own [Sandhill Crane Golf Club](https://www.pbgfl.gov/506/Golf) is public, which means golf without a club obligation is also an option here.
 
 Palm Beach Gardens' golf standing is real and does not need inflating. PGA National's Champion Course hosts the PGA TOUR's [Cognizant Classic in The Palm Beaches](https://www.pgatour.com/article/news/the-first-look/2026/02/23/the-first-look-cognizant-classic-in-the-palm-beaches-pga-national-course-field-preview-storylines), the former Honda Classic, each spring. One correction to what this page used to say: the PGA of America is not headquartered here. It was, and it [opened its new headquarters in Frisco, Texas, in August 2022](https://www.pga.com/story/pga-frisco-is-officially-open-for-business).
@@ -32506,7 +32506,7 @@ None of those is better than the others. One of them is yours. If it is the firs
     author: 'john',
     published: true,
     publishedDate: '2026-06-01',
-    updated: '2026-10-03',
+    updated: '2026-12-04',
   },
   {
     slug: 'pros-and-cons-of-living-in-palm-beach-gardens-florida',
@@ -36025,6 +36025,105 @@ If you're selling in Miami-Dade or Broward to buy here, the order you do things 
     published: true,
     publishedDate: '2026-09-28',
     updated: '2026-09-28',
+  },
+  {
+    slug: 'old-palm-golf-club-new-short-course',
+    citySlug: 'palm-beach-gardens',
+    cityName: 'Palm Beach Gardens',
+    type: 'Community News',
+    order: 11,
+    seoTitle: 'Old Palm Golf Club’s New Par-3 Short Course: What Buyers Should Know',
+    metaTitle: 'Old Palm Golf Club’s New Par-3 Short Course and Range',
+    metaDescription:
+      'Old Palm Golf Club in Palm Beach Gardens has a new nine-hole par-3 short course and rebuilt range. What was announced, what changed and what is still unconfirmed.',
+    primaryKeyword: 'Old Palm Golf Club new par-3 course',
+    secondaryKeywords: [
+      'Old Palm Golf Studio',
+      'Old Palm short course',
+      'The Preserve at Old Palm',
+      'Old Palm Golf Club renovation',
+      'Palm Beach Gardens private golf short course',
+    ],
+    h1: 'Old Palm Golf Club’s New Short Course: What Changed and What to Ask',
+    heroImage: '/images/old-palm/old-palm-aerial-golf-studio.jpg',
+    heroImageAlt: 'Aerial view of the Old Palm Golf Club practice grounds and Golf Studio east of Central Boulevard in Palm Beach Gardens',
+    heroImageCaption: 'The Old Palm practice grounds from the county’s 2026 aerial flight, which may predate the finished short course.',
+    heroImageCredit: 'Aerial imagery: Palm Beach County, 2026',
+    heroImageWidth: 1600,
+    heroImageHeight: 1067,
+    body: `On December 2, 2026, the land planning firm [Cotleur & Hearing](https://cotleurhearing.com/old-palm-golf-club-debuts-new-short-course/) reported that Old Palm Golf Club had recently celebrated the opening of a new nine-hole short course. The design is by Beau Welling Design, and the firm says its own role covered land planning, landscape architecture and city approvals, with Flynn Engineering on the engineering side.
+
+For anyone weighing a home at [Old Palm](/communities/old-palm), it is the newest piece of a club that has spent several years rebuilding its core. Here is what has been announced, and what we could not confirm.
+
+## What the project added
+
+- A walkable nine-hole par-3 course, which the club calls The Preserve.
+- A rebuilt driving range with new target areas.
+- Upgraded putting, chipping and short-game areas.
+- Indoor practice technology in the Golf Studio, as the club describes it.
+
+The practice grounds sit just east of Central Boulevard, across the road from the main community.
+
+## What was there before
+
+Practice has long been part of Old Palm's identity. Before this project the club described a 33-acre Golf Studio with a double-ended, double-tier range, a short-game area, video and putting analysis tools, and three full-length practice holes: a par 3, a par 4 and a par 5.
+
+That description matters because older listings, brochures and websites still repeat it. We found no statement saying whether all three full-length holes survived the range project. Do not assume the old layout and the new one both exist today.
+
+## What we could not confirm
+
+- The exact opening date.
+- Hole yardages or a scorecard for the new nine.
+- Whether the three full-length practice holes remain.
+- Who may play the short course, when, and whether guests are limited.
+- What the project cost, or whether it falls inside the larger capital program that has been reported for the club.
+
+Each of these is a fair question for the membership office, and a buyer should get the answers in writing before relying on them.
+
+## How it fits the golf at Old Palm
+
+The main course is a Raymond Floyd design, par 72, with an extra 99-yard par-3 "bye hole" to an island green beside the clubhouse. A walkable short course adds a different kind of round: shorter, quicker and easier to share with a newer player or a visiting family member, subject to whatever the club's rules allow.
+
+Short courses have become a talking point at several private clubs in the area. [The Bear's Club](/communities/bears-club) in Jupiter has a nine-hole par 3, and [Panther National](/communities/panther-national) lists a nine-hole par-3 course alongside a putting course. If practice and short rounds matter to you, compare them on foot, and ask each club how access works for your membership category.
+
+## What it means if you are buying
+
+A new amenity is a reason to look, not a reason to skip the paperwork. At Old Palm, whether you must hold a club membership depends on the property's chain of title under the club's December 2010 documents, and those may have been amended. Before you make an offer, ask:
+
+- Which membership, if any, this property requires, and by what date.
+- Whether any capital charge tied to recent projects is billed to new or existing members.
+- What your category includes at the main course, the short course and the practice grounds.
+- The current initiation, dues and resignation terms.
+
+We do not publish fee figures, because the ones circulating online are undated or disagree. Our [Old Palm Golf Club guide](/communities/old-palm) sets out the community map, the residential collections, membership questions and live listings, and the free [buyer and membership guide](/old-palm-golf-club-buyer-membership-guide) puts it in one download.
+
+## If you already own there
+
+Recent club investment is part of the story you can tell when you sell, along with the specifics of your own home: lot, frontage, roof, glass, generator and renovation history. Also learn now what happens to your membership on a sale and the deadlines your buyer would have to meet, so nothing surprises either side during a contract.`,
+    faqs: [
+      {
+        q: 'Has Old Palm Golf Club opened its new short course?',
+        a: 'Yes. Cotleur & Hearing reported on December 2, 2026 that the club had recently celebrated the opening of a new nine-hole short course designed by Beau Welling Design. Ask the club for current hours and access rules.',
+      },
+      {
+        q: 'Is the Old Palm Golf Studio still open?',
+        a: 'The Golf Studio remains part of the club’s practice program, and the range around it was rebuilt. We found no statement on whether the three full-length practice holes it was known for remain.',
+      },
+      {
+        q: 'Can the public play The Preserve?',
+        a: 'Old Palm is a private club. Ask the membership office who may play the short course and under what guest rules.',
+      },
+    ],
+    internalLinks: [
+      'best-neighborhoods-in-palm-beach-gardens-florida',
+      'what-its-really-like-living-in-palm-beach-gardens-florida',
+      'best-things-to-do-in-palm-beach-gardens-florida',
+    ],
+    author: 'christine',
+    published: true,
+    publishedDate: '2026-12-04',
+    pageModules: { marketTrends: false },
+    updated: '2026-12-04',
   },
 ]
 

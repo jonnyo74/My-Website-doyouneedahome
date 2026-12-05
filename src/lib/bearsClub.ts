@@ -28,7 +28,8 @@ export const META = {
     "The Bear's Club in Jupiter: homes for sale, county-record map, residence types, recent closed sales, golf, membership questions and ownership checks.",
 }
 
-export const OG_IMAGE = { url: '/images/og-image.jpg', width: 1200, height: 630, alt: "The Bear's Club, Jupiter: buyer guide from DO Homes Group" }
+// John's own golf photo. The alt names the person and no venue.
+export const OG_IMAGE = { url: '/images/bears-club/john-oliver-backswing-og.jpg', width: 1200, height: 630, alt: 'John Oliver of DO Homes Group mid-backswing on a tee box' }
 
 export const MAP = {
   src: '/images/bears-club/bears-club-map.svg',
@@ -329,7 +330,7 @@ export const COMPARE: Club[] = [
     where: 'Jupiter, to the north',
     golf: '45 holes, including work by Robert von Hagge',
     homes: '893 homes by the property owners’ count, houses to condos',
-    membership: 'Member-owned equity club. Confirm what applies to the address',
+    membership: 'Required; member-owned equity club. Confirm the category for the address',
     water: 'Marina, canals and Intracoastal access',
     consider: 'a boat behind the house or several courses matter',
   },
@@ -365,10 +366,11 @@ export const COMPARE: Club[] = [
   },
   {
     name: 'Old Palm Golf Club',
-    where: 'Palm Beach Gardens, farther west',
-    golf: 'Raymond Floyd: 18 holes, a bye hole and practice holes',
+    href: '/communities/old-palm',
+    where: 'Palm Beach Gardens',
+    golf: 'Raymond Floyd: 18 holes, a bye hole and a new nine-hole par 3',
     homes: 'Custom estate homes; published counts differ',
-    membership: 'Described as an equity club. Confirm current terms',
+    membership: 'Member-owned equity club; whether it is required depends on the property',
     water: 'Lakes; no marina',
     consider: 'practice-focused golf and newer estates appeal',
   },

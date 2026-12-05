@@ -635,7 +635,7 @@ export default function PantherNationalLanding() {
           </div>
 
           <h3 className={`mt-12 ${h3}`}>Compare other golf club communities</h3>
-          <ul className="mt-5 grid gap-5 md:grid-cols-3">
+          <ul className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {COMPARE.map((c) => (
               <li key={c.href} className={card}>
                 <Link href={c.href} className={`font-serif text-xl ${textLink}`}>{c.name} →</Link>

@@ -272,6 +272,8 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/jupiter-inlet-colony',
   // Mirasol's own listings, membership and street-sales requests replace the county report offers.
   '/communities/mirasol',
+  // Ibis has its own buyer guide, membership and cost requests in one form.
+  '/communities/ibis',
   // Panther National's own listings, membership and tour requests replace the county report offers.
   '/communities/panther-national',
   // The Bear's Club has its own inquiry topics and buyer guide; county report offers duplicated them.
@@ -280,6 +282,9 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/trump-national-jupiter',
   // Jonathan's Landing carries its own buyer guide, boating and membership requests.
   '/communities/jonathans-landing',
+  '/communities/old-palm',
+  // Jupiter Country Club's own listings, membership, sales and valuation requests replace the county report offers.
+  '/communities/jupiter-country-club',
   ...Object.values(leadMagnets).map((m) => m.landingPage),
 ]
 

@@ -1,0 +1,1845 @@
+{
+ "retrieved": "2026-12-04",
+ "homes": 1863,
+ "uses": {
+  "single": 1604,
+  "townhouse": 122,
+  "condo": 132,
+  "vacant": 5
+ },
+ "map": {
+  "width": 1043,
+  "height": 2727,
+  "colors": {
+   "single": "#c9a227",
+   "estate": "#8a5a00",
+   "townhouse": "#2f6f8f",
+   "condo": "#7a3b69"
+  },
+  "courseColors": {
+   "Legend": "#1f7a3a",
+   "Heritage": "#5b8c1a",
+   "Tradition": "#0f6e63"
+  },
+  "gates": {
+   "main": "Ibis Blvd",
+   "east": "Sandhill Way E"
+  }
+ },
+ "neighborhoods": [
+  {
+   "id": "bay-pointe",
+   "name": "Bay Pointe",
+   "type": "estate",
+   "homes": 36,
+   "uses": {
+    "single": 36,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Horizon Drive"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 31"
+   ],
+   "lotAcres": {
+    "median": 0.41,
+    "min": 0.38,
+    "max": 0.88
+   },
+   "settings": {
+    "lake": 21,
+    "golf": 10,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 10
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     4655,
+     5448
+    ],
+    "year": [
+     2005,
+     2013
+    ]
+   },
+   "miles": {
+    "clubhouse": 2,
+    "mainGate": 2.7,
+    "eastGate": 1.6
+   },
+   "position": [
+    54.77,
+    61.83
+   ],
+   "marker": 1
+  },
+  {
+   "id": "bent-creek",
+   "name": "Bent Creek",
+   "type": "estate",
+   "homes": 29,
+   "uses": {
+    "single": 29,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Winding Bay Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 30"
+   ],
+   "lotAcres": {
+    "median": 0.36,
+    "min": 0.31,
+    "max": 0.6
+   },
+   "settings": {
+    "lake": 25,
+    "golf": 5,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 5
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     4031,
+     5347
+    ],
+    "year": [
+     2006,
+     2018
+    ]
+   },
+   "miles": {
+    "clubhouse": 2.9,
+    "mainGate": 2.3,
+    "eastGate": 3
+   },
+   "position": [
+    27.16,
+    60.12
+   ],
+   "marker": 2
+  },
+  {
+   "id": "blue-heron-bay",
+   "name": "Blue Heron Bay",
+   "type": "single",
+   "homes": 83,
+   "uses": {
+    "single": 83,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Blue Heron Cove",
+    "Blue Heron Point",
+    "Blue Heron Way"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 21"
+   ],
+   "lotAcres": {
+    "median": 0.2,
+    "min": 0.16,
+    "max": 0.35
+   },
+   "settings": {
+    "lake": 64,
+    "golf": 23,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 18
+     },
+     {
+      "course": "Heritage",
+      "lots": 5
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2560,
+     2864
+    ],
+    "year": [
+     1998,
+     2000
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.9,
+    "mainGate": 2.7,
+    "eastGate": 1.6
+   },
+   "position": [
+    64.19,
+    49.17
+   ],
+   "marker": 3
+  },
+  {
+   "id": "cascaya",
+   "name": "Cascaya",
+   "type": "single",
+   "homes": 36,
+   "uses": {
+    "single": 36,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Waterford Place"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 17"
+   ],
+   "lotAcres": {
+    "median": 0.13,
+    "min": 0.12,
+    "max": 0.22
+   },
+   "settings": {
+    "lake": 2,
+    "golf": 18,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 18
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     1902,
+     2295
+    ],
+    "year": [
+     1997,
+     2000
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.9,
+    "mainGate": 0.3,
+    "eastGate": 1.4
+   },
+   "position": [
+    29.65,
+    10.76
+   ],
+   "marker": 4
+  },
+  {
+   "id": "cranes-pointe",
+   "name": "Crane’s Pointe",
+   "type": "single",
+   "homes": 66,
+   "uses": {
+    "single": 66,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Cranes Pointe Way"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 26",
+    "IBIS MINOR SUBDIVISION PLAT"
+   ],
+   "lotAcres": {
+    "median": 0.27,
+    "min": 0.24,
+    "max": 0.65
+   },
+   "settings": {
+    "lake": 27,
+    "golf": 37,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 24
+     },
+     {
+      "course": "Tradition",
+      "lots": 13
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     3311,
+     3743
+    ],
+    "year": [
+     2002,
+     2005
+    ]
+   },
+   "miles": {
+    "clubhouse": 3.3,
+    "mainGate": 2.7,
+    "eastGate": 3.8
+   },
+   "position": [
+    35.33,
+    39.47
+   ],
+   "marker": 5
+  },
+  {
+   "id": "eagles-isle",
+   "name": "Eagle’s Isle",
+   "type": "estate",
+   "homes": 20,
+   "uses": {
+    "single": 20,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Eagle Terrace"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 13",
+    "IBIS MINOR SUB PL LTS 8 THRU 11 OF IBIS"
+   ],
+   "lotAcres": {
+    "median": 0.58,
+    "min": 0.38,
+    "max": 0.98
+   },
+   "settings": {
+    "lake": 19,
+    "golf": 13,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 13
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     4141,
+     7112
+    ],
+    "year": [
+     1995,
+     2006
+    ]
+   },
+   "miles": {
+    "clubhouse": 2.6,
+    "mainGate": 2,
+    "eastGate": 3.2
+   },
+   "position": [
+    29.23,
+    47.32
+   ],
+   "marker": 6
+  },
+  {
+   "id": "egret-lakes",
+   "name": "Egret Lakes",
+   "type": "estate",
+   "homes": 30,
+   "uses": {
+    "single": 30,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Egret Lakes Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 2"
+   ],
+   "lotAcres": {
+    "median": 0.34,
+    "min": 0.3,
+    "max": 1
+   },
+   "settings": {
+    "lake": 13,
+    "golf": 19,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 19
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2984,
+     4221
+    ],
+    "year": [
+     1994,
+     2001
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.4,
+    "mainGate": 0.8,
+    "eastGate": 1.9
+   },
+   "position": [
+    22.94,
+    18.21
+   ],
+   "marker": 7
+  },
+  {
+   "id": "egret-meadows",
+   "name": "Egret Meadows",
+   "type": "estate",
+   "homes": 48,
+   "uses": {
+    "single": 48,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Egret Meadow Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 2"
+   ],
+   "lotAcres": {
+    "median": 0.35,
+    "min": 0.32,
+    "max": 0.54
+   },
+   "settings": {
+    "lake": 22,
+    "golf": 32,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 32
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     3833,
+     5886
+    ],
+    "year": [
+     1993,
+     1999
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.9,
+    "mainGate": 1.3,
+    "eastGate": 2.4
+   },
+   "position": [
+    33.84,
+    20.37
+   ],
+   "marker": 8
+  },
+  {
+   "id": "egret-pointe",
+   "name": "Egret Pointe",
+   "type": "estate",
+   "homes": 43,
+   "uses": {
+    "single": 43,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Egret Point Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 2"
+   ],
+   "lotAcres": {
+    "median": 0.33,
+    "min": 0.32,
+    "max": 1.17
+   },
+   "settings": {
+    "lake": 21,
+    "golf": 23,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 23
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2938,
+     5643
+    ],
+    "year": [
+     1995,
+     2002
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.9,
+    "mainGate": 1.3,
+    "eastGate": 2.4
+   },
+   "position": [
+    31.86,
+    27.29
+   ],
+   "marker": 9
+  },
+  {
+   "id": "falcon-green",
+   "name": "Falcon Green",
+   "type": "single",
+   "homes": 53,
+   "uses": {
+    "single": 53,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Falcon Green Drive"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 15"
+   ],
+   "lotAcres": {
+    "median": 0.15,
+    "min": 0.15,
+    "max": 0.24
+   },
+   "settings": {
+    "lake": 0,
+    "golf": 50,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 50
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2005,
+     2477
+    ],
+    "year": [
+     1995,
+     1998
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.6,
+    "mainGate": 0.7,
+    "eastGate": 1.2
+   },
+   "position": [
+    60.62,
+    15.3
+   ],
+   "marker": 10
+  },
+  {
+   "id": "hawks-landing",
+   "name": "Hawk’s Landing",
+   "type": "single",
+   "homes": 61,
+   "uses": {
+    "single": 60,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 1
+   },
+   "streets": [
+    "Hawks Landing Drive",
+    "Hawks Landing Terrace"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 19"
+   ],
+   "lotAcres": {
+    "median": 0.32,
+    "min": 0.32,
+    "max": 0.69
+   },
+   "settings": {
+    "lake": 50,
+    "golf": 22,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 17
+     },
+     {
+      "course": "Tradition",
+      "lots": 5
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     3847,
+     4750
+    ],
+    "year": [
+     1999,
+     2005
+    ]
+   },
+   "miles": {
+    "clubhouse": 2.8,
+    "mainGate": 2.2,
+    "eastGate": 3.3
+   },
+   "position": [
+    36.84,
+    52.08
+   ],
+   "marker": 11
+  },
+  {
+   "id": "heritage-club",
+   "name": "Heritage Club",
+   "type": "single",
+   "homes": 43,
+   "uses": {
+    "single": 43,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Heritage Club Drive"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 10"
+   ],
+   "lotAcres": {
+    "median": 0.12,
+    "min": 0.1,
+    "max": 0.17
+   },
+   "settings": {
+    "lake": 21,
+    "golf": 16,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 16
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     1474,
+     2556
+    ],
+    "year": [
+     1994,
+     1995
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.2,
+    "mainGate": 0.6,
+    "eastGate": 0.8
+   },
+   "position": [
+    55.94,
+    23.89
+   ],
+   "marker": 12
+  },
+  {
+   "id": "herongate",
+   "name": "Herongate",
+   "type": "estate",
+   "homes": 40,
+   "uses": {
+    "single": 40,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Heronwood Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 4"
+   ],
+   "lotAcres": {
+    "median": 0.37,
+    "min": 0.34,
+    "max": 0.58
+   },
+   "settings": {
+    "lake": 20,
+    "golf": 28,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 28
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     3144,
+     4462
+    ],
+    "year": [
+     1994,
+     2000
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.8,
+    "mainGate": 1.6,
+    "eastGate": 0.5
+   },
+   "position": [
+    71.94,
+    32.77
+   ],
+   "marker": 13
+  },
+  {
+   "id": "ibis-isle",
+   "name": "Ibis Isle",
+   "type": "single",
+   "homes": 44,
+   "uses": {
+    "single": 44,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Lakes Boulevard"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 9"
+   ],
+   "lotAcres": {
+    "median": 0.29,
+    "min": 0.24,
+    "max": 0.42
+   },
+   "settings": {
+    "lake": 13,
+    "golf": 40,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 40
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2878,
+     3624
+    ],
+    "year": [
+     1997,
+     2005
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.4,
+    "mainGate": 0.8,
+    "eastGate": 1.9
+   },
+   "position": [
+    75.05,
+    14.99
+   ],
+   "marker": 14
+  },
+  {
+   "id": "ibis-lakes",
+   "name": "Ibis Lakes",
+   "type": "single",
+   "homes": 49,
+   "uses": {
+    "single": 49,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Lakes Boulevard"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 6"
+   ],
+   "lotAcres": {
+    "median": 0.24,
+    "min": 0.24,
+    "max": 0.32
+   },
+   "settings": {
+    "lake": 24,
+    "golf": 26,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 26
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2327,
+     3495
+    ],
+    "year": [
+     1991,
+     1992
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.9,
+    "mainGate": 0.3,
+    "eastGate": 1.4
+   },
+   "position": [
+    59.16,
+    9.97
+   ],
+   "marker": 15
+  },
+  {
+   "id": "isla-vista",
+   "name": "Isla Vista",
+   "type": "single",
+   "homes": 58,
+   "uses": {
+    "single": 58,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Hollow Bay Terrace",
+    "Isla Vista Drive"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 29"
+   ],
+   "lotAcres": {
+    "median": 0.21,
+    "min": 0.21,
+    "max": 0.54
+   },
+   "settings": {
+    "lake": 44,
+    "golf": 3,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 3
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2834,
+     4228
+    ],
+    "year": [
+     2004,
+     2006
+    ]
+   },
+   "miles": {
+    "clubhouse": 3,
+    "mainGate": 2.9,
+    "eastGate": 2.6
+   },
+   "position": [
+    35.13,
+    68.36
+   ],
+   "marker": 16
+  },
+  {
+   "id": "la-strada",
+   "name": "La Strada",
+   "type": "single",
+   "homes": 30,
+   "uses": {
+    "single": 30,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "La Strada"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 34"
+   ],
+   "lotAcres": {
+    "median": 0.17,
+    "min": 0.17,
+    "max": 0.22
+   },
+   "settings": {
+    "lake": 0,
+    "golf": 17,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 17
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2085,
+     2211
+    ],
+    "year": [
+     2004,
+     2006
+    ]
+   },
+   "miles": {
+    "clubhouse": 2.7,
+    "mainGate": 2.9,
+    "eastGate": 2.4
+   },
+   "position": [
+    39.39,
+    71.91
+   ],
+   "marker": 17
+  },
+  {
+   "id": "larkspur-landing",
+   "name": "Larkspur Landing",
+   "type": "townhouse",
+   "homes": 78,
+   "uses": {
+    "single": 0,
+    "townhouse": 78,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Azalea Court",
+    "Bougainvillea Court",
+    "Cardinal Court",
+    "Dahlia Court",
+    "Estuary Court",
+    "Gumbo Limbo Court",
+    "Hummingbird Court",
+    "Iris Court",
+    "Jasmine Court",
+    "Larkspur Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 22"
+   ],
+   "lotAcres": {
+    "median": 0.06,
+    "min": 0.05,
+    "max": 0.12
+   },
+   "settings": {
+    "lake": 12,
+    "golf": 14,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 14
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     1548,
+     1832
+    ],
+    "year": [
+     1999,
+     2003
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.1,
+    "mainGate": 1.9,
+    "eastGate": 0.8
+   },
+   "position": [
+    81.01,
+    43.39
+   ],
+   "marker": 18
+  },
+  {
+   "id": "legend-club",
+   "name": "Legend Club",
+   "type": "single",
+   "homes": 44,
+   "uses": {
+    "single": 44,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Legend Club Drive"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 11"
+   ],
+   "lotAcres": {
+    "median": 0.12,
+    "min": 0.1,
+    "max": 0.29
+   },
+   "settings": {
+    "lake": 4,
+    "golf": 23,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 23
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2029,
+     3603
+    ],
+    "year": [
+     1996,
+     2000
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.2,
+    "mainGate": 0.6,
+    "eastGate": 0.7
+   },
+   "position": [
+    50.56,
+    24.77
+   ],
+   "marker": 19
+  },
+  {
+   "id": "monte-verde",
+   "name": "Monte Verde",
+   "type": "single",
+   "homes": 48,
+   "uses": {
+    "single": 48,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Monte Verde Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 20"
+   ],
+   "lotAcres": {
+    "median": 0.21,
+    "min": 0.2,
+    "max": 0.38
+   },
+   "settings": {
+    "lake": 14,
+    "golf": 23,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 23
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     3088,
+     3535
+    ],
+    "year": [
+     1998,
+     2001
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.9,
+    "mainGate": 2.6,
+    "eastGate": 1.6
+   },
+   "position": [
+    55.88,
+    51.54
+   ],
+   "marker": 20
+  },
+  {
+   "id": "orchid-hammock",
+   "name": "Orchid Hammock",
+   "type": "condo",
+   "homes": 32,
+   "uses": {
+    "single": 0,
+    "townhouse": 0,
+    "condo": 32,
+    "vacant": 0
+   },
+   "streets": [
+    "Orchid Hammock Drive"
+   ],
+   "plats": [
+    "ORCHID HAMMOCK AT IBIS GOLF & COUNTRY CL"
+   ],
+   "lotAcres": null,
+   "settings": null,
+   "sample": {
+    "homes": 6,
+    "area": [
+     2580,
+     2889
+    ],
+    "year": [
+     2002,
+     2004
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.2,
+    "mainGate": 2,
+    "eastGate": 0.9
+   },
+   "position": [
+    82.11,
+    47.55
+   ],
+   "marker": 21
+  },
+  {
+   "id": "orchid-reserve",
+   "name": "Orchid Reserve",
+   "type": "condo",
+   "homes": 100,
+   "uses": {
+    "single": 0,
+    "townhouse": 0,
+    "condo": 100,
+    "vacant": 0
+   },
+   "streets": [
+    "Orchid Reserve Drive"
+   ],
+   "plats": [
+    "ORCHID RESERVE CONDOMINIUM"
+   ],
+   "lotAcres": null,
+   "settings": null,
+   "sample": {
+    "homes": 6,
+    "area": [
+     1864,
+     2793
+    ],
+    "year": [
+     2005,
+     2006
+    ]
+   },
+   "miles": {
+    "clubhouse": 2.2,
+    "mainGate": 2.9,
+    "eastGate": 1.9
+   },
+   "position": [
+    67.4,
+    72.36
+   ],
+   "marker": 22
+  },
+  {
+   "id": "osprey-creek",
+   "name": "Osprey Creek",
+   "type": "single",
+   "homes": 69,
+   "uses": {
+    "single": 69,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Osprey Trace"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 5"
+   ],
+   "lotAcres": {
+    "median": 0.16,
+    "min": 0.13,
+    "max": 0.3
+   },
+   "settings": {
+    "lake": 23,
+    "golf": 51,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 51
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     1988,
+     3129
+    ],
+    "year": [
+     1991,
+     1995
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.6,
+    "mainGate": 0.7,
+    "eastGate": 1.1
+   },
+   "position": [
+    71.11,
+    21.65
+   ],
+   "marker": 23
+  },
+  {
+   "id": "quail-meadow",
+   "name": "Quail Meadow",
+   "type": "single",
+   "homes": 84,
+   "uses": {
+    "single": 84,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Quail Meadow Trace",
+    "Quail Meadow Way"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 3"
+   ],
+   "lotAcres": {
+    "median": 0.12,
+    "min": 0.11,
+    "max": 0.23
+   },
+   "settings": {
+    "lake": 3,
+    "golf": 50,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 50
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     1551,
+     2146
+    ],
+    "year": [
+     1991,
+     1993
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.3,
+    "mainGate": 1.1,
+    "eastGate": 0.3
+   },
+   "position": [
+    72.23,
+    26.33
+   ],
+   "marker": 24
+  },
+  {
+   "id": "sand-cay",
+   "name": "Sand Cay",
+   "type": "single",
+   "homes": 37,
+   "uses": {
+    "single": 37,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Sand Cay Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 25"
+   ],
+   "lotAcres": {
+    "median": 0.2,
+    "min": 0.18,
+    "max": 0.36
+   },
+   "settings": {
+    "lake": 22,
+    "golf": 16,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 16
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2762,
+     3354
+    ],
+    "year": [
+     2003,
+     2005
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.7,
+    "mainGate": 2.4,
+    "eastGate": 1.3
+   },
+   "position": [
+    72.77,
+    58.5
+   ],
+   "marker": 25
+  },
+  {
+   "id": "sandhill-trace",
+   "name": "Sandhill Trace",
+   "type": "single",
+   "homes": 47,
+   "uses": {
+    "single": 47,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Sandhill Court"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 16",
+    "IBIS GOLF & COUNTRY CLUB PL 16A"
+   ],
+   "lotAcres": {
+    "median": 0.22,
+    "min": 0.18,
+    "max": 0.44
+   },
+   "settings": {
+    "lake": 8,
+    "golf": 32,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Legend",
+      "lots": 32
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2794,
+     3165
+    ],
+    "year": [
+     1997,
+     2000
+    ]
+   },
+   "miles": {
+    "clubhouse": 2.2,
+    "mainGate": 1.6,
+    "eastGate": 2.7
+   },
+   "position": [
+    19.53,
+    40.61
+   ],
+   "marker": 26
+  },
+  {
+   "id": "sandpiper-cove",
+   "name": "Sandpiper Cove",
+   "type": "townhouse",
+   "homes": 44,
+   "uses": {
+    "single": 0,
+    "townhouse": 44,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Sandpiper Way"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 12",
+    "IBIS GOLF & COUNTRY CLUB PL 12A"
+   ],
+   "lotAcres": {
+    "median": 0.1,
+    "min": 0.08,
+    "max": 0.19
+   },
+   "settings": {
+    "lake": 8,
+    "golf": 19,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Heritage",
+      "lots": 19
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     1367,
+     2851
+    ],
+    "year": [
+     1995,
+     2000
+    ]
+   },
+   "miles": {
+    "clubhouse": 0.8,
+    "mainGate": 1.5,
+    "eastGate": 0.4
+   },
+   "position": [
+    82.84,
+    34.29
+   ],
+   "marker": 27
+  },
+  {
+   "id": "terra-lago",
+   "name": "Terra Lago",
+   "type": "single",
+   "homes": 53,
+   "uses": {
+    "single": 53,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Terra Lago Drive"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 28"
+   ],
+   "lotAcres": {
+    "median": 0.16,
+    "min": 0.16,
+    "max": 0.35
+   },
+   "settings": {
+    "lake": 30,
+    "golf": 13,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 13
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2273,
+     3223
+    ],
+    "year": [
+     2003,
+     2005
+    ]
+   },
+   "miles": {
+    "clubhouse": 2.2,
+    "mainGate": 3,
+    "eastGate": 1.9
+   },
+   "position": [
+    63.2,
+    69
+   ],
+   "marker": 28
+  },
+  {
+   "id": "the-grande",
+   "name": "The Grande",
+   "type": "single",
+   "homes": 136,
+   "uses": {
+    "single": 136,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Grande Boulevard",
+    "Sand Pine Lane"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 18"
+   ],
+   "lotAcres": {
+    "median": 0.13,
+    "min": 0.11,
+    "max": 0.24
+   },
+   "settings": {
+    "lake": 98,
+    "golf": 0,
+    "preserve": 0,
+    "courses": []
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     1973,
+     2631
+    ],
+    "year": [
+     1998,
+     2004
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.1,
+    "mainGate": 0.5,
+    "eastGate": 1.7
+   },
+   "position": [
+    29.13,
+    6.6
+   ],
+   "marker": 29
+  },
+  {
+   "id": "the-preserve",
+   "name": "The Preserve",
+   "type": "estate",
+   "homes": 90,
+   "uses": {
+    "single": 86,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 4
+   },
+   "streets": [
+    "Audubon Trace West",
+    "Otter Drive",
+    "Wildcat Run"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 7"
+   ],
+   "lotAcres": {
+    "median": 0.45,
+    "min": 0.4,
+    "max": 0.87
+   },
+   "settings": {
+    "lake": 51,
+    "golf": 10,
+    "preserve": 45,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 10
+     }
+    ]
+   },
+   "sample": {
+    "homes": 4,
+    "area": [
+     3089,
+     4453
+    ],
+    "year": [
+     1994,
+     2003
+    ]
+   },
+   "miles": {
+    "clubhouse": 3.1,
+    "mainGate": 2.8,
+    "eastGate": 2.8
+   },
+   "position": [
+    17.14,
+    78.61
+   ],
+   "marker": 30
+  },
+  {
+   "id": "the-woodlands",
+   "name": "The Woodlands",
+   "type": "single",
+   "homes": 98,
+   "uses": {
+    "single": 98,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Fox Hollow Drive",
+    "Sparrow Hawk Drive",
+    "Starling Way"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 33"
+   ],
+   "lotAcres": {
+    "median": 0.24,
+    "min": 0.19,
+    "max": 0.92
+   },
+   "settings": {
+    "lake": 2,
+    "golf": 0,
+    "preserve": 98,
+    "courses": []
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2471,
+     3819
+    ],
+    "year": [
+     2006,
+     2022
+    ]
+   },
+   "miles": {
+    "clubhouse": 2.7,
+    "mainGate": 3.3,
+    "eastGate": 2.4
+   },
+   "position": [
+    44.39,
+    79.76
+   ],
+   "marker": 31
+  },
+  {
+   "id": "tradition-cove",
+   "name": "Tradition Cove",
+   "type": "single",
+   "homes": 69,
+   "uses": {
+    "single": 69,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Tradition Cove Lane East",
+    "Tradition Cove Lane West"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 27"
+   ],
+   "lotAcres": {
+    "median": 0.19,
+    "min": 0.19,
+    "max": 0.41
+   },
+   "settings": {
+    "lake": 47,
+    "golf": 15,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 15
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2835,
+     3107
+    ],
+    "year": [
+     2001,
+     2006
+    ]
+   },
+   "miles": {
+    "clubhouse": 1.9,
+    "mainGate": 2.6,
+    "eastGate": 1.6
+   },
+   "position": [
+    70.81,
+    64.11
+   ],
+   "marker": 32
+  },
+  {
+   "id": "villagio",
+   "name": "Villagio",
+   "type": "single",
+   "homes": 65,
+   "uses": {
+    "single": 65,
+    "townhouse": 0,
+    "condo": 0,
+    "vacant": 0
+   },
+   "streets": [
+    "Piazza Fontana",
+    "Via Villagio"
+   ],
+   "plats": [
+    "IBIS GOLF & COUNTRY CLUB PL 24"
+   ],
+   "lotAcres": {
+    "median": 0.16,
+    "min": 0.16,
+    "max": 0.38
+   },
+   "settings": {
+    "lake": 32,
+    "golf": 40,
+    "preserve": 0,
+    "courses": [
+     {
+      "course": "Tradition",
+      "lots": 40
+     }
+    ]
+   },
+   "sample": {
+    "homes": 6,
+    "area": [
+     2172,
+     2645
+    ],
+    "year": [
+     2000,
+     2003
+    ]
+   },
+   "miles": {
+    "clubhouse": 3.3,
+    "mainGate": 2.7,
+    "eastGate": 3.8
+   },
+   "position": [
+    47.17,
+    41.88
+   ],
+   "marker": 33
+  }
+ ]
+}

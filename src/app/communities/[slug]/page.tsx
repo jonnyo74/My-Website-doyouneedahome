@@ -31,13 +31,22 @@ import { COLONY_SLUG } from '@/lib/colonyScope'
 import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
+import OldPalmLanding from '@/components/OldPalmLanding'
+import { OLDPALM_SLUG } from '@/lib/oldPalmScope'
+import { PHOTOS as OLDPALM_PHOTOS } from '@/lib/oldPalm'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
+import IbisLanding from '@/components/IbisLanding'
+import { IBIS_SLUG } from '@/lib/ibisScope'
 import FrenchmansCreekLanding from '@/components/FrenchmansCreekLanding'
 import TrumpNationalLanding from '@/components/TrumpNationalLanding'
 import { TNJ_SLUG } from '@/lib/trumpNationalScope'
 import JonathansLandingLanding from '@/components/JonathansLandingLanding'
 import { JL_SLUG } from '@/lib/jonathansLandingScope'
+import { PHOTOS as JL_PHOTOS } from '@/lib/jonathansLanding'
 import { FRENCHMANS_CREEK_SLUG } from '@/lib/frenchmansCreekScope'
+import EastpointeLanding from '@/components/EastpointeLanding'
+import { EASTPOINTE_SLUG } from '@/lib/eastpointeScope'
+import { OG_IMAGE as EASTPOINTE_OG } from '@/lib/eastpointe'
 import PantherNationalLanding from '@/components/PantherNationalLanding'
 import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
 import { PHOTOS as PANTHER_PHOTOS } from '@/lib/pantherNational'
@@ -45,6 +54,9 @@ import MirasolLanding from '@/components/MirasolLanding'
 import { MIRASOL_SLUG } from '@/lib/mirasolScope'
 import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
 import { LOXCLUB_SLUG } from '@/lib/loxahatcheeClubScope'
+import JupiterCountryClubLanding from '@/components/JupiterCountryClubLanding'
+import { JCC_SLUG } from '@/lib/jupiterCountryClubScope'
+import { OG as JCC_OG } from '@/lib/jupiterCountryClub'
 import { PHOTOS as LOXCLUB_PHOTOS } from '@/lib/loxahatcheeClub'
 import { PHOTOS as FRENCHMANS_CREEK_PHOTOS } from '@/lib/frenchmansCreek'
 import { PHOTOS as BALLENISLES_PHOTOS } from '@/lib/ballenIsles'
@@ -174,6 +186,19 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
+  if (slug === OLDPALM_SLUG) {
+    const title = community.metaTitle!
+    const description = community.metaDescription!
+    const url = `/communities/${slug}`
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [OLDPALM_PHOTOS.og] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [OLDPALM_PHOTOS.og.url] },
+    }
+  }
   if (slug === TNJ_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -188,14 +213,12 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [image.url] },
     }
   }
-  if (slug === JL_SLUG) {
-    // Club-community template. No approved community photograph yet, so the
-    // share image is the parent city's, as previewImage() picks for any
-    // community without one.
+  if (slug === IBIS_SLUG) {
+    // Club-community template. The share image is the club's aerial of its campus, the page's hero.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
-    const preview = previewImage(community, slug)
+    const preview = { url: '/images/ibis/ibis-club-campus-aerial-og.jpg', alt: 'Aerial view of the club campus at The Club at Ibis, West Palm Beach' }
     return {
       title,
       description,
@@ -218,13 +241,13 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [PANTHER_PHOTOS.og.url] },
     }
   }
-  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG || slug === FRENCHMANS_CREEK_SLUG || slug === BALLENISLES_SLUG || slug === BEARS_SLUG) {
+  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG || slug === FRENCHMANS_CREEK_SLUG || slug === BALLENISLES_SLUG || slug === BEARS_SLUG || slug === JL_SLUG || slug === JCC_SLUG || slug === EASTPOINTE_SLUG) {
     // Its own town (or, for Admirals Cove and Mirasol, its own club-community template), with its own page template. Title and description come
     // from the community entry so the directory and this page cannot drift.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
-    const og = slug === BEARS_SLUG ? BEARS_OG : slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : slug === FRENCHMANS_CREEK_SLUG ? FRENCHMANS_CREEK_PHOTOS.og : slug === BALLENISLES_SLUG ? BALLENISLES_PHOTOS.og : COLONY_OG
+    const og = slug === BEARS_SLUG ? BEARS_OG : slug === EASTPOINTE_SLUG ? EASTPOINTE_OG : slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : slug === FRENCHMANS_CREEK_SLUG ? FRENCHMANS_CREEK_PHOTOS.og : slug === BALLENISLES_SLUG ? BALLENISLES_PHOTOS.og : slug === JL_SLUG ? JL_PHOTOS.og : slug === JCC_SLUG ? JCC_OG : COLONY_OG
     return {
       title,
       description,
@@ -272,14 +295,18 @@ export default async function CommunityPage({ params }: Props) {
   if (VILLAGES[slug]) return <AbacoaVillageLanding slug={slug} />
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
+  if (slug === OLDPALM_SLUG) return <OldPalmLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
+  if (slug === IBIS_SLUG) return <IbisLanding />
   if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />
+  if (slug === EASTPOINTE_SLUG) return <EastpointeLanding />
   if (slug === TNJ_SLUG) return <TrumpNationalLanding />
   if (slug === JL_SLUG) return <JonathansLandingLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
   if (slug === BEARS_SLUG) return <BearsClubLanding />
+  if (slug === JCC_SLUG) return <JupiterCountryClubLanding />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []

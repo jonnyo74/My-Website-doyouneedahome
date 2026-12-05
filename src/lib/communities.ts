@@ -180,7 +180,7 @@ export const cities: CommunityItem[] = [
         headline: 'The Club at Ibis starts a $63 million renovation',
         take: 'Members approved a phased plan that adds a new spa, a larger fitness center, padel and pickleball courts, a casual restaurant, and a course renovation. It is a real amenity upgrade. Before you buy, ask how it is being paid for and whether dues or assessments are going up.',
         source: { name: 'Club + Resort Business', url: 'https://clubandresortbusiness.com/south-floridas-the-club-at-ibis-moves-ahead-with-63m-capital-investment-plan/' },
-        link: { label: 'Ibis Golf & Country Club', href: '/communities/ibis' },
+        link: { label: 'The Club at Ibis', href: '/communities/ibis' },
       },
       {
         date: '2026-05-28',
@@ -422,7 +422,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national', 'old-palm'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -3322,6 +3322,8 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Jupiter',
     dateModified: '2026-12-04',
+    metaTitle: 'Jupiter Country Club Homes for Sale & Real Estate Guide',
+    metaDescription: 'Jupiter Country Club homes for sale, community map, carriage homes, golf course renovation, membership fees, HOA fees and recent sales.',
     description: 'A gated Jupiter community of single-family homes and condominiums with an 18-hole golf course at a private club operated by Invited.',
     overview:
       'Jupiter Country Club is a gated golf community in the Town of Jupiter. Palm Beach County parcel records read in December 2026 show 407 single-family and 149 condominium parcels in its subdivisions. The association website names the Jupiter Country Club homeowners association and separate condominium associations, so ask which ones cover the home you are considering. The club, operated by Invited, has an 18-hole, par-72 course that measures 7,257 yards from the back tees. The club says the course is being reimagined in a multi-year project led by Agustín Pizá and Aspen Golf Construction. A May 2026 announcement scheduled work on the second nine holes for 2027, so ask which holes are open before you plan around golf. Club membership is required with ownership, as confirmed by John Oliver of DO Homes Group on December 4, 2026. Club pages list Full Golf, Associate Golf and Social memberships. Before you buy, ask the club what the requirement means for the specific home and what happens to the membership on resale, and get the answers in writing.',
@@ -3583,6 +3585,24 @@ export const neighborhoods: CommunityItem[] = [
       'Frenchman’s Creek homes for sale in Palm Beach Gardens: live listings and sales, the Juno Beach Club, two golf courses, a county-record map, docks and membership.',
   },
   {
+    slug: 'eastpointe',
+    name: 'Eastpointe Country Club',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A gated country club community off Donald Ross Road with two private golf courses, The Pointe amenity clubhouse and a required social membership rather than a golf one.',
+    overview:
+      'Eastpointe Country Club is a gated community between Donald Ross Road and Hood Road with a Palm Beach Gardens address. It has two private 18-hole golf courses, a second clubhouse called The Pointe that opened in 2023, and about 950 residences: single-family homes, villas, condominiums and the new Reserve at Eastpointe by DiVosta. New owners are required to hold a Resident Social Membership; golf is optional.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes, villas, condominiums and new DiVosta homes in the Reserve' },
+      { label: 'Club', value: 'Resident Social Membership required of new owners; two golf courses, optional golf membership' },
+    ],
+    // Rendered by its own template (components/EastpointeLanding).
+    dateModified: '2026-12-04',
+    metaTitle: 'Eastpointe Country Club Homes for Sale, Palm Beach Gardens',
+    metaDescription:
+      'Eastpointe Country Club homes for sale: live listings and sales, a community map, both golf courses, The Pointe, membership and Reserve at Eastpointe.',
+  },
+  {
     slug: 'avenir',
     name: 'Avenir',
     type: 'Neighborhood',
@@ -3744,18 +3764,22 @@ export const neighborhoods: CommunityItem[] = [
   // ── WEST PALM BEACH ──────────────────────────────────────────
   {
     slug: 'ibis',
-    name: 'Ibis Golf & Country Club',
+    name: 'The Club at Ibis',
     type: 'Neighborhood',
     region: 'West Palm Beach',
-    description: 'A premier gated golf community with three Nicklaus-family-designed courses, luxury residences, and a full country club lifestyle.',
+    dateModified: '2026-12-04',
+    metaTitle: 'The Club at Ibis Homes for Sale | Golf, Membership & 33 Neighborhoods',
+    metaDescription: 'Homes for sale in The Club at Ibis, West Palm Beach. All 33 neighborhoods mapped and compared, three Nicklaus-family golf courses, membership categories, the capital plan and ownership costs.',
+    description: 'A gated, member-owned country club community in West Palm Beach (also known as Ibis Golf & Country Club) with three Nicklaus-family golf courses and 33 neighborhoods beside Grassy Waters Preserve.',
     overview:
-      'Ibis is one of West Palm Beach\'s finest private club communities, featuring three Nicklaus-family-designed golf courses, a lavish clubhouse, resort pools, and an active social calendar.',
+      'The Club at Ibis is a gated country club community at the west end of Northlake Boulevard in the City of West Palm Beach. County parcel records read in December 2026 show about 1,860 homes in 33 neighborhoods: single-family homes, two townhouse neighborhoods and two condominiums. The club has three 18-hole courses by Jack Nicklaus, Jack Nicklaus II and Steve Nicklaus, and three membership categories. Membership is required with a home, so a buyer chooses a neighborhood, a membership category and a set of costs together.',
     quickFacts: [
-      { label: 'Homes', value: 'Estates, custom homes, cottages, villas' },
-      { label: 'Amenities', value: 'Three golf courses, pools, tennis, fitness, dining' },
+      { label: 'Homes', value: 'Single-family homes, townhouses and condominiums in 33 neighborhoods' },
+      { label: 'Golf', value: 'Three 18-hole courses: Legend, Heritage and Tradition' },
+      { label: 'Membership', value: 'Premier Golf, Signature Golf or Tennis; required with a home' },
     ],
     photos: [
-      '/images/ibis/ibis-photos-001.png',
+      '/images/ibis/ibis-photos-001.jpg',
       '/images/ibis/ibis-photos-002.jpg',
       '/images/ibis/ibis-photos-003.jpg',
       '/images/ibis/ibis-photos-004.jpg',
@@ -4135,7 +4159,7 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Jupiter',
     ylopoLocation: 'Admirals Cove',
-    dateModified: '2026-11-24',
+    dateModified: '2026-12-04',
     metaTitle: 'Admirals Cove Jupiter Homes for Sale | Membership, Golf & Marina',
     metaDescription:
       'Explore Admirals Cove in Jupiter, Florida. Discover waterfront estates, Golf Village homes, club membership requirements, marina access, ownership costs and current homes for sale with DO Homes Group.',
@@ -4411,6 +4435,41 @@ export const neighborhoods: CommunityItem[] = [
     ],
     // Unretouched stills from John's own video. See public/images/panther-national/SOURCES.md.
     photoCredits: ['Photo by John Oliver'],
+  },
+  {
+    slug: 'old-palm',
+    name: 'Old Palm',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    ylopoLocation: 'Old Palm',
+    // The page has its own template (components/OldPalmLanding); facts and
+    // sources are in lib/oldPalm, the listing scope in lib/oldPalmScope. This
+    // entry feeds the directory, the city page and the sitemap.
+    metaTitle: 'Old Palm Golf Club Homes for Sale & Community Guide',
+    metaDescription:
+      'Old Palm Golf Club in Palm Beach Gardens: homes for sale, a county-record community map, Raymond Floyd golf, the new short course, membership rules and costs.',
+    dateModified: '2026-12-04',
+    description: 'A private golf community in Palm Beach Gardens with a Raymond Floyd course, a new par-3 short course, a member-owned club and four estate collections.',
+    overview:
+      'Old Palm Golf Club is a private residential golf community north of PGA Boulevard and east of Florida’s Turnpike in Palm Beach Gardens. Golf, Isle, Grand and Custom Estates surround a Raymond Floyd course, with a rebuilt clubhouse, a lifestyle center and a new short course.',
+    quickFacts: [
+      { label: 'Homes', value: 'Golf, Isle, Grand and Custom Estates' },
+      { label: 'Golf', value: 'Raymond Floyd 18 holes, bye hole and nine-hole par-3 course' },
+      { label: 'Membership', value: 'Member-owned; requirements depend on the property' },
+    ],
+    highlights: [
+      'Raymond Floyd golf course with a 19th bye hole',
+      'New nine-hole short course and rebuilt practice grounds',
+      'Renovated clubhouse and a separate lifestyle center',
+    ],
+    photos: [
+      '/images/old-palm/old-palm-aerial-clubhouse.jpg',
+      '/images/old-palm/old-palm-aerial-community.jpg',
+      '/images/old-palm/old-palm-aerial-custom-estates.jpg',
+      '/images/old-palm/old-palm-aerial-grand-estates.jpg',
+    ],
+    // County aerial imagery. See public/images/old-palm/SOURCES.md.
+    photoCredits: ['Aerial imagery: Palm Beach County, 2026'],
   },
   {
     slug: 'prado',

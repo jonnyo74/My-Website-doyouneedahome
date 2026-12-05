@@ -3,6 +3,15 @@
   "allowedLocality": "Palm Beach Gardens",
   "images": [
     {
+      "path": "/images/old-palm/old-palm-aerial-golf-studio.jpg",
+      "width": 1600,
+      "height": 1067,
+      "locality": "Palm Beach Gardens",
+      "landmark": "Old Palm Golf Club practice grounds, east of Central Boulevard",
+      "source": "Palm Beach County 2026 aerial imagery service, cropped by scripts/build-old-palm-map.mjs",
+      "verification": "Cropped by coordinates inside the Old Palm East plat from the county parcel layer"
+    },
+    {
       "path": "/images/mirasol/mirasol-001.jpg",
       "width": 3018,
       "height": 3018,

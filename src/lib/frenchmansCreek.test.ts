@@ -77,7 +77,7 @@ describe('Frenchman’s Creek copy rules', () => {
   })
 
   it('compares the three named clubs', () => {
-    assert.deepEqual(guide.COMPARE.map((c) => c.href), ['/communities/admirals-cove', '/communities/ballen-isles', '/communities/mirasol'])
+    assert.deepEqual(guide.COMPARE.map((c) => c.href), ['/communities/admirals-cove', '/communities/ballen-isles', '/communities/mirasol', '/communities/old-palm'])
   })
 
   it('says the stock photo is not the club, wherever it is used', () => {
