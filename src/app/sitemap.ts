@@ -6,7 +6,6 @@ import { agents } from '@/lib/agents'
 import { publishedLeadMagnets } from '@/lib/leadMagnets'
 import { SITE_URL } from '@/lib/site'
 import { HUB_PATH, REVIEWED as CLUBS_REVIEWED } from '@/lib/countryClubs'
-import { discoverImageUrls } from '@/lib/discoverPhotos'
 import { PRESS_KIT_READY } from '@/lib/press/pressKit'
 
 const BASE = SITE_URL
@@ -68,17 +67,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Only published (live) blog articles belong in the sitemap.
   const blogPages: MetadataRoute.Sitemap = articles
     .filter((a) => a.published)
-    .map((a) => {
-      // Image sitemap entries only for posts that carry the DTPB photos.
-      const images = discoverImageUrls(a.slug)
-      return {
-        url: `${BASE}/blog/${a.slug}`,
-        lastModified: a.updated,
-        changeFrequency: 'monthly' as const,
-        priority: 0.7,
-        ...(images.length > 0 && { images }),
-      }
-    })
+    .map((a) => ({
+      url: `${BASE}/blog/${a.slug}`,
+      lastModified: a.updated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }))
 
   // Per-agent valuation landing pages — high priority, they're the seller entry point.
   const agentPages: MetadataRoute.Sitemap = agents.map((a) => ({

@@ -60,7 +60,6 @@ import { selectMagnetForArticle } from '@/lib/leadMagnetRouting'
 import { articleSections } from '@/lib/headingId'
 import { AUTHORS } from '@/lib/authors'
 import { SITE_URL } from '@/lib/site'
-import { withDiscoverPhotos } from '@/lib/discoverPhotos'
 
 const SITE = SITE_URL
 
@@ -181,7 +180,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const a = withDiscoverPhotos(getArticleBySlug(slug))
+  const a = getArticleBySlug(slug)
   if (!a) return { title: 'Article not found' }
   const url = `${SITE}/blog/${a.slug}`
   const image = a.heroImage ? absoluteImage(a.heroImage) : undefined
@@ -221,7 +220,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params
-  const article = withDiscoverPhotos(getArticleBySlug(slug))
+  const article = getArticleBySlug(slug)
   if (!article) notFound()
 
   const community = getCommunityBySlug(article.citySlug)
@@ -420,11 +419,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent" />
           {article.heroImageCredit && (
             <span
-              className={
-                article.heroImageCredit.includes('Discover The Palm Beaches')
-                  ? 'absolute bottom-2 right-3 rounded bg-black/70 px-2 py-1 text-xs font-medium text-white sm:text-sm'
-                  : 'absolute bottom-2 right-3 rounded bg-black/50 px-1.5 py-0.5 text-[10px] text-white/80'
-              }
+              className="absolute bottom-2 right-3 rounded bg-black/50 px-1.5 py-0.5 text-[10px] text-white/80"
             >
               {article.heroImageCredit}
             </span>
@@ -464,9 +459,8 @@ export default async function ArticlePage({ params }: Props) {
 
       {/* Single Ylopo script initializer — fires once on mount, picks up all widget divs */}
       <YlopoInit city={article.cityName} />
-      {/* Keeps the FUB contact card off the opening copy until the reader scrolls — and off
-          entirely on posts that carry Discover The Palm Beaches photos. */}
-      <DeferredContactCta hide={article.noCommercialBlocks} />
+      {/* Keeps the FUB contact card off the opening copy until the reader scrolls. */}
+      <DeferredContactCta />
 
       {/* Comparison articles open with a full-width shortlist, wider than the reading column. */}
       {editorial?.comparison && <ComparisonShortlist comparison={editorial.comparison} />}
@@ -660,7 +654,7 @@ export default async function ArticlePage({ params }: Props) {
               {editorial.closingStep.cta.label}
             </Link>
           </div>
-        ) : editorial?.magnetPlacement || article.noCommercialBlocks ? null : (
+        ) : editorial?.magnetPlacement ? null : (
           <div className="mt-12">
             <LeadMagnetCTA
               selection={magnetSelection}

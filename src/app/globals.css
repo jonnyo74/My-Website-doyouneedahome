@@ -216,10 +216,6 @@ html[data-cta-defer-past] iframe[name="widgetCta"] {
     visibility: hidden !important;
   }
 }
-/* Removed outright (all widths) on posts that carry Discover The Palm Beaches photos. */
-html[data-cta-hide] iframe[name="widgetCta"] {
-  display: none !important;
-}
 
 /* Printable reference views (the kayak launch chart). A page that renders a
    [data-print-view] root prints as that view alone: the site header, footer,

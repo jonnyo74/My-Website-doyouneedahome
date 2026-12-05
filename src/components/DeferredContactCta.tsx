@@ -15,23 +15,15 @@ import { useEffect } from 'react'
  */
 const SCROLL_DEPTH = 600
 const ATTR = 'data-cta-defer'
-const HIDE_ATTR = 'data-cta-hide'
 const PAST_ATTR = 'data-cta-defer-past'
 
-// `hide` removes the card for the whole visit to the page (posts that carry Discover The
-// Palm Beaches photos must not sit beside a lead-capture offer).
-//
 // `untilPast` names an element (by id): the card, and the vendor's mobile
 // call/text bar, stay hidden at every width until that element has scrolled
 // up past the sticky header, and hide again if the reader scrolls back to it.
 // Used on pages whose hero carries jump links the card would otherwise cover.
-export default function DeferredContactCta({ hide = false, untilPast }: { hide?: boolean; untilPast?: string }) {
+export default function DeferredContactCta({ untilPast }: { untilPast?: string }) {
   useEffect(() => {
     const root = document.documentElement
-    if (hide) {
-      root.setAttribute(HIDE_ATTR, '')
-      return () => root.removeAttribute(HIDE_ATTR)
-    }
     if (untilPast) {
       const target = document.getElementById(untilPast)
       if (!target) return
@@ -72,7 +64,7 @@ export default function DeferredContactCta({ hide = false, untilPast }: { hide?:
       window.addEventListener('scroll', onScroll, { passive: true })
     }
     return release
-  }, [hide, untilPast])
+  }, [untilPast])
 
   return null
 }

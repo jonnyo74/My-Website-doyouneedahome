@@ -34,7 +34,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { leadMagnets, type LeadMagnetSelection } from '@/lib/leadMagnets'
-import { DISCOVER_POST_PATHS } from '@/lib/discoverPaths'
 
 // ── Geography ────────────────────────────────────────────────────────────────
 // Mirrors CITY_REGIONS in articles.ts ('Martin County' / 'St. Lucie County')
@@ -282,8 +281,6 @@ const EXCLUDED_PATH_PREFIXES = [
   // Jonathan's Landing carries its own buyer guide, boating and membership requests.
   '/communities/jonathans-landing',
   ...Object.values(leadMagnets).map((m) => m.landingPage),
-  // Blog posts that carry Discover The Palm Beaches photos: no sticky bar or exit-intent offer.
-  ...DISCOVER_POST_PATHS,
 ]
 
 /** True on pages the sitewide sticky bar and exit-intent offer must skip. */

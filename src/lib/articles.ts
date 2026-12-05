@@ -2189,8 +2189,6 @@ This guide is for deciding whether to live here. It covers what the city is and 
 West Palm Beach is big and uneven in shape. The City's historic-district map shows its districts clustered east of Interstate 95, in the older part of the city near the lagoon. The city limits run south to the West Palm Beach Canal and extend far to the west, taking in Grassy Waters Preserve, the city's water catchment area. In between, the boundary is irregular. Here's how the main settings compare at a glance.
 
 ::: gallery
-![Aerial view of a waterfront downtown skyline with a superyacht marina and palm-lined waterfront park](/images/west-palm-beach/wpb-downtown-west-palm-beach-and-its-waterfront-mari.webp "Downtown West Palm Beach and its waterfront marina, seen from above. || Photo: Leo Diaz / Discover The Palm Beaches")
-![Waterfront skyline at golden hour with mangrove islands and drawbridge](/images/west-palm-beach/wpb-the-downtown-skyline-from-the-intracoastal-at-go.webp "The downtown skyline from the Intracoastal at golden hour. || Photo: Leo Diaz / Discover The Palm Beaches")
 ![Mediterranean Revival plaza with clock tower, fountain, palms and sculptural tree](/images/west-palm-beach/wpb-an-open-air-plaza-with-a-clock-tower-and-fountai.webp "An open-air plaza with a clock tower and fountain downtown.")
 ![Sunset over marina with moored sportfishing yachts](/images/west-palm-beach/wpb-sunset-over-a-marina-on-the-intracoastal.webp "Sunset over a marina on the Intracoastal.")
 :::
@@ -2363,9 +2361,7 @@ They have separate governments, regulations and property markets. When you read 
 Many of these are address-specific. City departments serve addresses inside city limits, while unincorporated parcels are served by Palm Beach County. Utility providers, trash schedules and evacuation zones follow the exact address, so look up your own.
 
 ::: gallery
-![Aerial view of a waterfront boulevard, marina and downtown high-rise skyline](/images/west-palm-beach/wpb-a-waterfront-boulevard-marina-and-the-downtown-s.webp "A waterfront boulevard, marina and the downtown skyline from above. || Photo: Leo Diaz / Discover The Palm Beaches")
 ![Pedestrian-friendly mixed-use shopping street at sunset, lined with royal palms](/images/west-palm-beach/wpb-a-palm-lined-pedestrian-street-at-sunset.webp "A palm-lined pedestrian street at sunset.")
-![Mixed-use plaza at dusk with interactive fountain, palm trees, and a multi-story building with ground-floor restaurants](/images/west-palm-beach/wpb-centennial-park-and-the-plaza-on-clematis-street.webp "Centennial Park and the plaza on Clematis Street at dusk. || Photo: Discover The Palm Beaches")
 ![Wind-swept palm trees framing the Intracoastal Waterway with a bridge, yachts and waterfront towers](/images/west-palm-beach/wpb-palm-trees-along-the-intracoastal-waterway-with-.webp "Palm trees along the Intracoastal Waterway with a bridge in the distance.")
 :::
 
@@ -2696,10 +2692,7 @@ Hours, tickets, programming and parking change, so each section points to the of
 The City's downtown waterfront faces the Lake Worth Lagoon, part of the Intracoastal Waterway, with Palm Beach island across the water. It's a lagoon edge, not an ocean beach. The public spaces include the Great Lawn at 100 North Clematis Street, the Meyer Amphitheatre at 104 Datura Street and the Lake Pavilion event venue at 101 South Flagler Drive.
 
 ::: gallery
-![Twilight exterior of a two-story waterfront eco-discovery center with illuminated signage](/images/west-palm-beach/wpb-manatee-lagoon-at-twilight-a-waterfront-discover.webp "Manatee Lagoon at twilight, a waterfront discovery center. || Photo: Discover The Palm Beaches")
 ![Neoclassical white mansion with colonnade, terra-cotta tile roof, framed by tall royal palms and a central lawn walkway](/images/west-palm-beach/wpb-the-flagler-museum-s-exterior-a-neoclassical-man.webp "The Flagler Museum's exterior: a Neoclassical mansion with a tile roof and royal palms.")
-![Smiling woman browsing fresh produce at an outdoor farmers market](/images/west-palm-beach/wpb-shoppers-browsing-produce-at-an-outdoor-farmers-.webp "Shoppers browsing produce at an outdoor farmers market. || Photo: Discover The Palm Beaches")
-![Twilight aerial of a Mediterranean Revival-style civic building with clock tower, palm-lined plaza, and illuminated fountain in a downtown district](/images/west-palm-beach/wpb-the-square-s-clock-tower-civic-building-at-twili.webp "The Square's clock-tower civic building at twilight, from above. || Photo: The Square / Discover The Palm Beaches")
 :::
 
 Recurring City programming there includes:
@@ -2803,8 +2796,6 @@ The useful question isn't who belongs here. It's whether the city's housing, tra
 The City's parcel layer, which carries Palm Beach County Property Appraiser attributes, counts these parcels inside city limits (retrieved September 23, 2026):
 
 ::: gallery
-![Aerial dusk view of a waterfront downtown district with a mid-rise Mediterranean-style office building, restaurant terrace, marina and high-rise skyline](/images/west-palm-beach/wpb-an-aerial-view-of-the-waterfront-downtown-distri.webp "An aerial view of the waterfront downtown district at dusk. || Photo: Leo Diaz / Discover The Palm Beaches")
-![Waterfront skyline with moored sailboats at golden hour](/images/west-palm-beach/wpb-moored-sailboats-along-the-downtown-waterfront-a.webp "Moored sailboats along the downtown waterfront at golden hour. || Photo: Leo Diaz / Discover The Palm Beaches")
 ![Row of sportfishing and motor yachts docked in a marina at dusk](/images/west-palm-beach/wpb-motor-yachts-docked-in-a-marina-at-dusk.webp "Motor yachts docked in a marina at dusk.")
 ![Panoramic waterfront lawn with palm trees and distant city skyline across the Intracoastal](/images/west-palm-beach/wpb-a-waterfront-lawn-and-palms-across-the-intracoas.webp "A waterfront lawn and palms across the Intracoastal from the downtown skyline.")
 :::
@@ -2946,9 +2937,7 @@ This page pairs each advantage with its trade-off and the check that settles it 
 Downtown puts the waterfront, the Kravis Center, the Mandel Public Library, CityPlace and the Brightline station close together. The same area carries event crowds, street changes and garage demand. The City's rate page lists garage rates of $5 all day on weekends and holidays, but up to $100 during special events. Parking, traffic and noise depend on the exact block and the time, so visit the property and its surrounding streets at the hours that match your routine, including an event day if you're near the waterfront.
 
 ::: gallery
-![Aerial view of a downtown waterfront skyline and superyacht marina at golden hour](/images/west-palm-beach/wpb-downtown-s-marina-and-waterfront-skyline-at-gold.webp "Downtown's marina and waterfront skyline at golden hour, from above. || Photo: Leo Diaz / Discover The Palm Beaches")
 ![Large dark-hulled superyacht docked in a marina at sunset with high-rise towers behind](/images/west-palm-beach/wpb-a-large-yacht-docked-in-a-marina-at-sunset-with-.webp "A large yacht docked in a marina at sunset with high-rise towers behind.")
-![Interactive jet fountain plaza with palm trees and white mixed-use buildings](/images/west-palm-beach/wpb-an-interactive-jet-fountain-in-a-plaza-with-palm.webp "An interactive jet fountain in a plaza with palm trees. || Photo: Leo Diaz / Discover The Palm Beaches")
 ![Sailing yacht at anchor on the Intracoastal at sunset with twin high-rise towers on the skyline](/images/west-palm-beach/wpb-a-sailing-yacht-at-anchor-on-the-intracoastal-at.webp "A sailing yacht at anchor on the Intracoastal at sunset.")
 :::
 
@@ -3069,10 +3058,7 @@ A downtown condominium, an older house in a historic district, a waterfront prop
 Some of these depend mainly on the property (its condition, flood zone and association), and some on you (your exemptions, your usage, your trips and your loan).
 
 ::: gallery
-![Elevated sunrise view of a waterfront downtown with marina, palm-lined promenade, and mid-rise towers](/images/west-palm-beach/wpb-a-sunrise-view-of-downtown-west-palm-beach-with-.webp "A sunrise view of downtown West Palm Beach with its marina and palm-lined promenade. || Photo: Leo Diaz / Discover The Palm Beaches")
-![Elevated view of a Mediterranean-style outdoor shopping plaza with lawn, fountain, and palm trees](/images/west-palm-beach/wpb-a-mediterranean-style-outdoor-shopping-plaza-wit.webp "A Mediterranean-style outdoor shopping plaza with a lawn and fountain, seen from above. || Photo: Discover The Palm Beaches")
 ![Sunset over a yacht-filled marina channel with waterfront residences](/images/west-palm-beach/wpb-sunset-over-a-marina-channel-with-waterfront-res.webp "Sunset over a marina channel with waterfront residences.")
-![Striped deck chairs on a sunny lawn facing a splash-pad fountain at an outdoor shopping plaza](/images/west-palm-beach/wpb-striped-deck-chairs-on-a-sunny-lawn-facing-a-spl.webp "Striped deck chairs on a sunny lawn facing a splash-pad fountain. || Photo: Discover The Palm Beaches")
 :::
 
 ## Property taxes: the seller's bill isn't your bill
@@ -3255,13 +3241,6 @@ Each entry below says where it is. Places outside city limits are grouped at the
 
 Currie Park, the City's waterfront park at 2400 North Flagler Drive, has been closed since September 2025 for a City redevelopment project, including its boat ramps and parking lot. The City's [Currie Park page](https://www.wpb.org/Departments/Parks-Recreation/Parks-Facilities/Currie-Park) links to the redesign and its progress.
 
-::: gallery
-![Illuminated glowing tree in a crowded outdoor plaza at night](/images/west-palm-beach/wpb-a-glowing-tree-in-a-crowded-outdoor-plaza-at-nig.webp "A glowing tree in a crowded outdoor plaza at night. || Photo: Discover The Palm Beaches")
-![Row of sportfishing boats docked at a marina under a deep blue sky](/images/west-palm-beach/wpb-sportfishing-boats-docked-at-a-marina-under-a-de.webp "Sportfishing boats docked at a marina under a deep blue sky. || Photo: Discover The Palm Beaches")
-![Cafe interior with wooden shelving, terracotta mosaic tile, mint banquette and olive stools in dramatic sunlight](/images/west-palm-beach/wpb-a-cafe-interior-with-terracotta-mosaic-tile-and-.webp "A cafe interior with terracotta mosaic tile and a mint banquette. || Photo: Spencer Ramirez, Elevated Media / Discover The Palm Beaches")
-![Pizza restaurant storefront at dusk with warm glowing interior and curved wooden bench in foreground](/images/west-palm-beach/wpb-a-pizza-restaurant-storefront-at-dusk-with-a-war.webp "A pizza restaurant storefront at dusk with a warm glowing interior. || Photo: Spencer Ramirez, Elevated Media / Discover The Palm Beaches")
-:::
-
 ## Nearby, outside city limits
 
 ### The Flagler Museum (Whitehall)
@@ -3345,11 +3324,6 @@ City labels only go so far. Two properties in the same town can differ more than
 ## The primary comparison set
 
 Where each place sits:
-
-::: gallery
-![Aerial dusk view of a mixed-use downtown district with a lit open-air dining pavilion, string-lit plaza, and mid-rise hotel/residential buildings](/images/west-palm-beach/wpb-an-aerial-dusk-view-of-a-mixed-use-downtown-dist.webp "An aerial dusk view of a mixed-use downtown district with a lit open-air dining pavilion. || Photo: Leo Diaz / Discover The Palm Beaches")
-![Aerial view of a waterfront downtown skyline, intracoastal waterway and yacht marina at golden hour](/images/west-palm-beach/wpb-the-downtown-waterfront-skyline-intracoastal-wat.webp "The downtown waterfront skyline, Intracoastal Waterway and yacht marina from above. || Photo: Leo Diaz / Discover The Palm Beaches")
-:::
 
 | Place | Government | Setting and water |
 |---|---|---|
@@ -3846,9 +3820,6 @@ The [Downtown Development Authority](https://downtownwpb.com/explore/dining/) sa
 
 ::: gallery
 ![Mediterranean Revival plaza with clock tower, terracotta roofs, and outdoor café patio framed by palms](/images/west-palm-beach/wpb-a-mediterranean-revival-plaza-with-a-clock-tower.webp "A Mediterranean Revival plaza with a clock tower and outdoor cafe patios.")
-![Open-air shopping plaza courtyard with marble fountain plaza, palm trees, and sculptural tree centerpiece](/images/west-palm-beach/wpb-an-open-air-plaza-courtyard-with-a-marble-founta.webp "An open-air plaza courtyard with a marble fountain, palm trees and sculpture. || Photo: Discover The Palm Beaches")
-![Open-air Mediterranean Revival plaza with interactive fountain, clock tower building, and outdoor cafe seating at golden hour](/images/west-palm-beach/wpb-an-open-air-plaza-with-an-interactive-fountain-a.webp "An open-air plaza with an interactive fountain and a clock-tower building. || Photo: Discover The Palm Beaches")
-![Elevated view of a Mediterranean-style outdoor shopping plaza with central lawn, fountain, and palm-lined courtyard](/images/west-palm-beach/wpb-an-elevated-view-of-an-outdoor-shopping-plaza-wi.webp "An elevated view of an outdoor shopping plaza with a central lawn and fountain. || Photo: Discover The Palm Beaches")
 :::
 
 For block-by-block downtown planning, our sister site CondoWPB.com covers [downtown restaurants](https://www.condowpb.com/lifestyle/dining-downtown-wpb), [Clematis Street entertainment](https://www.condowpb.com/lifestyle/clematis-street-entertainment) and the [Nora District](https://www.condowpb.com/lifestyle/nora-district-dining) in more depth.
@@ -5390,13 +5361,6 @@ So let's talk like neighbors about how the place actually works, and about the t
 
 This is the single most misunderstood thing about the market here, and getting it wrong costs people money.
 
-::: gallery
-![Aerial view of South Florida barrier-island coastline with beachfront high-rise condos, Intracoastal Waterway, and turquoise Atlantic](/images/boca-raton/boca-gal-00-the-boca-raton-coastline-from-above-the-atlantic.webp "The Boca Raton coastline from above: the Atlantic beach, the Intracoastal Waterway and beachfront high-rises. || Photo: Discover The Palm Beaches")
-![Aerial panorama of a coastal South Florida downtown corridor with Atlantic Ocean horizon](/images/boca-raton/boca-gal-06-downtown-boca-raton-from-above-looking-east-towa.webp "Downtown Boca Raton from above, looking east toward the Atlantic. || Photo: Discover The Palm Beaches")
-![Beach view framed by coconut palms with boardwalk and lifeguard tower](/images/boca-raton/boca-gal-15-a-beach-boardwalk-lined-with-coconut-palms-with-.webp "A beach boardwalk lined with coconut palms, with a lifeguard tower beyond. || Photo: Discover The Palm Beaches")
-![Beach boardwalk with coconut palms and ocean view](/images/boca-raton/boca-gal-20-a-beach-boardwalk-with-coconut-palms-and-an-ocea.webp "A beach boardwalk with coconut palms and an ocean view. || Photo: Discover The Palm Beaches")
-:::
-
 **"East Boca" and "West Boca" are informal real-estate terms, not official municipal districts.** The City of Boca Raton has irregular boundaries, and the broader Boca mailing area includes unincorporated Palm Beach County. A "Boca Raton, FL" address does not, by itself, tell you that a property is inside the city.
 
 That distinction is not cosmetic. Before you buy, verify for the exact address:
@@ -5542,12 +5506,6 @@ If you want help working through any of it on a specific address, that's exactly
 
 East Boca generally refers to the coastal and downtown side of the area: the beach parks, the A1A corridor, **Mizner Park**, Royal Palm Place, and the older neighborhoods around them. The inland side includes neighborhoods both inside the City and in unincorporated Palm Beach County, and it is where most of the gated and golf communities sit. **Florida Atlantic University** anchors the middle of the city, with a mix of housing, university facilities, and office space around it.
 
-::: gallery
-![Aerial of barrier-island coastline with Intracoastal Waterway, coastal hammock, sandy beach and high-rise condo towers](/images/boca-raton/boca-gal-02-a-barrier-island-between-the-intracoastal-waterw.webp "A barrier island between the Intracoastal Waterway and the Atlantic, with coastal hammock. || Photo: Discover The Palm Beaches")
-![Waterfront promenade park with young palms, brick-paver walkway and Intracoastal views](/images/boca-raton/boca-gal-18-a-waterfront-promenade-park-with-young-palms-and.webp "A waterfront promenade park with young palms and a brick-paver walkway beside the Intracoastal. || Photo: Discover The Palm Beaches")
-![Mediterranean Revival civic building with gold dome cupola, framed by royal palms](/images/boca-raton/boca-gal-25-the-boca-raton-historical-society-building-a-med.webp "The Boca Raton Historical Society building, a Mediterranean Revival civic building with a gold-domed cupola. || Photo: Discover The Palm Beaches")
-:::
-
 **Town Center at Boca Raton sits on the Glades Road corridor between I-95 and the Turnpike** — not west of the Turnpike, which is a common mix-up and one worth getting right if you are judging a commute by where the mall is.
 
 What I would not do is treat those labels as a price map. East is not universally pricier and the inland side is not broadly cheaper. Waterfront homes, country-club communities, condominiums, and inland single-family neighborhoods all carry substantially different purchase prices *and* different recurring costs, and you will find a wide range on both sides of the highway. Price the specific property, dues and assessments included.
@@ -5686,13 +5644,6 @@ If you want a hand working through any of that for a specific property, that is 
     body: `Boca Raton includes waterfront, historic, condominium, and private-club communities, while the commonly used term "West Boca" can cover addresses in both the City of Boca Raton and unincorporated Palm Beach County. Rather than naming one universal "best" neighborhood, it is more useful to compare the property type, location, association obligations, and address-specific due diligence that fit what you are looking for.
 
 What follows is a guide to **representative neighborhood and community types**, not an exhaustive ranking and not a list of every community in the area. Every figure that matters — dues, membership terms, insurance, taxes, water access — is property-specific and has to be verified in writing for the individual address.
-
-::: gallery
-![Aerial view of oceanfront resort and condo towers along a South Florida barrier-island coastline with inlet jetty](/images/boca-raton/boca-gal-14-oceanfront-towers-along-the-barrier-island-seen-.webp "Oceanfront towers along the barrier island, seen from above. || Photo: Discover The Palm Beaches")
-![Aerial of oceanfront high-rise condos between the Intracoastal Waterway and Atlantic coastline](/images/boca-raton/boca-gal-04-oceanfront-high-rise-condos-between-the-intracoa.webp "Oceanfront high-rise condos between the Intracoastal Waterway and the Atlantic. || Photo: Discover The Palm Beaches")
-![Mediterranean Revival shopping plaza with ochre bell tower, royal palms and bougainvillea](/images/boca-raton/boca-gal-30-a-mediterranean-revival-shopping-plaza-with-a-be.webp "A Mediterranean Revival shopping plaza with a bell tower and royal palms. || Photo: Discover The Palm Beaches")
-![Aerial view of Atlantic coastline with beach, golf course, and distant high-rise skyline](/images/boca-raton/boca-gal-07-the-atlantic-coastline-with-its-beach-a-golf-cou.webp "The Atlantic coastline with its beach, a golf course and distant high-rises. || Photo: Discover The Palm Beaches")
-:::
 
 ## Private waterfront communities: Royal Palm Yacht & Country Club and The Sanctuary
 
@@ -5850,13 +5801,6 @@ Two are worth opening before any trip at all: the City's [beach parks and curren
 ## Mizner Park: shops, dining, museum, and amphitheater
 
 Mizner Park is the open-air center of downtown — shops, restaurants, and cafés arranged along a central green, built to be walked rather than parked in front of.
-
-::: gallery
-![Outdoor concert in a Mediterranean-style town center plaza at dusk](/images/boca-raton/boca-gal-27-an-outdoor-concert-in-the-mizner-park-plaza-at-d.webp "An outdoor concert in the Mizner Park plaza at dusk. || Photo: Discover The Palm Beaches")
-![Illuminated vintage-style carousel at twilight](/images/boca-raton/boca-gal-28-a-carousel-lit-up-at-twilight-at-sugar-sand-park.webp "A carousel lit up at twilight at Sugar Sand Park. || Photo: Discover The Palm Beaches")
-![Beach access boardwalk with palm trees and lifeguard tower overlooking turquoise Atlantic](/images/boca-raton/boca-gal-09-a-beach-access-boardwalk-with-palm-trees-and-a-l.webp "A beach access boardwalk with palm trees and a lifeguard tower. || Photo: Discover The Palm Beaches")
-![Public beach with lifeguard tower and dune vegetation under dramatic sky](/images/boca-raton/boca-gal-26-spanish-river-park-s-atlantic-side-beach-with-a-.webp "Spanish River Park's Atlantic-side beach, with a lifeguard tower and dune vegetation. || Photo: Discover The Palm Beaches")
-:::
 
 Two institutions anchor it. The **Boca Raton Museum of Art** sits at the north end at 501 Plaza Real, with a permanent collection, rotating exhibitions, and an art school on the same creative campus. The **Mizner Park Amphitheater** beside it carries concerts, City events, and festival programming through the year.
 
@@ -6046,13 +5990,6 @@ If you're weighing Boca as somewhere to live rather than visit, our [Boca Raton 
 
 This is one of the strongest single arguments for the city. Boca offers an unusually wide range — public, magnet, charter, and a substantial private school corridor — within a relatively compact area.
 
-::: gallery
-![Aerial view of a barrier-island beach with turquoise surf, dune vegetation, and the Intracoastal waterway](/images/boca-raton/boca-gal-08-a-barrier-island-beach-with-turquoise-surf-and-d.webp "A barrier-island beach with turquoise surf and dune vegetation, from above. || Photo: Discover The Palm Beaches")
-![Beach boardwalk walkover leading to a sunny public beach with palm trees and turquoise Atlantic](/images/boca-raton/boca-gal-10-a-boardwalk-walkover-leading-to-a-sunny-public-b.webp "A boardwalk walkover leading to a sunny public beach. || Photo: Discover The Palm Beaches")
-![Leatherback sea turtle hatchling crawling toward the ocean on a beach at dusk](/images/boca-raton/boca-gal-32-a-leatherback-sea-turtle-hatchling-crawling-towa.webp "A leatherback sea turtle hatchling crawling toward the ocean at dusk. || Photo: Discover The Palm Beaches")
-![Wooden lifeguard tower #9 on a sandy beach with green metal roof](/images/boca-raton/boca-gal-21-a-wooden-lifeguard-tower-on-a-sandy-beach.webp "A wooden lifeguard tower on a sandy beach. || Photo: Discover The Palm Beaches")
-:::
-
 For buyers relocating from somewhere with one realistic option, having genuine choice is a meaningful difference. Verify current assignments with the School District of Palm Beach County for any specific address, since boundaries and grades are reviewed annually.
 
 ### You want club life
@@ -6229,13 +6166,6 @@ Neither is better. But the cost of getting it wrong is high enough to be honest 
 
 The strongest single argument. Public, magnet, charter, and a large private school corridor, all within a relatively compact area. For households used to having one realistic option, genuine choice is a substantial difference.
 
-::: gallery
-![Aerial of barrier island between Intracoastal Waterway and Atlantic Ocean with coastal highway and high-rise condos](/images/boca-raton/boca-gal-03-a-barrier-island-between-the-intracoastal-waterw.webp "A barrier island between the Intracoastal Waterway and the Atlantic Ocean, from above. || Photo: Discover The Palm Beaches")
-![Top-down aerial of a sandy beach, dune vegetation, and turquoise surf](/images/boca-raton/boca-gal-12-a-sandy-beach-with-dune-vegetation-and-turquoise.webp "A sandy beach with dune vegetation and turquoise surf, shot from directly above. || Photo: Discover The Palm Beaches")
-![Rocky limestone outcrop in turquoise surf with gentle shore break](/images/boca-raton/boca-gal-16-a-rocky-limestone-outcrop-in-turquoise-surf.webp "A rocky limestone outcrop in turquoise surf. || Photo: Discover The Palm Beaches")
-![Aerial view of a Florida beach with turquoise surf, rock outcrop, and beachgoers under blue umbrellas](/images/boca-raton/boca-gal-13-a-florida-beach-with-turquoise-surf-a-rock-outcr.webp "A Florida beach with turquoise surf, a rock outcrop and beachgoers, from above. || Photo: Discover The Palm Beaches")
-:::
-
 Grades and boundaries are reviewed annually — verify current assignments with the district for any specific address.
 
 ### Planning and upkeep
@@ -6397,13 +6327,6 @@ For anyone wanting funky, walkable, or genuinely affordable, the cons will domin
     body: `## Housing — and the east/west gap
 
 Coastal and east Boca command a substantial premium: older housing, architectural character, walkability, and proximity to the beach parks and Mizner Park.
-
-::: gallery
-![Rocky outcrop in turquoise Atlantic surf with sandy beach foreground](/images/boca-raton/boca-gal-22-a-rocky-outcrop-in-the-atlantic-surf-with-a-sand.webp "A rocky outcrop in the Atlantic surf with a sandy beach in the foreground. || Photo: Discover The Palm Beaches")
-![Top-down drone view of a sandy beach with turquoise surf and dune-vegetation boardwalk](/images/boca-raton/boca-gal-11-a-sandy-beach-with-turquoise-surf-and-dune-veget.webp "A sandy beach with turquoise surf and dune-vegetation boardwalks, shot from directly above. || Photo: Discover The Palm Beaches")
-![Polished stainless-steel abstract sculpture on manicured lawn with modernist campus building and reflecting pond](/images/boca-raton/boca-gal-33-a-polished-stainless-steel-sculpture-on-a-manicu.webp "A polished stainless-steel sculpture on a manicured lawn. || Photo: Discover The Palm Beaches")
-![Large coastal-wildlife tile mosaic mural on a building wall](/images/boca-raton/boca-gal-36-a-large-coastal-wildlife-tile-mosaic-mural-on-a-.webp "A large coastal-wildlife tile mosaic mural on a building wall. || Photo: Discover The Palm Beaches")
-:::
 
 **West Boca is a different market entirely.** Gated golf communities and the large concentration of age-restricted 55+ communities out there offer meaningfully more attainable pricing, often with newer construction and more square footage.
 
@@ -6701,12 +6624,6 @@ Three stops, all from this guide — one of each kind.
 ## Why these matter
 
 Boca gets dismissed as a shopping city with good weather. The dismissal is understandable from the main roads and completely wrong.
-
-::: gallery
-![Lakeside lawn with live oaks, fountain, and outdoor market tents](/images/boca-raton/boca-gal-37-a-lakeside-lawn-with-live-oaks-and-a-fountain.webp "A lakeside lawn with live oaks and a fountain. || Photo: Discover The Palm Beaches")
-![Boca Raton city sign monument framed by royal palms with motion-blurred traffic in foreground](/images/boca-raton/boca-gal-24-a-boca-raton-city-sign-framed-by-royal-palms.webp "A Boca Raton city sign framed by royal palms. || Photo: Discover The Palm Beaches")
-![Aerial of barrier-island coastline with Atlantic beach, golf course, Intracoastal Waterway and waterfront estates](/images/boca-raton/boca-gal-01-a-barrier-island-with-an-atlantic-beach-a-golf-c.webp "A barrier island with an Atlantic beach, a golf course and the Intracoastal Waterway, from above. || Photo: Discover The Palm Beaches")
-:::
 
 The places on this list — a lagoon-side park with tunnels to the beach, a hammock boardwalk and a wetland boardwalk, a reef trail you can reach from the sand, a real art museum, and a university with an open calendar — are what make the city livable rather than just comfortable.
 
@@ -7154,11 +7071,6 @@ That east/west split mirrors the city's housing split almost exactly, and which 
 ## Living here changes how you eat out
 
 Worth naming, because it changes the math for a large share of Boca residents.
-
-::: gallery
-![Illuminated stone fountain in a Mediterranean-style outdoor shopping plaza at dusk](/images/boca-raton/boca-gal-23-an-illuminated-stone-fountain-in-a-mediterranean.webp "An illuminated stone fountain in a Mediterranean-style outdoor plaza at dusk. || Photo: Discover The Palm Beaches")
-![Evening outdoor dining at a restaurant with neon 'KAPOW!' sign and red patio umbrellas](/images/boca-raton/boca-gal-29-evening-outdoor-dining-with-red-patio-umbrellas.webp "Evening outdoor dining with red patio umbrellas. || Photo: Discover The Palm Beaches")
-:::
 
 > If you buy into a golf-and-country-club community, you likely have a food and beverage minimum — an annual amount you're required to spend at club dining. A meaningful part of your restaurant budget is committed before you choose anywhere else.
 
@@ -18728,7 +18640,6 @@ Those are genuinely different lives on the same strip of sand. There's a corrido
 For a great many residents this is exactly right. The association looks after the exterior, the grounds, the pool and the common areas, and plenty of owners value being able to lock the door and travel. That convenience comes with the building's finances and rules attached, which is why the building deserves as much scrutiny as the unit.
 
 ::: gallery
-![Aerial view of a wide white-sand beach with blue umbrellas and high-rise condo towers along the Atlantic shoreline](/images/singer-island/si-gal-03-singer-island-s-beach-from-above-with-oceanf.webp "Singer Island's beach from above, with oceanfront high-rise condominiums. || Photo: Discover The Palm Beaches")
 ![Sunrise over the Atlantic from a wooden beach boardwalk with rope railings](/images/singer-island/si-gal-16-sunrise-from-a-beach-boardwalk-with-rope-rai.webp "Sunrise from a beach boardwalk with rope railings.")
 ![High-rise aerial view of waterfront residential neighborhood and intracoastal at sunset](/images/singer-island/si-gal-14-the-waterfront-neighborhoods-and-the-intraco.webp "The waterfront neighborhoods and the Intracoastal Waterway from a high-rise.")
 ![Rainbow at golden hour over intracoastal waterway and port from a high-rise vantage](/images/singer-island/si-gal-36-a-rainbow-at-golden-hour-over-the-intracoast.webp "A rainbow at golden hour over the Intracoastal Waterway.")
@@ -18756,6 +18667,10 @@ It's worth stating plainly because it justifies everything else.
 Living directly on the Atlantic is materially different from living near it. The light changes all day. You hear surf. You watch weather arrive from a long way out. Sunrise happens in front of you, and in the cooler months you can watch it from bed.
 
 The beach is wide and, along much of the island, quiet. How easily you use it depends on where you live: practical beach access, parking and walkability vary by building and by public access point, so walk the route from the specific address rather than assuming it.
+
+::: gallery
+![Sunrise over the ocean and beach, framed by two residential towers](/images/singer-island/sunrise-over-the-atlantic-between-towers.webp "Sunrise over the Atlantic from a high floor. || Photo by John Oliver")
+:::
 
 ## The places that make an ordinary week work
 
@@ -18871,7 +18786,6 @@ If those trades sound acceptable, our [comparison with the alternatives](/blog/s
 Singer Island is easy to read. One main road runs its length, with the Atlantic to the east and the Lake Worth Lagoon to the west.
 
 ::: gallery
-![Aerial view of oceanfront high-rise condominium towers along a barrier-island beach with turquoise Atlantic water](/images/singer-island/si-gal-00-oceanfront-high-rise-condominiums-along-the-.webp "Oceanfront high-rise condominiums along the barrier island, from above. || Photo: Discover The Palm Beaches")
 ![Beach boardwalk path flanked by coconut palms leading to ocean, with lifeguard tower](/images/singer-island/si-gal-19-a-beach-boardwalk-lined-with-coconut-palms-l.webp "A beach boardwalk lined with coconut palms leading to the ocean.")
 ![Superyachts docked at sunset with sunburst behind clouds](/images/singer-island/si-gal-25-superyachts-docked-at-a-marina-at-sunset.webp "Superyachts docked at a marina at sunset.")
 ![Elevated view of a wide intracoastal lagoon with mangrove shoreline, coastal road, and lush tropical landscaping beneath dramatic cumulus clouds](/images/singer-island/si-gal-41-an-elevated-view-of-a-wide-intracoastal-lago.webp "An elevated view of a wide Intracoastal lagoon with a mangrove shoreline.")
@@ -18922,6 +18836,10 @@ Most of the practical rules in a condo come from your association rather than fr
 Before you commit, request the governing documents, current budget and reserves, insurance information and deductibles, recent board minutes, pending or recent assessments, and the rules that affect your planned use of the unit. Our [Singer Island condo due-diligence checklist](/florida-condo-buyers-due-diligence-checklist) lists what to ask for and why. For a fuller picture of [what it costs to own a Singer Island condo](https://www.condowpb.com/singer-island-condos/buyer-resources/true-cost-of-ownership), CondoWPB.com goes through the pieces.
 
 **In a house**, most of these questions go to the municipality instead: permits for renovations, docks and seawalls, plus any property owners' association rules. Palm Beach Isles, for example, has a [property owners' association](https://www.palmbeachisles.org/).
+
+::: gallery
+![A glass-balconied oceanfront tower rising behind a wide band of sea grapes](/images/singer-island/oceanfront-tower-behind-sea-grapes.webp "An oceanfront tower behind the dune vegetation. || Photo by John Oliver")
+:::
 
 ## Setting up services
 
@@ -19203,8 +19121,6 @@ Conditions, hours and access change. These are the pages to check on the day:
 ::: gallery
 ![Wooden beach boardwalk through sea grape dunes at sunrise](/images/singer-island/si-gal-08-a-wooden-beach-boardwalk-through-sea-grape-d.webp "A wooden beach boardwalk through sea grape dunes at sunrise.")
 ![Manatee swimming in clear turquoise marina water with yachts and a palm-lined island behind](/images/singer-island/si-gal-39-a-manatee-swimming-in-clear-marina-water.webp "A manatee swimming in clear marina water.")
-![Yellow two-story waterfront eco-discovery center at dusk with white columns and railed boardwalk](/images/singer-island/si-gal-51-manatee-lagoon-a-waterfront-discovery-center.webp "Manatee Lagoon, a waterfront discovery center, at dusk. || Photo: Discover The Palm Beaches")
-![Beach access sand path through sea grape dune vegetation](/images/singer-island/si-gal-49-a-beach-access-path-through-sea-grape-dune-v.webp "A beach access path through sea grape dune vegetation. || Photo: Discover The Palm Beaches")
 :::
 
 - **Phil Foster Park and the snorkel trail:** [Palm Beach County: Phil Foster Park](https://discover.pbc.gov/parks/Locations/Phil-Foster.aspx).
@@ -19235,6 +19151,10 @@ Phil Foster Park is a Palm Beach County park directly beneath the Blue Heron Bri
 
 > **Safety:** Conditions change with tide, wind, weather, visibility, boat traffic, and individual ability. Check current conditions, use the county's [safety guidance](https://discover.pbc.gov/parks/Aquatics/About-Our-Beaches.aspx), and do not enter the water beyond your training or comfort level.
 
+::: gallery
+![View from a bridge over a waterfront park with a seawall and palms, with high-rise towers across the lagoon](/images/singer-island/phil-foster-park-and-towers-from-blue-heron-bridge.webp "Phil Foster Park and the island towers, seen from the Blue Heron Bridge. || Photo by John Oliver")
+:::
+
 ## The beaches
 
 Singer Island has a long Atlantic beach. How you get onto it depends on where you're starting from.
@@ -19248,6 +19168,11 @@ Oceanfront residents may have building-specific access, so if you live in a beac
 ![A wide, empty Atlantic beach at dawn on Singer Island, with condominium towers set back from the sand](/images/singer-island/ocean-beach-tower-corridor.webp "The Atlantic beach at dawn, with the island's condominium towers behind it. || Photo by John Oliver"){1400x1050}
 
 Public access, parking, lifeguard coverage and conditions vary by location and can change. Use marked public access points, follow posted flags and current beach conditions, and don't rely on being able to walk continuously along the shoreline from one access point to another.
+
+::: gallery
+![A wooden boardwalk with rope rails running through sea grapes toward a turquoise ocean](/images/singer-island/beach-boardwalk-through-sea-grapes-midday.webp "A boardwalk through the sea grapes to the Atlantic. || Photo by John Oliver")
+![Footprints along wet sand with oceanfront high-rise buildings in the distance](/images/singer-island/beach-footprints-toward-towers.webp "The beach, looking along the shoreline toward the towers. || Photo by John Oliver")
+:::
 
 ## John D. MacArthur Beach State Park
 
@@ -19263,6 +19188,10 @@ The Kennedy Bunker, a Cold War-era shelter built for President Kennedy, is curre
 
 Access is by private boat or by independent water-taxi services, which aren't part of the county park system. Water conditions in the lagoon change with the tide, wind and weather like anywhere else. Check water-taxi schedules, park notices and conditions before you travel: [Palm Beach County: Peanut Island](https://discover.pbc.gov/parks/Pages/PeanutIsland.aspx) · [How to get there](https://discover.pbc.gov/parks/PeanutIsland/Directions.aspx)
 
+::: gallery
+![A low wooded island with a sandy shoreline in a lagoon, with high-rise buildings far behind](/images/singer-island/peanut-island-from-the-water.webp "Peanut Island from the water. || Photo by John Oliver")
+:::
+
 ## Boating, fishing and port traffic
 
 Lake Worth Inlet and the nearby Port of Palm Beach make boating and working-waterfront activity visible parts of life at the island's south end. Conditions, channel information, weather, fishing, charter availability, and marina programming change, so boaters and visitors should verify current details directly with the relevant operator or authority.
@@ -19272,6 +19201,11 @@ Lake Worth Inlet and the nearby Port of Palm Beach make boating and working-wate
 Without your own boat, fishing and dive charters operate from marinas in the area. Anyone fishing should check Florida's [saltwater fishing regulations](https://myfwc.com/fishing/saltwater/recreational/), and boaters its [boating regulations](https://myfwc.com/boating/regulations/).
 
 From the south end you can also watch the inlet itself: sportfishing boats and sailboats share the channel with commercial vessels using the port. Traffic varies with the port's schedule; the [Port of Palm Beach](https://www.portofpalmbeach.com/121/General-Information) publishes general information about its operations.
+
+::: gallery
+![A cruise ship on the Atlantic seen from high above a beach, beside the edge of a tower](/images/singer-island/cruise-ship-offshore-from-a-balcony.webp "A cruise ship offshore, seen from a high floor. || Photo by John Oliver")
+![Yachts docked in clear blue-green water under a bright sky, with a treed shoreline beyond](/images/singer-island/yachts-docked-in-clear-lagoon-water.webp "Yachts docked on the lagoon. || Photo by John Oliver")
+:::
 
 ## Sailfish Marina
 
@@ -19886,9 +19820,12 @@ Neither is an every-day activity. The same spot can be excellent one morning and
 
 ::: gallery
 ![Manatee swimming in clear turquoise marina water with yachts and palm-lined island in background](/images/singer-island/si-gal-40-a-manatee-swimming-in-clear-turquoise-marina.webp "A manatee swimming in clear turquoise marina water.")
-![Visitors watching manatees from an elevated viewing deck](/images/singer-island/si-gal-89-visitors-watching-manatees-from-an-elevated-.webp "Visitors watching manatees from an elevated viewing deck. || Photo: Discover The Palm Beaches")
 ![Sailboat passing a modern waterfront estate at golden hour](/images/singer-island/si-gal-17-a-sailboat-passing-a-modern-waterfront-home-.webp "A sailboat passing a modern waterfront home at golden hour.")
 ![Sportfishing yacht running an inlet past a rock jetty at golden hour, with a modern waterfront estate on the far shore](/images/singer-island/si-gal-88-a-sportfishing-boat-running-the-inlet-past-a.webp "A sportfishing boat running the inlet past a rock jetty at golden hour.")
+:::
+
+::: gallery
+![Spray from a breaking wave over a shelf of exposed rock at sunrise](/images/singer-island/surf-spray-over-exposed-rock-sunrise.webp "Surf breaking over exposed rock at sunrise. || Photo by John Oliver")
 :::
 
 ## A quiet lagoon day: Munyon Island
@@ -19924,6 +19861,10 @@ The island faces the ocean, so sunrise is easy to find. For sunset over the wate
 ![Sailboats at anchor in the lagoon at sunset under an orange sky, seen from the Blue Heron Bridge, with port cranes on the far horizon](/images/singer-island/blue-heron-bridge-anchorage-sunset.webp "The lagoon anchorage at sunset, from the Blue Heron Bridge, near the island. || Photo by John Oliver"){1400x1050}
 
 The Lake Worth Inlet at the island's south end serves the Port of Palm Beach, and parts of the waterfront there are private or restricted. Enjoy it from public places only.
+
+::: gallery
+![Silhouetted palm trees against an orange sunset sky, seen from the sand](/images/singer-island/palms-at-sunset-from-the-beach.webp "Sunset behind the palms, seen from the beach. || Photo by John Oliver")
+:::
 
 ## The habits that make repeat visits better
 
@@ -20107,8 +20048,6 @@ Singer Island is one option in that set. It's the right choice for some buyers a
 Singer Island, Juno Beach, Jupiter and Palm Beach all put the Atlantic close by, in different forms.
 
 ::: gallery
-![Aerial view of a coastal barrier-island community with high-rise condos, marina and anchored sailboats](/images/singer-island/si-gal-02-a-coastal-barrier-island-community-with-high.webp "A coastal barrier-island community with high-rise condominiums and a marina, from above. || Photo: Discover The Palm Beaches")
-![Aerial view of a barrier-island beach with oceanfront high-rise condominium towers](/images/singer-island/si-gal-04-a-barrier-island-beach-with-oceanfront-high-.webp "A barrier-island beach with oceanfront high-rise condominiums, from above. || Photo: Discover The Palm Beaches")
 ![Elevated view over Intracoastal Waterway with anchored sailboats, marina docks and tropical waterfront](/images/singer-island/si-gal-31-an-elevated-view-over-the-intracoastal-water.webp "An elevated view over the Intracoastal Waterway with anchored sailboats and marina docks.")
 ![Elevated view over a sparkling Intracoastal-style waterway with moored sailboats, a motor yacht leaving a wake, and a low barrier island with homes on the far shore](/images/singer-island/si-gal-66-a-sparkling-intracoastal-style-waterway-with.webp "A sparkling Intracoastal-style waterway with moored sailboats.")
 :::
@@ -20122,6 +20061,10 @@ Compare current inventory property by property. The same budget can mean very di
 
 ![A high view along Singer Island's beach, with turquoise water, a wide strip of sand and condominium towers in the foreground](/images/singer-island/oceanfront-towers-beach-high-view.webp "Singer Island's oceanfront towers and beach, from a high-rise. || Photo by John Oliver"){1400x1050}
 
+::: gallery
+![Mid-rise and high-rise buildings along a wide beach, seen from a high floor](/images/singer-island/oceanfront-buildings-and-beach-from-above.webp "Oceanfront buildings and the beach, seen from a high floor. || Photo by John Oliver")
+:::
+
 ## If a house, yard or dockage is the first priority
 
 On the island, single-family options include Palm Beach Shores at the south end and the lagoon-side neighborhoods commonly marketed as Palm Beach Isles and Yacht Harbor. On the mainland nearby, North Palm Beach, Palm Beach Gardens and the Riviera Beach mainland offer their own single-family neighborhoods.
@@ -20131,6 +20074,10 @@ On the island, single-family options include Palm Beach Shores at the south end 
 Whether a home has a dock, a garage, a yard, an HOA, waterfront rights or practical boat access depends on the specific property, not the area. For boaters, the dock, the water depth, any fixed bridges on the route and the distance to the inlet all vary by address.
 
 ![Boats crossing the lagoon at dusk toward a marina and low-rise buildings on the island, seen from the Blue Heron Bridge](/images/singer-island/lagoon-dusk-island-marina.webp "The lagoon at dusk, looking toward the island from the Blue Heron Bridge. || Photo by John Oliver"){1400x1050}
+
+::: gallery
+![A neighborhood of low houses and palms with a lagoon beyond, seen from a high floor](/images/singer-island/island-homes-and-lagoon-from-above.webp "Houses on the lagoon side of the island, seen from a high floor. || Photo by John Oliver")
+:::
 
 ## If urban life and walkability are the first priority
 
@@ -34324,13 +34271,6 @@ The [North Palm Beach Library](https://www.village-npb.org/1079/Library) at 303 
 ## Nearby Beaches and Nature Destinations
 
 North Palm Beach is on the mainland and has no Atlantic beach. The places below are **outside the Village** unless noted, with their own owners and rules. We give no drive times, which change with traffic, bridges and season.
-
-::: gallery
-![Aerial view of a narrow barrier island with a mangrove-covered lagoon, a long sandy beach and turquoise Atlantic surf beside the Intracoastal Waterway](/images/north-palm-beach/macarthur-beach-aerial-shoreline.webp "An aerial view of John D. MacArthur Beach State Park, listed with a North Palm Beach mailing address. || Photo: Discover The Palm Beaches")
-![Aerial view of turquoise Atlantic surf along an undeveloped barrier-island beach with the Intracoastal Waterway behind it](/images/north-palm-beach/macarthur-beach-aerial-surf.webp "The park's Atlantic shoreline from above. || Photo: Discover The Palm Beaches")
-![A wooden boardwalk leading through coastal dunes to the Atlantic shoreline](/images/north-palm-beach/macarthur-beach-boardwalk-dunes.webp "A boardwalk through the dunes to the beach. || Photo: Discover The Palm Beaches")
-![A long wooden boardwalk pier over a coastal lagoon lined with mangroves](/images/north-palm-beach/macarthur-beach-lagoon-pier.webp "A boardwalk over the lagoon's mangroves. || Photo: Discover The Palm Beaches")
-:::
 
 - **[John D. MacArthur Beach State Park](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park)**, 10900 Jack Nicklaus Drive, is a state park with a nature center, trails and an entrance fee; see the [hours and fees page](https://www.floridastateparks.org/parks-and-trails/john-d-macarthur-beach-state-park/hours-fees). It carries a North Palm Beach mailing address, but it is a state facility. We could not confirm from the state's pages whether the land lies inside the Village.
 - **Singer Island** has county beach parks, including [Ocean Reef Park](https://discover.pbc.gov/parks/Locations/Ocean-Reef.aspx) and [Phil Foster Park](https://discover.pbc.gov/parks/Locations/Phil-Foster.aspx), which are outside the Village. Phil Foster requires a permit for boat-trailer parking; check each page for parking and fees.
