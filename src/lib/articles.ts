@@ -502,7 +502,7 @@ Neither list is better than the other. They describe priorities, and our [Jupite
 
 ## The bottom line
 
-Jupiter delivers a water-shaped, lower-rise coastal life that is hard to find elsewhere in South Florida, and it delivers it differently to every address. The lighthouse, the dog beach, the river and the parks are real. So are the jurisdiction lines, the flood maps, the bridge openings and the association rules. Get the specifics for one property, and the rest of the picture tends to take care of itself.
+Jupiter delivers a water-shaped, lower-rise coastal life that is hard to find elsewhere in South Florida, and it delivers it differently to every address. The lighthouse, the dog beach, the river and the parks are real. So are the jurisdiction lines, the flood maps, the bridge openings and the association rules. Get the specifics for one property, and the rest of the picture tends to take care of itself. If golf is on your list, [Trump National Jupiter and Eagle Tree](/communities/trump-national-jupiter) is one place where buying the home and joining the club are separate decisions.
 
 For more, read the [Jupiter community guide](/communities/jupiter), the [local guide](/blog/local-guide-to-jupiter-florida), the [neighborhoods guide](/blog/best-neighborhoods-in-jupiter-florida) and the [pros and cons](/blog/pros-and-cons-of-living-in-jupiter-florida).`,
     faqs: [
