@@ -7,6 +7,7 @@ import PgaListings from '@/components/pga/PgaListings'
 import PgaMapSection from '@/components/pgaMap/PgaMapSection'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
 import {
+  FORMS,
   GUIDE_LIST,
   HEROES,
   HUB_NAME,
@@ -15,11 +16,11 @@ import {
   REVIEWED,
   SMALL_SAMPLE,
   SOURCES,
+  countySummary,
+  formOf,
   getGuide,
-  golfExposure,
   money,
   moneyShort,
-  waterExposure,
 } from '@/lib/pgaNational'
 import { SITE_URL } from '@/lib/site'
 
@@ -52,6 +53,10 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
   const related = g.related.map((s) => getGuide(s)).filter((x): x is NonNullable<typeof x> => Boolean(x))
   const s = n.sales
   const small = s.n < SMALL_SAMPLE
+  const form = formOf(g)
+  const condo = form === 'condo'
+  const homeForm = FORMS[form]
+  const checklist = [...CHECKLIST, ...(g.checklist ?? [])]
 
   const INFO_LABEL = 'Request Neighborhood Information'
   const formTypes: ClubInquiryType[] = ['neighborhood-match', 'listing-alerts', 'private-showing', 'recent-sales', 'ownership-costs', 'membership-fees', 'home-valuation']
@@ -117,7 +122,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
     { label: 'Sales recorded', value: String(s.n), sub: `${REVIEWED.salesFrom} to ${REVIEWED.salesTo}` },
     { label: 'Median sale price', value: s.median ? money(s.median) : 'No sales', sub: small && s.n > 0 ? `Of ${s.n} ${s.n === 1 ? 'sale' : 'sales'}` : undefined },
     { label: 'Range of sale prices', value: s.n > 1 ? `${moneyShort(s.min)} to ${moneyShort(s.max)}` : s.n === 1 ? money(s.median) : 'No sales' },
-    { label: 'Median price per sq ft', value: s.medianPpsf ? money(s.medianPpsf) : 'Not available', sub: 'Of area under air' },
+    { label: 'Median price per sq ft', value: s.medianPpsf ? money(s.medianPpsf) : 'Not available', sub: condo ? 'Of county total area' : 'Of area under air' },
     { label: 'Latest recorded sale', value: longDate(s.latest) },
   ]
 
@@ -164,11 +169,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
             <h2 id="pga-n-overview" className={h2}>About {n.name}</h2>
             <div className="mt-5 space-y-4 leading-8 text-slate-600">
               {g.story.map((p) => (<p key={p.slice(0, 32)}>{p}</p>))}
-              <p>
-                In county records, {n.name} has {n.homes} homes. Most were built {n.yearBuilt!.p10 === n.yearBuilt!.p90 ? `in ${n.yearBuilt!.p10}` : `between ${n.yearBuilt!.p10} and ${n.yearBuilt!.p90}`},
-                with a median of {n.livingArea!.median.toLocaleString('en-US')} square feet under air on a median lot of {n.lotAcres!.median.toFixed(2)} of an acre.
-                {' '}{golfExposure(n).replace(/^./, (ch) => ch.toUpperCase())}, and {waterExposure(n)}.
-              </p>
+              <p>{countySummary(n, form, g.noun)}</p>
             </div>
             <p className="mt-5 text-sm">
               <Link href={HUB_PATH} className={textLink}>See how {n.name} fits into PGA National →</Link>
@@ -186,8 +187,8 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
               ))}
             </dl>
             <p className="mt-3 text-xs leading-6 text-slate-500">
-              Counts, sizes and years are from Palm Beach County parcel and Property Appraiser records read {REVIEWED.records}. Sizes
-              show the middle 80 percent of homes.
+              Counts, sizes, years and sales are from Palm Beach County parcel and Property Appraiser records read {REVIEWED.records}. Sizes
+              show the middle 80 percent of {condo ? 'units' : 'homes'}.
             </p>
           </div>
         </div>
@@ -300,14 +301,37 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* Ownership and association */}
+      {g.ownership && (
+        <section id="ownership" className={`scroll-mt-24 ${section}`} aria-labelledby="pga-n-ownership">
+          <div className={wrap}>
+            <p className={eyebrow}>Ownership and association</p>
+            <h2 id="pga-n-ownership" className={h2}>How ownership works in {n.name}</h2>
+            <p className={lead}>{g.ownership.intro}</p>
+            <dl className="mt-8 grid gap-4 md:grid-cols-2">
+              {g.ownership.items.map((item) => (
+                <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+                  <dt className="font-serif text-lg font-semibold text-slate-900">{item.label}</dt>
+                  <dd className="mt-2 text-sm leading-7 text-slate-600">{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-xs leading-6 text-slate-500">
+              Checked {REVIEWED.facts}. Recorded documents, board rules and budgets control, and they change; read the current ones for
+              the home you are buying. This is general information, not legal advice.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Ownership costs */}
-      <section id="costs" className={`scroll-mt-24 ${section}`} aria-labelledby="pga-n-costs">
+      <section id="costs" className={`scroll-mt-24 ${g.ownership ? 'bg-slate-50 ' : ''}${section}`} aria-labelledby="pga-n-costs">
         <div className={wrap}>
           <p className={eyebrow}>Ownership costs</p>
           <h2 id="pga-n-costs" className={h2}>What it costs to own in {n.name}</h2>
           <p className={lead}>
-            Three layers, and only the first two come with the home. We print the structure and who to ask, not amounts: {n.name}’s dues
-            could not be confirmed from the association, and the club does not publish its prices.
+            Three layers, and only the first two come with the home. Ask us for current dues at {n.name}; the club does not publish its
+            prices.
           </p>
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
             <div className={card}>
@@ -332,7 +356,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
           </div>
           <p className="mt-8 text-sm font-semibold text-slate-900">Ask for these on any {n.name} home:</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {CHECKLIST.map((item) => (
+            {checklist.map((item) => (
               <li key={item} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-7 text-slate-700 shadow-card">
                 <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-report-gold" aria-hidden="true" />
                 {item}
@@ -348,7 +372,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
       </section>
 
       {/* Similar neighborhoods */}
-      <section className={`bg-slate-50 ${section}`} aria-labelledby="pga-n-similar">
+      <section className={`${g.ownership ? '' : 'bg-slate-50 '}${section}`} aria-labelledby="pga-n-similar">
         <div className={wrap}>
           <p className={eyebrow}>Keep exploring</p>
           <h2 id="pga-n-similar" className={h2}>Neighborhoods like {n.name}</h2>
@@ -359,7 +383,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
                   <span className="font-serif text-xl font-semibold text-slate-900 group-hover:text-gold-700">{r.n.name}</span>
                   <span className="mt-2 text-sm leading-6 text-slate-600">{r.distinguishing}</span>
                   <span className="mt-auto pt-4 text-xs text-slate-500">
-                    {r.n.homes} homes · median recorded sale {r.n.sales.median ? moneyShort(r.n.sales.median) : 'n/a'}
+                    {r.n.homes} {r.noun ?? FORMS[formOf(r)].many} · median recorded sale {r.n.sales.median ? moneyShort(r.n.sales.median) : 'n/a'}
                   </span>
                 </Link>
               </li>
@@ -375,7 +399,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
             ))}
             <li>
               <Link href={`${HUB_PATH}#compare`} className="inline-flex rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700">
-                Compare all ten side by side →
+                Compare all {GUIDE_LIST.length} neighborhood guides →
               </Link>
             </li>
           </ul>
@@ -383,7 +407,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
       </section>
 
       {/* FAQ */}
-      <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="pga-n-faq">
+      <section id="faqs" className={`scroll-mt-24 ${g.ownership ? 'bg-slate-50 ' : ''}${section}`} aria-labelledby="pga-n-faq">
         <div className="mx-auto max-w-4xl">
           <h2 id="pga-n-faq" className={h2}>Questions about {n.name}</h2>
           <dl className="mt-8 space-y-4">
@@ -414,7 +438,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
           <div>
             <h2 className="font-serif text-3xl font-semibold">Selling in {n.name}</h2>
             <p className="mt-3 text-white/90">
-              We price from the sales on your own streets, adjusted for your lot, plan and updates, and show you the work.
+              We price from the sales in {homeForm.sellFrom}, and show you the work.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <InquiryLink type="home-valuation" className={btnPrimary}>Request a Home Valuation</InquiryLink>
@@ -436,7 +460,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
             </p>
             <ul className="mt-6 space-y-2 text-sm leading-7 text-slate-600">
               <li>New {n.name} listings as they reach the MLS</li>
-              <li>Recent sales on a specific street</li>
+              <li>Recent sales {condo ? 'in a specific building' : 'on a specific street'}</li>
               <li>Current association and club costs for one home</li>
               <li>A valuation if you own here</li>
             </ul>
@@ -456,28 +480,20 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
 
       {/* Sources */}
       <section className="bg-slate-50 px-6 py-12 sm:px-8" aria-labelledby="pga-n-sources">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
+        <div className="mx-auto max-w-6xl">
           <div>
             <h2 id="pga-n-sources" className="text-sm font-semibold uppercase tracking-wider text-slate-700">Sources for this page</h2>
-            <ul className="mt-3 space-y-2 text-sm leading-6">
+            <ul className="mt-3 grid gap-x-10 gap-y-2 text-sm leading-6 lg:grid-cols-2">
               <li><a href={SOURCES.poaCommunities} {...ext} className={textLink}>PGA Property Owners Association: communities</a><span className="text-slate-600">. The association’s description of {n.name}.</span></li>
               <li><a href={SOURCES.poaGates} {...ext} className={textLink}>PGA POA: gate access</a><span className="text-slate-600">. Which gates register guests, and when.</span></li>
               <li><a href={SOURCES.poaManagers} {...ext} className={textLink}>PGA POA: management companies, November 25, 2025</a><span className="text-slate-600">. The association’s manager.</span></li>
               <li><a href={SOURCES.poaLease} {...ext} className={textLink}>PGA POA: lease application package</a><span className="text-slate-600">. Master leasing rules.</span></li>
               <li><a href={SOURCES.cityHoaList} {...ext} className={textLink}>City of Palm Beach Gardens: association list</a><span className="text-slate-600">. The association’s legal name.</span></li>
               <li><a href={SOURCES.countyParcels} {...ext} className={textLink}>Palm Beach County parcel layer</a><span className="text-slate-600">. Home count, streets, lot sizes, golf and lake adjacency, the map outline.</span></li>
-              <li><a href={SOURCES.propertyAppraiser} {...ext} className={textLink}>Palm Beach County Property Appraiser</a><span className="text-slate-600">. Year built, area under air and recorded sales.</span></li>
+              <li><a href={SOURCES.propertyAppraiser} {...ext} className={textLink}>Palm Beach County Property Appraiser</a><span className="text-slate-600">. Year built, {condo ? 'total area' : 'area under air'} and recorded sales.</span></li>
               <li><a href={SOURCES.resortMembership} {...ext} className={textLink}>PGA National Resort: membership</a><span className="text-slate-600">. Membership categories.</span></li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-700">What we could not verify</h2>
-            <ul className="mt-3 space-y-2.5 text-sm leading-6 text-slate-700">
-              {g.notVerified.map((x) => (
-                <li key={x} className="flex items-start gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
-                  {x}
-                </li>
+              {g.sources?.map((x) => (
+                <li key={x.url + x.label}><a href={x.url} {...ext} className={textLink}>{x.label}</a><span className="text-slate-600">. {x.used}.</span></li>
               ))}
             </ul>
           </div>

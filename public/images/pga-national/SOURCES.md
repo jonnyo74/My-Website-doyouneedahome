@@ -114,6 +114,14 @@ out has to be shot:
 A non-tournament visit solves this entirely: the same subjects, no athletes, no sponsor
 signage, no question to ask anyone.
 
+## Second ten neighborhood pages (added 2026-12-05)
+
+Golf Villas, Glenwood, Barclay Club, Club Cottages, Lexington Green, Eagleton Lakes,
+Villa D'Este, Bristol Club, Prestwick Chase and Windermere reuse the same three stock
+golf photos plus John's Bear Trap photo (Eagleton Lakes and Windermere, captioned as
+the Champion course marker, not as either neighborhood). No new photography. To replace
+a hero, add it to `HEROES` in `src/lib/pgaNational.ts` and point the page's `hero` at it.
+
 ## Hub and neighborhood pages (added 2026-12-05)
 
 The PGA National hub (`/communities/pga-national`) and the ten neighborhood pages

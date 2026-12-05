@@ -1,6 +1,6 @@
 // Run with: npm test
 //
-// Guards the PGA National hub and its ten neighborhood pages: the dataset built
+// Guards the PGA National hub and its twenty neighborhood pages: the dataset built
 // by scripts/build-pga-national-data.py, the copy in pgaNational.ts, the entries
 // in communities.ts that route and index the pages, and the address matching
 // that decides which listing belongs to which neighborhood. Offline: it reads
@@ -15,6 +15,7 @@ import {
   COURSES,
   GOLF_NOTES,
   GUIDE_COPY,
+  GUIDE_GROUPS,
   GUIDE_LIST,
   HEROES,
   HUB_FAQS,
@@ -23,6 +24,7 @@ import {
   HUB_SLUG,
   MEMBERSHIP,
   NEARBY,
+  countySummary,
   getGuide,
 } from './pgaNational.ts'
 import { bandsFrom, inBand, looseIndex, neighborhoodFor, normalizeAddress, toPgaListings } from './pgaNationalListings.ts'
@@ -41,33 +43,48 @@ const TEN = [
   'general-pointe-pga-national',
 ]
 
+/** The second ten (the high-transaction brief): townhomes, cottages, condos and smaller single-family homes. */
+const SECOND_TEN = [
+  'golf-villas-pga-national',
+  'glenwood-pga-national',
+  'barclay-club-pga-national',
+  'club-cottages-pga-national',
+  'lexington-green-pga-national',
+  'eagleton-lakes-pga-national',
+  'villa-deste-pga-national',
+  'bristol-club-pga-national',
+  'prestwick-chase-pga-national',
+  'windermere-pga-national',
+]
+const ALL = [...TEN, ...SECOND_TEN]
+
 const communities = readFileSync(new URL('./communities.ts', import.meta.url), 'utf8')
 const INDEX = addressIndex as Record<string, string>
 const LOOSE = looseIndex(INDEX)
 // A frame around PGA National; anything outside it is a data error.
 const inFrame = ([lng, lat]: LngLat) => lng > -80.19 && lng < -80.11 && lat > 26.8 && lat < 26.86
 
-describe('the approved ten', () => {
-  it('is exactly the ten neighborhoods in the brief, each with data, copy and a guide', () => {
-    assert.deepEqual([...GUIDE_LIST.map((g) => g.slug)].sort(), [...TEN].sort())
-    assert.deepEqual([...GUIDES.map((g) => g.key)].sort(), [...TEN].sort())
-    for (const slug of TEN) {
+describe('the approved twenty', () => {
+  it('is exactly the twenty neighborhoods in the two briefs, each with data, copy and a guide', () => {
+    assert.deepEqual([...GUIDE_LIST.map((g) => g.slug)].sort(), [...ALL].sort())
+    assert.deepEqual([...GUIDES.map((g) => g.key)].sort(), [...ALL].sort())
+    for (const slug of ALL) {
       assert.ok(GUIDE_COPY[slug], `${slug} copy`)
       assert.ok(getGuide(slug), `${slug} guide`)
       assert.ok((getNeighborhood(slug)?.homes ?? 0) > 0, `${slug} homes`)
     }
   })
 
-  it('has a communities.ts entry for the hub and each of the ten, so they route and reach the sitemap', () => {
-    for (const slug of [HUB_SLUG, ...TEN]) {
+  it('has a communities.ts entry for the hub and each guide, so they route and reach the sitemap', () => {
+    for (const slug of [HUB_SLUG, ...ALL]) {
       assert.equal(communities.split(`\n    slug: '${slug}',`).length, 2, `${slug} appears once in communities.ts`)
     }
   })
 
   it('gives every page a unique title and description of a sane length', () => {
     const metas = [HUB_META, ...GUIDE_LIST.map((g) => ({ title: g.metaTitle, description: g.metaDescription }))]
-    assert.equal(new Set(metas.map((m) => m.title)).size, 11)
-    assert.equal(new Set(metas.map((m) => m.description)).size, 11)
+    assert.equal(new Set(metas.map((m) => m.title)).size, 21)
+    assert.equal(new Set(metas.map((m) => m.description)).size, 21)
     for (const m of metas) {
       assert.ok(m.title.length <= 70, m.title)
       assert.ok(m.description.length >= 120 && m.description.length <= 160, `${m.title}: ${m.description.length}`)
@@ -78,7 +95,7 @@ describe('the approved ten', () => {
     for (const g of GUIDE_LIST) {
       assert.ok(g.allFaqs.length >= 6 && g.allFaqs.length <= 10, `${g.slug} has ${g.allFaqs.length} FAQs`)
       assert.equal(new Set(g.allFaqs.map((f) => f.q)).size, g.allFaqs.length, `${g.slug} repeats a question`)
-      for (const r of g.related) assert.ok(TEN.includes(r) && r !== g.slug, `${g.slug} related ${r}`)
+      for (const r of g.related) assert.ok(ALL.includes(r) && r !== g.slug, `${g.slug} related ${r}`)
     }
     assert.ok(HUB_FAQS.length >= 6)
   })
@@ -89,13 +106,22 @@ describe('copy rules', () => {
     // Recorded sale prices come from the dataset, never from typed copy, so no
     // hand-written passage should carry a dollar sign at all.
     const typed = [
-      ...Object.values(GUIDE_COPY).flatMap((c) => [c.tagline, c.distinguishing, c.gate, c.story, c.golfNote, c.location, ...c.notVerified].flat()),
+      ...Object.values(GUIDE_COPY).flatMap((c) => [c.tagline, c.distinguishing, c.gate, c.story, c.golfNote, c.location, JSON.stringify(c.faqs), JSON.stringify(c.ownership ?? {}), c.checklist ?? []].flat(2)),
       ...HUB_INTRO,
       ...GOLF_NOTES,
       JSON.stringify(MEMBERSHIP),
       JSON.stringify(AMENITIES),
     ]
     for (const t of typed) assert.ok(!String(t).includes('$'), String(t).slice(0, 90))
+  })
+
+  it('says nothing is unconfirmed or could not be verified', () => {
+    const banned = /unconfirmed|not (been )?confirmed|(could|can) ?not (confirm|verify|place)|couldn.t (confirm|verify)|we (have not|haven.t) (confirmed|seen)|we (found|did not find)|(document|source)s? we found|not verif|we could (draw|map|tie)|(some|online|rental) (listings|directories)|listings (mention|disagree|contradict)|listing site/i
+    const files = ['./pgaNational.ts', '../components/PgaNationalLanding.tsx', '../components/PgaNeighborhoodLanding.tsx', '../components/pgaMap/PgaMapSection.tsx']
+    for (const f of files) {
+      const hit = readFileSync(new URL(f, import.meta.url), 'utf8').match(banned)
+      assert.equal(hit, null, `${f}: ${hit?.[0]}`)
+    }
   })
 
   it('labels every stock hero as illustrative and not PGA National', () => {
@@ -119,6 +145,44 @@ describe('copy rules', () => {
   })
 })
 
+describe('condos, townhomes and cottages', () => {
+  const second = () => SECOND_TEN.map((slug) => getGuide(slug)!)
+
+  it('never talks about lots or golf frontage on a condominium page', () => {
+    const condos = second().filter((g) => g.form === 'condo')
+    assert.equal(condos.length, 2)
+    for (const g of condos) {
+      assert.ok(!g.facts.some((f) => /^(Lot size|Golf and water)$/.test(f.label)), g.slug)
+      assert.ok(!countySummary(g.n, 'condo').includes('lot'), g.slug)
+      assert.ok(g.n.livingArea, `${g.slug} has a size`)
+      for (const f of g.allFaqs) assert.ok(!/under air|single-family|undefined|NaN/.test(f.a), `${g.slug}: ${f.q}`)
+      assert.ok(g.ownership!.items.some((i) => /habitable stories/.test(i.text)), `${g.slug} states the three-story rule`)
+    }
+  })
+
+  it('does not call a townhome or cottage a single-family home', () => {
+    for (const g of second().filter((x) => x.form)) {
+      assert.ok(!g.facts.some((f) => f.value.includes('single-family')), g.slug)
+    }
+  })
+
+  it('gives each new page its own ownership notes', () => {
+    for (const g of second()) {
+      assert.ok(g.ownership && g.ownership.items.length >= 6, g.slug)
+    }
+  })
+
+  it('asks no hand-written question on two pages, and repeats no hand-written answer', () => {
+    const faqs = Object.values(GUIDE_COPY).flatMap((c) => c.faqs)
+    assert.equal(new Set(faqs.map((f) => f.q)).size, faqs.length)
+    assert.equal(new Set(faqs.map((f) => f.a)).size, faqs.length)
+  })
+
+  it('shows every guide once in the hub groups', () => {
+    assert.deepEqual(GUIDE_GROUPS.flatMap((g) => g.guides.map((x) => x.slug)).sort(), [...ALL].sort())
+  })
+})
+
 describe('map data', () => {
   it('keeps every shape, label, entrance and pin inside the PGA National frame', () => {
     const [[s, w], [n, e]] = boundsOf([BOUNDARY])
@@ -134,7 +198,7 @@ describe('map data', () => {
 
   it('frames a neighborhood view around the neighborhood, inside the hub view', () => {
     const [[hs, hw], [hn, he]] = viewBounds({ view: 'hub' })
-    for (const slug of TEN) {
+    for (const slug of ALL) {
       const [[s, w], [n, e]] = viewBounds({ view: 'neighborhood', slug })
       const [lng, lat] = getNeighborhood(slug)!.position
       assert.ok(lat > s && lat < n && lng > w && lng < e, slug)
@@ -155,7 +219,7 @@ describe('matching a listing to its neighborhood', () => {
 
   it('normalizes case, punctuation and street-type words the same way the build script does', () => {
     assert.equal(normalizeAddress('12 Alnwick Rd.'), normalizeAddress('12 ALNWICK ROAD'))
-    for (const slug of TEN) assert.equal(neighborhoodFor(sample(slug), INDEX, LOOSE), slug)
+    for (const slug of ALL) assert.equal(neighborhoodFor(sample(slug), INDEX, LOOSE), slug)
   })
 
   it('matches when the MLS adds a street directional the county leaves out', () => {

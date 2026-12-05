@@ -50,6 +50,10 @@ export interface PgaNeighborhood {
   yearBuilt: { min: number; max: number; p10: number; p90: number; n: number } | null
   /** Area under air in square feet, from the Property Appraiser. */
   livingArea: (Range & { n: number }) | null
+  /** Parcels by bedroom count, where the Property Appraiser records it. */
+  bedrooms?: Record<string, number> | null
+  /** Parcels by roof cover, as the Property Appraiser words it. */
+  roofCover?: Record<string, number> | null
   /** Warranty-deed sales recorded in the window below. */
   sales: { n: number; median: number | null; min: number | null; max: number | null; medianPpsf: number | null; latest: string | null }
   outline: OutlineGeometry

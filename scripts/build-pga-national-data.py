@@ -57,7 +57,7 @@ RESIDENTIAL = {'SINGLE FAMILY', 'TOWNHOUSE', 'CONDOMINIUM'}
 # whole plat is one neighborhood.
 P = 'PGA RESORT COMMUNITY '
 NEIGHBORHOODS = {
-    # The ten guide pages
+    # Guide pages, first ten (December 2026)
     'preston-estates-pga-national': ('Preston Estates', 'estate', True, [(r'^' + P + r'PL OF PRESTON$', None, None), (r'PRESTON GOLFV', None, None), (r'PRESTON LAKES', None, None)]),
     'grand-cay-pga-national': ('Grand Cay', 'estate', True, [(r'^GRAND CAY$', None, None)]),
     'marlwood-estates-pga-national': ('Marlwood Estates', 'estate', True, [(r'^' + P + r'PL NO 4$', None, None), (r'^' + P + r'PL NO 5$', None, None), (r'^' + P + r'PL 6$', None, None)]),
@@ -71,33 +71,33 @@ NEIGHBORHOODS = {
     # The rest of the POA directory (no guide page yet)
     'augusta-pointe': ('Augusta Pointe', 'golf', False, [(r'PL OF AUGUSTA', None, None)]),
     'diamond-head': ('Diamond Head', 'golf', False, [(r'^DIAMOND HEAD$', None, None)]),
-    'eagleton-lakes': ('Eagleton Lakes', 'golf', False, [(r'PL OF EAGLETON$', None, None), (r'PL OF EAGLETON 2$', None, None)]),
+    'eagleton-lakes-pga-national': ('Eagleton Lakes', 'golf', True, [(r'PL OF EAGLETON$', None, None), (r'PL OF EAGLETON 2$', None, None)]),
     'the-masters': ('The Masters', 'golf', False, [(r'^MASTERS AT EAGLETON', None, None)]),
     'pinehurst': ('Pinehurst', 'golf', False, [(r'PL OF PINEHURST', None, None)]),
     'monterey-pointe': ('Monterey Pointe', 'single-family', False, [(r'MONTEREY POIN', None, None)]),
     'coventry': ('Coventry', 'single-family', False, [(r'PL OF COVENTRY', None, None)]),
-    'barclay-club': ('Barclay Club', 'single-family', False, [(r'^BARCLAY CLUB', None, None)]),
-    'bristol-club': ('Bristol Club', 'single-family', False, [(r'^BRISTOL CLUB', None, None)]),
+    'barclay-club-pga-national': ('Barclay Club', 'single-family', True, [(r'^BARCLAY CLUB', None, None)]),
+    'bristol-club-pga-national': ('Bristol Club', 'single-family', True, [(r'^BRISTOL CLUB', None, None)]),
     'canterbury': ('Canterbury', 'single-family', False, [(r'^CANTERBURY', None, None)]),
     'ironwood': ('Ironwood', 'single-family', False, [(r'IRONWOOD', None, None)]),
-    'villa-deste': ('Villa D’Este', 'single-family', False, [(r'^VILLA D ESTE$', None, None)]),
+    'villa-deste-pga-national': ('Villa D’Este', 'single-family', True, [(r'^VILLA D ESTE$', None, None)]),
     'preston-courts': ('Preston Courts', 'patio', False, [(r'PRESTON COURT', None, None)]),
     'fairway-villas': ('Fairway Villas', 'patio', False, [(r'^FAIRWAY VILLAS$', None, None)]),
     'patio-homes': ('Patio Homes', 'patio', False, [(r'^PGA PATIO HOMES$', None, None)]),
     'heather-run': ('Heather Run', 'patio', False, [(r'HEATHER RUN', None, None)]),
-    'club-cottages': ('Club Cottages', 'patio', False, [(r'^PGA CLUB COTTAGES$', None, None)]),
+    'club-cottages-pga-national': ('Club Cottages', 'patio', True, [(r'^PGA CLUB COTTAGES$', None, None)]),
     'villas-of-burwick-and-thurston': ('Villas of Burwick & Thurston', 'townhome', False, [(r'^VILLAS OF (BURWICK|THURSTON)', None, None)]),
     'villas-of-glengary': ('Villas of Glengary', 'townhome', False, [(r'^VILLAS OF GLENGARY$', None, None), (r'^TOWNHOMES OF GLEN GARY$', None, None)]),
     'townhomes-of-marlwood': ('Townhomes of Marlwood', 'townhome', False, [(r'PL OF TOWNHOMES OF', None, None)]),
-    'prestwick-chase': ('Prestwick Chase', 'townhome', False, [(r'PRESTWICK CHA', None, None)]),
-    'windermere': ('Windermere', 'townhome', False, [(r'WINDERMERE', None, None)]),
-    'glenwood': ('Glenwood', 'townhome', False, [(r'^GLENWOOD TWNHS', None, None)]),
+    'prestwick-chase-pga-national': ('Prestwick Chase', 'townhome', True, [(r'PRESTWICK CHA', None, None)]),
+    'windermere-pga-national': ('Windermere', 'townhome', True, [(r'WINDERMERE', None, None)]),
+    'glenwood-pga-national': ('Glenwood', 'townhome', True, [(r'^GLENWOOD TWNHS', None, None)]),
     'resort-villas': ('Resort Villas', 'townhome', False, [(r'^TR M3 PL$', None, None)]),
-    'golf-villas': ('Golf Villas', 'condo', False, [(r'^GOLF VILLAS COND', None, None)]),
+    'golf-villas-pga-national': ('Golf Villas', 'condo', True, [(r'^GOLF VILLAS COND', None, None)]),
     'legends': ('Legends', 'condo', False, [(r'^LEGENDS COND', None, None)]),
     'ryder-cup-villas': ('Ryder Cup Villas', 'condo', False, [(r'^RYDER CUP VILLAS', None, None)]),
     'dunbar-woods': ('Dunbar Woods', 'condo', False, [(r'^DUNBAR WOODS COND', None, None)]),
-    'lexington-green': ('Lexington Green', 'condo', False, [(r'^LEXINGTON GREEN COND', None, None)]),
+    'lexington-green-pga-national': ('Lexington Green', 'condo', True, [(r'^LEXINGTON GREEN COND', None, None)]),
     'meadow-brook': ('Meadow Brook', 'condo', False, [(r'^MEADOWBROOK', None, None)]),
     'cypress-point': ('Cypress Point', 'condo', False, [(r'^CYPRESS POINT COND', None, None)]),
     'lakes-condo': ('Lakes Condo', 'condo', False, [(r'^LAKES COND', None, None)]),
@@ -235,7 +235,10 @@ def read_pao(pcn):
             return float((v or '').replace(',', ''))
         except ValueError:
             return None
-    return {'year': num(lab('Year Built')), 'area': num(lab('Area Under Air')),
+    # Condominium pages carry no "Area Under Air"; they give "Total Square Feet",
+    # which the Appraiser notes may indicate living area in residential property.
+    return {'year': num(lab('Year Built')), 'area': num(lab('Area Under Air')), 'total': num(lab(r'Total Square Feet\*')),
+            'beds': num(lab(r'No of Bedroom\(s\)') or lab('Bed Rooms')), 'roof': lab('Roof Cover'), 'wall': lab('Exterior Wall 1'),
             'sales': [{'d': s.get('SaleDate'), 'p': float(s.get('Price') or 0), 't': s.get('SaleType')} for s in sales]}
 
 
@@ -311,7 +314,7 @@ def main():
         acres = [r['ACRES'] for r in homes if r.get('ACRES')] if not condo else []
         on_golf = sum(1 for r in homes if r['geom'].distance(golf) < 8) if not condo else None
         on_water = sum(1 for r in homes if r['geom'].distance(water_all) < 8) if not condo else None
-        years, areas, sales = [], [], []
+        years, areas, sales, beds, roofs = [], [], [], [], {}
         for r in homes:
             rec = pao.get(r['PARCEL_NUMBER'])
             if rec is None and not args.pao_cache:
@@ -324,15 +327,20 @@ def main():
                 continue
             if rec.get('year'):
                 years.append(int(rec['year']))
-            if rec.get('area'):
-                areas.append(rec['area'])
+            size = rec.get('area') or (rec.get('total') if r.get('PROPERTY_USE') == 'CONDOMINIUM' else None)
+            if size:
+                areas.append(size)
+            if rec.get('beds'):
+                beds.append(int(rec['beds']))
+            if rec.get('roof'):
+                roofs[rec['roof']] = roofs.get(rec['roof'], 0) + 1
             for s in rec.get('sales') or []:
                 try:
                     d = datetime.strptime(s['d'], '%m/%d/%Y').date()
                 except Exception:
                     continue
                 if d >= since and (s.get('p') or 0) >= 100000 and 'WARRANTY' in (s.get('t') or '').upper():
-                    sales.append({'price': s['p'], 'date': d.isoformat(), 'ppsf': (s['p'] / rec['area']) if rec.get('area') else None})
+                    sales.append({'price': s['p'], 'date': d.isoformat(), 'ppsf': (s['p'] / size) if size else None})
         # A deed far below or above the rest is usually a partial interest or
         # several units sold on one deed, not a home sale. Drop anything under
         # 40% or over 4x the neighborhood's own median.
@@ -348,6 +356,8 @@ def main():
             'streets': [s for s, _ in sorted(streets.items(), key=lambda kv: -kv[1])],
             'lotAcres': None if not acres else {'median': round(statistics.median(acres), 2), 'p10': round(pct(acres, .1), 2), 'p90': round(pct(acres, .9), 2)},
             'onGolf': on_golf, 'onWater': on_water,
+            'bedrooms': {str(b): beds.count(b) for b in sorted(set(beds))} or None,
+            'roofCover': roofs or None,
             'yearBuilt': None if not years else {'min': min(years), 'max': max(years), 'p10': round(pct(years, .1)), 'p90': round(pct(years, .9)), 'n': len(years)},
             'livingArea': None if not areas else {'median': round(statistics.median(areas)), 'p10': round(pct(areas, .1)), 'p90': round(pct(areas, .9)), 'n': len(areas)},
             'sales': {'n': len(prices), 'median': round(statistics.median(prices)) if prices else None, 'min': round(min(prices)) if prices else None,
