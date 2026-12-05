@@ -273,6 +273,8 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/jupiter-inlet-colony',
   // Mirasol's own listings, membership and street-sales requests replace the county report offers.
   '/communities/mirasol',
+  // Ibis has its own buyer guide, membership and cost requests in one form.
+  '/communities/ibis',
   // Panther National's own listings, membership and tour requests replace the county report offers.
   '/communities/panther-national',
   ...Object.values(leadMagnets).map((m) => m.landingPage),

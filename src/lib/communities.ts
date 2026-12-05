@@ -180,7 +180,7 @@ export const cities: CommunityItem[] = [
         headline: 'The Club at Ibis starts a $63 million renovation',
         take: 'Members approved a phased plan that adds a new spa, a larger fitness center, padel and pickleball courts, a casual restaurant, and a course renovation. It is a real amenity upgrade. Before you buy, ask how it is being paid for and whether dues or assessments are going up.',
         source: { name: 'Club + Resort Business', url: 'https://clubandresortbusiness.com/south-floridas-the-club-at-ibis-moves-ahead-with-63m-capital-investment-plan/' },
-        link: { label: 'Ibis Golf & Country Club', href: '/communities/ibis' },
+        link: { label: 'The Club at Ibis', href: '/communities/ibis' },
       },
       {
         date: '2026-05-28',
@@ -3744,18 +3744,22 @@ export const neighborhoods: CommunityItem[] = [
   // ── WEST PALM BEACH ──────────────────────────────────────────
   {
     slug: 'ibis',
-    name: 'Ibis Golf & Country Club',
+    name: 'The Club at Ibis',
     type: 'Neighborhood',
     region: 'West Palm Beach',
-    description: 'A premier gated golf community with three Nicklaus-family-designed courses, luxury residences, and a full country club lifestyle.',
+    dateModified: '2026-12-04',
+    metaTitle: 'The Club at Ibis Homes for Sale | Golf, Membership & 33 Neighborhoods',
+    metaDescription: 'Homes for sale in The Club at Ibis, West Palm Beach. All 33 neighborhoods mapped and compared, three Nicklaus-family golf courses, membership categories, the capital plan and ownership costs.',
+    description: 'A gated, member-owned country club community in West Palm Beach (also known as Ibis Golf & Country Club) with three Nicklaus-family golf courses and 33 neighborhoods beside Grassy Waters Preserve.',
     overview:
-      'Ibis is one of West Palm Beach\'s finest private club communities, featuring three Nicklaus-family-designed golf courses, a lavish clubhouse, resort pools, and an active social calendar.',
+      'The Club at Ibis is a gated country club community at the west end of Northlake Boulevard in the City of West Palm Beach. County parcel records read in December 2026 show about 1,860 homes in 33 neighborhoods: single-family homes, two townhouse neighborhoods and two condominiums. The club has three 18-hole courses by Jack Nicklaus, Jack Nicklaus II and Steve Nicklaus, and three membership categories. Listings are marked membership required, so a buyer chooses a neighborhood, a membership category and a set of costs together.',
     quickFacts: [
-      { label: 'Homes', value: 'Estates, custom homes, cottages, villas' },
-      { label: 'Amenities', value: 'Three golf courses, pools, tennis, fitness, dining' },
+      { label: 'Homes', value: 'Single-family homes, townhouses and condominiums in 33 neighborhoods' },
+      { label: 'Golf', value: 'Three 18-hole courses: Legend, Heritage and Tradition' },
+      { label: 'Membership', value: 'Premier Golf, Signature Golf or Tennis; marked required in listings' },
     ],
     photos: [
-      '/images/ibis/ibis-photos-001.png',
+      '/images/ibis/ibis-photos-001.jpg',
       '/images/ibis/ibis-photos-002.jpg',
       '/images/ibis/ibis-photos-003.jpg',
       '/images/ibis/ibis-photos-004.jpg',

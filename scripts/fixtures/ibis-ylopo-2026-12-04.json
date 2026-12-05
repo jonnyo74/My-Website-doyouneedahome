@@ -1,0 +1,2479 @@
+{
+ "retrieved": "2026-12-04",
+ "active": [
+  {
+   "id": 272897096,
+   "mlsNumber": "B26106318",
+   "address": {
+    "fullStreetAddress": "6995 Isla Vista Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - ISLA VISTA"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Isla Vista"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272826268,
+   "mlsNumber": "B26105250",
+   "address": {
+    "fullStreetAddress": "6121 Wildcat Run",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE PRESERVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - The Preserve"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272784139,
+   "mlsNumber": "B26104558",
+   "address": {
+    "fullStreetAddress": "7511 Blue Heron Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - BLUE HERON BAY"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 21"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272572689,
+   "mlsNumber": "B26103292",
+   "address": {
+    "fullStreetAddress": "8665 Falcon Green Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - FALCON GREEN"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Falcon Green"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272525517,
+   "mlsNumber": "B26102793",
+   "address": {
+    "fullStreetAddress": "8134 Sandpiper Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "THE CLUB AT IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "The Club at Ibis - Sandpiper"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272427051,
+   "mlsNumber": "B26101592",
+   "address": {
+    "fullStreetAddress": "10836 Grande Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "THE CLUB AT IBIS - THE GRANDE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 18"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272433401,
+   "mlsNumber": "B26101679",
+   "address": {
+    "fullStreetAddress": "10906 Grande Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE GRANDE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis - The Grande"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272406690,
+   "mlsNumber": "B26101324",
+   "address": {
+    "fullStreetAddress": "6515 Sparrow Hawk Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE WOODLANDS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 33"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272197860,
+   "mlsNumber": "B26099155",
+   "address": {
+    "fullStreetAddress": "7713 Sandhill Court",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - SANDHILL TRACE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 16"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 271858002,
+   "mlsNumber": "B26095514",
+   "address": {
+    "fullStreetAddress": "6634 Audubon W Trace",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "IBIS GOLF & COUNTRY CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 7"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272098677,
+   "mlsNumber": "B26097923",
+   "address": {
+    "fullStreetAddress": "10847 Grande Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS -  GRANDE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 18"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272113807,
+   "mlsNumber": "B26098121",
+   "address": {
+    "fullStreetAddress": "10443 Orchid Reserve Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "IBIS GOLF & CC"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ORCHID RESERVE CONDO"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272079186,
+   "mlsNumber": "B26097637",
+   "address": {
+    "fullStreetAddress": "7000 Isla Vista Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - ISLA VISTA"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 29"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 271643880,
+   "mlsNumber": "B26092681",
+   "address": {
+    "fullStreetAddress": "10263 Orchid Reserve Drive 21b",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "ORCHID RESERVE-IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis-Orchid Reserve"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 271497613,
+   "mlsNumber": "B26091125",
+   "address": {
+    "fullStreetAddress": "7517 Hawks Landing Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - HAWKS LANDING"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Hawks Landing"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 270958154,
+   "mlsNumber": "B26086107",
+   "address": {
+    "fullStreetAddress": "10248 Heronwood Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - HERONGATE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 270687276,
+   "mlsNumber": "B26082801",
+   "address": {
+    "fullStreetAddress": "8184 Sandpiper Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS-SANDPIPER COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 12A"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 270258815,
+   "mlsNumber": "B26078145",
+   "address": {
+    "fullStreetAddress": "7701 Cardinal Court",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "LARKSPUR LANDING-IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 22"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 261106650,
+   "mlsNumber": "B26000360",
+   "address": {
+    "fullStreetAddress": "8281 Heritage Club Dr Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "CLUB AT IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis Gof & Country Club"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 269732048,
+   "mlsNumber": "B26073449",
+   "address": {
+    "fullStreetAddress": "7511 Orchid Hammock Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - ORCHID HAMMOCK"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF & COUNTRY CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 269272800,
+   "mlsNumber": "B26070751",
+   "address": {
+    "fullStreetAddress": "6088 Wildcat Run",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE PRESERVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - The Preserve"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 269180717,
+   "mlsNumber": "B26067152",
+   "address": {
+    "fullStreetAddress": "6636 Audubon W Trace",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 7"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 268665607,
+   "mlsNumber": "B26065938",
+   "address": {
+    "fullStreetAddress": "10347 Orchid Reserve Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "ORCHID RESERVE AT IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ORCHID RESERVE CONDO"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 268459334,
+   "mlsNumber": "B26063636",
+   "address": {
+    "fullStreetAddress": "7502 Orchid Hammock Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ORCHID HAMMOCK AT IBIS GOLF AND COUNTRY CLUB CONDO"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 268184980,
+   "mlsNumber": "B26060942",
+   "address": {
+    "fullStreetAddress": "7583 Orchid Hammock Drive 5c",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "IBIS GOLF & COUNTRY CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis Golf & Country Club - Orchid Hammock"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 268063761,
+   "mlsNumber": "B26059636",
+   "address": {
+    "fullStreetAddress": "10685 La Strada 10685",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 34"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258468609,
+   "mlsNumber": "R11093609",
+   "address": {
+    "fullStreetAddress": "8405 Legend Club Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - LEGEND CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Legend Club"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 266699394,
+   "mlsNumber": "B26047821",
+   "address": {
+    "fullStreetAddress": "6070 Wildcat Run",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 7"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 266541766,
+   "mlsNumber": "B26046424",
+   "address": {
+    "fullStreetAddress": "10350 Osprey Trace",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - OSPREY CREEK"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 5"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 266462665,
+   "mlsNumber": "B26046349",
+   "address": {
+    "fullStreetAddress": "6490 Sparrow Hawk Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF & COUNTRY CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis Golf & Country Club - The Woodlands"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 266387875,
+   "mlsNumber": "B26045652",
+   "address": {
+    "fullStreetAddress": "7287 Horizon Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 31"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 265705095,
+   "mlsNumber": "B26040894",
+   "address": {
+    "fullStreetAddress": "10236 Orchid Reserve Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "ORCHID RESERVE - IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ORCHID RESERVE - IBIS"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 265423828,
+   "mlsNumber": "B26038959",
+   "address": {
+    "fullStreetAddress": "8164 Sandpiper Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - SANDPIPER COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Sandpiper Cove"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 264766199,
+   "mlsNumber": "B26033460",
+   "address": {
+    "fullStreetAddress": "8166 Quail Meadow Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF AND COUNTRY CLUB - QUAIL MEADOW WAY"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis Golf and Country Club - Quail Meadow Way"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 264821054,
+   "mlsNumber": "B26033934",
+   "address": {
+    "fullStreetAddress": "7170 Winding Bay Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - BENT CREEK"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 30"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 264422403,
+   "mlsNumber": "B26030700",
+   "address": {
+    "fullStreetAddress": "7964 Via Villagio",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF & CC"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 24"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 264247766,
+   "mlsNumber": "B26029298",
+   "address": {
+    "fullStreetAddress": "6087 Wildcat Run",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE PRESERVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 7"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 261113188,
+   "mlsNumber": "B26000458",
+   "address": {
+    "fullStreetAddress": "10675 La Strada",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "LA STRADA"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 34"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 260258750,
+   "mlsNumber": "R11166270",
+   "address": {
+    "fullStreetAddress": "7671 Dahlia Court",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF AND COUNTRY CLUB -LARKSPUR LANDING"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 22"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 260056053,
+   "mlsNumber": "R11164911",
+   "address": {
+    "fullStreetAddress": "8110 Sandpiper Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - SANDPIPER COVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Sandpiper Cove"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 260109979,
+   "mlsNumber": "R11163450",
+   "address": {
+    "fullStreetAddress": "8186 Quail Meadow Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF & COUNTRY CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis Golf & Country Club - Quail Meadow"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 259841197,
+   "mlsNumber": "R11163074",
+   "address": {
+    "fullStreetAddress": "10136 Orchid Reserve Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - ORCHID RESERVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis - ORCHID RESERVE"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258641345,
+   "mlsNumber": "R11156946",
+   "address": {
+    "fullStreetAddress": "10181 Orchid Reserve Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - ORCHID RESERVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis - Orchid Reserve"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258479982,
+   "mlsNumber": "R11150943",
+   "address": {
+    "fullStreetAddress": "10520 Hawks Landing Terrace",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 19"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258463384,
+   "mlsNumber": "R11120029",
+   "address": {
+    "fullStreetAddress": "8464 Legend Club Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF & COUNTRY CLUB, LEGEND CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 11"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258468632,
+   "mlsNumber": "R11094477",
+   "address": {
+    "fullStreetAddress": "8208 Heritage Club Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - HERITAGE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Heritage Club"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258474058,
+   "mlsNumber": "R10910034",
+   "address": {
+    "fullStreetAddress": "6786 Fox Hollow Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE WOODLANDS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - The Woodlands"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  }
+ ],
+ "sold": [
+  {
+   "id": 270927450,
+   "mlsNumber": "B26085735",
+   "address": {
+    "fullStreetAddress": "7543 Orchid Hammock Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - ORCHID HAMMOCK"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ORCHID HAMMOCK AT IBIS GOLF AND COUNTRY CLUB CONDO"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 270421115,
+   "mlsNumber": "B26079791",
+   "address": {
+    "fullStreetAddress": "10375 Osprey Trace",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "OSPREY TRACE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 5"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 267534636,
+   "mlsNumber": "B26055146",
+   "address": {
+    "fullStreetAddress": "7691 Cardinal Court",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - LARKSPUR LANDING"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis - Larkspur Landing"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 266563858,
+   "mlsNumber": "B26046866",
+   "address": {
+    "fullStreetAddress": "8387 Quail Meadow Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF & COUNTRY CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 269744494,
+   "mlsNumber": "B26073595",
+   "address": {
+    "fullStreetAddress": "9054 Lakes Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - IBIS ISLE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 9"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 261201490,
+   "mlsNumber": "B26001229",
+   "address": {
+    "fullStreetAddress": "10246 Heronwood Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - HERONGATE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB  - Herongate"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 269280146,
+   "mlsNumber": "B26070843",
+   "address": {
+    "fullStreetAddress": "7960 Sandhill Court",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - SANDHILL TRACE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 16A"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258475882,
+   "mlsNumber": "R11142917",
+   "address": {
+    "fullStreetAddress": "7994 Via Villagio",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - VILLAGIO"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - VILLAGIO"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 261106653,
+   "mlsNumber": "B26000359",
+   "address": {
+    "fullStreetAddress": "7011 Isla Vista Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - ISLA VISTA"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF & COUNTRY CLUB - ISLA VISTA"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 260204312,
+   "mlsNumber": "R11165822",
+   "address": {
+    "fullStreetAddress": "7638 Hawks Landing Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - HAWKS LANDING"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Hawks Landing"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 266888586,
+   "mlsNumber": "B26049720",
+   "address": {
+    "fullStreetAddress": "7510 Blue Heron Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - BLUE HERON"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 21"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 263454674,
+   "mlsNumber": "B26022432",
+   "address": {
+    "fullStreetAddress": "10330 Orchid Reserve Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "IBIS - ORCHID RESERVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ORCHID RESERVE CONDO - Ibis"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 268403161,
+   "mlsNumber": "B26063198",
+   "address": {
+    "fullStreetAddress": "7090 Tradition Cove E Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "THE CLUB AT IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 27"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 260775230,
+   "mlsNumber": "R11168666",
+   "address": {
+    "fullStreetAddress": "10324 Osprey Trace",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 5"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258475334,
+   "mlsNumber": "R11131468",
+   "address": {
+    "fullStreetAddress": "6081 Wildcat Run",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE PRESERVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - The Preserve"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258471332,
+   "mlsNumber": "R11119020",
+   "address": {
+    "fullStreetAddress": "10952 Egret Pointe Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - EGRET POINTE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Egret Pointe"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 263833591,
+   "mlsNumber": "B26025996",
+   "address": {
+    "fullStreetAddress": "7587 Orchid Hammock Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF AND COUNTRY CLUB - ORCHID HAMMOCK"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis - Orchid Hammock"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 261526184,
+   "mlsNumber": "B26004650",
+   "address": {
+    "fullStreetAddress": "7507 Orchid Hammock Drive 6a",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "ORCHID HAMMOCK-IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis-Orchid Hammock"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 268857201,
+   "mlsNumber": "B26067687",
+   "address": {
+    "fullStreetAddress": "10833 Egret Pointe Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "EGRET POINTE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 259150102,
+   "mlsNumber": "R11159500",
+   "address": {
+    "fullStreetAddress": "8384 Heritage Club Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF & CC - HERITAGE CLUB"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 10"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 261703143,
+   "mlsNumber": "B26006449",
+   "address": {
+    "fullStreetAddress": "8367 Quail Meadow Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - QUAIL MEADOW"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis - Quail Meadow"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 264910108,
+   "mlsNumber": "B26034690",
+   "address": {
+    "fullStreetAddress": "10820 Grande Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE GRANDE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - The Grande"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 260740821,
+   "mlsNumber": "R11168409",
+   "address": {
+    "fullStreetAddress": "10626 Piazza Fontana",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - VILLAGIO"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Villagio"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 265404978,
+   "mlsNumber": "A12008670",
+   "address": {
+    "fullStreetAddress": "10626 Starling Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE WOODLANDS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 266896502,
+   "mlsNumber": "B26049797",
+   "address": {
+    "fullStreetAddress": "10910 Grande Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "THE GRANDE - IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 18"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 265981139,
+   "mlsNumber": "B26043543",
+   "address": {
+    "fullStreetAddress": "10802 Egret Pointe Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "EGRET POINT"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 264410873,
+   "mlsNumber": "B26030637",
+   "address": {
+    "fullStreetAddress": "10755 La Strada",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 34"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258476286,
+   "mlsNumber": "R11149180",
+   "address": {
+    "fullStreetAddress": "8500 Egret Lakes Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - EGRET LAKES"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Egret Lakes"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258474257,
+   "mlsNumber": "R11073981",
+   "address": {
+    "fullStreetAddress": "8988 Lakes Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - IBIS ISLE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Ibis Isle"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258483501,
+   "mlsNumber": "R11149097",
+   "address": {
+    "fullStreetAddress": "6743 Sparrow Hawk Drive Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "THE CLUB AT IBIS/ THE WOODLANDS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis Golf and Country Club"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 262906527,
+   "mlsNumber": "B26017003",
+   "address": {
+    "fullStreetAddress": "7525 Hawks Landing Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 19"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258475466,
+   "mlsNumber": "R11134888",
+   "address": {
+    "fullStreetAddress": "10616 Starling Way",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE WOODLANDS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - THE WOODLANDS"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258479876,
+   "mlsNumber": "R11149504",
+   "address": {
+    "fullStreetAddress": "10387 Orchid Reserve Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - ORCHID RESERVE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ORCHID RESERVE CONDO"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 263247669,
+   "mlsNumber": "B26020351",
+   "address": {
+    "fullStreetAddress": "9026 Lakes Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF IBIS ISLES"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 9"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258489338,
+   "mlsNumber": "R11117385",
+   "address": {
+    "fullStreetAddress": "10250 Blue Heron Point",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS GOLF AND COUNTRY CLUB - BLUE HERON BAY"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 21"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258490831,
+   "mlsNumber": "F10546305",
+   "address": {
+    "fullStreetAddress": "9016 Lakes Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ibis Golf & Country Club"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 261472498,
+   "mlsNumber": "B26004247",
+   "address": {
+    "fullStreetAddress": "8216 Quail Meadow Trace",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - QUAIL MEADOW"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 3"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 260473860,
+   "mlsNumber": "R11167752",
+   "address": {
+    "fullStreetAddress": "10767 Grande Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - THE GRANDE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - The Grande"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258474958,
+   "mlsNumber": "R11119860",
+   "address": {
+    "fullStreetAddress": "9004 Lakes Boulevard",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - IBIS ISLE"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB - Ibis Isle"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 261510013,
+   "mlsNumber": "B26004557",
+   "address": {
+    "fullStreetAddress": "8431 Egret Lakes Lane",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "IBIS - EGRET LAKES"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "IBIS GOLF AND COUNTRY CLUB 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed",
+    "ylopoStatus": "SOLD"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  }
+ ],
+ "nearby33412": [
+  {
+   "id": 272081101,
+   "mlsNumber": "B26097656",
+   "address": {
+    "fullStreetAddress": "7894 Arbor Crest Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BAYHILL ESTATES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 271511119,
+   "mlsNumber": "B26091256",
+   "address": {
+    "fullStreetAddress": "7630 Maywood Crest Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BAYHILL ESTATES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 270172146,
+   "mlsNumber": "B26077381",
+   "address": {
+    "fullStreetAddress": "11117 Lynwood Palm Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "BAY HILL ESTATES"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BAYHILL ESTATES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272421882,
+   "mlsNumber": "B26101512",
+   "address": {
+    "fullStreetAddress": "11403 88th N Road",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Rustic Lakes"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 258462877,
+   "mlsNumber": "R11104131",
+   "address": {
+    "fullStreetAddress": "11085 86th N Street",
+    "city": "West Palm Beach",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": "PINEAPPLE PARK / IBIS",
+    "communityName": "RUSTIC LAKES"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "RUSTIC LAKES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272788242,
+   "mlsNumber": "B26104458",
+   "address": {
+    "fullStreetAddress": "10815 Wharton Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "CARLTON OAKS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Carleton Oaks"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 272135408,
+   "mlsNumber": "B26098400",
+   "address": {
+    "fullStreetAddress": "8979 Oldham Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": "CARLETON OAKS"
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Carleton Oaks"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  },
+  {
+   "id": 270224960,
+   "mlsNumber": "B26077827",
+   "address": {
+    "fullStreetAddress": "10755 Wharton Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33412",
+    "stateOrProvince": "FL"
+   },
+   "addressStandard": {
+    "neighborhoodName": null,
+    "communityName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "CARLETON OAKS"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active",
+    "ylopoStatus": "ACTIVE"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   }
+  }
+ ]
+}
