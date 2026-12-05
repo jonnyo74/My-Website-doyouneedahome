@@ -87,6 +87,11 @@ describe('Bear’s Club page', () => {
     assert.doesNotMatch(entry, /pickleball|resort pool|widely regarded|premier/i)
   })
 
+  it('shares John’s own photo, naming the person and no venue', () => {
+    assert.match(facts, /url: '\/images\/bears-club\/john-oliver-backswing-og\.jpg'/)
+    assert.match(facts, /alt: 'John Oliver of DO Homes Group mid-backswing on a tee box'/)
+  })
+
   it('does not link to the club’s own site outside the source list', () => {
     assert.doesNotMatch(landing, /thebearsclub\.com/)
   })
