@@ -222,6 +222,27 @@ export const CLUBS: Club[] = [
     ],
   },
   {
+    slug: 'frenchmans-creek',
+    name: 'Frenchman’s Creek',
+    area: 'Palm Beach Gardens',
+    location: 'Palm Beach Gardens, 13495 Tournament Drive; the Beach Club is a separate oceanfront property in Juno Beach',
+    group: 'required',
+    membership: 'The club says country club membership is mandatory for community residents. An equity fee is paid when a home is purchased, and the equity members own and operate the club.',
+    golf: 'Two 18-hole courses: the North by Jim Fazio and the South by Robert Cupp',
+    boating: 'No club marina described. The club describes some homes with deep-water docks; for most canal homes the way to the Intracoastal passes under a fixed road bridge',
+    homes: 'Townhomes, villas, patio homes and custom estates',
+    lifestyle: 'A private oceanfront Beach Club, a main clubhouse completed in 2026, racquet courts, fitness and spa.',
+    ask: 'The current equity fee and whether any part returns on a sale, and for a boat, dock rights, depth and bridge clearance at the address.',
+    sources: [
+      { label: 'Frenchman’s Creek: Resident Membership', url: 'https://www.frenchmanscreek.com/membership/club-membership' },
+      { label: 'Frenchman’s Creek: Golf', url: 'https://www.frenchmanscreek.com/golf' },
+      { label: 'Frenchman’s Creek: Beach Club', url: 'https://www.frenchmanscreek.com/beach-club' },
+      { label: 'Frenchman’s Creek: Homeowner Services', url: 'https://www.frenchmanscreek.com/real-estate/property-owners-association' },
+      { label: 'Peacock + Lewis: Frenchman’s Creek clubhouse', url: 'https://peacockandlewis.com/our-work/frenchmans-creek-beach-country-club/' },
+      { label: 'National Bridge Inventory (structure 934135)', url: 'https://geodata.bts.gov/datasets/national-bridge-inventory' },
+    ],
+  },
+  {
     slug: 'mirasol',
     name: 'Mirasol',
     area: 'Palm Beach Gardens',
@@ -411,12 +432,12 @@ export const CHOOSING: { title: string; body: string; slugs: string[] }[] = [
   {
     title: 'If the boat matters',
     body: 'Only a few of these have boating in the sources we read, and each works differently. A marina membership, a private dock and a waterfront lot are three separate things.',
-    slugs: ['admirals-cove', 'jonathans-landing', 'royal-palm-yacht-cc'],
+    slugs: ['admirals-cove', 'jonathans-landing', 'frenchmans-creek', 'royal-palm-yacht-cc'],
   },
   {
     title: 'If you want more than 18 holes on site',
     body: 'More courses can mean more tee sheets to choose from. It does not tell you how easy your preferred times are in season, so ask that directly.',
-    slugs: ['admirals-cove', 'jonathans-landing', 'ballen-isles', 'mirasol', 'pga-national', 'ibis', 'broken-sound', 'boca-west', 'delaire-country-club'],
+    slugs: ['admirals-cove', 'jonathans-landing', 'ballen-isles', 'frenchmans-creek', 'mirasol', 'pga-national', 'ibis', 'broken-sound', 'boca-west', 'delaire-country-club'],
   },
   {
     title: 'If you want to own without joining',
@@ -437,7 +458,7 @@ export const BEFORE_OFFER: string[] = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Which Palm Beach County country club communities require membership?',
-    a: 'Most of those compared here: membership comes with the home at Admirals Cove, Jupiter Country Club, The Loxahatchee Club, The Bear’s Club, BallenIsles, Mirasol, Eastpointe (a social membership for new owners), Panther National, Ibis, Broken Sound, Boca West, Woodfield Boca Raton and Delaire. Jonathan’s Landing, Trump National Jupiter and PGA National are optional or vary by property, and Royal Palm Yacht & Country Club is by invitation. Confirm the rule for the specific property.',
+    a: 'Most of those compared here: membership comes with the home at Admirals Cove, Jupiter Country Club, The Loxahatchee Club, The Bear’s Club, BallenIsles, Frenchman’s Creek, Mirasol, Eastpointe (a social membership for new owners), Panther National, Ibis, Broken Sound, Boca West, Woodfield Boca Raton and Delaire. Jonathan’s Landing, Trump National Jupiter and PGA National are optional or vary by property, and Royal Palm Yacht & Country Club is by invitation. Confirm the rule for the specific property.',
   },
   {
     q: 'Which of these has a marina?',
