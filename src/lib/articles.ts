@@ -31886,6 +31886,8 @@ The largest share of the City's housing is inside planned communities, and the s
 
 Each of these carries a Palm Beach Gardens address. The Property Appraiser record for the parcel confirms the municipality, and the [cost of living guide](/blog/cost-of-living-in-palm-beach-gardens-florida) walks through what a mandatory membership does to the monthly number.
 
+PGA National covers more kinds of housing than its single row suggests. We have separate neighborhood guides for condominiums such as [Golf Villas](/communities/golf-villas-pga-national) and [Lexington Green](/communities/lexington-green-pga-national), townhomes such as [Glenwood](/communities/glenwood-pga-national) and [Windermere](/communities/windermere-pga-national), and single-family neighborhoods such as [Barclay Club](/communities/barclay-club-pga-national) and [Villa D’Este](/communities/villa-deste-pga-national).
+
 ### West of the Turnpike
 
 Head west on PGA Boulevard or Northlake Boulevard and the City changes character, because most of this half is not residential at all. Palm Beach County's [Loxahatchee Slough Natural Area](https://discover.pbc.gov/erm/NaturalAreas/Loxahatchee-Slough.aspx), 13,025 acres north and south of PGA Boulevard, is the County's largest natural area, with a paddle launch at 8311 PGA Boulevard. The City's own [Sandhill Crane Golf Club](https://www.pbgfl.com/506/Golf) is at 9500 Sandhill Crane Drive. Along Northlake Boulevard, [Avenir](/communities/avenir) is the City's large new development, and Jupiter Medical Center broke ground there in June 2026 on a [neighborhood hospital and medical office building](https://www.jupitermed.com/news/2026/june/jupiter-medical-center-breaks-ground-on-second-h/) it expects to open in early 2028.

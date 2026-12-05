@@ -11,8 +11,8 @@ export default function SourceRegister({
   recordsDate,
 }: {
   groups: SourceGroup[]
-  /** What was looked for and could not be confirmed from a primary source. */
-  notVerified: string[]
+  /** Open research items. The box is left off when a page passes none. */
+  notVerified?: string[]
   reviewed: string
   /** Leave out when the page draws on no county parcel extract. */
   recordsDate?: string
@@ -53,17 +53,19 @@ export default function SourceRegister({
             used as evidence for any fact here.
           </p>
         </div>
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-700">What we could not verify</h3>
-          <ul className="mt-3 space-y-3 text-sm leading-6 text-slate-700">
-            {notVerified.map((n) => (
-              <li key={n} className="flex items-start gap-3">
-                <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
-                {n}
-              </li>
-            ))}
-          </ul>
-        </div>
+        {notVerified && (
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-700">What we could not verify</h3>
+            <ul className="mt-3 space-y-3 text-sm leading-6 text-slate-700">
+              {notVerified.map((n) => (
+                <li key={n} className="flex items-start gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
+                  {n}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   )

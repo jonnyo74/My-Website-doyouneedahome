@@ -104,3 +104,28 @@ Not verified for any of the ten: builder, HOA dues (only undated brokerage figur
 - Access: members, their guests and resort guests; no outside public play (Golf Monthly, Feb 2022).
 - Membership categories on the club site: Golf, Junior Executive (under 40), Sports, Resort Social. Prices are not published by the club. A club-branded sheet "effective March 7, 2025" (hosted by a broker) showed initiation/annual family dues: Full Golf $75,000/$25,000; Junior Executive $50,000/$15,750; Sports $42,000/$15,750; Resort Social $25,000/$13,000. Per John's standing rule, NO fee figures in page copy. Waitlist status not published.
 - Amenities: spa 40,000 sq ft with "Waters of the World" mineral pools (open to the public by appointment; pool access needs a minimum spend); resort pool for members, their guests and hotel guests only; 16 Har-Tru tennis courts (11 lit), 12 pickleball courts (6 lit); 33,000 sq ft Sports & Racquet Club; croquet. Dining: The Butcher's Club, Honeybelle, Sushi by Bou, Birdie's Diner, Lobby Bar, The MKT, Pool Bar, The King's Club.
+
+## Second ten: ownership research (2026-12-05)
+
+Primary sources: POA community pages and the older descriptions PDF
+(pga-poa.com/documents/communities.pdf, metadata 2017); POA Sixth Amended Rules; City
+association list; POA management list of 11-27-2025; prestwickchasepga.com (rules
+effective Aug 2024, community standards Feb 2026, lease application 4-21-2026);
+windermerepganational.org; Florida Statutes 553.899 and 718.112(2)(g), 2026.
+
+Traps, do not use: "The Bristol HOA" rules on squarespace (California); myhoa.com/glenwood
+(Fullerton, CA); glenwoodhoa.com (Washington); "Golf Villas 1" rules on
+watsonassociationmanagement.com (PGA Village, a different place); Villa D'Este in Boca Raton.
+
+Kept out of page copy as unverified: Lexington Green roof/paint coverage (listing);
+Club Cottages roof assessment and short-term rental ban (listings; the page says
+"listings mention" and asks the reader to confirm); Barclay waiting period (listings
+disagree); Bristol "no pets" (one listing site; same treatment); Glenwood pets (listings
+conflict); Villa D'Este pool (directories). Fee figures seen are not recorded on pages.
+
+Open: building story counts for Golf Villas and Lexington Green (so the pages state the
+three-habitable-story rule without saying it applies); recorded declarations for all ten;
+Prestwick Chase lease amendment; Golf Villas current manager.
+
+County data: condominium sizes are the Property Appraiser's "Total Square Feet", not
+area under air. Townhome and cottage parcels use area under air.

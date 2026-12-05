@@ -133,10 +133,10 @@ export default function PgaMapSection({ view, id, intro }: { view: PgaMapView; i
             addresses. Golf course areas are the parcels the county classes as golf course. Lakes and canals are the
             county waterbody layer. Roads and the {MAP_ENTRANCES.length} entrances are county road centerlines: an
             entrance is marked where a community road meets PGA Boulevard or Northlake Boulevard. The map does not show
-            gatehouses, which we could not place from a public record.
+            gatehouses.
           </p>
           <p>
-            The community outline is drawn around every plat we could tie to PGA National and is approximate at the
+            The community outline is drawn around every plat tied to PGA National and is approximate at the
             edges. It is not a survey and does not show which association, gate, school zone or taxing district an
             address is in. {RESORT_PIN.label}: the pin is the centre of the county’s hotel parcel on Avenue of the
             Champions, not the front door. County data read {DATA_DATE}.

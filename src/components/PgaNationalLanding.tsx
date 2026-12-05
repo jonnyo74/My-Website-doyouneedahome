@@ -14,7 +14,9 @@ import { HUB_PATH as CLUBS_HUB_PATH } from '@/lib/countryClubs'
 import {
   AMENITIES,
   COURSES,
+  FORMS,
   GOLF_NOTES,
+  GUIDE_GROUPS,
   GUIDE_LIST,
   HEROES,
   HUB_BANDS,
@@ -24,7 +26,6 @@ import {
   HUB_INTRO,
   HUB_META,
   HUB_NAME,
-  HUB_NOT_VERIFIED,
   HUB_PATH,
   HUB_SEARCH_URL,
   HUB_SOURCE_GROUPS,
@@ -33,6 +34,7 @@ import {
   REVIEWED,
   SMALL_SAMPLE,
   SOURCES,
+  formOf,
   golfExposure,
   hubBandSearchUrl,
   moneyShort,
@@ -175,7 +177,7 @@ export default function PgaNationalLanding() {
               </div>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <InquiryLink type="neighborhood-match" className={btnPrimary}>Help Me Choose a Neighborhood</InquiryLink>
-                <a href="#compare" className={btnOutline}>Compare Ten Neighborhoods</a>
+                <a href="#compare" className={btnOutline}>Compare {GUIDE_LIST.length} Neighborhoods</a>
               </div>
             </div>
             <div>
@@ -234,7 +236,7 @@ export default function PgaNationalLanding() {
           <p className={eyebrow}>Community map</p>
           <h2 id="pga-map-h" className={h2}>Where each neighborhood is</h2>
           <p className={lead}>
-            Drawn from Palm Beach County parcels, road centerlines and waterbodies. The ten neighborhoods with a guide are in gold and their
+            Drawn from Palm Beach County parcels, road centerlines and waterbodies. The {GUIDE_LIST.length} neighborhoods with a guide are in gold and their
             labels open the guide; the others are shown in grey so you can see what surrounds them.
           </p>
           <div className="mt-8">
@@ -247,26 +249,31 @@ export default function PgaNationalLanding() {
       <section id="guides" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="pga-guides">
         <div className={wrap}>
           <p className={eyebrow}>Neighborhood guides</p>
-          <h2 id="pga-guides" className={h2}>Ten PGA National neighborhoods in depth</h2>
+          <h2 id="pga-guides" className={h2}>{GUIDE_LIST.length} PGA National neighborhoods in depth</h2>
           <p className={lead}>
-            Each guide has that neighborhood’s own listings, its map, lot and home sizes from county records, 24 months of recorded sales,
-            its gate and its association.
+            Each guide has that neighborhood’s own listings, its map, home sizes from county records, 24 months of recorded sales,
+            its gate and its association. They are grouped by home type.
           </p>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {GUIDE_LIST.map((g) => (
-              <li key={g.slug}>
-                <Link href={g.path} className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition hover:border-report-gold-dark">
-                  <span className="font-serif text-2xl font-semibold text-slate-900 group-hover:text-gold-700">{g.n.name}</span>
-                  <span className="mt-2 text-sm leading-7 text-slate-600">{g.tagline}</span>
-                  <span className="mt-auto pt-4 text-xs leading-5 text-slate-500">
-                    {g.n.homes} homes · built {yearsBuilt(g.n)} · median recorded sale {g.n.sales.median ? moneyShort(g.n.sales.median) : 'n/a'}
-                    {g.n.sales.n < SMALL_SAMPLE ? ` (${g.n.sales.n} sales)` : ''}
-                  </span>
-                  <span className="mt-3 text-sm font-semibold text-gold-600">{g.n.name} homes and guide →</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {GUIDE_GROUPS.map((group) => (
+            <div key={group.label} className="mt-10">
+              <h3 className={h3}>{group.label}</h3>
+              <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {group.guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={g.path} className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition hover:border-report-gold-dark">
+                      <span className="font-serif text-2xl font-semibold text-slate-900 group-hover:text-gold-700">{g.n.name}</span>
+                      <span className="mt-2 text-sm leading-7 text-slate-600">{g.tagline}</span>
+                      <span className="mt-auto pt-4 text-xs leading-5 text-slate-500">
+                        {g.n.homes} {g.noun ?? FORMS[formOf(g)].many} · built {yearsBuilt(g.n)} · median recorded sale {g.n.sales.median ? moneyShort(g.n.sales.median) : 'n/a'}
+                        {g.n.sales.n < SMALL_SAMPLE ? ` (${g.n.sales.n} sales)` : ''}
+                      </span>
+                      <span className="mt-3 text-sm font-semibold text-gold-600">{g.n.name} homes and guide →</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -274,14 +281,14 @@ export default function PgaNationalLanding() {
       <section id="compare" className={`scroll-mt-24 ${section}`} aria-labelledby="pga-compare">
         <div className={wrap}>
           <p className={eyebrow}>Side by side</p>
-          <h2 id="pga-compare" className={h2}>Compare the ten neighborhoods</h2>
+          <h2 id="pga-compare" className={h2}>Compare the neighborhoods</h2>
           <p className={lead}>
-            Sizes show the middle 80 percent of homes. Sale prices are warranty deeds recorded from {REVIEWED.salesFrom} to {REVIEWED.salesTo}.
+            Sizes show the middle 80 percent of homes; condominium sizes are county total area, which is not the same as area under air. Sale prices are warranty deeds recorded from {REVIEWED.salesFrom} to {REVIEWED.salesTo}.
             On a phone, swipe the table sideways.
           </p>
-          <ScrollTable label="Comparison of ten PGA National neighborhoods" className="mt-8">
+          <ScrollTable label="Comparison of PGA National neighborhoods with a guide" className="mt-8">
             <table className="w-full min-w-[78rem]">
-              <caption className="sr-only">Ten PGA National neighborhoods compared by home type, recorded sale prices, home size, lot size, golf and water frontage, gate, association and what sets each apart</caption>
+              <caption className="sr-only">PGA National neighborhoods compared by home type, recorded sale prices, home size, lot size, golf and water frontage, gate, association and what sets each apart</caption>
               <thead className="bg-slate-100">
                 <tr>
                   {['Neighborhood', 'Homes', 'Recorded sales, 24 months', 'Home size (sq ft)', 'Lot (acres)', 'Golf and water', 'Gate', 'Association', 'What sets it apart'].map((c) => (
@@ -290,12 +297,12 @@ export default function PgaNationalLanding() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {GUIDE_LIST.map((g) => (
+                {GUIDE_GROUPS.flatMap((group) => group.guides).map((g) => (
                   <tr key={g.slug}>
                     <th scope="row" className={`${td} text-left`}>
                       <Link href={g.path} className={textLink}>{g.n.name}</Link>
                     </th>
-                    <td className={td}>{g.n.homes} single-family, built {yearsBuilt(g.n)}</td>
+                    <td className={td}>{g.n.homes} {g.noun ?? FORMS[formOf(g)].many}, built {yearsBuilt(g.n)}</td>
                     <td className={td}>
                       {saleRange(g.n)}
                       <span className="block text-xs text-slate-500">
@@ -303,18 +310,18 @@ export default function PgaNationalLanding() {
                       </span>
                     </td>
                     <td className={td}>
-                      {g.n.livingArea!.p10.toLocaleString('en-US')} to {g.n.livingArea!.p90.toLocaleString('en-US')}
-                      <span className="block text-xs text-slate-500">median {g.n.livingArea!.median.toLocaleString('en-US')}</span>
+                      {g.n.livingArea ? `${g.n.livingArea.p10.toLocaleString('en-US')} to ${g.n.livingArea.p90.toLocaleString('en-US')}` : 'Not available'}
+                      {g.n.livingArea && <span className="block text-xs text-slate-500">median {g.n.livingArea.median.toLocaleString('en-US')}{formOf(g) === 'condo' ? ', county total area' : ''}</span>}
                     </td>
                     <td className={td}>
-                      {g.n.lotAcres!.p10.toFixed(2)} to {g.n.lotAcres!.p90.toFixed(2)}
-                      <span className="block text-xs text-slate-500">median {g.n.lotAcres!.median.toFixed(2)}</span>
+                      {g.n.lotAcres && formOf(g) !== 'condo' ? `${g.n.lotAcres.p10.toFixed(2)} to ${g.n.lotAcres.p90.toFixed(2)}` : 'Condominium: no lot'}
+                      {g.n.lotAcres && formOf(g) !== 'condo' && <span className="block text-xs text-slate-500">median {g.n.lotAcres.median.toFixed(2)}</span>}
                     </td>
-                    <td className={td}>{golfExposure(g.n)}; {waterExposure(g.n)}</td>
+                    <td className={td}>{g.n.onGolf == null ? 'Condominium: no lot' : `${golfExposure(g.n)}; ${waterExposure(g.n)}`}</td>
                     <td className={td}>{g.gateShort}</td>
                     <td className={td}>
                       {g.association}
-                      <span className="block text-xs text-slate-500">Dues not published; ask us</span>
+                      <span className="block text-xs text-slate-500">Ask us for current dues</span>
                     </td>
                     <td className={td}>{g.distinguishing}</td>
                   </tr>
@@ -337,7 +344,7 @@ export default function PgaNationalLanding() {
           <p className={eyebrow}>Directory</p>
           <h2 id="pga-directory" className={h2}>Every PGA National neighborhood</h2>
           <p className={lead}>
-            The {NEIGHBORHOODS.length} residential neighborhoods we could tie to a recorded plat, {TOTAL_HOMES.toLocaleString('en-US')} homes
+            The {NEIGHBORHOODS.length} residential neighborhoods tied to a recorded plat, {TOTAL_HOMES.toLocaleString('en-US')} homes
             in all, grouped by home type. A linked name has its own guide. The others are listed so you can place them; guides for more of
             them are coming.
           </p>
@@ -369,7 +376,7 @@ export default function PgaNationalLanding() {
                               {n.sales.median ? moneyShort(n.sales.median) : 'No sales'}
                               <span className="text-xs text-slate-500"> · {n.sales.n} {n.sales.n === 1 ? 'sale' : 'sales'}</span>
                             </td>
-                            <td className={td}>{n.onGolf == null ? 'Not measured (condominium)' : n.onGolf === 0 ? 'None' : `${n.onGolf} of ${n.homes} lots`}</td>
+                            <td className={td}>{n.onGolf == null ? 'Condominium: no lot' : n.onGolf === 0 ? 'None' : `${n.onGolf} of ${n.homes} lots`}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -607,7 +614,7 @@ export default function PgaNationalLanding() {
             <ReviewedBy community={HUB_NAME} reviewed={REVIEWED.facts} />
           </div>
           <div className="mt-12">
-            <SourceRegister groups={HUB_SOURCE_GROUPS} notVerified={HUB_NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={REVIEWED.records} />
+            <SourceRegister groups={HUB_SOURCE_GROUPS} reviewed={REVIEWED.facts} recordsDate={REVIEWED.records} />
           </div>
           <p className="mt-10 text-xs leading-6 text-slate-500">
             Association rules, fees, gate procedures, club terms, course names and school assignments change and are given for information
