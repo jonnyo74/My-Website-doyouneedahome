@@ -72,6 +72,12 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Home Cost Check Request',
     placeholder: 'The address or listing link, and how you would use the club.',
   },
+  'neighborhood-match': {
+    label: 'Help Me Choose a Neighborhood',
+    crmLabel: 'Neighborhood Match',
+    tag: 'Neighborhood Match Request',
+    placeholder: 'Home type, budget, lake or golf, how often you will play, and any neighborhoods you already like.',
+  },
   'private-tour': {
     label: 'Arrange a Private Tour',
     crmLabel: 'Private Tour',
