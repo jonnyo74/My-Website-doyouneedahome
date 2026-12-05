@@ -424,7 +424,7 @@ export const CONDO_CHECKS: { item: string; why: string }[] = [
 // ── Comparisons ──────────────────────────────────────────────────────────
 
 export const COMPARE: { name: string; href: string; membership: string; golf: string; boating: string; homes: string; note: string }[] = [
-  { name: 'Admirals Cove', href: '/communities/admirals-cove', membership: 'Confirm: the club’s public pages state no rule', golf: '45 holes', boating: 'Canal homes and a private club marina', homes: 'Houses, townhomes, condominiums', note: 'More estate waterfront and a bigger club marina.' },
+  { name: 'Admirals Cove', href: '/communities/admirals-cove', membership: 'Required (confirmed by John Oliver, December 4, 2026)', golf: '45 holes', boating: 'Canal homes and a private club marina', homes: 'Houses, townhomes, condominiums', note: 'More estate waterfront and a bigger club marina.' },
   { name: 'Jupiter Country Club', href: '/communities/jupiter-country-club', membership: 'Required with ownership', golf: '18 holes', boating: 'Not a boating community', homes: 'Houses and townhomes', note: 'Newer homes inland, with a membership attached.' },
   { name: 'Frenchman’s Creek', href: '/communities/frenchmans-creek', membership: 'Mandatory', golf: '36 holes', boating: 'Some navigable lots; a marina next door', homes: 'Houses and townhomes', note: 'A full club with its own beach club, as a requirement.' },
   { name: 'The Loxahatchee Club', href: '/communities/loxahatchee-club', membership: 'Required for homeowners', golf: '18 holes', boating: 'Not a boating community', homes: 'Houses', note: 'A quieter, golf-first club.' },
@@ -495,7 +495,7 @@ export const FAQS: { q: string; a: string; varies?: boolean }[] = [
   { q: 'Are pets allowed?', a: 'Household pets are allowed under master rules, on leashes and not on Butterfly Island. Villages set their own weight, number and breed limits.', varies: true },
   { q: 'How far is the beach?', a: 'Carlin Park, the nearest public beach we measured, is about 1.8 miles, roughly five minutes by car without traffic.' },
   { q: 'Are golf carts allowed?', a: 'Yes, with yearly association and club approval, a decal and liability insurance. Carts do not go to Old Trail.' },
-  { q: 'How does it compare with Admirals Cove?', a: 'Admirals Cove has more canal-front estate homes, a private club marina and 45 holes. Jonathan’s Landing has a wider range of home types, a commercial marina and optional membership. Confirm Admirals Cove’s membership terms with its club.' },
+  { q: 'How does it compare with Admirals Cove?', a: 'Admirals Cove has more canal-front estate homes, a private club marina and 45 holes. Jonathan’s Landing has a wider range of home types, a commercial marina and optional membership. Membership is required at Admirals Cove (confirmed by John Oliver, December 4, 2026); confirm the terms with its club.' },
   { q: 'How does it compare with Jupiter Country Club?', a: 'Jupiter Country Club requires membership with ownership and has one 18-hole course away from the water. At Jonathan’s Landing membership is optional and some villages are on salt water.' },
   { q: 'Is Jonathan’s Landing in the Town of Jupiter?', a: 'The mailing address is Jupiter, but the Town of Jupiter lists the community as unincorporated Palm Beach County.' },
 ]

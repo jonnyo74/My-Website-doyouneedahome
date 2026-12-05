@@ -452,8 +452,8 @@ export default function AdmiralsCoveLanding() {
           <h2 id="ac-membership" className={h2}>How Admirals Cove membership works</h2>
           <p className={lead}>
             The Club at Admirals Cove is a member-owned equity club, separate from the property owners
-            associations. Brokerages and listings describe membership as required with a purchase; the club’s
-            public pages do not state the rule. Get the club’s written answer for the specific home, and its
+            associations. Membership is required with a purchase (confirmed by John Oliver, December 4, 2026).
+            Get the club’s written statement of the minimum category for the specific home, and its
             current fee schedule, <strong className="text-slate-900">before you sign a contract</strong>.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -824,8 +824,8 @@ export default function AdmiralsCoveLanding() {
           <p className={eyebrow}>Research and sources</p>
           <h2 id="ac-sources" className={h2}>Where this page’s facts come from</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Every fact here comes from the club, the associations, a government body or a public record, checked{' '}
-            {REVIEWED.facts}.
+            Facts here come from the club, the associations, government bodies and public records, checked{' '}
+            {REVIEWED.facts}, plus our own confirmation of the membership requirement on December 4, 2026.
           </p>
           <details className="group mt-5">
             <summary className={summaryCls}>Sources and what we could not confirm</summary>

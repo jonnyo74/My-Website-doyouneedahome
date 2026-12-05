@@ -306,7 +306,7 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
     name: 'Admirals Cove',
     href: '/communities/admirals-cove',
     golf: '45 holes, with a member-owned equity club and a private marina.',
-    membership: 'The club’s membership page we read states no rule for owners. Ask the club.',
+    membership: 'Required with ownership (confirmed by John Oliver of DO Homes Group, December 4, 2026). The club’s page we read does not set out the terms.',
     differs: 'The choice if you want a boat behind the house or more than one course. It is much larger, at 893 homes by its property owners association’s count, including condominiums.',
   },
   {

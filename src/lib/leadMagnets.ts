@@ -755,7 +755,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       'Free guide for The Bear’s Club in Jupiter: residence types, ownership checks, membership questions, closed-sale context and competing golf communities.',
     summaryHeading: 'Two Decisions, Not One',
     summary:
-      'Buying a home at The Bear’s Club and joining the club are separate matters. The home comes with a deed, documents and carrying costs you can examine. Membership belongs to a private, non-equity club whose terms are its own. This guide keeps the two apart and lists what to ask about each.',
+      'Membership is required for homeowners at The Bear’s Club, but buying a home and joining the club are separate matters. The home comes with a deed, documents and carrying costs you can examine. Membership belongs to a private, non-equity club whose terms are its own. This guide keeps the two apart and lists what to ask about each.',
     takeaways: [
       'Residence types differ in ownership form: houses, golf villa condominiums, cottage condominiums and new condominium residences.',
       'Do not assume a home carries club admission. Ask the club, in writing.',
