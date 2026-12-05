@@ -178,3 +178,52 @@ Remaining twelve without a guide: Diamond Head, The Masters, Pinehurst, Coventry
 Courts, Fairway Villas, Villas of Burwick & Thurston, Villas of Glengary, Resort Villas,
 Ryder Cup Villas, Cypress Point, Lakes Condo.
 
+## Final twelve: ownership research (2026-12-05)
+
+Diamond Head, The Masters, Pinehurst, Coventry, Preston Courts, Fairway Villas, Villas of
+Burwick & Thurston, Villas of Glengary, Resort Villas, Ryder Cup Villas, Cypress Point and
+The Lakes. 582 parcels. All 42 neighborhoods now have a page: 4,888 residential parcels.
+The POA says "almost 40" neighborhood associations on 2,340 acres; this dataset has 42
+neighborhoods and a mapped boundary of 2,122 acres. The two count different things.
+
+Sources: POA community pages and older descriptions PDF; POA Sixth Amended Rules; POA
+management list of 11-27-2025; City of Palm Beach Gardens association list; Championship
+POA about page (Eagleton Pointe HOA = Masters, Diamond Head, Augusta Pointe, Pinehurst,
+General Pointe); Burwick & Thurston villas 2022 recorded amendment (OR Book 33400 p.1404)
+and purchase application; Florida Statutes 553.899 and 718.112, 2026.
+
+County bedrooms and roof cover were added to the dataset from the appraiser parcel pages
+(582 parcels, no failures).
+
+Open items (kept out of page copy, or written there as something to ask for):
+
+- Cypress Point: manager is ERICHKAROLSITKO, PLLC on the 11-25-2025 POA list and Reef on
+  the 4-29-2026 City list. Confirm which is current.
+- Ryder Cup Villas: the City entry is dated 3-30-2022. A nearby "inactive, administrative
+  dissolution" note could not be tied to a specific association. Check Sunbiz.
+- The Lakes: exact corporate name and the Waterview Drive tie are not confirmed on Sunbiz.
+- The City list has a separate "Diamond Head Homeowners Association" with another manager.
+- The 2026 POA amended rules PDF is a scan and was not read. Check lease rules against it.
+- Archived 2012 Cypress Point rules (domain now for sale) were not used. No evidence of a
+  resort rental program there.
+- Fairway Villas: county records three bedrooms on all parcels; POA describes two to three.
+- No association documents for most of the twelve; the pages say what to ask for.
+
+Listings (one feed read): Diamond Head 1, Masters 2, Pinehurst 0, Coventry 0, Preston
+Courts 0, Fairway Villas 1, Burwick & Thurston villas 2, Villas of Glengary 0, Resort
+Villas 2, Ryder Cup 2, Cypress Point 2, The Lakes 1. Site total 102 across 34
+neighborhoods.
+
+Photography: existing approved heroes reused; no new images.
+
+## Phase 4 QA (local, 2026-12-05)
+
+43 pages: all 200, one H1, self-canonical, Open Graph image, breadcrumb/FAQ/Place schema
+(hub also ItemList), no missing alt, 43 unique titles and descriptions, no noindex. 70
+internal links, none broken. Comparison filters and sorting checked on desktop; hub and map
+checked at 375px (42 outlines, 42 popup links). One local form submission with a test
+identity and the CRM key unset. 448 of 449 tests pass; the failure is the known CRLF
+`the extractor finds article bodies`.
+
+Not checked: live site, live CRM, Search Console / indexing, authenticated IDX, full-search
+links on the live search site, formal performance or accessibility audit.

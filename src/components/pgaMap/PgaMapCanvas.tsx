@@ -22,9 +22,9 @@ import {
  * divIcon labels, a fixed-height box owned by the parent.
  *
  * Mobile: one finger scrolls the page, never the map (dragging is off on touch
- * devices); two fingers pinch-zoom and the +/- buttons work. Labels for the
- * neighborhoods that have a guide are real <a> links, so they are
- * keyboard-focusable; the same links are ordinary HTML under the map.
+ * devices); two fingers pinch-zoom and the +/- buttons work. Neighborhood
+ * labels are real <a> links, so they are keyboard-focusable; tapping an outline
+ * offers the same link, and every link is also ordinary HTML under the map.
  */
 
 const GOLD = '#a8832d'
@@ -49,11 +49,8 @@ function neighborhoodLabel(n: PgaNeighborhood, opts: { selected: boolean; muted:
   if (opts.selected) {
     return `<span aria-current="true" style="${base}background:${INK};color:#fff;border:3px solid ${GOLD};font-size:13px">&#9733; ${esc(n.name)}</span>`
   }
-  if (n.guide) {
-    const style = `${base}background:#fff;color:${INK};border:2px solid ${opts.muted ? MUTED : GOLD};text-decoration:none;${opts.muted ? 'opacity:.92;' : ''}`
-    return `<a href="/communities/${esc(n.key)}" style="${style}" aria-label="${esc(n.name)} guide">${esc(n.name)}</a>`
-  }
-  return `<span style="${font(true)};display:inline-block;white-space:nowrap;${SHIFT};padding:2px 6px;border-radius:9999px;background:rgba(241,245,249,.92);color:#475569;border:1px dashed ${MUTED}">${esc(n.name)}</span>`
+  const style = `${base}background:#fff;color:${INK};border:2px solid ${opts.muted ? MUTED : GOLD};text-decoration:none;${opts.muted ? 'opacity:.92;' : ''}`
+  return `<a href="/communities/${esc(n.key)}" style="${style}" aria-label="${esc(n.name)} guide">${esc(n.name)}</a>`
 }
 
 function pinLabel(name: string, narrow: boolean): string {
@@ -126,9 +123,11 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
       const selected = n.key === selectedKey
       let style: L.PathOptions
       if (selected) style = { color: INK, weight: 4, fillColor: GOLD, fillOpacity: 0.5 }
-      else if (n.guide) style = hub ? { color: GOLD, weight: 2.5, fillColor: GOLD, fillOpacity: 0.38 } : { color: GOLD, weight: 1.5, fillColor: GOLD, fillOpacity: 0.16 }
-      else style = { color: MUTED, weight: 1, dashArray: '4 4', fillColor: '#94a3b8', fillOpacity: hub ? 0.22 : 0.14 }
-      L.geoJSON(feature(n.outline), { style: () => style, interactive: false }).addTo(map)
+      else style = hub ? { color: GOLD, weight: 2.5, fillColor: GOLD, fillOpacity: 0.38 } : { color: GOLD, weight: 1.5, fillColor: GOLD, fillOpacity: 0.16 }
+      // Every outline answers a tap with its name and a link, so a neighborhood
+      // whose label does not fit on a small screen is still reachable here.
+      const layer = L.geoJSON(feature(n.outline), { style: () => style, interactive: !selected }).addTo(map)
+      if (!selected) layer.bindPopup(`<a href="/communities/${esc(n.key)}" style="font:600 13px/1.4 ${FONT_BASE};color:${INK}">${esc(n.name)} guide &#8594;</a>`, { closeButton: false })
     }
 
     const labelMarkers: { m: L.Marker; priority: number; anchor?: L.LatLng; leader?: L.Polyline; leaderFrom?: number }[] = []
@@ -140,7 +139,7 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
       if (p) labelMarkers.push({ m: L.marker(p, { icon: labelIcon(roadLabel(r.name)), interactive: false, keyboard: false }).addTo(map), priority: r.internal ? 4 : 2 })
     }
 
-    // Neighborhood labels: the selected one, then guides, then the rest (which give way first).
+    // Neighborhood labels: the selected one first.
     for (const n of NEIGHBORHOODS) {
       const selected = n.key === selectedKey
       if (!frame.contains(ll(n.position))) continue
@@ -148,11 +147,12 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
         icon: labelIcon(neighborhoodLabel(n, { selected, muted: !hub && !selected, narrow })),
         keyboard: false,
         riseOnHover: true,
-        zIndexOffset: selected ? 1000 : n.guide ? 500 : 0,
+        zIndexOffset: selected ? 1000 : 500,
       }).addTo(map)
-      // A guide label pushed well off its neighborhood gets a line back to it.
-      const leader = n.guide ? L.polyline([], { color: INK, weight: 1, interactive: false }).addTo(map) : undefined
-      labelMarkers.push({ m, priority: selected ? 0 : n.guide ? 1 : 5, anchor: leader && L.latLng(ll(n.position)), leader, leaderFrom: 40 })
+      // A label pushed well off its neighborhood gets a line back to it.
+      const leader = L.polyline([], { color: INK, weight: 1, interactive: false }).addTo(map)
+      // On a neighborhood page the surrounding names give way first.
+      labelMarkers.push({ m, priority: selected ? 0 : hub ? 1 : 5, anchor: L.latLng(ll(n.position)), leader, leaderFrom: 40 })
     }
 
     // Resort and clubhouse pin.
