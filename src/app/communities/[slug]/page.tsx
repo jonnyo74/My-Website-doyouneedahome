@@ -51,6 +51,9 @@ import MirasolLanding from '@/components/MirasolLanding'
 import { MIRASOL_SLUG } from '@/lib/mirasolScope'
 import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
 import { LOXCLUB_SLUG } from '@/lib/loxahatcheeClubScope'
+import JupiterCountryClubLanding from '@/components/JupiterCountryClubLanding'
+import { JCC_SLUG } from '@/lib/jupiterCountryClubScope'
+import { OG as JCC_OG } from '@/lib/jupiterCountryClub'
 import { PHOTOS as LOXCLUB_PHOTOS } from '@/lib/loxahatcheeClub'
 import { PHOTOS as FRENCHMANS_CREEK_PHOTOS } from '@/lib/frenchmansCreek'
 import { PHOTOS as BALLENISLES_PHOTOS } from '@/lib/ballenIsles'
@@ -235,13 +238,13 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [PANTHER_PHOTOS.og.url] },
     }
   }
-  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG || slug === FRENCHMANS_CREEK_SLUG || slug === BALLENISLES_SLUG || slug === BEARS_SLUG || slug === JL_SLUG) {
+  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG || slug === FRENCHMANS_CREEK_SLUG || slug === BALLENISLES_SLUG || slug === BEARS_SLUG || slug === JL_SLUG || slug === JCC_SLUG) {
     // Its own town (or, for Admirals Cove and Mirasol, its own club-community template), with its own page template. Title and description come
     // from the community entry so the directory and this page cannot drift.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
-    const og = slug === BEARS_SLUG ? BEARS_OG : slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : slug === FRENCHMANS_CREEK_SLUG ? FRENCHMANS_CREEK_PHOTOS.og : slug === BALLENISLES_SLUG ? BALLENISLES_PHOTOS.og : slug === JL_SLUG ? JL_PHOTOS.og : COLONY_OG
+    const og = slug === BEARS_SLUG ? BEARS_OG : slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : slug === FRENCHMANS_CREEK_SLUG ? FRENCHMANS_CREEK_PHOTOS.og : slug === BALLENISLES_SLUG ? BALLENISLES_PHOTOS.og : slug === JL_SLUG ? JL_PHOTOS.og : slug === JCC_SLUG ? JCC_OG : COLONY_OG
     return {
       title,
       description,
@@ -299,6 +302,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
   if (slug === BEARS_SLUG) return <BearsClubLanding />
+  if (slug === JCC_SLUG) return <JupiterCountryClubLanding />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []
