@@ -496,8 +496,8 @@ export const COMPARE: { name: string; href: string; where: string; golf: string;
     where: 'Jupiter, inland',
     golf: 'One Jack Nicklaus course',
     boating: 'None',
-    homes: 'Houses and courtyard homes',
-    note: 'A privately owned club rather than a member-owned one. Ask how that changes fees and control.',
+    homes: '82 Eagle Tree homes in three collections',
+    note: 'A privately owned club rather than a member-owned one, and homeowners are not required to join. Ask how that changes fees and control.',
   },
 ]
 

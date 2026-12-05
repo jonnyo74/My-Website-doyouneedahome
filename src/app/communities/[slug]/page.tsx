@@ -33,6 +33,8 @@ import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
 import FrenchmansCreekLanding from '@/components/FrenchmansCreekLanding'
+import TrumpNationalLanding from '@/components/TrumpNationalLanding'
+import { TNJ_SLUG } from '@/lib/trumpNationalScope'
 import { FRENCHMANS_CREEK_SLUG } from '@/lib/frenchmansCreekScope'
 import PantherNationalLanding from '@/components/PantherNationalLanding'
 import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
@@ -170,6 +172,20 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
+  if (slug === TNJ_SLUG) {
+    const title = community.metaTitle!
+    const description = community.metaDescription!
+    const url = `/communities/${slug}`
+    const image = { url: '/images/trump-national-jupiter/og-aerial.jpg', width: 1200, height: 630, alt: 'County aerial view of Eagle Tree and Trump National Golf Club Jupiter' }
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [image] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [image.url] },
+    }
+  }
   if (slug === PANTHER_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -239,6 +255,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
   if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />
+  if (slug === TNJ_SLUG) return <TrumpNationalLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
