@@ -651,11 +651,17 @@ export default function IbisLanding() {
               <p className="mt-3 text-sm leading-7 text-slate-600">{PRACTICE.instruction}</p>
             </div>
           </div>
-          <figure className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={PHOTOS.range.src} alt={PHOTOS.range.alt} width={PHOTOS.range.width} height={PHOTOS.range.height} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
-            <figcaption className="px-5 py-3 text-sm text-slate-600">{PHOTOS.range.caption} <span className="text-slate-500">{PHOTO_CREDIT}</span></figcaption>
-          </figure>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3" aria-label="Photographs of the golf courses and practice range">
+            {PHOTOS.golf.map((p) => (
+              <li key={p.src}>
+                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+                  <figcaption className="px-4 py-3 text-sm text-slate-600">{p.caption} <span className="text-slate-500">{PHOTO_CREDIT}</span></figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
