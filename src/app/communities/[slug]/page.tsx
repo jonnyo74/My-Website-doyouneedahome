@@ -31,15 +31,17 @@ import { COLONY_SLUG } from '@/lib/colonyScope'
 import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
+import OldPalmLanding from '@/components/OldPalmLanding'
+import { OLDPALM_SLUG } from '@/lib/oldPalmScope'
+import { PHOTOS as OLDPALM_PHOTOS } from '@/lib/oldPalm'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
 import FrenchmansCreekLanding from '@/components/FrenchmansCreekLanding'
+import JonathansLandingLanding from '@/components/JonathansLandingLanding'
+import { JL_SLUG } from '@/lib/jonathansLandingScope'
 import { FRENCHMANS_CREEK_SLUG } from '@/lib/frenchmansCreekScope'
 import PantherNationalLanding from '@/components/PantherNationalLanding'
 import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
 import { PHOTOS as PANTHER_PHOTOS } from '@/lib/pantherNational'
-import OldPalmLanding from '@/components/OldPalmLanding'
-import { OLDPALM_SLUG } from '@/lib/oldPalmScope'
-import { PHOTOS as OLDPALM_PHOTOS } from '@/lib/oldPalm'
 import MirasolLanding from '@/components/MirasolLanding'
 import { MIRASOL_SLUG } from '@/lib/mirasolScope'
 import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
@@ -186,6 +188,23 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [OLDPALM_PHOTOS.og.url] },
     }
   }
+  if (slug === JL_SLUG) {
+    // Club-community template. No approved community photograph yet, so the
+    // share image is the parent city's, as previewImage() picks for any
+    // community without one.
+    const title = community.metaTitle!
+    const description = community.metaDescription!
+    const url = `/communities/${slug}`
+    const preview = previewImage(community, slug)
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [{ url: preview.url, width: 1200, height: 630, alt: preview.alt }] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [preview.url] },
+    }
+  }
   if (slug === PANTHER_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -253,10 +272,11 @@ export default async function CommunityPage({ params }: Props) {
   if (VILLAGES[slug]) return <AbacoaVillageLanding slug={slug} />
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
+  if (slug === OLDPALM_SLUG) return <OldPalmLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
   if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />
+  if (slug === JL_SLUG) return <JonathansLandingLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
-  if (slug === OLDPALM_SLUG) return <OldPalmLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
   if (slug === BEARS_SLUG) return <BearsClubLanding />
