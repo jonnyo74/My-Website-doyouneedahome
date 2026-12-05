@@ -277,6 +277,8 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/panther-national',
   // The Bear's Club has its own inquiry topics and buyer guide; county report offers duplicated them.
   '/communities/bears-club',
+  // Trump National Jupiter has its own inquiry topics and buyer guide.
+  '/communities/trump-national-jupiter',
   // Jonathan's Landing carries its own buyer guide, boating and membership requests.
   '/communities/jonathans-landing',
   '/communities/old-palm',

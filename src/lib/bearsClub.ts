@@ -28,7 +28,8 @@ export const META = {
     "The Bear's Club in Jupiter: homes for sale, county-record map, residence types, recent closed sales, golf, membership questions and ownership checks.",
 }
 
-export const OG_IMAGE = { url: '/images/og-image.jpg', width: 1200, height: 630, alt: "The Bear's Club, Jupiter: buyer guide from DO Homes Group" }
+// John's own golf photo. The alt names the person and no venue.
+export const OG_IMAGE = { url: '/images/bears-club/john-oliver-backswing-og.jpg', width: 1200, height: 630, alt: 'John Oliver of DO Homes Group mid-backswing on a tee box' }
 
 export const MAP = {
   src: '/images/bears-club/bears-club-map.svg',
@@ -358,8 +359,8 @@ export const COMPARE: Club[] = [
     href: '/communities/trump-national-jupiter',
     where: 'Jupiter, just west',
     golf: 'Jack Nicklaus Signature, 18 holes',
-    homes: 'Estate and courtyard homes and golf residences',
-    membership: 'Full Golf, Social & Spa, Junior and Corporate tiers on the club’s site. Confirm any owner rule',
+    homes: '82 Eagle Tree homes: villas, residences and estates',
+    membership: 'Optional for Eagle Tree homeowners, per their association. Full Golf, Social & Spa, Junior and Corporate tiers',
     water: 'Club pool and spa; no marina',
     consider: 'you want resort-style amenities with Nicklaus golf',
   },

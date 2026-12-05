@@ -86,6 +86,26 @@ export const REVIEWED = {
   salesTo: longDate(DATA.market.to),
 }
 
+// No cleared photograph of the community is on file, so both of these are stock
+// and say so wherever they appear. See public/images/jonathans-landing/SOURCES.md.
+export const PHOTOS = {
+  hero: {
+    src: '/images/jonathans-landing/canal-boat-dock-stock.jpg',
+    width: 1600,
+    height: 1000,
+    alt: 'Stock photo of a boat at a private dock on a calm Florida canal, with houses and palms behind it at low sun',
+    caption: 'Stock photo of a Florida canal, not Jonathan’s Landing.',
+    credit: 'Photo: Brianna Lengacher / Unsplash',
+    creditUrl: 'https://unsplash.com/photos/a-body-of-water-surrounded-by-houses-and-trees-Em6Zd6BEWyo',
+  },
+  og: {
+    url: '/images/jonathans-landing/canal-boat-dock-stock-og.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Stock photo of a boat at a dock on a Florida canal, not Jonathan’s Landing',
+  },
+}
+
 export const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 
 const POA = 'https://www.jonathanslandingpoa.com'

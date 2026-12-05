@@ -89,6 +89,7 @@ export default function SoldListings({
   notes = {},
   noun = 'sales',
   askAboutStreet = false,
+  streets,
 }: {
   /** The provider search, with `soldOnly: true`. Ask for more than `count`: duplicates are merged. */
   search: Record<string, unknown>
@@ -105,6 +106,8 @@ export default function SoldListings({
   noun?: string
   /** Adds an owner's question under each card that carries its address into the page's form. */
   askAboutStreet?: boolean
+  /** When given, only addresses naming one of these streets are shown. A module-level constant. */
+  streets?: string[]
 }) {
   const [view, setView] = useState<View>({ state: 'loading' })
   const searchKey = JSON.stringify(search)
@@ -117,6 +120,7 @@ export default function SoldListings({
       const seen = new Set<string>()
       const unique = rows
         .filter((r) => r.soldDate && (!scope || inScope(r as unknown as ProviderListing, scope)))
+        .filter((r) => !streets || streets.some((s) => (r.address?.fullStreetAddress ?? '').toLowerCase().includes(s.toLowerCase())))
         .sort((a, b) => (b.soldDate ?? '').localeCompare(a.soldDate ?? ''))
         .filter((r) => {
           const k = homeKey(r)
@@ -129,7 +133,7 @@ export default function SoldListings({
     return () => {
       live = false
     }
-  }, [searchKey, count, scope])
+  }, [searchKey, count, scope, streets])
 
   if (view.state === 'loading') {
     return (

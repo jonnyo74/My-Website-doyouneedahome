@@ -18,6 +18,7 @@ import sharp from 'sharp'
 import { PdfDoc, COLORS } from './lib/pdf.mjs'
 import { installFonts } from './lib/fonts.mjs'
 import * as bears from '../src/lib/bearsClub.ts'
+import * as tnj from '../src/lib/trumpNational.ts'
 
 const OUT_DIR = 'private/reports'
 const AUTHOR = 'Christine Dekant & John Oliver | DO Homes Group'
@@ -290,6 +291,109 @@ function buildCondoChecklist() {
   return doc
 }
 
+// ── Trump National Jupiter & Eagle Tree Buyer and Ownership Guide ───────────
+// Built from the same facts file and sale rows as the community page.
+
+const tnjSales = JSON.parse(readFileSync('scripts/fixtures/trump-national-ylopo.json', 'utf8'))
+
+/** The PDF writer takes plain ASCII only. */
+const ascii = (s) =>
+  String(s)
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/\u00B7/g, '-')
+    .replace(/\u00AE/g, '(R)')
+    .replace(/\u2026/g, '...')
+
+function buildTrumpNationalGuide() {
+  const doc = new PdfDoc({
+    title: 'Trump National Jupiter & Eagle Tree Buyer and Ownership Guide',
+    author: AUTHOR,
+    subject: 'Home collections, membership, home care, ownership costs and recent sales',
+    runningHeader: 'Trump National Jupiter & Eagle Tree Guide | 2026 Edition',
+  })
+  const p = (s) => doc.paragraph(ascii(s))
+  const b = (t, body) => doc.bullet(ascii(t), ascii(body))
+  const page = (eyebrow, heading) => {
+    doc.newPage()
+    doc.eyebrow(ascii(eyebrow))
+    doc.heading(ascii(heading))
+  }
+
+  doc.cover({
+    eyebrow: '2026 Edition',
+    title: 'Trump National Jupiter & Eagle Tree Buyer and Ownership Guide',
+    subtitle: 'The homes, the club, the costs and what to verify. Jupiter, Florida.',
+    statLines: ['Map and collections', 'Membership and home care', 'Ownership costs', 'Recent sales and comparisons'],
+    byline: 'Christine Dekant & John Oliver, REALTORS(R)',
+    footnote: BRAND_FOOTNOTE,
+  })
+
+  page('Read this first', 'One place, two organizations')
+  p(`DO Homes Group is a real estate team, not affiliated with the club, any Trump or Ritz-Carlton company, or the Eagle Tree associations. Facts were checked ${tnj.REVIEWED.facts}.`)
+  for (const x of tnj.IDENTITY) b(x.name, `${x.what} ${x.who}.`)
+  p(tnj.MANAGEMENT_NOTE)
+
+  page('County records', 'The community map, in words')
+  p(tnj.MAP_DESCRIPTION)
+  p('The interactive color map is on the community page at doyouneedahome.com/communities/trump-national-jupiter.')
+
+  page('82 homes', 'The three home collections')
+  for (const c of tnj.COLLECTIONS) {
+    doc.subheading(ascii(`${c.name} - ${c.street}`))
+    p(`Homes: ${c.count}. Living area: ${c.livingArea}. Bedrooms: ${c.bedrooms}. Lots: ${c.lots}.`)
+    p(c.lead)
+  }
+
+  page('Optional membership', 'The club is a separate decision')
+  p(`Listed categories: ${tnj.MEMBERSHIP_COLUMNS.join(', ')}. Social & Spa carries limited golf access.`)
+  doc.subheading('Confirm directly')
+  for (const m of tnj.MEMBERSHIP_OPEN) p(`- ${m}`)
+  doc.subheading('Reciprocal golf')
+  for (const r of tnj.RECIPROCAL) p(r)
+
+  page('Association services', 'Maintenance and home care')
+  for (const s of tnj.SERVICES) {
+    doc.subheading(ascii(s.title))
+    p(`${s.note}.`)
+    for (const i of s.items) p(`- ${i}`)
+  }
+
+  page('At the adjoining club', 'Golf')
+  for (const r of tnj.GOLF_TABLE) b(r.row, r.value)
+  for (const x of tnj.PRACTICE) p(x)
+
+  page('Ownership', 'Costs and rules')
+  for (const g of tnj.COSTS) {
+    doc.subheading(ascii(g.group))
+    for (const i of g.items) b(i.name, i.how)
+  }
+  for (const r of tnj.RULES) b(r.title, r.body)
+
+  page('Closed MLS sales only', 'Recent sales')
+  p(`Closed sales of the 82 homes, ${tnj.MARKET_PERIOD}. Listing data is not guaranteed and past sales do not predict value.`)
+  for (const s of tnjSales.sold) {
+    b(s.address.fullStreetAddress, `${tnj.money(Number(s.soldPrice))}, ${tnj.longDate(s.soldDate.slice(0, 10))}, ${Number(s.livingAreaSqFt).toLocaleString('en-US')} sq ft listed.${tnj.SOLD_NOTES[s.mlsNumber] ? ' ' + tnj.SOLD_NOTES[s.mlsNumber] : ''}`)
+  }
+  for (const m of tnj.MARKET_NOTES) p(m)
+
+  page('Before you sign', 'Due diligence')
+  for (const d of tnj.DUE_DILIGENCE) b(d.item, d.ask)
+  for (const t of tnj.TOWN_FILINGS) p(t)
+
+  page('Competing communities', 'Nearby golf communities')
+  for (const c of tnj.COMPARE.slice(1)) b(c.name, `${c.where}. Golf: ${c.golf}. Membership: ${c.membership}. Water: ${c.water}.`)
+
+  page('Next step', 'Talk with us')
+  p('Ask for current membership information, the association fee schedule, closed sales or a confidential valuation. Call (561) 783-7733 or use the form at doyouneedahome.com/communities/trump-national-jupiter.')
+  doc.panel(
+    ['For information only; not legal, tax, insurance or financial advice. Verify with the club, the associations, the town and your own advisers. Equal Housing Opportunity.'],
+    { title: 'Important', accent: COLORS.goldDark },
+  )
+  return doc
+}
+
 // ── Old Palm Golf Club Buyer & Membership Guide ───────────────────────────
 
 async function buildOldPalmGuide() {
@@ -500,6 +604,7 @@ function buildBearsClubGuide() {
 }
 
 const builds = [
+  { fileName: 'old-palm-golf-club-buyer-membership-guide-2026.pdf', build: buildOldPalmGuide },
   {
     fileName: 'palm-beach-county-treasure-coast-relocation-decision-guide-2026.pdf',
     build: buildRelocationGuide,
@@ -509,7 +614,7 @@ const builds = [
     build: buildCondoChecklist,
   },
   { fileName: 'bears-club-buyer-membership-guide-2026.pdf', build: buildBearsClubGuide },
-  { fileName: 'old-palm-golf-club-buyer-membership-guide-2026.pdf', build: buildOldPalmGuide },
+  { fileName: 'trump-national-jupiter-eagle-tree-buyer-guide-2026.pdf', build: buildTrumpNationalGuide },
 ]
 
 // Pass part of a file name to rebuild only that guide: `... bears-club`.

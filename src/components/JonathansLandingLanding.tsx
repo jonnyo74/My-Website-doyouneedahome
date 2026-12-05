@@ -17,7 +17,7 @@ import { agentQuotes } from '@/lib/agentQuotes'
 import {
   BOAT_CHECKLIST, BRIDGES, COMPARE, COMPARE_SELF, CONDO_CHECKS, CONDO_LAW, COSTS, COST_NOTE, COUNTS, COURSES, DATA, DRIVES, FAQS,
   GLANCE, HISTORY, HISTORY_NOTE, INLET_NOTE, JURISDICTION, LIFESTYLE, MAP_DESCRIPTION, MARINA, MASTER_RULES, MEMBERSHIP_COLUMNS,
-  MEMBERSHIP_POINTS, MEMBERSHIP_QUESTIONS, MEMBERSHIP_ROWS, NOT_VERIFIED, OLD_TRAIL, REVIEWED, ROUTE_NOTE, SOURCES, URLS, WATER_TYPES,
+  MEMBERSHIP_POINTS, MEMBERSHIP_QUESTIONS, MEMBERSHIP_ROWS, NOT_VERIFIED, OLD_TRAIL, PHOTOS, REVIEWED, ROUTE_NOTE, SOURCES, URLS, WATER_TYPES,
   money, record, type Summary,
 } from '@/lib/jonathansLanding'
 import { JL_SCOPE, JL_SLUG, SEARCHES, jlSearchUrl, jlSoldSearch, jlSoldSearchUrl, villageScope } from '@/lib/jonathansLandingScope'
@@ -232,10 +232,22 @@ export default function JonathansLandingLanding() {
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageSchema)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqSchema)} />
 
-      {/* Hero. No licensed photograph of the community is in the library yet, so
-          it is type on navy rather than a stand-in picture of somewhere else. */}
+      {/* Hero. A stock photo, captioned as one: no cleared photograph of the community is on file. */}
       <DeferredContactCta untilPast="jl-hero-ctas" />
       <section className="relative isolate overflow-hidden bg-navy-950">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={PHOTOS.hero.src}
+          alt={PHOTOS.hero.alt}
+          width={PHOTOS.hero.width}
+          height={PHOTOS.hero.height}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[75%_center]"
+        />
+        {/* Phones get an even tint (the text runs full width); wider screens fade to the photo on the right. */}
+        <div className="absolute inset-0 -z-10 bg-navy-950/80 sm:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/25 sm:block" aria-hidden="true" />
         <div className={`${wrap} w-full px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-white/85">
@@ -271,6 +283,10 @@ export default function JonathansLandingLanding() {
               </div>
             ))}
           </dl>
+          <p className="mt-6 text-xs leading-5 text-white/85">
+            {PHOTOS.hero.caption}{' '}
+            <a href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
+          </p>
         </div>
       </section>
 

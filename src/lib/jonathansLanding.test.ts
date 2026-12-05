@@ -97,6 +97,15 @@ describe("Jonathan's Landing copy rules", () => {
   })
 })
 
+describe("Jonathan's Landing photography", () => {
+  it('says the stock photo is not the community, wherever it is used', () => {
+    assert.match(guide.PHOTOS.hero.caption, /^Stock photo .*not Jonathan’s Landing.$/)
+    assert.match(guide.PHOTOS.hero.alt, /^Stock photo /)
+    assert.match(guide.PHOTOS.og.alt, /^Stock photo .*not Jonathan’s Landing$/)
+    for (const src of [guide.PHOTOS.hero.src, guide.PHOTOS.og.url]) readFileSync(new URL(`../../public${src}`, import.meta.url))
+  })
+})
+
 describe("Jonathan's Landing lead capture", () => {
   const page = "Jonathan's Landing"
 
