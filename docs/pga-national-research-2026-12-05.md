@@ -129,3 +129,52 @@ Prestwick Chase lease amendment; Golf Villas current manager.
 
 County data: condominium sizes are the Property Appraiser's "Total Square Feet", not
 area under air. Townhome and cottage parcels use area under air.
+
+## Third ten: ownership research (2026-12-05)
+
+Monterey Pointe, Patio Homes, Legends, Dunbar Woods, Meadow Brook, Ironwood, Augusta
+Pointe, Canterbury, Heather Run, Townhomes of Marlwood. Home counts, median recorded
+sales and 24-month sale counts match the Phase 3 brief exactly. All figures are county
+warranty deeds, not MLS closings.
+
+Sources: the POA community pages and the older descriptions PDF; the POA management list
+of 11-27-2025; the City of Palm Beach Gardens association list; the Monterey Pointe
+welcome packet (September 2019); the Ironwood owner's information booklet (rules adopted
+10/15/1997, recorded ORB 10986). No official association website was located for any of
+the ten.
+
+Managers on the 11-27-2025 list: Augusta Pointe Lang; Canterbury Sea Breeze; Dunbar Woods
+Coastal (Condo 1 = buildings 24-26, 2 = 22 and 27, 3 = 21, 4 = 28-32) and Hawk-Eye (POA);
+Heather Run Reef; Ironwood Realtime; Legends Triton; Meadow Brook Reef; Monterey Pointe
+Seacrest; Patio Homes RealManage; Townhomes of Marlwood GRS.
+
+Open items (kept out of page copy, or written there as something to ask for):
+
+- Monterey Pointe: the county classes 83 parcels as townhouse and 74 as single-family.
+  The rules used are from the 2019 packet; the manager has changed since.
+- Ironwood: rules date to 1997 and may have been amended. The county records three
+  bedrooms on all 87; the POA describes two- and three-bedroom homes.
+- Townhomes of Marlwood: county sizes (middle 80 percent 1,332 to 2,251 sq ft) are wider
+  than the POA's 1,700 to 1,900. No primary source for the association's legal name.
+- Augusta Pointe: the City list has both "Augusta Point Homeowners Association - United"
+  and "Eagleton Pointe Homeowners Association, Inc."
+- Meadow Brook: manager is Reef on the Nov 2025 POA list; the April 2026 City list shows
+  an address at 300 Avenue of the Champions, Suite 120. It may have changed.
+- Dunbar Woods: the lowest recorded sale ($146,726) may not be arm's-length. The pool
+  shared with Heather Run appears only in the older POA description.
+- Condominiums: building story counts are not established (the county "stories" field is
+  unit level), so the three-habitable-story rule is stated without saying it applies.
+- No primary pet or lease rules for Patio Homes, Legends, Dunbar Woods, Meadow Brook,
+  Augusta Pointe, Canterbury, Heather Run or Townhomes of Marlwood.
+- Recorded declarations have not been read for any of the ten.
+
+Listings (checked 2026-12-05, one feed read): Monterey Pointe 4, Patio Homes 3, Legends 5,
+Dunbar Woods 3, Meadow Brook 1, Ironwood 2, Augusta Pointe 0, Canterbury 0, Heather Run 1,
+Townhomes of Marlwood 2.
+
+Photography: existing approved heroes reused; no new images.
+
+Remaining twelve without a guide: Diamond Head, The Masters, Pinehurst, Coventry, Preston
+Courts, Fairway Villas, Villas of Burwick & Thurston, Villas of Glengary, Resort Villas,
+Ryder Cup Villas, Cypress Point, Lakes Condo.
+

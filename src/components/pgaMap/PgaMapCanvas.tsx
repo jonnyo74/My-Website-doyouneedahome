@@ -131,7 +131,7 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
       L.geoJSON(feature(n.outline), { style: () => style, interactive: false }).addTo(map)
     }
 
-    const labelMarkers: { m: L.Marker; priority: number; anchor?: L.LatLng; leader?: L.Polyline }[] = []
+    const labelMarkers: { m: L.Marker; priority: number; anchor?: L.LatLng; leader?: L.Polyline; leaderFrom?: number }[] = []
 
     // Road names.
     for (const r of MAP_ROADS) {
@@ -150,7 +150,9 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
         riseOnHover: true,
         zIndexOffset: selected ? 1000 : n.guide ? 500 : 0,
       }).addTo(map)
-      labelMarkers.push({ m, priority: selected ? 0 : n.guide ? 1 : 5 })
+      // A guide label pushed well off its neighborhood gets a line back to it.
+      const leader = n.guide ? L.polyline([], { color: INK, weight: 1, interactive: false }).addTo(map) : undefined
+      labelMarkers.push({ m, priority: selected ? 0 : n.guide ? 1 : 5, anchor: leader && L.latLng(ll(n.position)), leader, leaderFrom: 40 })
     }
 
     // Resort and clubhouse pin.
@@ -160,7 +162,7 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
         L.circleMarker(anchor, { radius: 6, color: '#fff', weight: 2, fillColor: INK, fillOpacity: 1, interactive: false }).addTo(map)
         const leader = L.polyline([], { color: INK, weight: 1.5, interactive: false }).addTo(map)
         const m = L.marker(anchor, { icon: labelIcon(pinLabel(narrow ? RESORT_PIN.short : RESORT_PIN.label, narrow)), interactive: false, keyboard: false }).addTo(map)
-        labelMarkers.push({ m, priority: 1, anchor, leader })
+        labelMarkers.push({ m, priority: 0.5, anchor, leader })
       }
     }
 
@@ -183,21 +185,21 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
     // labels stay put, the rest slide until they stop overlapping, and a
     // neighborhood with no guide is hidden when there is no room for it.
     const OFFSETS: [number, number][] = []
-    for (const dy of [0, 18, -18, 36, -36, 54, -54, 72, -72]) {
-      for (const dx of [0, 50, -50, 100, -100]) OFFSETS.push([dx, dy])
+    for (const dy of [0, 18, -18, 36, -36, 54, -54, 72, -72, 90, -90, 108, -108, 126, -126]) {
+      for (const dx of [0, 25, -25, 50, -50, 75, -75, 100, -100, 125, -125, 150, -150]) OFFSETS.push([dx, dy])
     }
     OFFSETS.sort((p, q) => Math.abs(p[0]) + Math.abs(p[1]) - (Math.abs(q[0]) + Math.abs(q[1])))
     const declutter = () => {
       const placed: DOMRect[] = []
       const ordered = [...labelMarkers].sort((x, y) => x.priority - y.priority)
       const box = el.getBoundingClientRect()
-      for (const { m, priority, anchor, leader } of ordered) {
+      for (const { m, priority, anchor, leader, leaderFrom = 0 } of ordered) {
         const inner = m.getElement()?.firstElementChild as HTMLElement | null
         if (!inner) continue
         inner.style.visibility = ''
         leader?.setLatLngs([])
         let done = false
-        const maxShift = priority <= 1 ? 100 : priority >= 5 ? 36 : 72
+        const maxShift = priority <= 1 ? (narrow ? 50 : 150) : priority >= 5 ? 36 : 72
         for (const [dx, dy] of OFFSETS) {
           if (Math.abs(dx) > maxShift || Math.abs(dy) > maxShift) continue
           inner.style.setProperty('--dx', `${dx}px`)
@@ -208,7 +210,7 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
           if (!hit && inside) {
             placed.push(r)
             done = true
-            if (anchor && leader && (dx !== 0 || dy !== 0)) {
+            if (anchor && leader && Math.abs(dx) + Math.abs(dy) > leaderFrom) {
               const pt = map.latLngToContainerPoint(anchor)
               leader.setLatLngs([anchor, map.containerPointToLatLng(pt.add([dx, dy]))])
             }
@@ -218,7 +220,8 @@ export default function PgaMapCanvas({ view, description }: { view: PgaMapView; 
         if (!done) {
           inner.style.setProperty('--dx', '0px')
           inner.style.setProperty('--dy', '0px')
-          if (priority >= 2) inner.style.visibility = 'hidden'
+          // A phone cannot fit every guide name: the rest appear on zooming in, and all are listed under the map.
+          if (priority >= 2 || (narrow && priority === 1 && leaderFrom > 0)) inner.style.visibility = 'hidden'
           else placed.push(inner.getBoundingClientRect())
         }
       }

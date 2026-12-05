@@ -94,6 +94,7 @@ export default function PgaMapSection({ view, id, intro }: { view: PgaMapView; i
         <PgaMapLazy view={view} description={description} />
         <figcaption className="sr-only">{description}</figcaption>
         <Legend view={view} />
+        <p className="mt-2 text-xs text-slate-600 sm:hidden">On a small screen some names appear only when you zoom in. Every guide is listed below.</p>
       </figure>
 
       {view.view === 'neighborhood' && (

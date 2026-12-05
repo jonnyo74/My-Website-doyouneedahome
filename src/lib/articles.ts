@@ -31886,7 +31886,7 @@ The largest share of the City's housing is inside planned communities, and the s
 
 Each of these carries a Palm Beach Gardens address. The Property Appraiser record for the parcel confirms the municipality, and the [cost of living guide](/blog/cost-of-living-in-palm-beach-gardens-florida) walks through what a mandatory membership does to the monthly number.
 
-PGA National covers more kinds of housing than its single row suggests. We have separate neighborhood guides for condominiums such as [Golf Villas](/communities/golf-villas-pga-national) and [Lexington Green](/communities/lexington-green-pga-national), townhomes such as [Glenwood](/communities/glenwood-pga-national) and [Windermere](/communities/windermere-pga-national), and single-family neighborhoods such as [Barclay Club](/communities/barclay-club-pga-national) and [Villa D’Este](/communities/villa-deste-pga-national).
+PGA National covers more kinds of housing than its single row suggests. We have separate neighborhood guides for condominiums such as [Golf Villas](/communities/golf-villas-pga-national) and [Lexington Green](/communities/lexington-green-pga-national), townhomes such as [Glenwood](/communities/glenwood-pga-national) and [Windermere](/communities/windermere-pga-national), and single-family neighborhoods such as [Barclay Club](/communities/barclay-club-pga-national) and [Villa D’Este](/communities/villa-deste-pga-national). There are guides too for [Legends](/communities/legends-pga-national), [Heather Run](/communities/heather-run-pga-national), [Monterey Pointe](/communities/monterey-pointe-pga-national) and [Canterbury](/communities/canterbury-pga-national).
 
 ### West of the Turnpike
 

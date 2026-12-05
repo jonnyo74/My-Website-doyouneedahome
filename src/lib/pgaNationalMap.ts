@@ -29,7 +29,7 @@ export const CATEGORY_ORDER: PgaCategory[] = ['estate', 'golf', 'single-family',
 interface Range { median: number; p10: number; p90: number }
 
 export interface PgaNeighborhood {
-  /** Key in the dataset and the address index. For the ten guides it is also the page slug. */
+  /** Key in the dataset and the address index. For neighborhoods with a guide it is also the page slug. */
   key: string
   name: string
   category: PgaCategory
