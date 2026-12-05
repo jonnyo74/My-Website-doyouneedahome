@@ -28,7 +28,21 @@ export const META = {
     "The Bear's Club in Jupiter: homes for sale, county-record map, residence types, recent closed sales, golf, membership questions and ownership checks.",
 }
 
-export const OG_IMAGE = { url: '/images/og-image.jpg', width: 1200, height: 630, alt: "The Bear's Club, Jupiter: buyer guide from DO Homes Group" }
+// Stock, because no cleared photograph of the club is on file. It is a different
+// golf course, so every use says so. See public/images/bears-club/SOURCES.md.
+export const PHOTOS = {
+  hero: {
+    src: '/images/bears-club/golf-oaks-sunset-stock.jpg',
+    width: 1600,
+    height: 1000,
+    alt: 'Stock photo of oak trees and a palm casting long shadows across a golf fairway at sunset',
+    caption: 'Stock photo of a golf course in Florida, not The Bear’s Club.',
+    credit: 'Photo: Tom Schaeffer / Unsplash',
+    creditUrl: 'https://unsplash.com/photos/a-golf-course-with-a-green-and-trees-ejl5WTeFT4M',
+  },
+}
+
+export const OG_IMAGE = { url: '/images/bears-club/golf-oaks-sunset-stock-og.jpg', width: 1200, height: 630, alt: 'Stock photo of a golf course at sunset, not The Bear’s Club' }
 
 export const MAP = {
   src: '/images/bears-club/bears-club-map.svg',

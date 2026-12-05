@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import fixture from '../../scripts/fixtures/bears-club-ylopo-2026-12-04.json' with { type: 'json' }
 import data from './bearsClubData.generated.json' with { type: 'json' }
-import { COLLECTIONS, COMPARE, FAQS, MAP_PINS, META, STREET_NOTES } from './bearsClub.ts'
+import { COLLECTIONS, COMPARE, FAQS, MAP_PINS, META, STREET_NOTES, PHOTOS, OG_IMAGE } from './bearsClub.ts'
 import { BEARS_LOCATIONS, BEARS_SCOPE, PRICE_BANDS, SOLD_NOTES, bearsSearchUrl, bearsSoldSearch, bearsSoldSearchUrl } from './bearsClubScope.ts'
 import { inScope, scopeFullSearchUrl, type ProviderListing } from './abacoaScopes.ts'
 import { CLUB_INQUIRY_TYPES, inquiryClassification } from './clubInquiry.ts'
@@ -85,6 +85,12 @@ describe('Bear’s Club page', () => {
       assert.doesNotMatch(text, /off[- ]market|never reaches|significant transactions|pre-market|within 24 hours|\$4M/i)
     }
     assert.doesNotMatch(entry, /pickleball|resort pool|widely regarded|premier/i)
+  })
+
+  it('says the stock photo is not the club, wherever it is used', () => {
+    assert.match(PHOTOS.hero.caption, /^Stock photo .*not The Bear’s Club\.$/)
+    assert.match(OG_IMAGE.alt, /^Stock photo .*not The Bear’s Club$/)
+    assert.match(landing, /PHOTOS\.hero\.caption/)
   })
 
   it('does not link to the club’s own site outside the source list', () => {

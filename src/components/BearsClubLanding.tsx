@@ -63,6 +63,7 @@ import {
   NEARBY,
   NOT_VERIFIED,
   OWNERSHIP_VS_MEMBERSHIP,
+  PHOTOS,
   QUICK_FACTS,
   REVIEWED,
   SOURCES,
@@ -165,8 +166,22 @@ export default function BearsClubLanding() {
       <DeferredContactCta untilPast="bc-jump-links" />
 
       {/* Hero */}
-      <section id="bc-hero" className="bg-navy-950">
-        <div className={`${wrap} px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
+      {/* Hero. A stock photo, captioned as one: no cleared photograph of the club is on file. */}
+      <section id="bc-hero" className="relative isolate overflow-hidden bg-navy-950">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={PHOTOS.hero.src}
+          alt={PHOTOS.hero.alt}
+          width={PHOTOS.hero.width}
+          height={PHOTOS.hero.height}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_60%]"
+        />
+        {/* Phones get an even tint (the text runs full width); wider screens fade to the photo on the right. */}
+        <div className="absolute inset-0 -z-10 bg-navy-950/80 sm:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/25 sm:block" aria-hidden="true" />
+        <div className={`${wrap} w-full px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-white/85">
               <li><Link href="/" className="hover:text-white">Home</Link></li>
@@ -213,6 +228,10 @@ export default function BearsClubLanding() {
               ))}
             </ul>
           </nav>
+          <p className="mt-6 text-xs leading-5 text-white/85">
+            {PHOTOS.hero.caption}{' '}
+            <a href={PHOTOS.hero.creditUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
+          </p>
         </div>
       </section>
 
