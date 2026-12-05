@@ -23,6 +23,7 @@ const BY_NAME_ONLY: ClubInquiryType[] = [
   'boating-guide',
   'condo-checklist',
   'home-valuation',
+  'market-report',
   'recent-sales',
 ]
 const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => !BY_NAME_ONLY.includes(t))

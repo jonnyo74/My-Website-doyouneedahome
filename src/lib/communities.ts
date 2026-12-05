@@ -422,7 +422,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national', 'old-palm'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national', 'old-palm'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -3583,6 +3583,24 @@ export const neighborhoods: CommunityItem[] = [
     metaTitle: 'Frenchman’s Creek Homes for Sale, Palm Beach Gardens | Club Guide',
     metaDescription:
       'Frenchman’s Creek homes for sale in Palm Beach Gardens: live listings and sales, the Juno Beach Club, two golf courses, a county-record map, docks and membership.',
+  },
+  {
+    slug: 'eastpointe',
+    name: 'Eastpointe Country Club',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A gated country club community off Donald Ross Road with two private golf courses, The Pointe amenity clubhouse and a required social membership rather than a golf one.',
+    overview:
+      'Eastpointe Country Club is a gated community between Donald Ross Road and Hood Road with a Palm Beach Gardens address. It has two private 18-hole golf courses, a second clubhouse called The Pointe that opened in 2023, and about 950 residences: single-family homes, villas, condominiums and the new Reserve at Eastpointe by DiVosta. New owners are required to hold a Resident Social Membership; golf is optional.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes, villas, condominiums and new DiVosta homes in the Reserve' },
+      { label: 'Club', value: 'Resident Social Membership required of new owners; two golf courses, optional golf membership' },
+    ],
+    // Rendered by its own template (components/EastpointeLanding).
+    dateModified: '2026-12-04',
+    metaTitle: 'Eastpointe Country Club Homes for Sale, Palm Beach Gardens',
+    metaDescription:
+      'Eastpointe Country Club homes for sale: live listings and sales, a community map, both golf courses, The Pointe, membership and Reserve at Eastpointe.',
   },
   {
     slug: 'avenir',
