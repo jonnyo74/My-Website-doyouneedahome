@@ -113,7 +113,7 @@ export const OWNERSHIP_VS_MEMBERSHIP: { title: string; body: string }[] = [
 export const MEMBERSHIP_KNOWN: string[] = [
   'The club is private and describes itself as non-equity.',
   'The property side is handled separately, by The Bear’s Club Property Owners’ Association and, for the golf villas, a condominium association. Both are registered with the State of Florida.',
-  'MLS entries for homes here generally mark club membership as not required. Those fields are typed in by listing agents: treat them as a question to settle, not an answer.',
+  'Membership is required for homeowners (confirmed by John Oliver, December 4, 2026). MLS entries for homes here generally mark it as not required; those fields are typed in by listing agents, so do not rely on them.',
 ]
 
 export const MEMBERSHIP_QUESTIONS: string[] = [
@@ -121,7 +121,7 @@ export const MEMBERSHIP_QUESTIONS: string[] = [
   'Is membership by invitation or by application, and is a member sponsor needed?',
   'Is there a wait list, and does owning a home change your place in it?',
   'Does owning a particular home carry any right to apply, or any priority?',
-  'Is any level of membership required of owners, or of owners in certain residences?',
+  'Which membership category satisfies the requirement for owners, and are any residences treated differently?',
   'What happens to a seller’s membership at closing? Can any of it pass to a buyer?',
   'What are the current initiation, dues, minimums and other charges, and what can change them?',
   'What are the rules for family, guests and guest accommodations?',
@@ -319,7 +319,7 @@ export const COMPARE: Club[] = [
     where: 'Jupiter, Donald Ross Road',
     golf: 'Jack Nicklaus: 18 holes and a nine-hole par-3',
     homes: 'Custom estates, golf villas, cottages; small scale',
-    membership: 'Private, non-equity. Confirm current terms',
+    membership: 'Required for homeowners; private, non-equity. Confirm current terms',
     water: 'Lakes and preserve; no marina',
     consider: 'you want golf first, at a small scale, with custom homes',
   },
@@ -413,7 +413,7 @@ export const FAQS: { q: string; a: string }[] = [
   { q: 'Is The Bear’s Club an equity club?', a: 'No. The club describes itself as a private, non-equity golf club.' },
   { q: 'Is membership by invitation only?', a: 'The club’s public pages that we read do not set out an invitation or sponsorship rule. Ask club management how a new member is admitted today.' },
   { q: 'Does buying a home guarantee golf membership?', a: 'Do not assume it does. Buying property and joining the club are separate matters, and nothing we read says a home carries admission. Get the answer in writing from the club before your deadlines pass.' },
-  { q: 'Is club membership mandatory for homeowners?', a: 'We have not found a public club statement either way. MLS entries generally mark it as not required, but agents type those fields. Confirm for the exact property with the club and the association.' },
+  { q: 'Is club membership mandatory for homeowners?', a: 'Yes. Membership is required for homeowners, as John Oliver confirmed on December 4, 2026. We have not found a public club statement of the categories or any exceptions, and MLS entries generally mark it as not required. Get the requirement for the exact property in writing before you sign.' },
   { q: 'How much does a Bear’s Club membership cost?', a: 'The club does not publish its charges on the pages we read, and we do not repeat figures from other websites. Use “Request Current Membership Information” and we will help you ask club management.' },
   { q: 'Is there a waiting list?', a: 'No current wait list or availability statement is published. Only club management can tell you what is open now.' },
   { q: 'How many homes are in The Bear’s Club?', a: `County parcel records on ${REVIEWED.facts} show ${counts.houses} houses, ${counts.vacantLots} vacant house lots, ${counts.golfVillas} golf villa units and ${counts.cottages} cottage units, with six new condominium residences under construction. Older plans and websites give other totals.` },
@@ -425,7 +425,7 @@ export const FAQS: { q: string; a: string }[] = [
   { q: 'What are the HOA fees?', a: 'They depend on the property type and year. Estates fall under the property owners’ association; villas and cottages also have condominium costs. Ask for the current budget and estoppel certificate for the address.' },
   { q: 'Can I renovate or rebuild a home?', a: 'Often, but not automatically. Expect association architectural review and Town of Jupiter permits, and check flood-zone rules for substantial improvement. Confirm before you buy with a plan in mind.' },
   { q: 'How does The Bear’s Club compare with Admirals Cove?', a: 'The Bear’s Club is a smaller, golf-centered community with no marina. Admirals Cove is much larger, member-owned, with 45 holes and a marina with canal homes. Boating usually settles the choice.' },
-  { q: 'How does it compare with Panther National?', a: 'Both have Nicklaus golf. The Bear’s Club is an established community near Donald Ross Road and the coast; Panther National is a newer development farther west where membership is required and many buyers are building or buying new.' },
+  { q: 'How does it compare with Panther National?', a: 'Both have Nicklaus golf and require membership. The Bear’s Club is an established community near Donald Ross Road and the coast; Panther National is a newer development farther west where many buyers are building or buying new.' },
   { q: 'How do I arrange a private consultation?', a: 'Use the form on this page or call us. Tell us what you are weighing: a home, a membership question, a comparison or a valuation. Showings are arranged in advance.' },
 ]
 
@@ -466,6 +466,12 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
     ],
   },
   {
+    group: 'Our own confirmation',
+    items: [
+      { label: 'John Oliver, REALTOR®: experience with the club (December 4, 2026)', url: '/team', used: 'Membership is required for homeowners' },
+    ],
+  },
+  {
     group: 'Government records',
     items: [
       { label: 'Town of Jupiter: staff report on the 2023 Bear’s Club applications', url: URLS.townStaff, used: 'Planned development acreage and preserve, unit history, cottage approval, clubhouse size and seats' },
@@ -494,7 +500,8 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
 ]
 
 export const NOT_VERIFIED: string[] = [
-  'Membership categories, availability, wait list, invitation or sponsorship rules, whether owners must join, transfer rules, initiation, dues and guest privileges.',
+  'Membership categories, availability, wait list, invitation or sponsorship rules, exceptions to the owner requirement, transfer rules, initiation, dues and guest privileges.',
+  'A current club document stating that owners must join. We rely on our own confirmation.',
   'Current course rating and slope, tee yardages and the club’s own account of the 2023 renovation.',
   'Whether the approved fitness center has opened, and any tennis, pool or spa facility.',
   'Property association and condominium fees, capital charges and pending assessments.',
