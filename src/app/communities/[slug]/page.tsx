@@ -64,6 +64,9 @@ import BearsClubLanding from '@/components/BearsClubLanding'
 import { BEARS_SLUG } from '@/lib/bearsClubScope'
 import { OG_IMAGE as BEARS_OG } from '@/lib/bearsClub'
 import WhatsNew from '@/components/WhatsNew'
+import PgaNationalLanding from '@/components/PgaNationalLanding'
+import PgaNeighborhoodLanding from '@/components/PgaNeighborhoodLanding'
+import { HEROES as PGA_HEROES, HUB_META as PGA_HUB_META, HUB_SLUG as PGA_SLUG, getGuide as getPgaGuide } from '@/lib/pgaNational'
 import { SITE_URL } from '@/lib/site'
 import { HUB_PATH, isHubClub } from '@/lib/countryClubs'
 
@@ -186,6 +189,25 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
+  if (slug === PGA_SLUG || getPgaGuide(slug)) {
+    // PGA National hub and its neighborhood guides. Title and description come
+    // from lib/pgaNational; the share image is the page's own hero, and its alt
+    // text says when that hero is an illustrative stock photo.
+    const guide = getPgaGuide(slug)
+    const title = guide ? guide.metaTitle : PGA_HUB_META.title
+    const description = guide ? guide.metaDescription : PGA_HUB_META.description
+    const hero = guide ? PGA_HEROES[guide.hero] : PGA_HEROES.bearTrap
+    const url = `/communities/${slug}`
+    const image = { url: hero.og, alt: hero.alt }
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [image] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [image.url] },
+    }
+  }
   if (slug === OLDPALM_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -292,6 +314,8 @@ export default async function CommunityPage({ params }: Props) {
   if (!community) notFound()
 
   if (slug === 'abacoa') return <AbacoaLanding />
+  if (slug === PGA_SLUG) return <PgaNationalLanding />
+  if (getPgaGuide(slug)) return <PgaNeighborhoodLanding slug={slug} />
   if (VILLAGES[slug]) return <AbacoaVillageLanding slug={slug} />
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />

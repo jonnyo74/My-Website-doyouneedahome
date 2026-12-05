@@ -113,3 +113,26 @@ out has to be shot:
 
 A non-tournament visit solves this entirely: the same subjects, no athletes, no sponsor
 signage, no question to ask anyone.
+
+## Hub and neighborhood pages (added 2026-12-05)
+
+The PGA National hub (`/communities/pga-national`) and the ten neighborhood pages
+(`/communities/*-pga-national`) take their heroes from the `HEROES` registry in
+`src/lib/pgaNational.ts`. To change a hero, change the entry there or the `hero` key on
+the neighborhood in `GUIDE_COPY`; nothing else needs touching.
+
+| Where | File | What it is |
+|---|---|---|
+| Hub hero | `pga-national-001.jpg` | John's Bear Trap photo. Authentic PGA National |
+| Hub link preview | `pga-national-bear-trap-og.jpg` | 1200x630 crop of `pga-national-001.jpg`, made 2026-12-05 |
+| Hub photo row | `pga-national-sign-wide.jpg`, `pga-national-006.jpg`, `pga-national-sign-closeup.jpg` | John's photos, as above |
+| Neighborhood heroes | `../ballen-isles/golf-fairway-sunset-stock.jpg`, `../frenchmans-creek/golf-flag-pond-stock.jpg`, `../loxahatchee-club/golf-course-oaks-stock.jpg` | Unsplash stock already licensed and recorded in those folders' SOURCES files. **None shows PGA National**, and each hero prints "Illustrative stock photo … Not PGA National" with the photographer |
+
+**Only three stock golf photos are shared across the ten neighborhood pages**, cropped
+differently on each (`heroPosition`). No new stock was downloaded on 2026-12-05. Ten
+different heroes need either seven more licensed generic golf photos or, better, John's
+own photo of each neighborhood entrance. A test in `src/lib/pgaNational.test.ts` fails
+if a stock hero's caption stops saying it is illustrative and not PGA National.
+
+No neighborhood page uses a photo presented as that neighborhood. The
+`pga-national-resort-pool.jpg` frame is still unused.
