@@ -127,7 +127,7 @@ export const GEMS: Gem[] = [
     where: '287 S US Highway 1, Tequesta',
     mapQuery: 'Tequesta Brewing Company, 287 S US Highway 1, Tequesta, FL 33469',
     special: 'A local microbrewery with a tasting room and growler fills.',
-    when: 'Afternoons and evenings. A directory lists noon openings, but we could not confirm current hours.',
+    when: 'Afternoons and evenings. Check current hours before you go.',
     access: 'On US-1. Check the brewery’s site for hours and current taps.',
     tip: 'Bring a clean growler if you want to take something home.',
     sourceLabel: 'Tequesta Brewing Company',
