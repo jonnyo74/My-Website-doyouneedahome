@@ -91,7 +91,7 @@ production test is ever needed, John should send it and delete the contact after
 Candidates, in rough order of fit: Jonathan's Landing (golf + marina), Frenchman's
 Creek (built 2026-12-04: lib/frenchmansCreek, `node scripts/build-frenchmans-creek-data.mjs`), Mirasol (already a guide; move its fee table into
 `clubFees.ts`), The Bear's Club, The Loxahatchee Club, Trump National Jupiter,
-BallenIsles, Ibis, Old Palm (no page yet).
+BallenIsles, Ibis, Old Palm (no page yet). Eastpointe (built 2026-12-04: lib/eastpointe, `node scripts/build-eastpointe-data.mjs`; its scope asks for every plat in two feed cities, see the header of lib/eastpointeScope.ts).
 
 ## Maintenance
 

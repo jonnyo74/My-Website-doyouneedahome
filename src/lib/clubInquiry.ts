@@ -90,6 +90,12 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Closed Sales Request',
     placeholder: 'The residence type, street or price range you want sales for.',
   },
+  'market-report': {
+    label: 'Request a Market Report',
+    crmLabel: 'Market Report',
+    tag: 'Market Report Request',
+    placeholder: 'The home type, street or price range you want recent sales and current competition for.',
+  },
   'estate-valuation': {
     label: 'Request a Confidential Estate Valuation',
     crmLabel: 'Estate Valuation (Owner)',

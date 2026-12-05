@@ -1,0 +1,1301 @@
+{
+ "retrieved": "2026-12-04",
+ "active": [
+  {
+   "mlsNumber": "B26106973",
+   "address": {
+    "fullStreetAddress": "13860 Whispering Lakes Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 3"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26105870",
+   "address": {
+    "fullStreetAddress": "6462 Woodthrush Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26099393",
+   "address": {
+    "fullStreetAddress": "13782 Sand Crane Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 4"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26101804",
+   "address": {
+    "fullStreetAddress": "6120 Brandon Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 7C"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26099628",
+   "address": {
+    "fullStreetAddress": "13278 Touchstone Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26097124",
+   "address": {
+    "fullStreetAddress": "6926 Touchstone Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26096744",
+   "address": {
+    "fullStreetAddress": "6928 Briarlake Circle 201",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BRIARWOOD CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26096395",
+   "address": {
+    "fullStreetAddress": "13160 Bonnette Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11132959",
+   "address": {
+    "fullStreetAddress": "13793 Whispering Lakes Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26090492",
+   "address": {
+    "fullStreetAddress": "13369 Touchstone Place 201",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11163567",
+   "address": {
+    "fullStreetAddress": "6242 Brandon Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26088408",
+   "address": {
+    "fullStreetAddress": "6339 Woodthrush Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 7"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26086922",
+   "address": {
+    "fullStreetAddress": "13802 Dalrada Avenue Brixton 66",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "The Reserve at Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26085552",
+   "address": {
+    "fullStreetAddress": "13138 Touchstone Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 12 B"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26086751",
+   "address": {
+    "fullStreetAddress": "6944 Briarlake Circle 201",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE / BRIARWOOD CONDO",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BRIARWOOD CONDO - EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26084382",
+   "address": {
+    "fullStreetAddress": "12910 Briarlake Drive C202",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Briarwood Condo"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26084088",
+   "address": {
+    "fullStreetAddress": "13403 Touchstone Place 202",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26069093",
+   "address": {
+    "fullStreetAddress": "6170 Brandon Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 7A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26049661",
+   "address": {
+    "fullStreetAddress": "12926 Briarlake Drive 201",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26045745",
+   "address": {
+    "fullStreetAddress": "6499 Brandon Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26043178",
+   "address": {
+    "fullStreetAddress": "6188 Celadon Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 6"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26007753",
+   "address": {
+    "fullStreetAddress": "13369 Touchstone Place 101",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PINEWOOD CONDOS"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26006584",
+   "address": {
+    "fullStreetAddress": "6746 Touchstone Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 12-A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11164290",
+   "address": {
+    "fullStreetAddress": "6689 Eastpointe Pines Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe Country Club PL 8"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26099551",
+   "address": {
+    "fullStreetAddress": "13490 Crosspointe Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26088175",
+   "address": {
+    "fullStreetAddress": "13504 Crosspointe Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 8"
+    ]
+   }
+  }
+ ],
+ "sold": [
+  {
+   "mlsNumber": "B26002063",
+   "address": {
+    "fullStreetAddress": "6549 Eastpointe Pines Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26065296",
+   "address": {
+    "fullStreetAddress": "12870 Briarlake Drive 106",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26080869",
+   "address": {
+    "fullStreetAddress": "6387 Eastpointe Pines Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26083026",
+   "address": {
+    "fullStreetAddress": "13320 Touchstone Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26019007",
+   "address": {
+    "fullStreetAddress": "6415 Brandon Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26075323",
+   "address": {
+    "fullStreetAddress": "12920 Touchstone Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 13A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26085573",
+   "address": {
+    "fullStreetAddress": "12790 Briarlake Drive 204",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BRIARWOOD CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26033494",
+   "address": {
+    "fullStreetAddress": "13588 Cross Pointe Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26052718",
+   "address": {
+    "fullStreetAddress": "13120 Bonnette Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26057494",
+   "address": {
+    "fullStreetAddress": "13910 Cross Pointe Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "A12062476",
+   "address": {
+    "fullStreetAddress": "6879 Palm Grove Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 14"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26076866",
+   "address": {
+    "fullStreetAddress": "13731 Eastpointe Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 1"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11146140",
+   "address": {
+    "fullStreetAddress": "12790 Briarlake Drive 202",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11141565",
+   "address": {
+    "fullStreetAddress": "13302 Touchstone Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 9"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26032008",
+   "address": {
+    "fullStreetAddress": "12902 Touchstone Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE Country Club"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26059674",
+   "address": {
+    "fullStreetAddress": "6962 Briarlake Circle 203",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BRIARWOOD CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26039792",
+   "address": {
+    "fullStreetAddress": "6057 Brandon Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 7A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26049725",
+   "address": {
+    "fullStreetAddress": "13445 Cross Pointe Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26049847",
+   "address": {
+    "fullStreetAddress": "13241 Sand Grouse Court",
+    "city": "West Palm Beach",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 8"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26044881",
+   "address": {
+    "fullStreetAddress": "13878 Palm Grove Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 14-A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26034541",
+   "address": {
+    "fullStreetAddress": "12960 Oak Knoll Drive",
+    "city": "West Palm Beach",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 13A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11093753",
+   "address": {
+    "fullStreetAddress": "13808 Dalrada Avenue Scarlett 67",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "THE RESERVE AT EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11160274",
+   "address": {
+    "fullStreetAddress": "13853 Palm Grove Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11154715",
+   "address": {
+    "fullStreetAddress": "13054 Touchstone Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 12 C"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11155267",
+   "address": {
+    "fullStreetAddress": "13150 Bonnette Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 7A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11141423",
+   "address": {
+    "fullStreetAddress": "12870 Briarlake Drive 104",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26022867",
+   "address": {
+    "fullStreetAddress": "13315 Saffron Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 8"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26047241",
+   "address": {
+    "fullStreetAddress": "13920 Cross Pointe Court",
+    "city": "West Palm Beach",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe Country Club"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11145104",
+   "address": {
+    "fullStreetAddress": "13814 Dalrada Avenue Coral 68",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "THE RESERVE AT EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11148463",
+   "address": {
+    "fullStreetAddress": "13356 Touchstone Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26024253",
+   "address": {
+    "fullStreetAddress": "13344 Touchstone Place",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 9"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26027993",
+   "address": {
+    "fullStreetAddress": "12871 Briarlake Drive 103",
+    "city": "West Palm Beach",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26002341",
+   "address": {
+    "fullStreetAddress": "6938 Briarlake Circle",
+    "city": "West Palm Beach",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE SUB 10-A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11143978",
+   "address": {
+    "fullStreetAddress": "13397 Garth Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 5A"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11165560",
+   "address": {
+    "fullStreetAddress": "6189 Woodcutter Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 7"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26007836",
+   "address": {
+    "fullStreetAddress": "12926 Briarlake Drive 102",
+    "city": "West Palm Beach",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Eastpointe"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26003468",
+   "address": {
+    "fullStreetAddress": "6175 Celadon Circle",
+    "city": "West Palm Beach",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 6"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11117061",
+   "address": {
+    "fullStreetAddress": "13783 Dalrada Avenue Whitestone 007",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE CONTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "THE RESERVE AT EASTPOINTE"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11159572",
+   "address": {
+    "fullStreetAddress": "13706 Cross Pointe Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 8"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "R11165120",
+   "address": {
+    "fullStreetAddress": "6750 Eastpointe Pines St Street",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "EASTPOINTE COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EASTPOINTE COUNTRY CLUB 8"
+    ]
+   }
+  }
+ ],
+ "nearby": [
+  {
+   "mlsNumber": "B26106782",
+   "address": {
+    "fullStreetAddress": "5340 Sagan Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ALTON NEIGHBORHOOD 4"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26106877",
+   "address": {
+    "fullStreetAddress": "17 Glencairn Road",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PGA RESORT COMMUNITY 3"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26106900",
+   "address": {
+    "fullStreetAddress": "357 Vizcaya Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "MIRASOL",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "MIRASOL PARS H AND I"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26103626",
+   "address": {
+    "fullStreetAddress": "135 Brookhaven Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "PGA NATIONAL",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PGA RESORT COMMUNITY OF PRESTON LAKES 2"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26105834",
+   "address": {
+    "fullStreetAddress": "209 Coconut Key Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BallenIsles"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26106083",
+   "address": {
+    "fullStreetAddress": "17 Glengary Road",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PGA RESORT COMMUNITY 2"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26106080",
+   "address": {
+    "fullStreetAddress": "2 Dunbar Road",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "PGA NATIONAL RESORT",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PGA RESORT COMMUNITY 6"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26106097",
+   "address": {
+    "fullStreetAddress": "4133 Faraday Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "ALTON",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "ALTON NEIGHBORHOOD 1"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26103081",
+   "address": {
+    "fullStreetAddress": "104 Palm Point Circle A",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES COUNTRY CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "PALMS AT BALLENISLES CONDO"
+    ]
+   }
+  },
+  {
+   "mlsNumber": "B26105507",
+   "address": {
+    "fullStreetAddress": "309 Grand Key Terrace",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BALLENISLES POD 8A"
+    ]
+   }
+  }
+ ]
+}

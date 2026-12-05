@@ -5,7 +5,7 @@ import ContactForm from '@/components/ContactForm'
 import { CLUB_INQUIRY_TYPES, isClubInquiryType, type ClubInquiryType } from '@/lib/clubInquiry'
 
 // Owner questions and topics added for one page have to be asked for by name.
-const BY_NAME_ONLY: ClubInquiryType[] = ['street-sales', 'home-costs', 'private-consultation', 'closed-sales', 'estate-valuation']
+const BY_NAME_ONLY: ClubInquiryType[] = ['street-sales', 'home-costs', 'private-consultation', 'closed-sales', 'estate-valuation', 'market-report']
 const DEFAULT_TYPES = (Object.keys(CLUB_INQUIRY_TYPES) as ClubInquiryType[]).filter((t) => !BY_NAME_ONLY.includes(t))
 const NO_TYPES: ClubInquiryType[] = []
 
