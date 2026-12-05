@@ -137,7 +137,7 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
 
 /** Stated plainly on the page: what we looked for and could not confirm. */
 export const NOT_VERIFIED: string[] = [
-  'The wording of the membership requirement. Listing agents mark Ibis homes “membership required” in the MLS, and the club’s public pages say home ownership is required to be a member. No club page we could read prints the rule the other way round, with its exceptions. Get it in writing for the address.',
+  'The written terms of the membership requirement. Membership is required with an Ibis home (confirmed by John Oliver, December 4, 2026), but no club page we could read prints the rule with its exceptions. Get it in writing for the address.',
   'Whether a buyer may choose any of the three categories with any home, whether there is a wait for either golf category, and the rules and cost of moving between categories. The fee schedule we read says only to check with Membership on the availability of golf memberships.',
   'How the capital plan is paid for beyond what the fee schedule shows. The schedule effective April 1, 2026 carries a monthly capital improvement assessment line. The club’s plan brochure is published as an online flipbook that we could not read by machine, so its funding pages are not reflected here. Ask the club whether any further assessment is approved or proposed.',
   'The Tradition Course renovation dates. The club and its January 2026 release name Nicklaus Design and the scope. One undated article gives 2027. No closing or reopening date is published.',
@@ -194,7 +194,7 @@ export const QUICK_FACTS: Fact[] = [
   { label: 'Size', value: '2,000 acres by the club’s count; the developer’s site says 1,900', source: 'Club; Kitson & Partners' },
   { label: 'Neighborhoods', value: '33, each with its own association contact', source: 'Club map (2025); POA contact sheet' },
   { label: 'Golf', value: 'Three 18-hole courses by Jack Nicklaus (Legend), Jack Nicklaus II (Heritage) and Steve Nicklaus (Tradition)', source: 'Club (Golf)' },
-  { label: 'Membership', value: 'Three categories: Premier Golf, Signature Golf and Tennis. Listings are marked membership required', source: 'Club (Membership); MLS' },
+  { label: 'Membership', value: 'Three categories: Premier Golf, Signature Golf and Tennis. Membership is required with a home', source: 'Club (Membership); MLS; John Oliver, December 4, 2026' },
   { label: 'Racquets', value: 'Har-Tru tennis courts (15 or 16, the club’s sites differ), pickleball, padel listed as coming soon', source: 'Club (Courts); promotional site' },
   { label: 'Fitness and spa', value: 'The CORE sports village: fitness, classes, spa, physical therapy, resort and lap pools', source: 'Club (Life)' },
   { label: 'Dining', value: 'Panache, The Pub and Pub Terrace, Amici Ristorante, The Atrium and Atrium Lounge', source: 'Club (Life)' },
@@ -289,7 +289,7 @@ export const MEMBERSHIP_TABLE: { row: string; cells: Record<Cat, string> }[] = [
 
 export const MEMBERSHIP_ANSWER: { settled: string[]; askFirst: string[] } = {
   settled: [
-    'Plan on a membership with any Ibis home. Listing agents mark Ibis homes “membership required” in the MLS, and the club ties membership to owning a home here.',
+    'Membership is required with an Ibis home. John Oliver confirmed the requirement on December 4, 2026, and listing agents mark Ibis homes “membership required” in the MLS.',
     'There are three categories. The difference is golf: Premier Golf includes greens fees and books a day earlier; Signature Golf pays per round; Tennis carries no member golf. Dining, fitness, spa, pools and the social calendar come with all three.',
     'There is no “social” or “sports” category on the club’s current page. Older articles and listings that mention one are out of date.',
     'The club is owned by its members, so the members vote on large projects and pay for them. That is how the current capital plan was approved.',
@@ -544,7 +544,7 @@ export interface CompareRow {
 
 /** Rows state only what a primary source or one of our own verified guides says. "Confirm with the club" means we have not verified it. */
 export const COMPARE: CompareRow[] = [
-  { name: 'The Club at Ibis', where: 'West Palm Beach', golf: 'Three 18-hole courses (Jack, Jack II and Steve Nicklaus)', membership: 'Listings marked membership required; three categories' },
+  { name: 'The Club at Ibis', where: 'West Palm Beach', golf: 'Three 18-hole courses (Jack, Jack II and Steve Nicklaus)', membership: 'Required; three categories' },
   { name: 'BallenIsles', href: '/communities/ballen-isles', where: 'Palm Beach Gardens', golf: 'Three 18-hole courses', membership: 'Mandatory; every new resident becomes a member' },
   { name: 'Mirasol', href: '/communities/mirasol', where: 'Palm Beach Gardens', golf: 'Two 18-hole courses', membership: 'Comes with the home and is mandatory' },
   { name: 'PGA National', href: '/communities/pga-national', where: 'Palm Beach Gardens', golf: 'Five courses at the resort', membership: 'Not required to own a home; confirm for the neighborhood' },
@@ -570,7 +570,7 @@ export const PHOTO_NOTE =
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Is club membership mandatory at Ibis?',
-    a: 'Plan on it. Listing agents mark Ibis homes “membership required” in the MLS, and the club ties membership to owning a home here. The club’s public pages do not print the rule with its exceptions, so get the membership office’s written terms for the address before you sign.',
+    a: 'Yes. Membership is required with an Ibis home, and listing agents mark Ibis homes “membership required” in the MLS. The club’s public pages do not print the rule with its exceptions, so get the membership office’s written terms for the address before you sign.',
   },
   {
     q: 'What are the membership categories at The Club at Ibis?',

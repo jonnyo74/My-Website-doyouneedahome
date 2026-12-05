@@ -120,8 +120,8 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'bears-club': {
-    christineQuote: "The Bear's Club is for high-net-worth buyers who want the finest private golf in Jupiter with complete privacy and discretion. Custom estates on oversized lots, a Jack Nicklaus Signature course — most inventory here never reaches a public listing site.",
-    johnQuote: "Bear's Club buyers want privacy, extraordinary golf, and estate living at the highest level. I've helped buyers navigate some significant transactions here and I approach every one with the discretion this community deserves.",
+    christineQuote: "At The Bear's Club I start with the residence: a custom estate, a golf villa or a cottage. Each one comes with its own documents and its own questions.",
+    johnQuote: "Treat the home and the membership as two decisions. Put your membership questions to the club early, and get the answers in writing before your contract deadlines.",
   },
 
   'panther-national': {

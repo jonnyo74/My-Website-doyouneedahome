@@ -1,0 +1,150 @@
+{
+ "retrieved": "2026-12-04",
+ "sold": [
+  {
+   "mlsNumber": "B26015103",
+   "address": {
+    "fullStreetAddress": "515 Bald Eagle Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "EAGLE TREE AT TRUMP NATIONAL JUPITER",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "RITZ CARLTON GOLF CLUB & SPA POD B"
+    ]
+   },
+   "price": "7500000.00",
+   "soldPrice": "6625000.00",
+   "soldDate": "2026-06-16T00:00:00.000Z",
+   "onMarketDate": "2026-04-14T00:00:00.000Z",
+   "daysOnMarketUntilSold": 63,
+   "livingAreaSqFt": 5638,
+   "bedrooms": 4
+  },
+  {
+   "mlsNumber": "R11037956",
+   "address": {
+    "fullStreetAddress": "617 White Pelican Way",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "EAGLE TREE AT TRUMP NATIONAL JUPITER",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "EAGLE TREE VILLAS PUD"
+    ]
+   },
+   "price": "3795000.00",
+   "soldPrice": "3795000.00",
+   "soldDate": "2025-01-30T00:00:00.000Z",
+   "onMarketDate": "2024-11-18T00:00:00.000Z",
+   "daysOnMarketUntilSold": 73,
+   "livingAreaSqFt": 4215,
+   "bedrooms": 5
+  },
+  {
+   "mlsNumber": "R10981948",
+   "address": {
+    "fullStreetAddress": "441 Red Hawk Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "RITZ CARLTON GOLF CLUB & SPA"
+    ]
+   },
+   "price": "4495000.00",
+   "soldPrice": "4250000.00",
+   "soldDate": "2024-12-17T00:00:00.000Z",
+   "onMarketDate": "2024-12-18T00:00:00.000Z",
+   "daysOnMarketUntilSold": 0,
+   "livingAreaSqFt": 4344,
+   "bedrooms": 4
+  },
+  {
+   "mlsNumber": "R10927305",
+   "address": {
+    "fullStreetAddress": "505 Bald Eagle Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "TRUMP NATIONAL GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "RITZ CARLTON GOLF CLUB & SPA POD B"
+    ]
+   },
+   "price": "5950000.00",
+   "soldPrice": "5650000.00",
+   "soldDate": "2024-05-13T00:00:00.000Z",
+   "onMarketDate": "2023-10-13T00:00:00.000Z",
+   "daysOnMarketUntilSold": 213,
+   "livingAreaSqFt": 5598,
+   "bedrooms": 5
+  },
+  {
+   "mlsNumber": "R10933506",
+   "address": {
+    "fullStreetAddress": "414 Red Hawk Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": "EAGLE TREE AT TRUMP NATIONAL JUPITER",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "RITZ CARLTON GOLF CLUB & SPA"
+    ]
+   },
+   "price": "4499000.00",
+   "soldPrice": "4110500.00",
+   "soldDate": "2024-02-20T00:00:00.000Z",
+   "onMarketDate": "2023-11-05T00:00:00.000Z",
+   "daysOnMarketUntilSold": 107,
+   "livingAreaSqFt": 4127,
+   "bedrooms": 4
+  },
+  {
+   "mlsNumber": "R10935311",
+   "address": {
+    "fullStreetAddress": "412 Red Hawk Drive",
+    "city": "Jupiter",
+    "postalCode": "33477"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Trump National Jupiter"
+    ]
+   },
+   "price": "4600000.00",
+   "soldPrice": "4300000.00",
+   "soldDate": "2024-01-31T00:00:00.000Z",
+   "onMarketDate": "2023-11-11T00:00:00.000Z",
+   "daysOnMarketUntilSold": 81,
+   "livingAreaSqFt": 4231,
+   "bedrooms": 4
+  }
+ ],
+ "active": []
+}

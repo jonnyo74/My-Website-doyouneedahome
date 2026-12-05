@@ -178,7 +178,8 @@ const EAT = 'best-places-to-eat-drink-hang-out-in-palm-beach-gardens-florida'
 const OLD_EAT_HERO = '/images/palm-beach-gardens/palm-beach-gardens-004.jpg'
 const eatArticle = () => articles.find((a) => a.slug === EAT)
 // Frames considered for article 10 and rejected because their location is not established.
-const CONSIDERED = ['pbg-001.jpg', 'pbg-003.jpg', 'pbg-005.jpg'].map((f) => `/images/palm-beach-gardens/${f}`)
+// (pbg-001 left this list on 2026-12-04, when John identified it as the PGA National pool.)
+const CONSIDERED = ['pbg-003.jpg', 'pbg-005.jpg'].map((f) => `/images/palm-beach-gardens/${f}`)
 
 test('the series is complete: every Palm Beach Gardens article is verified and the debt list is empty', () => {
   assert.deepEqual(KNOWN_UNVERIFIED_ARTICLES, [])

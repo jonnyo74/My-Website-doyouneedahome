@@ -24,6 +24,29 @@ export const REVIEWED = {
 
 export const COUNTS = data.counts
 
+// ── Photography ──────────────────────────────────────────────────────────
+// Stock, because no cleared photograph of the community is on file. It is a
+// different golf course, so every use says so.
+// See public/images/frenchmans-creek/SOURCES.md.
+
+export const PHOTOS = {
+  hero: {
+    src: '/images/frenchmans-creek/golf-flag-pond-stock.jpg',
+    width: 1600,
+    height: 1000,
+    alt: 'Stock photo of a red and white checkered golf flag on a green beside a pond under an overcast sky',
+    caption: 'Stock photo of a golf course in Florida, not Frenchman’s Creek.',
+    credit: 'Photo: Brandon Williams / Unsplash',
+    creditUrl: 'https://unsplash.com/photos/a-red-and-white-checkered-flag-on-a-golf-course-WTdnXuF16vA',
+  },
+  og: {
+    url: '/images/frenchmans-creek/golf-flag-pond-stock-og.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Stock photo of a golf flag beside a pond, not Frenchman’s Creek',
+  },
+}
+
 // ── Sources ──────────────────────────────────────────────────────────────
 
 const CLUB = 'https://www.frenchmanscreek.com'

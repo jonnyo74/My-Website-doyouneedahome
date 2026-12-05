@@ -795,6 +795,11 @@ export default function IbisLanding() {
           <p className={eyebrow}>Compare</p>
           <h2 id="ibis-compare" className={h2}>Ibis beside other northern Palm Beach County clubs</h2>
           <p className={lead}>{COMPARE_NOTE}</p>
+          <p className="mt-3 text-sm text-slate-700">
+            <Link href="/palm-beach-county-country-clubs" className="font-semibold text-navy-950 underline underline-offset-4">
+              Compare all Palm Beach County country clubs →
+            </Link>
+          </p>
           <ul className="mt-6 space-y-3 md:hidden">
             {COMPARE.map((c) => (
               <li key={c.name} className={card}>

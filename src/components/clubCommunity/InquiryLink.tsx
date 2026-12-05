@@ -13,6 +13,7 @@ export default function InquiryLink({
   className = btnPrimary,
   address,
   askAboutPhotos = false,
+  village,
 }: {
   type: ClubInquiryType
   /** Defaults to the topic's own label. */
@@ -22,9 +23,11 @@ export default function InquiryLink({
   address?: string
   /** Have the form ask what the reader liked (needs `photoAsk` on ClubInquiry). */
   askAboutPhotos?: boolean
+  /** A village key to preselect, on pages whose form asks for one. */
+  village?: string
 }) {
   return (
-    <a href={`#${INQUIRY_ID}`} data-inquiry={type} data-address={address} data-ask-photos={askAboutPhotos ? '' : undefined} className={className}>
+    <a href={`#${INQUIRY_ID}`} data-inquiry={type} data-address={address} data-village={village} data-ask-photos={askAboutPhotos ? '' : undefined} className={className}>
       {children ?? CLUB_INQUIRY_TYPES[type].label}
     </a>
   )

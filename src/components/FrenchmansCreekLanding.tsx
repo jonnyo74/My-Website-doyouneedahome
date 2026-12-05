@@ -56,6 +56,7 @@ import {
   SECURITY,
   SHOWING_PRIVACY,
   SOURCES,
+  PHOTOS,
 } from '@/lib/frenchmansCreek'
 import { SITE_URL } from '@/lib/site'
 
@@ -159,9 +160,22 @@ export default function FrenchmansCreekLanding() {
 
       <DeferredContactCta untilPast="fc-jump-links" />
 
-      {/* Hero. No cleared photograph of the community exists yet, so the hero is type on navy. */}
+      {/* Hero. A stock photo, captioned as one: no cleared photograph of the community is on file. */}
       <section id="fc-hero" className="relative isolate overflow-hidden bg-navy-950">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy-950 via-navy-950 to-navy-800" aria-hidden="true" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={PHOTOS.hero.src}
+          alt={PHOTOS.hero.alt}
+          width={PHOTOS.hero.width}
+          height={PHOTOS.hero.height}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_25%]"
+        />
+        {/* Phones get an even tint (the text runs full width); wider screens fade to the photo on the right. */}
+        <div className="absolute inset-0 -z-10 bg-navy-950/80 sm:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/25 sm:block" aria-hidden="true" />
+        {/* Below xl the copy stays in a narrow column so it clears the flag in the photo. */}
         <div className={`${wrap} w-full px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-white/85">
@@ -174,13 +188,13 @@ export default function FrenchmansCreekLanding() {
               <li aria-current="page" className="text-white">{NAME}</li>
             </ol>
           </nav>
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-report-gold-light">
+          <p className="max-w-xl text-sm font-semibold uppercase tracking-[0.22em] text-report-gold-light xl:max-w-none">
             Golf and homes in Palm Beach Gardens · Private Beach Club in Juno Beach
           </p>
-          <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-white sm:text-6xl">
+          <h1 className="mt-3 max-w-xl xl:max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-white sm:text-6xl">
             Frenchman’s Creek Homes for Sale
           </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">
+          <p className="mt-5 max-w-xl xl:max-w-3xl text-lg leading-8 text-white/90">
             Two distinct golf courses, a new main clubhouse that opened in February 2026, and gated privacy with
             staffed security: that is life inside Frenchman’s Creek Beach &amp; Country Club in Palm Beach Gardens.
             Members also have a separate private Beach Club on the ocean in Juno Beach. Membership is mandatory, so
@@ -199,6 +213,10 @@ export default function FrenchmansCreekLanding() {
               ))}
             </ul>
           </nav>
+          <p className="mt-6 text-xs leading-5 text-white/85">
+            {PHOTOS.hero.caption}{' '}
+            <a href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
+          </p>
         </div>
       </section>
 
