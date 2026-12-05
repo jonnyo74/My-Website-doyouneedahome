@@ -47,7 +47,7 @@ How the numbers are made:
 - No sales tables or medians. Recent sales come live from the feed.
 - Where sources disagree (wellness centre size, court counts) the page shows both.
 - Padel is not described as open.
-- No photographs: the files in `public/images/ibis/ibis-photos-*` are the club's marketing images with no licence on file, so the page does not use them.
+- Photographs are the club's own, supplied by John (originals in `public/public/Ibis Photos`). Six are used: the hero aerial, the covered range, and a clubhouse, pool, racquets and Panache row. Each is credited "Photo: The Club at Ibis". No written licence is on file. The list and captions are `PHOTOS` in `src/lib/ibis.ts`.
 
 ## Open items
 

@@ -192,13 +192,11 @@ export async function generateMetadata({ params }: Props) {
     }
   }
   if (slug === IBIS_SLUG) {
-    // Club-community template. No approved community photograph yet, so the
-    // share image is the parent city's, as previewImage() picks for any
-    // community without one.
+    // Club-community template. The share image is the club's aerial of its campus, the page's hero.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
-    const preview = previewImage(community, slug)
+    const preview = { url: '/images/ibis/ibis-club-campus-aerial-og.jpg', alt: 'Aerial view of the club campus at The Club at Ibis, West Palm Beach' }
     return {
       title,
       description,
