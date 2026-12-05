@@ -129,6 +129,11 @@ export const agentQuotes: Record<string, AgentQuotes> = {
     johnQuote: "Before you pick a home or a homesite here, stand on it and check the view and the way to the club. Then get membership, association and district costs for that exact address.",
   },
 
+  'old-palm': {
+    christineQuote: "At Old Palm I start with the membership question for the exact property: its history decides what a buyer must join, and I want that in writing early.",
+    johnQuote: "Collection names only get you so far. I check the lot, what it faces and the age of the big-ticket systems before we talk about price.",
+  },
+
   'sonoma-isles': {
     christineQuote: "Sonoma Isles is ideal for buyers relocating to Jupiter who want new or newer construction on a lakefront lot with resort amenities. This community moves fast — I keep my clients ahead of listings because inventory doesn't sit here.",
     johnQuote: "Sonoma Isles works great for buyers who want gated lakefront living with top-tier amenities and A-rated Jupiter school zones. It's one of the most in-demand communities in Jupiter for good reason.",

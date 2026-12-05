@@ -31,6 +31,9 @@ import { COLONY_SLUG } from '@/lib/colonyScope'
 import AdmiralsCoveLanding from '@/components/AdmiralsCoveLanding'
 import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
+import OldPalmLanding from '@/components/OldPalmLanding'
+import { OLDPALM_SLUG } from '@/lib/oldPalmScope'
+import { PHOTOS as OLDPALM_PHOTOS } from '@/lib/oldPalm'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
 import IbisLanding from '@/components/IbisLanding'
 import { IBIS_SLUG } from '@/lib/ibisScope'
@@ -177,6 +180,19 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
+  if (slug === OLDPALM_SLUG) {
+    const title = community.metaTitle!
+    const description = community.metaDescription!
+    const url = `/communities/${slug}`
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [OLDPALM_PHOTOS.og] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [OLDPALM_PHOTOS.og.url] },
+    }
+  }
   if (slug === TNJ_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -273,6 +289,7 @@ export default async function CommunityPage({ params }: Props) {
   if (VILLAGES[slug]) return <AbacoaVillageLanding slug={slug} />
   if (slug === COLONY_SLUG) return <JupiterInletColonyLanding />
   if (slug === ADMIRALS_COVE_SLUG) return <AdmiralsCoveLanding />
+  if (slug === OLDPALM_SLUG) return <OldPalmLanding />
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
   if (slug === IBIS_SLUG) return <IbisLanding />
   if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />

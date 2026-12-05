@@ -44,6 +44,8 @@ export default function ClubInquiry({
   addressTypes = NO_TYPES,
   /** How the message box asks about a photo, after an InquiryLink with `askAboutPhotos`. */
   photoAsk,
+  /** One-tap phrases offered with every topic, such as the community's residential collections. */
+  choices,
   messagePrefix,
 }: {
   community: string
@@ -52,6 +54,7 @@ export default function ClubInquiry({
   labels?: Partial<Record<ClubInquiryType, string>>
   addressTypes?: ClubInquiryType[]
   photoAsk?: { label: string; placeholder: string; suggestions: string[] }
+  choices?: { label: string; suggestions: string[] }
   /** Passed to the form: a first line for the message, such as the clubs being compared. */
   messagePrefix?: string
 }) {
@@ -127,11 +130,11 @@ export default function ClubInquiry({
         idPrefix="club-inquiry"
         inquiryType={type}
         addressField={
-          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' } : undefined
+          addressTypes.includes(type) ? { value: address, onChange: setAddress, required: type === 'street-sales' || type === 'estate-valuation' } : undefined
         }
         submitLabel={label(type)}
-        messageLabel={ask?.label}
-        messageSuggestions={ask?.suggestions}
+        messageLabel={ask?.label ?? choices?.label}
+        messageSuggestions={ask?.suggestions ?? choices?.suggestions}
         messagePlaceholder={ask?.placeholder ?? CLUB_INQUIRY_TYPES[type].placeholder}
         messagePrefix={messagePrefix}
       />

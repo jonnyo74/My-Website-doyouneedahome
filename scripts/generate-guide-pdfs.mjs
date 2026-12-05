@@ -14,6 +14,7 @@
 import { readFileSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import sharp from 'sharp'
 import { PdfDoc, COLORS } from './lib/pdf.mjs'
 import { installFonts } from './lib/fonts.mjs'
 import * as bears from '../src/lib/bearsClub.ts'
@@ -38,6 +39,9 @@ const condo = JSON.parse(
     fs.readFile('src/content/condo-due-diligence.json', 'utf8'),
   ),
 )
+
+// The Old Palm guide is typeset from the community page's own record.
+const oldPalm = await import('../src/lib/oldPalm.ts')
 
 await installFonts()
 await mkdir(OUT_DIR, { recursive: true })
@@ -390,6 +394,116 @@ function buildTrumpNationalGuide() {
   return doc
 }
 
+// ── Old Palm Golf Club Buyer & Membership Guide ───────────────────────────
+
+async function buildOldPalmGuide() {
+  const o = oldPalm
+  const doc = new PdfDoc({
+    title: 'The Complete Old Palm Golf Club Buyer & Membership Guide',
+    author: AUTHOR,
+    subject: 'Neighborhoods, golf, amenities, membership and ownership at Old Palm, Palm Beach Gardens',
+    runningHeader: 'Old Palm Golf Club | Buyer & Membership Guide',
+  })
+
+  doc.cover({
+    eyebrow: '2026 Edition',
+    title: 'The Complete Old Palm Golf Club Buyer & Membership Guide',
+    subtitle: o.INTRO,
+    statLines: [`${o.HOME_LOTS} residential lots on the county plats`, '4 estate collections', 'Facts checked ' + o.REVIEWED.facts],
+    byline: 'Christine Dekant & John Oliver, REALTORS(R)',
+    footnote: BRAND_FOOTNOTE,
+  })
+
+  const start = (eyebrow, heading, intro) => {
+    doc.newPage()
+    doc.eyebrow(eyebrow)
+    doc.heading(heading)
+    if (intro) doc.paragraph(intro)
+  }
+
+  start('Start here', 'Old Palm at a Glance')
+  for (const f of o.QUICK_FACTS) doc.labelledRow(f.label, f.value)
+  doc.spacer(6)
+  doc.paragraph(o.COUNT_NOTE)
+
+  // The community map, rasterised from the same SVG the page shows.
+  const map = await sharp('public' + o.MAP.src, { density: 144 }).flatten({ background: '#ffffff' }).resize({ width: 1100 }).jpeg({ quality: 82, progressive: false }).toBuffer({ resolveWithObject: true })
+  doc.addImage('map', map.data, map.info.width, map.info.height)
+  start('Community map', 'Where Everything Is')
+  const mapH = 520
+  const mapW = (mapH * map.info.width) / map.info.height
+  doc.drawImage('map', (612 - mapW) / 2, doc.y - mapH, mapW, mapH)
+  doc.spacer(mapH + 12)
+  doc.paragraph('Drawn from Palm Beach County parcel, road and water data. Approximate, not a survey. ' + o.STREET_METHOD, { size: 8, color: COLORS.slateLight })
+
+  start('Neighborhoods', 'The Collections Compared', o.STREET_METHOD)
+  for (const c of o.COLLECTIONS) {
+    doc.ensure(170)
+    doc.subheading(c.name)
+    doc.labelledRow('Lots (county)', `${c.lots}, ${c.countyAcres}`)
+    doc.labelledRow('Club describes', c.clubSays)
+    doc.labelledRow('Streets', c.streets)
+    doc.paragraph(c.about)
+    doc.spacer(4)
+  }
+  doc.subheading('Golf cottages')
+  doc.paragraph(o.COTTAGES)
+
+  start('Golf', 'Raymond Floyd Golf and the Bye Hole')
+  for (const p of o.GOLF_POINTS) doc.bullet(p.name, p.detail)
+  doc.paragraph('Tee yardages, par 72: ' + o.TEES.map((t) => `${t.tee} ${t.yards}`).join(', ') + '. ' + o.TEE_NOTE)
+  for (const p of o.GOLF_POLICIES) doc.bullet(p.name, p.detail)
+
+  start('Update ' + o.SHORT_COURSE.dated, 'The New Short Course', o.SHORT_COURSE.lead)
+  for (const c of o.SHORT_COURSE.changed) doc.bullet(null, c)
+  doc.paragraph(o.SHORT_COURSE.before)
+  doc.paragraph(o.SHORT_COURSE.unknown)
+  doc.subheading('The club rebuild')
+  doc.paragraph(o.CAPITAL_NOTE)
+  for (const i of o.IMPROVEMENTS) doc.bullet(i.name, i.detail)
+
+  start('Lifestyle', 'Clubhouse, Dining and Wellness')
+  for (const f of o.LIFESTYLE_FEATURES) doc.bullet(null, f)
+  doc.paragraph(o.AWARD)
+  for (const d of o.DINING) doc.bullet(d.name, `${d.style}. ${d.detail}`)
+  doc.paragraph(o.POOLS_CASITAS)
+  doc.paragraph(o.NOT_ADVERTISED)
+
+  start('Membership', 'How Membership Has Worked', `From the offering plan and bylaws of ${o.MEMBERSHIP_DATE}. Assume later amendments exist and confirm everything for the property.`)
+  for (const m of o.MEMBERSHIP_RULES) doc.bullet(m.q, m.a)
+  doc.panel([o.FEE_NOTE], { title: 'About fees' })
+
+  start('Ownership costs', 'What to Budget and Where It Is Written')
+  for (const l of o.LAYERS) doc.bullet(l.name, l.what)
+  doc.subheading('Add each of these for the address')
+  for (const c of o.COST_BUDGET) doc.bullet(null, c)
+
+  start('Due diligence', 'Before You Buy')
+  for (const d of o.DUE_DILIGENCE) {
+    doc.ensure(110)
+    doc.subheading(d.group)
+    for (const item of d.items) doc.bullet(null, item)
+  }
+
+  start('Competitors', 'Old Palm and Other Private Golf Communities', 'Club programs and membership rules change; confirm each with the club.')
+  for (const c of o.COMPARE) doc.bullet(c.name, `${c.golf}. Short course: ${c.short}. Membership: ${c.membership}. ${c.note}.`)
+
+  start('Market information', 'Current Sales and Listings', 'We keep sale figures out of this guide because they go stale. The live figures, computed from the MLS feed with their period and sample size, are at doyouneedahome.com/communities/old-palm. Ask us for recent closed sales by collection.')
+  doc.subheading('Approximate drives from the clubhouse')
+  for (const d of o.DRIVES) doc.bullet(null, `${d.place}: about ${d.miles} miles, ${d.minutes} minutes`)
+  doc.paragraph(o.DRIVE_NOTE, { size: 8, color: COLORS.slateLight })
+
+  doc.panel(
+    ['Christine Dekant & John Oliver, REALTORS(R)', 'DO Homes Group at Premier Brokers International', '(561) 783-7733 | info@doyouneedahome.com | doyouneedahome.com'],
+    { title: 'Talk to us' },
+  )
+  doc.paragraph(
+    'Equal Housing Opportunity. This guide is informational and is not legal, tax, insurance or financial advice. DO Homes Group is not affiliated with Old Palm Golf Club.',
+    { size: 8, color: COLORS.slateLight },
+  )
+  return doc
+}
+
 // ── Write everything ─────────────────────────────────────────────────────────
 
 // ── 3. The Bear's Club Buyer & Membership Guide ──────────────────────────────
@@ -490,6 +604,7 @@ function buildBearsClubGuide() {
 }
 
 const builds = [
+  { fileName: 'old-palm-golf-club-buyer-membership-guide-2026.pdf', build: buildOldPalmGuide },
   {
     fileName: 'palm-beach-county-treasure-coast-relocation-decision-guide-2026.pdf',
     build: buildRelocationGuide,
@@ -504,7 +619,7 @@ const builds = [
 
 // Pass part of a file name to rebuild only that guide: `... bears-club`.
 for (const { fileName, build } of builds.filter((b) => b.fileName.includes(process.argv[2] ?? ''))) {
-  const doc = build()
+  const doc = await build()
   if (!doc) continue
   const buffer = doc.toBuffer()
   const out = path.join(OUT_DIR, fileName)

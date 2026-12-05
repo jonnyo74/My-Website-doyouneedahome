@@ -261,6 +261,7 @@ export const COMPARE: { name: string; href: string; where: string; golf: string;
   { name: 'Admirals Cove', href: '/communities/admirals-cove', where: 'Jupiter', golf: '45 holes', water: 'Canals and a club marina; the run to Jupiter Inlet passes two drawbridges', membership: 'Required (confirmed by John Oliver, December 4, 2026); member-owned equity club', note: 'Look here first if the boat leads the decision.' },
   { name: 'BallenIsles', href: '/communities/ballen-isles', where: 'Palm Beach Gardens', golf: '54 holes on three courses', water: 'Lake settings; boating is not part of our guide', membership: 'Mandatory equity membership, in four categories', note: 'Look here if you want a choice of membership categories.' },
   { name: 'Mirasol', href: '/communities/mirasol', where: 'Palm Beach Gardens', golf: 'Two 18-hole courses, by Tom Fazio and Arthur Hills', water: 'Lake and preserve settings; boating is not part of our guide', membership: 'Mandatory; Golf, Sports or Social, tied to the home', note: 'Look here if you want a smaller commitment than full golf, on a home that carries it.' },
+  { name: 'Old Palm', href: '/communities/old-palm', where: 'Palm Beach Gardens', golf: 'Raymond Floyd 18, a bye hole and a new nine-hole par 3', water: 'Lake settings; boating is not part of our guide', membership: 'Member-owned equity club; whether it is required depends on the property', note: 'Look here if you want an estate setting built around one course.' },
 ]
 
 // ── FAQs ──────────────────────────────────────────────────────────────────

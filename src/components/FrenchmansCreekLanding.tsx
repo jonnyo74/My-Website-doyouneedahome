@@ -569,9 +569,9 @@ export default function FrenchmansCreekLanding() {
           <h2 id="fc-compare" className={h2}>Frenchman’s Creek compared</h2>
           <p className={lead}>
             Frenchman’s Creek pairs 36 holes and a mandatory equity membership with its own oceanfront Beach Club.
-            Here is where three neighbors differ.
+            Here is where four neighbors differ.
           </p>
-          <ul className="mt-8 grid gap-5 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {COMPARE.map((c) => (
               <li key={c.name} className={`flex flex-col ${card}`}>
                 <h3 className="font-serif text-xl font-semibold text-slate-900">
