@@ -422,7 +422,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national', 'old-palm'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -4433,6 +4433,41 @@ export const neighborhoods: CommunityItem[] = [
     ],
     // Unretouched stills from John's own video. See public/images/panther-national/SOURCES.md.
     photoCredits: ['Photo by John Oliver'],
+  },
+  {
+    slug: 'old-palm',
+    name: 'Old Palm',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    ylopoLocation: 'Old Palm',
+    // The page has its own template (components/OldPalmLanding); facts and
+    // sources are in lib/oldPalm, the listing scope in lib/oldPalmScope. This
+    // entry feeds the directory, the city page and the sitemap.
+    metaTitle: 'Old Palm Golf Club Homes for Sale & Community Guide',
+    metaDescription:
+      'Old Palm Golf Club in Palm Beach Gardens: homes for sale, a county-record community map, Raymond Floyd golf, the new short course, membership rules and costs.',
+    dateModified: '2026-12-04',
+    description: 'A private golf community in Palm Beach Gardens with a Raymond Floyd course, a new par-3 short course, a member-owned club and four estate collections.',
+    overview:
+      'Old Palm Golf Club is a private residential golf community north of PGA Boulevard and east of Florida’s Turnpike in Palm Beach Gardens. Golf, Isle, Grand and Custom Estates surround a Raymond Floyd course, with a rebuilt clubhouse, a lifestyle center and a new short course.',
+    quickFacts: [
+      { label: 'Homes', value: 'Golf, Isle, Grand and Custom Estates' },
+      { label: 'Golf', value: 'Raymond Floyd 18 holes, bye hole and nine-hole par-3 course' },
+      { label: 'Membership', value: 'Member-owned; requirements depend on the property' },
+    ],
+    highlights: [
+      'Raymond Floyd golf course with a 19th bye hole',
+      'New nine-hole short course and rebuilt practice grounds',
+      'Renovated clubhouse and a separate lifestyle center',
+    ],
+    photos: [
+      '/images/old-palm/old-palm-aerial-clubhouse.jpg',
+      '/images/old-palm/old-palm-aerial-community.jpg',
+      '/images/old-palm/old-palm-aerial-custom-estates.jpg',
+      '/images/old-palm/old-palm-aerial-grand-estates.jpg',
+    ],
+    // County aerial imagery. See public/images/old-palm/SOURCES.md.
+    photoCredits: ['Aerial imagery: Palm Beach County, 2026'],
   },
   {
     slug: 'prado',

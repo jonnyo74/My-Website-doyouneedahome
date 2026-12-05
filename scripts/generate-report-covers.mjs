@@ -14,6 +14,10 @@ import { access, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 
 const REPORTS = [
+  {
+    file: 'private/reports/old-palm-golf-club-buyer-membership-guide-2026.pdf',
+    coverSlug: 'old-palm-guide-cover',
+  },
   // The three county reports are built by scripts/pbc-county-report/build.py.
   {
     file: 'private/reports/palm-beach-county-market-report-september-2026.pdf',

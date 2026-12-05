@@ -46,6 +46,7 @@ existing `/api/contact-requests` path.
 
 - Covers only clubs with a page here: 17, with Frenchman's Creek added after the first launch. Frenchman's Reserve has no page.
 - Frenchman's Creek "required" rests on the club's Resident Membership page (/membership/club-membership). The Frenchman's Creek guide cites the /membership address, which did not show that sentence when read on December 4, 2026.
+- Old Palm was added on `feat/old-palm`. It is grouped as optional or varies, on the club’s December 2010 membership plan.
 - The rebuilt Bear's Club page says no public club statement on owner membership was found and that MLS entries generally mark it not required. John confirmed on December 4, 2026 that it is required for homeowners; the Bear's Club page, its buyer guide and the comparison rows on the Loxahatchee and Admirals Cove pages were updated to match.
 - "Required" at Admirals Cove, Jupiter Country Club, The Bear's Club, Ibis, Boca West and Panther National rests on John's confirmation (December 4, 2026); no current club document we read states it.
 - The Admirals Cove page and the comparison rows that name Admirals Cove were updated on December 4, 2026 to say membership is required, on the same confirmation.

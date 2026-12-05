@@ -60,6 +60,8 @@ import {
   MEMBERSHIP_TABLE,
   NEIGHBORHOOD_NOTES,
   NOT_VERIFIED,
+  PHOTO_CREDIT,
+  PHOTOS,
   PRACTICE,
   QUICK_FACTS,
   REVIEWED,
@@ -210,9 +212,21 @@ export default function IbisLanding() {
 
       <DeferredContactCta untilPast="ibis-jump-links" />
 
-      {/* Hero. The photographs in the repo are the club's own marketing images with no licence on file, so the hero is type on navy. */}
+      {/* Hero. The club's own aerial photograph, supplied by John and credited to the club below the jump links. */}
       <section id="ibis-hero" className="relative isolate overflow-hidden bg-navy-950">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy-950 via-navy-950 to-navy-800" aria-hidden="true" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={PHOTOS.hero.src}
+          alt={PHOTOS.hero.alt}
+          width={PHOTOS.hero.width}
+          height={PHOTOS.hero.height}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        />
+        {/* Phones get an even tint (the text runs full width); wider screens fade to the photo on the right. */}
+        <div className="absolute inset-0 -z-10 bg-navy-950/80 sm:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/35 sm:block" aria-hidden="true" />
         <div className={`${wrap} w-full px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-white/85">
@@ -268,6 +282,7 @@ export default function IbisLanding() {
               ))}
             </ul>
           </nav>
+          <p className="mt-5 text-xs text-white/75">{PHOTOS.hero.caption} {PHOTO_CREDIT}</p>
         </div>
       </section>
 
@@ -636,6 +651,11 @@ export default function IbisLanding() {
               <p className="mt-3 text-sm leading-7 text-slate-600">{PRACTICE.instruction}</p>
             </div>
           </div>
+          <figure className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={PHOTOS.range.src} alt={PHOTOS.range.alt} width={PHOTOS.range.width} height={PHOTOS.range.height} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+            <figcaption className="px-5 py-3 text-sm text-slate-600">{PHOTOS.range.caption} <span className="text-slate-500">{PHOTO_CREDIT}</span></figcaption>
+          </figure>
         </div>
       </section>
 
@@ -648,6 +668,17 @@ export default function IbisLanding() {
             These come with every membership category. Where the club’s own sites give different figures, we show
             each one instead of choosing.
           </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Photographs of the club">
+            {PHOTOS.clubLife.map((p) => (
+              <li key={p.src}>
+                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+                  <figcaption className="px-4 py-3 text-sm text-slate-600">{p.caption} <span className="text-slate-500">{PHOTO_CREDIT}</span></figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {CLUB_LIFE.map((c) => (
               <li key={c.name} className={card}>
