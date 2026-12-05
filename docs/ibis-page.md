@@ -47,7 +47,7 @@ How the numbers are made:
 - No sales tables or medians. Recent sales come live from the feed.
 - Where sources disagree (wellness centre size, court counts) the page shows both.
 - Padel is not described as open.
-- Photographs are the club's own, supplied by John (originals in `public/public/Ibis Photos`). Six are used: the hero aerial, the covered range, and a clubhouse, pool, racquets and Panache row. Each is credited "Photo: The Club at Ibis". No written licence is on file. The list and captions are `PHOTOS` in `src/lib/ibis.ts`.
+- Photographs are the club's own, from the 58-image set Ibis gave John (`ibis-photos-001` to `058`, in his OneDrive under `Content for Site\Ibis Photos`; John confirmed the source on 2026-12-04). Twelve are used: the hero aerial (055), three in the golf section (018, 028, 019) and eight in club life (013, 038, 056, 044, 034, 010, 053, 041). Each is credited "Photo: The Club at Ibis". Photos showing staff or members close up were left out. The list and captions are `PHOTOS` in `src/lib/ibis.ts`.
 
 ## Open items
 
