@@ -562,8 +562,57 @@ export const COMPARE_NOTE =
 
 // ── Photos ───────────────────────────────────────────────────────────────
 
-export const PHOTO_NOTE =
-  'Photography of the clubhouse, the courses and the neighborhoods is being added as we shoot it. We do not use renderings or computer-made images of real places.'
+// The club's own photographs, supplied by John Oliver. Each is credited to the club where it appears.
+export type IbisPhoto = { src: string; alt: string; caption: string; width: number; height: number }
+
+export const PHOTO_CREDIT = 'Photo: The Club at Ibis'
+
+export const PHOTOS = {
+  hero: {
+    src: '/images/ibis/ibis-club-campus-aerial.jpg',
+    alt: 'Aerial view of the club campus at Ibis: clubhouse, pool, courts, lakes and golf holes among the neighborhoods',
+    caption: 'The club campus from the air, with the neighborhoods and golf holes around it.',
+    width: 1920,
+    height: 1279,
+  },
+  range: {
+    src: '/images/ibis/ibis-covered-range-sunrise.jpg',
+    alt: 'The covered hitting bays on the practice range at Ibis at sunrise',
+    caption: 'The covered hitting bays on the practice range at sunrise.',
+    width: 1600,
+    height: 1199,
+  },
+  clubLife: [
+    {
+      src: '/images/ibis/ibis-clubhouse-exterior.jpg',
+      alt: 'The front entrance of the clubhouse at Ibis, with palms and a flower bed in the drive circle',
+      caption: 'The clubhouse entrance.',
+      width: 1600,
+      height: 1123,
+    },
+    {
+      src: '/images/ibis/ibis-pool.jpg',
+      alt: 'The resort pool at Ibis with loungers and the club buildings behind it',
+      caption: 'The pool.',
+      width: 1600,
+      height: 1020,
+    },
+    {
+      src: '/images/ibis/ibis-racquets-aerial.jpg',
+      alt: 'Aerial view of the tennis and pickleball courts at Ibis in the evening, with a lake and homes beyond',
+      caption: 'The racquets complex from the air.',
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: '/images/ibis/ibis-panache-dining.jpg',
+      alt: 'Tables set for dinner in the Panache dining room at Ibis',
+      caption: 'Panache, one of the club’s dining rooms.',
+      width: 1600,
+      height: 1163,
+    },
+  ],
+} satisfies { hero: IbisPhoto; range: IbisPhoto; clubLife: IbisPhoto[] }
 
 // ── FAQs ─────────────────────────────────────────────────────────────────
 

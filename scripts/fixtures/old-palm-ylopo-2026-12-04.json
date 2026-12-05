@@ -1,0 +1,2087 @@
+{
+ "active": [
+  {
+   "id": 272848356,
+   "mlsNumber": "B26105447",
+   "price": "3850000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-12-01T00:00:00.000Z",
+   "daysOnMarket": 3,
+   "livingAreaSqFt": 3442,
+   "address": {
+    "fullStreetAddress": "11203 Orange Hibiscus Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 272824994,
+   "mlsNumber": "B26105128",
+   "price": "8995000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-11-30T00:00:00.000Z",
+   "daysOnMarket": 4,
+   "livingAreaSqFt": 5564,
+   "address": {
+    "fullStreetAddress": "11762 Calla Lilly Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 272403412,
+   "mlsNumber": "B26101280",
+   "price": "7800000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-11-17T00:00:00.000Z",
+   "daysOnMarket": 17,
+   "livingAreaSqFt": 5404,
+   "address": {
+    "fullStreetAddress": "11414 Pink Oleander Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 270034364,
+   "mlsNumber": "B26075853",
+   "price": "13500000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-09-14T00:00:00.000Z",
+   "daysOnMarket": 81,
+   "livingAreaSqFt": 8175,
+   "address": {
+    "fullStreetAddress": "12200 Tillinghast Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 3"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 268287804,
+   "mlsNumber": "B26061949",
+   "price": "3690000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-08-10T00:00:00.000Z",
+   "daysOnMarket": 116,
+   "livingAreaSqFt": 3787,
+   "address": {
+    "fullStreetAddress": "11209 Orange Hibiscus Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM PL 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 259214532,
+   "mlsNumber": "R11160075",
+   "price": "29900000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-02-02T00:00:00.000Z",
+   "daysOnMarket": 305,
+   "livingAreaSqFt": 10700,
+   "address": {
+    "fullStreetAddress": "12227 Tillinghast Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 3"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  }
+ ],
+ "sold": [
+  {
+   "id": 259932566,
+   "mlsNumber": "R11163608",
+   "price": "5750000.00",
+   "soldPrice": "5100000.00",
+   "soldDate": "2026-08-26T00:00:00.000Z",
+   "onMarketDate": "2026-02-13T00:00:00.000Z",
+   "daysOnMarket": 294,
+   "livingAreaSqFt": 5625,
+   "address": {
+    "fullStreetAddress": "11513 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 264383505,
+   "mlsNumber": "B26030462",
+   "price": "3595000.00",
+   "soldPrice": "3300000.00",
+   "soldDate": "2026-08-14T00:00:00.000Z",
+   "onMarketDate": "2026-07-13T00:00:00.000Z",
+   "daysOnMarket": 144,
+   "livingAreaSqFt": 3440,
+   "address": {
+    "fullStreetAddress": "11316 Caladium Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 267864998,
+   "mlsNumber": "B26057832",
+   "price": "16900000.00",
+   "soldPrice": "13505400.00",
+   "soldDate": "2026-07-29T00:00:00.000Z",
+   "onMarketDate": "2026-07-29T00:00:00.000Z",
+   "daysOnMarket": 128,
+   "livingAreaSqFt": 11510,
+   "address": {
+    "fullStreetAddress": "11749 Belladonna Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258478160,
+   "mlsNumber": "R11081315",
+   "price": "13795000.00",
+   "soldPrice": "11525000.00",
+   "soldDate": "2026-07-27T00:00:00.000Z",
+   "onMarketDate": "2025-10-12T00:00:00.000Z",
+   "daysOnMarket": 418,
+   "livingAreaSqFt": 8254,
+   "address": {
+    "fullStreetAddress": "12210 Tillinghast Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 262958692,
+   "mlsNumber": "B26017618",
+   "price": "4400000.00",
+   "soldPrice": "4250000.00",
+   "soldDate": "2026-07-27T00:00:00.000Z",
+   "onMarketDate": "2026-04-22T00:00:00.000Z",
+   "daysOnMarket": 226,
+   "livingAreaSqFt": 3735,
+   "address": {
+    "fullStreetAddress": "11202 Orange Hibiscus Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 267198407,
+   "mlsNumber": "B26051859",
+   "price": "3300000.00",
+   "soldPrice": "3300000.00",
+   "soldDate": "2026-07-13T00:00:00.000Z",
+   "onMarketDate": "2026-07-13T00:00:00.000Z",
+   "daysOnMarket": 144,
+   "livingAreaSqFt": 3442,
+   "address": {
+    "fullStreetAddress": "11207 Orange Hibiscus Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 263497641,
+   "mlsNumber": "B26022799",
+   "price": "5300000.00",
+   "soldPrice": "5000000.00",
+   "soldDate": "2026-06-30T00:00:00.000Z",
+   "onMarketDate": "2026-05-01T00:00:00.000Z",
+   "daysOnMarket": 217,
+   "livingAreaSqFt": 5730,
+   "address": {
+    "fullStreetAddress": "11117 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 265902449,
+   "mlsNumber": "B26042837",
+   "price": "4400000.00",
+   "soldPrice": "4400000.00",
+   "soldDate": "2026-06-18T00:00:00.000Z",
+   "onMarketDate": "2026-06-18T00:00:00.000Z",
+   "daysOnMarket": 169,
+   "livingAreaSqFt": 3735,
+   "address": {
+    "fullStreetAddress": "11125 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 260871587,
+   "mlsNumber": "R11169273",
+   "price": "4800000.00",
+   "soldPrice": "4340000.00",
+   "soldDate": "2026-06-10T00:00:00.000Z",
+   "onMarketDate": "2026-03-06T00:00:00.000Z",
+   "daysOnMarket": 273,
+   "livingAreaSqFt": 3422,
+   "address": {
+    "fullStreetAddress": "11304 Caladium Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 260842974,
+   "mlsNumber": "R11169093",
+   "price": "6500000.00",
+   "soldPrice": "5600000.00",
+   "soldDate": "2026-05-15T00:00:00.000Z",
+   "onMarketDate": "2026-03-05T00:00:00.000Z",
+   "daysOnMarket": 274,
+   "livingAreaSqFt": 4664,
+   "address": {
+    "fullStreetAddress": "11730 Valeros Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 259200532,
+   "mlsNumber": "R11159932",
+   "price": "6500000.00",
+   "soldPrice": "6000000.00",
+   "soldDate": "2026-05-12T00:00:00.000Z",
+   "onMarketDate": "2026-02-02T00:00:00.000Z",
+   "daysOnMarket": 305,
+   "livingAreaSqFt": 4888,
+   "address": {
+    "fullStreetAddress": "11756 Elina Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 259590716,
+   "mlsNumber": "R11162147",
+   "price": "6895000.00",
+   "soldPrice": "6575000.00",
+   "soldDate": "2026-04-30T00:00:00.000Z",
+   "onMarketDate": "2026-02-09T00:00:00.000Z",
+   "daysOnMarket": 298,
+   "livingAreaSqFt": 5284,
+   "address": {
+    "fullStreetAddress": "12209 Plantation Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 259003458,
+   "mlsNumber": "R11157182",
+   "price": "16000000.00",
+   "soldPrice": "14000000.00",
+   "soldDate": "2026-03-31T00:00:00.000Z",
+   "onMarketDate": "2026-01-23T00:00:00.000Z",
+   "daysOnMarket": 315,
+   "livingAreaSqFt": 9805,
+   "address": {
+    "fullStreetAddress": "12218 Tillinghast Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 3"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 261701138,
+   "mlsNumber": "R11145745",
+   "price": "9995000.00",
+   "soldPrice": "8451750.00",
+   "soldDate": "2026-03-20T00:00:00.000Z",
+   "onMarketDate": "2026-01-12T00:00:00.000Z",
+   "daysOnMarket": 326,
+   "livingAreaSqFt": 5694,
+   "address": {
+    "fullStreetAddress": "11745 Bella Donna Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258585267,
+   "mlsNumber": "R11156672",
+   "price": "8995000.00",
+   "soldPrice": "8700000.00",
+   "soldDate": "2026-03-13T00:00:00.000Z",
+   "onMarketDate": "2026-01-22T00:00:00.000Z",
+   "daysOnMarket": 316,
+   "livingAreaSqFt": 7392,
+   "address": {
+    "fullStreetAddress": "11769 Calla Lilly Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258476239,
+   "mlsNumber": "R11148528",
+   "price": "6850000.00",
+   "soldPrice": "6600000.00",
+   "soldDate": "2026-01-21T00:00:00.000Z",
+   "onMarketDate": "2025-12-18T00:00:00.000Z",
+   "daysOnMarket": 351,
+   "livingAreaSqFt": 5765,
+   "address": {
+    "fullStreetAddress": "12177 Plantation Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Old Palm"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258888426,
+   "mlsNumber": "R11052074",
+   "price": "4250000.00",
+   "soldPrice": "3900000.00",
+   "soldDate": "2025-12-03T00:00:00.000Z",
+   "onMarketDate": "2025-05-05T00:00:00.000Z",
+   "daysOnMarket": 578,
+   "livingAreaSqFt": 3735,
+   "address": {
+    "fullStreetAddress": "11216 Orange Hibiscus Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258880504,
+   "mlsNumber": "R11110847",
+   "price": "5490000.00",
+   "soldPrice": "5050000.00",
+   "soldDate": "2025-09-29T00:00:00.000Z",
+   "onMarketDate": "2025-07-28T00:00:00.000Z",
+   "daysOnMarket": 494,
+   "livingAreaSqFt": 4465,
+   "address": {
+    "fullStreetAddress": "11205 Orange Hibiscus Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258871708,
+   "mlsNumber": "R11106398",
+   "price": "8250000.00",
+   "soldPrice": "7700000.00",
+   "soldDate": "2025-08-01T00:00:00.000Z",
+   "onMarketDate": "2025-07-10T00:00:00.000Z",
+   "daysOnMarket": 512,
+   "livingAreaSqFt": 6145,
+   "address": {
+    "fullStreetAddress": "11770 Calleta Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258831689,
+   "mlsNumber": "R11060810",
+   "price": "5750000.00",
+   "soldPrice": "5375000.00",
+   "soldDate": "2025-06-11T00:00:00.000Z",
+   "onMarketDate": "2025-02-10T00:00:00.000Z",
+   "daysOnMarket": 662,
+   "livingAreaSqFt": 4478,
+   "address": {
+    "fullStreetAddress": "11107 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258828681,
+   "mlsNumber": "R11017895",
+   "price": "5399000.00",
+   "soldPrice": "5000000.00",
+   "soldDate": "2025-06-06T00:00:00.000Z",
+   "onMarketDate": "2024-09-04T00:00:00.000Z",
+   "daysOnMarket": 821,
+   "livingAreaSqFt": 4662,
+   "address": {
+    "fullStreetAddress": "11743 Belladonna Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM PL 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258829299,
+   "mlsNumber": "R11018849",
+   "price": "8300000.00",
+   "soldPrice": "8000000.00",
+   "soldDate": "2025-05-30T00:00:00.000Z",
+   "onMarketDate": "2024-09-06T00:00:00.000Z",
+   "daysOnMarket": 819,
+   "livingAreaSqFt": 5328,
+   "address": {
+    "fullStreetAddress": "12213 Plantation Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258823018,
+   "mlsNumber": "R11037332",
+   "price": "6850000.00",
+   "soldPrice": "6595000.00",
+   "soldDate": "2025-04-30T00:00:00.000Z",
+   "onMarketDate": "2024-11-15T00:00:00.000Z",
+   "daysOnMarket": 749,
+   "livingAreaSqFt": 4819,
+   "address": {
+    "fullStreetAddress": "12113 Plantation Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM PL"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258815271,
+   "mlsNumber": "R11015913",
+   "price": "3495000.00",
+   "soldPrice": "3200980.00",
+   "soldDate": "2025-03-28T00:00:00.000Z",
+   "onMarketDate": "2024-08-27T00:00:00.000Z",
+   "daysOnMarket": 829,
+   "livingAreaSqFt": 3420,
+   "address": {
+    "fullStreetAddress": "11301 Caladium Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258811920,
+   "mlsNumber": "R11049736",
+   "price": "4850000.00",
+   "soldPrice": "4400000.00",
+   "soldDate": "2025-03-04T00:00:00.000Z",
+   "onMarketDate": "2025-01-07T00:00:00.000Z",
+   "daysOnMarket": 696,
+   "livingAreaSqFt": 5621,
+   "address": {
+    "fullStreetAddress": "11123 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258808282,
+   "mlsNumber": "R10992437",
+   "price": "6250000.00",
+   "soldPrice": "5000000.00",
+   "soldDate": "2025-02-28T00:00:00.000Z",
+   "onMarketDate": "2024-06-02T00:00:00.000Z",
+   "daysOnMarket": 915,
+   "livingAreaSqFt": 5517,
+   "address": {
+    "fullStreetAddress": "11711 Tulipa Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258809793,
+   "mlsNumber": "R11031988",
+   "price": "11590000.00",
+   "soldPrice": "10700000.00",
+   "soldDate": "2025-02-26T00:00:00.000Z",
+   "onMarketDate": "2024-10-28T00:00:00.000Z",
+   "daysOnMarket": 767,
+   "livingAreaSqFt": 7467,
+   "address": {
+    "fullStreetAddress": "11612 Charisma Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 3"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258808857,
+   "mlsNumber": "R11055348",
+   "price": "4475000.00",
+   "soldPrice": "4475000.00",
+   "soldDate": "2025-02-20T00:00:00.000Z",
+   "onMarketDate": "2025-01-23T00:00:00.000Z",
+   "daysOnMarket": 680,
+   "livingAreaSqFt": 4066,
+   "address": {
+    "fullStreetAddress": "11412 Pink Oleander Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Old Palm"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258809410,
+   "mlsNumber": "R11029432",
+   "price": "4800000.00",
+   "soldPrice": "4500000.00",
+   "soldDate": "2025-02-19T00:00:00.000Z",
+   "onMarketDate": "2024-10-17T00:00:00.000Z",
+   "daysOnMarket": 778,
+   "livingAreaSqFt": 5233,
+   "address": {
+    "fullStreetAddress": "11908 Palma Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 5"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258805452,
+   "mlsNumber": "R10967665",
+   "price": "3995000.00",
+   "soldPrice": "3400000.00",
+   "soldDate": "2025-01-30T00:00:00.000Z",
+   "onMarketDate": "2024-03-11T00:00:00.000Z",
+   "daysOnMarket": 998,
+   "livingAreaSqFt": 4057,
+   "address": {
+    "fullStreetAddress": "11306 Caladium Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Old Palm"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258801512,
+   "mlsNumber": "R10989941",
+   "price": "5500000.00",
+   "soldPrice": "5150000.00",
+   "soldDate": "2025-01-17T00:00:00.000Z",
+   "onMarketDate": "2024-09-14T00:00:00.000Z",
+   "daysOnMarket": 811,
+   "livingAreaSqFt": 4888,
+   "address": {
+    "fullStreetAddress": "11734 Valeros Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258802556,
+   "mlsNumber": "R11016525",
+   "price": "6950000.00",
+   "soldPrice": "6300000.00",
+   "soldDate": "2025-01-17T00:00:00.000Z",
+   "onMarketDate": "2024-09-03T00:00:00.000Z",
+   "daysOnMarket": 822,
+   "livingAreaSqFt": 6483,
+   "address": {
+    "fullStreetAddress": "11714 Tulipa Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258801956,
+   "mlsNumber": "R11035351",
+   "price": "5700000.00",
+   "soldPrice": "5300000.00",
+   "soldDate": "2025-01-03T00:00:00.000Z",
+   "onMarketDate": "2024-11-08T00:00:00.000Z",
+   "daysOnMarket": 756,
+   "livingAreaSqFt": 5604,
+   "address": {
+    "fullStreetAddress": "11127 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258785869,
+   "mlsNumber": "R10969688",
+   "price": "9995000.00",
+   "soldPrice": "8500000.00",
+   "soldDate": "2024-10-17T00:00:00.000Z",
+   "onMarketDate": "2024-03-18T00:00:00.000Z",
+   "daysOnMarket": 991,
+   "livingAreaSqFt": 9017,
+   "address": {
+    "fullStreetAddress": "11724 Cardena Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258785961,
+   "mlsNumber": "R10945221",
+   "price": "14850000.00",
+   "soldPrice": "13400000.00",
+   "soldDate": "2024-10-17T00:00:00.000Z",
+   "onMarketDate": "2024-09-16T00:00:00.000Z",
+   "daysOnMarket": 809,
+   "livingAreaSqFt": 8589,
+   "address": {
+    "fullStreetAddress": "12215 Tillinghast Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 3"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258776712,
+   "mlsNumber": "R10944264",
+   "price": "3990000.00",
+   "soldPrice": "3400000.00",
+   "soldDate": "2024-08-23T00:00:00.000Z",
+   "onMarketDate": "2023-12-19T00:00:00.000Z",
+   "daysOnMarket": 1081,
+   "livingAreaSqFt": 3787,
+   "address": {
+    "fullStreetAddress": "11501 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258776072,
+   "mlsNumber": "R10995420",
+   "price": "5395000.00",
+   "soldPrice": "5200000.00",
+   "soldDate": "2024-08-20T00:00:00.000Z",
+   "onMarketDate": "2024-06-11T00:00:00.000Z",
+   "daysOnMarket": 906,
+   "livingAreaSqFt": 4167,
+   "address": {
+    "fullStreetAddress": "11530 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258759905,
+   "mlsNumber": "R10985069",
+   "price": "6495000.00",
+   "soldPrice": "6495000.00",
+   "soldDate": "2024-06-07T00:00:00.000Z",
+   "onMarketDate": "2024-05-07T00:00:00.000Z",
+   "daysOnMarket": 941,
+   "livingAreaSqFt": 4590,
+   "address": {
+    "fullStreetAddress": "12117 Plantation Way",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM PL"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258753836,
+   "mlsNumber": "R10936610",
+   "price": "4995000.00",
+   "soldPrice": "4400000.00",
+   "soldDate": "2024-05-15T00:00:00.000Z",
+   "onMarketDate": "2023-11-16T00:00:00.000Z",
+   "daysOnMarket": 1114,
+   "livingAreaSqFt": 6470,
+   "address": {
+    "fullStreetAddress": "11104 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM GOLF CLUB"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258750180,
+   "mlsNumber": "R10953495",
+   "price": "4995000.00",
+   "soldPrice": "4700000.00",
+   "soldDate": "2024-04-30T00:00:00.000Z",
+   "onMarketDate": "2024-01-25T00:00:00.000Z",
+   "daysOnMarket": 1044,
+   "livingAreaSqFt": 4066,
+   "address": {
+    "fullStreetAddress": "11413 Pink Oleander Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258750701,
+   "mlsNumber": "R10796059",
+   "price": "10545000.00",
+   "soldPrice": "9620000.00",
+   "soldDate": "2024-04-30T00:00:00.000Z",
+   "onMarketDate": "2022-04-30T00:00:00.000Z",
+   "daysOnMarket": 1679,
+   "livingAreaSqFt": 9407,
+   "address": {
+    "fullStreetAddress": "11736 Valeros Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258747167,
+   "mlsNumber": "R10872894",
+   "price": "6995000.00",
+   "soldPrice": "6250000.00",
+   "soldDate": "2024-04-15T00:00:00.000Z",
+   "onMarketDate": "2023-06-13T00:00:00.000Z",
+   "daysOnMarket": 1270,
+   "livingAreaSqFt": 5044,
+   "address": {
+    "fullStreetAddress": "11753 Elina Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258740787,
+   "mlsNumber": "R10918770",
+   "price": "8200000.00",
+   "soldPrice": "8000000.00",
+   "soldDate": "2024-03-31T00:00:00.000Z",
+   "onMarketDate": "2023-09-12T00:00:00.000Z",
+   "daysOnMarket": 1179,
+   "livingAreaSqFt": 5858,
+   "address": {
+    "fullStreetAddress": "11771 Calleta Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 4"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258737311,
+   "mlsNumber": "R10935096",
+   "price": "5995000.00",
+   "soldPrice": "5400000.00",
+   "soldDate": "2024-03-15T00:00:00.000Z",
+   "onMarketDate": "2023-12-14T00:00:00.000Z",
+   "daysOnMarket": 1086,
+   "livingAreaSqFt": 5151,
+   "address": {
+    "fullStreetAddress": "11541 Green Bayberry Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 2"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258737543,
+   "mlsNumber": "R10919200",
+   "price": "4950000.00",
+   "soldPrice": "4500000.00",
+   "soldDate": "2024-03-11T00:00:00.000Z",
+   "onMarketDate": "2023-09-13T00:00:00.000Z",
+   "daysOnMarket": 1178,
+   "livingAreaSqFt": 5233,
+   "address": {
+    "fullStreetAddress": "11912 Palma Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM GOLF CLUB",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM 5"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258734544,
+   "mlsNumber": "R10778426",
+   "price": "19995000.00",
+   "soldPrice": "19500000.00",
+   "soldDate": "2024-02-29T00:00:00.000Z",
+   "onMarketDate": "2022-02-21T00:00:00.000Z",
+   "daysOnMarket": 1747,
+   "livingAreaSqFt": 10461,
+   "address": {
+    "fullStreetAddress": "12244 Tillinghast Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": null,
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258730891,
+   "mlsNumber": "R10934646",
+   "price": "14450000.00",
+   "soldPrice": "13900000.00",
+   "soldDate": "2024-02-14T00:00:00.000Z",
+   "onMarketDate": "2023-11-09T00:00:00.000Z",
+   "daysOnMarket": 1121,
+   "livingAreaSqFt": 12399,
+   "address": {
+    "fullStreetAddress": "11759 Elina Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "OLD PALM"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 258728353,
+   "mlsNumber": "R10893591",
+   "price": "6200000.00",
+   "soldPrice": "5875000.00",
+   "soldDate": "2024-01-18T00:00:00.000Z",
+   "onMarketDate": "2023-05-31T00:00:00.000Z",
+   "daysOnMarket": 1283,
+   "livingAreaSqFt": 4873,
+   "address": {
+    "fullStreetAddress": "11741 Belladonna Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "OLD PALM",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Old Palm"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Closed"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  }
+ ],
+ "ballenIsles": [
+  {
+   "id": 272862019,
+   "mlsNumber": "B26105834",
+   "price": "2949000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-12-02T00:00:00.000Z",
+   "daysOnMarket": 2,
+   "livingAreaSqFt": 3678,
+   "address": {
+    "fullStreetAddress": "209 Coconut Key Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BallenIsles"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 272854166,
+   "mlsNumber": "B26105556",
+   "price": "2295000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-12-01T00:00:00.000Z",
+   "daysOnMarket": 3,
+   "livingAreaSqFt": 3251,
+   "address": {
+    "fullStreetAddress": "112 Chasewood Circle",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BALLENISLES POD 25B"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 272357044,
+   "mlsNumber": "B26100684",
+   "price": "1785000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-11-16T00:00:00.000Z",
+   "daysOnMarket": 18,
+   "livingAreaSqFt": 3079,
+   "address": {
+    "fullStreetAddress": "140 Banyan Isle Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BallenIsles"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 272332072,
+   "mlsNumber": "A12124021",
+   "price": "3270000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-11-14T00:00:00.000Z",
+   "daysOnMarket": 20,
+   "livingAreaSqFt": 2976,
+   "address": {
+    "fullStreetAddress": "1108 Crystal Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "CRYSTAL BAY"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 272153738,
+   "mlsNumber": "B26098664",
+   "price": "1749000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-11-10T00:00:00.000Z",
+   "daysOnMarket": 24,
+   "livingAreaSqFt": 2281,
+   "address": {
+    "fullStreetAddress": "117 Victoria Bay Court",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BALLENISLES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 270631624,
+   "mlsNumber": "B26082163",
+   "price": "1779000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-09-30T00:00:00.000Z",
+   "daysOnMarket": 65,
+   "livingAreaSqFt": 2676,
+   "address": {
+    "fullStreetAddress": "125 Windward Drive",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BALLENISLES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 269843050,
+   "mlsNumber": "B26074015",
+   "price": "1395000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-09-09T00:00:00.000Z",
+   "daysOnMarket": 86,
+   "livingAreaSqFt": 2239,
+   "address": {
+    "fullStreetAddress": "241 Coral Cay Terrace",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "Ballenisles"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 269168014,
+   "mlsNumber": "B26069408",
+   "price": "2695000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-08-28T00:00:00.000Z",
+   "daysOnMarket": 98,
+   "livingAreaSqFt": 4149,
+   "address": {
+    "fullStreetAddress": "114 Vintage Isle Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BALLENISLES"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  },
+  {
+   "id": 262671229,
+   "mlsNumber": "B26014768",
+   "price": "1799000.00",
+   "soldPrice": null,
+   "soldDate": null,
+   "onMarketDate": "2026-05-01T00:00:00.000Z",
+   "daysOnMarket": 217,
+   "livingAreaSqFt": 2178,
+   "address": {
+    "fullStreetAddress": "126 Sunset Cove Lane",
+    "city": "Palm Beach Gardens",
+    "postalCode": "33418"
+   },
+   "addressStandard": {
+    "communityName": "BALLENISLES",
+    "neighborhoodName": null
+   },
+   "listingAttribute": {
+    "subdivisionInfo": [
+     "BALLENISLES POD 16B"
+    ]
+   },
+   "listingStatus": {
+    "displayStatus": "Active"
+   },
+   "listingPropertyType": {
+    "displayPropertyType": "Residential"
+   },
+   "listingPropertySubType": {
+    "displayPropertySubType": "Single Family Detached"
+   }
+  }
+ ]
+}

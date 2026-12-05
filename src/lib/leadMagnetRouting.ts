@@ -283,6 +283,7 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/trump-national-jupiter',
   // Jonathan's Landing carries its own buyer guide, boating and membership requests.
   '/communities/jonathans-landing',
+  '/communities/old-palm',
   // Jupiter Country Club's own listings, membership, sales and valuation requests replace the county report offers.
   '/communities/jupiter-country-club',
   ...Object.values(leadMagnets).map((m) => m.landingPage),

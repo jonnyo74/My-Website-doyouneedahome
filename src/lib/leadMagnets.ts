@@ -31,6 +31,7 @@ export type LeadMagnetKey =
   | 'condo-due-diligence'
   | 'bears-club-buyer-guide'
   | 'trump-national-jupiter-guide'
+  | 'old-palm-guide'
 
 /**
  * What a CTA or the sitewide layer decided to offer. Everything resolves to
@@ -898,6 +899,79 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/communities/trump-national-jupiter#club-inquiry',
     },
     related: ['relocation-decision-guide', 'condo-due-diligence'],
+    published: true,
+  },
+  // Community buyer guide. The PDF is typeset from lib/oldPalm, the same record
+  // the community page renders. Kept last so it does not enter other magnets'
+  // "also free" rails.
+  'old-palm-guide': {
+    key: 'old-palm-guide',
+    id: 'old-palm-golf-club-buyer-membership-guide-2026',
+    kind: 'guide',
+    title: 'The Complete Old Palm Golf Club Buyer & Membership Guide',
+    shortTitle: 'Old Palm Buyer Guide',
+    category: 'Golf Club Communities',
+    edition: GUIDE_EDITION,
+    fileName: 'old-palm-golf-club-buyer-membership-guide-2026.pdf',
+    coverImage: '/images/reports/old-palm-guide-cover.webp',
+    coverImageLarge: '/images/reports/old-palm-guide-cover-lg.webp',
+    coverAlt: 'Cover of The Complete Old Palm Golf Club Buyer and Membership Guide by DO Homes Group',
+    crmTag: 'Lead Magnet - Old Palm Buyer Guide',
+    landingPage: '/old-palm-golf-club-buyer-membership-guide',
+    ctaEyebrow: 'Free Old Palm Guide',
+    ctaHeadline: 'Understand Old Palm Before You Tour It',
+    ctaDescription:
+      'The residential collections compared, a community map, golf and the new short course, the club rebuild, membership rules, ownership costs and the competing clubs.',
+    ctaButtonLabel: 'Get the Old Palm Guide',
+    benefits: [
+      'Golf, Isle, Grand and Custom Estates side by side, with county lot counts and sizes',
+      'How membership has worked, and the questions that decide what a property requires',
+      'The charges to budget and the documents to request before you make an offer',
+    ],
+    keyStats: [
+      { value: '4', label: 'Estate Collections' },
+      { value: '314', label: 'County-Platted Homesites' },
+      { value: '10', label: 'Clubs Compared' },
+    ],
+    subheadline:
+      'An independent buyer’s guide to Old Palm Golf Club in Palm Beach Gardens, built from club, county and project-firm records.',
+    metaTitle: 'Old Palm Golf Club Buyer & Membership Guide | Free PDF',
+    metaDescription:
+      'Free Old Palm Golf Club guide: neighborhoods compared, community map, golf and the new short course, renovations, membership rules, ownership costs and rival clubs.',
+    summaryHeading: 'What the Guide Covers',
+    summary:
+      'Old Palm is a member-owned golf club community where what you must join depends on the property’s history, and where homes range from quarter-acre lots to estates on an acre or more. This guide sets out the collections, the golf and practice facilities, the recent rebuilding of the club, how membership has worked under the 2010 documents, what to budget and what to verify. It contains no initiation or dues figures: ask us for the current schedule.',
+    takeaways: [
+      'Membership requirements vary by a property’s chain of title; confirm them for the specific address.',
+      'The county plats hold 314 residential lots; the figure 330 that circulates is a membership cap.',
+      'A new nine-hole short course and rebuilt range were celebrated in late 2026.',
+      'Club, association, district and tax charges come from different documents.',
+      'Published sizes for the lifestyle center disagree, and so do several other figures online.',
+    ],
+    audienceColumns: [
+      { heading: 'If You Are Buying', points: ['Settle the membership question before the contract deadlines run.', 'Compare collections by lot, frontage and the age of major systems.', 'Add every ownership charge for the address, not the community.'] },
+      { heading: 'If You Own at Old Palm', points: ['Know what happens to your membership when you sell, and by when your buyer must act.', 'Gather permits, roof, glass and generator records before listing.', 'Ask us for recent closed sales in your collection.'] },
+    ],
+    faqs: [
+      { q: 'Does the guide list initiation fees and dues?', a: 'No. Figures that circulate online are undated or disagree. Ask us and we will request the current schedule for the property you are considering.' },
+      { q: 'Is it an official club publication?', a: 'No. DO Homes Group is independent of Old Palm Golf Club and its associations.' },
+      { q: 'How current is it?', a: 'Facts were checked on December 4, 2026. Membership rules summarized come from the December 2010 offering plan and bylaws, which may have been amended.' },
+    ],
+    internalLinks: [
+      { label: 'Old Palm Homes and Community Guide', href: '/communities/old-palm' },
+      { label: 'Palm Beach Gardens Real Estate', href: '/communities/palm-beach-gardens' },
+      { label: 'Panther National', href: '/communities/panther-national' },
+      { label: 'The Bear’s Club', href: '/communities/bears-club' },
+    ],
+    disclaimer:
+      'This guide is informational and is not legal, tax, insurance or financial advice. Club rules, fees, amenities and availability change. DO Homes Group is not affiliated with Old Palm Golf Club. Equal Housing Opportunity.',
+    nextStep: {
+      headline: 'You already have the Old Palm guide',
+      description: 'Tell us the property or collection you are weighing and we will request the current membership and ownership information.',
+      label: 'Ask About a Property',
+      href: '/communities/old-palm#club-inquiry',
+    },
+    related: ['palm-beach-county-market-report', 'relocation-decision-guide'],
     published: true,
   },
 }

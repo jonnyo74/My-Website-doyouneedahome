@@ -1,0 +1,308 @@
+{
+ "retrieved": "2026-12-04",
+ "sources": {
+  "parcels": "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_INFO/MapServer/4",
+  "water": "https://gis.pbcgov.org/arcgis/rest/services/ENG/WATER/MapServer/34",
+  "centerline": "https://gis.pbcgov.org/arcgis/rest/services/ENG/CENTERLINE/MapServer/0",
+  "aerial": "https://gis.pbcgov.org/image/rest/services/Aerialphotgraphy_2026_WebMercator/ImageServer/exportImage"
+ },
+ "platParcels": 470,
+ "plats": [
+  "OLD PALM EAST",
+  "OLD PALM PL 2",
+  "OLD PALM PL 3",
+  "OLD PALM PL 3 REPL OF LTS 123 THRU 143",
+  "OLD PALM PL 4",
+  "OLD PALM PL 4 PARTIAL REPL",
+  "OLD PALM PL 5"
+ ],
+ "homeLots": 314,
+ "collections": [
+  {
+   "key": "golf",
+   "name": "Golf Estates",
+   "lots": 110,
+   "vacant": 0,
+   "acres": {
+    "min": 0.25,
+    "median": 0.26,
+    "max": 0.35
+   },
+   "streets": [
+    {
+     "name": "Green Bayberry Drive",
+     "lots": 58,
+     "acres": {
+      "min": 0.25,
+      "median": 0.28,
+      "max": 0.35
+     }
+    },
+    {
+     "name": "Orange Hibiscus Lane",
+     "lots": 18,
+     "acres": {
+      "min": 0.25,
+      "median": 0.25,
+      "max": 0.29
+     }
+    },
+    {
+     "name": "Caladium Lane",
+     "lots": 18,
+     "acres": {
+      "min": 0.25,
+      "median": 0.25,
+      "max": 0.3
+     }
+    },
+    {
+     "name": "Pink Oleander Lane",
+     "lots": 16,
+     "acres": {
+      "min": 0.25,
+      "median": 0.26,
+      "max": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "isle",
+   "name": "Isle Estates",
+   "lots": 33,
+   "vacant": 0,
+   "acres": {
+    "min": 0.35,
+    "median": 0.37,
+    "max": 0.56
+   },
+   "streets": [
+    {
+     "name": "Plantation Way",
+     "lots": 33,
+     "acres": {
+      "min": 0.35,
+      "median": 0.37,
+      "max": 0.56
+     }
+    }
+   ]
+  },
+  {
+   "key": "grand",
+   "name": "Grand Estates",
+   "lots": 96,
+   "vacant": 0,
+   "acres": {
+    "min": 0.38,
+    "median": 0.51,
+    "max": 1.03
+   },
+   "streets": [
+    {
+     "name": "San Sovino Court",
+     "lots": 3,
+     "acres": {
+      "min": 0.57,
+      "median": 0.61,
+      "max": 0.79
+     }
+    },
+    {
+     "name": "Tulipa Court",
+     "lots": 8,
+     "acres": {
+      "min": 0.46,
+      "median": 0.54,
+      "max": 0.83
+     }
+    },
+    {
+     "name": "Cardena Court",
+     "lots": 6,
+     "acres": {
+      "min": 0.55,
+      "median": 0.73,
+      "max": 0.86
+     }
+    },
+    {
+     "name": "Valeros Court",
+     "lots": 7,
+     "acres": {
+      "min": 0.54,
+      "median": 0.66,
+      "max": 0.86
+     }
+    },
+    {
+     "name": "Belladonna Court",
+     "lots": 9,
+     "acres": {
+      "min": 0.46,
+      "median": 0.57,
+      "max": 1.03
+     }
+    },
+    {
+     "name": "Elina Court",
+     "lots": 10,
+     "acres": {
+      "min": 0.46,
+      "median": 0.51,
+      "max": 0.84
+     }
+    },
+    {
+     "name": "Calla Lilly Court",
+     "lots": 12,
+     "acres": {
+      "min": 0.38,
+      "median": 0.51,
+      "max": 0.53
+     }
+    },
+    {
+     "name": "Calleta Court",
+     "lots": 12,
+     "acres": {
+      "min": 0.41,
+      "median": 0.51,
+      "max": 0.53
+     }
+    },
+    {
+     "name": "Cielo Court",
+     "lots": 5,
+     "acres": {
+      "min": 0.42,
+      "median": 0.46,
+      "max": 0.54
+     }
+    },
+    {
+     "name": "Kiora Court",
+     "lots": 8,
+     "acres": {
+      "min": 0.42,
+      "median": 0.51,
+      "max": 0.54
+     }
+    },
+    {
+     "name": "Leucandra Court",
+     "lots": 8,
+     "acres": {
+      "min": 0.42,
+      "median": 0.51,
+      "max": 0.54
+     }
+    },
+    {
+     "name": "Corozo Court",
+     "lots": 8,
+     "acres": {
+      "min": 0.42,
+      "median": 0.5,
+      "max": 0.54
+     }
+    }
+   ]
+  },
+  {
+   "key": "custom",
+   "name": "Custom Estates",
+   "lots": 67,
+   "vacant": 0,
+   "acres": {
+    "min": 0.93,
+    "median": 1.03,
+    "max": 2.09
+   },
+   "streets": [
+    {
+     "name": "Charisma Way",
+     "lots": 12,
+     "acres": {
+      "min": 0.99,
+      "median": 1,
+      "max": 1.02
+     }
+    },
+    {
+     "name": "Tillinghast Circle",
+     "lots": 44,
+     "acres": {
+      "min": 0.98,
+      "median": 1.03,
+      "max": 2.09
+     }
+    },
+    {
+     "name": "Hautree Court",
+     "lots": 11,
+     "acres": {
+      "min": 0.93,
+      "median": 1.02,
+      "max": 1.08
+     }
+    }
+   ]
+  },
+  {
+   "key": "cottage",
+   "name": "Golf cottages",
+   "lots": 8,
+   "vacant": 0,
+   "acres": {
+    "min": 0.35,
+    "median": 0.38,
+    "max": 0.48
+   },
+   "streets": [
+    {
+     "name": "Palma Drive",
+     "lots": 8,
+     "acres": {
+      "min": 0.35,
+      "median": 0.38,
+      "max": 0.48
+     }
+    }
+   ]
+  }
+ ],
+ "golfClubAcres": 222,
+ "eastGolfAcres": 39,
+ "places": [
+  {
+   "n": 1,
+   "name": "Main clubhouse"
+  },
+  {
+   "n": 2,
+   "name": "19th bye hole (island green)"
+  },
+  {
+   "n": 3,
+   "name": "Lifestyle Center and lap pool"
+  },
+  {
+   "n": 4,
+   "name": "Bistro pool, Bar 19 and casita area"
+  },
+  {
+   "n": 5,
+   "name": "Golf Studio, range and The Preserve short course"
+  },
+  {
+   "n": 6,
+   "name": "Central Blvd gatehouse"
+  },
+  {
+   "n": 7,
+   "name": "South entrance from PGA Blvd"
+  }
+ ]
+}
