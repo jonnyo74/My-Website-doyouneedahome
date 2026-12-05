@@ -40,13 +40,11 @@ export const PHOTO_CREDIT = 'Aerial imagery: Palm Beach County, 2026 flight. Cro
 const shot = (file: string, alt: string, width: number, height: number) => ({ src: `${PHOTO_DIR}/${file}`, alt, width, height })
 
 export const PHOTOS = {
-  // Stock, at John's request: a generic golf photo, captioned as not Old Palm
-  // wherever it appears. See public/images/old-palm/SOURCES.md.
+  // John's own photo, at his request. Caption the person; it makes no claim
+  // about where it was taken. See public/images/old-palm/SOURCES.md.
   hero: {
-    ...shot('golf-flag-stock.jpg', 'Stock photo of a red and white checkered flag on a golf green beside a pond', 800, 1000),
-    caption: 'Stock photo of a golf course, not Old Palm.',
-    credit: 'Photo: Brandon Williams / Unsplash',
-    creditUrl: 'https://unsplash.com/photos/a-red-and-white-checkered-flag-on-a-golf-course-WTdnXuF16vA',
+    ...shot('john-golf-tee-hero.jpg', 'John Oliver of DO Homes Group lining up a drive on a golf tee box', 720, 900),
+    caption: 'John Oliver, DO Homes Group, on the tee.',
   },
   clubhouse: shot('old-palm-aerial-clubhouse.jpg', 'Aerial view of the Old Palm clubhouse, pools, the island green beside it and surrounding homes and lakes', 1200, 1500),
   community: shot('old-palm-aerial-community.jpg', 'Aerial view of the whole Old Palm community showing the golf course, lakes, preserve and homes', 1600, 1800),
@@ -55,7 +53,7 @@ export const PHOTOS = {
   isle: shot('old-palm-aerial-isle-estates.jpg', 'Aerial view of homes along Plantation Way, the Isle Estates street at Old Palm', 1200, 800),
   grand: shot('old-palm-aerial-grand-estates.jpg', 'Aerial view of larger homes on the courts of the Grand Estates area at Old Palm', 1200, 800),
   custom: shot('old-palm-aerial-custom-estates.jpg', 'Aerial view of large custom homes on lots of about an acre at Old Palm', 1200, 800),
-  og: { url: `${PHOTO_DIR}/golf-flag-stock-og.jpg`, width: 1200, height: 630, alt: 'Stock photo of a golf course, not Old Palm' },
+  og: { url: `${PHOTO_DIR}/john-golf-tee-og.jpg`, width: 1200, height: 630, alt: 'John Oliver of DO Homes Group lining up a drive on a golf tee box' },
 } as const
 
 export const MAP = { src: `${PHOTO_DIR}/old-palm-map.svg`, width: 1000, height: 1386 }
@@ -417,7 +415,7 @@ export const FAQS: { q: string; a: string; specific?: boolean }[] = [
 // ── Missing photography (also drives the report) ─────────────────────────
 
 export const PHOTO_NOTE =
-  'The banner is a stock golf photo and is labelled as one. Photos of the community here are county aerial imagery, because we do not yet hold licensed ground photography of it. We do not use AI-made images of real facilities.'
+  'Photos of the community here are county aerial imagery, because we do not yet hold licensed ground photography of it. We do not use AI-made images of real facilities.'
 
 // ── Sources ──────────────────────────────────────────────────────────────
 

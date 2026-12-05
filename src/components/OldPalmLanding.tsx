@@ -219,10 +219,7 @@ export default function OldPalmLanding() {
           <figure className="mx-auto w-full max-w-sm lg:max-w-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={PHOTOS.hero.src} alt={PHOTOS.hero.alt} width={PHOTOS.hero.width} height={PHOTOS.hero.height} fetchPriority="high" decoding="async" className="aspect-[4/5] w-full rounded-3xl object-cover" />
-            <figcaption className="mt-2 text-xs leading-5 text-white/75">
-              {PHOTOS.hero.caption}{' '}
-              <a href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
-            </figcaption>
+            <figcaption className="mt-2 text-xs leading-5 text-white/75">{PHOTOS.hero.caption}</figcaption>
           </figure>
         </div>
       </section>
