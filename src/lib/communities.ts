@@ -4139,7 +4139,7 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Jupiter',
     ylopoLocation: 'Admirals Cove',
-    dateModified: '2026-11-24',
+    dateModified: '2026-12-04',
     metaTitle: 'Admirals Cove Jupiter Homes for Sale | Membership, Golf & Marina',
     metaDescription:
       'Explore Admirals Cove in Jupiter, Florida. Discover waterfront estates, Golf Village homes, club membership requirements, marina access, ownership costs and current homes for sale with DO Homes Group.',
