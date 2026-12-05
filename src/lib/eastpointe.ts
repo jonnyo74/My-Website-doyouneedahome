@@ -260,7 +260,7 @@ export const COMPARE: { name: string; href?: string; where: string; golf: string
   { name: 'BallenIsles', href: '/communities/ballen-isles', where: 'Palm Beach Gardens', golf: '54 holes on three courses', membership: 'Mandatory equity membership, in several categories', homes: 'Patio, single-family, estate and coach homes', note: 'More golf and a larger club, with an equity membership required of every owner.' },
   { name: 'Mirasol', href: '/communities/mirasol', where: 'Palm Beach Gardens', golf: 'Two 18-hole courses', membership: 'Mandatory; the category is tied to the home', homes: 'About 1,170 homes in 23 neighborhoods', note: 'A membership category that comes with the address, set before you buy.' },
   { name: 'PGA National', href: '/communities/pga-national', where: 'Palm Beach Gardens', golf: 'Resort courses; the club is open to residents and non-residents', membership: 'Not required to own a home, as far as we can confirm; check the neighborhood', homes: 'Condos, townhomes and single-family homes in dozens of neighborhoods', note: 'The choice if you do not want any required club membership.' },
-  { name: 'Ibis', href: '/communities/ibis', where: 'West Palm Beach', golf: 'Three courses by the Nicklaus family', membership: 'Reported as mandatory for new owners; we have not confirmed the current rule with the club', homes: 'See our Ibis page', note: 'More golf, in a larger community farther south and west.' },
+  { name: 'Ibis', href: '/communities/ibis', where: 'West Palm Beach', golf: 'Three courses by the Nicklaus family', membership: 'Required, in one of several golf or tennis options', homes: 'See our Ibis page', note: 'More golf, in a larger community farther south and west.' },
   { name: 'Old Marsh', where: 'Palm Beach Gardens, next door on the west', golf: '18 holes by Pete Dye', membership: 'Owners are required to apply for equity membership, per a club sheet for 2025–26', homes: 'Single-family homes only, fewer than 200', note: 'A small, golf-only club. A very different commitment from a social membership.' },
   { name: 'Frenchman’s Reserve', where: 'Palm Beach Gardens', golf: '18 holes by Arnold Palmer', membership: 'Reported as mandatory equity membership; we have not confirmed it with the club', homes: 'Not checked for this guide', note: 'One course, east of Interstate 95 on Hood Road.' },
 ]
@@ -348,6 +348,6 @@ export const NOT_VERIFIED: string[] = [
   'Leasing rules for the community and for each association.',
   'A full list of the property owners associations and which streets each covers.',
   'That DiVosta pays the club initiation for Reserve buyers. This comes from press coverage, not a document we read.',
-  'Membership rules at Ibis, Frenchman’s Reserve and PGA National, which are reported, not confirmed with those clubs.',
+  'Membership rules at Frenchman’s Reserve and PGA National, which are reported, not confirmed with those clubs.',
   'One 2026 Briarwood sale that the listing feed does not return under any name we tried.',
 ]

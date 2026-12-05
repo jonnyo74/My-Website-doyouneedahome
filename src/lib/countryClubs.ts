@@ -239,6 +239,23 @@ export const CLUBS: Club[] = [
     ],
   },
   {
+    slug: 'eastpointe',
+    name: 'Eastpointe Country Club',
+    area: 'Palm Beach Gardens',
+    location: 'Unincorporated Palm Beach County with a Palm Beach Gardens address, between Hood Road and Donald Ross Road west of Interstate 95',
+    group: 'required',
+    membership: 'The club says all new homeowners are required to hold a Resident Social Membership. Full Golf is optional. Categories: Full Golf, Young Executive, Summer and Resident Social.',
+    golf: 'Two 18-hole courses: the East by George and Tom Fazio and the West by Tom Fazio',
+    boating: NO_MARINA,
+    homes: 'Single-family homes, townhomes and villas, condominiums, and new homes at the Reserve at Eastpointe',
+    lifestyle: 'The Pointe, a second clubhouse with pools, fitness and a bistro, plus the main clubhouse, Har-Tru tennis and pickleball.',
+    ask: 'What the Resident Social category includes this year, and whether a golf membership is open if you want one.',
+    sources: [
+      { label: 'Eastpointe Country Club: Memberships', url: 'https://www.eastpointe-cc.com/Memberships' },
+      { label: 'Eastpointe Country Club: Golf', url: 'https://www.eastpointe-cc.com/Golf' },
+    ],
+  },
+  {
     slug: 'panther-national',
     name: 'Panther National',
     area: 'Palm Beach Gardens',
@@ -420,7 +437,7 @@ export const BEFORE_OFFER: string[] = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Which Palm Beach County country club communities require membership?',
-    a: 'Most of those compared here: membership comes with the home at Admirals Cove, Jupiter Country Club, The Loxahatchee Club, The Bear’s Club, BallenIsles, Mirasol, Panther National, Ibis, Broken Sound, Boca West, Woodfield Boca Raton and Delaire. Jonathan’s Landing, Trump National Jupiter and PGA National are optional or vary by property, and Royal Palm Yacht & Country Club is by invitation. Confirm the rule for the specific property.',
+    a: 'Most of those compared here: membership comes with the home at Admirals Cove, Jupiter Country Club, The Loxahatchee Club, The Bear’s Club, BallenIsles, Mirasol, Eastpointe (a social membership for new owners), Panther National, Ibis, Broken Sound, Boca West, Woodfield Boca Raton and Delaire. Jonathan’s Landing, Trump National Jupiter and PGA National are optional or vary by property, and Royal Palm Yacht & Country Club is by invitation. Confirm the rule for the specific property.',
   },
   {
     q: 'Which of these has a marina?',
