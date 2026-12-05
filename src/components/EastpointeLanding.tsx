@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -39,6 +40,7 @@ import {
   ADDRESS_QUESTIONS,
   AREAS,
   AT_A_GLANCE,
+  HERO_PHOTO,
   CATEGORIES,
   COMPARE,
   COMPARE_PGA,
@@ -167,7 +169,7 @@ export default function EastpointeLanding() {
 
       <DeferredContactCta untilPast="ep-jump-links" />
 
-      {/* Hero. No cleared photograph of the community exists yet, so the hero is type on navy. */}
+      {/* Hero. No cleared photograph of the community exists yet; the portrait is John’s own and names no course. */}
       <section id="ep-hero" className="relative isolate overflow-hidden bg-navy-950">
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy-950 via-navy-950 to-navy-800" aria-hidden="true" />
         <div className={`${wrap} w-full px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
@@ -182,6 +184,8 @@ export default function EastpointeLanding() {
               <li aria-current="page" className="text-white">Eastpointe Country Club</li>
             </ol>
           </nav>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center lg:gap-14">
+            <div>
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-report-gold-light">
             Private country club community · Palm Beach Gardens, FL 33418
           </p>
@@ -196,6 +200,21 @@ export default function EastpointeLanding() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#listings" className={btnPrimary}>See Eastpointe Homes for Sale</a>
             <InquiryLink type="membership-fees" className={btnGhostDark}>{FEES_LABEL}</InquiryLink>
+          </div>
+            </div>
+            <figure className="mx-auto w-full max-w-xs lg:max-w-none">
+              <Image
+                src={HERO_PHOTO.src}
+                alt={HERO_PHOTO.alt}
+                width={HERO_PHOTO.width}
+                height={HERO_PHOTO.height}
+                sizes="320px"
+                loading="eager"
+                fetchPriority="high"
+                className="h-auto w-full rounded-2xl border border-white/15"
+              />
+              <figcaption className="mt-3 text-center text-xs text-white/85">{HERO_PHOTO.caption}</figcaption>
+            </figure>
           </div>
           <dl className="mt-10 grid gap-x-8 gap-y-4 border-t border-white/15 pt-6 sm:grid-cols-2 lg:grid-cols-5">
             {AT_A_GLANCE.map((g) => (

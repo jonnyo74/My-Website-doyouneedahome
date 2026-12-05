@@ -114,6 +114,12 @@ describe('Eastpointe copy rules', () => {
     assert.equal(guide.FAQS.length, 13)
     assert.ok(existsSync(new URL('../../public/images/eastpointe/eastpointe-map.svg', import.meta.url)))
   })
+
+  it('the hero and share photos exist and are captioned with the person, not a course', () => {
+    for (const u of [guide.HERO_PHOTO.src, guide.OG_IMAGE.url]) assert.ok(existsSync(new URL(`../../public${u}`, import.meta.url)), u)
+    assert.match(guide.HERO_PHOTO.caption, /John Oliver/)
+    assert.equal(/eastpointe|course|club/i.test(guide.HERO_PHOTO.caption + guide.HERO_PHOTO.alt + guide.OG_IMAGE.alt), false)
+  })
 })
 
 describe('Eastpointe inquiry topics', () => {

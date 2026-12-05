@@ -15,6 +15,17 @@
 import data from './eastpointeData.generated.json' with { type: 'json' }
 
 /** Dates of the last real review. Change one only when that material was actually re-checked. */
+// John Oliver's own photograph. It is captioned with the person and names no
+// course: it was not taken at Eastpointe. See public/images/eastpointe/SOURCES.md.
+export const HERO_PHOTO = {
+  src: '/images/eastpointe/john-oliver-backswing-hero.jpg',
+  width: 520,
+  height: 650,
+  alt: 'John Oliver of DO Homes Group at the top of a golf backswing on a tee box',
+  caption: 'John Oliver, DO Homes Group, mid-backswing',
+}
+export const OG_IMAGE = { url: '/images/eastpointe/john-oliver-backswing-og.jpg', width: 1200, height: 630, alt: 'John Oliver of DO Homes Group mid-backswing on a tee box' }
+
 export const REVIEWED = {
   facts: 'December 4, 2026',
   factsIso: '2026-12-04',
