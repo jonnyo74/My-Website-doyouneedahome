@@ -279,6 +279,8 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/bears-club',
   // Trump National Jupiter has its own inquiry topics and buyer guide.
   '/communities/trump-national-jupiter',
+  // Jonathan's Landing carries its own buyer guide, boating and membership requests.
+  '/communities/jonathans-landing',
   ...Object.values(leadMagnets).map((m) => m.landingPage),
   // Blog posts that carry Discover The Palm Beaches photos: no sticky bar or exit-intent offer.
   ...DISCOVER_POST_PATHS,

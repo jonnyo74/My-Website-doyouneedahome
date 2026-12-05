@@ -299,7 +299,7 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
     name: 'The Bear’s Club',
     href: '/communities/bears-club',
     golf: '18-hole Jack Nicklaus course, 7,164 yards, on 369 acres; founded 1999 by Jack and Barbara Nicklaus.',
-    membership: 'Terms not stated on the public pages we read. Ask the club.',
+    membership: 'Required for homeowners. Types and terms are not stated on the public pages we read.',
     differs: 'A second Nicklaus address, in a later club. Compare the age of the homes, the setting and each club’s joining terms.',
   },
   {
