@@ -3349,8 +3349,6 @@ Where each place sits:
 ::: gallery
 ![Aerial dusk view of a mixed-use downtown district with a lit open-air dining pavilion, string-lit plaza, and mid-rise hotel/residential buildings](/images/west-palm-beach/wpb-an-aerial-dusk-view-of-a-mixed-use-downtown-dist.webp "An aerial dusk view of a mixed-use downtown district with a lit open-air dining pavilion. || Photo: Leo Diaz / Discover The Palm Beaches")
 ![Aerial view of a waterfront downtown skyline, intracoastal waterway and yacht marina at golden hour](/images/west-palm-beach/wpb-the-downtown-waterfront-skyline-intracoastal-wat.webp "The downtown waterfront skyline, Intracoastal Waterway and yacht marina from above. || Photo: Leo Diaz / Discover The Palm Beaches")
-![Luxury yachts moored at a downtown marina under a dramatic blue sky](/images/west-palm-beach/wpb-luxury-yachts-moored-at-a-downtown-marina-under-.webp "Luxury yachts moored at a downtown marina under a blue sky.")
-![Boat show / marina with yachts against a downtown high-rise skyline under an altocumulus sky](/images/west-palm-beach/wpb-a-boat-show-at-the-marina-with-yachts-against-th.webp "A boat show at the marina with yachts against the downtown skyline.")
 :::
 
 | Place | Government | Setting and water |
@@ -5548,7 +5546,6 @@ East Boca generally refers to the coastal and downtown side of the area: the bea
 ![Aerial of barrier-island coastline with Intracoastal Waterway, coastal hammock, sandy beach and high-rise condo towers](/images/boca-raton/boca-gal-02-a-barrier-island-between-the-intracoastal-waterw.webp "A barrier island between the Intracoastal Waterway and the Atlantic, with coastal hammock. || Photo: Discover The Palm Beaches")
 ![Waterfront promenade park with young palms, brick-paver walkway and Intracoastal views](/images/boca-raton/boca-gal-18-a-waterfront-promenade-park-with-young-palms-and.webp "A waterfront promenade park with young palms and a brick-paver walkway beside the Intracoastal. || Photo: Discover The Palm Beaches")
 ![Mediterranean Revival civic building with gold dome cupola, framed by royal palms](/images/boca-raton/boca-gal-25-the-boca-raton-historical-society-building-a-med.webp "The Boca Raton Historical Society building, a Mediterranean Revival civic building with a gold-domed cupola. || Photo: Discover The Palm Beaches")
-![Elevated observation deck view over coastal mangrove canopy to Intracoastal Waterway](/images/boca-raton/boca-gal-38-the-view-from-an-elevated-observation-deck-over-.webp "The view from an elevated observation deck over the mangrove canopy to the Intracoastal.")
 :::
 
 **Town Center at Boca Raton sits on the Glades Road corridor between I-95 and the Turnpike** — not west of the Turnpike, which is a common mix-up and one worth getting right if you are judging a commute by where the mall is.
