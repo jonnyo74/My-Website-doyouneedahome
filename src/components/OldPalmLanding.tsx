@@ -219,7 +219,10 @@ export default function OldPalmLanding() {
           <figure className="mx-auto w-full max-w-sm lg:max-w-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={PHOTOS.hero.src} alt={PHOTOS.hero.alt} width={PHOTOS.hero.width} height={PHOTOS.hero.height} fetchPriority="high" decoding="async" className="aspect-[4/5] w-full rounded-3xl object-cover" />
-            <figcaption className="mt-2 text-xs leading-5 text-white/75">The clubhouse and bye hole. {PHOTO_CREDIT}</figcaption>
+            <figcaption className="mt-2 text-xs leading-5 text-white/75">
+              {PHOTOS.hero.caption}{' '}
+              <a href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -527,6 +530,7 @@ export default function OldPalmLanding() {
           <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-700">{POOLS_CASITAS}</p>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{NOT_ADVERTISED}</p>
           <div className="mt-10">
+            <Photo photo={PHOTOS.clubhouse} className="mb-8 max-h-[40rem]" caption="The clubhouse and bye hole." />
             <Photo photo={PHOTOS.community} className="max-h-[40rem]" caption="Old Palm from above: course, lakes and homes." />
           </div>
           <p className="mt-3 text-xs leading-5 text-slate-500">{PHOTO_NOTE}</p>

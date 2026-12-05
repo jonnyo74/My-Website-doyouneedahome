@@ -40,14 +40,22 @@ export const PHOTO_CREDIT = 'Aerial imagery: Palm Beach County, 2026 flight. Cro
 const shot = (file: string, alt: string, width: number, height: number) => ({ src: `${PHOTO_DIR}/${file}`, alt, width, height })
 
 export const PHOTOS = {
-  hero: shot('old-palm-aerial-clubhouse.jpg', 'Aerial view of the Old Palm clubhouse, pools, the island green beside it and surrounding homes and lakes', 1200, 1500),
+  // Stock, at John's request: a generic golf photo, captioned as not Old Palm
+  // wherever it appears. See public/images/old-palm/SOURCES.md.
+  hero: {
+    ...shot('golf-flag-stock.jpg', 'Stock photo of a red and white checkered flag on a golf green beside a pond', 800, 1000),
+    caption: 'Stock photo of a golf course, not Old Palm.',
+    credit: 'Photo: Brandon Williams / Unsplash',
+    creditUrl: 'https://unsplash.com/photos/a-red-and-white-checkered-flag-on-a-golf-course-WTdnXuF16vA',
+  },
+  clubhouse: shot('old-palm-aerial-clubhouse.jpg', 'Aerial view of the Old Palm clubhouse, pools, the island green beside it and surrounding homes and lakes', 1200, 1500),
   community: shot('old-palm-aerial-community.jpg', 'Aerial view of the whole Old Palm community showing the golf course, lakes, preserve and homes', 1600, 1800),
   golfStudio: shot('old-palm-aerial-golf-studio.jpg', 'Aerial view of the Old Palm practice grounds and Golf Studio east of Central Boulevard', 1600, 1067),
   golf: shot('old-palm-aerial-golf-estates.jpg', 'Aerial view of homes with pools along fairways and water in the Golf Estates streets of Old Palm', 1200, 800),
   isle: shot('old-palm-aerial-isle-estates.jpg', 'Aerial view of homes along Plantation Way, the Isle Estates street at Old Palm', 1200, 800),
   grand: shot('old-palm-aerial-grand-estates.jpg', 'Aerial view of larger homes on the courts of the Grand Estates area at Old Palm', 1200, 800),
   custom: shot('old-palm-aerial-custom-estates.jpg', 'Aerial view of large custom homes on lots of about an acre at Old Palm', 1200, 800),
-  og: { url: `${PHOTO_DIR}/old-palm-aerial-og.jpg`, width: 1200, height: 630, alt: 'The Old Palm clubhouse and island green from the air' },
+  og: { url: `${PHOTO_DIR}/golf-flag-stock-og.jpg`, width: 1200, height: 630, alt: 'Stock photo of a golf course, not Old Palm' },
 } as const
 
 export const MAP = { src: `${PHOTO_DIR}/old-palm-map.svg`, width: 1000, height: 1386 }
@@ -409,7 +417,7 @@ export const FAQS: { q: string; a: string; specific?: boolean }[] = [
 // ── Missing photography (also drives the report) ─────────────────────────
 
 export const PHOTO_NOTE =
-  'We show county aerial imagery because we do not yet hold licensed ground photography of the community. We do not use AI-made images of real facilities.'
+  'The banner is a stock golf photo and is labelled as one. Photos of the community here are county aerial imagery, because we do not yet hold licensed ground photography of it. We do not use AI-made images of real facilities.'
 
 // ── Sources ──────────────────────────────────────────────────────────────
 

@@ -239,6 +239,25 @@ export const CLUBS: Club[] = [
     ],
   },
   {
+    slug: 'old-palm',
+    name: 'Old Palm',
+    area: 'Palm Beach Gardens',
+    location: 'Palm Beach Gardens, north of PGA Boulevard and east of Florida’s Turnpike',
+    group: 'optional',
+    membership: 'It depends on the property. The club’s December 2010 plan required a Premier membership of anyone buying from the developer, or from a buyer who bought from the developer after September 2, 2010. Other owners could join but did not have to. Later amendments may have changed this.',
+    golf: '18-hole Raymond Floyd course with an extra par-3 bye hole, plus a nine-hole par-3 course the club calls The Preserve',
+    boating: NO_MARINA,
+    homes: 'Estate homes in Golf, Isle, Grand and Custom Estates',
+    lifestyle: 'Clubhouse and bistro dining, fitness and spa, and family and lap pools.',
+    ask: 'Whether this property carries a membership requirement, which categories are open, and the deadlines for a buyer.',
+    sources: [
+      { label: 'Old Palm Golf Club: Plan for the Offering of Memberships (December 2010)', url: 'https://members.oldpalmgc.com/files/OPGCPlanForOffering12.10.pdf' },
+      { label: 'Old Palm Golf Club: Golf', url: 'https://members.oldpalmgc.com/Default.aspx?p=DynamicModule&pageid=385197&ssid=304258&vnf=1' },
+      { label: 'Old Palm Golf Club: Real Estate', url: 'https://members.oldpalmgc.com/Default.aspx?p=DynamicModule&pageid=385245&ssid=304341&vnf=1' },
+      { label: 'Old Palm Golf Club: Pools', url: 'https://members.oldpalmgc.com/Default.aspx?p=DynamicModule&pageid=385209&ssid=304270&vnf=1' },
+    ],
+  },
+  {
     slug: 'panther-national',
     name: 'Panther National',
     area: 'Palm Beach Gardens',
@@ -404,7 +423,7 @@ export const CHOOSING: { title: string; body: string; slugs: string[] }[] = [
   {
     title: 'If you want to own without joining',
     body: 'These are the ones where a source says membership is optional or may not come with the home. Confirm it for the address you choose.',
-    slugs: ['jonathans-landing', 'trump-national-jupiter', 'pga-national'],
+    slugs: ['jonathans-landing', 'trump-national-jupiter', 'old-palm', 'pga-national'],
   },
 ]
 
@@ -420,7 +439,7 @@ export const BEFORE_OFFER: string[] = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Which Palm Beach County country club communities require membership?',
-    a: 'Most of those compared here: membership comes with the home at Admirals Cove, Jupiter Country Club, The Loxahatchee Club, The Bear’s Club, BallenIsles, Mirasol, Panther National, Ibis, Broken Sound, Boca West, Woodfield Boca Raton and Delaire. Jonathan’s Landing, Trump National Jupiter and PGA National are optional or vary by property, and Royal Palm Yacht & Country Club is by invitation. Confirm the rule for the specific property.',
+    a: 'Most of those compared here: membership comes with the home at Admirals Cove, Jupiter Country Club, The Loxahatchee Club, The Bear’s Club, BallenIsles, Mirasol, Panther National, Ibis, Broken Sound, Boca West, Woodfield Boca Raton and Delaire. Jonathan’s Landing, Trump National Jupiter, Old Palm and PGA National are optional or vary by property, and Royal Palm Yacht & Country Club is by invitation. Confirm the rule for the specific property.',
   },
   {
     q: 'Which of these has a marina?',
@@ -440,6 +459,7 @@ export const FAQS: { q: string; a: string }[] = [
 export const NOT_VERIFIED: string[] = [
   'A current club document setting out the membership requirement at Admirals Cove, Jupiter Country Club, The Bear’s Club, Ibis, Boca West or Panther National. For those we rely on our own confirmation.',
   'Wait lists and category availability at every club listed.',
+  'A current Old Palm membership document. The rule shown comes from the club’s December 2010 plan, which may have been amended.',
   'Home types at Jupiter Country Club from a current club page.',
   'The total number of courses at PGA National: the operators’ own pages disagree.',
   'Boating at clubs marked as having no marina described. That records what we read, not proof that no home there has water access.',
