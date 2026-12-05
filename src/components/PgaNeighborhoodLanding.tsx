@@ -97,7 +97,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
   const emptyState = (
     <div className="mt-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <InquiryLink type="listing-alerts" className={btnPrimary}>Tell Me When a {n.name} Home Is Listed</InquiryLink>
+        <InquiryLink type="listing-alerts" className={btnPrimary}>Tell Me When {/^[AEIOU]/.test(n.name) ? 'an' : 'a'} {n.name} Home Is Listed</InquiryLink>
         <InquiryLink type="neighborhood-match" className={btnOutline}>Talk Through {n.name} With Us</InquiryLink>
       </div>
       <p className="mt-6 text-sm font-semibold text-slate-900">Similar neighborhoods to look at now</p>

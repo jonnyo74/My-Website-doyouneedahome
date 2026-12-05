@@ -81,6 +81,8 @@ const GALLERY = [
   { src: '/images/pga-national/pga-national-sign-closeup.jpg', alt: 'Close view of a PGA National stone sign wall', caption: 'PGA National sign wall. Photo by John Oliver, retouched to remove utility poles.' },
 ]
 
+const jump = 'rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:border-report-gold-dark'
+
 export default function PgaNationalLanding() {
   const hero = HEROES.bearTrap
   const names = Object.fromEntries(NEIGHBORHOODS.map((n) => [n.key, n.name]))
@@ -254,8 +256,13 @@ export default function PgaNationalLanding() {
             Each guide has that neighborhood’s own listings, its map, home sizes from county records, 24 months of recorded sales,
             its gate and its association. They are grouped by home type.
           </p>
-          {GUIDE_GROUPS.map((group) => (
-            <div key={group.label} className="mt-10">
+          <nav aria-label="Jump to a home type" className="mt-5 flex flex-wrap gap-2">
+            {GUIDE_GROUPS.map((group, i) => (
+              <a key={group.label} href={`#guides-${i}`} className={jump}>{group.label} ({group.guides.length})</a>
+            ))}
+          </nav>
+          {GUIDE_GROUPS.map((group, i) => (
+            <div key={group.label} id={`guides-${i}`} className="mt-10 scroll-mt-32">
               <h3 className={h3}>{group.label}</h3>
               <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {group.guides.map((g) => (
@@ -284,8 +291,13 @@ export default function PgaNationalLanding() {
           <h2 id="pga-compare" className={h2}>Compare the neighborhoods</h2>
           <p className={lead}>
             Sizes show the middle 80 percent of homes; condominium sizes are county total area, which is not the same as area under air. Sale prices are warranty deeds recorded from {REVIEWED.salesFrom} to {REVIEWED.salesTo}.
-            On a phone, swipe the table sideways.
+            Rows are grouped by home type, highest median first. On a phone, swipe the table sideways.
           </p>
+          <nav aria-label="Jump to a home type in the comparison" className="mt-5 flex flex-wrap gap-2">
+            {GUIDE_GROUPS.map((group, i) => (
+              <a key={group.label} href={`#compare-${i}`} className={jump}>{group.label}</a>
+            ))}
+          </nav>
           <ScrollTable label="Comparison of PGA National neighborhoods with a guide" className="mt-8">
             <table className="w-full min-w-[78rem]">
               <caption className="sr-only">PGA National neighborhoods compared by home type, recorded sale prices, home size, lot size, golf and water frontage, gate, association and what sets each apart</caption>
@@ -296,37 +308,44 @@ export default function PgaNationalLanding() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
-                {GUIDE_GROUPS.flatMap((group) => group.guides).map((g) => (
-                  <tr key={g.slug}>
-                    <th scope="row" className={`${td} text-left`}>
-                      <Link href={g.path} className={textLink}>{g.n.name}</Link>
+              {GUIDE_GROUPS.map((group, i) => (
+                <tbody key={group.label} id={`compare-${i}`} className="scroll-mt-32 divide-y divide-slate-100">
+                  <tr className="bg-slate-50">
+                    <th scope="rowgroup" colSpan={9} className="px-4 py-3 text-left text-sm font-semibold text-slate-900">
+                      <span className="sticky left-4">{group.label} ({group.guides.length})</span>
                     </th>
-                    <td className={td}>{g.n.homes} {g.noun ?? FORMS[formOf(g)].many}, built {yearsBuilt(g.n)}</td>
-                    <td className={td}>
-                      {saleRange(g.n)}
-                      <span className="block text-xs text-slate-500">
-                        median {moneyShort(g.n.sales.median)} · {g.n.sales.n} {g.n.sales.n === 1 ? 'sale' : 'sales'}{g.n.sales.n < SMALL_SAMPLE ? ' (small sample)' : ''}
-                      </span>
-                    </td>
-                    <td className={td}>
-                      {g.n.livingArea ? `${g.n.livingArea.p10.toLocaleString('en-US')} to ${g.n.livingArea.p90.toLocaleString('en-US')}` : 'Not available'}
-                      {g.n.livingArea && <span className="block text-xs text-slate-500">median {g.n.livingArea.median.toLocaleString('en-US')}{formOf(g) === 'condo' ? ', county total area' : ''}</span>}
-                    </td>
-                    <td className={td}>
-                      {g.n.lotAcres && formOf(g) !== 'condo' ? `${g.n.lotAcres.p10.toFixed(2)} to ${g.n.lotAcres.p90.toFixed(2)}` : 'Condominium: no lot'}
-                      {g.n.lotAcres && formOf(g) !== 'condo' && <span className="block text-xs text-slate-500">median {g.n.lotAcres.median.toFixed(2)}</span>}
-                    </td>
-                    <td className={td}>{g.n.onGolf == null ? 'Condominium: no lot' : `${golfExposure(g.n)}; ${waterExposure(g.n)}`}</td>
-                    <td className={td}>{g.gateShort}</td>
-                    <td className={td}>
-                      {g.association}
-                      <span className="block text-xs text-slate-500">Ask us for current dues</span>
-                    </td>
-                    <td className={td}>{g.distinguishing}</td>
                   </tr>
-                ))}
-              </tbody>
+                  {[...group.guides].sort((x, y) => (y.n.sales.median ?? 0) - (x.n.sales.median ?? 0)).map((g) => (
+                    <tr key={g.slug}>
+                      <th scope="row" className={`${td} sticky left-0 z-10 min-w-[9rem] bg-white text-left`}>
+                        <Link href={g.path} className={textLink}>{g.n.name}</Link>
+                      </th>
+                      <td className={td}>{g.n.homes} {g.noun ?? FORMS[formOf(g)].many}, built {yearsBuilt(g.n)}</td>
+                      <td className={td}>
+                        {saleRange(g.n)}
+                        <span className="block text-xs text-slate-500">
+                          median {moneyShort(g.n.sales.median)} · {g.n.sales.n} {g.n.sales.n === 1 ? 'sale' : 'sales'}{g.n.sales.n < SMALL_SAMPLE ? ' (small sample)' : ''}
+                        </span>
+                      </td>
+                      <td className={td}>
+                        {g.n.livingArea ? `${g.n.livingArea.p10.toLocaleString('en-US')} to ${g.n.livingArea.p90.toLocaleString('en-US')}` : 'Not available'}
+                        {g.n.livingArea && <span className="block text-xs text-slate-500">median {g.n.livingArea.median.toLocaleString('en-US')}{formOf(g) === 'condo' ? ', county total area' : ''}</span>}
+                      </td>
+                      <td className={td}>
+                        {g.n.lotAcres && formOf(g) !== 'condo' ? `${g.n.lotAcres.p10.toFixed(2)} to ${g.n.lotAcres.p90.toFixed(2)}` : 'Condominium: no lot'}
+                        {g.n.lotAcres && formOf(g) !== 'condo' && <span className="block text-xs text-slate-500">median {g.n.lotAcres.median.toFixed(2)}</span>}
+                      </td>
+                      <td className={`${td} first-letter:uppercase`}>{g.n.onGolf == null ? 'Condominium: no lot' : `${golfExposure(g.n)}; ${waterExposure(g.n)}`}</td>
+                      <td className={td}>{g.gateShort}</td>
+                      <td className={td}>
+                        {g.association}
+                        <span className="block text-xs text-slate-500">Ask us for current dues</span>
+                      </td>
+                      <td className={td}>{g.distinguishing}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
             </table>
           </ScrollTable>
           <p className="mt-4 max-w-3xl text-xs leading-6 text-slate-500">

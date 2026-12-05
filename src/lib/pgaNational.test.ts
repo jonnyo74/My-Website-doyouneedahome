@@ -1,6 +1,6 @@
 // Run with: npm test
 //
-// Guards the PGA National hub and its twenty neighborhood pages: the dataset built
+// Guards the PGA National hub and its thirty neighborhood pages: the dataset built
 // by scripts/build-pga-national-data.py, the copy in pgaNational.ts, the entries
 // in communities.ts that route and index the pages, and the address matching
 // that decides which listing belongs to which neighborhood. Offline: it reads
@@ -56,7 +56,20 @@ const SECOND_TEN = [
   'prestwick-chase-pga-national',
   'windermere-pga-national',
 ]
-const ALL = [...TEN, ...SECOND_TEN]
+/** The third ten: villas, three condominiums, four single-family streets and the Marlwood townhomes. */
+const THIRD_TEN = [
+  'monterey-pointe',
+  'patio-homes',
+  'legends',
+  'dunbar-woods',
+  'meadow-brook',
+  'ironwood',
+  'augusta-pointe',
+  'canterbury',
+  'heather-run',
+  'townhomes-of-marlwood',
+].map((k) => `${k}-pga-national`)
+const ALL = [...TEN, ...SECOND_TEN, ...THIRD_TEN]
 
 const communities = readFileSync(new URL('./communities.ts', import.meta.url), 'utf8')
 const INDEX = addressIndex as Record<string, string>
@@ -64,8 +77,8 @@ const LOOSE = looseIndex(INDEX)
 // A frame around PGA National; anything outside it is a data error.
 const inFrame = ([lng, lat]: LngLat) => lng > -80.19 && lng < -80.11 && lat > 26.8 && lat < 26.86
 
-describe('the approved twenty', () => {
-  it('is exactly the twenty neighborhoods in the two briefs, each with data, copy and a guide', () => {
+describe('the approved thirty', () => {
+  it('is exactly the thirty neighborhoods in the three briefs, each with data, copy and a guide', () => {
     assert.deepEqual([...GUIDE_LIST.map((g) => g.slug)].sort(), [...ALL].sort())
     assert.deepEqual([...GUIDES.map((g) => g.key)].sort(), [...ALL].sort())
     for (const slug of ALL) {
@@ -83,8 +96,8 @@ describe('the approved twenty', () => {
 
   it('gives every page a unique title and description of a sane length', () => {
     const metas = [HUB_META, ...GUIDE_LIST.map((g) => ({ title: g.metaTitle, description: g.metaDescription }))]
-    assert.equal(new Set(metas.map((m) => m.title)).size, 21)
-    assert.equal(new Set(metas.map((m) => m.description)).size, 21)
+    assert.equal(new Set(metas.map((m) => m.title)).size, 31)
+    assert.equal(new Set(metas.map((m) => m.description)).size, 31)
     for (const m of metas) {
       assert.ok(m.title.length <= 70, m.title)
       assert.ok(m.description.length >= 120 && m.description.length <= 160, `${m.title}: ${m.description.length}`)
@@ -146,11 +159,11 @@ describe('copy rules', () => {
 })
 
 describe('condos, townhomes and cottages', () => {
-  const second = () => SECOND_TEN.map((slug) => getGuide(slug)!)
+  const second = () => [...SECOND_TEN, ...THIRD_TEN].map((slug) => getGuide(slug)!)
 
   it('never talks about lots or golf frontage on a condominium page', () => {
     const condos = second().filter((g) => g.form === 'condo')
-    assert.equal(condos.length, 2)
+    assert.equal(condos.length, 5)
     for (const g of condos) {
       assert.ok(!g.facts.some((f) => /^(Lot size|Golf and water)$/.test(f.label)), g.slug)
       assert.ok(!countySummary(g.n, 'condo').includes('lot'), g.slug)
@@ -176,6 +189,24 @@ describe('condos, townhomes and cottages', () => {
     const faqs = Object.values(GUIDE_COPY).flatMap((c) => c.faqs)
     assert.equal(new Set(faqs.map((f) => f.q)).size, faqs.length)
     assert.equal(new Set(faqs.map((f) => f.a)).size, faqs.length)
+  })
+
+  it('prints the third ten with the county figures from the brief', () => {
+    const brief: Record<string, [number, number, number]> = {
+      'monterey-pointe': [157, 728, 13], 'patio-homes': [140, 510, 13], legends: [78, 637, 13], 'dunbar-woods': [88, 311, 14],
+      'meadow-brook': [76, 320, 13], ironwood: [87, 584, 12], 'augusta-pointe': [60, 913, 10], canterbury: [100, 628, 10],
+      'heather-run': [112, 510, 10], 'townhomes-of-marlwood': [75, 550, 10],
+    }
+    for (const [k, [homes, median, sales]] of Object.entries(brief)) {
+      const n = getNeighborhood(`${k}-pga-national`)!
+      assert.deepEqual([n.homes, Math.round(n.sales.median! / 1000), n.sales.n], [homes, median, sales], k)
+    }
+  })
+
+  it('writes a plain sentence when no lot touches golf', () => {
+    const g = getGuide('heather-run-pga-national')!
+    assert.ok(!g.allFaqs.some((f) => /none lots/i.test(f.a)))
+    assert.match(countySummary(g.n, 'villa', g.noun), /No lots touch a golf course/)
   })
 
   it('shows every guide once in the hub groups', () => {
