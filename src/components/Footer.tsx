@@ -13,6 +13,7 @@ const pageLinks = [
   { href: '/buy', label: 'Buy' },
   { href: '/sell', label: 'Sell' },
   { href: '/communities', label: 'Communities' },
+  { href: '/palm-beach-county-country-clubs', label: 'Country Club Comparison' },
   { href: '/team', label: 'Team' },
   { href: '/testimonials', label: 'Testimonials' },
   { href: '/blog', label: 'Blog' },

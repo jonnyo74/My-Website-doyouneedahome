@@ -33,6 +33,8 @@ import { ADMIRALS_COVE_SLUG } from '@/lib/admiralsCoveScope'
 import BallenIslesLanding from '@/components/BallenIslesLanding'
 import { BALLENISLES_SLUG } from '@/lib/ballenIslesScope'
 import FrenchmansCreekLanding from '@/components/FrenchmansCreekLanding'
+import JonathansLandingLanding from '@/components/JonathansLandingLanding'
+import { JL_SLUG } from '@/lib/jonathansLandingScope'
 import { FRENCHMANS_CREEK_SLUG } from '@/lib/frenchmansCreekScope'
 import EastpointeLanding from '@/components/EastpointeLanding'
 import { EASTPOINTE_SLUG } from '@/lib/eastpointeScope'
@@ -44,11 +46,14 @@ import { MIRASOL_SLUG } from '@/lib/mirasolScope'
 import LoxahatcheeClubLanding from '@/components/LoxahatcheeClubLanding'
 import { LOXCLUB_SLUG } from '@/lib/loxahatcheeClubScope'
 import { PHOTOS as LOXCLUB_PHOTOS } from '@/lib/loxahatcheeClub'
+import { PHOTOS as FRENCHMANS_CREEK_PHOTOS } from '@/lib/frenchmansCreek'
+import { PHOTOS as BALLENISLES_PHOTOS } from '@/lib/ballenIsles'
 import BearsClubLanding from '@/components/BearsClubLanding'
 import { BEARS_SLUG } from '@/lib/bearsClubScope'
 import { OG_IMAGE as BEARS_OG } from '@/lib/bearsClub'
 import WhatsNew from '@/components/WhatsNew'
 import { SITE_URL } from '@/lib/site'
+import { HUB_PATH, isHubClub } from '@/lib/countryClubs'
 
 const SEARCH_URL = 'https://search.doyouneedahome.com'
 
@@ -169,7 +174,7 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
     }
   }
-  if (slug === BALLENISLES_SLUG || slug === FRENCHMANS_CREEK_SLUG || slug === EASTPOINTE_SLUG) {
+  if (slug === JL_SLUG || slug === EASTPOINTE_SLUG) {
     // Club-community template. No approved community photograph yet, so the
     // share image is the parent city's, as previewImage() picks for any
     // community without one.
@@ -199,13 +204,13 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [PANTHER_PHOTOS.og.url] },
     }
   }
-  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG || slug === BEARS_SLUG) {
+  if (slug === COLONY_SLUG || slug === ADMIRALS_COVE_SLUG || slug === MIRASOL_SLUG || slug === LOXCLUB_SLUG || slug === FRENCHMANS_CREEK_SLUG || slug === BALLENISLES_SLUG || slug === BEARS_SLUG) {
     // Its own town (or, for Admirals Cove and Mirasol, its own club-community template), with its own page template. Title and description come
     // from the community entry so the directory and this page cannot drift.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
-    const og = slug === BEARS_SLUG ? BEARS_OG : slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : COLONY_OG
+    const og = slug === BEARS_SLUG ? BEARS_OG : slug === ADMIRALS_COVE_SLUG ? ADMIRALS_OG : slug === MIRASOL_SLUG ? MIRASOL_OG : slug === LOXCLUB_SLUG ? LOXCLUB_PHOTOS.og : slug === FRENCHMANS_CREEK_SLUG ? FRENCHMANS_CREEK_PHOTOS.og : slug === BALLENISLES_SLUG ? BALLENISLES_PHOTOS.og : COLONY_OG
     return {
       title,
       description,
@@ -256,6 +261,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === BALLENISLES_SLUG) return <BallenIslesLanding />
   if (slug === FRENCHMANS_CREEK_SLUG) return <FrenchmansCreekLanding />
   if (slug === EASTPOINTE_SLUG) return <EastpointeLanding />
+  if (slug === JL_SLUG) return <JonathansLandingLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
@@ -654,6 +660,13 @@ export default async function CommunityPage({ params }: Props) {
                   About {community.name}
                 </h2>
                 <p className="mt-4 leading-8 text-slate-600">{community.overview}</p>
+                {(isHubClub(community.slug) || community.slug === 'jupiter' || community.slug === 'palm-beach-gardens') && (
+                  <p className="mt-4">
+                    <Link href={HUB_PATH} className="font-semibold text-gold-600 underline-offset-4 hover:underline">
+                      Compare Palm Beach County country club communities →
+                    </Link>
+                  </p>
+                )}
               </div>
 
               {/* Place explainer — only for communities whose county, boundaries

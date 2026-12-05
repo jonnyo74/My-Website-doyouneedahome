@@ -452,7 +452,7 @@ export const COMPARE: { name: string; href: string; where: string; golf: string;
     golf: 'One Jack Nicklaus course',
     boating: 'None',
     homes: 'Custom estates',
-    note: 'For a buyer who wants golf first and no boat. Membership is by the club’s own process.',
+    note: 'For a buyer who wants golf first and no boat. Membership is required for homeowners; admission follows the club’s own process.',
   },
   {
     name: 'The Loxahatchee Club',

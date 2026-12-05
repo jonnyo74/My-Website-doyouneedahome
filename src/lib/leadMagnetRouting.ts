@@ -277,6 +277,8 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/panther-national',
   // The Bear's Club has its own inquiry topics and buyer guide; county report offers duplicated them.
   '/communities/bears-club',
+  // Jonathan's Landing carries its own buyer guide, boating and membership requests.
+  '/communities/jonathans-landing',
   ...Object.values(leadMagnets).map((m) => m.landingPage),
   // Blog posts that carry Discover The Palm Beaches photos: no sticky bar or exit-intent offer.
   ...DISCOVER_POST_PATHS,

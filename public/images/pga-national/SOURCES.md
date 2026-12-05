@@ -44,6 +44,12 @@ John confirmed on 2026-10-03 that `pga-national-001.jpg` (the Bear Trap bear) an
 recorded, so they are credited "Photo by John Oliver" without a year. Both are
 reused, re-cropped, in `../palm-beach-gardens/` for the living-in article.
 
+## Saved for PGA National, not yet on a page (2026-12-04)
+
+| File | Depicts | Notes |
+|---|---|---|
+| `pga-national-resort-pool.jpg` | The resort pool deck at PGA National from a balcony: palms, cabanas, umbrellas, lawn games, the lake behind | Identified by John 2026-12-04. Byte-for-byte copy of `../palm-beach-gardens/pbg-001.jpg` (2048x1536, EXIF 2022-06-02, iPhone 12 Pro, no GPS). A few small figures are on the deck; check them before using it large. |
+
 ## Removed 2026-08-16 — Honda Classic spectator photos
 
 Eleven files were deleted from the repo on John's instruction. Six lived here as

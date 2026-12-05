@@ -18,6 +18,29 @@ export const REVIEWED = {
   factsIso: '2026-11-27',
 }
 
+// ── Photography ──────────────────────────────────────────────────────────
+// Stock, because no approved BallenIsles photograph is on file. It is a
+// different golf course, location not stated, so every use says it is stock.
+// See public/images/ballen-isles/SOURCES.md.
+
+export const PHOTOS = {
+  hero: {
+    src: '/images/ballen-isles/golf-fairway-sunset-stock.jpg',
+    width: 2400,
+    height: 706,
+    alt: 'Stock photo of a golf fairway at sunset with palm trees, a pond and open water beyond',
+    caption: 'Stock photo of a golf course, not BallenIsles.',
+    credit: 'Photo: Derick McKinney / Unsplash',
+    creditUrl: 'https://unsplash.com/photos/dlzCGn5LndM',
+  },
+  og: {
+    url: '/images/ballen-isles/golf-fairway-sunset-stock-og.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Stock photo of a golf course at sunset, not BallenIsles',
+  },
+}
+
 // ── Sources ──────────────────────────────────────────────────────────────
 
 const CLUB = 'https://www.ballenisles.org'

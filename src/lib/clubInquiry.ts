@@ -102,6 +102,36 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Estate Valuation Request',
     placeholder: 'Anything we should know about your home: residence type, updates and timing.',
   },
+  'buyer-guide': {
+    label: 'Get the Buyer Guide',
+    crmLabel: 'Buyer Guide',
+    tag: 'Buyer Guide Request',
+    placeholder: 'What you are looking for, your timing and anything the home must have.',
+  },
+  'village-comparison': {
+    label: 'Request a Village Comparison',
+    crmLabel: 'Village Comparison',
+    tag: 'Village Comparison Request',
+    placeholder: 'The villages you are weighing, your price range and how you would use the home.',
+  },
+  'boating-guide': {
+    label: 'Request the Waterfront & Boating Guide',
+    crmLabel: 'Waterfront and Boating Guide',
+    tag: 'Boating Guide Request',
+    placeholder: 'Your boat, if you have one, and what you want from the water.',
+  },
+  'condo-checklist': {
+    label: 'Request the Condo Buyer Checklist',
+    crmLabel: 'Condo Buyer Checklist',
+    tag: 'Condo Checklist Request',
+    placeholder: 'The condominium village or unit you are looking at.',
+  },
+  'home-valuation': {
+    label: 'Request a Home Valuation',
+    crmLabel: 'Home Valuation (Owner)',
+    tag: 'Home Valuation Request',
+    placeholder: 'Your plan, setting, updates and timing.',
+  },
 } as const
 
 export type ClubInquiryType = keyof typeof CLUB_INQUIRY_TYPES
