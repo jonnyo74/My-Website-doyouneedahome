@@ -8,8 +8,8 @@ for the hero and share image. No AI-generated or AI-edited imagery.
 | File | What it is | Used as |
 |---|---|---|
 | old-palm-aerial-clubhouse.jpg | Crop of the Palm Beach County 2026 aerial | Clubhouse and lifestyle section |
-| john-golf-tee-hero.jpg | John's own photo, 720x900 crop of `../john-golf-tee.jpg`. Course not stated; captioned with his name only | Hero |
-| john-golf-tee-og.jpg | 1200x630 crop of the same photo (enlarged from 720 px wide) | Social share |
+| john-oliver-backswing-hero.jpg | John's own photo, copy of `../bears-club/john-oliver-backswing-hero.jpg` (crop of `../john-golf-backswing.jpg`). Course not stated; captioned with his name only | Hero |
+| john-oliver-backswing-og.jpg | 1200x630 band of the same photo, copy of `../bears-club/john-oliver-backswing-og.jpg` | Social share |
 | old-palm-aerial-community.jpg | Same flight, whole community | Clubhouse and lifestyle section |
 | old-palm-aerial-golf-estates.jpg | Same flight | Golf Estates |
 | old-palm-aerial-isle-estates.jpg | Same flight | Isle Estates |
