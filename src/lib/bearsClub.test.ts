@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import fixture from '../../scripts/fixtures/bears-club-ylopo-2026-12-04.json' with { type: 'json' }
 import data from './bearsClubData.generated.json' with { type: 'json' }
-import { COLLECTIONS, COMPARE, FAQS, MAP_PINS, META, STREET_NOTES } from './bearsClub.ts'
+import { COLLECTIONS, COMPARE, FAQS, MAP_PINS, MEMBERSHIP_KNOWN, META, STREET_NOTES } from './bearsClub.ts'
 import { BEARS_LOCATIONS, BEARS_SCOPE, PRICE_BANDS, SOLD_NOTES, bearsSearchUrl, bearsSoldSearch, bearsSoldSearchUrl } from './bearsClubScope.ts'
 import { inScope, scopeFullSearchUrl, type ProviderListing } from './abacoaScopes.ts'
 import { CLUB_INQUIRY_TYPES, inquiryClassification } from './clubInquiry.ts'
@@ -74,6 +74,15 @@ describe('Bear’s Club page', () => {
     for (const c of COMPARE) {
       if (c.href) assert.ok(communities.includes(`slug: '${c.href.split('/').pop()}'`), `${c.href} has no page`)
     }
+  })
+
+  it('says membership is required for homeowners on the page and in the guide offer', () => {
+    assert.match(MEMBERSHIP_KNOWN.join(' '), /Membership is required for homeowners/)
+    assert.match(FAQS.find((f) => /mandatory for homeowners/.test(f.q))!.a, /^Yes\. Membership is required for homeowners/)
+    assert.match(COMPARE[0].membership, /^Required for homeowners/)
+    // leadMagnets imports through the '@/' alias, which node cannot resolve: read it as text.
+    const magnets = read('./leadMagnets.ts')
+    assert.match(magnets.slice(magnets.indexOf("key: 'bears-club-buyer-guide'")), /summary:\s+'Membership is required for homeowners at The Bear’s Club/)
   })
 
   it('prints no fee figure and no dollar amount in its copy', () => {
