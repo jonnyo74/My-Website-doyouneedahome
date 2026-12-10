@@ -263,8 +263,8 @@ export async function generateMetadata({ params }: Props) {
       description,
       alternates: { canonical: url },
       other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
-      openGraph: { title, description, url: `${SITE_URL}${url}` },
-      twitter: { card: 'summary' as const, title, description },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [{ url: '/images/avenir/avenir-og.jpg', width: 1200, height: 630, alt: 'Avenir, Palm Beach Gardens: neighborhoods, builders, costs and homes for sale' }] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: ['/images/avenir/avenir-og.jpg'] },
     }
   }
   if (slug === AVENIR_SLUG) {
@@ -276,8 +276,8 @@ export async function generateMetadata({ params }: Props) {
       description,
       alternates: { canonical: url },
       other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
-      openGraph: { title, description, url: `${SITE_URL}${url}` },
-      twitter: { card: 'summary' as const, title, description },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [{ url: '/images/avenir/avenir-og.jpg', width: 1200, height: 630, alt: 'Avenir, Palm Beach Gardens: neighborhoods, builders, costs and homes for sale' }] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: ['/images/avenir/avenir-og.jpg'] },
     }
   }
   if (slug === PANTHER_SLUG) {

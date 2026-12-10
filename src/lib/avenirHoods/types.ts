@@ -39,7 +39,7 @@ export interface CostRow {
   confidence: Confidence
 }
 
-export interface Amenity { name: string; text: string; scope: 'Neighborhood only' | 'Avenir community-wide' | 'Optional or paid' | 'Not included'; status?: 'Open' | 'Under construction' | 'Confirm' }
+export interface Amenity { name: string; text: string; scope: 'Neighborhood only' | 'Avenir community-wide' | 'Optional or paid' | 'Not included'; status?: 'Open' | 'Under construction' | 'Confirm'; /** Optional link to fuller detail, e.g. the Avenir hub amenities section. */ href?: string; hrefLabel?: string }
 
 export interface Similar { key: string; why: string }
 export interface CrossLink { href: string; label: string; text: string }

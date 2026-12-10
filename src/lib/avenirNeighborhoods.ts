@@ -120,7 +120,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     size: '1,905 to 5,502 sq ft, 2 to 5 bedrooms (55places listing, secondary)',
     gated: BUILDER_FACTS['apex'].gated, age: BUILDER_FACTS['apex'].age,
     amenities: 'No clubhouse of its own found. GL Homes names the Great Egret Clubhouse; Apex pays no Avenir Clubhouse assessment',
-    price: null,
+    price: BUILDER_FACTS['apex'].price,
     hoa: hoaEntry('apex'),
     cdd: CDD['apex'] ?? null,
     note: 'The largest platted neighborhood here after Esprit and Regency, with its own neighborhood clubhouse, two lot widths and a builder that is still selling alongside resale homes.',
@@ -147,7 +147,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     price: BUILDER_FACTS['orchid-isles'].price,
     hoa: hoaEntry('orchid-isles'),
     cdd: CDD['orchid-isles'] ?? null,
-    note: 'Both GL Homes and DiVosta have announced homes here, and their lot counts add up to the 104 platted lots. Which lots belong to which builder is not published. No home has been sold.',
+    note: 'Both GL Homes and DiVosta have announced homes here, and their lot counts add up to the 104 platted lots. Which lots belong to which builder is not published. No sale or MLS listing had been found as of December 10, 2026.',
     page: '/communities/orchid-isles-avenir', plannedSlug: 'orchid-isles-avenir', phase: 2,
   },
   {

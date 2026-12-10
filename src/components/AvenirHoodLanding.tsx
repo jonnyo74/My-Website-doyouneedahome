@@ -279,6 +279,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
                   </div>
                 </div>
                 <p className="mt-2 text-sm leading-7 text-slate-700">{a.text}</p>
+                {a.href && <p className="mt-2 text-sm"><Link href={a.href} className={textLink}>{a.hrefLabel ?? 'Full details'} →</Link></p>}
               </li>
             ))}
           </ul>

@@ -14,6 +14,8 @@ export default function CommunityCard({ community }: { community: CommunityItem 
           <img
             src={community.photos[0]}
             alt={community.name}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (

@@ -13,7 +13,7 @@ export const AVONDALE: HoodPage = {
   fullName: 'Avondale at Avenir',
   metaTitle: 'Avondale at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
   metaDescription:
-    'Avondale at Avenir: DiVosta homes in a gated Palm Beach Gardens neighborhood of 390 lots. Plans, prices, HOA and CDD costs, resale and new construction with your own agent.',
+    'Avondale at Avenir: DiVosta homes in a gated Palm Beach Gardens neighborhood of 390 lots. Plans, prices, HOA and CDD costs, resale and new construction.',
   lede:
     'The most attainable new-construction neighborhood in Avenir: a gated community of 390 single-family homes by DiVosta, with a deep resale market and the builder still selling.',
   quickFacts: [
@@ -21,10 +21,10 @@ export const AVONDALE: HoodPage = {
     { label: 'Pods and City record', value: 'Pods 6, 7 and 8. 390 single-family lots approved June 4, 2020; models amended January 13, 2022', confidence: 'Verified' },
     { label: 'Homes', value: '390 single-family homes. District parcels A-6 (245), A-7 (47) and A-8 (98)', confidence: 'Verified' },
     { label: 'Plans', value: 'Ten on DiVosta’s page: seven one-story and three two-story, about 2,019 to 2,894 sq ft', confidence: 'Verified' },
-    { label: 'Series', value: 'Classic from $742,990, Estate from $925,990 (DiVosta, 2026-12-10)', confidence: 'Verified' },
+    { label: 'Series', value: '{{bldp:avondale}} (DiVosta, 2026-12-10)', confidence: 'Verified' },
     { label: 'Lots', value: 'No zero-lot-line homes (DiVosta). Aggregators report 50 and 70 ft lots; DiVosta does not state widths', confidence: 'Reported' },
-    { label: 'Gated', value: 'Yes (DiVosta). Staffing is not stated', confidence: 'Verified' },
-    { label: 'Age restriction', value: 'None found. Marketed to all ages', confidence: 'Verified' },
+    { label: 'Gated', value: '{{bldg:avondale}}', confidence: 'Verified' },
+    { label: 'Age restriction', value: '{{bldage:avondale}}', confidence: 'Verified' },
     { label: 'Monthly HOA', value: '{{hoa:avondale}} on a 2026 listing. No association statement found', confidence: 'Reported' },
     { label: 'Yearly CDD', value: '{{cdd:avondale:0}} (parcel A-6) or {{cdd:avondale:1}} (A-7 and A-8), {{fy}}', confidence: 'Verified' },
     { label: 'Neighborhood amenities', value: 'None of its own found. Uses the Avenir clubhouse amenities', confidence: 'Open' },
@@ -149,7 +149,7 @@ export const AVONDALE: HoodPage = {
   faqs: [
     { q: 'Who builds Avondale?', a: 'DiVosta Homes, a PulteGroup brand. The City record names Pulte Home Company. We found no other builder.' },
     { q: 'How many homes are in Avondale?', a: '390 single-family homes across Pods 6, 7 and 8. The District counts 245, 47 and 98 by parcel.' },
-    { q: 'What does a new home cost?', a: 'DiVosta lists Classic plans from $742,990 and Estate plans from $925,990 before lot and options.' },
+    { q: 'What does a new home cost?', a: 'DiVosta lists {{bldp:avondale}} before lot and options.' },
     { q: 'What is the CDD?', a: '{{cdd:avondale:0}} a year on parcel A-6 and {{cdd:avondale:1}} on A-7 and A-8 for {{fy}}. It includes debt service and the Avenir Clubhouse lines.' },
     { q: 'DiVosta says “no CDD debt.” Is that right?', a: 'The District’s budget shows debt service for Avondale parcels. Use the budget and ask the builder to reconcile its page with it.' },
     { q: 'What is the HOA?', a: 'A 2026 listing shows {{hoa:avondale}} a month. We did not find an association statement, and what it covers is not confirmed.' },

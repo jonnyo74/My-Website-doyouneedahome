@@ -13,7 +13,7 @@ export const SOLANA_BAY: HoodPage = {
   fullName: 'Solana Bay at Avenir',
   metaTitle: 'Solana Bay at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
   metaDescription:
-    'Solana Bay at Avenir: Akel Homes in a gated Palm Beach Gardens neighborhood of 118 lots, many on the water. Plans, prices, HOA and CDD costs, live listings, new and resale.',
+    'Solana Bay at Avenir: Akel Homes in a gated Palm Beach Gardens neighborhood of 118 lots, many on the water. Plans, prices, HOA and CDD costs, live listings.',
   lede:
     'Akel Homes’ gated neighborhood of 118 single-family homes on and around Avenir’s largest lake, mostly built, with a few builder homes left and a growing resale record.',
   quickFacts: [
@@ -22,10 +22,10 @@ export const SOLANA_BAY: HoodPage = {
     { label: 'Homes', value: '118 single-family homes. About 84 carried a home on the county roll', confidence: 'Verified' },
     { label: 'Plans', value: 'Akel’s page shows three now: Laguna (2,449 A/C sq ft), Redondo (2,527) and Malibu (2,680). Earlier releases mention up to twelve', confidence: 'Reported' },
     { label: 'Sold out', value: 'Redondo and Malibu show “Sold Out” on the builder’s page', confidence: 'Verified' },
-    { label: 'Builder prices', value: 'Navigation says “from $1.2 million” (Akel, 2026-12-10)', confidence: 'Verified' },
-    { label: 'Gated', value: 'Yes, with a grand entry that has three cascading water features (builder release, 2023)', confidence: 'Verified' },
+    { label: 'Builder prices', value: '{{bldp:solana-bay}} (2026-12-10)', confidence: 'Verified' },
+    { label: 'Gated', value: '{{bldg:solana-bay}}', confidence: 'Verified' },
     { label: 'Water', value: 'Akel describes 70% of homesites as on the water, on the shore of Avenir’s largest lake', confidence: 'Reported' },
-    { label: 'Age restriction', value: 'None found', confidence: 'Open' },
+    { label: 'Age restriction', value: '{{bldage:solana-bay}}', confidence: 'Open' },
     { label: 'Monthly HOA', value: '{{hoa:solana-bay}} on a 2026 listing. Akel states none', confidence: 'Reported' },
     { label: 'Yearly CDD', value: '{{cdd:solana-bay:0}} gross, {{fy}} (parcel A-9)', confidence: 'Verified' },
     { label: 'New and resale', value: 'Both. Akel has quick move-in inventory and the MLS shows resale homes', confidence: 'Verified' },
@@ -134,7 +134,7 @@ export const SOLANA_BAY: HoodPage = {
     { q: 'Who builds Solana Bay?', a: 'Akel Homes. Its page and a 2023 release say so.' },
     { q: 'How many homes are there?', a: '118 single-family homes, according to the builder and the county.' },
     { q: 'How many are on the water?', a: 'Akel’s video caption says seventy percent. We could not verify it. Ask for the lot map.' },
-    { q: 'What does it cost?', a: 'Akel’s navigation says from $1.2 million. Other sites show different starting points. Resale results are in the recently sold list on this page.' },
+    { q: 'What does it cost?', a: '{{bldp:solana-bay}}. Other sites show different starting points. Resale results are in the recently sold list on this page.' },
     { q: 'What is the HOA?', a: 'A 2026 listing shows {{hoa:solana-bay}} a month. Akel states none.' },
     { q: 'What is the CDD?', a: '{{cdd:solana-bay:0}} a year gross for {{fy}}, including the Avenir Clubhouse lines.' },
     { q: 'Are Redondo and Malibu available?', a: 'Akel’s page shows both as sold out. Resale homes of those plans may be listed.' },
