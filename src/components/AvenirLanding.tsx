@@ -220,6 +220,20 @@ export default function AvenirLanding() {
             <a href="#listings" className={btnPrimary}>Search Avenir Homes</a>
             <InquiryLink type="private-consultation" className={btnOutline}>Request a New-Construction Consultation</InquiryLink>
           </div>
+          <p className="mt-6 text-sm leading-7 text-slate-700">
+            <span className="font-semibold text-slate-900">Search by price: </span>
+            {([['Under $1M', undefined, 1000000], ['$1M to $1.5M', 1000000, 1500000], ['$1.5M to $2M', 1500000, 2000000], ['$2M and up', 2000000, undefined]] as [string, number | undefined, number | undefined][]).map(([label, min, max]) => (
+              <a key={label} href={avenirSearchUrl({ minPrice: min, maxPrice: max })} {...ext} className={`mr-4 ${textLink}`}>{label}</a>
+            ))}
+            <a href={avenirSearchUrl({ seniorOnly: true })} {...ext} className={`mr-4 ${textLink}`}>55+ communities</a>
+            <a href={avenirSearchUrl({ sold: true })} {...ext} className={textLink}>Recently sold</a>
+          </p>
+          <p className="mt-2 text-sm leading-7 text-slate-700">
+            <span className="font-semibold text-slate-900">Neighborhood guides: </span>
+            {NEIGHBORHOODS.filter((n) => n.page).map((n) => (
+              <Link key={n.key} href={n.page!} className={`mr-4 ${textLink}`}>{n.name}</Link>
+            ))}
+          </p>
           <nav id="av-jump-links" aria-label="On this page" className="mt-10 border-t border-slate-200 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
               {JUMP.map(([href, label]) => (
@@ -447,9 +461,9 @@ export default function AvenirLanding() {
           </ScrollTable>
           <p className="mt-3 text-xs leading-5 text-slate-600">
             {COST_SOURCE_NOTE} Source:{' '}
-            <a href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</a>. The budget prints two parcels
-            (A-17 and A-19) at $8,795.69 without a name; they are probably Lumiere and Le Rivage, which we have not
-            confirmed, so they are not assigned.
+            <a href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</a>. The budget prints parcels A-17 (144 units)
+            and A-19 (149 units) at $8,795.69 without a name. Those counts match the City’s approved Lumiere (144 lots)
+            and Le Rivage (149 lots), so the match is very likely, but no District document prints the names.
           </p>
         </div>
       </section>
@@ -515,12 +529,12 @@ export default function AvenirLanding() {
           <div>
             <p className={eyebrow}>Location and access</p>
             <h2 id="av-location" className={h2}>How far Avenir is from the places people ask about</h2>
-            <ScrollTable label="Straight-line distances from the Avenir Clubhouse" className="mt-6">
+            <ScrollTable label="Road distances from the Avenir Clubhouse (estimates)" className="mt-6">
               <table className="w-full divide-y divide-slate-200 text-left">
-                <caption className="sr-only">Straight-line distance in miles from the Avenir Clubhouse</caption>
+                <caption className="sr-only">Estimated road distance in miles from the Avenir Clubhouse</caption>
                 <thead className="bg-slate-50"><tr>
                   <th scope="col" className={th}>Place</th>
-                  <th scope="col" className={`${th} text-right`}>Miles, straight line</th>
+                  <th scope="col" className={`${th} text-right`}>Road miles, about</th>
                 </tr></thead>
                 <tbody className="divide-y divide-slate-100">
                   {DISTANCES.map((d) => (

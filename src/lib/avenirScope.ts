@@ -48,10 +48,10 @@ export interface AvenirFilter {
 }
 
 /** Full search site for Avenir, using only filters the provider was shown to honor. */
-export function avenirSearchUrl(f: AvenirFilter = {}): string {
+export function avenirSearchUrl(f: AvenirFilter = {}, places: ScopeLocation[] = AVENIR_LOCATIONS): string {
   const order = f.sold ? 'soldDate%2Cdesc' : 'sourceCreationDate%2Cdesc'
   let url = `${SEARCH}?area=${encodeURIComponent('Palm Beach Gardens')}&hvl=3&s[orderBy]=${order}&s[page]=1`
-  AVENIR_LOCATIONS.forEach((loc, i) => {
+  places.forEach((loc, i) => {
     for (const [k, v] of Object.entries(loc)) url += `&s[locations][${i}][${k}]=${encodeURIComponent(String(v))}`
   })
   url += '&s[propertyTypes][0]=house'

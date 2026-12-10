@@ -53,8 +53,20 @@ export function hubBounds(): Bounds {
   return boundsOf(MAP_HOODS.map((h) => h.outline))
 }
 
+/** A frame around one neighborhood with room for its neighbors. Null for an unplatted neighborhood. */
+export function hoodBounds(key: string, pad = 0.6): Bounds | null {
+  const h = MAP_HOODS.find((x) => x.key === key)
+  if (!h) return null
+  const [[s, w], [n, e]] = boundsOf([h.outline])
+  const dy = (n - s) * pad
+  const dx = (e - w) * pad
+  return [[s - dy, w - dx], [n + dy, e + dx]]
+}
+
 export const MAP_HEADING = 'Map of Avenir neighborhoods'
 
-export function mapDescription(): string {
-  return `Map of Avenir in Palm Beach Gardens, Florida, north of Northlake Boulevard. It outlines ${MAP_HOODS.length} neighborhoods from their recorded county plats, the Avenir Clubhouse and the west-side clubhouse parcel, the Town Center and Health Park commercial parcels, a charter school parcel, the City-owned golf course parcel, City-owned and park-use tracts, lakes, and main roads. Only Panther National has its own page today; the other neighborhood outlines are not links.`
+export function mapDescription(focus?: string): string {
+  const linked = MAP_HOODS.filter((h) => h.info.page).map((h) => h.name)
+  const where = focus ? `${MAP_HOODS.find((h) => h.key === focus)?.name ?? 'The neighborhood'} is highlighted. ` : ''
+  return `Map of Avenir in Palm Beach Gardens, Florida, north of Northlake Boulevard. ${where}It outlines ${MAP_HOODS.length} neighborhoods from their recorded county plats, the Avenir Clubhouse and the west-side clubhouse parcel, the Town Center and Health Park commercial parcels, a charter school parcel, the City-owned golf course parcel, City-owned and park-use tracts, lakes, and main roads. Neighborhoods with their own page: ${linked.join(', ')}. The other outlines are not links.`
 }

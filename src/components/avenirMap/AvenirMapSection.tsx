@@ -22,19 +22,20 @@ const KEY: [string, string][] = [
   ['bg-[#3b82c4]/60', 'Lake or canal'],
 ]
 
-export default function AvenirMapSection({ id = 'avenir-map' }: { id?: string }) {
+export default function AvenirMapSection({ id = 'avenir-map', focus, headingLevel = 3 }: { id?: string; focus?: string; headingLevel?: 2 | 3 }) {
   const headingId = `${id}-heading`
-  const description = mapDescription()
+  const description = mapDescription(focus)
+  const Heading = (headingLevel === 2 ? 'h2' : 'h3') as 'h2'
   const sorted = [...MAP_HOODS].sort((a, b) => a.name.localeCompare(b.name))
   return (
     <div id={id} className="scroll-mt-24" role="group" aria-labelledby={headingId}>
-      <h3 id={headingId} className="font-serif text-2xl font-semibold text-slate-900">{MAP_HEADING}</h3>
+      <Heading id={headingId} className="font-serif text-2xl font-semibold text-slate-900">{focus ? `Map of ${MAP_HOODS.find((h) => h.key === focus)?.name ?? ""} inside Avenir` : MAP_HEADING}</Heading>
       <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
         Each outline is the set of Palm Beach County parcels recorded under that neighborhood’s plat. Neighborhoods that are
         approved but not yet platted are not drawn, because no verified boundary exists.
       </p>
       <figure className="mt-4">
-        <AvenirMapLazy description={description} />
+        <AvenirMapLazy description={description} focus={focus} />
         <figcaption className="sr-only">{description}</figcaption>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-700" aria-label="Map key">
           {KEY.map(([cls, text]) => (

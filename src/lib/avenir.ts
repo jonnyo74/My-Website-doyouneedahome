@@ -72,7 +72,7 @@ export const ABOUT: string[] = [
 export const BUILDER_GUIDE: { heading: string; body: string }[] = [
   {
     heading: 'Who is building what',
-    body: 'Builders differ by neighborhood and several are not confirmed from a City or builder source. The directory shows the builder, how well it is sourced and where it is not resolved. Orchid Isles is the clearest example: DiVosta’s site shows it, an Avenir community page shows GL Homes “coming soon”, and a City amendment names Kenco Communities as applicant. We do not name a builder for it.',
+    body: 'Builders differ by neighborhood and several are not confirmed from a City or builder source. The directory shows the builder, how well it is sourced and where it is not resolved. Orchid Isles is the clearest example: GL Homes and DiVosta have both announced homes there, their lot counts add up to the 104 platted lots, and no document says which lots belong to which builder, so the Orchid Isles page states the likely split and what is still unconfirmed.',
   },
   {
     heading: 'Starting prices are not the price you pay',
@@ -168,23 +168,23 @@ export const TOWN_CENTER: { item: string; status: DevStatus; date: string; detai
 
 /** Straight-line miles from the Avenir Clubhouse (county parcel centroid). Not drive times. */
 export const DISTANCES: { place: string; miles: number }[] = [
-  { place: 'Florida’s Turnpike, Beeline exit (milepost 107)', miles: 6.1 },
-  { place: 'I-95 at PGA Boulevard', miles: 7.9 },
-  { place: 'Alan B. Miller Medical Center', miles: 7.6 },
-  { place: 'Palm Beach Gardens Medical Center', miles: 8.8 },
-  { place: 'The Gardens Mall', miles: 9.1 },
-  { place: 'Jupiter Medical Center', miles: 10.9 },
-  { place: 'St. Mary’s Medical Center', miles: 11.2 },
-  { place: 'Juno Beach Pier', miles: 11.8 },
-  { place: 'Carlin Park, Jupiter', miles: 12.4 },
-  { place: 'Palm Beach International Airport', miles: 12.5 },
+  { place: 'Florida’s Turnpike, Beeline Highway interchange (Exit 107)', miles: 6.8 },
+  { place: 'Palm Beach Gardens City Hall', miles: 9.9 },
+  { place: 'Palm Beach Gardens Medical Center', miles: 11.1 },
+  { place: 'I-95 at PGA Boulevard', miles: 11.5 },
+  { place: 'The Gardens Mall', miles: 11.8 },
+  { place: 'Alan B. Miller Medical Center', miles: 15.4 },
+  { place: 'Jupiter Medical Center', miles: 16.6 },
+  { place: 'Juno Beach Pier', miles: 16.7 },
+  { place: 'Palm Beach International Airport', miles: 17.1 },
+  { place: 'Carlin Park, Jupiter', miles: 19.0 },
 ]
 
 export const LOCATION_NOTE =
-  'Straight-line distances from the Avenir Clubhouse, measured on December 10, 2026. Real travel time depends on the route, the time of day, construction and traffic. We do not give drive times because none can be promised.'
+  'Road distances from the Avenir Clubhouse, estimated on December 10, 2026 with the OpenStreetMap-based OSRM routing engine. Destination points are approximate (the I-95 and Alan B. Miller figures could be off by about half a mile), so treat each as “about.” Everything east or north leaves by Avenir Drive and Northlake Boulevard. Drive times depend on traffic and construction, and we do not promise any.'
 
 export const SCHOOLS_NOTE =
-  'School assignment depends on the exact address, and the School District of Palm Beach County changes boundaries. Builder pages for Avenir disagree about which schools serve it, and the district’s own site would not load for us, so we do not list zoned schools. Check the district’s school-assignment tool for the specific address before you buy. A charter school, Somerset Academy Avenir, is reported at 12950 Avenir Drive; charter enrollment is by application, not by address.'
+  'The School District of Palm Beach County publishes its attendance-boundary maps. Its own mapping data (2026-27 elementary; 2025-26 middle and high, the newest we could reach) places the Avenir Clubhouse area, and the Regency, Apex and Panther National areas, in Pierce Hammock Elementary, Osceola Creek Middle and Palm Beach Gardens High. That is a boundary-level result for community locations, not an address check, and boundaries change, so confirm any specific address with the district’s school-assignment lookup or its enrollment office before you rely on it. Somerset Academy Avenir, a charter school at 12950 Avenir Drive, is listed in the district’s charter data; charter enrollment is by application, not by address. Reports of new district schools near Avenir are from 2023 and are not confirmed, so we do not rely on them.'
 
 // ── Market ───────────────────────────────────────────────────────────────
 
@@ -312,7 +312,7 @@ export const NOT_VERIFIED: string[] = [
   'The master association’s legal name and each neighborhood’s dues from association statements. Figures shown are from listings.',
   'Which neighborhoods other than Regency, Panther National and Orchid Isles are gated.',
   'Builders of Longview, Stone Gate and Lake Ridge (reported as WL Homes), Watermark and Windgate (reported as Toll Brothers, 2020), La Terre (reported as Hovnanian), the Panther National pods and the Essex townhomes.',
-  'The builder of Orchid Isles: three sources disagree.',
+  'Which Orchid Isles lots belong to GL Homes and which to DiVosta, and whether they share a gate and association.',
   'Zoned schools for any Avenir address.',
   'Per-lot CDD principal outstanding and prepayment amounts.',
   'Insurance costs and which Property Appraiser tax code applies to each lot.',
