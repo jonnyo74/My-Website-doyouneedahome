@@ -40,9 +40,17 @@ import { SITE_URL } from '@/lib/site'
 // from lib/avenirNeighborhoods so the two cannot drift, market figures come from
 // the generated MLS snapshot, and the listings scope from lib/avenirHoodScopes.
 //
-// PHOTOS: pages ship without photographs until real ones exist. `photos` in the
-// content record is the only switch; leave it empty rather than borrow an image
-// from another community.
+// PHOTOS: every page shows one real photograph of the Avenir main entrance (taken by
+// John Oliver, April 2026) until neighborhood-specific photos exist. It is captioned as
+// the entrance, never as the neighborhood. `photos` in the content record is for
+// neighborhood-specific images and stays empty rather than borrow another community's.
+
+const ENTRANCE = {
+  src: '/images/avenir/avenir-entrance.jpg',
+  alt: 'Entrance monument at the main entrance to Avenir, Palm Beach Gardens',
+  width: 1200,
+  height: 1600,
+} as const
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
@@ -204,6 +212,18 @@ export default function AvenirNeighborhoodLanding({ slug }: { slug: string }) {
               ))}
             </ul>
           </nav>
+        </div>
+      </section>
+
+      <section aria-label="Avenir entrance photograph" className={`${section} pb-0`}>
+        <div className={wrap}>
+          <figure className="overflow-hidden rounded-2xl border border-slate-200">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={ENTRANCE.src} alt={ENTRANCE.alt} width={ENTRANCE.width} height={ENTRANCE.height} decoding="async" className="h-72 w-full object-cover object-[50%_40%] sm:h-96" />
+            <figcaption className="px-4 py-2 text-xs text-slate-600">
+              The main entrance to Avenir, Palm Beach Gardens. Photo by John Oliver, April 2026. This is the entrance to the whole community, not a photo of {n.name}.
+            </figcaption>
+          </figure>
         </div>
       </section>
 

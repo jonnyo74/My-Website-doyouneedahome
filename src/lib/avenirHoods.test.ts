@@ -85,6 +85,11 @@ describe('copy rules from the brief', () => {
     for (const h of HOODS) assert.deepEqual(h.photos, [], h.key)
     assert.doesNotMatch(body, /\/images\/(panther-national|pga-national|abacoa)/)
     assert.doesNotMatch(landing, /PANTHER_PHOTOS|getPhoto/)
+    // The one shared photo is the Avenir entrance, captioned as such, and is not location-tagged.
+    assert.match(landing, /avenir-entrance\.jpg/)
+    assert.match(landing, /not a photo of \{n\.name\}/)
+    const jpg = readFileSync(new URL('../../public/images/avenir/avenir-entrance.jpg', import.meta.url))
+    assert.ok(!jpg.includes(Buffer.from('Exif')), 'EXIF (GPS) must be stripped')
   })
   it('dates every fee line it shows', () => {
     assert.match(landing, /\{CDD_FY\}/)
