@@ -10,7 +10,7 @@
 //    commission or savings claims, no school assignments.
 //  * Fee figures are the Avenir CDD's final FY 2026/27 budget (gross of the
 //    early-payment discount). HOA figures come from listings and are labelled so.
-//  * Panther National has its own page. Nothing here restates its membership terms.
+//  * Panther National and the eight Phase 2 neighborhoods have their own pages. Nothing here restates its membership terms.
 
 import { FACTS_DATE, FACTS_ISO, CDD_FY, NEIGHBORHOODS, COUNTY_DATE } from './avenirNeighborhoods'
 import market from './avenirMarket.generated.json'
@@ -72,7 +72,7 @@ export const ABOUT: string[] = [
 export const BUILDER_GUIDE: { heading: string; body: string }[] = [
   {
     heading: 'Who is building what',
-    body: 'Builders differ by neighborhood and several are not confirmed from a City or builder source. The directory shows the builder, how well it is sourced and where it is not resolved. Orchid Isles is the clearest example: DiVosta’s site shows it, an Avenir community page shows GL Homes “coming soon”, and a City amendment names Kenco Communities as applicant. We do not name a builder for it.',
+    body: 'Builders differ by neighborhood and several are not confirmed from a City or builder source. The directory shows the builder, how well it is sourced and where it is not resolved. Orchid Isles is the clearest example: DiVosta sells there on its own site, GL Homes announced estate homes there on November 30, 2026, and reporting on the land sales names a Hearthstone affiliate as a third buyer. More than one builder is selling, so we do not give it a single builder name, and it is not confirmed which lots belong to which builder.',
   },
   {
     heading: 'Starting prices are not the price you pay',
@@ -123,6 +123,9 @@ export const COST_NOTES: { heading: string; body: string }[] = [
 
 /** Prepayment, per-lot principal and association statements were not found. */
 export const COST_SOURCE_NOTE = `CDD figures: ${CDD_FY} final budget, published October 2026. Gross of the 4% early-payment discount and two 1% county collection fees.`
+
+/** The budget prints Parcels A-17 and A-19 without a name. They are shown under Lumiere and Le Rivage by parcel number and unit count. */
+export const CDD_UNNAMED_NOTE = 'The budget prints Parcels A-17 (144 units) and A-19 (149 units) without a name, both at $8,795.69 because both carry the same $7,373.00 bond from 2023. We show them as Lumiere and Le Rivage because the budget’s parcel numbers match the pod numbers everywhere else (A-15 is Pod 15, A-16 is Pod 16, A-18 is Pod 18) and the unit counts equal the City’s 144 and 149 approved lots. The budget does not state the names, so treat these two figures as matched, not confirmed.'
 
 // ── Amenities ────────────────────────────────────────────────────────────
 
@@ -196,7 +199,7 @@ export const MARKET_WINDOW = `${market.window.from} to ${market.window.to}`
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Is Avenir gated?',
-    a: 'Not as a whole. Avenir Drive and Coconut Boulevard are public roads. Gating is decided neighborhood by neighborhood: Regency at Avenir is guard-gated (Toll Brothers), Panther National has staffed gatehouses (developer), and Orchid Isles is shown as gated on DiVosta’s site. For every other neighborhood we have not verified it, so ask before you assume.',
+    a: 'Not as a whole. Avenir Drive and Coconut Boulevard are public roads. Gating is decided neighborhood by neighborhood: Regency at Avenir is guard-gated (Toll Brothers), Panther National has staffed gatehouses (developer), and Orchid Isles is shown as gated on DiVosta’s site. Builders’ own descriptions call Esprit, L’Ambiance and Coral Isles gated, but we did not find that in a City or association document. For every other neighborhood we have not verified it, so ask before you assume.',
   },
   {
     q: 'What neighborhoods are within Avenir?',
@@ -204,7 +207,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Which builders are building in Avenir?',
-    a: 'Toll Brothers (Regency), GL Homes (Apex), Kolter Homes (Esprit and L’Ambiance), DiVosta and Pulte (Avondale), Akel Homes (Solana Bay) and Kenco Communities (Coral Isles) are the best sourced. Others are reported by secondary sources and Orchid Isles is unresolved; the directory marks how well each builder is sourced.',
+    a: 'Toll Brothers (Regency), GL Homes (Apex), Kolter Homes (Esprit and L’Ambiance), DiVosta and Pulte (Avondale), Akel Homes (Solana Bay) and Kenco Communities (Coral Isles) are the best sourced. Others are reported by secondary sources, and Orchid Isles has more than one builder; the directory marks how well each builder is sourced.',
   },
   {
     q: 'How much does it cost to live in Avenir?',
@@ -312,7 +315,7 @@ export const NOT_VERIFIED: string[] = [
   'The master association’s legal name and each neighborhood’s dues from association statements. Figures shown are from listings.',
   'Which neighborhoods other than Regency, Panther National and Orchid Isles are gated.',
   'Builders of Longview, Stone Gate and Lake Ridge (reported as WL Homes), Watermark and Windgate (reported as Toll Brothers, 2020), La Terre (reported as Hovnanian), the Panther National pods and the Essex townhomes.',
-  'The builder of Orchid Isles: three sources disagree.',
+  'Which Orchid Isles lots belong to which builder: DiVosta, GL Homes and a Hearthstone affiliate are all reported, and the reported 164 sites do not match the county’s 104 lots.',
   'Zoned schools for any Avenir address.',
   'Per-lot CDD principal outstanding and prepayment amounts.',
   'Insurance costs and which Property Appraiser tax code applies to each lot.',

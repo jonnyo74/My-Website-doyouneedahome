@@ -57,7 +57,8 @@ const SHORT: Record<string, string> = {
   'city-golf': 'City golf course',
 }
 
-export default function AvenirMapCanvas({ description }: { description: string }) {
+/** `focus` is a registry key: the map opens on that neighborhood's outline and draws it heavier. */
+export default function AvenirMapCanvas({ description, focus }: { description: string; focus?: string }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -71,8 +72,10 @@ export default function AvenirMapCanvas({ description }: { description: string }
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Parcels, roads and water: Palm Beach County GIS',
     }).addTo(map)
 
-    const b = hubBounds()
-    const fit = () => map.fitBounds(b, { padding: [14, 14], maxZoom: 15, animate: false })
+    const focused = focus ? MAP_HOODS.find((h) => h.key === focus) : undefined
+    const focusBounds = focused ? L.geoJSON(feature(focused.outline)).getBounds() : undefined
+    const b = focusBounds?.isValid() ? focusBounds.pad(0.9) : hubBounds()
+    const fit = () => map.fitBounds(b, { padding: [14, 14], maxZoom: focusBounds?.isValid() ? 16 : 15, animate: false })
     fit()
     const frame = map.getBounds().pad(0.02)
 
@@ -98,7 +101,8 @@ export default function AvenirMapCanvas({ description }: { description: string }
         st === 'approved' ? { color: SAND, weight: 2, dashArray: '5 4', fillColor: '#e7d9b5', fillOpacity: 0.3 }
         : st === 'established' ? { color: GOLD, weight: 2, fillColor: GOLD, fillOpacity: 0.22 }
         : { color: GOLD, weight: 2.5, fillColor: GOLD, fillOpacity: 0.42 }
-      const layer = L.geoJSON(feature(h.outline), { style: () => style }).addTo(map)
+      const isFocus = h.key === focus
+      const layer = L.geoJSON(feature(h.outline), { style: () => (isFocus ? { ...style, color: INK, weight: 4, fillOpacity: 0.55 } : style) }).addTo(map)
       const link = h.info.page ? `<br><a href="${esc(h.info.page)}" style="font-weight:700;color:${INK}">Open the ${esc(h.name)} page &#8594;</a>` : ''
       layer.bindPopup(
         `<div style="font:600 13px/1.4 ${FONT};color:${INK}">${esc(h.name)}<br><span style="font-weight:500;font-size:12px">${esc(STATUS_LABELS[st])} · ${esc(h.info.pods)}</span>${link}</div>`,
@@ -214,7 +218,7 @@ export default function AvenirMapCanvas({ description }: { description: string }
     })
     ro.observe(el)
     return () => { clearTimeout(timer); ro.disconnect(); map.remove() }
-  }, [description])
+  }, [description, focus])
 
   return <div ref={ref} className="h-full w-full" />
 }

@@ -48,6 +48,7 @@ import {
   BUILDER_GUIDE,
   COST_NOTES,
   COST_SOURCE_NOTE,
+  CDD_UNNAMED_NOTE,
   DISTANCES,
   FAQS,
   LOCATION_NOTE,
@@ -179,7 +180,7 @@ export default function AvenirLanding() {
     publisher: { '@type': 'RealEstateAgent', name: 'DO Homes Group', url: SITE_URL },
   }
 
-  const panther = NEIGHBORHOODS.find((n) => n.page)!
+  const panther = NEIGHBORHOODS.find((n) => n.key === 'panther-national')!
   const others = NEIGHBORHOODS.filter((n) => n.key !== panther.key)
   const avenirActive = MARKET.avenir.active
   const avenirSold = MARKET.avenir.sold
@@ -227,6 +228,29 @@ export default function AvenirLanding() {
               ))}
             </ul>
           </nav>
+        </div>
+      </section>
+
+      {/* Search strip: homes for sale within one click of the top of the page. */}
+      <section id="find-homes" aria-label="Search Avenir homes" className="border-b border-slate-200 bg-white">
+        <div className={`${wrap} px-6 py-6 sm:px-8`}>
+          <p className={eyebrow}>Search Avenir homes now</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            <li><a href={avenirSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Avenir homes →</a></li>
+            {PRICE_BANDS.map((b) => (
+              <li key={b.label}>
+                <a href={avenirSearchUrl(b.filter)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{b.label} →</a>
+              </li>
+            ))}
+            <li><a href={avenirSearchUrl(ACTIVE_ADULT_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Active adult (55+) →</a></li>
+            <li><a href="#listings" className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">See the live feed on this page ↓</a></li>
+          </ul>
+          <p className="mt-4 text-sm leading-7 text-slate-700">
+            Or start from a neighborhood:{' '}
+            {NEIGHBORHOODS.filter((n) => n.page).map((n, i, all) => (
+              <span key={n.key}><Link href={n.page!} className={textLink}>{n.name}</Link>{i < all.length - 1 ? ' · ' : ''}</span>
+            ))}
+          </p>
         </div>
       </section>
 
@@ -316,6 +340,7 @@ export default function AvenirLanding() {
                           {n.price && <div><dt className="inline font-semibold text-slate-900">Price: </dt><dd className="inline text-slate-700">{n.price.text} ({n.price.as})</dd></div>}
                         </dl>
                         {n.builderNote && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-900">{n.builderNote}</p>}
+                        {n.page && <Link href={n.page} className={`mt-4 inline-block text-sm ${textLink}`}>Read the {n.name} guide →</Link>}
                       </li>
                     )
                   })}
@@ -448,8 +473,7 @@ export default function AvenirLanding() {
           <p className="mt-3 text-xs leading-5 text-slate-600">
             {COST_SOURCE_NOTE} Source:{' '}
             <a href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</a>. The budget prints two parcels
-            (A-17 and A-19) at $8,795.69 without a name; they are probably Lumiere and Le Rivage, which we have not
-            confirmed, so they are not assigned.
+            {CDD_UNNAMED_NOTE}
           </p>
         </div>
       </section>

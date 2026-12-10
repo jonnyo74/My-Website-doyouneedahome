@@ -49,6 +49,8 @@ import { EASTPOINTE_SLUG } from '@/lib/eastpointeScope'
 import { OG_IMAGE as EASTPOINTE_OG } from '@/lib/eastpointe'
 import PantherNationalLanding from '@/components/PantherNationalLanding'
 import AvenirLanding from '@/components/AvenirLanding'
+import AvenirNeighborhoodLanding from '@/components/AvenirNeighborhoodLanding'
+import { HOOD_BY_SLUG as AVENIR_HOODS } from '@/lib/avenirHoods'
 import { SLUG as AVENIR_SLUG } from '@/lib/avenir'
 import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
 import { PHOTOS as PANTHER_PHOTOS } from '@/lib/pantherNational'
@@ -252,7 +254,8 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [preview.url] },
     }
   }
-  if (slug === AVENIR_SLUG) {
+  if (slug === AVENIR_SLUG || AVENIR_HOODS[slug]) {
+    // The Avenir hub and its eight neighborhood pages: title and description come from the record.
     const title = community.metaTitle!
     const description = community.metaDescription!
     const url = `/communities/${slug}`
@@ -342,6 +345,7 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === TNJ_SLUG) return <TrumpNationalLanding />
   if (slug === JL_SLUG) return <JonathansLandingLanding />
   if (slug === AVENIR_SLUG) return <AvenirLanding />
+  if (AVENIR_HOODS[slug]) return <AvenirNeighborhoodLanding slug={slug} />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />

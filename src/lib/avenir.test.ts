@@ -26,12 +26,16 @@ describe('registry', () => {
     assert.equal(new Set(keys).size, 18)
     assert.equal(pages.length, 18)
   })
-  it('links only Panther National, and that slug exists in communities.ts', () => {
-    const live = pages.filter((p) => p.page !== 'null')
-    assert.deepEqual(live.map((p) => p.page), ["'/communities/panther-national'"])
-    assert.match(communities, /slug: 'panther-national'/)
+  it('links Panther National and the eight Phase 2 neighborhoods, and every linked slug exists in communities.ts', () => {
+    const live = pages.filter((p) => p.page !== 'null').map((p) => p.page.replace(/'/g, ''))
+    assert.deepEqual(live.sort(), [
+      '/communities/apex-avenir', '/communities/avondale-avenir', '/communities/coral-isles-avenir', '/communities/esprit-avenir',
+      '/communities/lambiance-avenir', '/communities/orchid-isles-avenir', '/communities/panther-national', '/communities/regency-avenir',
+      '/communities/solana-bay-avenir',
+    ])
+    for (const l of live) assert.match(communities, new RegExp(`slug: '${l.split('/').pop()}'`), l)
   })
-  it('never makes a planned satellite slug a live route', () => {
+  it('never makes a still-planned satellite slug a live route', () => {
     for (const p of pages.filter((x) => x.page === 'null')) {
       assert.doesNotMatch(communities, new RegExp(`slug: '${p.planned}'`), p.planned)
     }

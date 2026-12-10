@@ -21,7 +21,7 @@ function MapPlaceholder({ text }: { text: string }) {
   )
 }
 
-export default function AvenirMapLazy({ description }: { description: string }) {
+export default function AvenirMapLazy({ description, focus }: { description: string; focus?: string }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
 
@@ -52,7 +52,7 @@ export default function AvenirMapLazy({ description }: { description: string }) 
         'h-[560px] sm:h-[700px]'
       }`}
     >
-      {near ? <Canvas description={description} /> : <MapPlaceholder text="Map loads as you scroll here" />}
+      {near ? <Canvas description={description} focus={focus} /> : <MapPlaceholder text="Map loads as you scroll here" />}
     </div>
   )
 }

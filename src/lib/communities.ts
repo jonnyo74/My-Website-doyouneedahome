@@ -5023,6 +5023,174 @@ export const neighborhoods: CommunityItem[] = [
     photoCredits: ['Photo by John Oliver'],
   },
   {
+    slug: 'apex-avenir',
+    name: 'Apex at Avenir',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Own template (components/AvenirNeighborhoodLanding); narrative in lib/avenirHoods,
+    // facts in lib/avenirNeighborhoods, listing scope in lib/avenirHoodScopes. This entry
+    // feeds the directory, the city page and the sitemap.
+    metaTitle: 'Apex at Avenir Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Apex at Avenir in Palm Beach Gardens: GL Homes plans, 50 and 62 ft lots, CDD and HOA costs, clubhouse status, live MLS homes and recent sales.',
+    dateModified: '2026-12-10',
+    description: 'Single-family homes on 50 and 62 ft lots, with a neighborhood clubhouse. See the builder, costs and what is for sale.',
+    overview:
+      'Apex is Avenir’s largest platted neighborhood: 562 lots on 50 and 62 foot homesites, sold by GL Homes and resold by owners. Its CDD assessment is among the lowest in Avenir because it pays no community clubhouse charge.',
+    quickFacts: [
+      { label: 'Builder', value: 'GL Homes' },
+      { label: 'Lots', value: '562 platted lots (county records, December 10, 2026)' },
+      { label: 'Age', value: 'No age restriction found' },
+    ],
+  },
+  {
+    slug: 'coral-isles-avenir',
+    name: 'Coral Isles at Avenir',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Own template (components/AvenirNeighborhoodLanding); narrative in lib/avenirHoods,
+    // facts in lib/avenirNeighborhoods, listing scope in lib/avenirHoodScopes. This entry
+    // feeds the directory, the city page and the sitemap.
+    metaTitle: 'Coral Isles at Avenir Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Coral Isles at Avenir in Palm Beach Gardens: Kenco estate homes, lake lots, CDD and HOA costs, live MLS homes for sale and recent closings.',
+    dateModified: '2026-12-10',
+    description: 'Estate homes on larger, lake-oriented homesites. See the builder, costs and what is for sale.',
+    overview:
+      'Coral Isles is one of Avenir’s earlier estate neighborhoods: about 107 homes on larger, lake-oriented lots, built by Kenco Communities. Closings in the MLS over the past year ran from about $1.6 million to $3.7 million.',
+    quickFacts: [
+      { label: 'Builder', value: 'Kenco Communities' },
+      { label: 'Lots', value: '108 platted lots (county records, December 10, 2026)' },
+      { label: 'Age', value: 'No age restriction found' },
+    ],
+  },
+  {
+    slug: 'avondale-avenir',
+    name: 'Avondale at Avenir',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Own template (components/AvenirNeighborhoodLanding); narrative in lib/avenirHoods,
+    // facts in lib/avenirNeighborhoods, listing scope in lib/avenirHoodScopes. This entry
+    // feeds the directory, the city page and the sitemap.
+    metaTitle: 'Avondale at Avenir Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Avondale at Avenir in Palm Beach Gardens: DiVosta single-family homes, 390 lots, CDD and HOA costs, live MLS homes for sale and recent closings.',
+    dateModified: '2026-12-10',
+    description: 'Single-family homes, 390 lots. See the builder, costs and what is for sale.',
+    overview:
+      'Avondale is a 390-lot neighborhood of single-family homes by DiVosta Homes (Pulte), and it has the most closings of any non-age-restricted neighborhood in Avenir’s MLS data, which makes it the best resale comparison set against new construction.',
+    quickFacts: [
+      { label: 'Builder', value: 'DiVosta Homes' },
+      { label: 'Lots', value: '390 platted lots (county records, December 10, 2026)' },
+      { label: 'Age', value: 'No age restriction found' },
+    ],
+  },
+  {
+    slug: 'regency-avenir',
+    name: 'Regency at Avenir at Avenir',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Own template (components/AvenirNeighborhoodLanding); narrative in lib/avenirHoods,
+    // facts in lib/avenirNeighborhoods, listing scope in lib/avenirHoodScopes. This entry
+    // feeds the directory, the city page and the sitemap.
+    metaTitle: 'Regency at Avenir 55+ Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Regency at Avenir in Palm Beach Gardens: Toll Brothers 55+ homes, 469 lots, amenity center, CDD and HOA costs, live MLS homes and recent sales.',
+    dateModified: '2026-12-10',
+    description: 'Age-restricted (55+) single-family homes, 469 homes: Palms and Tradewinds collections. See the builder, costs and what is for sale.',
+    overview:
+      'Regency at Avenir is a guard-gated 55+ community of 469 single-family homes by Toll Brothers, with its own amenity center. It has the lowest CDD total in Avenir and the deepest resale market of any Avenir neighborhood.',
+    quickFacts: [
+      { label: 'Builder', value: 'Toll Brothers' },
+      { label: 'Lots', value: '469 platted lots (county records, December 10, 2026)' },
+      { label: 'Age', value: '55+' },
+    ],
+  },
+  {
+    slug: 'esprit-avenir',
+    name: 'Esprit at Avenir',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Own template (components/AvenirNeighborhoodLanding); narrative in lib/avenirHoods,
+    // facts in lib/avenirNeighborhoods, listing scope in lib/avenirHoodScopes. This entry
+    // feeds the directory, the city page and the sitemap.
+    metaTitle: 'Esprit at Avenir 55+ Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Esprit at Avenir in Palm Beach Gardens: Kolter Homes 55+ gated community, clubhouse under construction, CDD and HOA costs, live MLS homes for sale.',
+    dateModified: '2026-12-10',
+    description: 'Age-restricted single-family homes, 491 homesites. See the builder, costs and what is for sale.',
+    overview:
+      'Esprit is a gated 55+ community by Kolter Homes with 491 platted lots, most still being built. Its resident-exclusive clubhouse broke ground on March 13, 2026, so it is not open yet.',
+    quickFacts: [
+      { label: 'Builder', value: 'Kolter Homes' },
+      { label: 'Lots', value: '491 platted lots (county records, December 10, 2026)' },
+      { label: 'Age', value: '55+ (Kolter Homes, gated active adult community); age-restricted per the City' },
+    ],
+  },
+  {
+    slug: 'lambiance-avenir',
+    name: 'L’Ambiance at Avenir',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Own template (components/AvenirNeighborhoodLanding); narrative in lib/avenirHoods,
+    // facts in lib/avenirNeighborhoods, listing scope in lib/avenirHoodScopes. This entry
+    // feeds the directory, the city page and the sitemap.
+    metaTitle: 'L’Ambiance at Avenir Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'L’Ambiance at Avenir in Palm Beach Gardens: Kolter Homes, 144 lots, low CDD, Great Egret Clubhouse access, live MLS homes for sale and recent closings.',
+    dateModified: '2026-12-10',
+    description: 'Single-family homes on 55 and 65 ft lots. See the builder, costs and what is for sale.',
+    overview:
+      'L’Ambiance is a gated Kolter Homes neighborhood of 144 lots on 55 and 65 foot homesites. Its CDD total is among the lowest in Avenir, and the MLS spells its name several ways, which is why a simple search misses homes.',
+    quickFacts: [
+      { label: 'Builder', value: 'Kolter Homes' },
+      { label: 'Lots', value: '144 platted lots (county records, December 10, 2026)' },
+      { label: 'Age', value: 'No age restriction found' },
+    ],
+  },
+  {
+    slug: 'solana-bay-avenir',
+    name: 'Solana Bay at Avenir',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Own template (components/AvenirNeighborhoodLanding); narrative in lib/avenirHoods,
+    // facts in lib/avenirNeighborhoods, listing scope in lib/avenirHoodScopes. This entry
+    // feeds the directory, the city page and the sitemap.
+    metaTitle: 'Solana Bay at Avenir Homes for Sale | Palm Beach Gardens',
+    metaDescription:
+      'Solana Bay at Avenir in Palm Beach Gardens: Akel Homes lakefront single-family homes, 118 lots, CDD and HOA costs, live MLS homes and recent closings.',
+    dateModified: '2026-12-10',
+    description: 'Lakefront single-family homes, 118 homesites. See the builder, costs and what is for sale.',
+    overview:
+      'Solana Bay is a small, lake-oriented neighborhood of 118 homes by Akel Homes. Most homes are built, so it trades mainly as resales; closings in the 12 months to December 10, 2026 ran from about $1.2 million to $2.0 million.',
+    quickFacts: [
+      { label: 'Builder', value: 'Akel Homes' },
+      { label: 'Lots', value: '118 platted lots (county records, December 10, 2026)' },
+      { label: 'Age', value: 'No age restriction found' },
+    ],
+  },
+  {
+    slug: 'orchid-isles-avenir',
+    name: 'Orchid Isles at Avenir',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Own template (components/AvenirNeighborhoodLanding); narrative in lib/avenirHoods,
+    // facts in lib/avenirNeighborhoods, listing scope in lib/avenirHoodScopes. This entry
+    // feeds the directory, the city page and the sitemap.
+    metaTitle: 'Orchid Isles at Avenir Estate Homes | Palm Beach Gardens',
+    metaDescription:
+      'Orchid Isles at Avenir in Palm Beach Gardens: 104 estate lots, DiVosta and GL Homes, builder status and what could not be verified, plus costs.',
+    dateModified: '2026-12-10',
+    description: 'Gated estate single-family homes by more than one builder, 104 lots on the county plat. See the builder, costs and what is for sale.',
+    overview:
+      'Orchid Isles is Avenir’s newest estate neighborhood: 104 platted lots, none with a home yet. More than one builder is selling here, so there is no single builder to name.',
+    quickFacts: [
+      { label: 'Builder', value: 'More than one builder; not resolved to a single name' },
+      { label: 'Lots', value: '104 platted lots (county records, December 10, 2026)' },
+      { label: 'Age', value: 'No age restriction found' },
+    ],
+  },
+  {
     slug: 'old-palm',
     name: 'Old Palm',
     type: 'Neighborhood',
