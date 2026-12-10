@@ -130,7 +130,6 @@ export const NEIGHBORHOODS: Neighborhood[] = [
   {
     key: 'orchid-isles', name: 'Orchid Isles', category: 'luxury', status: 'selling', pods: 'Pod 18',
     builder: 'Not resolved: DiVosta per its own site; GL Homes per avenirpbg.com', builderConfidence: 'none',
-    builderNote: 'DiVosta’s site lists Orchid Isles as gated, from $1,874,990. avenirpbg.com lists a GL Homes Orchid Isles “coming soon”, from $2.5 million. The City’s 2025 amendment names Kenco Communities at Avenir II, LLC as applicant. Confirm which builders are selling before relying on any one of them.',
     product: 'Estate single-family homes, about 101 to 104 homes',
     size: '4,400 to 7,000+ sq ft (avenirpbg.com, GL Homes listing)', gated: 'Gated (DiVosta site)', age: 'No age restriction found',
     amenities: 'Uses Avenir’s community-wide clubhouse (DiVosta site)',
