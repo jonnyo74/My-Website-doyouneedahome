@@ -48,9 +48,9 @@ export function boundsOf(geoms: Geometry[]): Bounds {
   return [[s, w], [n, e]]
 }
 
-/** The frame the hub map opens on: every neighborhood outline plus the Town Center. */
+/** The frame the hub map opens on: the platted neighborhoods. The conservation land stays reachable by zooming out. */
 export function hubBounds(): Bounds {
-  return boundsOf([...MAP_HOODS.map((h) => h.outline), BOUNDARY])
+  return boundsOf(MAP_HOODS.map((h) => h.outline))
 }
 
 export const MAP_HEADING = 'Map of Avenir neighborhoods'
