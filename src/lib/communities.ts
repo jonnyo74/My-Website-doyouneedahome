@@ -1,3 +1,4 @@
+import { HOODS } from './avenirHoods/index.ts'
 import { getYlopoCitySearch, ylopoLocationParams } from './ylopoAliases'
 
 // Singer Island's house search (see YLOPO_CITY_SEARCHES) as a search-site link.
@@ -5550,7 +5551,25 @@ export const neighborhoods: CommunityItem[] = [
   },
 ]
 
-export const communities = [...cities, ...neighborhoods]
+// Avenir neighborhood pages (Phase 2). Rendered by components/AvenirHoodLanding; the
+// copy lives in lib/avenirHoods. These entries exist so routing, the sitemap and
+// metadata see the pages; none of the generic fields below is rendered for them.
+export const avenirHoods: CommunityItem[] = HOODS.map((h) => ({
+  slug: h.slug,
+  name: `${h.name} at Avenir`,
+  type: 'Neighborhood',
+  region: 'Palm Beach Gardens',
+  description: h.lede,
+  overview: h.about[0],
+  quickFacts: h.quickFacts.slice(0, 4).map(({ label, value }) => ({ label, value })),
+  metaTitle: h.metaTitle,
+  metaDescription: h.metaDescription,
+  dateModified: h.reviewedIso,
+  lat: 26.8194,
+  lng: -80.2288,
+}))
+
+export const communities = [...cities, ...neighborhoods, ...avenirHoods]
 
 export function getCommunityBySlug(slug: string) {
   return communities.find((c) => c.slug === slug)

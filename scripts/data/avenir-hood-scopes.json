@@ -1,0 +1,281 @@
+{
+ "apex": {
+  "locations": [
+   {
+    "community": "Apex",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Apex At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Apex At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Apex",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Pod/Apex at Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-10",
+  "rows": 50,
+  "missed": [
+   "B26030750",
+   "B26040416",
+   "B26078518",
+   "B26085127",
+   "B26094225",
+   "B26094426",
+   "R10995638",
+   "R11015808",
+   "R11034313",
+   "R11057089",
+   "R11070919",
+   "R11086101",
+   "R11115691",
+   "R11134536",
+   "R11135639",
+   "R11154543",
+   "R11157833"
+  ]
+ },
+ "coral-isles": {
+  "locations": [
+   {
+    "subdivision": "Coral Isles At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Coral Isles",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Site Plan 1 Pod 4",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir - Coral Isles",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avenir - Coral Isles",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avenir ~ Coral Isles",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Coral Isles - Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-10",
+  "rows": 14,
+  "missed": [
+   "B26023877",
+   "B26037597",
+   "B26050980",
+   "B26064252",
+   "B26070433",
+   "B26101481",
+   "R10885638",
+   "R10969144",
+   "R10969776",
+   "R10999622",
+   "R11001971",
+   "R11022782",
+   "R11026222",
+   "R11049183",
+   "R11051390",
+   "R11070761",
+   "R11086705",
+   "R11098210"
+  ]
+ },
+ "avondale": {
+  "locations": [
+   {
+    "subdivision": "Avondale At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avondale",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avondale",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avondale At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avenir At Avondale",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avenir - Avondale",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Site Plan 3 Pod 6",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Site Plan 3 Pod 8",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-10",
+  "rows": 101,
+  "missed": [
+   "R10941724"
+  ]
+ },
+ "regency": {
+  "locations": [
+   {
+    "subdivision": "Regency At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Regency At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Site Plan 2 Pod",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Site Plan 2 Pod 5",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir - Regency",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avenir - Regency",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-10",
+  "rows": 106,
+  "missed": [
+   "R11024325",
+   "R11047895",
+   "R11067154",
+   "R11159185"
+  ]
+ },
+ "esprit": {
+  "locations": [
+   {
+    "subdivision": "Esprit At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Esprit At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Pod 16",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-10",
+  "rows": 8,
+  "missed": []
+ },
+ "lambiance": {
+  "locations": [
+   {
+    "subdivision": "Lambiance At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Lambiance At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-10",
+  "rows": 17,
+  "missed": [
+   "R11022219",
+   "R11022556",
+   "R11152245"
+  ]
+ },
+ "solana-bay": {
+  "locations": [
+   {
+    "subdivision": "Solana Bay At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Solana Bay",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Solana Bay At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Solana Bay",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir Pod 9",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-10",
+  "rows": 24,
+  "missed": [
+   "R11169362"
+  ]
+ }
+}

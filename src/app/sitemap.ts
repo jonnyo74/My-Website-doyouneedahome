@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { cities, neighborhoods } from '@/lib/communities'
+import { cities, neighborhoods, avenirHoods } from '@/lib/communities'
 import { articles } from '@/lib/articles'
 import { listings } from '@/lib/listings'
 import { agents } from '@/lib/agents'
@@ -58,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
-  const neighborhoodPages: MetadataRoute.Sitemap = neighborhoods.map((n) => ({
+  const neighborhoodPages: MetadataRoute.Sitemap = [...neighborhoods, ...avenirHoods].map((n) => ({
     url: `${BASE}/communities/${n.slug}`,
     ...(n.dateModified && { lastModified: n.dateModified }),
     changeFrequency: 'weekly',

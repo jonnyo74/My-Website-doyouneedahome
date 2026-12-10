@@ -87,6 +87,9 @@ type Hood = (typeof data.neighborhoods)[keyof typeof data.neighborhoods]
 const county = (key: string): Hood | undefined => (data.neighborhoods as Record<string, Hood>)[key]
 
 export const CDD_FY = 'FY 2026/2027'
+/** Avenir CDD FY 2026/27 budget: operations and maintenance per unit, and the Avenir Clubhouse lines charged only on Phase 1 and 2 parcels. */
+export const CDD_OM = 1422.69
+export const CDD_CLUBHOUSE = { om: 1431.2, debt: 742 }
 
 export const NEIGHBORHOODS: Neighborhood[] = [
   {
@@ -113,7 +116,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     hoa: { text: '$284 a month (closed sale)', as: 'October 2025, broker-reported' },
     cdd: [{ label: '50 ft lots', total: 3311.69 }, { label: '62 ft lots', total: 3405.69 }],
     note: 'The largest platted neighborhood here after Esprit and Regency, and the one with the widest MLS spread: resale and builder homes asking from about $1.7 million to $3.5 million on the check date.',
-    page: null, plannedSlug: 'apex-avenir', phase: 2,
+    page: '/communities/apex-avenir', plannedSlug: 'apex-avenir', phase: 2,
   },
   {
     key: 'coral-isles', name: 'Coral Isles', category: 'luxury', status: 'selling', pods: 'Pod 4',
@@ -125,19 +128,19 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     hoa: null,
     cdd: [{ label: 'Parcel A-4', total: 5767.43 }],
     note: 'One of the earliest estate neighborhoods. Closings in the MLS run from about $1.6 million to $3.7 million, so price depends heavily on lot and lake position.',
-    page: null, plannedSlug: 'coral-isles-avenir', phase: 2,
+    page: '/communities/coral-isles-avenir', plannedSlug: 'coral-isles-avenir', phase: 2,
   },
   {
-    key: 'orchid-isles', name: 'Orchid Isles', category: 'luxury', status: 'selling', pods: 'Pod 18',
-    builder: 'Not resolved: DiVosta per its own site; GL Homes per avenirpbg.com', builderConfidence: 'none',
+    key: 'orchid-isles', name: 'Orchid Isles', category: 'luxury', status: 'approved', pods: 'Pod 18',
+    builder: 'Likely two: GL Homes (42 homes) and DiVosta; lot split not confirmed', builderConfidence: 'builder',
     product: 'Estate single-family homes, about 101 to 104 homes',
     size: '4,400 to 7,000+ sq ft (avenirpbg.com, GL Homes listing)', gated: 'Gated (DiVosta site)', age: 'No age restriction found',
     amenities: 'Uses Avenir’s community-wide clubhouse (DiVosta site)',
     price: { text: 'From $1,874,990 (DiVosta) and from $2.5 million (GL Homes listing)', as: 'December 10, 2026', source: 'DiVosta and avenirpbg.com' },
     hoa: null,
     cdd: [{ label: 'Parcel A-18 (printed “Orcihid Isles” in the budget)', total: 5669.15 }],
-    note: 'Our list called for particular care here. The sources disagree on the builder, so this entry states the conflict instead of choosing a side.',
-    page: null, plannedSlug: 'orchid-isles-avenir', phase: 2,
+    note: 'Both GL Homes and DiVosta have announced homes here, and their lot counts add up to the 104 platted lots. Which lots belong to which builder is not published. No home has been sold.',
+    page: '/communities/orchid-isles-avenir', plannedSlug: 'orchid-isles-avenir', phase: 2,
   },
   {
     key: 'lambiance', name: 'L’Ambiance', category: 'traditional', status: 'selling', pods: 'Pod 20',
@@ -149,7 +152,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     hoa: { text: '$409 a month (closed sale)', as: 'July 2026, broker-reported' },
     cdd: [{ label: '55 ft lots', total: 3357.69 }, { label: '65 ft lots', total: 3452.69 }],
     note: 'Among the lowest CDD totals in Avenir, because it carries no clubhouse assessment. The MLS spelling varies (Lambiance, L’Ambiance, LAmbiance), which is why searches miss homes.',
-    page: null, plannedSlug: 'lambiance-avenir', phase: 2,
+    page: '/communities/lambiance-avenir', plannedSlug: 'lambiance-avenir', phase: 2,
   },
   {
     key: 'solana-bay', name: 'Solana Bay', category: 'traditional', status: 'selling', pods: 'Pod 9',
@@ -161,7 +164,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     hoa: { text: '$258 a month', as: '2026, listing-reported' },
     cdd: [{ label: 'Parcel A-9', total: 5293.20 }],
     note: 'Mostly completed homes now trade as resales in the roughly $1.1 million to $2.1 million range.',
-    page: null, plannedSlug: 'solana-bay-avenir', phase: 2,
+    page: '/communities/solana-bay-avenir', plannedSlug: 'solana-bay-avenir', phase: 2,
   },
   {
     key: 'avondale', name: 'Avondale', category: 'traditional', status: 'selling', pods: 'Pods 6, 7, 8',
@@ -173,7 +176,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     hoa: { text: '$335 a month', as: '2026, listing-reported' },
     cdd: [{ label: 'Parcel A-6', total: 5917.89 }, { label: 'Parcels A-7 and A-8', total: 6149.89 }],
     note: 'The most closings of any non-age-restricted neighborhood in the MLS feed, which makes it the best comparison set for resale pricing against new inventory.',
-    page: null, plannedSlug: 'avondale-avenir', phase: 3,
+    page: '/communities/avondale-avenir', plannedSlug: 'avondale-avenir', phase: 2,
   },
   {
     key: 'la-terre', name: 'La Terre', category: 'traditional', status: 'established', pods: 'Pod 2 (county)',
@@ -214,7 +217,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     hoa: { text: '$424 a month', as: 'October 2026, listing-reported' },
     cdd: [{ label: '50 ft lots', total: 3310.99 }, { label: '60 ft lots', total: 3405.40 }],
     note: 'Lowest CDD total in Avenir, because Regency pays no clubhouse assessment: it has its own amenity center. The deepest resale market of any neighborhood.',
-    page: null, plannedSlug: 'regency-avenir', phase: 3,
+    page: '/communities/regency-avenir', plannedSlug: 'regency-avenir', phase: 2,
   },
   {
     key: 'esprit', name: 'Esprit', category: 'active-adult', status: 'selling', pods: 'Pod 16',
@@ -226,7 +229,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     hoa: { text: '$515 a month (two 2026 listings)', as: '2026, listing-reported' },
     cdd: [{ label: '50 ft lots', total: 4879.69 }, { label: '60 ft lots', total: 5571.69 }, { label: '75 ft lots', total: 6608.69 }],
     note: 'The County record shows only a handful of lots improved because most homes are still under construction or new. Ask about the clubhouse timeline and what dues become once it opens.',
-    page: null, plannedSlug: 'esprit-avenir', phase: 3,
+    page: '/communities/esprit-avenir', plannedSlug: 'esprit-avenir', phase: 2,
   },
   {
     key: 'longview', name: 'Longview', category: 'traditional', status: 'approved', pods: 'Pod 10',
@@ -269,7 +272,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     builder: null, builderConfidence: 'none',
     product: '144 lots approved on June 4, 2026; 50 to 60 ft lots per council discussion', size: null, gated: 'Not verified', age: 'Not verified',
     amenities: 'Not verified', price: null, hoa: null,
-    cdd: [{ label: 'Parcel A-17 (no name printed in the budget)', total: 8795.69 }],
+    cdd: [{ label: 'Parcel A-17 (144 units, matches Pod 17; name not printed in the budget)', total: 8795.69 }],
     note: 'Approved only. No plat, builder or price. Do not treat any marketing price as a price you can buy at.',
     page: null, plannedSlug: 'lumiere-avenir', phase: 5,
   },
@@ -278,7 +281,7 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     builder: null, builderConfidence: 'none',
     product: '149 lots approved on June 4, 2026', size: null, gated: 'Not verified', age: 'Not verified',
     amenities: 'Not verified', price: null, hoa: null,
-    cdd: [{ label: 'Parcel A-19 (no name printed in the budget)', total: 8795.69 }],
+    cdd: [{ label: 'Parcel A-19 (149 units, matches Pod 19; name not printed in the budget)', total: 8795.69 }],
     note: 'Approved only. No plat, builder or price.',
     page: null, plannedSlug: 'le-rivage-avenir', phase: 5,
   },

@@ -5,7 +5,7 @@
 // URL construction, and copy rules. No network.
 
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { AVENIR_LOCATIONS, PRICE_BANDS, avenirSearchUrl } from './avenirScope.ts'
 
@@ -26,12 +26,19 @@ describe('registry', () => {
     assert.equal(new Set(keys).size, 18)
     assert.equal(pages.length, 18)
   })
-  it('links only Panther National, and that slug exists in communities.ts', () => {
+  it('links Panther National and the eight Phase 2 pages, and every linked slug is a real route', () => {
     const live = pages.filter((p) => p.page !== 'null')
-    assert.deepEqual(live.map((p) => p.page), ["'/communities/panther-national'"])
+    assert.equal(live.length, 9)
+    assert.ok(live.some((p) => p.page === "'/communities/panther-national'"))
     assert.match(communities, /slug: 'panther-national'/)
+    const hoodDir = new URL('./avenirHoods/', import.meta.url)
+    const hoodSrc = readdirSync(hoodDir).filter((f) => f.endsWith('.ts')).map((f) => readFileSync(new URL(f, hoodDir), 'utf8')).join('\n')
+    for (const p of live.filter((x) => !x.page.includes('panther'))) {
+      assert.match(hoodSrc, new RegExp(`slug: '${p.planned}'`), p.planned)
+      assert.equal(p.page, `'/communities/${p.planned}'`)
+    }
   })
-  it('never makes a planned satellite slug a live route', () => {
+  it('does not make a planned slug live for neighborhoods that still have no page', () => {
     for (const p of pages.filter((x) => x.page === 'null')) {
       assert.doesNotMatch(communities, new RegExp(`slug: '${p.planned}'`), p.planned)
     }

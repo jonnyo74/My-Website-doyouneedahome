@@ -54,6 +54,39 @@ def stats(v):
     v = sorted(v)
     return {'n': len(v), 'median': round(statistics.median(v)), 'min': round(v[0]), 'max': round(v[-1])} if v else None
 
+def rng(v):
+    v = [x for x in v if x]
+    return [min(v), max(v)] if v else None
+
+def med(v):
+    v = [x for x in v if x is not None]
+    return round(statistics.median(v)) if v else None
+
+def detail(a, s):
+    """Descriptive MLS fields for a neighborhood's active and closed rows.
+    isNewConstruction is the MLS's own flag as entered by the listing agent; it
+    is not a builder-inventory list and is never used to filter a search."""
+    rows = a + s
+    offices = {}
+    for x in rows:
+        o = x.get('listingOfficeName')
+        if o: offices[o] = offices.get(o, 0) + 1
+    return {
+        'activeNew': sum(1 for x in a if x.get('isNewConstruction')),
+        'activeResale': sum(1 for x in a if not x.get('isNewConstruction')),
+        'soldNew': sum(1 for x in s if x.get('isNewConstruction')),
+        'soldResale': sum(1 for x in s if not x.get('isNewConstruction')),
+        'sqft': rng([x.get('livingAreaSqFt') for x in rows]),
+        'beds': rng([x.get('bedrooms') for x in rows]),
+        'lotSqft': rng([round(float(x['lotSizeSqft'])) for x in rows if x.get('lotSizeSqft')]),
+        'floors': sorted({x['numFloors'] for x in rows if x.get('numFloors')}),
+        'yearBuilt': rng([x.get('yearBuilt') for x in rows]),
+        'activePpsf': med([float(x['price']) / x['livingAreaSqFt'] for x in a if x.get('livingAreaSqFt')]),
+        'soldDomMedian': med([x.get('daysOnMarket') for x in s]),
+        'activeDomMedian': med([x.get('daysOnMarket') for x in a]),
+        'topOffices': sorted(offices.items(), key=lambda t: -t[1])[:3],
+    }
+
 today = date.today()
 since = today - timedelta(days=365)
 active = [x for x in pull({}) if x['listingStatus']['displayStatus'] == 'Active']
@@ -79,6 +112,7 @@ for key, name in NAMES.items():
         'soldPpsf': {'n': len(ppsf), 'median': round(statistics.median(ppsf))} if len(ppsf) >= 5 else None,
         'smallSample': len(s) < 8,
         'newBuildActive': sum(1 for x in a if x.get('isNewConstruction')),
+        'detail': detail(a, s),
     }
 allp = [float(x['soldPrice']) for x in sold if hood(x)]
 alla = [float(x['price']) for x in active if hood(x)]

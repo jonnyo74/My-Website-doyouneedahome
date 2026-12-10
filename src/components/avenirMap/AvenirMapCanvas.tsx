@@ -3,7 +3,7 @@
 import L from 'leaflet'
 import { useEffect, useRef } from 'react'
 import {
-  BOUNDARY, LAND, MAP_ENTRANCES, MAP_FACILITIES, MAP_HOODS, MAP_ROADS, WATER, hubBounds, type LngLat, type MapHood,
+  BOUNDARY, LAND, MAP_ENTRANCES, MAP_FACILITIES, MAP_HOODS, MAP_ROADS, WATER, hoodBounds, hubBounds, type LngLat, type MapHood,
 } from '@/lib/avenirMap'
 import { STATUS_LABELS } from '@/lib/avenirNeighborhoods'
 
@@ -30,7 +30,8 @@ const SHIFT = 'transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--
 const icon = (html: string) => L.divIcon({ html, className: '', iconSize: undefined, iconAnchor: [0, 0] })
 const feature = (geometry: unknown) => ({ type: 'Feature', properties: {}, geometry }) as never
 
-function hoodLabel(h: MapHood, narrow: boolean): string {
+function hoodLabel(h: MapHood, narrow: boolean, focused = false): string {
+  if (focused) return `<span style="font:700 ${narrow ? 12 : 14}px/1.2 ${FONT};display:inline-block;white-space:nowrap;${SHIFT};padding:4px 12px;border-radius:9999px;box-shadow:0 2px 6px rgba(0,0,0,.35);background:${INK};color:#fff;border:2px solid ${GOLD}">${esc(h.name)}</span>`
   const live = !!h.info.page
   const base = `font:600 ${narrow ? 10 : 11}px/1.2 ${FONT};display:inline-block;white-space:nowrap;${SHIFT};padding:${narrow ? '2px 6px' : '3px 9px'};border-radius:9999px;box-shadow:0 1px 4px rgba(0,0,0,.3);background:#fff;color:${INK};`
   if (live) return `<a href="${esc(h.info.page!)}" style="${base}border:2.5px solid ${GOLD};text-decoration:none" aria-label="${esc(h.name)} page">&#9733; ${esc(h.name)}</a>`
@@ -57,7 +58,7 @@ const SHORT: Record<string, string> = {
   'city-golf': 'City golf course',
 }
 
-export default function AvenirMapCanvas({ description }: { description: string }) {
+export default function AvenirMapCanvas({ description, focus }: { description: string; focus?: string }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -71,8 +72,8 @@ export default function AvenirMapCanvas({ description }: { description: string }
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Parcels, roads and water: Palm Beach County GIS',
     }).addTo(map)
 
-    const b = hubBounds()
-    const fit = () => map.fitBounds(b, { padding: [14, 14], maxZoom: 15, animate: false })
+    const b = (focus && hoodBounds(focus)) || hubBounds()
+    const fit = () => map.fitBounds(b, { padding: [14, 14], maxZoom: focus ? 16.5 : 15, animate: false })
     fit()
     const frame = map.getBounds().pad(0.02)
 
@@ -94,7 +95,8 @@ export default function AvenirMapCanvas({ description }: { description: string }
     // Neighborhood outlines.
     for (const h of MAP_HOODS) {
       const st = h.info.status
-      const style: L.PathOptions =
+      const dim = focus && h.key !== focus
+      const style: L.PathOptions = focus && h.key === focus ? { color: INK, weight: 3.5, fillColor: GOLD, fillOpacity: 0.55 } : dim ? { color: SAND, weight: 1.5, fillColor: '#e7d9b5', fillOpacity: 0.16 } :
         st === 'approved' ? { color: SAND, weight: 2, dashArray: '5 4', fillColor: '#e7d9b5', fillOpacity: 0.3 }
         : st === 'established' ? { color: GOLD, weight: 2, fillColor: GOLD, fillOpacity: 0.22 }
         : { color: GOLD, weight: 2.5, fillColor: GOLD, fillOpacity: 0.42 }
@@ -124,8 +126,8 @@ export default function AvenirMapCanvas({ description }: { description: string }
     for (const h of MAP_HOODS) {
       const anchor = L.latLng(ll(h.position))
       const leader = L.polyline([], { color: INK, weight: 1, interactive: false }).addTo(map)
-      const m = L.marker(anchor, { icon: icon(hoodLabel(h, narrow)), keyboard: false, riseOnHover: true, zIndexOffset: h.info.page ? 1000 : 500 }).addTo(map)
-      items.push({ m, priority: h.info.page ? 0 : 1, anchor, leader })
+      const m = L.marker(anchor, { icon: icon(hoodLabel(h, narrow, h.key === focus)), keyboard: false, riseOnHover: true, zIndexOffset: h.key === focus ? 2000 : h.info.page ? 1000 : 500 }).addTo(map)
+      items.push({ m, priority: h.key === focus ? -1 : h.info.page ? 0 : 1, anchor, leader })
     }
 
     for (const f of MAP_FACILITIES) {
@@ -214,7 +216,7 @@ export default function AvenirMapCanvas({ description }: { description: string }
     })
     ro.observe(el)
     return () => { clearTimeout(timer); ro.disconnect(); map.remove() }
-  }, [description])
+  }, [description, focus])
 
   return <div ref={ref} className="h-full w-full" />
 }
