@@ -6,6 +6,7 @@ import AvenirMapSection from '@/components/avenirMap/AvenirMapSection'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
+import { TOWN_CENTER_SUMMARY } from '@/lib/avenirAmenities'
 import { AVENIR_SOLD } from '@/lib/avenirSold'
 import { CDD as CDD_DATA, usd2 } from '@/lib/avenirCosts'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
@@ -103,14 +104,14 @@ const range = (rows: { total: number }[] | null) => {
 }
 
 const DEV_CLS: Record<DevStatus, string> = {
-  Completed: 'bg-emerald-50 text-emerald-800 ring-emerald-600/30',
+  Open: 'bg-emerald-50 text-emerald-800 ring-emerald-600/30',
   'Under construction': 'bg-sky-50 text-sky-800 ring-sky-600/30',
   Approved: 'bg-amber-50 text-amber-900 ring-amber-600/30',
   Proposed: 'bg-slate-100 text-slate-700 ring-slate-500/30',
   Unverified: 'bg-rose-50 text-rose-800 ring-rose-600/30',
 }
 const AMEN_CLS: Record<string, string> = {
-  Open: DEV_CLS.Completed,
+  Open: DEV_CLS.Open,
   'Under construction': DEV_CLS['Under construction'],
   Confirm: DEV_CLS.Approved,
 }
@@ -315,7 +316,7 @@ export default function AvenirLanding() {
                       <li key={n.key} className={`${card} flex flex-col`}>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h4 className="font-serif text-xl font-semibold text-slate-900"><HoodName n={n} /></h4>
-                          <Pill cls={n.status === 'approved' ? DEV_CLS.Approved : n.status === 'selling' ? DEV_CLS['Under construction'] : DEV_CLS.Completed}>{STATUS_LABELS[n.status]}</Pill>
+                          <Pill cls={n.status === 'approved' ? DEV_CLS.Approved : n.status === 'selling' ? DEV_CLS['Under construction'] : DEV_CLS.Open}>{STATUS_LABELS[n.status]}</Pill>
                         </div>
                         <p className="mt-1 text-xs text-slate-600">{n.pods}{c ? ` · ${c.lots} platted lots, ${c.improved} with a home on the county roll` : ' · not platted'}</p>
                         <p className="mt-3 text-sm leading-6 text-slate-700">{n.note}</p>
@@ -462,7 +463,7 @@ export default function AvenirLanding() {
       <section id="amenities" className={`scroll-mt-24 ${section}`} aria-labelledby="av-amenities">
         <div className={wrap}>
           <p className={eyebrow}>Amenities</p>
-          <h2 id="av-amenities" className={h2}>What is shared and what belongs to one neighborhood</h2>
+          <h2 id="av-amenities" className={h2}>Two open master clubhouses, and what each neighborhood can use</h2>
           <div className="mt-8 space-y-10">
             {AMENITY_GROUPS.map((g) => (
               <div key={g.heading}>
@@ -488,9 +489,9 @@ export default function AvenirLanding() {
       {/* Town Center */}
       <section id="town-center" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="av-town">
         <div className={wrap}>
-          <p className={eyebrow}>Town Center and future development</p>
-          <h2 id="av-town" className={h2}>What is open, what is being built and what is only approved</h2>
-          <p className={lead}>Each line carries a status and the date of the source. Entitled or approved is not built, and no date below is a promise.</p>
+          <p className={eyebrow}>Avenir Town Center</p>
+          <h2 id="av-town" className={h2}>Open now, and what is still being added</h2>
+          <p className={lead}>{TOWN_CENTER_SUMMARY} Each line carries a status and a date. Entitled or approved is not built, and no future date below is a promise.</p>
           <ScrollTable label="Avenir Town Center and development timeline" className="mt-8">
             <table className="w-full min-w-[48rem] divide-y divide-slate-200 text-left">
               <caption className="sr-only">Avenir Town Center and future development by status and date</caption>

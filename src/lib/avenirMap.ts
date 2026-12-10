@@ -68,5 +68,5 @@ export const MAP_HEADING = 'Map of Avenir neighborhoods'
 export function mapDescription(focus?: string): string {
   const linked = MAP_HOODS.filter((h) => h.info.page).map((h) => h.name)
   const where = focus ? `${MAP_HOODS.find((h) => h.key === focus)?.name ?? 'The neighborhood'} is highlighted. ` : ''
-  return `Map of Avenir in Palm Beach Gardens, Florida, north of Northlake Boulevard. ${where}It outlines ${MAP_HOODS.length} neighborhoods from their recorded county plats, the Avenir Clubhouse and the west-side clubhouse parcel, the Town Center and Health Park commercial parcels, a charter school parcel, the City-owned golf course parcel, City-owned and park-use tracts, lakes, and main roads. Neighborhoods with their own page: ${linked.join(', ')}. The other outlines are not links.`
+  return `Map of Avenir in Palm Beach Gardens, Florida, north of Northlake Boulevard. ${where}It outlines ${MAP_HOODS.length} neighborhoods from their recorded county plats, the Blue Heron Clubhouse and the Great Egret Clubhouse parcel, the Town Center and Health Park commercial parcels, a charter school parcel, the City-owned golf course parcel, City-owned and park-use tracts, lakes, and main roads. Neighborhoods with their own page: ${linked.join(', ')}. The other outlines are not links.`
 }

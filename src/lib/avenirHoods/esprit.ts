@@ -1,4 +1,5 @@
 import type { HoodPage } from './types.ts'
+import { sharedAmenityItems } from '../avenirAmenities.ts'
 import { hoodScope } from './scopes.ts'
 
 // Esprit at Avenir (Pod 16). Sources read 2026-12-10.
@@ -84,7 +85,7 @@ export const ESPRIT: HoodPage = {
     items: [
       { name: 'Esprit clubhouse', text: 'Private and residents-only, 31,000 sq ft per Kolter, with a restaurant and bar, EGYM fitness, spa and recovery spaces, a cold plunge, a resort pool and pickleball. Construction began in March 2026. A broker source suggested completion in late 2027, which is not confirmed. One listing site says 25,000 sq ft.', scope: 'Neighborhood only', status: 'Under construction' },
       { name: 'Gated entry', text: 'Kolter calls it gated. The City amendment shows its own guardhouse. Hours are not stated.', scope: 'Neighborhood only', status: 'Confirm' },
-      { name: 'Great Egret Clubhouse', text: 'Kolter’s grand-opening release says residents have access to the nearby Great Egret Clubhouse. Access terms and fees are not published.', scope: 'Avenir community-wide', status: 'Confirm' },
+      ...sharedAmenityItems('esprit'),
       { name: 'Golf', text: 'Panther National and Sand Hill Crane are inside Avenir and need separate membership or play terms.', scope: 'Optional or paid' },
     ],
   },

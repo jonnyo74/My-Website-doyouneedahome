@@ -18,7 +18,7 @@ const KEY: [string, string][] = [
   ['rounded-full border-2 border-dashed border-[#8a6e33] bg-[#e7d9b5]/60', 'Neighborhood approved but with no sales found'],
   ['bg-[#3f7d4e]/50', 'Golf course parcel'],
   ['bg-[#9bbf8a]/50', 'City-owned or park-use land (county land-use code; not a conservation survey)'],
-  ['bg-[#a56bb5]/50', 'Commercial parcels (Town Center, Health Park, Parcel D)'],
+  ['bg-[#a56bb5]/50', 'Commercial parcels (open Town Center, Health Park, Parcel D)'],
   ['bg-[#3b82c4]/60', 'Lake or canal'],
 ]
 
@@ -42,7 +42,7 @@ export default function AvenirMapSection({ id = 'avenir-map', focus, headingLeve
             <li key={text} className="flex items-center gap-2"><Swatch cls={cls} />{text}</li>
           ))}
           <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-3.5 w-3.5 rounded-full border-2 border-navy-950 bg-white" />Road crossing with Northlake Boulevard</li>
-          <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-navy-950" />Named county parcel (clubhouse, school, commercial)</li>
+          <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-navy-950" />Named county parcel (Blue Heron and Great Egret clubhouses, school, commercial)</li>
         </ul>
         <p className="mt-2 text-xs text-slate-600 sm:hidden">On a small screen some names appear only when you zoom in. Tap any gold area for its name and status, or use the list below.</p>
       </figure>

@@ -1,4 +1,5 @@
 import type { HoodPage } from './types.ts'
+import { sharedAmenityItems } from '../avenirAmenities.ts'
 
 // Orchid Isles at Avenir (Pod 18). Pre-launch. The builder split is NOT confirmed:
 // this page states what each source says and what still needs a direct answer.
@@ -65,10 +66,10 @@ export const ORCHID_ISLES: HoodPage = {
   },
   amenities: {
     intro:
-      'We could not find an amenity that belongs to Orchid Isles. The GL Homes release says buyers will have access to the Great Egret Clubhouse, and DiVosta says residents use Avenir’s community-wide clubhouse. Terms and fees were not published.',
+      'We could not find an amenity that belongs to Orchid Isles. The GL Homes release says buyers will have access to the Great Egret Clubhouse, and DiVosta says residents use Avenir’s community-wide clubhouse. The Great Egret Clubhouse is open; terms and fees were not published.',
     items: [
       { name: 'Gated entry', text: 'DiVosta calls it an exclusive gated enclave. GL Homes does not say, and whether one gate serves both sections is unknown.', scope: 'Neighborhood only', status: 'Confirm' },
-      { name: 'Great Egret Clubhouse', text: 'Named in GL Homes’ release. The clubhouse is under construction in phases.', scope: 'Avenir community-wide', status: 'Under construction' },
+      ...sharedAmenityItems('orchid-isles'),
       { name: 'Avenir community amenities', text: 'DiVosta says residents use Avenir’s community-wide clubhouse. The District budget for this parcel does not show a clubhouse operations line, which is not consistent with that and needs explanation.', scope: 'Avenir community-wide', status: 'Confirm' },
       { name: 'Golf', text: 'Panther National and Sand Hill Crane are inside Avenir. Panther needs its own membership.', scope: 'Optional or paid' },
     ],
