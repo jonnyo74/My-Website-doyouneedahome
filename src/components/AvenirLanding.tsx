@@ -213,6 +213,7 @@ export default function AvenirLanding() {
             price range, fees and amenities. This guide maps them, compares what each costs to own, and shows what is
             for sale. Facts are dated and sourced; what we could not verify is listed, not guessed.
           </p>
+          <p className="mt-3 text-sm text-slate-600">Facts checked {REVIEWED.facts}. Listings and sales below are live from the MLS.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#listings" className={btnPrimary}>Search Avenir Homes</a>
             <InquiryLink type="private-consultation" className={btnOutline}>Request a New-Construction Consultation</InquiryLink>

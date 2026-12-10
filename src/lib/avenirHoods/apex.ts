@@ -11,7 +11,7 @@ export const APEX: HoodPage = {
   slug: 'apex-avenir',
   name: 'Apex',
   fullName: 'Apex at Avenir',
-  metaTitle: 'Apex at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
+  metaTitle: 'Apex at Avenir Homes for Sale | DO Homes Group',
   metaDescription:
     'Apex at Avenir in Palm Beach Gardens: GL Homes plans and prices, true yearly cost with CDD, live homes for sale, and how to buy new or resale.',
   lede:
@@ -161,7 +161,7 @@ export const APEX: HoodPage = {
     { q: 'Does Apex have a CDD?', a: 'Yes. The {{fy}} district budget puts the gross charge at {{cdd:apex:0}} on 50 ft lots and {{cdd:apex:1}} on 62 ft lots per year. It is on the tax bill and includes debt that pays down over time.' },
     { q: 'Does Apex have its own clubhouse?', a: 'No clubhouse that belongs to Apex alone. GL Homes names the Great Egret Clubhouse, which opened in August 2026, for Apex residents. Ask the association for membership terms and fees in writing.' },
     { q: 'Should I bring my own agent to the sales center?', a: 'Yes, and before the first visit. GL Homes’ broker page says the client and agent register together on the initial visit. Register with DO Homes Group first, so your representation is on file from the start.' },
-    { q: 'How many Apex homes are for sale right now?', a: 'It changes daily, so this page does not print a number. The live feed on the page shows the homes for sale that the MLS names for Apex, and the recently sold list shows the latest closings. Ask us for builder inventory that is not yet in the MLS.' },
+    { q: 'How many Apex homes are for sale?', a: 'It changes daily, so this page does not print a number. The live feed on the page shows the homes for sale that the MLS names for Apex, and the recently sold list shows the latest closings. Ask us for builder inventory that is not yet in the MLS.' },
   ],
   sources: [
     { label: 'GL Homes: Apex at Avenir', url: `${GL}/`, used: 'Builder, collections, sizes, all-ages statement, gatehouse, amenities list' },

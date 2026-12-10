@@ -11,7 +11,7 @@ export const CORAL_ISLES: HoodPage = {
   slug: 'coral-isles-avenir',
   name: 'Coral Isles',
   fullName: 'Coral Isles at Avenir',
-  metaTitle: 'Coral Isles at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
+  metaTitle: 'Coral Isles at Avenir Homes for Sale | DO Homes Group',
   metaDescription:
     'Coral Isles at Avenir: Kenco estate homes on quarter-acre lots in Palm Beach Gardens. Plans, true yearly costs with CDD, live listings, and new or resale.',
   lede:

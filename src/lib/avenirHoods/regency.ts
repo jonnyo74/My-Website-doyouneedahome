@@ -11,7 +11,7 @@ export const REGENCY: HoodPage = {
   slug: 'regency-avenir',
   name: 'Regency at Avenir',
   fullName: 'Regency at Avenir',
-  metaTitle: 'Regency at Avenir Homes for Sale, Palm Beach Gardens 55+ | DO Homes Group',
+  metaTitle: 'Regency at Avenir 55+ Homes for Sale | DO Homes Group',
   metaDescription:
     'Regency at Avenir by Toll Brothers: gated 55+ homes in Palm Beach Gardens. Plans, prices, The Pearl clubhouse, HOA and CDD costs, resale and new homes.',
   lede:

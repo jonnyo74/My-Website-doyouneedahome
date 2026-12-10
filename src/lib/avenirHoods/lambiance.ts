@@ -15,7 +15,7 @@ export const LAMBIANCE: HoodPage = {
   slug: 'lambiance-avenir',
   name: 'L’Ambiance',
   fullName: 'L’Ambiance at Avenir',
-  metaTitle: 'L’Ambiance at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
+  metaTitle: 'L’Ambiance at Avenir Homes for Sale | DO Homes Group',
   metaDescription:
     'L’Ambiance at Avenir by Kolter Homes: 144 gated homes in Palm Beach Gardens. Plans, prices, HOA and CDD costs, live listings, and buying new or resale.',
   lede:
@@ -35,7 +35,7 @@ export const LAMBIANCE: HoodPage = {
     { label: 'New and resale', value: 'Both. Kolter is selling and the MLS shows resale homes', confidence: 'Verified' },
   ],
   about: [
-    'L’Ambiance is Kolter’s smaller Avenir neighborhood. It has 144 homes, and about half carried a home on the county roll this year. Kolter’s plans run from 1,911 to 2,776 living square feet, and most can be extended with a flex room, a bonus room or an extra bedroom. Prices start in the low-to-mid $800,000s for the smallest plans.',
+    'L’Ambiance is Kolter’s smaller Avenir neighborhood. It has 144 homes, and about half carried a home on the county roll in 2026. Kolter’s plans run from 1,911 to 2,776 living square feet, and most can be extended with a flex room, a bonus room or an extra bedroom. Prices start in the low-to-mid $800,000s for the smallest plans.',
     'A neighborhood this size makes a small market. Few homes are listed at a time, so a buyer who sees one they like should compare it with the builder’s offer on the same plan the same day. The MLS shows new and resale homes together, and prices overlap.',
     'Two numbers deserve care. The first is the HOA, where we found a July 2026 sale at {{hoa:lambiance}} a month and a marketing page at {{hoalo:lambiance}} plus a clubhouse fee of {{hoacf:lambiance}}. The marketing page is undated and the sale is dated, so we lean to {{hoa:lambiance}} and say it is unconfirmed. The second is the yearly District charge, which at about {{cdda:lambiance}} is among the lowest in Avenir because L’Ambiance is not on the Avenir Clubhouse list.',
     'There is no private clubhouse here. Kolter points L’Ambiance buyers to the Great Egret Clubhouse across the street, which is open with a full-service restaurant, a resort-style pool, courts and a spa. Ask for the access terms and fees in writing when you tour.',
