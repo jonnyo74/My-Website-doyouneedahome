@@ -15,7 +15,7 @@ export const ESPRIT: HoodPage = {
   slug: 'esprit-avenir',
   name: 'Esprit',
   fullName: 'Esprit at Avenir',
-  metaTitle: 'Esprit at Avenir Homes for Sale, Palm Beach Gardens 55+ | DO Homes Group',
+  metaTitle: 'Esprit at Avenir 55+ Homes for Sale | DO Homes Group',
   metaDescription:
     'Esprit at Avenir by Kolter Homes: a new gated 55+ community in Palm Beach Gardens. Plans, prices, clubhouse status, CDD and HOA costs, and a Regency comparison.',
   lede:
@@ -148,7 +148,7 @@ export const ESPRIT: HoodPage = {
   faqs: [
     { q: 'Is Esprit a 55-plus community?', a: 'Kolter describes it as a gated 55+ active-adult community and the City calls it age-restricted. The occupancy rule is in the recorded declaration, which we could not read.' },
     { q: 'How many homes are planned?', a: '491 per the City. The District budget counts 470. We use the City figure and flag the difference.' },
-    { q: 'When does the clubhouse open?', a: 'Construction began in March 2026. A broker source suggested late 2027. Kolter’s own timing is not on pages we could read.' },
+    { q: 'When does the clubhouse open?', a: 'Construction began in March 2026. A broker source suggested late 2027, reported as of December 2026. Kolter’s own timing is not on pages we could read.' },
     { q: 'How much do homes cost?', a: 'Kolter lists {{bldp:esprit}}. Other sites show different numbers.' },
     { q: 'What is the HOA?', a: 'Two 2026 listings show {{hoa:esprit}} a month. Kolter states none.' },
     { q: 'What is the CDD?', a: '{{cdd:esprit:0}} to {{cdd:esprit:2}} a year depending on lot width for {{fy}}. It is on the property tax bill.' },

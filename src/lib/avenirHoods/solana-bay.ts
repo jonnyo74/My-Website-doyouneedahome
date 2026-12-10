@@ -11,7 +11,7 @@ export const SOLANA_BAY: HoodPage = {
   slug: 'solana-bay-avenir',
   name: 'Solana Bay',
   fullName: 'Solana Bay at Avenir',
-  metaTitle: 'Solana Bay at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
+  metaTitle: 'Solana Bay at Avenir Homes for Sale | DO Homes Group',
   metaDescription:
     'Solana Bay at Avenir: Akel Homes in a gated Palm Beach Gardens neighborhood of 118 lots, many on the water. Plans, prices, HOA and CDD costs, live listings.',
   lede:

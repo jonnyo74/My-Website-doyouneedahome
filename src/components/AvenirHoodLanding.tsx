@@ -107,6 +107,12 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
   const clubhouse = page.costs.clubhouseCharged ? CDD_CLUBHOUSE.om + CDD_CLUBHOUSE.debt : 0
   const cdd = (reg.cdd ?? []).map((r) => ({ label: r.label, total: r.total, debt: Math.round((r.total - CDD_OM - clubhouse) * 100) / 100 }))
   const hoaYear = page.costs.hoaMonthly ? page.costs.hoaMonthly * 12 : null
+  const cddTotals = cdd.map((r) => r.total)
+  const sellerCarry = [
+    hoaYear ? `HOA of about ${money(page.costs.hoaMonthly!)} a month (${money(hoaYear)} a year, ${page.costs.hoaAsOf})` : null,
+    cddTotals.length ? `a District charge of about ${money(Math.min(...cddTotals))}${Math.max(...cddTotals) > Math.min(...cddTotals) ? ` to ${money(Math.max(...cddTotals))}` : ''} a year` : null,
+    page.costs.clubhouseCharged ? 'a clubhouse assessment inside that District charge' : null,
+  ].filter(Boolean)
   const taxPer100k = Math.round((100_000 * MILLAGE.mills) / 1000)
 
   return (
@@ -141,6 +147,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               {page.fullName} Homes for Sale in Palm Beach Gardens
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">{page.lede}</p>
+            <p className="mt-3 text-sm text-slate-600">Facts checked {page.reviewed}. Listings and sales below are live from the MLS.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <a href={scope ? '#listings' : '#new-construction'} className={btnPrimary}>{scope ? `Search ${page.name} Homes` : 'What to ask before you register'}</a>
               <InquiryLink type="private-consultation" className={btnOutline}>Request a Consultation</InquiryLink>
@@ -445,6 +452,9 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">Selling in {page.name}</p>
           <h2 id="ah-sell" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">What Is Your {page.name} Home Worth?</h2>
           <p className="mt-4 max-w-3xl leading-8 text-white/90">Recent closings are the comparison a buyer will use on your price. A valuation for your {page.name} home reads them against your plan, lot, finishes and timing, not against a neighborhood average.</p>
+          {page.listings.scope && sellerCarry.length > 0 && (
+            <p className="mt-4 max-w-3xl leading-8 text-white/90">Buyers in {page.name} also add up the yearly carry before they bid: {sellerCarry.join(', ')}. Expect those figures to sit next to your price, so we line them up with the builder’s before you list.</p>
+          )}
           <p className="mt-4 max-w-3xl leading-8 text-white/90">{page.seller.intro}</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {page.seller.points.map((b) => (

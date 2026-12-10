@@ -11,7 +11,7 @@ export const AVONDALE: HoodPage = {
   slug: 'avondale-avenir',
   name: 'Avondale',
   fullName: 'Avondale at Avenir',
-  metaTitle: 'Avondale at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
+  metaTitle: 'Avondale at Avenir Homes for Sale | DO Homes Group',
   metaDescription:
     'Avondale at Avenir: DiVosta homes in a gated Palm Beach Gardens neighborhood of 390 lots. Plans, prices, HOA and CDD costs, resale and new construction.',
   lede:

@@ -121,4 +121,10 @@ describe('search snippets', () => {
   it('neighborhood descriptions fit a snippet', () => {
     for (const h of HOODS) assert.ok(h.metaDescription.length <= 160, `${h.key} description ${h.metaDescription.length}`)
   })
+  it('neighborhood titles stay under 60 characters', () => {
+    for (const h of HOODS) assert.ok(h.metaTitle.length <= 60, `${h.key} title ${h.metaTitle.length}`)
+  })
+  it('no relative-time phrases in neighborhood copy', () => {
+    for (const h of HOODS) assert.ok(!/\b(this year|next year|last year|right now)\b/i.test(JSON.stringify(h.about) + JSON.stringify(h.faqs ?? [])), h.key)
+  })
 })
