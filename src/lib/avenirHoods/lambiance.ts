@@ -28,15 +28,15 @@ export const LAMBIANCE: HoodPage = {
     { label: 'Lots', value: 'District classes of 55 ft (75 lots) and 65 ft (69 lots)', confidence: 'Verified' },
     { label: 'Gated', value: 'Yes (Kolter)', confidence: 'Verified' },
     { label: 'Age restriction', value: 'None found', confidence: 'Open' },
-    { label: 'Monthly HOA', value: 'Conflicting: $409 on a July 2026 sale; $239 in undated marketing, plus a separate clubhouse fee of $95 to $105', confidence: 'Open' },
-    { label: 'Yearly CDD', value: '$3,357.69 (55 ft) or $3,452.69 (65 ft), FY 2026/27', confidence: 'Verified' },
+    { label: 'Monthly HOA', value: 'Conflicting: {{hoa:lambiance}} on a July 2026 sale; {{hoalo:lambiance}} in undated marketing, plus a separate clubhouse fee of {{hoacf:lambiance}}', confidence: 'Open' },
+    { label: 'Yearly CDD', value: '{{cdd:lambiance:0}} (55 ft) or {{cdd:lambiance:1}} (65 ft), {{fy}}', confidence: 'Verified' },
     { label: 'Neighborhood amenities', value: 'None of its own found. Residents use the Great Egret Clubhouse', confidence: 'Open' },
     { label: 'New and resale', value: 'Both. Kolter is selling and the MLS shows resale homes', confidence: 'Verified' },
   ],
   about: [
     'L’Ambiance is Kolter’s smaller Avenir neighborhood. It has 144 homes, and about half carried a home on the county roll this year. Kolter’s plans run from 1,911 to 2,776 living square feet, and most can be extended with a flex room, a bonus room or an extra bedroom. Prices start in the low-to-mid $800,000s for the smallest plans.',
     'A neighborhood this size makes a small market. Few homes are listed at a time, so a buyer who sees one they like should compare it with the builder’s offer on the same plan the same day. The MLS shows new and resale homes together, and prices overlap.',
-    'Two numbers deserve care. The first is the HOA, where we found a July 2026 sale at $409 a month and a marketing page at $239 plus a clubhouse fee of $95 to $105. The marketing page is undated and the sale is dated, so we lean to $409 and say it is unconfirmed. The second is the yearly District charge, which at about $3,400 is among the lowest in Avenir because L’Ambiance is not on the Avenir Clubhouse list.',
+    'Two numbers deserve care. The first is the HOA, where we found a July 2026 sale at {{hoa:lambiance}} a month and a marketing page at {{hoalo:lambiance}} plus a clubhouse fee of {{hoacf:lambiance}}. The marketing page is undated and the sale is dated, so we lean to {{hoa:lambiance}} and say it is unconfirmed. The second is the yearly District charge, which at about {{cdda:lambiance}} is among the lowest in Avenir because L’Ambiance is not on the Avenir Clubhouse list.',
     'There is no private clubhouse here. Kolter points L’Ambiance buyers to the Great Egret Clubhouse across the street. Its restaurant and resort pool were described by the developer as part of a later phase, so ask which parts are open when you tour.',
   ],
   versus: [
@@ -81,7 +81,7 @@ export const LAMBIANCE: HoodPage = {
     items: [
       { name: 'Gated entry', text: 'Kolter calls it gated. A marketing page mentions an Envera gate system.', scope: 'Neighborhood only', status: 'Confirm' },
       { name: 'Great Egret Clubhouse', text: 'Kolter names it for residents: full-service restaurant, bars, fitness center, playgrounds and sports courts. The developer describes the restaurant and resort pool as a later phase, so confirm what is open.', scope: 'Avenir community-wide', status: 'Under construction' },
-      { name: 'Clubhouse fee', text: 'A marketing page lists a monthly clubhouse fee of $95 to $105. Whether it is required is not confirmed.', scope: 'Optional or paid', status: 'Confirm' },
+      { name: 'Clubhouse fee', text: 'A marketing page lists a monthly clubhouse fee of {{hoacf:lambiance}}. Whether it is required is not confirmed.', scope: 'Optional or paid', status: 'Confirm' },
       { name: 'Golf', text: 'Panther National and Sand Hill Crane are inside Avenir and need separate membership or play terms.', scope: 'Optional or paid' },
     ],
   },
@@ -89,16 +89,13 @@ export const LAMBIANCE: HoodPage = {
     intro:
       'The yearly District charge is one of the lowest in Avenir. The HOA figures conflict, so we show the range and say which is better supported.',
     rows: [
-      { label: 'HOA dues', amount: '$409 a month ($4,908 a year) on the latest sale', period: 'per month', note: 'July 2026 sale. An undated marketing page shows $239 a month plus $95 to $105 for the clubhouse, which could explain the difference. Not an association statement.', confidence: 'Open' },
-      { label: 'Community Development District (CDD), gross', amount: '$3,357.69 (55 ft) or $3,452.69 (65 ft)', period: 'per year', note: 'FY 2026/27 final budget, parcel A-20. No Avenir Clubhouse charge. On the November tax bill.', confidence: 'Verified' },
+      { label: 'HOA dues', amount: '{{hoa:lambiance}} a month ({{hoayr:lambiance}} a year) on the latest sale', period: 'per month', note: 'July 2026 sale. An undated marketing page shows {{hoalo:lambiance}} a month plus {{hoacf:lambiance}} for the clubhouse, which could explain the difference. Not an association statement.', confidence: 'Open' },
+      { label: 'Community Development District (CDD), gross', amount: '{{cdd:lambiance:0}} (55 ft) or {{cdd:lambiance:1}} (65 ft)', period: 'per year', note: '{{fy}} final budget, parcel A-20. No Avenir Clubhouse charge. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Quote for the specific plan.', confidence: 'Open' },
       { label: 'Builder premiums', amount: 'Homesite and options', period: 'one time', note: 'Kolter says homesites may carry an additional cost not in the base price.', confidence: 'Reported' },
     ],
-    lotNote: 'The 65 ft lot pays $95 a year more than the 55 ft lot.',
-    hoaMonthly: 409,
-    hoaAsOf: 'July 2026, broker-reported',
-    clubhouseCharged: false,
+    lotNote: 'The 65 ft lot pays {{cdddiff:lambiance:0:1}} a year more than the 55 ft lot.',
     extra: [
       { heading: 'Which HOA number to believe', body: 'Ask the seller or builder for the current association statement and whether a clubhouse fee is billed separately. A resale listing may quote one of the figures and omit the other.' },
     ],
@@ -110,7 +107,7 @@ export const LAMBIANCE: HoodPage = {
       { heading: 'Register before the first visit', body: 'Kolter’s realtor policy text was not available to us. Call us first so we can get the terms and register you.' },
       { heading: 'Plan names and sizes', body: 'The plans repeat the Esprit sizes under different names. Compare sizes, garages and lots.' },
       { heading: 'Promotion', body: 'Kolter showed a savings event of up to $100,000 expiring December 31, 2026, with terms. It is a builder condition, not a promise of savings.' },
-      { heading: 'Move-in homes', body: 'Kolter’s page listed none on December 10, 2026. Other sites show spec homes, so we check with the builder.' },
+      { heading: 'Move-in homes', body: 'Kolter’s own page and other sites can disagree about which spec homes exist, so we check with the builder before you tour.' },
       { heading: 'Total price', body: 'Ask for a written total that includes the homesite and options.' },
     ],
   },
@@ -148,9 +145,9 @@ export const LAMBIANCE: HoodPage = {
   faqs: [
     { q: 'Who builds L’Ambiance?', a: 'Kolter Homes. It is Kolter’s fifth Palm Beach Gardens community, according to a marketing page.' },
     { q: 'How many homes are there?', a: '144 single-family homes.' },
-    { q: 'What does it cost?', a: 'Kolter lists Julia from $842,990 and Sydney from $1,132,990 and describes prices as from the $800s. Resale figures are in the market panel.' },
-    { q: 'What is the HOA?', a: 'The figures conflict: $409 a month on a July 2026 sale and $239 plus a clubhouse fee in undated marketing. Ask for the current statement.' },
-    { q: 'What is the CDD?', a: '$3,357.69 on 55 ft lots and $3,452.69 on 65 ft lots a year for FY 2026/27.' },
+    { q: 'What does it cost?', a: 'Kolter lists Julia from $842,990 and Sydney from $1,132,990 and describes prices as from the $800s. Resale results are in the recently sold list on this page.' },
+    { q: 'What is the HOA?', a: 'The figures conflict: {{hoa:lambiance}} a month on a July 2026 sale and {{hoalo:lambiance}} plus a clubhouse fee in undated marketing. Ask for the current statement.' },
+    { q: 'What is the CDD?', a: '{{cdd:lambiance:0}} on 55 ft lots and {{cdd:lambiance:1}} on 65 ft lots a year for {{fy}}.' },
     { q: 'Is it age restricted?', a: 'We found no age restriction. Esprit, by the same builder, is 55-plus.' },
     { q: 'Does it have its own clubhouse?', a: 'No. Kolter points residents to the Great Egret Clubhouse.' },
     { q: 'How do I compare with Esprit?', a: 'Plan sizes are the same. The differences are age, clubhouse and yearly cost. The Esprit page lays them out.' },
@@ -158,7 +155,7 @@ export const LAMBIANCE: HoodPage = {
   sources: [
     { label: 'Kolter Homes: L’Ambiance at Avenir', url: `${K}/`, used: 'Builder, plans, prices, gated, Great Egret reference, promotion' },
     { label: 'City of Palm Beach Gardens: Projects', url: 'https://www.pbgfl.gov/650/Projects-Under-Construction', used: 'Pod 20 approval and model amendment' },
-    { label: 'Avenir CDD FY 2026/27 budget', url: 'https://avenircdd.org/wp-content/uploads/2026/10/AVR-Final-Budget-2026-2027.pdf', used: 'Parcel A-20 lots and assessments' },
+    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Parcel A-20 lots and assessments' },
     { label: 'Tour Avenir: L’Ambiance (marketing)', url: 'https://touravenir.com/lambiance-at-avenir-community/', used: 'HOA and clubhouse fee, lake views, gate system. Marketing page; undated' },
   ],
   notVerified: [

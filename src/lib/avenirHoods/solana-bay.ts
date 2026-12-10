@@ -21,19 +21,19 @@ export const SOLANA_BAY: HoodPage = {
     { label: 'Homes', value: '118 single-family homes. About 84 carried a home on the county roll', confidence: 'Verified' },
     { label: 'Plans', value: 'Akel’s page shows three now: Laguna (2,449 A/C sq ft), Redondo (2,527) and Malibu (2,680). Earlier releases mention up to twelve', confidence: 'Reported' },
     { label: 'Sold out', value: 'Redondo and Malibu show “Sold Out” on the builder’s page', confidence: 'Verified' },
-    { label: 'Builder prices', value: 'Navigation says “from $1.2 million.” One quick move-in Laguna at $1,324,290', confidence: 'Verified' },
+    { label: 'Builder prices', value: 'Navigation says “from $1.2 million” (Akel, 2026-12-10)', confidence: 'Verified' },
     { label: 'Gated', value: 'Yes, with a grand entry that has three cascading water features (builder release, 2023)', confidence: 'Verified' },
     { label: 'Water', value: 'Akel describes 70% of homesites as on the water, on the shore of Avenir’s largest lake', confidence: 'Reported' },
     { label: 'Age restriction', value: 'None found', confidence: 'Open' },
-    { label: 'Monthly HOA', value: '$258 on a 2026 listing. Akel states none', confidence: 'Reported' },
-    { label: 'Yearly CDD', value: '$5,293.20 gross, FY 2026/27 (parcel A-9)', confidence: 'Verified' },
+    { label: 'Monthly HOA', value: '{{hoa:solana-bay}} on a 2026 listing. Akel states none', confidence: 'Reported' },
+    { label: 'Yearly CDD', value: '{{cdd:solana-bay:0}} gross, {{fy}} (parcel A-9)', confidence: 'Verified' },
     { label: 'New and resale', value: 'Both. Akel has quick move-in inventory and the MLS shows resale homes', confidence: 'Verified' },
   ],
   about: [
     'Solana Bay is one of the first Avenir neighborhoods to have both a builder and a resale market worth reading. Akel Homes opened it in August 2023 with a realtor event, and the county shows most of its 118 lots carrying a home. Redondo and Malibu, two of Akel’s plans, now show as sold out on its page.',
     'The setting is the draw. Akel’s release put the neighborhood on the shore of Avenir’s largest lake, behind a gated entrance, and its video caption says seventy percent of the homesites are on the water. We cannot verify the percentage, so ask for the lot map and what sits behind the specific homesite.',
-    'Plan information is the weak spot. Akel’s page shows three plans today, and releases from 2023 and 2024 describe eleven or twelve. Third-party sites list others by name. Some have been retired and some may be built out, and we cannot tell which from Akel’s page. If a plan name from a listing matters to you, ask the builder or the listing agent for its size and year built.',
-    'Costs are higher here than in Apex or L’Ambiance, because the District parcel pays toward the Avenir Clubhouse, and the yearly charge is near $5,300. The HOA is a listing figure, about $258 a month. Read both before you compare monthly payments.',
+    'Plan information is the weak spot. On December 10, 2026 Akel’s page showed three plans, and releases from 2023 and 2024 describe eleven or twelve. Third-party sites list others by name. Some have been retired and some may be built out, and we cannot tell which from Akel’s page. If a plan name from a listing matters to you, ask the builder or the listing agent for its size and year built.',
+    'Costs are higher here than in Apex or L’Ambiance, because the District parcel pays toward the Avenir Clubhouse, and the yearly charge is near {{cdda:solana-bay}}. The HOA is a listing figure, about {{hoa:solana-bay}} a month. Read both before you compare monthly payments.',
   ],
   versus: [
     {
@@ -53,7 +53,7 @@ export const SOLANA_BAY: HoodPage = {
     intro:
       'Akel’s page lists three plans on December 10, 2026. Other plan names come from third-party sites and from older releases, and we cannot say which are current. Prices on this list are the builder’s where shown.',
     collections: [
-      { name: 'Laguna', detail: '3 to 4 bed / 3 bath, 3-car, 2,449 A/C sq ft (3,344 total). Quick move-in at $1,324,290', status: 'Current', confidence: 'Verified', url: A },
+      { name: 'Laguna', detail: '3 to 4 bed / 3 bath, 3-car, 2,449 A/C sq ft (3,344 total)', status: 'Current', confidence: 'Verified', url: A },
       { name: 'Redondo', detail: '4 bed / 3 bath, 2-car, 2,527 A/C sq ft (3,208 total). Sold out', status: 'Historical', confidence: 'Verified', url: A },
       { name: 'Malibu', detail: '4 to 5 bed / 3 bath, 2-car, 2,680 A/C sq ft (3,365 total). Sold out', status: 'Historical', confidence: 'Verified', url: A },
       { name: 'Other plans named by third parties', detail: 'Venice, Huntington, Calistoga, Santa Monica, Monterey, Newport and Coronado appear on listing sites with sizes from about 2,274 to 4,985 sq ft. Akel’s page does not list them', status: 'Unconfirmed', confidence: 'Open' },
@@ -80,15 +80,12 @@ export const SOLANA_BAY: HoodPage = {
     intro:
       'Solana Bay’s yearly District charge includes the Avenir Clubhouse lines, so it is higher than in Apex. The HOA is a listing figure.',
     rows: [
-      { label: 'HOA dues', amount: '$258 a month ($3,096 a year)', period: 'per month', note: 'A 2026 listing. Akel states none, and what it covers is not confirmed.', confidence: 'Reported' },
-      { label: 'Community Development District (CDD), gross', amount: '$5,293.20', period: 'per year', note: 'FY 2026/27 final budget, parcel A-9. Includes the Avenir Clubhouse operations and debt lines. On the November tax bill.', confidence: 'Verified' },
+      { label: 'HOA dues', amount: '{{hoa:solana-bay}} a month ({{hoayr:solana-bay}} a year)', period: 'per month', note: 'A 2026 listing. Akel states none, and what it covers is not confirmed.', confidence: 'Reported' },
+      { label: 'Community Development District (CDD), gross', amount: '{{cdd:solana-bay:0}}', period: 'per year', note: '{{fy}} final budget, parcel A-9. Includes the Avenir Clubhouse operations and debt lines. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Quote it for the specific home, particularly a waterfront one.', confidence: 'Open' },
       { label: 'Builder premiums', amount: 'Water lot, options and design', period: 'one time', note: 'Not published.', confidence: 'Open' },
     ],
-    hoaMonthly: 258,
-    hoaAsOf: '2026, listing-reported',
-    clubhouseCharged: true,
     extra: [],
   },
   newConstruction: {
@@ -96,7 +93,7 @@ export const SOLANA_BAY: HoodPage = {
       'Akel is still selling quick move-in homes at Solana Bay. The builder’s page may lag behind the MLS, so check both.',
     points: [
       { heading: 'Register before the first visit', body: 'Akel’s page and 2023 release state no commission or cooperation terms for outside agents. Contact us first so we can confirm them and register you.' },
-      { heading: 'Quick move-in', body: 'Akel’s page showed a Laguna at $1,324,290 on December 10, 2026. Listing sites show other spec homes, one at $1,718,071.' },
+      { heading: 'Quick move-in', body: 'Akel posts quick move-in homes and listing sites show other spec homes, and prices differ between them. Ask which are available, what is built and what the price includes before you compare.' },
       { heading: 'Incentives', body: 'Akel’s page mentioned up to $15,000 in closing costs with preferred lenders and title. It looked like an older snapshot because it also mentioned a spring event, so confirm what is current.' },
       { heading: 'Water lots', body: 'Ask for the lot map, premium and what is behind the lot.' },
       { heading: 'Compare to resale', body: 'The MLS shows resale homes of similar plans. We compare before you choose.' },
@@ -137,17 +134,17 @@ export const SOLANA_BAY: HoodPage = {
     { q: 'Who builds Solana Bay?', a: 'Akel Homes. Its page and a 2023 release say so.' },
     { q: 'How many homes are there?', a: '118 single-family homes, according to the builder and the county.' },
     { q: 'How many are on the water?', a: 'Akel’s video caption says seventy percent. We could not verify it. Ask for the lot map.' },
-    { q: 'What does it cost?', a: 'Akel’s navigation says from $1.2 million, and its quick move-in Laguna was $1,324,290 on December 10, 2026. Other sites show different starting points. Resale figures are in the market panel.' },
-    { q: 'What is the HOA?', a: 'A 2026 listing shows $258 a month. Akel states none.' },
-    { q: 'What is the CDD?', a: '$5,293.20 a year gross for FY 2026/27, including the Avenir Clubhouse lines.' },
+    { q: 'What does it cost?', a: 'Akel’s navigation says from $1.2 million. Other sites show different starting points. Resale results are in the recently sold list on this page.' },
+    { q: 'What is the HOA?', a: 'A 2026 listing shows {{hoa:solana-bay}} a month. Akel states none.' },
+    { q: 'What is the CDD?', a: '{{cdd:solana-bay:0}} a year gross for {{fy}}, including the Avenir Clubhouse lines.' },
     { q: 'Are Redondo and Malibu available?', a: 'Akel’s page shows both as sold out. Resale homes of those plans may be listed.' },
-    { q: 'How many plans are there?', a: 'Akel’s page shows three today. Earlier releases mention eleven or twelve, and a listing site lists eight. We cannot reconcile them.' },
+    { q: 'How many plans are there?', a: 'Akel’s page showed three on December 10, 2026. Earlier releases mention eleven or twelve, and a listing site lists eight. We cannot reconcile them.' },
   ],
   sources: [
     { label: 'Akel Homes: Solana Bay', url: A, used: 'Builder, plans, sold-out status, quick move-in, gated, water description. The page may be an older snapshot' },
     { label: 'Akel 2023 grand-opening release', url: 'https://www.prweb.com/releases/akel-homes-selling-solana-realtor-event-sparks-excitement-during-grand-opening-weekend-301909441.html', used: '118 homes, August 2023 opening, entry features, lakeshore location' },
     { label: 'City of Palm Beach Gardens: Projects', url: 'https://www.pbgfl.gov/650/Projects-Under-Construction', used: 'Pod 9 approval, March 3, 2022' },
-    { label: 'Avenir CDD FY 2026/27 budget', url: 'https://avenircdd.org/wp-content/uploads/2026/10/AVR-Final-Budget-2026-2027.pdf', used: 'Parcel A-9 assessments and clubhouse lines' },
+    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Parcel A-9 assessments and clubhouse lines' },
     { label: 'Avenir builders', url: 'https://avenirpbg.com/builders/', used: 'Akel listed at “from the $900s to $1.4M.” Developer marketing' },
   ],
   notVerified: [

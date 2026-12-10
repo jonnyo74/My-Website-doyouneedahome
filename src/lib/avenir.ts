@@ -12,8 +12,10 @@
 //    early-payment discount). HOA figures come from listings and are labelled so.
 //  * Panther National has its own page. Nothing here restates its membership terms.
 
-import { FACTS_DATE, FACTS_ISO, CDD_FY, NEIGHBORHOODS, COUNTY_DATE } from './avenirNeighborhoods'
-import market from './avenirMarket.generated.json'
+import { FACTS_DATE, FACTS_ISO, NEIGHBORHOODS, COUNTY_DATE } from './avenirNeighborhoods'
+import { CDD_CLUBHOUSE, CDD_OM, CDD_YEAR, MILLAGE, cddSpan, clubhouseTotal, hoaSpan, usd, usd2 } from './avenirCosts'
+
+const CDD_FY = CDD_YEAR.fy
 
 export const SLUG = 'avenir'
 export const NAME = 'Avenir'
@@ -97,11 +99,11 @@ export const BUILDER_GUIDE: { heading: string; body: string }[] = [
 export const COST_NOTES: { heading: string; body: string }[] = [
   {
     heading: 'The CDD assessment',
-    body: `The Avenir Community Development District levies an annual assessment on each lot, shown on the property tax bill. It has two parts: operations and maintenance (O&M, which is not debt) and debt service on the bonds that paid for infrastructure. For ${CDD_FY} the budgeted O&M is $1,422.69 per unit, and the debt service varies by neighborhood and lot size. The amounts below are gross, meaning before the early-payment discount and including the county’s collection fees. Source: the district’s final budget.`,
+    body: `The Avenir Community Development District levies an annual assessment on each lot, shown on the property tax bill. It has two parts: operations and maintenance (O&M, which is not debt) and debt service on the bonds that paid for infrastructure. For ${CDD_FY} the budgeted O&M is ${usd2(CDD_OM)} per unit, and the debt service varies by neighborhood and lot size. The amounts below are gross, meaning before the early-payment discount and including the county’s collection fees. Source: the district’s final budget.`,
   },
   {
     heading: 'The clubhouse assessment is not universal',
-    body: 'The CDD’s Avenir Clubhouse adds an operations assessment ($1,431.20) and a debt assessment ($742.00) only on the Phase 1 and 2 parcels: Watermark, La Terre, Windgate, Coral Isles, Essex, Avondale and Solana Bay. Regency, Apex, Esprit, L’Ambiance, Longview, Stone Gate, Lake Ridge, Orchid Isles and Panther National are not charged it. That one line adds about $2,173 a year ($1,431.20 plus $742.00).',
+    body: `The CDD’s Avenir Clubhouse adds an operations assessment (${usd2(CDD_CLUBHOUSE.om)}) and a debt assessment (${usd2(CDD_CLUBHOUSE.debt)}) only on the Phase 1 and 2 parcels: Watermark, La Terre, Windgate, Coral Isles, Essex, Avondale and Solana Bay. Regency, Apex, Esprit, L’Ambiance, Longview, Stone Gate, Lake Ridge, Orchid Isles and Panther National are not charged it. That one line adds about ${usd(clubhouseTotal())} a year (${usd2(CDD_CLUBHOUSE.om)} plus ${usd2(CDD_CLUBHOUSE.debt)}).`,
   },
   {
     heading: 'Association dues',
@@ -109,7 +111,7 @@ export const COST_NOTES: { heading: string; body: string }[] = [
   },
   {
     heading: 'Property tax and new construction',
-    body: 'Palm Beach Gardens’ 2025 total millage was 17.8608 on the tax-authority codes we checked; which code applies to a given Avenir lot is not confirmed here. As an illustration only, $1,000,000 of taxable value at 17.8608 mills is about $17,861 before exemptions. The Property Appraiser assesses new improvements at just value as of January 1 of the first year after completion, and an existing owner’s Save Our Homes cap does not transfer to a buyer: a resale is reassessed the year after it sells. Apply for the homestead exemption by March 1.',
+    body: `Palm Beach Gardens’ ${MILLAGE.year} total millage was ${MILLAGE.mills} on the tax-authority codes we checked; which code applies to a given Avenir lot is not confirmed here. As an illustration only, $1,000,000 of taxable value at ${MILLAGE.mills} mills is about ${usd((1_000_000 * MILLAGE.mills) / 1000)} before exemptions. The Property Appraiser assesses new improvements at just value as of January 1 of the first year after completion, and an existing owner’s Save Our Homes cap does not transfer to a buyer: a resale is reassessed the year after it sells. Apply for the homestead exemption by March 1.`,
   },
   {
     heading: 'Insurance',
@@ -122,7 +124,7 @@ export const COST_NOTES: { heading: string; body: string }[] = [
 ]
 
 /** Prepayment, per-lot principal and association statements were not found. */
-export const COST_SOURCE_NOTE = `CDD figures: ${CDD_FY} final budget, published October 2026. Gross of the 4% early-payment discount and two 1% county collection fees.`
+export const COST_SOURCE_NOTE = `CDD figures: ${CDD_FY} final budget, published ${CDD_YEAR.published}. Gross of the 4% early-payment discount and two 1% county collection fees.`
 
 // ── Amenities ────────────────────────────────────────────────────────────
 
@@ -153,7 +155,7 @@ export type DevStatus = 'Completed' | 'Under construction' | 'Approved' | 'Propo
 export const TOWN_CENTER: { item: string; status: DevStatus; date: string; detail: string; source: string }[] = [
   { item: 'Publix, 12535 Northlake Blvd', status: 'Completed', date: 'Opened May 21, 2026', detail: '48,387 sq ft supermarket in the Avenir Town Center.', source: 'Publix' },
   { item: 'Walgreens', status: 'Unverified', date: 'Reported open', detail: 'Reported open by listing and community sources; the opening date was not confirmed.', source: 'Secondary' },
-  { item: 'Town Center tenants', status: 'Unverified', date: 'Announced April 27, 2026', detail: 'A tenant list was announced. Which tenants are open today was not confirmed; check before you rely on any one.', source: 'Developer release' },
+  { item: 'Town Center tenants', status: 'Unverified', date: 'Announced April 27, 2026', detail: 'A tenant list was announced. Which tenants are open was not confirmed; check before you rely on any one.', source: 'Developer release' },
   { item: 'Town Center site plan', status: 'Approved', date: 'August 4, 2022', detail: 'City site plan allows up to 29 buildings.', source: 'City of Palm Beach Gardens' },
   { item: 'Avenir Health Park (Jupiter Medical Center)', status: 'Under construction', date: 'Groundbreaking June 24, 2026', detail: '29 beds and about 53,000 sq ft. The hospital system states an early-2028 opening.', source: 'Jupiter Medical Center' },
   { item: 'Avenir Town Center Phase II', status: 'Approved', date: 'Site plan October 9, 2025', detail: 'City approval for the second phase. Construction status was not confirmed.', source: 'City of Palm Beach Gardens' },
@@ -188,8 +190,6 @@ export const SCHOOLS_NOTE =
 
 // ── Market ───────────────────────────────────────────────────────────────
 
-export const MARKET = market
-export const MARKET_WINDOW = `${market.window.from} to ${market.window.to}`
 
 // ── FAQs ─────────────────────────────────────────────────────────────────
 
@@ -208,15 +208,15 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How much does it cost to live in Avenir?',
-    a: `It depends on the neighborhood. Each lot pays the CDD assessment, shown on the tax bill, plus its own association dues. On the ${CDD_FY} budget, total annual CDD assessments run from about $3,311 in Regency and Apex (50 ft lots) to about $9,334 on the largest Panther National lots, before the early-payment discount. Add property tax, insurance and any club cost. See the cost table on this page.`,
+    a: `It depends on the neighborhood. Each lot pays the CDD assessment, shown on the tax bill, plus its own association dues. On the ${CDD_FY} budget, total annual CDD assessments run from about ${usd(cddSpan().min)} in Regency and Apex (50 ft lots) to about ${usd(cddSpan().max)} on the largest Panther National lots, before the early-payment discount. Add property tax, insurance and any club cost. See the cost table on this page.`,
   },
   {
     q: 'What are Avenir’s CDD fees?',
-    a: `The district’s ${CDD_FY} budgeted operations and maintenance assessment is $1,422.69 per unit. Debt service varies by neighborhood and lot size, and the Avenir Clubhouse assessment applies only to the Phase 1 and 2 parcels. The per-neighborhood totals are in the cost table, taken from the district’s final budget.`,
+    a: `The district’s ${CDD_FY} budgeted operations and maintenance assessment is ${usd2(CDD_OM)} per unit. Debt service varies by neighborhood and lot size, and the Avenir Clubhouse assessment applies only to the Phase 1 and 2 parcels. The per-neighborhood totals are in the cost table, taken from the district’s final budget.`,
   },
   {
     q: 'Are HOA fees different by neighborhood?',
-    a: 'Yes. Each neighborhood has its own association. The monthly figures we found ranged from about $258 to $515 and came from listings, not association statements, and many neighborhoods have none we could verify. Ask for the current budget for the exact home.',
+    a: `Yes. Each neighborhood has its own association. The monthly figures we found ranged from about ${usd(hoaSpan().min)} to ${usd(hoaSpan().max)} and came from listings, not association statements, and many neighborhoods have none we could verify. Ask for the current budget for the exact home.`,
   },
   {
     q: 'Does Avenir have 55+ communities?',
@@ -303,7 +303,7 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
   {
     group: 'MLS',
     items: [
-      { label: `Live MLS feed through search.doyouneedahome.com, ${FACTS_DATE}`, url: 'https://search.doyouneedahome.com', used: 'Active listings, closings and market figures' },
+      { label: 'Live MLS (IDX) feed through search.doyouneedahome.com', url: 'https://search.doyouneedahome.com', used: 'Homes for sale and recently sold, read live each time a page opens. No listing counts or prices from it are stored on these pages' },
     ],
   },
 ]
@@ -316,7 +316,7 @@ export const NOT_VERIFIED: string[] = [
   'Zoned schools for any Avenir address.',
   'Per-lot CDD principal outstanding and prepayment amounts.',
   'Insurance costs and which Property Appraiser tax code applies to each lot.',
-  'Which Town Center tenants are open today, and the Walgreens opening date.',
+  'Which Town Center tenants are open, and the Walgreens opening date.',
   'Whether the west-side Great Egret Clubhouse is the same facility as the county’s Avenir West Clubhouse parcel, and its membership terms.',
   'Whether Apex is age-restricted. We treat it as unrestricted.',
   'Completion dates for road work on Coconut Boulevard, Northlake Boulevard and the Beeline Highway.',

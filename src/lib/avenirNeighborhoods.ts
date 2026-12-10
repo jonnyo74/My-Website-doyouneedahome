@@ -18,6 +18,7 @@
 //    only when it is set, so no link can point at a missing page.
 
 import data from './avenirData.generated.json'
+import { CDD, CDD_CLUBHOUSE, CDD_OM, CDD_YEAR, HOA, usd } from './avenirCosts'
 
 export const FACTS_DATE = 'December 10, 2026'
 export const FACTS_ISO = '2026-12-10'
@@ -86,10 +87,16 @@ export interface Neighborhood {
 type Hood = (typeof data.neighborhoods)[keyof typeof data.neighborhoods]
 const county = (key: string): Hood | undefined => (data.neighborhoods as Record<string, Hood>)[key]
 
-export const CDD_FY = 'FY 2026/2027'
-/** Avenir CDD FY 2026/27 budget: operations and maintenance per unit, and the Avenir Clubhouse lines charged only on Phase 1 and 2 parcels. */
-export const CDD_OM = 1422.69
-export const CDD_CLUBHOUSE = { om: 1431.2, debt: 742 }
+// Cost figures live in avenirCosts.ts and nowhere else. Re-exported here so existing imports keep working.
+export const CDD_FY = CDD_YEAR.fy
+export { CDD_OM, CDD_CLUBHOUSE }
+
+/** The registry's HOA line, built from the central entry. Null where no single figure could be stated. */
+function hoaEntry(key: string): { text: string; as: string } | null {
+  const h = HOA[key]
+  if (!h || h.headline == null) return null
+  return { text: `${usd(h.headline)} a month${h.note ? ` (${h.note})` : ''}`, as: h.asOf }
+}
 
 export const NEIGHBORHOODS: Neighborhood[] = [
   {
@@ -100,8 +107,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     gated: 'Gated, with staffed South and East gatehouses (developer)', age: 'No age restriction found',
     amenities: 'Private club. Membership is required and separate from the purchase; see the Panther National page.',
     price: { text: 'Developer starting prices: Estate Home $5,690,000; homesites from $2,095,000', as: 'November 2, 2026', source: 'Panther National developer FAQ' },
-    hoa: null,
-    cdd: [{ label: 'Parcel A-12', total: 6524.69 }, { label: 'Parcel A-13/14, 125 ft lots', total: 7681.69 }, { label: 'Parcel A-13/14, 175 ft lots', total: 9333.69 }],
+    hoa: hoaEntry('panther-national'),
+    cdd: CDD['panther-national'] ?? null,
     note: 'A full golf community inside Avenir with its own page, map, listings and ownership-cost research. Read that page before comparing it with any other neighborhood here.',
     page: '/communities/panther-national', plannedSlug: 'panther-national', phase: null,
   },
@@ -113,9 +120,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     gated: 'Gated (secondary)', age: 'No age restriction found. One listing site shows conflicting labels; confirm with the builder.',
     amenities: 'Neighborhood clubhouse (28,000 sq ft per a secondary listing site); not part of the community-wide clubhouse assessment',
     price: null,
-    hoa: { text: '$284 a month (closed sale)', as: 'October 2025, broker-reported' },
-    cdd: [{ label: '50 ft lots', total: 3311.69 }, { label: '62 ft lots', total: 3405.69 }],
-    note: 'The largest platted neighborhood here after Esprit and Regency, and the one with the widest MLS spread: resale and builder homes asking from about $1.7 million to $3.5 million on the check date.',
+    hoa: hoaEntry('apex'),
+    cdd: CDD['apex'] ?? null,
+    note: 'The largest platted neighborhood here after Esprit and Regency, with its own neighborhood clubhouse, two lot widths and a builder that is still selling alongside resale homes.',
     page: '/communities/apex-avenir', plannedSlug: 'apex-avenir', phase: 2,
   },
   {
@@ -125,8 +132,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     size: null, gated: 'Not verified', age: 'No age restriction found',
     amenities: 'Not verified',
     price: { text: 'Marketing range “$1.5 million to over $3 million”', as: 'December 10, 2026', source: 'avenirpbg.com builders page (secondary)' },
-    hoa: null,
-    cdd: [{ label: 'Parcel A-4', total: 5767.43 }],
+    hoa: hoaEntry('coral-isles'),
+    cdd: CDD['coral-isles'] ?? null,
     note: 'One of the earliest estate neighborhoods. Closings in the MLS run from about $1.6 million to $3.7 million, so price depends heavily on lot and lake position.',
     page: '/communities/coral-isles-avenir', plannedSlug: 'coral-isles-avenir', phase: 2,
   },
@@ -137,8 +144,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     size: '4,400 to 7,000+ sq ft (avenirpbg.com, GL Homes listing)', gated: 'Gated (DiVosta site)', age: 'No age restriction found',
     amenities: 'Uses Avenir’s community-wide clubhouse (DiVosta site)',
     price: { text: 'From $1,874,990 (DiVosta) and from $2.5 million (GL Homes listing)', as: 'December 10, 2026', source: 'DiVosta and avenirpbg.com' },
-    hoa: null,
-    cdd: [{ label: 'Parcel A-18 (printed “Orcihid Isles” in the budget)', total: 5669.15 }],
+    hoa: hoaEntry('orchid-isles'),
+    cdd: CDD['orchid-isles'] ?? null,
     note: 'Both GL Homes and DiVosta have announced homes here, and their lot counts add up to the 104 platted lots. Which lots belong to which builder is not published. No home has been sold.',
     page: '/communities/orchid-isles-avenir', plannedSlug: 'orchid-isles-avenir', phase: 2,
   },
@@ -149,8 +156,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     size: '2 to 6 bedrooms (Kolter)', gated: 'Gated per Kolter’s navigation', age: 'No age restriction found',
     amenities: 'Not verified',
     price: { text: 'From the $800s', as: 'December 10, 2026', source: 'Kolter Homes' },
-    hoa: { text: '$409 a month (closed sale)', as: 'July 2026, broker-reported' },
-    cdd: [{ label: '55 ft lots', total: 3357.69 }, { label: '65 ft lots', total: 3452.69 }],
+    hoa: hoaEntry('lambiance'),
+    cdd: CDD['lambiance'] ?? null,
     note: 'Among the lowest CDD totals in Avenir, because it carries no clubhouse assessment. The MLS spelling varies (Lambiance, L’Ambiance, LAmbiance), which is why searches miss homes.',
     page: '/communities/lambiance-avenir', plannedSlug: 'lambiance-avenir', phase: 2,
   },
@@ -161,8 +168,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     size: '2,274 to 4,200 sq ft (NewHomeSource, secondary)', gated: 'Gated (secondary)', age: 'No age restriction found',
     amenities: 'Not verified',
     price: { text: 'From about $948,900 (secondary; older than the current MLS closings, which start near $1.1 million)', as: 'December 10, 2026', source: 'NewHomeSource via search' },
-    hoa: { text: '$258 a month', as: '2026, listing-reported' },
-    cdd: [{ label: 'Parcel A-9', total: 5293.20 }],
+    hoa: hoaEntry('solana-bay'),
+    cdd: CDD['solana-bay'] ?? null,
     note: 'Mostly completed homes now trade as resales in the roughly $1.1 million to $2.1 million range.',
     page: '/communities/solana-bay-avenir', plannedSlug: 'solana-bay-avenir', phase: 2,
   },
@@ -173,9 +180,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     size: '2,019 to 3,427 sq ft (DiVosta, secondary)', gated: 'Not verified', age: 'No age restriction found',
     amenities: 'Not verified',
     price: { text: 'Roughly $731,990 to $1,252,700 across sources that differ in date', as: 'December 10, 2026', source: 'NewHomeSource, Livabl (secondary)' },
-    hoa: { text: '$335 a month', as: '2026, listing-reported' },
-    cdd: [{ label: 'Parcel A-6', total: 5917.89 }, { label: 'Parcels A-7 and A-8', total: 6149.89 }],
-    note: 'The most closings of any non-age-restricted neighborhood in the MLS feed, which makes it the best comparison set for resale pricing against new inventory.',
+    hoa: hoaEntry('avondale'),
+    cdd: CDD['avondale'] ?? null,
+    note: 'A DiVosta neighborhood with a long resale record. Its recently sold list is the most useful comparison for pricing a resale against new inventory.',
     page: '/communities/avondale-avenir', plannedSlug: 'avondale-avenir', phase: 2,
   },
   {
@@ -183,8 +190,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     builder: 'Hovnanian (K. Hovnanian at Avenir, LLC)', builderConfidence: 'secondary',
     product: 'Boutique single-family neighborhood, 92 lots', size: null, gated: 'Not verified', age: 'No age restriction found',
     amenities: 'Not verified', price: null,
-    hoa: { text: '$385 a month (resale listing)', as: '2026, listing-reported' },
-    cdd: [{ label: 'Parcel A-2', total: 5578.60 }],
+    hoa: hoaEntry('la-terre'),
+    cdd: CDD['la-terre'] ?? null,
     note: 'County records show every lot improved. This is a resale market, built in the early phase of Avenir.',
     page: null, plannedSlug: 'la-terre-avenir', phase: 3,
   },
@@ -193,8 +200,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     builder: 'Toll Brothers', builderConfidence: 'secondary',
     product: 'Single-family homes, 98 lots', size: null, gated: 'Gated (secondary, 2020)', age: 'No age restriction found',
     amenities: 'Not verified', price: null,
-    hoa: { text: '$273 a month', as: '2026, listing-reported' },
-    cdd: [{ label: 'Parcel A-1', total: 5673.02 }],
+    hoa: hoaEntry('watermark'),
+    cdd: CDD['watermark'] ?? null,
     note: 'County records show every lot improved. MLS names include “Watermark by Toll Brs at Avenir”.',
     page: null, plannedSlug: 'watermark-avenir', phase: 3,
   },
@@ -202,9 +209,9 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     key: 'windgate', name: 'Windgate', category: 'traditional', status: 'established', pods: 'Pod 3 (county)',
     builder: 'Toll Brothers', builderConfidence: 'secondary',
     product: 'Single-family homes, 119 lots', size: null, gated: 'Not verified', age: 'No age restriction found',
-    amenities: 'Not verified', price: null, hoa: null,
-    cdd: [{ label: 'Parcel A-3', total: 5484.19 }],
-    note: 'County records show all but one lot improved. Sold prices in the MLS feed run from about $825,000 to $1.15 million.',
+    amenities: 'Not verified', price: null, hoa: hoaEntry('windgate'),
+    cdd: CDD['windgate'] ?? null,
+    note: 'County records show all but one lot improved.',
     page: null, plannedSlug: 'windgate-avenir', phase: 3,
   },
   {
@@ -214,8 +221,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     size: 'Palms 1,883 to 2,421 sq ft; Tradewinds 2,538 to 2,973 sq ft (Toll Brothers)', gated: 'Guard gated (Toll Brothers)', age: '55+',
     amenities: 'Its own resort-style amenity center: pool, fitness, tennis, pickleball, bocce, ballroom and café (Toll Brothers)',
     price: { text: 'Palms from $674,995; Tradewinds from $964,995', as: 'December 10, 2026', source: 'Toll Brothers' },
-    hoa: { text: '$424 a month', as: 'October 2026, listing-reported' },
-    cdd: [{ label: '50 ft lots', total: 3310.99 }, { label: '60 ft lots', total: 3405.40 }],
+    hoa: hoaEntry('regency'),
+    cdd: CDD['regency'] ?? null,
     note: 'Lowest CDD total in Avenir, because Regency pays no clubhouse assessment: it has its own amenity center. The deepest resale market of any neighborhood.',
     page: '/communities/regency-avenir', plannedSlug: 'regency-avenir', phase: 2,
   },
@@ -226,8 +233,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     size: null, gated: 'Gated (secondary)', age: 'Age-restricted per the City; 55+ per listing sites',
     amenities: 'Its own clubhouse and guardhouse (City amendment, April 2025); late-2027 timing is from a broker page and not verified',
     price: { text: 'From $834,990 (secondary)', as: 'December 10, 2026', source: 'NewHomeSource via search' },
-    hoa: { text: '$515 a month (two 2026 listings)', as: '2026, listing-reported' },
-    cdd: [{ label: '50 ft lots', total: 4879.69 }, { label: '60 ft lots', total: 5571.69 }, { label: '75 ft lots', total: 6608.69 }],
+    hoa: hoaEntry('esprit'),
+    cdd: CDD['esprit'] ?? null,
     note: 'The County record shows only a handful of lots improved because most homes are still under construction or new. Ask about the clubhouse timeline and what dues become once it opens.',
     page: '/communities/esprit-avenir', plannedSlug: 'esprit-avenir', phase: 2,
   },
@@ -235,35 +242,35 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     key: 'longview', name: 'Longview', category: 'traditional', status: 'approved', pods: 'Pod 10',
     builder: 'WL Homes (per marketing and brokerage sources)', builderConfidence: 'secondary',
     product: 'Single-family homes, 230 platted lots of about 77 ft wide (secondary)', size: null, gated: 'Not gated (brokerage, secondary)', age: 'No age restriction found',
-    amenities: 'Not verified', price: null, hoa: null,
-    cdd: [{ label: 'Parcel A-10', total: 7051.69 }],
-    note: 'The CDD total rose for FY 2026/27 when new debt was assigned. Nothing was listed on the MLS on the check date.',
+    amenities: 'Not verified', price: null, hoa: hoaEntry('longview'),
+    cdd: CDD['longview'] ?? null,
+    note: 'The CDD total rose for FY 2026/27 when new debt was assigned.',
     page: null, plannedSlug: 'longview-avenir', phase: 4,
   },
   {
     key: 'stone-gate', name: 'Stone Gate', category: 'traditional', status: 'approved', pods: 'Pod 11',
     builder: 'WL Homes (per brokerage sources)', builderConfidence: 'secondary',
     product: 'Single-family homes, 137 lots', size: null, gated: 'Not verified', age: 'No age restriction found',
-    amenities: 'Not verified', price: null, hoa: null,
-    cdd: [{ label: 'Parcel A-11 (printed “Stonegate”)', total: 5909.03 }],
-    note: 'The City approved the site plan on May 2, 2024. Nothing was listed on the MLS on the check date.',
+    amenities: 'Not verified', price: null, hoa: hoaEntry('stone-gate'),
+    cdd: CDD['stone-gate'] ?? null,
+    note: 'The City approved the site plan on May 2, 2024.',
     page: null, plannedSlug: 'stone-gate-avenir', phase: 4,
   },
   {
     key: 'lake-ridge', name: 'Lake Ridge', category: 'traditional', status: 'selling', pods: 'Pod 21',
     builder: 'WL Homes (per brokerage sources)', builderConfidence: 'secondary',
     product: 'Single-family homes, 195 to 204 platted lots', size: null, gated: 'Not verified', age: 'No age restriction found',
-    amenities: 'Not verified', price: { text: 'MLS asking prices of about $0.99 million to $1.85 million for 2026 and 2027 builds', as: 'December 10, 2026', source: 'MLS feed' }, hoa: null,
-    cdd: [{ label: 'Parcel A-21', total: 5277.47 }],
-    note: 'New builder inventory is on the MLS. This is the place where the filed names are most inconsistent (“Lake Ridge”, “Avenir Pod”).',
+    amenities: 'Not verified', price: null, hoa: hoaEntry('lake-ridge'),
+    cdd: CDD['lake-ridge'] ?? null,
+    note: 'The MLS files this neighborhood under inconsistent names (“Lake Ridge”, “Avenir Pod”), so any search by name needs checking against county streets.',
     page: null, plannedSlug: 'lake-ridge-avenir', phase: 4,
   },
   {
     key: 'essex', name: 'Essex', category: 'townhome', status: 'approved', pods: 'Town Center Parcel B',
     builder: 'Not verified for sale units; FC Avenir, LLC on City documents (rental side reported as FCI Residential)', builderConfidence: 'none',
     product: '250 townhomes approved (county plat: “Avenir Parcel B Townhomes”)', size: null, gated: 'Gated per a brokerage source (secondary)', age: 'No age restriction found',
-    amenities: 'Not verified', price: null, hoa: null,
-    cdd: [{ label: '“SF Villas” line in the CDD budget', total: 4659.72 }],
+    amenities: 'Not verified', price: null, hoa: hoaEntry('essex'),
+    cdd: CDD['essex'] ?? null,
     note: 'The only townhome product in the plan. Which units are for sale and which are rentals is not settled in public sources.',
     page: null, plannedSlug: 'essex-avenir', phase: 4,
   },
@@ -271,8 +278,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     key: 'lumiere', name: 'Lumiere', category: 'future', status: 'approved', pods: 'Pod 17',
     builder: null, builderConfidence: 'none',
     product: '144 lots approved on June 4, 2026; 50 to 60 ft lots per council discussion', size: null, gated: 'Not verified', age: 'Not verified',
-    amenities: 'Not verified', price: null, hoa: null,
-    cdd: [{ label: 'Parcel A-17 (144 units, matches Pod 17; name not printed in the budget)', total: 8795.69 }],
+    amenities: 'Not verified', price: null, hoa: hoaEntry('lumiere'),
+    cdd: CDD['lumiere'] ?? null,
     note: 'Approved only. No plat, builder or price. Do not treat any marketing price as a price you can buy at.',
     page: null, plannedSlug: 'lumiere-avenir', phase: 5,
   },
@@ -280,8 +287,8 @@ export const NEIGHBORHOODS: Neighborhood[] = [
     key: 'le-rivage', name: 'Le Rivage', category: 'future', status: 'approved', pods: 'Pod 19',
     builder: null, builderConfidence: 'none',
     product: '149 lots approved on June 4, 2026', size: null, gated: 'Not verified', age: 'Not verified',
-    amenities: 'Not verified', price: null, hoa: null,
-    cdd: [{ label: 'Parcel A-19 (149 units, matches Pod 19; name not printed in the budget)', total: 8795.69 }],
+    amenities: 'Not verified', price: null, hoa: hoaEntry('le-rivage'),
+    cdd: CDD['le-rivage'] ?? null,
     note: 'Approved only. No plat, builder or price.',
     page: null, plannedSlug: 'le-rivage-avenir', phase: 5,
   },

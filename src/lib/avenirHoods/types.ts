@@ -65,7 +65,7 @@ export interface HoodPage {
   versus: Block[]
   homes: { intro: string; collections: Collection[]; styles: string; lots: string; features: string; officialLinks: { label: string; url: string }[] }
   amenities: { intro: string; items: Amenity[] }
-  costs: { intro: string; rows: CostRow[]; lotNote?: string; extra: Block[]; hoaMonthly?: number; hoaAsOf?: string; /** True where the registry CDD totals include the Avenir Clubhouse lines. */ clubhouseCharged: boolean }
+  costs: { intro: string; rows: CostRow[]; lotNote?: string; extra: Block[]; /** Filled from avenirCosts.ts when the page is built; never written in a module. */ hoaMonthly?: number; hoaAsOf?: string; clubhouseCharged?: boolean }
   /** Set when a builder is still selling here. Omit for a built-out neighborhood. */
   newConstruction?: { intro: string; points: Block[] }
   seller: { intro: string; points: Block[] }

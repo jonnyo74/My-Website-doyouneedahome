@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { inScope, type AbacoaScope, type ProviderListing } from '@/lib/abacoaScopes'
+import { pickSold, soldSearches, type SoldConfig } from '@/lib/communitySold'
 import InquiryLink from './InquiryLink'
 
 // Recently sold homes for a community, drawn by us instead of by the Ylopo
@@ -81,6 +82,7 @@ const soldOn = (iso?: string | null) =>
 
 export default function SoldListings({
   search,
+  config,
   count = 6,
   community,
   fullSearchUrl,
@@ -91,8 +93,10 @@ export default function SoldListings({
   askAboutStreet = false,
   streets,
 }: {
-  /** The provider search, with `soldOnly: true`. Ask for more than `count`: duplicates are merged. */
-  search: Record<string, unknown>
+  /** The provider search, with `soldOnly: true`. Ask for more than `count`: duplicates are merged. Not needed with `config`. */
+  search?: Record<string, unknown>
+  /** The shared sold standard (src/lib/communitySold.ts). Replaces `search`, `scope` and `streets`. A module-level constant. */
+  config?: SoldConfig
   count?: number
   community: string
   fullSearchUrl: string
@@ -110,13 +114,17 @@ export default function SoldListings({
   streets?: string[]
 }) {
   const [view, setView] = useState<View>({ state: 'loading' })
-  const searchKey = JSON.stringify(search)
+  const searchKey = JSON.stringify(config ? soldSearches(config) : search ?? {})
 
   useEffect(() => {
     let live = true
-    fetchSold(JSON.parse(searchKey)).then((rows) => {
+    const searches: Record<string, unknown>[] = config ? JSON.parse(searchKey) : [JSON.parse(searchKey)]
+    Promise.all(searches.map(fetchSold)).then((pages) => {
       if (!live) return
-      if (!rows) return setView({ state: 'failed' })
+      // One failed page is a failed feed: a partial answer could hide a newer sale.
+      if (pages.some((p) => p === null)) return setView({ state: 'failed' })
+      const rows = pages.flat() as SoldRow[]
+      if (config) return setView({ state: 'ready', rows: pickSold(rows, config, new Date().toISOString().slice(0, 10), count) })
       const seen = new Set<string>()
       const unique = rows
         .filter((r) => r.soldDate && (!scope || inScope(r as unknown as ProviderListing, scope)))
@@ -133,7 +141,7 @@ export default function SoldListings({
     return () => {
       live = false
     }
-  }, [searchKey, count, scope, streets])
+  }, [searchKey, count, scope, streets, config])
 
   if (view.state === 'loading') {
     return (
@@ -164,7 +172,7 @@ export default function SoldListings({
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {view.rows.map((r) => {
-        const street = r.address?.fullStreetAddress ?? 'Address withheld'
+        const street = (r.address?.fullStreetAddress ?? 'Address withheld').replace(/\s*\{[^}]*\}\s*/g, ' ').replace(/\s+/g, ' ').trim()
         const sold = money(r.soldPrice)
         const date = soldOn(r.soldDate)
         const photo = r.mainPhotoLarge ?? r.mainPhoto
