@@ -189,7 +189,6 @@ export const NEIGHBORHOODS: Neighborhood[] = [
   {
     key: 'watermark', name: 'Watermark', category: 'traditional', status: 'established', pods: 'Pod 1 (county)',
     builder: 'Toll Brothers', builderConfidence: 'secondary',
-    builderNote: 'Builder rests on a 2020 announcement relayed by an Avenir marketing site. Confirm with the association.',
     product: 'Single-family homes, 98 lots', size: null, gated: 'Gated (secondary, 2020)', age: 'No age restriction found',
     amenities: 'Not verified', price: null,
     hoa: { text: '$273 a month', as: '2026, listing-reported' },
@@ -200,7 +199,6 @@ export const NEIGHBORHOODS: Neighborhood[] = [
   {
     key: 'windgate', name: 'Windgate', category: 'traditional', status: 'established', pods: 'Pod 3 (county)',
     builder: 'Toll Brothers', builderConfidence: 'secondary',
-    builderNote: 'Builder rests on a 2020 announcement. Current builder status not verified.',
     product: 'Single-family homes, 119 lots', size: null, gated: 'Not verified', age: 'No age restriction found',
     amenities: 'Not verified', price: null, hoa: null,
     cdd: [{ label: 'Parcel A-3', total: 5484.19 }],
@@ -234,7 +232,6 @@ export const NEIGHBORHOODS: Neighborhood[] = [
   {
     key: 'longview', name: 'Longview', category: 'traditional', status: 'approved', pods: 'Pod 10',
     builder: 'WL Homes (per marketing and brokerage sources)', builderConfidence: 'secondary',
-    builderNote: 'Not confirmed on a City document.',
     product: 'Single-family homes, 230 platted lots of about 77 ft wide (secondary)', size: null, gated: 'Not gated (brokerage, secondary)', age: 'No age restriction found',
     amenities: 'Not verified', price: null, hoa: null,
     cdd: [{ label: 'Parcel A-10', total: 7051.69 }],
@@ -244,7 +241,6 @@ export const NEIGHBORHOODS: Neighborhood[] = [
   {
     key: 'stone-gate', name: 'Stone Gate', category: 'traditional', status: 'approved', pods: 'Pod 11',
     builder: 'WL Homes (per brokerage sources)', builderConfidence: 'secondary',
-    builderNote: 'Not confirmed on a City document.',
     product: 'Single-family homes, 137 lots', size: null, gated: 'Not verified', age: 'No age restriction found',
     amenities: 'Not verified', price: null, hoa: null,
     cdd: [{ label: 'Parcel A-11 (printed “Stonegate”)', total: 5909.03 }],
@@ -254,7 +250,6 @@ export const NEIGHBORHOODS: Neighborhood[] = [
   {
     key: 'lake-ridge', name: 'Lake Ridge', category: 'traditional', status: 'selling', pods: 'Pod 21',
     builder: 'WL Homes (per brokerage sources)', builderConfidence: 'secondary',
-    builderNote: 'Not confirmed on a City document.',
     product: 'Single-family homes, 195 to 204 platted lots', size: null, gated: 'Not verified', age: 'No age restriction found',
     amenities: 'Not verified', price: { text: 'MLS asking prices of about $0.99 million to $1.85 million for 2026 and 2027 builds', as: 'December 10, 2026', source: 'MLS feed' }, hoa: null,
     cdd: [{ label: 'Parcel A-21', total: 5277.47 }],
