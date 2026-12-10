@@ -219,7 +219,7 @@ export default function AvenirNeighborhoodLanding({ slug }: { slug: string }) {
         <div className={wrap}>
           <figure className="overflow-hidden rounded-2xl border border-slate-200">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ENTRANCE.src} alt={ENTRANCE.alt} width={ENTRANCE.width} height={ENTRANCE.height} decoding="async" className="h-72 w-full object-cover object-[50%_40%] sm:h-96" />
+            <img src={ENTRANCE.src} alt={ENTRANCE.alt} width={ENTRANCE.width} height={ENTRANCE.height} decoding="async" className="h-72 w-full object-cover object-[50%_40%] sm:h-96 sm:object-[50%_15%]" />
             <figcaption className="px-4 py-2 text-xs text-slate-600">
               The main entrance to Avenir, Palm Beach Gardens. Photo by John Oliver, April 2026. This is the entrance to the whole community, not a photo of {n.name}.
             </figcaption>
