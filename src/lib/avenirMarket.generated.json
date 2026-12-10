@@ -1,0 +1,309 @@
+{
+ "generated": "2026-12-10",
+ "window": {
+  "from": "2025-12-10",
+  "to": "2026-12-10"
+ },
+ "neighborhoods": {
+  "panther-national": {
+   "name": "Panther National",
+   "active": {
+    "n": 5,
+    "median": 8850000,
+    "min": 7999999,
+    "max": 12900000
+   },
+   "sold": {
+    "n": 3,
+    "median": 7800000,
+    "min": 4200000,
+    "max": 10000000
+   },
+   "soldPpsf": null,
+   "smallSample": true,
+   "newBuildActive": 1
+  },
+  "apex": {
+   "name": "Apex",
+   "active": {
+    "n": 17,
+    "median": 2018900,
+    "min": 1595000,
+    "max": 3529900
+   },
+   "sold": {
+    "n": 23,
+    "median": 1440900,
+    "min": 959900,
+    "max": 2725000
+   },
+   "soldPpsf": {
+    "n": 23,
+    "median": 394
+   },
+   "smallSample": false,
+   "newBuildActive": 6
+  },
+  "coral-isles": {
+   "name": "Coral Isles",
+   "active": {
+    "n": 8,
+    "median": 2950572,
+    "min": 2399999,
+    "max": 3845858
+   },
+   "sold": {
+    "n": 13,
+    "median": 2033044,
+    "min": 1600000,
+    "max": 3730943
+   },
+   "soldPpsf": {
+    "n": 13,
+    "median": 507
+   },
+   "smallSample": false,
+   "newBuildActive": 2
+  },
+  "lambiance": {
+   "name": "L'Ambiance",
+   "active": {
+    "n": 7,
+    "median": 1299990,
+    "min": 876990,
+    "max": 1895000
+   },
+   "sold": {
+    "n": 9,
+    "median": 1099990,
+    "min": 880000,
+    "max": 1215000
+   },
+   "soldPpsf": {
+    "n": 9,
+    "median": 437
+   },
+   "smallSample": false,
+   "newBuildActive": 4
+  },
+  "solana-bay": {
+   "name": "Solana Bay",
+   "active": {
+    "n": 5,
+    "median": 1450000,
+    "min": 1230000,
+    "max": 2103823
+   },
+   "sold": {
+    "n": 11,
+    "median": 1445000,
+    "min": 1172000,
+    "max": 1950000
+   },
+   "soldPpsf": {
+    "n": 11,
+    "median": 460
+   },
+   "smallSample": false,
+   "newBuildActive": 2
+  },
+  "avondale": {
+   "name": "Avondale",
+   "active": {
+    "n": 9,
+    "median": 975000,
+    "min": 769900,
+    "max": 1249000
+   },
+   "sold": {
+    "n": 41,
+    "median": 835000,
+    "min": 725000,
+    "max": 1549000
+   },
+   "soldPpsf": {
+    "n": 41,
+    "median": 375
+   },
+   "smallSample": false,
+   "newBuildActive": 2
+  },
+  "regency": {
+   "name": "Regency at Avenir",
+   "active": {
+    "n": 14,
+    "median": 1162500,
+    "min": 775000,
+    "max": 1299000
+   },
+   "sold": {
+    "n": 45,
+    "median": 1025000,
+    "min": 745000,
+    "max": 1375000
+   },
+   "soldPpsf": {
+    "n": 44,
+    "median": 383
+   },
+   "smallSample": false,
+   "newBuildActive": 1
+  },
+  "esprit": {
+   "name": "Esprit",
+   "active": {
+    "n": 7,
+    "median": 1196990,
+    "min": 862990,
+    "max": 1499990
+   },
+   "sold": {
+    "n": 1,
+    "median": 1552655,
+    "min": 1552655,
+    "max": 1552655
+   },
+   "soldPpsf": null,
+   "smallSample": true,
+   "newBuildActive": 4
+  },
+  "la-terre": {
+   "name": "La Terre",
+   "active": {
+    "n": 5,
+    "median": 1495000,
+    "min": 1225000,
+    "max": 1535000
+   },
+   "sold": {
+    "n": 8,
+    "median": 1430000,
+    "min": 975000,
+    "max": 2299000
+   },
+   "soldPpsf": {
+    "n": 8,
+    "median": 428
+   },
+   "smallSample": false,
+   "newBuildActive": 0
+  },
+  "watermark": {
+   "name": "Watermark",
+   "active": {
+    "n": 3,
+    "median": 1496000,
+    "min": 1399999,
+    "max": 1499000
+   },
+   "sold": {
+    "n": 4,
+    "median": 1430500,
+    "min": 1250000,
+    "max": 2000000
+   },
+   "soldPpsf": null,
+   "smallSample": true,
+   "newBuildActive": 1
+  },
+  "windgate": {
+   "name": "Windgate",
+   "active": {
+    "n": 3,
+    "median": 1195000,
+    "min": 1150000,
+    "max": 1199000
+   },
+   "sold": {
+    "n": 7,
+    "median": 1150000,
+    "min": 865000,
+    "max": 1220000
+   },
+   "soldPpsf": {
+    "n": 7,
+    "median": 366
+   },
+   "smallSample": true,
+   "newBuildActive": 0
+  },
+  "orchid-isles": {
+   "name": "Orchid Isles",
+   "active": null,
+   "sold": null,
+   "soldPpsf": null,
+   "smallSample": true,
+   "newBuildActive": 0
+  },
+  "longview": {
+   "name": "Longview",
+   "active": null,
+   "sold": null,
+   "soldPpsf": null,
+   "smallSample": true,
+   "newBuildActive": 0
+  },
+  "stone-gate": {
+   "name": "Stone Gate",
+   "active": null,
+   "sold": null,
+   "soldPpsf": null,
+   "smallSample": true,
+   "newBuildActive": 0
+  },
+  "lake-ridge": {
+   "name": "Lake Ridge",
+   "active": {
+    "n": 5,
+    "median": 1144982,
+    "min": 989900,
+    "max": 1850151
+   },
+   "sold": null,
+   "soldPpsf": null,
+   "smallSample": true,
+   "newBuildActive": 1
+  },
+  "essex": {
+   "name": "Essex",
+   "active": null,
+   "sold": null,
+   "soldPpsf": null,
+   "smallSample": true,
+   "newBuildActive": 0
+  }
+ },
+ "unassigned": {
+  "active": 1,
+  "sold": 0,
+  "streets": [
+   ""
+  ]
+ },
+ "avenir": {
+  "active": {
+   "n": 88,
+   "median": 1439950,
+   "min": 769900,
+   "max": 12900000
+  },
+  "sold": {
+   "n": 165,
+   "median": 1119000,
+   "min": 725000,
+   "max": 10000000
+  },
+  "activeExPanther": {
+   "n": 83,
+   "median": 1349990,
+   "min": 769900,
+   "max": 3845858
+  },
+  "soldExPanther": {
+   "n": 162,
+   "median": 1106500,
+   "min": 725000,
+   "max": 3730943
+  }
+ }
+}
