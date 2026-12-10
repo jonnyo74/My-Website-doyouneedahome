@@ -17,6 +17,8 @@
 // Pure data and string helpers, no imports: loaded by the pages, the unit tests
 // and the node:test runner alike.
 
+import { BUILDER_FACTS } from './avenirBuilders.ts'
+
 export const CDD_YEAR = {
   /** Printed wherever a CDD figure appears. */
   fy: 'FY 2026/2027',
@@ -181,6 +183,9 @@ export function costToken(name: string, args: string[]): string {
     case 'hoar': return hoaRangeText(key)
     case 'hoayrr': return hoaYearRangeText(key)
     case 'hoacf': return hoaClubhouseText(key)
+    case 'bldg': return BUILDER_FACTS[key].gated
+    case 'bldage': return BUILDER_FACTS[key].age
+    case 'bldp': return BUILDER_FACTS[key].price.text
     case 'om': return usd2(CDD_OM)
     case 'fy': return CDD_YEAR.fyShort
     case 'cddurl': return CDD_YEAR.sourceUrl

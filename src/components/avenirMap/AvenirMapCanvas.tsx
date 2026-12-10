@@ -51,7 +51,7 @@ function roadLabel(text: string): string {
 
 const SHORT: Record<string, string> = {
   clubhouse: 'Blue Heron Clubhouse',
-  'west-clubhouse': 'Great Egret Clubhouse',
+  'west-clubhouse': 'Great Egret Clubhouse (parcel)',
   school: 'Charter school',
   'town-center': 'Town Center',
   'health-park': 'Health Park (site)',

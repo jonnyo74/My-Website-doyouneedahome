@@ -13,17 +13,17 @@ export const REGENCY: HoodPage = {
   fullName: 'Regency at Avenir',
   metaTitle: 'Regency at Avenir Homes for Sale, Palm Beach Gardens 55+ | DO Homes Group',
   metaDescription:
-    'Regency at Avenir by Toll Brothers: gated 55+ homes in Palm Beach Gardens. Plans, prices, The Pearl clubhouse, HOA and CDD costs, resale and new homes with your own agent.',
+    'Regency at Avenir by Toll Brothers: gated 55+ homes in Palm Beach Gardens. Plans, prices, The Pearl clubhouse, HOA and CDD costs, resale and new homes.',
   lede:
     'Toll Brothers’ gated 55-plus neighborhood of 469 single-story homes, with its own clubhouse, ten plans still on sale and an active resale market.',
   quickFacts: [
     { label: 'Builder', value: 'Toll Brothers', confidence: 'Verified' },
     { label: 'Pod and City record', value: 'Pod 5. Approved November 1, 2018 (Resolution 67, 2018). The City calls it age-restricted', confidence: 'Verified' },
     { label: 'Homes', value: '469 single-story, single-family homes (Toll)', confidence: 'Verified' },
-    { label: 'Age rule', value: 'Toll says “55+ active-adult community.” The specific occupancy rule was not in anything we could read', confidence: 'Open' },
-    { label: 'Collections', value: 'Palms (5 plans, from $674,995) and Tradewinds (5 plans, from $964,995)', confidence: 'Verified' },
+    { label: 'Age rule', value: '{{bldage:regency}}', confidence: 'Open' },
+    { label: 'Collections', value: 'Palms and Tradewinds, 5 plans each: {{bldp:regency}}', confidence: 'Verified' },
     { label: 'Sizes', value: 'Palms 1,883 to 2,421 sq ft; Tradewinds 2,538 to 2,908 sq ft by plan (Toll quotes up to 2,973 on a quick move-in)', confidence: 'Verified' },
-    { label: 'Gated', value: 'Yes. Toll lists both “gated” and “guard gated” without explanation', confidence: 'Verified' },
+    { label: 'Gated', value: '{{bldg:regency}}', confidence: 'Verified' },
     { label: 'Clubhouse', value: 'The Pearl, 30,000 sq ft, opened December 14, 2022, exclusive to Regency residents (Toll)', confidence: 'Verified' },
     { label: 'Monthly HOA', value: '{{hoar:regency}} on listings and sales. Toll states no figure', confidence: 'Reported' },
     { label: 'Yearly CDD', value: '{{cdd:regency:0}} on 50 ft lots, {{cdd:regency:1}} on 60 ft lots, {{fy}}. No Avenir Clubhouse charge', confidence: 'Verified' },

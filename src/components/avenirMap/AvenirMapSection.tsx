@@ -73,7 +73,7 @@ export default function AvenirMapSection({ id = 'avenir-map', focus, headingLeve
             Neighborhood shapes are county parcels filed under each neighborhood’s recorded plat, dissolved into one outline
             (lots, lakes and common areas). Pod-to-name ties come from the City of Palm Beach Gardens project pages and were
             checked against the streets and association owners in the county record. Clubhouse, school, Town Center and Health
-            Park markers sit on the county parcels that carry those names; they are not building footprints. Entrances are
+            Park markers sit on the county parcels that carry those names; they are not building footprints. The Great Egret marker sits on the parcel the county names “Avenir West Clubhouse”. We matched them by name and location, because no street address is published for Great Egret. Entrances are
             where county road centerlines cross Northlake Boulevard, and they do not show gates. County data read {DATA_DATE}.
           </p>
           <p>

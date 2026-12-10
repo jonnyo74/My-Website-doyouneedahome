@@ -6,6 +6,7 @@ import { describe, it } from 'node:test'
 import { readFileSync, readdirSync } from 'node:fs'
 import { BLUE_HERON, GREAT_EGRET, GREAT_EGRET_ACCESS, TOWN_CENTER_LISTED, TOWN_CENTER_OPEN, TOWN_CENTER_TENANTS, blueHeronItem, greatEgretItem, paysBlueHeron, sharedAmenityItems } from './avenirAmenities.ts'
 import { HOODS } from './avenirHoods/index.ts'
+import { BUILDER_FACTS } from './avenirBuilders.ts'
 
 const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), 'utf8')
 const hoodFiles = readdirSync(new URL('./avenirHoods/', import.meta.url)).filter((f) => f.endsWith('.ts') && !['scopes.ts', 'types.ts', 'index.ts'].includes(f))
@@ -88,5 +89,36 @@ describe('Town Center', () => {
   it('leaves construction timelines only on genuinely unfinished work', () => {
     const rows = [...read('./avenir.ts').matchAll(/\{ item: '([^']+)', status: 'Under construction'/g)].map((m) => m[1])
     assert.deepEqual(rows.length, 1); assert.match(rows[0], /Health Park/)
+  })
+})
+
+describe('builder facts are typed once', () => {
+  it('every satellite prints the central gated, age and price statements', () => {
+    for (const h of HOODS) {
+      const f = BUILDER_FACTS[h.key]
+      assert.ok(f, `${h.key} needs builder facts`)
+      const val = (re: RegExp) => h.quickFacts.find((q) => re.test(q.label))?.value ?? ''
+      assert.equal(val(/^Gated/), f.gated, `${h.key} gated`)
+      if (val(/^Age/)) assert.equal(val(/^Age/), f.age, `${h.key} age`)
+      if (h.key !== 'orchid-isles') assert.ok(h.quickFacts.some((q) => /price|Collections|Series/i.test(q.label) && q.value.includes(f.price.text)), `${h.key} price`)
+    }
+  })
+  it('the hub registry reads the same facts', () => {
+    const reg = read('./avenirNeighborhoods.ts')
+    for (const k of Object.keys(BUILDER_FACTS)) {
+      for (const f of ['gated', 'age', 'price']) assert.ok(reg.includes(`${f}: BUILDER_FACTS['${k}']${f === 'price' ? '' : '.' + f}`), `${k} ${f}`)
+    }
+  })
+})
+
+describe('search snippets', () => {
+  it('the hub description served by the page matches the one in avenir.ts and fits a snippet', () => {
+    const meta = /description:\s*'([^']+)'/.exec(read('./avenir.ts'))![1]
+    const served = /metaTitle: 'Avenir Homes for Sale[^']*',\s*metaDescription:\s*'([^']+)'/.exec(read('./communities.ts'))![1]
+    assert.equal(served, meta)
+    assert.ok(served.length >= 120 && served.length <= 160, String(served.length))
+  })
+  it('neighborhood descriptions fit a snippet', () => {
+    for (const h of HOODS) assert.ok(h.metaDescription.length <= 160, `${h.key} description ${h.metaDescription.length}`)
   })
 })

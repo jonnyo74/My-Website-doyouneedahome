@@ -13,7 +13,7 @@ export const CORAL_ISLES: HoodPage = {
   fullName: 'Coral Isles at Avenir',
   metaTitle: 'Coral Isles at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
   metaDescription:
-    'Coral Isles at Avenir: Kenco estate homes on quarter-acre lots in Palm Beach Gardens. Plans, true yearly costs with CDD, live listings, and buying new or resale.',
+    'Coral Isles at Avenir: Kenco estate homes on quarter-acre lots in Palm Beach Gardens. Plans, true yearly costs with CDD, live listings, and new or resale.',
   lede:
     'Kenco’s gated estate neighborhood of quarter-acre homesites, now in what the builder calls its final lot release. Few homes, large plans and the highest prices in this group of pages.',
   quickFacts: [
@@ -23,9 +23,9 @@ export const CORAL_ISLES: HoodPage = {
     { label: 'Home types', value: 'Single-family estates, one and two stories, about 3,000 to over 6,000 A/C sq ft', confidence: 'Verified' },
     { label: 'Plans', value: 'Seven on the builder’s page, from 3,247 A/C sq ft (Antigua) to 6,034 (Dominica Grande)', confidence: 'Verified' },
     { label: 'Lots', value: 'Quarter-acre homesites. Lot widths in feet are not published', confidence: 'Verified' },
-    { label: 'Builder price statement', value: '“From over $1.6 million to over $3 million” (Kenco broker page, 2026-12-10)', confidence: 'Verified' },
-    { label: 'Age restriction', value: 'None found', confidence: 'Open' },
-    { label: 'Gated', value: 'Yes (Kenco)', confidence: 'Verified' },
+    { label: 'Builder price statement', value: '{{bldp:coral-isles}} (Kenco broker page, 2026-12-10)', confidence: 'Verified' },
+    { label: 'Age restriction', value: '{{bldage:coral-isles}}', confidence: 'Open' },
+    { label: 'Gated', value: '{{bldg:coral-isles}}', confidence: 'Verified' },
     { label: 'Monthly HOA', value: 'No builder or association figure. Listings show {{hoaand:coral-isles}}, which cannot both be right', confidence: 'Open' },
     { label: 'Neighborhood amenities', value: 'None found. Uses Avenir’s community amenities', confidence: 'Open' },
     { label: 'New and resale', value: 'Both. Kenco is releasing its last lots and the MLS shows resale homes', confidence: 'Verified' },
@@ -147,7 +147,7 @@ export const CORAL_ISLES: HoodPage = {
     { q: 'Who builds Coral Isles?', a: 'Kenco Communities. Its page for Avenir lists seven plans and a closeout of final lots. The City’s 2019 record for Pod 4 names Kenco Communities at Avenir, LLC.' },
     { q: 'How big are the lots?', a: 'Kenco describes quarter-acre homesites. It does not publish widths in feet or a lot map.' },
     { q: 'How many homes will there be?', a: 'A 2020 press report says 107. The county shows 108 lots, and the City’s page lists no count. A Kenco broker page also says “five” estates while its main page lists seven plans, so the builder’s own pages differ.' },
-    { q: 'What does it cost to buy in Coral Isles?', a: 'Kenco says “from over $1.6 million to over $3 million.” What actually sells depends on plan size, lot and pool, and the closed sales on this page show recent results.' },
+    { q: 'What does it cost to buy in Coral Isles?', a: 'Kenco says {{bldp:coral-isles}}. What actually sells depends on plan size, lot and pool, and the closed sales on this page show recent results.' },
     { q: 'What is the HOA?', a: 'We could not confirm it. Listings show {{hoaand:coral-isles}} a month. Get the association budget before you rely on either.' },
     { q: 'What is the CDD in Coral Isles?', a: '{{cdd:coral-isles:0}} a year gross for {{fy}}, including the Avenir Clubhouse lines. It is on the property tax bill.' },
     { q: 'Is Kenco still selling?', a: 'Yes. On December 10, 2026 its page showed “Grand Closeout - Final Lot Release” and a quick-occupancy list. That can change quickly, so ask us to confirm before relying on it.' },

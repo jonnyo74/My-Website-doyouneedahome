@@ -25,7 +25,7 @@ export const AMENITY_URLS = {
 
 export type AmenityStatus = 'Open' | 'Under construction' | 'Confirm'
 export type AmenityScope = 'Neighborhood only' | 'Avenir community-wide' | 'Optional or paid' | 'Not included'
-export interface AmenityItem { name: string; text: string; scope: AmenityScope; status?: AmenityStatus }
+export interface AmenityItem { name: string; text: string; scope: AmenityScope; status?: AmenityStatus; href?: string; hrefLabel?: string }
 
 // ── The two master clubhouses ────────────────────────────────────────────
 
@@ -75,40 +75,40 @@ export const paysBlueHeron = (key: string) => (CLUBHOUSE_CHARGED as readonly str
 export const ACCESS_SUMMARY =
   'Access depends on the neighborhood. Blue Heron serves the neighborhoods that pay the District’s Avenir Clubhouse assessment. Great Egret is described as serving Avenir’s western neighborhoods, and access is stated in writing only for some of them. Regency has its own clubhouse, Esprit is building one, and Panther National is a separate private club. No Avenir page assumes that every resident can use both clubhouses.'
 
+const HUB_AMENITIES = '/communities/avenir#amenities'
+
 export function blueHeronItem(key: string): AmenityItem {
-  const lead = `${BLUE_HERON.name}, also called ${BLUE_HERON.aka}, at ${BLUE_HERON.address}: ${BLUE_HERON.sqft} with ${BLUE_HERON.features}.`
+  const where = `${BLUE_HERON.name}, also called ${BLUE_HERON.aka}, is the District-run clubhouse at ${BLUE_HERON.address}.`
+  const base = { name: `${BLUE_HERON.name} (${BLUE_HERON.aka})`, status: 'Open' as const, href: HUB_AMENITIES, hrefLabel: 'Facilities and fees on the Avenir guide' }
   if (paysBlueHeron(key)) {
     return {
-      name: `${BLUE_HERON.name} (${BLUE_HERON.aka})`,
-      text: `${lead} This parcel is on the District’s list that pays the Avenir Clubhouse assessment, which is part of the yearly charge in the cost table. Guest rules and any further fees are in the District’s fee schedule.`,
+      ...base,
+      text: `${where} This parcel is on the District’s list that pays the Avenir Clubhouse assessment, which is part of the yearly charge in the cost table. Guest rules and any further fees are in the District’s fee schedule.`,
       scope: 'Avenir community-wide',
-      status: 'Open',
     }
   }
   return {
-    name: `${BLUE_HERON.name} (${BLUE_HERON.aka})`,
-    text: `${lead} This parcel is not on the District’s list that pays the Avenir Clubhouse assessment, so access is not included in the yearly District charge. The District’s fee schedule lists a non-resident patron fee (${BLUE_HERON.fee}). Ask the association what applies to a household here.`,
+    ...base,
+    text: `${where} This parcel is not on the District’s list that pays the Avenir Clubhouse assessment, so access is not included in the yearly District charge. The District’s fee schedule lists a non-resident patron fee (${BLUE_HERON.fee}). Ask the association what applies to a household here.`,
     scope: 'Optional or paid',
-    status: 'Open',
   }
 }
 
 export function greatEgretItem(key: string): AmenityItem {
   const a = GREAT_EGRET_ACCESS[key]
-  const lead = `${GREAT_EGRET.name}: ${GREAT_EGRET.acres} acres serving ${GREAT_EGRET.serves}, opened in ${GREAT_EGRET.opened}, with ${GREAT_EGRET.features}.`
+  const base = { name: GREAT_EGRET.name, status: 'Open' as const, href: HUB_AMENITIES, hrefLabel: 'Facilities on the Avenir guide' }
+  const lead = `${GREAT_EGRET.name} opened in ${GREAT_EGRET.opened} and is described as serving ${GREAT_EGRET.serves}.`
   if (a?.access === 'builder-states-access') {
     return {
-      name: GREAT_EGRET.name,
+      ...base,
       text: `${lead} Access for this neighborhood is stated by its builder (${a.source}). Membership, fees and guest rules are not published, so confirm them in writing.`,
       scope: 'Avenir community-wide',
-      status: 'Open',
     }
   }
   return {
-    name: GREAT_EGRET.name,
+    ...base,
     text: `${lead} No document we read states whether this neighborhood has access, or on what terms. Confirm it in writing before you rely on it.`,
     scope: 'Optional or paid',
-    status: 'Open',
   }
 }
 
@@ -155,9 +155,11 @@ export const TOWN_CENTER_OPEN_NAMES = TOWN_CENTER_OPEN.map((t) => t.name).join('
 export function townCenterItem(): AmenityItem {
   return {
     name: 'Avenir Town Center',
-    text: `${TOWN_CENTER_SUMMARY} Publix and Publix Liquors are confirmed open; other tenants are listed on the Avenir hub page with their status. The Town Center is on Northlake Boulevard, outside the neighborhood gates.`,
+    text: 'Publix and Publix Liquors are open at Avenir Town Center on Northlake Boulevard, outside the neighborhood gates. Other tenants and their status are on the Avenir guide.',
     scope: 'Avenir community-wide',
     status: 'Open',
+    href: '/communities/avenir#town-center',
+    hrefLabel: 'Town Center status on the Avenir guide',
   }
 }
 

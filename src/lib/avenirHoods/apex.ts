@@ -13,7 +13,7 @@ export const APEX: HoodPage = {
   fullName: 'Apex at Avenir',
   metaTitle: 'Apex at Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
   metaDescription:
-    'Apex at Avenir in Palm Beach Gardens: GL Homes plans and prices, true yearly cost with CDD, live homes for sale, and how to buy new or resale with your own agent.',
+    'Apex at Avenir in Palm Beach Gardens: GL Homes plans and prices, true yearly cost with CDD, live homes for sale, and how to buy new or resale.',
   lede:
     'GL Homes’ gated, all-ages neighborhood in the west of Avenir: 562 planned homes, two plan collections, and one of the widest price spreads in the community.',
   quickFacts: [
@@ -22,9 +22,9 @@ export const APEX: HoodPage = {
     { label: 'Planned homes', value: '562 single-family homes (City narrative, 2022). One listing site says “over 550”', confidence: 'Reported' },
     { label: 'Home types', value: 'Single-family, one and two stories, 1,905 to 5,502 A/C sq ft, 2 to 5 bedrooms', confidence: 'Verified' },
     { label: 'Collections', value: 'Pinnacle (8 plans) and Summit (6 plans)', confidence: 'Verified' },
-    { label: 'Builder starting prices', value: 'Pinnacle “from the $960s”, Summit “from $1.4M” (GL Homes, 2026-12-10)', confidence: 'Verified' },
-    { label: 'Age restriction', value: 'None. GL Homes calls it a community “for all ages”', confidence: 'Verified' },
-    { label: 'Gated', value: 'Yes, with a staffed gatehouse the builder describes as 24-hour', confidence: 'Verified' },
+    { label: 'Builder starting prices', value: '{{bldp:apex}} (GL Homes, 2026-12-10)', confidence: 'Verified' },
+    { label: 'Age restriction', value: '{{bldage:apex}}', confidence: 'Verified' },
+    { label: 'Gated', value: '{{bldg:apex}}', confidence: 'Verified' },
     { label: 'Monthly HOA', value: '{{hoa:apex}} on one closed sale (Oct 2025). A listing site shows {{hoar:apex}}. No association statement found', confidence: 'Reported' },
     { label: 'Yearly CDD', value: 'See the cost table: {{cdd:apex:0}} on 50 ft lots, {{cdd:apex:1}} on 62 ft lots ({{fy}})', confidence: 'Verified' },
     { label: 'Neighborhood amenities', value: 'None of its own found beyond the gate. The Great Egret Clubhouse is open, and GL Homes names it for Apex residents', confidence: 'Open' },

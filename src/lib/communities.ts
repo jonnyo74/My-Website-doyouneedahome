@@ -4219,7 +4219,7 @@ export const neighborhoods: CommunityItem[] = [
     dateModified: '2026-12-10',
     metaTitle: 'Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
     metaDescription:
-      'Avenir in Palm Beach Gardens: every neighborhood mapped, builders, CDD and HOA costs, Blue Heron and Great Egret clubhouses, the open Town Center, live homes for sale and new-construction guidance.',
+      'Avenir in Palm Beach Gardens: neighborhoods mapped, builders, CDD and HOA costs, open clubhouses and Town Center, live homes for sale.',
     description: 'A master-planned community in Palm Beach Gardens with 18 separately named neighborhoods, from active adult and townhomes to estate homes and a private golf club.',
     overview:
       'Avenir is one of the largest and most significant luxury master-planned communities in Palm Beach Gardens. Spanning thousands of acres, Avenir was designed as a long-term lifestyle destination — combining estate-level homes, multiple residential villages, resort-style amenities, preserved natural space, and rapidly expanding retail and commercial development.\n\nThis is not a single neighborhood — it\'s an entire luxury growth corridor. Buyers entering now are still positioning ahead of full build-out, something that\'s no longer possible in most established Palm Beach Gardens communities. As retail fills in, infrastructure completes, and neighborhoods mature, Avenir is on track to become one of the county\'s most complete live-work-play destinations. DiVosta is opening two new communities within Avenir — Orchid Isles and Avondale — with broker previews beginning in late 2026.',
