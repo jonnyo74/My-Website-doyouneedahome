@@ -13,7 +13,10 @@
 //  * Panther National has its own page. Nothing here restates its membership terms.
 
 import { FACTS_DATE, FACTS_ISO, NEIGHBORHOODS, COUNTY_DATE } from './avenirNeighborhoods'
-import { CDD_CLUBHOUSE, CDD_OM, CDD_YEAR, MILLAGE, cddSpan, clubhouseTotal, hoaSpan, usd, usd2 } from './avenirCosts'
+import { CDD_CLUBHOUSE, CDD_OM, CDD_YEAR, CLUBHOUSE_CHARGED, MILLAGE, cddSpan, clubhouseTotal, hoaSpan, usd, usd2 } from './avenirCosts'
+import { ACCESS_SUMMARY, AMENITY_URLS, BLUE_HERON, GREAT_EGRET, TOWN_CENTER_LISTED, TOWN_CENTER_OPEN, TOWN_CENTER_SUMMARY } from './avenirAmenities'
+
+const NAMES: Record<string, string> = Object.fromEntries(NEIGHBORHOODS.map((n) => [n.key, n.name]))
 
 const CDD_FY = CDD_YEAR.fy
 
@@ -24,7 +27,7 @@ export const REVIEWED = { facts: FACTS_DATE, factsIso: FACTS_ISO }
 export const META = {
   title: 'Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
   description:
-    'Avenir in Palm Beach Gardens: every neighborhood mapped, builders, CDD and HOA costs, town center status, live homes for sale and new-construction guidance.',
+    'Avenir in Palm Beach Gardens: neighborhoods mapped, builders, CDD and HOA costs, open clubhouses and Town Center, live homes for sale.',
 }
 
 export const URLS = {
@@ -130,35 +133,36 @@ export const COST_SOURCE_NOTE = `CDD figures: ${CDD_FY} final budget, published 
 
 export const AMENITY_GROUPS: { heading: string; intro: string; items: { name: string; text: string; status: 'Open' | 'Under construction' | 'Confirm' }[] }[] = [
   {
-    heading: 'Community-wide (CDD)',
-    intro: 'Run by the community development district. Access terms differ by whether you pay the clubhouse assessment.',
+    heading: 'Master community clubhouses',
+    intro: ACCESS_SUMMARY,
     items: [
-      { name: 'Avenir Clubhouse, 12255 Avenir Drive', text: 'Opened March 1, 2022. Six clay and two hard tennis courts and six pickleball courts. Open to owners who pay the annual user fee on the tax bill, designated renters, and non-resident patrons ($3,727.50 for FY 2025/26 per the district’s fee schedule).', status: 'Open' },
+      { name: `${BLUE_HERON.name} (${BLUE_HERON.aka}), ${BLUE_HERON.address}`, text: `${BLUE_HERON.sqft} with ${BLUE_HERON.features}. Opened ${BLUE_HERON.opened}. It is operated by the community development district and serves the neighborhoods that pay the Avenir Clubhouse assessment: ${CLUBHOUSE_CHARGED.map((k) => NAMES[k] ?? k).join(', ')}. Designated renters and non-resident patrons may use it by fee (${BLUE_HERON.fee} for non-resident patrons, per the district’s fee schedule).`, status: 'Open' },
+      { name: `${GREAT_EGRET.name}, western Avenir`, text: `${GREAT_EGRET.acres} acres with ${GREAT_EGRET.features}. Opened in ${GREAT_EGRET.opened} and described by the developer as serving ${GREAT_EGRET.serves}. Builders state resident access for Apex, Esprit, L’Ambiance and Orchid Isles. For other neighborhoods, no membership, fee or eligibility terms are published, so confirm access in writing.`, status: 'Open' },
     ],
   },
   {
-    heading: 'Neighborhood-exclusive',
-    intro: 'Built by a builder or developer for its own neighborhoods. Resident-only unless the neighborhood says otherwise.',
+    heading: 'Neighborhood and club amenities',
+    intro: 'Built by a builder or developer for its own neighborhood, or run as a separate private club. Resident-only unless the neighborhood says otherwise, and none of it is included in the master clubhouses above.',
     items: [
-      { name: 'Regency at Avenir clubhouse', text: 'Toll Brothers’ private clubhouse for Regency residents.', status: 'Open' },
-      { name: 'Esprit clubhouse', text: 'Kolter Homes broke ground on a resident-exclusive clubhouse on March 13, 2026.', status: 'Under construction' },
-      { name: 'Great Egret Clubhouse (west side)', text: 'A 28,000 sq ft clubhouse that GL Homes reported open on August 13, 2026. A 2024 release names GL, Kolter, Kenco and WL Homes communities as users. Membership terms and the operator could not be verified, and we could not confirm it is the same facility as the county’s “Avenir West Clubhouse” parcel.', status: 'Confirm' },
-      { name: 'Panther National Club', text: 'A private golf club inside Avenir. Membership is required and separate from buying a home; see the Panther National page for its status and terms.', status: 'Open' },
+      { name: 'Regency at Avenir: The Pearl clubhouse', text: 'Toll Brothers’ private clubhouse for Regency residents, opened December 14, 2022.', status: 'Open' },
+      { name: 'Esprit at Avenir clubhouse', text: 'Kolter Homes broke ground on a resident-exclusive clubhouse on March 13, 2026. The Esprit page tracks its current status.', status: 'Under construction' },
+      { name: 'Panther National Club', text: 'A private golf club inside Avenir. Membership is required and separate from buying a home; see the Panther National page for its facilities and terms.', status: 'Open' },
     ],
   },
 ]
 
 // ── Town center and future development ───────────────────────────────────
 
-export type DevStatus = 'Completed' | 'Under construction' | 'Approved' | 'Proposed' | 'Unverified'
+export type DevStatus = 'Open' | 'Under construction' | 'Approved' | 'Proposed' | 'Unverified'
 
 export const TOWN_CENTER: { item: string; status: DevStatus; date: string; detail: string; source: string }[] = [
-  { item: 'Publix, 12535 Northlake Blvd', status: 'Completed', date: 'Opened May 21, 2026', detail: '48,387 sq ft supermarket in the Avenir Town Center.', source: 'Publix' },
-  { item: 'Walgreens', status: 'Unverified', date: 'Reported open', detail: 'Reported open by listing and community sources; the opening date was not confirmed.', source: 'Secondary' },
-  { item: 'Town Center tenants', status: 'Unverified', date: 'Announced April 27, 2026', detail: 'A tenant list was announced. Which tenants are open was not confirmed; check before you rely on any one.', source: 'Developer release' },
-  { item: 'Town Center site plan', status: 'Approved', date: 'August 4, 2022', detail: 'City site plan allows up to 29 buildings.', source: 'City of Palm Beach Gardens' },
+  { item: 'Publix, 12535 Northlake Blvd', status: 'Open', date: 'Opened May 21, 2026', detail: '48,387 sq ft supermarket, store 1800, with a pharmacy, deli, bakery and curbside pickup.', source: 'Publix' },
+  { item: 'Publix Liquors, 12525 Northlake Blvd, Suite 130', status: 'Open', date: 'Operating', detail: 'The Publix liquor store at the Town Center.', source: 'Publix' },
+  { item: 'Walgreens and everyday services', status: 'Open', date: 'Reported open', detail: `Reported open: ${TOWN_CENTER_OPEN.filter((t) => !t.confirmed).map((t) => t.name).join(', ')}. Open status comes from local reporting dated November 12, 2026; confirm hours with the business.`, source: 'Palm Beach Post and local sources' },
+  { item: 'Other developer-listed tenants', status: 'Unverified', date: 'Listed by the developer', detail: `${TOWN_CENTER_LISTED.map((t) => t.name).join(', ')}. The developer lists them at the Town Center; we could not confirm each one is open.`, source: 'Avenir developer site' },
+  { item: 'Town Center site plan', status: 'Approved', date: 'August 4, 2022', detail: 'City site plan allows up to 29 buildings. About 200,000 sq ft of retail and up to 1.8 million sq ft of offices are approved.', source: 'City of Palm Beach Gardens' },
   { item: 'Avenir Health Park (Jupiter Medical Center)', status: 'Under construction', date: 'Groundbreaking June 24, 2026', detail: '29 beds and about 53,000 sq ft. The hospital system states an early-2028 opening.', source: 'Jupiter Medical Center' },
-  { item: 'Avenir Town Center Phase II', status: 'Approved', date: 'Site plan October 9, 2025', detail: 'City approval for the second phase. Construction status was not confirmed.', source: 'City of Palm Beach Gardens' },
+  { item: 'Avenir Town Center, further phases', status: 'Approved', date: 'Site plan October 9, 2025', detail: 'City approval for additional Town Center development. Construction status was not confirmed.', source: 'City of Palm Beach Gardens' },
   { item: 'Panther Lifestyle Center, Phase 1', status: 'Approved', date: 'Site plan September 4, 2025', detail: 'Part of Panther National’s club facilities. See that page for the developer’s schedule.', source: 'City of Palm Beach Gardens' },
   { item: 'Community farm and dog park (Parcel H)', status: 'Approved', date: 'June 5, 2025', detail: 'City approval. The CDD says the developer remains obligated to build it; no opening date was found.', source: 'City / Avenir CDD' },
   { item: 'Lumiere (Pod 17) and Le Rivage (Pod 19)', status: 'Approved', date: 'June 4, 2026', detail: 'City approval of 144 and 149 lots. Neither is platted and no sales were found.', source: 'City of Palm Beach Gardens' },
@@ -232,11 +236,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What amenities are included?',
-    a: 'It varies. The CDD’s Avenir Clubhouse serves owners who pay its assessment, Regency has a private clubhouse, an Esprit clubhouse is under construction, and a west-side clubhouse is reported open. Panther National is a separate private club. See the amenities section for what is open, under construction or unconfirmed.',
+    a: `Both master clubhouses are open: the ${BLUE_HERON.name} (the Avenir Clubhouse, opened ${BLUE_HERON.opened}) and the ${GREAT_EGRET.name} (opened ${GREAT_EGRET.opened}). ${ACCESS_SUMMARY}`,
   },
   {
     q: 'What is the status of Avenir Town Center?',
-    a: 'Publix opened May 21, 2026, and the site plan allows up to 29 buildings. A Jupiter Medical Center health park broke ground June 24, 2026, with an early-2028 opening stated by the hospital. Hotel and office space are entitled but have no schedule. The timeline on this page marks each item completed, under construction, approved or proposed.',
+    a: `${TOWN_CENTER_SUMMARY} Publix opened May 21, 2026, and Publix Liquors operates beside it. A Jupiter Medical Center health park broke ground June 24, 2026, with an early-2028 opening stated by the hospital. Hotel and office space are entitled but have no schedule.`,
   },
   {
     q: 'Should I have my own real estate agent when visiting a builder?',
@@ -289,14 +293,19 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
       { label: 'Toll Brothers: Regency at Avenir', url: URLS.tollRegency, used: 'Regency starting prices and gated, age-restricted status' },
       { label: 'DiVosta: Orchid Isles', url: URLS.divostaOrchid, used: 'Orchid Isles gating and starting price (builder conflict noted)' },
       { label: 'Avenir community site: builders', url: URLS.avenirBuilders, used: 'Builder names and Coral Isles marketing range (secondary)' },
-      { label: 'GL Homes: Great Egret Clubhouse', url: URLS.glClubhouse, used: 'West-side clubhouse reported open' },
+      { label: 'Avenir: clubhouses', url: AMENITY_URLS.clubhouses, used: 'Blue Heron and Great Egret facility lists. Developer marketing; no access or fee terms' },
+      { label: 'Avenir: Great Egret Clubhouse announcement (August 24, 2026)', url: AMENITY_URLS.greatEgretAnnouncement, used: 'Great Egret Clubhouse is open; facilities' },
+      { label: 'GL Homes: Great Egret Clubhouse', url: URLS.glClubhouse, used: 'Builder statement of Apex resident access' },
       { label: 'Kolter Homes: Esprit clubhouse groundbreaking', url: URLS.espritClubhouse, used: 'Esprit clubhouse under construction' },
     ],
   },
   {
     group: 'Retail and health',
     items: [
-      { label: 'Publix: new Palm Beach Gardens store (May 21, 2026)', url: URLS.publix, used: 'Publix opening and size' },
+      { label: 'Publix: Palm Beach Gardens store (opened May 21, 2026)', url: URLS.publix, used: 'Publix opening and size' },
+      { label: 'Publix: store 1800, Avenir Town Center', url: AMENITY_URLS.publixStore, used: 'Store address, departments, Publix Liquors' },
+      { label: 'Avenir: Town Center', url: AMENITY_URLS.townCenter, used: 'Developer tenant list and approved square footage' },
+      { label: 'Palm Beach Post: restaurants and shops opening at Avenir (updated November 12, 2026)', url: AMENITY_URLS.tenantReport, used: 'Which Town Center tenants are open. Secondary report' },
       { label: 'Jupiter Medical Center: Avenir Health Park groundbreaking', url: URLS.jupiterMed, used: 'Health Park size and stated opening' },
     ],
   },
@@ -316,8 +325,9 @@ export const NOT_VERIFIED: string[] = [
   'Zoned schools for any Avenir address.',
   'Per-lot CDD principal outstanding and prepayment amounts.',
   'Insurance costs and which Property Appraiser tax code applies to each lot.',
-  'Which Town Center tenants are open, and the Walgreens opening date.',
-  'Whether the west-side Great Egret Clubhouse is the same facility as the county’s Avenir West Clubhouse parcel, and its membership terms.',
+  'Which Town Center tenants beyond Publix and Publix Liquors are open. Most rest on one news report and change often.',
+  'Membership, fee and eligibility terms for the Great Egret Clubhouse, and whether neighborhoods other than Apex, Esprit, L’Ambiance and Orchid Isles have access.',
+  'Whether the county’s Avenir West Clubhouse parcel is the Great Egret Clubhouse. We match them by name and location; no street address is published.',
   'Whether Apex is age-restricted. We treat it as unrestricted.',
   'Completion dates for road work on Coconut Boulevard, Northlake Boulevard and the Beeline Highway.',
   'Drive times. We publish none.',

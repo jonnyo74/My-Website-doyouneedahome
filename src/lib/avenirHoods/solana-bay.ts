@@ -1,4 +1,5 @@
 import type { HoodPage } from './types.ts'
+import { sharedAmenityItems } from '../avenirAmenities.ts'
 import { hoodScope } from './scopes.ts'
 
 // Solana Bay at Avenir (Pod 9). Sources read 2026-12-10.
@@ -71,8 +72,7 @@ export const SOLANA_BAY: HoodPage = {
       'Akel’s releases mention resort-style amenities, but no list that belongs to Solana Bay alone. Its amenity description is Avenir’s.',
     items: [
       { name: 'Gated entry with water features', text: 'Akel describes a grand entry with three cascading water features. Guard staffing is not stated.', scope: 'Neighborhood only', status: 'Confirm' },
-      { name: 'Avenir clubhouse amenities', text: 'Pools, an eight-person spa, cabanas, sports courts and a fitness center with a spin and yoga room, per Akel’s page. This parcel pays the Avenir Clubhouse assessment.', scope: 'Avenir community-wide', status: 'Open' },
-      { name: 'Great Egret Clubhouse', text: 'Described as serving western neighborhoods. Access for this parcel is not stated.', scope: 'Avenir community-wide', status: 'Confirm' },
+      ...sharedAmenityItems('solana-bay'),
       { name: 'Golf', text: 'Panther National and Sand Hill Crane need separate membership or play terms.', scope: 'Optional or paid' },
     ],
   },

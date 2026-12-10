@@ -1,4 +1,5 @@
 import type { HoodPage } from './types.ts'
+import { sharedAmenityItems } from '../avenirAmenities.ts'
 import { hoodScope } from './scopes.ts'
 
 // L'Ambiance at Avenir (Pod 20). Sources read 2026-12-10.
@@ -30,14 +31,14 @@ export const LAMBIANCE: HoodPage = {
     { label: 'Age restriction', value: 'None found', confidence: 'Open' },
     { label: 'Monthly HOA', value: 'Conflicting: {{hoa:lambiance}} on a July 2026 sale; {{hoalo:lambiance}} in undated marketing, plus a separate clubhouse fee of {{hoacf:lambiance}}', confidence: 'Open' },
     { label: 'Yearly CDD', value: '{{cdd:lambiance:0}} (55 ft) or {{cdd:lambiance:1}} (65 ft), {{fy}}', confidence: 'Verified' },
-    { label: 'Neighborhood amenities', value: 'None of its own found. Residents use the Great Egret Clubhouse', confidence: 'Open' },
+    { label: 'Neighborhood amenities', value: 'None of its own found. Residents use the Great Egret Clubhouse (open; terms not published)', confidence: 'Open' },
     { label: 'New and resale', value: 'Both. Kolter is selling and the MLS shows resale homes', confidence: 'Verified' },
   ],
   about: [
     'L’Ambiance is Kolter’s smaller Avenir neighborhood. It has 144 homes, and about half carried a home on the county roll this year. Kolter’s plans run from 1,911 to 2,776 living square feet, and most can be extended with a flex room, a bonus room or an extra bedroom. Prices start in the low-to-mid $800,000s for the smallest plans.',
     'A neighborhood this size makes a small market. Few homes are listed at a time, so a buyer who sees one they like should compare it with the builder’s offer on the same plan the same day. The MLS shows new and resale homes together, and prices overlap.',
     'Two numbers deserve care. The first is the HOA, where we found a July 2026 sale at {{hoa:lambiance}} a month and a marketing page at {{hoalo:lambiance}} plus a clubhouse fee of {{hoacf:lambiance}}. The marketing page is undated and the sale is dated, so we lean to {{hoa:lambiance}} and say it is unconfirmed. The second is the yearly District charge, which at about {{cdda:lambiance}} is among the lowest in Avenir because L’Ambiance is not on the Avenir Clubhouse list.',
-    'There is no private clubhouse here. Kolter points L’Ambiance buyers to the Great Egret Clubhouse across the street. Its restaurant and resort pool were described by the developer as part of a later phase, so ask which parts are open when you tour.',
+    'There is no private clubhouse here. Kolter points L’Ambiance buyers to the Great Egret Clubhouse across the street, which is open with a full-service restaurant, a resort-style pool, courts and a spa. Ask for the access terms and fees in writing when you tour.',
   ],
   versus: [
     {
@@ -80,7 +81,7 @@ export const LAMBIANCE: HoodPage = {
       'We found no amenity that belongs to L’Ambiance alone. Kolter’s page names the Great Egret Clubhouse for residents. How access works and what it costs are not published.',
     items: [
       { name: 'Gated entry', text: 'Kolter calls it gated. A marketing page mentions an Envera gate system.', scope: 'Neighborhood only', status: 'Confirm' },
-      { name: 'Great Egret Clubhouse', text: 'Kolter names it for residents: full-service restaurant, bars, fitness center, playgrounds and sports courts. The developer describes the restaurant and resort pool as a later phase, so confirm what is open.', scope: 'Avenir community-wide', status: 'Under construction' },
+      ...sharedAmenityItems('lambiance'),
       { name: 'Clubhouse fee', text: 'A marketing page lists a monthly clubhouse fee of {{hoacf:lambiance}}. Whether it is required is not confirmed.', scope: 'Optional or paid', status: 'Confirm' },
       { name: 'Golf', text: 'Panther National and Sand Hill Crane are inside Avenir and need separate membership or play terms.', scope: 'Optional or paid' },
     ],
@@ -162,7 +163,7 @@ export const LAMBIANCE: HoodPage = {
     'The current HOA and whether a clubhouse fee is required.',
     'Prices for six of the eight plans and the standard-features list.',
     'Lot widths by plan and premiums.',
-    'Which parts of the Great Egret Clubhouse are open, and access terms.',
+    'Great Egret Clubhouse membership terms and fees for L’Ambiance residents.',
     'Kolter’s broker policy.',
     'Whether named collections exist. They appear only on a marketing page.',
     'School assignment for a specific address.',

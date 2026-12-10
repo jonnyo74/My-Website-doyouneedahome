@@ -1,4 +1,5 @@
 import type { HoodPage } from './types.ts'
+import { sharedAmenityItems } from '../avenirAmenities.ts'
 import { hoodScope } from './scopes.ts'
 
 // Regency at Avenir (Pod 5). Sources read 2026-12-10.
@@ -83,7 +84,7 @@ export const REGENCY: HoodPage = {
       { name: 'The Pearl clubhouse', text: '30,000 sq ft, opened in December 2022 and exclusive to Regency residents per Toll. Resort pool and spa, fitness and wellness, yoga, tennis, pickleball, bocce, golf simulator, art room, ballroom, café, card rooms and an on-site lifestyle director.', scope: 'Neighborhood only', status: 'Open' },
       { name: 'Gated entry', text: 'Toll lists both “gated” and “guard gated.” Hours and staffing are not stated.', scope: 'Neighborhood only', status: 'Confirm' },
       { name: 'Avenir bike and walking paths', text: 'Toll mentions access to the surrounding paths.', scope: 'Avenir community-wide' },
-      { name: 'Blue Heron and Great Egret clubhouses', text: 'One broker source says Regency is not assigned to them. No official source states access or fees.', scope: 'Not included', status: 'Confirm' },
+      ...sharedAmenityItems('regency'),
       { name: 'Golf', text: 'Panther National and Sand Hill Crane are inside Avenir and need separate membership or play terms.', scope: 'Optional or paid' },
     ],
   },

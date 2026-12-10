@@ -1,4 +1,5 @@
 import type { HoodPage } from './types.ts'
+import { sharedAmenityItems } from '../avenirAmenities.ts'
 import { hoodScope } from './scopes.ts'
 
 // Apex at Avenir (Pod 15). Sources read 2026-12-10; see `sources` and `notVerified`.
@@ -26,12 +27,12 @@ export const APEX: HoodPage = {
     { label: 'Gated', value: 'Yes, with a staffed gatehouse the builder describes as 24-hour', confidence: 'Verified' },
     { label: 'Monthly HOA', value: '{{hoa:apex}} on one closed sale (Oct 2025). A listing site shows {{hoar:apex}}. No association statement found', confidence: 'Reported' },
     { label: 'Yearly CDD', value: 'See the cost table: {{cdd:apex:0}} on 50 ft lots, {{cdd:apex:1}} on 62 ft lots ({{fy}})', confidence: 'Verified' },
-    { label: 'Neighborhood amenities', value: 'None found beyond the gate. Residents use the Avenir community amenities', confidence: 'Open' },
+    { label: 'Neighborhood amenities', value: 'None of its own found beyond the gate. The Great Egret Clubhouse is open, and GL Homes names it for Apex residents', confidence: 'Open' },
     { label: 'New and resale', value: 'Both. GL Homes is still selling and the MLS shows resale homes', confidence: 'Verified' },
   ],
   about: [
     'Apex is the Avenir neighborhood where a buyer can compare a new GL Homes contract with resale homes of the same plans, side by side. GL Homes builds it in two collections behind a staffed gatehouse. Pinnacle is the entry point, with plans from about 1,900 square feet to nearly 4,800. Summit is the larger line, from about 3,100 square feet up to 5,500.',
-    'It is not age-restricted, which sets it apart from Regency and Esprit, the two Avenir neighborhoods for buyers 55 and older. The trade-off is that we found no private clubhouse that belongs to Apex alone. The neighborhood is the gate and the streets, the amenities are shared across Avenir, and what you pay to use them is a question for the association, not for the model-home sales center.',
+    'It is not age-restricted, which sets it apart from Regency and Esprit, the two Avenir neighborhoods for buyers 55 and older. The trade-off is that we found no private clubhouse that belongs to Apex alone. The neighborhood is the gate and the streets. GL Homes names the Great Egret Clubhouse, which is open, for Apex residents, and what you pay to use it is a question for the association, not for the model-home sales center.',
     'The part buyers underestimate is the spread. Builder homes and resale homes here do not sit in one price band. The county records two lot classes, 50 feet and 62 feet, the plans run from two bedrooms to five and larger, and a lakefront lot is a different purchase from an interior one. A fair comparison needs the lot, the plan and the year it was built next to each other, which is the work we do before you walk a model.',
     'If you are shopping new, treat the builder’s base price as the start of the conversation. The finished price of a GL Homes contract in Apex includes the homesite, structural options, the elevation you choose, and design-center upgrades. If you are shopping resale, remember that a home built in 2024 or 2025 may already carry a pool and a finished lanai that a builder would sell you as extras.',
   ],
@@ -83,14 +84,12 @@ export const APEX: HoodPage = {
   },
   amenities: {
     intro:
-      'GL Homes’ Apex page lists the amenities of Avenir, not of a separate Apex club. We found no clubhouse, pool or court that belongs to Apex alone. Access rules and fees for the Avenir clubhouses were not published in anything we read, so treat each item below as something to confirm.',
+      'GL Homes’ Apex page lists the amenities of Avenir, not of a separate Apex club. We found no clubhouse, pool or court that belongs to Apex alone. Both Avenir master clubhouses are open. The builder names the Great Egret Clubhouse for Apex residents; access terms and fees for either clubhouse were not published, so confirm them in writing.',
     items: [
       { name: 'Gated entry with staffed gatehouse', text: 'The builder describes a 24-hour staffed gatehouse. Whether the gate is the neighborhood’s own or shared with neighbors is not stated.', scope: 'Neighborhood only', status: 'Confirm' },
-      { name: 'Avenir West Clubhouse and Blue Heron', text: 'Pool, splash pad and poolside bar, spa, indoor sports court, fitness and group fitness, outdoor dining and card salons, as listed on the builder’s Apex page. Blue Heron is described as a 16,000 sq ft clubhouse on the developer’s site.', scope: 'Avenir community-wide', status: 'Open' },
-      { name: 'Great Egret Clubhouse', text: 'GL Homes announced it on August 10, 2026: 13 acres, nine Har-Tru clay courts, twelve pickleball courts, indoor basketball, a spa and card rooms. The release says the restaurant and resort pool are “planned for a future phase.” Some listings describe them as open.', scope: 'Avenir community-wide', status: 'Under construction' },
-      { name: 'Town Center', text: 'Retail and dining in Avenir’s town center are still being built. Check what is open on the day you visit.', scope: 'Avenir community-wide', status: 'Confirm' },
+      ...sharedAmenityItems('apex'),
       { name: 'Panther National and Sand Hill Crane golf', text: 'Golf is described as steps away. Playing requires separate membership or play terms. Panther membership is not part of an Apex purchase.', scope: 'Optional or paid' },
-      { name: 'Clubhouse membership or dues', text: 'The district budget shows Apex pays no Avenir Clubhouse assessment. Whether any association fee or membership gives access to every clubhouse is not stated in the documents we found.', scope: 'Not included', status: 'Confirm' },
+      { name: 'Clubhouse membership or dues', text: 'The district budget shows Apex pays no Avenir Clubhouse assessment. Whether any association fee or membership gives access to Blue Heron, and what it costs, is not stated in the documents we found.', scope: 'Not included', status: 'Confirm' },
     ],
   },
   costs: {
@@ -160,7 +159,7 @@ export const APEX: HoodPage = {
     { q: 'How much do homes in Apex cost?', a: 'Builder plans start in the $960s on the Pinnacle line and the $1.4 million range on Summit, before lot and options. What a finished home costs depends on the plan, lot and options; the closed sales on this page show what resale homes have actually sold for.' },
     { q: 'What is the HOA in Apex?', a: 'We have a broker-reported {{hoa:apex}} a month from one October 2025 sale and a listing-site range of {{hoar:apex}}. We did not find an association statement. Ask for the current budget.' },
     { q: 'Does Apex have a CDD?', a: 'Yes. The {{fy}} district budget puts the gross charge at {{cdd:apex:0}} on 50 ft lots and {{cdd:apex:1}} on 62 ft lots per year. It is on the tax bill and includes debt that pays down over time.' },
-    { q: 'Does Apex have its own clubhouse?', a: 'We found none. The builder’s page lists Avenir’s clubhouses. The Great Egret Clubhouse was announced in August 2026, and its restaurant and resort pool were described as a future phase.' },
+    { q: 'Does Apex have its own clubhouse?', a: 'No clubhouse that belongs to Apex alone. GL Homes names the Great Egret Clubhouse, which opened in August 2026, for Apex residents. Ask the association for membership terms and fees in writing.' },
     { q: 'Should I bring my own agent to the sales center?', a: 'Yes, and before the first visit. GL Homes’ broker page says the client and agent register together on the initial visit. Register with DO Homes Group first, so your representation is on file from the start.' },
     { q: 'How many Apex homes are for sale right now?', a: 'It changes daily, so this page does not print a number. The live feed on the page shows the homes for sale that the MLS names for Apex, and the recently sold list shows the latest closings. Ask us for builder inventory that is not yet in the MLS.' },
   ],
@@ -171,7 +170,7 @@ export const APEX: HoodPage = {
     { label: 'GL Homes: Early move-in homes', url: 'https://glhomes.com/apex-at-avenir/early-move-in', used: 'Collection starting prices, read 2026-12-10' },
     { label: 'GL Homes: Brokers', url: 'https://www.glhomes.com/brokers/', used: 'Registration and commission terms, as written by the builder' },
     { label: 'City of Palm Beach Gardens: Projects', url: 'https://pbgfl.gov/650/Projects-Under-Construction', used: 'Pod 15 petition SPLN-21-06-000052 and Resolution 23, 2022' },
-    { label: 'GL Homes release, August 10, 2026', url: 'https://www.prweb.com/releases/gl-homes-apex-at-avenir-residents-welcome-new-great-egret-clubhouse-302846518.html', used: 'Great Egret Clubhouse description and phasing' },
+    { label: 'GL Homes release, August 10, 2026', url: 'https://www.prweb.com/releases/gl-homes-apex-at-avenir-residents-welcome-new-great-egret-clubhouse-302846518.html', used: 'Great Egret Clubhouse description and Apex resident access' },
     { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Per-unit district charges by lot class' },
     { label: '55places: Apex at Avenir', url: 'https://www.55places.com/florida/communities/apex-at-avenir', used: 'HOA range and home count. Secondary; not verified by the association' },
   ],

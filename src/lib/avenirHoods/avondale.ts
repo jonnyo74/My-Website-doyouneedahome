@@ -1,4 +1,5 @@
 import type { HoodPage } from './types.ts'
+import { sharedAmenityItems } from '../avenirAmenities.ts'
 import { hoodScope } from './scopes.ts'
 
 // Avondale at Avenir (Pods 6, 7, 8). Sources read 2026-12-10.
@@ -81,9 +82,8 @@ export const AVONDALE: HoodPage = {
       'DiVosta lists a long set of amenities for Avondale. They match the Avenir clubhouse list, so they are shared, not exclusive. We found no amenity that belongs only to Avondale.',
     items: [
       { name: 'Gated entry', text: 'DiVosta calls Avondale a gated new community. Whether it is guarded or keypad-only is not stated.', scope: 'Neighborhood only', status: 'Confirm' },
-      { name: 'Avenir clubhouse amenities', text: 'Heated pool with waterfalls, lap pool, spa, eight tennis courts, six pickleball courts, fitness center, event hall, kids zone, event lawns and trails, as listed by DiVosta and the developer for the 16,000 sq ft clubhouse.', scope: 'Avenir community-wide', status: 'Open' },
+      ...sharedAmenityItems('avondale'),
       { name: 'Working farm, dog park and trails', text: 'Avenir-wide features listed with the clubhouse.', scope: 'Avenir community-wide' },
-      { name: 'Great Egret Clubhouse', text: 'Described as serving western neighborhoods. Avondale’s access is not stated.', scope: 'Avenir community-wide', status: 'Confirm' },
       { name: 'Clubhouse dues and guest rules', text: 'The District publishes a fee schedule. Avondale parcels pay the clubhouse lines through the District, so ask what else residents pay.', scope: 'Not included', status: 'Confirm' },
     ],
   },

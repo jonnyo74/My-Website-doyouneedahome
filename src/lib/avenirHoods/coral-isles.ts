@@ -1,4 +1,5 @@
 import type { HoodPage } from './types.ts'
+import { sharedAmenityItems } from '../avenirAmenities.ts'
 import { hoodScope } from './scopes.ts'
 
 // Coral Isles at Avenir (Pod 4). Sources read 2026-12-10; see `sources` and `notVerified`.
@@ -79,8 +80,7 @@ export const CORAL_ISLES: HoodPage = {
       'We found no amenity that belongs to Coral Isles alone. Kenco points buyers to Avenir’s clubhouse, which it describes as open with a resort-style pool and function rooms, plus golf-cart paths, dog parks and a working farm.',
     items: [
       { name: 'Gated entry', text: 'Kenco calls Coral Isles a private, gated enclave. Staffing and hours are not stated.', scope: 'Neighborhood only', status: 'Confirm' },
-      { name: 'Avenir Clubhouse (Blue Heron)', text: 'Open, with a resort pool, fitness, tennis and pickleball, according to the developer. This parcel pays the Avenir Clubhouse assessment, which is shown in the cost table.', scope: 'Avenir community-wide', status: 'Open' },
-      { name: 'Great Egret Clubhouse', text: 'The western clubhouse is under way with a first phase announced in 2026. Whether Coral Isles residents have access, and on what terms, is not stated in anything we read.', scope: 'Avenir community-wide', status: 'Confirm' },
+      ...sharedAmenityItems('coral-isles'),
       { name: 'Golf', text: 'Panther National and Sand Hill Crane are nearby inside Avenir. Panther requires its own membership. Neither is included in a Coral Isles purchase.', scope: 'Optional or paid' },
       { name: 'Clubhouse fees for residents', text: 'The district publishes a clubhouse fee schedule. Confirm what a Coral Isles household pays for access and guests before you buy.', scope: 'Not included', status: 'Confirm' },
     ],
