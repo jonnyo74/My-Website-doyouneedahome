@@ -22,7 +22,7 @@ export const ORCHID_ISLES: HoodPage = {
     { label: 'GL Homes', value: '4,400 to over 7,000 A/C sq ft, homes from $2.5 million, VIP list open, “coming soon”', confidence: 'Verified' },
     { label: 'DiVosta', value: 'Starting at $1,874,990 on one listing site. Homes of 3,200 sq ft and up, in an April 2026 release', confidence: 'Reported' },
     { label: 'Gated', value: 'DiVosta calls it a gated enclave. GL Homes does not say', confidence: 'Open' },
-    { label: 'Yearly CDD', value: '$5,669.15 gross, FY 2026/27 (parcel A-18)', confidence: 'Verified' },
+    { label: 'Yearly CDD', value: '{{cdd:orchid-isles:0}} gross, {{fy}} (parcel A-18)', confidence: 'Verified' },
     { label: 'HOA', value: 'Not published by either builder', confidence: 'Open' },
     { label: 'Sales status', value: 'Not selling homes yet. VIP lists and previews only', confidence: 'Open' },
     { label: 'Resale', value: 'None. No MLS listing or sale found', confidence: 'Verified' },
@@ -40,7 +40,7 @@ export const ORCHID_ISLES: HoodPage = {
     },
     {
       heading: 'Orchid Isles or Apex',
-      body: 'Apex has GL Homes plans with posted prices, built homes and resale. Orchid Isles is a GL Homes announcement with a VIP list. If you like the builder and want to see their work, Apex is a model park today.',
+      body: 'Apex has GL Homes plans with posted prices, built homes and resale. Orchid Isles is a GL Homes announcement with a VIP list. If you like the builder and want to see their work, Apex is where to see their work.',
     },
     {
       heading: 'Orchid Isles or Panther National',
@@ -78,14 +78,13 @@ export const ORCHID_ISLES: HoodPage = {
       'One figure is known: the yearly district charge. The HOA is not published. Property tax and insurance will depend on the home you buy and its price.',
     rows: [
       { label: 'HOA dues', amount: 'Not published', period: 'per month', note: 'Ask each builder whether there is one association or two and what it covers.', confidence: 'Open' },
-      { label: 'Community Development District (CDD), gross', amount: '$5,669.15', period: 'per year', note: 'FY 2026/27, parcel A-18. The budget spells the name “Orcihid Isles.” No clubhouse operations line is printed for this parcel. On the November tax bill.', confidence: 'Verified' },
+      { label: 'Community Development District (CDD), gross', amount: '{{cdd:orchid-isles:0}}', period: 'per year', note: '{{fy}}, parcel A-18. The budget spells the name “Orcihid Isles.” No clubhouse operations line is printed for this parcel. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025 on the value after purchase, before exemptions. District charges are separate.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Cannot be quoted until a home exists. Ask what the builder’s plans assume.', confidence: 'Open' },
       { label: 'Builder premiums and upgrades', amount: 'Not published', period: 'one time', note: 'Ask for a written total that includes lot, options and design selections.', confidence: 'Open' },
     ],
-    clubhouseCharged: false,
     extra: [
-      { heading: 'A caution on the CDD number', body: 'A District budget can change between years. This is the projected gross figure for FY 2026/27, before any early-payment discount.' },
+      { heading: 'A caution on the CDD number', body: 'A District budget can change between years. This is the projected gross figure for {{fy}}, before any early-payment discount.' },
     ],
   },
   newConstruction: {
@@ -132,7 +131,7 @@ export const ORCHID_ISLES: HoodPage = {
     { q: 'How many homes are there?', a: 'The District budget counts 104 units. The City’s 2023 site plan approved 101. We use 104 and say so.' },
     { q: 'Is it gated?', a: 'DiVosta calls it a gated enclave. GL Homes does not say. Ask whether there is one gate for the whole pod.' },
     { q: 'What is the HOA?', a: 'Not published. Ask each builder.' },
-    { q: 'What is the CDD?', a: '$5,669.15 a year gross for FY 2026/27 on parcel A-18.' },
+    { q: 'What is the CDD?', a: '{{cdd:orchid-isles:0}} a year gross for {{fy}} on parcel A-18.' },
     { q: 'Why does this page say so little?', a: 'Because the public record says little. A page that guessed at a builder split or an HOA would be less useful than one that tells you what to ask.' },
   ],
   sources: [
@@ -140,7 +139,7 @@ export const ORCHID_ISLES: HoodPage = {
     { label: 'Avenir: GL Homes at Orchid Isles', url: 'https://avenirpbg.com/builders/gl-homes-orchid-isles/', used: '“Coming soon,” size range, general broker disclaimer' },
     { label: 'DiVosta: Orchid Isles', url: 'https://www.divosta.com/orchidisles', used: 'DiVosta page exists. Body text was not readable in our fetch' },
     { label: 'DiVosta release, April 2026 (reprint)', url: 'https://gotowncrier.com/2026/04/divosta-homes-announces-new-orchid-isles-at-avenir-residential-community/', used: '62 homesites, 80 ft lots, plan sizes. Secondary reprint of a builder release' },
-    { label: 'Avenir CDD FY 2026/27 budget', url: 'https://avenircdd.org/wp-content/uploads/2026/10/AVR-Final-Budget-2026-2027.pdf', used: 'Parcel A-18, 104 units, $5,669.15' },
+    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Parcel A-18, 104 units, {{cdd:orchid-isles:0}}' },
     { label: 'City of Palm Beach Gardens: Projects', url: 'https://www.pbgfl.gov/650/Projects-Under-Construction', used: 'Pod 18 site plan, 101 homes, Resolution 49, 2023; Kenco amendment, Resolution 10, 2025' },
   ],
   notVerified: [

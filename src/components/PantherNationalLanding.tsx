@@ -7,6 +7,8 @@ import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import SoldListings from '@/components/clubCommunity/SoldListings'
+import CommunitySoldSection from '@/components/CommunitySoldSection'
+import { PANTHER_SOLD_HOMES, PANTHER_SOLD_LAND } from '@/lib/pantherSold'
 import SourceRegister from '@/components/clubCommunity/SourceRegister'
 import {
   INQUIRY_ID,
@@ -34,8 +36,6 @@ import {
   PANTHER_SLUG,
   SOLD_NOTES,
   pantherSearchUrl,
-  pantherSoldSearch,
-  pantherSoldSearchUrl,
 } from '@/lib/pantherNationalScope'
 import {
   AMENITIES,
@@ -234,7 +234,7 @@ export default function PantherNationalLanding() {
       <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="pn-listings">
         <div className={wrap}>
           <p className={eyebrow}>Listings by source</p>
-          <h2 id="pn-listings" className={h2}>What is for sale in Panther National</h2>
+          <h2 id="pn-listings" className={h2}>Homes for Sale in Panther National</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
             The two live feeds below are MLS listings, limited to the names the MLS uses for Panther National, so other
             Avenir neighborhoods are left out. The MLS is not the developer’s full availability, and some homes listed
@@ -591,26 +591,41 @@ export default function PantherNationalLanding() {
         </div>
       </section>
 
-      {/* Recent sales */}
-      <section id="sales" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="pn-sales">
-        <div className={wrap}>
-          <p className={eyebrow}>Live MLS feed · Recently closed</p>
-          <h2 id="pn-sales" className={h2}>Recent closed sales in Panther National</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Closings entered in the MLS, newest first, with the sold price and date. Developer sales made outside the
-            MLS will not appear.
-          </p>
-
-          <h3 className={`mt-8 ${h3}`}>Homes</h3>
-          <a href={pantherSoldSearchUrl('house')} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>See Panther National home sales in the full search →</a>
+      {/* Recently sold: shared standard. Homes and vacant homesites are separate lists and never mixed. */}
+      <CommunitySoldSection
+        config={PANTHER_SOLD_HOMES}
+        name="Panther National"
+        id="sales"
+        headingId="pn-sales"
+        sellHref="#worth"
+        notes={SOLD_NOTES}
+        scopeNote="Closings entered in the MLS on Panther National’s county-recorded streets. Developer sales made outside the MLS will not appear. Vacant homesites are a separate list below, because a lot price says nothing about what a finished home sells for."
+        alsoLink={{ href: '/communities/avenir#sold', label: 'Recently sold across all of Avenir' }}
+      >
+        <div className="mt-12">
+          <h3 className={h3}>Recently Sold Homesites in Panther National</h3>
+          <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Vacant lots only, newest closing first. These are land sales, not home sales.</p>
           <div className="mt-5">
-            <SoldListings search={pantherSoldSearch('house')} count={6} community={NAME} noun="home sales" notes={SOLD_NOTES} fullSearchUrl={pantherSoldSearchUrl('house')} />
+            <SoldListings config={PANTHER_SOLD_LAND} count={6} community={NAME} noun="homesite sales" fullSearchUrl={PANTHER_SOLD_LAND.fullSearchUrl} />
           </div>
+          <a href={PANTHER_SOLD_LAND.fullSearchUrl} {...ext} className={`mt-5 inline-flex ${btnOutline}`}>View All Recently Sold Homesites →</a>
+        </div>
+      </CommunitySoldSection>
 
-          <h3 className={`mt-12 ${h3}`}>Homesites</h3>
-          <a href={pantherSoldSearchUrl('land')} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>See Panther National homesite sales in the full search →</a>
-          <div className="mt-5">
-            <SoldListings search={pantherSoldSearch('land')} count={6} community={NAME} noun="homesite sales" fullSearchUrl={pantherSoldSearchUrl('land')} />
+      {/* Seller */}
+      <section id="worth" className={`scroll-mt-24 bg-navy-950 text-white ${section}`} aria-labelledby="pn-worth">
+        <div className={`${wrap} lg:flex lg:items-center lg:justify-between lg:gap-10`}>
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">Selling in Panther National</p>
+            <h2 id="pn-worth" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">What Is Your Panther National Home Worth?</h2>
+            <p className="mt-4 leading-8 text-white/90">
+              At this price level a handful of closings set the market, and no two homes are alike: lot, view, build year and the club
+              membership that may or may not transfer all move the number. A Panther National valuation reads the closings above against your
+              home, and says plainly where there is no comparable.
+            </p>
+          </div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:flex-col">
+            <InquiryLink type="home-valuation" className={btnPrimary}>Request your Panther National valuation</InquiryLink>
           </div>
         </div>
       </section>
@@ -675,7 +690,7 @@ export default function PantherNationalLanding() {
             </p>
           </div>
           <div className="rounded-3xl bg-white p-6 shadow-card sm:p-8">
-            <ClubInquiry community={NAME} defaultType="current-inventory" types={['current-inventory', 'membership-ownership', 'private-tour']} />
+            <ClubInquiry community={NAME} defaultType="current-inventory" types={['current-inventory', 'membership-ownership', 'private-tour', 'recent-sales', 'home-valuation']} />
           </div>
         </div>
       </section>

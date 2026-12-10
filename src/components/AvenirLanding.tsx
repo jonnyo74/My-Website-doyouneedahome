@@ -5,6 +5,9 @@ import AbacoaListings from '@/components/AbacoaListings'
 import AvenirMapSection from '@/components/avenirMap/AvenirMapSection'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
+import CommunitySoldSection from '@/components/CommunitySoldSection'
+import { AVENIR_SOLD } from '@/lib/avenirSold'
+import { CDD as CDD_DATA, usd2 } from '@/lib/avenirCosts'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import SourceRegister from '@/components/clubCommunity/SourceRegister'
@@ -51,8 +54,6 @@ import {
   DISTANCES,
   FAQS,
   LOCATION_NOTE,
-  MARKET,
-  MARKET_WINDOW,
   META,
   NAME,
   NOT_VERIFIED,
@@ -86,9 +87,9 @@ const JUMP: [string, string][] = [
   ['#amenities', 'Amenities'],
   ['#town-center', 'Town Center'],
   ['#location', 'Location'],
-  ['#market', 'Market'],
   ['#listings', 'Homes for sale'],
-  ['#sell', 'Sell'],
+  ['#sold', 'Recently sold'],
+  ['#sell', 'Home value'],
   ['#faqs', 'FAQs'],
 ]
 
@@ -100,9 +101,6 @@ const range = (rows: { total: number }[] | null) => {
   const hi = Math.max(...t)
   return lo === hi ? money(lo) : `${money(lo)} – ${money(hi)}`
 }
-
-type MarketEntry = { active: { n: number; median: number; min: number; max: number } | null; sold: { n: number; median: number } | null; smallSample: boolean }
-const marketOf = (key: string): MarketEntry | undefined => (MARKET.neighborhoods as Record<string, MarketEntry>)[key]
 
 const DEV_CLS: Record<DevStatus, string> = {
   Completed: 'bg-emerald-50 text-emerald-800 ring-emerald-600/30',
@@ -181,8 +179,6 @@ export default function AvenirLanding() {
 
   const panther = NEIGHBORHOODS.find((n) => n.page)!
   const others = NEIGHBORHOODS.filter((n) => n.key !== panther.key)
-  const avenirActive = MARKET.avenir.active
-  const avenirSold = MARKET.avenir.sold
 
   return (
     <div className="min-h-screen bg-white">
@@ -214,7 +210,7 @@ export default function AvenirLanding() {
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
             Avenir is {NEIGHBORHOODS.length} separate neighborhoods under one master plan, each with its own builder,
             price range, fees and amenities. This guide maps them, compares what each costs to own, and shows what is
-            for sale today. Facts are dated and sourced; what we could not verify is listed, not guessed.
+            for sale. Facts are dated and sourced; what we could not verify is listed, not guessed.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#listings" className={btnPrimary}>Search Avenir Homes</a>
@@ -364,14 +360,13 @@ export default function AvenirLanding() {
               <caption className="sr-only">Avenir neighborhoods compared by builder, product, gating, age, price, fees and MLS activity</caption>
               <thead className="bg-slate-50">
                 <tr>
-                  {['Neighborhood', 'Status', 'Builder', 'Gated · Age', 'Price (dated)', 'HOA (reported)', 'CDD per year', 'Active listings', 'Closed, 12 mo'].map((h) => (
+                  {['Neighborhood', 'Status', 'Builder', 'Gated · Age', 'Price (dated)', 'HOA (reported)', 'CDD per year'].map((h) => (
                     <th key={h} scope="col" className={th}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {NEIGHBORHOODS.map((n) => {
-                  const m = marketOf(n.key)
                   return (
                     <tr key={n.key}>
                       <th scope="row" className={`${td} font-semibold`}><HoodName n={n} /><span className="block text-xs font-normal text-slate-600">{CATEGORY_LABELS[n.category]}</span></th>
@@ -381,10 +376,6 @@ export default function AvenirLanding() {
                       <td className={td}>{n.price ? `${n.price.text} (${n.price.as})` : '—'}</td>
                       <td className={td}>{n.hoa ? `${n.hoa.text} (${n.hoa.as})` : '—'}</td>
                       <td className={td}>{range(n.cdd) ?? '—'}</td>
-                      <td className={td}>{m?.active ? `${m.active.n} · median ${money(m.active.median)}` : '0'}</td>
-                      <td className={td}>
-                        {m?.sold ? `${m.sold.n} · median ${money(m.sold.median)}${m.smallSample ? ' (small sample)' : ''}` : '0'}
-                      </td>
                     </tr>
                   )
                 })}
@@ -392,8 +383,7 @@ export default function AvenirLanding() {
             </table>
           </ScrollTable>
           <p className="mt-3 text-xs leading-5 text-slate-600">
-            MLS counts and medians are as of {MARKET.generated}, assigned to a neighborhood by street using county
-            records. Medians on fewer than eight closings are marked and should not be read as a trend.
+            Prices carry the date of the source they came from. For what is listed and what has closed right now, use the live feeds further down this page: they read the MLS each time the page opens.
           </p>
         </div>
       </section>
@@ -462,7 +452,7 @@ export default function AvenirLanding() {
           <p className="mt-3 text-xs leading-5 text-slate-600">
             {COST_SOURCE_NOTE} Source:{' '}
             <a href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</a>. The budget prints parcels A-17 (144 units)
-            and A-19 (149 units) at $8,795.69 without a name. Those counts match the City’s approved Lumiere (144 lots)
+            and A-19 (149 units) at {usd2(CDD_DATA.lumiere[0].total)} without a name. Those counts match the City’s approved Lumiere (144 lots)
             and Le Rivage (149 lots), so the match is very likely, but no District document prints the names.
           </p>
         </div>
@@ -554,43 +544,11 @@ export default function AvenirLanding() {
         </div>
       </section>
 
-      {/* Market */}
-      <section id="market" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="av-market">
-        <div className={wrap}>
-          <p className={eyebrow}>Avenir market data</p>
-          <h2 id="av-market" className={h2}>What homes in Avenir are asking and selling for</h2>
-          <p className={lead}>
-            Avenir-only MLS figures as of {MARKET.generated}, not Palm Beach Gardens-wide. Closings cover {MARKET_WINDOW}.
-            Neighborhoods are assigned by street from county records.
-          </p>
-          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ['Active listings', `${avenirActive.n}`, `Median ask ${money(avenirActive.median)}`],
-              ['Closed, last 12 months', `${avenirSold.n}`, `Median sale ${money(avenirSold.median)}`],
-              ['Active, excluding Panther National', `${MARKET.avenir.activeExPanther.n}`, `Median ask ${money(MARKET.avenir.activeExPanther.median)}`],
-              ['Closed, excluding Panther National', `${MARKET.avenir.soldExPanther.n}`, `Median sale ${money(MARKET.avenir.soldExPanther.median)}`],
-            ].map(([k, v, s]) => (
-              <div key={k} className={card}>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{k}</dt>
-                <dd className="mt-1 font-serif text-3xl font-semibold text-slate-900">{v}</dd>
-                <dd className="mt-1 text-sm text-slate-700">{s}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-700">
-            One Avenir median hides a wide spread: asking prices run from {money(avenirActive.min)} to {money(avenirActive.max)}.
-            Panther National alone is the reason to read the “excluding” figures. Use the neighborhood rows in the
-            comparison table for any real decision, and ask us for closings on the specific street.
-          </p>
-          <div className="mt-4"><InquiryLink type="recent-sales" className={btnOutline}>Request recent Avenir sales</InquiryLink></div>
-        </div>
-      </section>
-
       {/* Listings */}
       <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="av-listings">
         <div className={wrap}>
           <p className={eyebrow}>Live MLS feed</p>
-          <h2 id="av-listings" className={h2}>Avenir homes for sale</h2>
+          <h2 id="av-listings" className={h2}>Homes for Sale in Avenir</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
             Limited to the names the MLS uses for Avenir neighborhoods. The MLS feed mixes resale homes and builder
             inventory, and the feed gives us no way to separate them, so there is no new-construction-only or
@@ -626,15 +584,26 @@ export default function AvenirLanding() {
         </div>
       </section>
 
+      {/* Recently sold: shared standard, immediately before the seller section */}
+      <CommunitySoldSection
+        config={AVENIR_SOLD}
+        name="Avenir"
+        id="sold"
+        headingId="av-sold"
+        scopeNote="This is every Avenir neighborhood together, Panther National included. Each neighborhood guide shows only its own closings, and Panther National’s homes and vacant homesites are listed separately on its page."
+        alsoLink={{ href: '/communities/panther-national#sales', label: 'Panther National closings, homes and homesites' }}
+      />
+
       {/* Sell */}
       <section id="sell" className={`scroll-mt-24 bg-navy-950 text-white ${section}`} aria-labelledby="av-sell">
         <div className={`${wrap} lg:flex lg:items-center lg:justify-between lg:gap-10`}>
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">Selling in Avenir</p>
-            <h2 id="av-sell" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">Selling your Avenir home</h2>
+            <h2 id="av-sell" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">What Is Your Avenir Home Worth?</h2>
             <p className="mt-4 leading-8 text-white/90">
               A resale in Avenir competes with builders offering new homes on the same street, often with incentives
-              you cannot match. Pricing it well means knowing your neighborhood’s recent closings, the builders’ active
+              you cannot match. The closings above are what buyers compare you to, but Avenir is eighteen different
+              neighborhoods: a valuation reads your own neighborhood’s closings, the builders’ active
               offers and what buyers there actually pay for. We will review all three before you list.
             </p>
           </div>

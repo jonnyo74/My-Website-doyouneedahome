@@ -11,18 +11,21 @@ import SourceRegister from '@/components/clubCommunity/SourceRegister'
 import { btnOutline, btnPrimary, card, eyebrow, h2, h3, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
 import { scopeSearch } from '@/lib/abacoaScopes'
 import { avenirSearchUrl } from '@/lib/avenirScope'
-import { CDD_CLUBHOUSE, CDD_FY, CDD_OM, FACTS_DATE, STATUS_LABELS, countyOf, getNeighborhood } from '@/lib/avenirNeighborhoods'
-import { MARKET, MARKET_WINDOW } from '@/lib/avenir'
+import { FACTS_DATE, STATUS_LABELS, countyOf, getNeighborhood } from '@/lib/avenirNeighborhoods'
+import { CDD_CLUBHOUSE, CDD_OM, CDD_YEAR, MILLAGE } from '@/lib/avenirCosts'
+import CommunitySoldSection from '@/components/CommunitySoldSection'
+import { AVENIR_SOLD, avenirHoodSold } from '@/lib/avenirSold'
 import type { Confidence, HoodPage } from '@/lib/avenirHoods/types'
 import { SITE_URL } from '@/lib/site'
 
 // One Avenir neighborhood page. Shared structure, separate copy: every sentence
 // of editorial comes from the HoodPage object. Figures come from the county
 // dataset (avenirData.generated.json), the registry (avenirNeighborhoods.ts) and
-// the MLS snapshot (avenirMarket.generated.json), never from this file.
+// and the shared sold standard (communitySold.ts), never from this file. The page
+// carries no inventory counts, medians or prices: market data is either read live
+// from the MLS feed (homes for sale, recently sold) or left out.
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
-const MILLAGE_2025 = 17.8608
 const HUB = '/communities/avenir'
 
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
@@ -37,18 +40,9 @@ const Pill = ({ cls, children }: { cls: string; children: React.ReactNode }) => 
   <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cls}`}>{children}</span>
 )
 
-type Detail = {
-  activeNew: number; activeResale: number; soldNew: number; soldResale: number
-  activePpsf: number | null; soldDomMedian: number | null; activeDomMedian: number | null
-  sqft: [number, number] | null; beds: [number, number] | null; lotSqft: [number, number] | null
-  topOffices: [string, number][]
-}
-type Hm = { active: { n: number; median: number; min: number; max: number } | null; sold: { n: number; median: number; min: number; max: number } | null; soldPpsf: { n: number; median: number } | null; smallSample: boolean; detail: Detail }
-
 export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
   const reg = getNeighborhood(page.key)!
   const county = countyOf(page.key)
-  const m = (MARKET.neighborhoods as unknown as Record<string, Hm>)[page.key]
   const url = `${SITE_URL}/communities/${page.slug}`
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
 
@@ -100,10 +94,10 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
     ['#homes', 'Homes and plans'],
     ['#amenities', 'Amenities'],
     ['#costs', 'Costs'],
-    ['#market', 'Market'],
     ['#listings', 'Homes for sale'],
+    ['#sold', 'Recently sold'],
     ...(page.newConstruction ? ([['#new-construction', 'New construction']] as [string, string][]) : []),
-    ['#sell', 'Sell'],
+    ['#sell', 'Home value'],
     ['#similar', 'Compare'],
     ['#faqs', 'FAQs'],
   ]
@@ -113,8 +107,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
   const clubhouse = page.costs.clubhouseCharged ? CDD_CLUBHOUSE.om + CDD_CLUBHOUSE.debt : 0
   const cdd = (reg.cdd ?? []).map((r) => ({ label: r.label, total: r.total, debt: Math.round((r.total - CDD_OM - clubhouse) * 100) / 100 }))
   const hoaYear = page.costs.hoaMonthly ? page.costs.hoaMonthly * 12 : null
-  const priceBasis = m?.sold && !m.smallSample ? { price: m.sold.median, label: 'median closed price' } : m?.active ? { price: m.active.median, label: 'median asking price' } : null
-  const taxIllustration = priceBasis ? Math.round((priceBasis.price * MILLAGE_2025) / 1000) : null
+  const taxPer100k = Math.round((100_000 * MILLAGE.mills) / 1000)
 
   return (
     <div className="min-h-screen bg-white">
@@ -148,12 +141,6 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               {page.fullName} Homes for Sale in Palm Beach Gardens
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">{page.lede}</p>
-            {m?.active && (
-              <p className="mt-4 text-sm text-slate-700">
-                <strong>{m.active.n}</strong> active MLS listing{m.active.n === 1 ? '' : 's'} on {MARKET.generated}, asking {money(m.active.min)} to {money(m.active.max)}.{' '}
-                <a href="#listings" className={textLink}>See them below</a>.
-              </p>
-            )}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <a href={scope ? '#listings' : '#new-construction'} className={btnPrimary}>{scope ? `Search ${page.name} Homes` : 'What to ask before you register'}</a>
               <InquiryLink type="private-consultation" className={btnOutline}>Request a Consultation</InquiryLink>
@@ -267,14 +254,6 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               <div key={k} className={card}><h3 className="font-serif text-xl font-semibold text-slate-900">{k}</h3><p className="mt-2 text-sm leading-7 text-slate-700">{v}</p></div>
             ))}
           </div>
-          {m?.detail && (m.detail.sqft || m.detail.lotSqft) && (
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-              What the MLS shows for homes listed or sold here in the last year:{' '}
-              {m.detail.sqft && <>{nf(m.detail.sqft[0])} to {nf(m.detail.sqft[1])} sq ft</>}
-              {m.detail.beds && <>, {m.detail.beds[0]} to {m.detail.beds[1]} bedrooms</>}
-              {m.detail.lotSqft && <>, lots of {nf(m.detail.lotSqft[0])} to {nf(m.detail.lotSqft[1])} sq ft</>}. Sizes are as entered by listing agents.
-            </p>
-          )}
           {page.homes.officialLinks.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               {page.homes.officialLinks.map((l) => <li key={l.url}><a href={l.url} {...ext} className={textLink}>{l.label} →</a></li>)}
@@ -313,7 +292,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           <h2 id="ah-costs" className={h2}>What it costs to own in {page.name}</h2>
           <p className={lead}>{page.costs.intro}</p>
 
-          <h3 className={`mt-10 ${h3}`}>Annual CDD assessment, {CDD_FY}</h3>
+          <h3 className={`mt-10 ${h3}`}>Annual CDD assessment, {CDD_YEAR.fy}</h3>
           <ScrollTable label={`${page.name} annual CDD assessment by lot type`} className="mt-4">
             <table className="w-full min-w-[34rem] divide-y divide-slate-200 text-left">
               <caption className="sr-only">Annual CDD operations, debt service and total by lot type</caption>
@@ -340,7 +319,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             </table>
           </ScrollTable>
           <p className="mt-3 text-xs leading-5 text-slate-600">
-            Source: <a href="https://avenircdd.org/wp-content/uploads/2026/10/AVR-Final-Budget-2026-2027.pdf" {...ext} className={textLink}>Avenir CDD final {CDD_FY} budget</a>, published October 2026. Totals are gross of the early-payment discount and include the county’s collection fees. Debt service is the budget total less the operations line{clubhouse > 0 ? ' and the clubhouse lines' : ''}, so it is derived, not separately printed. The CDD assessment is billed on the property tax bill as a non-ad valorem charge.
+            Source: <a href={CDD_YEAR.sourceUrl} {...ext} className={textLink}>{CDD_YEAR.sourceLabel}</a>, published {CDD_YEAR.published}; totals last compared with it on {CDD_YEAR.checked}. Totals are gross of the early-payment discount and include the county’s collection fees. Debt service is the budget total less the operations line{clubhouse > 0 ? ' and the clubhouse lines' : ''}, so it is derived, not separately printed. The CDD assessment is billed on the property tax bill as a non-ad valorem charge.
           </p>
           {page.costs.lotNote && <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{page.costs.lotNote}</p>}
 
@@ -365,14 +344,14 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             </table>
           </ScrollTable>
 
-          {(hoaYear || taxIllustration) && cdd.length > 0 && (
+          {cdd.length > 0 && (
             <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
               <h3 className="font-serif text-xl font-semibold text-slate-900">An illustration, not a quote</h3>
               <p className="mt-2 text-sm leading-7 text-slate-700">
-                {hoaYear && <>HOA at {money(page.costs.hoaMonthly!)} a month is {money(hoaYear)} a year (a listing-reported figure, dated {page.costs.hoaAsOf}). </>}
+                {hoaYear && <>HOA at {money(page.costs.hoaMonthly!)} a month is {money(hoaYear)} a year (an estimate from a listing or broker report, {page.costs.hoaAsOf}; not an association statement). </>}
                 CDD runs {cdd.length > 1 ? `${money(Math.min(...cdd.map((c) => c.total)))} to ${money(Math.max(...cdd.map((c) => c.total)))}` : money(cdd[0].total)} a year.{' '}
                 {hoaYear && <>Together that is {money(hoaYear + Math.min(...cdd.map((c) => c.total)))}{cdd.length > 1 ? ` to ${money(hoaYear + Math.max(...cdd.map((c) => c.total)))}` : ''} a year before property tax, insurance and any club cost. </>}
-                {taxIllustration && priceBasis && <>Property tax is separate and is not in those figures: at the 2025 Palm Beach Gardens millage of {MILLAGE_2025} and the neighborhood’s {priceBasis.label} of {money(priceBasis.price)}, taxable value equal to price and no exemptions, it would be about {money(taxIllustration)} a year. Which tax code applies to a given lot, the homestead exemption and assessment limits all change that.</>}
+                Property tax is separate and is not in those figures. At the {MILLAGE.year} Palm Beach Gardens millage of {MILLAGE.mills}, each $100,000 of taxable value costs about {money(taxPer100k)} a year before exemptions. Which tax code applies to a given lot, the homestead exemption and assessment limits all change that, so ask us to run the numbers for a specific home.
               </p>
             </div>
           )}
@@ -389,49 +368,11 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
         </div>
       </section>
 
-      {/* Market */}
-      <section id="market" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="ah-market">
-        <div className={wrap}>
-          <p className={eyebrow}>{page.name} market data</p>
-          <h2 id="ah-market" className={h2}>What homes here ask and sell for</h2>
-          <p className={lead}>
-            MLS figures for this neighborhood only, as of {MARKET.generated}, assigned by street from county records. Closings cover {MARKET_WINDOW}. Asking prices are not sale prices, and builder starting prices are not MLS data.
-          </p>
-          {m && (m.active || m.sold) ? (
-            <>
-              <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  ['Active listings', m.active ? String(m.active.n) : '0', m.active ? `Median ask ${money(m.active.median)} · ${money(m.active.min)} to ${money(m.active.max)}` : 'None today'],
-                  ['Closed, last 12 months', m.sold ? String(m.sold.n) : '0', m.sold ? `Median sold ${money(m.sold.median)}${m.smallSample ? ' (small sample)' : ''}` : 'None in the MLS'],
-                  ['Price per sq ft', m.soldPpsf ? `$${m.soldPpsf.median}` : m.detail.activePpsf ? `$${m.detail.activePpsf}` : '—', m.soldPpsf ? `Median of ${m.soldPpsf.n} closings` : m.detail.activePpsf ? 'Median asking, active listings' : 'Too few closings to state'],
-                  ['Days on market', m.detail.activeDomMedian != null ? `${m.detail.activeDomMedian}` : '—', `Median, active listings.${m.detail.soldDomMedian != null ? ` Closed: ${m.detail.soldDomMedian}. Builder homes are often listed before they are finished, which lengthens this.` : ''}`],
-                ].map(([k, v, s]) => (
-                  <div key={k} className={card}>
-                    <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{k}</dt>
-                    <dd className="mt-1 font-serif text-3xl font-semibold text-slate-900">{v}</dd>
-                    <dd className="mt-1 text-sm leading-6 text-slate-700">{s}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-700">
-                New or resale: the MLS flags {m.detail.activeNew} of {m.detail.activeNew + m.detail.activeResale} active listings and {m.detail.soldNew} of {m.detail.soldNew + m.detail.soldResale} closings as new construction. That flag is entered by the listing agent and is not a builder inventory list.
-                {m.smallSample && ' Fewer than eight closings in the window is too few for a trend; read these as individual sales.'}
-              </p>
-            </>
-          ) : (
-            <p className="mt-6 max-w-3xl rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-sm leading-7 text-slate-700">
-              There are no MLS listings or closings here to measure, so we publish no statistics rather than guess. {page.listings.note}
-            </p>
-          )}
-          <div className="mt-6"><InquiryLink type="recent-sales" className={btnOutline}>Request recent {page.name} sales</InquiryLink></div>
-        </div>
-      </section>
-
       {/* Listings */}
       <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="ah-listings">
         <div className={wrap}>
           <p className={eyebrow}>Live MLS feed</p>
-          <h2 id="ah-listings" className={h2}>{page.name} homes for sale</h2>
+          <h2 id="ah-listings" className={h2}>Homes for Sale in {page.name}</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{page.listings.note}</p>
           {scope && searchUrl ? (
             <>
@@ -487,11 +428,22 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
         </section>
       )}
 
+      {/* Recently sold: shared standard, immediately before the seller section */}
+      <CommunitySoldSection
+        config={avenirHoodSold(page.key)}
+        name={page.name}
+        id="sold"
+        headingId="ah-sold"
+        scopeNote="A closing is placed in this neighborhood by the MLS name for it or by the county street it sits on, so a home filed under a shared Avenir plat still lands in the right place, and a neighbor’s sale never does."
+        alsoLink={{ href: AVENIR_SOLD.fullSearchUrl, label: 'Every recently sold home across Avenir' }}
+      />
+
       {/* Sell */}
       <section id="sell" className={`scroll-mt-24 bg-navy-950 text-white ${section}`} aria-labelledby="ah-sell">
         <div className={wrap}>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">Selling in {page.name}</p>
-          <h2 id="ah-sell" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">Selling your {page.name} home</h2>
+          <h2 id="ah-sell" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">What Is Your {page.name} Home Worth?</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-white/90">Recent closings are the comparison a buyer will use on your price. A valuation for your {page.name} home reads them against your plan, lot, finishes and timing, not against a neighborhood average.</p>
           <p className="mt-4 max-w-3xl leading-8 text-white/90">{page.seller.intro}</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {page.seller.points.map((b) => (
@@ -502,7 +454,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             ))}
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <InquiryLink type="home-valuation" className={btnPrimary}>Request a {page.name} home valuation</InquiryLink>
+            <InquiryLink type="home-valuation" className={btnPrimary}>Request your {page.name} home valuation</InquiryLink>
             <Link href="/sell" className="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 text-center text-sm font-semibold text-white transition hover:border-white hover:bg-white/10">How we sell homes</Link>
           </div>
         </div>
@@ -516,15 +468,13 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {page.similar.map((s) => {
               const n = getNeighborhood(s.key)!
-              const mm = (MARKET.neighborhoods as unknown as Record<string, Hm>)[s.key]
               return (
                 <li key={s.key} className={card}>
                   <h3 className="font-serif text-xl font-semibold text-slate-900">
                     {n.page ? <Link href={n.page} className={textLink}>{n.name}</Link> : n.name}
                   </h3>
                   <p className="mt-2 text-sm leading-7 text-slate-700">{s.why}</p>
-                  {mm?.active && <p className="mt-2 text-xs text-slate-600">{mm.active.n} active on {MARKET.generated}, median ask {money(mm.active.median)}.</p>}
-                </li>
+                                  </li>
               )
             })}
           </ul>

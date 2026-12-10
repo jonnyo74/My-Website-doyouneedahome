@@ -24,14 +24,14 @@ export const AVONDALE: HoodPage = {
     { label: 'Lots', value: 'No zero-lot-line homes (DiVosta). Aggregators report 50 and 70 ft lots; DiVosta does not state widths', confidence: 'Reported' },
     { label: 'Gated', value: 'Yes (DiVosta). Staffing is not stated', confidence: 'Verified' },
     { label: 'Age restriction', value: 'None found. Marketed to all ages', confidence: 'Verified' },
-    { label: 'Monthly HOA', value: '$335 on a 2026 listing. No association statement found', confidence: 'Reported' },
-    { label: 'Yearly CDD', value: '$5,917.89 (parcel A-6) or $6,149.89 (A-7 and A-8), FY 2026/27', confidence: 'Verified' },
+    { label: 'Monthly HOA', value: '{{hoa:avondale}} on a 2026 listing. No association statement found', confidence: 'Reported' },
+    { label: 'Yearly CDD', value: '{{cdd:avondale:0}} (parcel A-6) or {{cdd:avondale:1}} (A-7 and A-8), {{fy}}', confidence: 'Verified' },
     { label: 'Neighborhood amenities', value: 'None of its own found. Uses the Avenir clubhouse amenities', confidence: 'Open' },
     { label: 'New and resale', value: 'Both. DiVosta has five quick move-in homes and the MLS has a deep resale record', confidence: 'Verified' },
   ],
   about: [
-    'Avondale is where many buyers start in Avenir. DiVosta builds it in two series, Classic and Estate, and most plans are one story. Prices on the builder’s own page start in the low $700,000s, the lowest builder entry we found among Avenir neighborhoods open to all ages, and the neighborhood has one of the deepest sold records in Avenir.',
-    'It is also a neighborhood where the details are worth checking. DiVosta’s page says “no CDD debt,” while the District’s budget charges Avondale parcels about $5,900 to $6,100 a year, which includes debt service. We follow the District’s budget because it is the document that produces the tax bill. That charge, plus an HOA, is why a monthly payment here is higher than the price alone suggests.',
+    'Avondale is where many buyers start in Avenir. DiVosta builds it in two series, Classic and Estate, and most plans are one story. Builder-posted starting prices were among the lowest we found for Avenir neighborhoods open to all ages when we checked in December 2026, and the neighborhood has one of the deepest sold records in Avenir, which the recently sold list below draws on.',
+    'It is also a neighborhood where the details are worth checking. DiVosta’s page says “no CDD debt,” while the District’s budget charges Avondale parcels about {{cdda:avondale}} a year, which includes debt service. We follow the District’s budget because it is the document that produces the tax bill. That charge, plus an HOA, is why a monthly payment here is higher than the price alone suggests.',
     'Avondale has no private clubhouse of its own that we could confirm. DiVosta’s amenity list is Avenir’s clubhouse: resort pool, tennis, pickleball, fitness, event hall and trails. The District budget includes Avondale parcels in the Avenir Clubhouse assessment, which is consistent with that.',
     'Because the builder is still selling and homes are resold at the same time, the useful question is not whether to buy new or resale. It is which one fits your timing and your budget at a given moment. The MLS shows builder inventory and resale homes in the same price band here, which makes the comparison practical.',
   ],
@@ -46,7 +46,7 @@ export const AVONDALE: HoodPage = {
     },
     {
       heading: 'Avondale or L’Ambiance',
-      body: 'Kolter’s L’Ambiance is smaller, at 144 homes, and its District charge is lower at about $3,400 a year. Avondale’s plans run a little larger. Compare the all-in monthly cost, not the price.',
+      body: 'Kolter’s L’Ambiance is smaller, at 144 homes, and its District charge is lower at about {{cdda:lambiance}} a year. Avondale’s plans run a little larger. Compare the all-in monthly cost, not the price.',
     },
   ],
   homes: {
@@ -91,19 +91,16 @@ export const AVONDALE: HoodPage = {
     intro:
       'Avondale’s monthly cost is higher than its price suggests, mostly because of the district charge. HOA is a listing-reported figure.',
     rows: [
-      { label: 'HOA dues', amount: '$335 a month ($4,020 a year)', period: 'per month', note: 'One 2026 listing. Not an association statement. What it covers is not confirmed.', confidence: 'Reported' },
-      { label: 'Community Development District (CDD), gross', amount: '$5,917.89 (A-6) or $6,149.89 (A-7, A-8)', period: 'per year', note: 'FY 2026/27 final budget. Includes the Avenir Clubhouse lines and a 2019-series bond. On the November tax bill.', confidence: 'Verified' },
+      { label: 'HOA dues', amount: '{{hoa:avondale}} a month ({{hoayr:avondale}} a year)', period: 'per month', note: 'One 2026 listing. Not an association statement. What it covers is not confirmed.', confidence: 'Reported' },
+      { label: 'Community Development District (CDD), gross', amount: '{{cdd:avondale:0}} (A-6) or {{cdd:avondale:1}} (A-7, A-8)', period: 'per year', note: '{{fy}} final budget. Includes the Avenir Clubhouse lines and a 2019-series bond. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Ask for quotes on the specific plan. New one-story block homes with impact glass price differently from older ones.', confidence: 'Open' },
       { label: 'Landscaping and internet', amount: 'Not confirmed', period: 'varies', note: 'Ask whether yard maintenance and bulk services are in the HOA.', confidence: 'Open' },
       { label: 'Builder premiums', amount: 'Lot, options and design studio', period: 'one time', note: 'Premiums are not published.', confidence: 'Open' },
     ],
-    lotNote: 'Parcel A-6 pays $232 a year less than parcels A-7 and A-8. Find out which parcel a specific lot is on.',
-    hoaMonthly: 335,
-    hoaAsOf: '2026, listing-reported',
-    clubhouseCharged: true,
+    lotNote: 'Parcel A-6 pays {{cdddiff:avondale:0:1}} a year less than parcels A-7 and A-8. Find out which parcel a specific lot is on.',
     extra: [
-      { heading: '“No CDD debt” and the budget', body: 'DiVosta’s page lists “no CDD debt.” The District’s FY 2026/27 budget includes about $2,300 to $2,550 in debt service plus the clubhouse debt for Avondale parcels. If you are quoted both, ask the builder to explain the difference in writing.' },
+      { heading: '“No CDD debt” and the budget', body: 'DiVosta’s page lists “no CDD debt.” The District’s {{fy}} budget includes about {{debt:avondale:0}} to {{debt:avondale:1}} in debt service plus the clubhouse debt for Avondale parcels. If you are quoted both, ask the builder to explain the difference in writing.' },
     ],
   },
   newConstruction: {
@@ -111,7 +108,7 @@ export const AVONDALE: HoodPage = {
       'DiVosta is still selling in Avondale. The decisions to make before you sign are the same as any builder purchase, and the order matters.',
     points: [
       { heading: 'Register before you walk in', body: 'We could not find DiVosta or PulteGroup’s agent policy for Avondale. Call us before your first visit so we can confirm it and register you.' },
-      { heading: 'Quick move-in homes', body: 'On December 10, 2026 DiVosta listed five quick move-ins from $856,945 to $1,100,640, available February to April 2027. Classic homes showed “$60,000 in savings” and Estate homes showed “$75,000 in savings,” plus special financing. Those are builder conditions and can change; read the terms.' },
+      { heading: 'Quick move-in homes', body: 'DiVosta posts quick move-in homes with their own prices, dates and promotions, and they change often. Treat each as a separate offer: ask what the savings or financing is conditioned on, what it is measured against and when the home closes, then compare it with resale homes that have actually sold on a similar plan.' },
       { heading: 'Base price versus finished price', body: 'A starting price excludes the homesite and options. Ask for a written total.' },
       { heading: 'Compare to resale', body: 'In a neighborhood this size, a resale home of the same plan can be available sooner and cheaper. We compare before you decide.' },
       { heading: 'Timeline', body: 'Quick move-ins show 2027 dates. Not-yet-built homes need a contract completion date and a plan for slippage.' },
@@ -152,10 +149,10 @@ export const AVONDALE: HoodPage = {
   faqs: [
     { q: 'Who builds Avondale?', a: 'DiVosta Homes, a PulteGroup brand. The City record names Pulte Home Company. We found no other builder.' },
     { q: 'How many homes are in Avondale?', a: '390 single-family homes across Pods 6, 7 and 8. The District counts 245, 47 and 98 by parcel.' },
-    { q: 'What does a new home cost?', a: 'DiVosta lists Classic plans from $742,990 and Estate plans from $925,990 before lot and options. Quick move-ins were $856,945 to $1,100,640 on December 10, 2026.' },
-    { q: 'What is the CDD?', a: '$5,917.89 a year on parcel A-6 and $6,149.89 on A-7 and A-8 for FY 2026/27. It includes debt service and the Avenir Clubhouse lines.' },
+    { q: 'What does a new home cost?', a: 'DiVosta lists Classic plans from $742,990 and Estate plans from $925,990 before lot and options.' },
+    { q: 'What is the CDD?', a: '{{cdd:avondale:0}} a year on parcel A-6 and {{cdd:avondale:1}} on A-7 and A-8 for {{fy}}. It includes debt service and the Avenir Clubhouse lines.' },
     { q: 'DiVosta says “no CDD debt.” Is that right?', a: 'The District’s budget shows debt service for Avondale parcels. Use the budget and ask the builder to reconcile its page with it.' },
-    { q: 'What is the HOA?', a: 'A 2026 listing shows $335 a month. We did not find an association statement, and what it covers is not confirmed.' },
+    { q: 'What is the HOA?', a: 'A 2026 listing shows {{hoa:avondale}} a month. We did not find an association statement, and what it covers is not confirmed.' },
     { q: 'Is Avondale 55 and over?', a: 'No. It is not age restricted. See Regency at Avenir or Esprit for 55-plus neighborhoods.' },
     { q: 'Should I buy new or resale?', a: 'Both are available. We compare an actual builder quote with resale sales of the same plan before you decide.' },
   ],
@@ -163,7 +160,7 @@ export const AVONDALE: HoodPage = {
     { label: 'DiVosta: Avondale at Avenir', url: D, used: 'Builder, plans, prices, quick move-ins, gated, amenities list, features' },
     { label: 'DiVosta: Renown plan', url: `${D}/renown-695010`, used: 'Standard features and story counts' },
     { label: 'City of Palm Beach Gardens: Projects', url: 'https://www.pbgfl.gov/650/Projects-Under-Construction', used: 'Pulte Home Company, 390 lots, approvals' },
-    { label: 'Avenir CDD FY 2026/27 budget', url: 'https://avenircdd.org/wp-content/uploads/2026/10/AVR-Final-Budget-2026-2027.pdf', used: 'Parcel unit counts, assessments, debt and clubhouse lines' },
+    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Parcel unit counts, assessments, debt and clubhouse lines' },
     { label: 'Avenir clubhouses', url: 'https://avenirpbg.com/clubhouses/', used: 'Clubhouse amenity list. Developer marketing' },
   ],
   notVerified: [

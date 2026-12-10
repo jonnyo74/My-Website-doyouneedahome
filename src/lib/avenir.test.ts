@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { AVENIR_LOCATIONS, PRICE_BANDS, avenirSearchUrl } from './avenirScope.ts'
+import { CDD } from './avenirCosts.ts'
 
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const registry = read('./avenirNeighborhoods.ts')
@@ -15,7 +16,6 @@ const copy = read('./avenir.ts')
 const landing = read('../components/AvenirLanding.tsx')
 const communities = read('./communities.ts')
 const generated = JSON.parse(read('./avenirData.generated.json'))
-const marketJson = JSON.parse(read('./avenirMarket.generated.json'))
 
 const keys = [...registry.matchAll(/^\s+key: '([a-z-]+)', name:/gm)].map((m) => m[1])
 const pages = [...registry.matchAll(/page: ('[^']+'|null), plannedSlug: '([a-z-]+)'/g)].map((m) => ({ page: m[1], planned: m[2] }))
@@ -59,11 +59,9 @@ describe('CDD figures', () => {
     lambiance: [3357.69, 3452.69], 'lake-ridge': [5277.47],
   }
   for (const [k, totals] of Object.entries(budget)) {
+    // The budget's printed totals, pinned here as an independent check on avenirCosts.ts.
     it(`${k} matches the FY 2026/27 budget`, () => {
-      const at = registry.indexOf(`key: '${k}'`)
-      const block = registry.slice(at, registry.indexOf('page:', at))
-      const found = [...block.matchAll(/total: ([0-9.]+)/g)].map((m) => Number(m[1]))
-      assert.deepEqual(found, totals)
+      assert.deepEqual(CDD[k].map((l) => l.total), totals)
     })
   }
 })
@@ -122,12 +120,3 @@ describe('copy rules', () => {
   })
 })
 
-describe('market snapshot', () => {
-  it('is dated and flags small samples', () => {
-    assert.match(marketJson.generated, /^\d{4}-\d{2}-\d{2}$/)
-    for (const h of Object.values(marketJson.neighborhoods) as { sold: { n: number } | null; smallSample: boolean }[]) {
-      const n = h.sold?.n ?? 0
-      assert.equal(h.smallSample, n < 8 || h.smallSample, 'small samples stay flagged')
-    }
-  })
-})

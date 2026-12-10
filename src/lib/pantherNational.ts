@@ -20,6 +20,7 @@
 //    brokerage). Sources are linked only in the Sources section.
 
 import mapData from './pantherNationalData.generated.json'
+import { CDD as CDD_DATA, CDD_OM, CDD_YEAR, cddRangeText, usd2 } from './avenirCosts'
 
 /** Dates of the last real review. Change one only when that material was actually re-checked. */
 export const REVIEWED = {
@@ -246,14 +247,15 @@ export const MEMBERSHIP_NOTE =
 
 // ── Costs ────────────────────────────────────────────────────────────────
 
-/** Avenir Community Development District, adopted FY 2026/2027 budget, per unit, as the district prints it. */
+/**
+ * Avenir Community Development District, adopted budget, per unit. Every figure comes from avenirCosts.ts, the
+ * one place the annual CDD update is made; debt service is the district's total less its operations line.
+ */
+const PANTHER_CDD = CDD_DATA['panther-national']
+const PANTHER_CDD_LABELS = ['Parcel A-12 (the Pod 12 plat’s district label)', 'Parcel A-13/14, “125 ft” lots', 'Parcel A-13/14, “175 ft” lots']
 export const CDD = {
-  year: 'Fiscal year 2026/2027 (October 1, 2026 to September 30, 2027)',
-  rows: [
-    { parcel: 'Parcel A-12 (the Pod 12 plat’s district label)', om: '$1,422.69', debt: '$5,102.00', total: '$6,524.69' },
-    { parcel: 'Parcel A-13/14, “125 ft” lots', om: '$1,422.69', debt: '$6,259.00', total: '$7,681.69' },
-    { parcel: 'Parcel A-13/14, “175 ft” lots', om: '$1,422.69', debt: '$7,911.00', total: '$9,333.69' },
-  ],
+  year: `Fiscal year ${CDD_YEAR.fyShort.replace('FY ', '')} (October 1, 2026 to September 30, 2027)`,
+  rows: PANTHER_CDD.map((l, i) => ({ parcel: PANTHER_CDD_LABELS[i], om: usd2(CDD_OM), debt: usd2(l.total - CDD_OM), total: usd2(l.total) })),
   note: 'Gross yearly amounts per unit. The district says they include the 4% early-payment discount and the county’s two 1% fees. Which row a lot falls in, and whether any bond debt on it has been paid off, must be read from that parcel’s tax bill.',
 }
 
@@ -322,7 +324,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is there a CDD fee in Panther National?',
-    a: `Yes. The Avenir Community Development District’s ${CDD.year.toLowerCase()} budget shows yearly per-unit totals from $6,524.69 to $9,333.69 for its Panther National parcels, gross. Check the specific parcel’s tax bill.`,
+    a: `Yes. The Avenir Community Development District’s ${CDD.year.toLowerCase()} budget shows yearly per-unit totals from ${cddRangeText('panther-national')} for its Panther National parcels, gross. Check the specific parcel’s tax bill.`,
   },
   {
     q: 'Is every homesite on the water?',
