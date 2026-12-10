@@ -4214,7 +4214,12 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Avenir',
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
-    description: 'Palm Beach Gardens\' largest master-planned community — a luxury growth corridor spanning thousands of acres with multiple builder villages, resort amenities, and long-term upside.',
+    // Rendered by its own template (components/AvenirLanding); facts are in lib/avenir and lib/avenirNeighborhoods.
+    dateModified: '2026-12-10',
+    metaTitle: 'Avenir Homes for Sale, Palm Beach Gardens | DO Homes Group',
+    metaDescription:
+      'Avenir in Palm Beach Gardens: every neighborhood mapped, builders, CDD and HOA costs, town center status, live homes for sale and new-construction guidance.',
+    description: 'A master-planned community in Palm Beach Gardens with 18 separately named neighborhoods, from active adult and townhomes to estate homes and a private golf club.',
     overview:
       'Avenir is one of the largest and most significant luxury master-planned communities in Palm Beach Gardens. Spanning thousands of acres, Avenir was designed as a long-term lifestyle destination — combining estate-level homes, multiple residential villages, resort-style amenities, preserved natural space, and rapidly expanding retail and commercial development.\n\nThis is not a single neighborhood — it\'s an entire luxury growth corridor. Buyers entering now are still positioning ahead of full build-out, something that\'s no longer possible in most established Palm Beach Gardens communities. As retail fills in, infrastructure completes, and neighborhoods mature, Avenir is on track to become one of the county\'s most complete live-work-play destinations. DiVosta is opening two new communities within Avenir — Orchid Isles and Avondale — with broker previews beginning in late 2026.',
     lifestyle: 'Avenir was built for buyers who want modern construction without compromise. Higher ceilings, open layouts, energy-efficient design, and larger lots than anything available in older Palm Beach Gardens communities. A second resort-style clubhouse is now complete, adding to an amenity package that includes resort pools, fitness centers, tennis, pickleball, and miles of walking paths. Wide roads and golf-cart-friendly design throughout. Major retail and dining is actively developing along the corridor — the community is still evolving, and that\'s precisely the opportunity.',
@@ -4261,33 +4266,6 @@ export const neighborhoods: CommunityItem[] = [
       { label: 'Builders', value: 'Kolter, DiVosta, Akel Homes, Toll Brothers, and others' },
       { label: 'Market outlook', value: 'Active growth phase — retail and infrastructure still expanding; pre-buildout opportunity' },
     ],
-    commuteTimes: [
-      { destination: 'PGA Boulevard (Gardens)', time: '10 min' },
-      { destination: 'I-95', time: '15 min' },
-      { destination: 'Florida Turnpike', time: '10 min' },
-      { destination: 'DJT Airport', time: '25 min' },
-      { destination: 'Jupiter Beach', time: '25 min' },
-      { destination: 'The Gardens Mall', time: '15 min' },
-    ],
-    schoolOverview: 'Avenir is zoned for Palm Beach Gardens public schools, including Palm Beach Gardens Community High School, and several of the county\'s newer western-side school facilities are within easy reach. Because Avenir is still under active development, buyers should confirm current attendance assignments with Palm Beach County Schools.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Marsh Pointe Elementary School', url: 'https://www.palmbeachschools.org/fs/pages/32408' },
-          { name: 'Watson B. Duncan Middle School', url: 'https://www.palmbeachschools.org/fs/pages/15581' },
-          { name: 'Palm Beach Gardens Community High School', url: 'https://www.palmbeachschools.org/fs/pages/15572' },
-        ],
-      },
-      {
-        category: 'Nearby Private Schools',
-        schools: [
-          { name: 'The Benjamin School', url: 'https://www.thebenjaminschool.org' },
-          { name: 'Palm Beach Day Academy', url: 'https://www.pbda.org' },
-          { name: 'Oxbridge Academy', url: 'https://www.oxbridgeacademy.org' },
-        ],
-      },
-    ],
     outdoorActivities: [
       'Panther National Golf Club — ultra-luxury championship course within the community',
       'Two resort-style amenity centers with pools, fitness, tennis, and pickleball',
@@ -4315,7 +4293,8 @@ export const neighborhoods: CommunityItem[] = [
       '/public/Palm Beach Gardens/IMG_9348.JPG',
       '/public/Palm Beach Gardens/211.JPG',
     ],
-    lat: 26.8553, lng: -80.2248,
+    // Avenir Clubhouse, 12255 Avenir Dr (county parcel record, checked 2026-12-10).
+    lat: 26.8194, lng: -80.2288,
   },
   {
     slug: 'mirasol',
