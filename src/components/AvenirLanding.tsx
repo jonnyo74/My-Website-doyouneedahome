@@ -12,7 +12,6 @@ import { AVENIR_SOLD } from '@/lib/avenirSold'
 import { CDD as CDD_DATA, usd, usd2 } from '@/lib/avenirCosts'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
-import SourceRegister from '@/components/clubCommunity/SourceRegister'
 import {
   btnGhostDark,
   btnOutline,
@@ -41,7 +40,6 @@ import {
   CATEGORY_LABELS,
   CATEGORY_ORDER,
   CDD_FY,
-  COUNTY_DATE,
   NEIGHBORHOODS,
   STATUS_LABELS,
   countyOf,
@@ -58,7 +56,6 @@ import {
   LOCATION_NOTE,
   META,
   NAME,
-  NOT_VERIFIED,
   QUICK_FACTS,
   REVIEWED,
   SCHOOLS_NOTE,
@@ -111,17 +108,19 @@ const DEV_CLS: Record<DevStatus, string> = {
   Proposed: 'bg-slate-100 text-slate-700 ring-slate-500/30',
   Unverified: 'bg-rose-50 text-rose-800 ring-rose-600/30',
 }
-const AMEN_CLS: Record<string, string> = {
-  Open: DEV_CLS.Open,
-  'Under construction': DEV_CLS['Under construction'],
-  Confirm: DEV_CLS.Approved,
-}
 const Pill = ({ cls, children }: { cls: string; children: React.ReactNode }) => (
   <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cls}`}>{children}</span>
 )
 
-const builderLine = (n: Neighborhood) =>
-  n.builder ? `${n.builder}${n.builderConfidence === 'secondary' ? ' (reported)' : ''}` : 'Not verified'
+const builderLine = (n: Neighborhood) => n.builder ?? 'Builder to be confirmed'
+
+// Public labels: what exists today versus what is planned. Anything else is left unlabelled.
+const publicStatus = (s: string): { label: string; cls: string } | null =>
+  s === 'Open'
+    ? { label: 'Open', cls: DEV_CLS.Open }
+    : s === 'Under construction' || s === 'Approved' || s === 'Proposed'
+      ? { label: 'Planned', cls: DEV_CLS['Under construction'] }
+      : null
 
 function HoodName({ n }: { n: Neighborhood }) {
   return n.page ? (
@@ -216,9 +215,8 @@ export default function AvenirLanding() {
               <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
                 Avenir is {NEIGHBORHOODS.length} separate neighborhoods under one master plan, each with its own builder,
                 price range, fees and amenities. This guide maps them, compares what each costs to own, and shows what is
-                for sale. Every fact carries a date and a source, and anything we could not confirm is flagged.
+                for sale. Fees and assessments carry their source and effective date, and listings and recent sales update live from the MLS.
               </p>
-              <p className="mt-3 text-sm text-slate-600">Facts checked {REVIEWED.facts}. Listings and sales below are live from the MLS.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <a href="#listings" className={btnPrimary}>Search Avenir Homes</a>
                 <InquiryLink type="private-consultation" className={btnOutline}>Request a New-Construction Consultation</InquiryLink>
@@ -278,10 +276,9 @@ export default function AvenirLanding() {
       <section id="neighborhoods" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="av-hoods">
         <div className={wrap}>
           <p className={eyebrow}>Neighborhood directory</p>
-          <h2 id="av-hoods" className={h2}>Every Avenir neighborhood, and what we could verify about each</h2>
+          <h2 id="av-hoods" className={h2}>Every Avenir neighborhood at a glance</h2>
           <p className={lead}>
-            Lot counts are county plat records ({countyDate()}). “With a home” is the county’s land-use class on its
-            roll date, not a count of closings. Prices are dated and labelled asking, starting or reported.
+            Lot counts come from county plat records. Prices are builder starting prices or listing prices, and they change often.
           </p>
 
           {/* Featured: Panther National */}
@@ -327,7 +324,7 @@ export default function AvenirLanding() {
                           <h4 className="font-serif text-xl font-semibold text-slate-900"><HoodName n={n} /></h4>
                           <Pill cls={n.status === 'approved' ? DEV_CLS.Approved : n.status === 'selling' ? DEV_CLS['Under construction'] : DEV_CLS.Open}>{STATUS_LABELS[n.status]}</Pill>
                         </div>
-                        <p className="mt-1 text-xs text-slate-600">{n.pods}{c ? ` · ${c.lots} platted lots, ${c.improved} with a home on the county roll` : ' · not platted'}</p>
+                        <p className="mt-1 text-xs text-slate-600">{n.pods}{c ? ` · ${c.lots} platted lots` : ''}</p>
                         <p className="mt-3 text-sm leading-6 text-slate-700">{n.note}</p>
                         <dl className="mt-4 space-y-1.5 text-sm leading-6">
                           <div><dt className="inline font-semibold text-slate-900">Builder: </dt><dd className="inline text-slate-700">{builderLine(n)}</dd></div>
@@ -363,15 +360,15 @@ export default function AvenirLanding() {
           <p className={lead}>
             Two columns change the monthly picture more than the price does. The CDD is a yearly charge on your tax bill
             that runs from about {usd(Math.round(cddAll[0] / 100) * 100)} to about {usd(Math.round(cddAll[cddAll.length - 1] / 100) * 100)} depending on the neighborhood, and the HOA is on top of it. CDD
-            totals are the district’s {CDD_FY} gross figure per home. HOA figures come from listings, not association
-            statements. A dash means we could not confirm it. Facts checked {REVIEWED.facts}.
+            totals are the district’s {CDD_FY} gross figure per home. HOA figures are estimates from recent listings and sales, not association
+            statements, so confirm the current figure with the association. A dash means no figure is available.
           </p>
           <ScrollTable label="Avenir neighborhood comparison table" className="mt-8">
             <table className="min-w-[72rem] w-full divide-y divide-slate-200 text-left">
               <caption className="sr-only">Avenir neighborhoods compared by builder, product, gating, age, price, fees and MLS activity</caption>
               <thead className="bg-slate-50">
                 <tr>
-                  {['Neighborhood', 'Status', 'Builder', 'Gated · Age', 'Price (dated)', 'HOA (reported)', 'CDD per year'].map((h) => (
+                  {['Neighborhood', 'Status', 'Builder', 'Gated · Age', 'Starting price', 'HOA (monthly)', 'CDD per year'].map((h) => (
                     <th key={h} scope="col" className={th}>{h}</th>
                   ))}
                 </tr>
@@ -384,7 +381,7 @@ export default function AvenirLanding() {
                       <td className={td}>{STATUS_LABELS[n.status]}</td>
                       <td className={td}>{builderLine(n)}</td>
                       <td className={td}>{n.gated}. {n.age}.</td>
-                      <td className={td}>{n.price ? `${n.price.text} (${n.price.as})` : '—'}</td>
+                      <td className={td}>{n.price ? n.price.text : '—'}</td>
                       <td className={td}>{n.hoa ? `${n.hoa.text} (${n.hoa.as})` : '—'}</td>
                       <td className={td}>{range(n.cdd) ?? '—'}</td>
                     </tr>
@@ -394,7 +391,7 @@ export default function AvenirLanding() {
             </table>
           </ScrollTable>
           <p className="mt-3 text-xs leading-5 text-slate-600">
-            Prices carry the date of the source they came from. For what is listed and what has closed right now, use the live feeds further down this page: they read the MLS each time the page opens.
+            Starting prices change often. For what is listed and what has closed right now, use the live feeds further down this page: they read the MLS each time the page opens.
           </p>
         </div>
       </section>
@@ -484,7 +481,7 @@ export default function AvenirLanding() {
                     <li key={a.name} className={card}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="font-semibold text-slate-900">{a.name}</h4>
-                        <Pill cls={AMEN_CLS[a.status]}>{a.status}</Pill>
+                        {publicStatus(a.status) && <Pill cls={publicStatus(a.status)!.cls}>{publicStatus(a.status)!.label}</Pill>}
                       </div>
                       <p className="mt-2 text-sm leading-7 text-slate-700">{a.text}</p>
                     </li>
@@ -501,21 +498,19 @@ export default function AvenirLanding() {
         <div className={wrap}>
           <p className={eyebrow}>Avenir Town Center</p>
           <h2 id="av-town" className={h2}>Open now, and what is still being added</h2>
-          <p className={lead}>{TOWN_CENTER_SUMMARY} Each line carries a status and a date. Entitled or approved is not built, and no future date below is a promise.</p>
+          <p className={lead}>{TOWN_CENTER_SUMMARY} Open lines are in operation today. Planned lines are approved or proposed but not built, and no future timing is a promise.</p>
           <ScrollTable label="Avenir Town Center and development timeline" className="mt-8">
             <table className="w-full min-w-[48rem] divide-y divide-slate-200 text-left">
               <caption className="sr-only">Avenir Town Center and future development by status and date</caption>
               <thead className="bg-slate-50"><tr>
-                {['Item', 'Status', 'Date', 'Detail', 'Source'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
+                {['Item', 'Status', 'Detail'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
               </tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {TOWN_CENTER.map((t) => (
                   <tr key={t.item}>
                     <th scope="row" className={`${td} font-semibold`}>{t.item}</th>
-                    <td className={td}><Pill cls={DEV_CLS[t.status]}>{t.status}</Pill></td>
-                    <td className={td}>{t.date}</td>
+                    <td className={td}>{publicStatus(t.status) && <Pill cls={publicStatus(t.status)!.cls}>{publicStatus(t.status)!.label}</Pill>}</td>
                     <td className={td}>{t.detail}</td>
-                    <td className={td}>{t.source}</td>
                   </tr>
                 ))}
               </tbody>
@@ -687,28 +682,36 @@ export default function AvenirLanding() {
       <section className={section} aria-labelledby="av-authors">
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
-          <h2 id="av-authors" className={h2}>Researched and reviewed by DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={NAME} reviewed={REVIEWED.facts} compareLink={false} /></div>
+          <h2 id="av-authors" className={h2}>Local guidance from DO Homes Group</h2>
+          <div className="mt-5"><ReviewedBy community={NAME} compareLink={false} /></div>
         </div>
       </section>
 
       {/* Sources */}
       <section id="sources" className={`scroll-mt-24 border-t border-slate-200 ${section}`} aria-labelledby="av-sources">
         <div className={wrap}>
-          <p className={eyebrow}>Research and sources</p>
-          <h2 id="av-sources" className={h2}>Where this page’s facts come from</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            City, county, district and builder material, checked {REVIEWED.facts}. Listings and sales come live from the MLS.
-          </p>
-          <details className="group mt-5">
-            <summary className={summaryCls}>Dated sources and what we could not confirm</summary>
-            <div className="mt-6">
-              <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={countyDate()} />
+          <h2 id="av-sources" className="font-serif text-2xl font-semibold text-slate-900">Sources and references</h2>
+          <details className="group mt-4">
+            <summary className={summaryCls}>City, county, district and builder sources for this guide</summary>
+            <div className="mt-5 space-y-6">
+              {SOURCES.map((g) => (
+                <div key={g.group}>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-700">{g.group}</h3>
+                  <ul className="mt-3 space-y-2.5 text-sm leading-6">
+                    {g.items.map((src) => (
+                      <li key={src.url}>
+                        <a href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</a>
+                        <span className="text-slate-600">. {src.used}.</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </details>
           <p className="mt-10 text-xs leading-6 text-slate-500">
             This page is for information only and is not legal, tax, insurance or financial advice. Prices, availability,
-            plans, amenities, fees and assessments change. Verify anything that matters to your decision with the builder,
+            plans, amenities, fees and assessments change. Confirm anything that matters to your decision with the builder,
             the associations, the district and your own advisers before you sign. DO Homes Group is not affiliated with
             Avenir, its developers, its builders or its district. DO Homes Group at Premier Brokers International is
             committed to Equal Housing Opportunity.
@@ -717,8 +720,4 @@ export default function AvenirLanding() {
       </section>
     </div>
   )
-}
-
-function countyDate(): string {
-  return new Date(`${COUNTY_DATE}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }

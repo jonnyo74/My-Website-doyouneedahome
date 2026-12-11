@@ -68,7 +68,7 @@ describe('access is never assumed', () => {
       assert.ok(a, `${h.key} needs an access entry`)
       const t = greatEgretItem(h.key).text
       if (a.access === 'builder-states-access') { assert.ok(a.source.length > 0); assert.match(t, /stated by its builder/) }
-      else assert.match(t, /No document we read states/)
+      else assert.match(t, /not stated in the builder or developer materials/)
     }
   })
   it('never claims every resident has both clubhouses', () => {

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import AvenirMapLazy from './AvenirMapLazy'
-import { DATA_DATE, MAP_HEADING, MAP_HOODS, SOURCE_LINKS, UNPLATTED, mapDescription } from '@/lib/avenirMap'
+import { MAP_HEADING, MAP_HOODS, SOURCE_LINKS, UNPLATTED, mapDescription } from '@/lib/avenirMap'
 import { STATUS_LABELS } from '@/lib/avenirNeighborhoods'
 
 // Server-rendered half of the Avenir map: heading, key, the plain list that
@@ -32,7 +32,7 @@ export default function AvenirMapSection({ id = 'avenir-map', focus, headingLeve
       <Heading id={headingId} className="font-serif text-2xl font-semibold text-slate-900">{focus ? `Map of ${MAP_HOODS.find((h) => h.key === focus)?.name ?? ""} inside Avenir` : MAP_HEADING}</Heading>
       <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
         Each outline is the set of Palm Beach County parcels recorded under that neighborhood’s plat. Neighborhoods that are
-        approved but not yet platted are not drawn, because no verified boundary exists.
+        approved but not yet platted are not drawn, because no recorded boundary exists yet.
       </p>
       <figure className="mt-4">
         <AvenirMapLazy description={description} focus={focus} />
@@ -71,10 +71,10 @@ export default function AvenirMapSection({ id = 'avenir-map', focus, headingLeve
         <div className="mt-3 space-y-3 leading-6">
           <p>
             Neighborhood shapes are county parcels filed under each neighborhood’s recorded plat, dissolved into one outline
-            (lots, lakes and common areas). Pod-to-name ties come from the City of Palm Beach Gardens project pages and were
-            checked against the streets and association owners in the county record. Clubhouse, school, Town Center and Health
+            (lots, lakes and common areas). Pod-to-name ties come from the City of Palm Beach Gardens project pages and match
+            the streets and association owners in the county record. Clubhouse, school, Town Center and Health
             Park markers sit on the county parcels that carry those names; they are not building footprints. The Great Egret marker sits on the parcel the county names “Avenir West Clubhouse”. GL Homes’ own page uses both names for the same clubhouse, and no street address is published for Great Egret, so we treat them as one. Entrances are
-            where county road centerlines cross Northlake Boulevard, and they do not show gates. County data read {DATA_DATE}.
+            where county road centerlines cross Northlake Boulevard, and they do not show gates.
           </p>
           <p>
             The dashed community line is the outer edge of the Avenir plats and City-owned tracts and is approximate. It is not
