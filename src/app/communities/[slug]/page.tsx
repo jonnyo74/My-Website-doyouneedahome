@@ -18,7 +18,7 @@ import TransportMapWrapper from '@/components/TransportMapWrapper'
 import CitySearchButtons from '@/components/CitySearchButtons'
 import CommunityVideo from '@/components/CommunityVideo'
 import { getYlopoCitySearch, ylopoLocationParams } from '@/lib/ylopoAliases'
-import GreatSchoolsCard, { greatSchoolsCity } from '@/components/GreatSchoolsCard'
+import SchoolsEducation from '@/components/SchoolsEducation'
 import PaddleCommunityLink from '@/components/paddle/PaddleCommunityLink'
 import ContactForm from '@/components/ContactForm'
 import LeadMagnetCTA from '@/components/leadMagnet/LeadMagnetCTA'
@@ -1123,53 +1123,8 @@ export default async function CommunityPage({ params }: Props) {
                 </div>
               )}
 
-              {/* Schools */}
-              {(community.schoolOverview ||
-                community.schoolList ||
-                greatSchoolsCity(isCity ? community.slug : (parentCity?.slug ?? community.slug))) && (
-                <div>
-                  <h2 className="font-serif text-2xl font-semibold text-slate-900">Schools</h2>
-                  {community.schoolOverview && (
-                    <p className="mt-3 leading-8 text-slate-600">{community.schoolOverview}</p>
-                  )}
-                  {community.schoolList && (
-                    <div className="mt-6 space-y-6">
-                      {community.schoolList.map((group) => (
-                        <div key={group.category}>
-                          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">{group.category}</p>
-                          <ul className="mt-3 space-y-1.5">
-                            {group.schools.map((s) => (
-                              <li key={s.name}>
-                                {s.url ? (
-                                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm leading-7 text-gold-600 transition hover:text-gold-700 hover:underline">
-                                    · {s.name} ↗
-                                  </a>
-                                ) : (
-                                  <span className="text-sm leading-7 text-slate-600">· {s.name}</span>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  {/* Ratings come from GreatSchools rather than from copy of
-                      ours that would need re-checking every year. Neighborhood
-                      pages have no schoolList, so they resolve to their parent
-                      city — which is how GreatSchools indexes them anyway. */}
-                  <div className="mt-6">
-                    <GreatSchoolsCard
-                      citySlug={isCity ? community.slug : (parentCity?.slug ?? community.slug)}
-                      cityName={isCity ? community.name : (parentCity?.name ?? community.name)}
-                    />
-                  </div>
-                  <p className="mt-6 text-xs leading-6 text-slate-500">
-                    School assignments, boundaries, and ratings may change. Buyers should verify all
-                    school information directly with the appropriate school district.
-                  </p>
-                </div>
-              )}
+              {/* Schools & Education: links only, see docs/schools-education.md */}
+              <SchoolsEducation slug={community.slug} parentCitySlug={parentCity?.slug} variant="inline" />
 
               {/* Hospitals */}
               {community.hospitals && community.hospitals.length > 0 && (

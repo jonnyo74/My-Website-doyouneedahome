@@ -86,6 +86,7 @@ import {
   priceRange,
 } from '@/lib/trumpNational'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Trump National Jupiter and Eagle Tree guide, built from the club
 // template (docs/country-club-page-playbook.md). One page for both names.
@@ -850,6 +851,8 @@ export default function TrumpNationalLanding() {
           </div>
         </div>
       </section>
+
+      <SchoolsEducation slug="trump-national-jupiter" parentCitySlug="jupiter" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-32 ${section}`} aria-labelledby="tnj-faqs">

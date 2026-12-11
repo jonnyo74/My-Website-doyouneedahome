@@ -18,6 +18,7 @@ import CommunitySoldSection from '@/components/CommunitySoldSection'
 import { AVENIR_SOLD, avenirHoodSold } from '@/lib/avenirSold'
 import type { HoodPage } from '@/lib/avenirHoods/types'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // One Avenir neighborhood page. Shared structure, separate copy: every sentence
 // of editorial comes from the HoodPage object. Figures come from the county
@@ -498,6 +499,8 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           <p className="mt-8 text-sm"><Link href={HUB} className={textLink}>← All 18 Avenir neighborhoods</Link></p>
         </div>
       </section>
+
+      <SchoolsEducation slug={page.slug} parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 border-t border-slate-200 bg-slate-50 ${section}`} aria-labelledby="ah-faqs">

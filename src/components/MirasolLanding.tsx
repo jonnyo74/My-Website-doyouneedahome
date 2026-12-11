@@ -75,6 +75,7 @@ import {
 } from '@/lib/mirasolScope'
 import { CURRENT, type WatchSale } from '@/lib/mirasolStreetWatch'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Mirasol page: the page a buyer uses to decide which streets to tour and an
 // owner uses to see what has sold on theirs. Order: what is for sale, the street
@@ -688,6 +689,8 @@ export default function MirasolLanding() {
           </ul>
         </div>
       </section>
+
+      <SchoolsEducation slug="mirasol" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="mi-faqs">

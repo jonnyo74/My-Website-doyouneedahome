@@ -1,0 +1,101 @@
+// Guards the Schools & Education section: every community page gets exactly one,
+// it links to the right place, and no page carries school names, ratings or
+// assignments of its own. See docs/schools-education.md.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {
+  CITY_PLACES, DISTRICTS, PLACE_OVERRIDES, allSchoolsUrls, greatSchoolsUrl, schoolsPlace, GREATSCHOOLS_FLORIDA,
+} from '../src/lib/schools.ts'
+
+const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+const communitiesSrc = read('src/lib/communities.ts')
+
+// Slugs and parent cities straight from the data file, so a new community that is
+// not mapped fails here rather than shipping without a section.
+const slugs = [...communitiesSrc.matchAll(/^    slug: '([^']+)',/gm)].map((m) => m[1])
+const parentOf = new Map()
+for (const m of communitiesSrc.matchAll(/^    slug: '([^']+)',[\s\S]*?^    linkedNeighborhoods: \[([^\]]*)\]/gm)) {
+  // only trust the nearest linkedNeighborhoods after a city slug
+  const kids = [...m[2].matchAll(/'([^']+)'/g)].map((k) => k[1])
+  if (CITY_PLACES[m[1]]) for (const k of kids) parentOf.set(k, m[1])
+}
+
+test('community data was parsed', () => {
+  assert.ok(slugs.length >= 110, `found ${slugs.length} slugs`)
+  assert.ok(parentOf.get('abacoa') === 'jupiter')
+})
+
+test('every community page resolves to a school place', () => {
+  const missing = slugs.filter((s) => !schoolsPlace(s, parentOf.get(s)))
+  assert.deepEqual(missing, [], `add these to src/lib/schools.ts: ${missing.join(', ')}`)
+})
+
+test('county is explicit, never inferred from a mailing address', () => {
+  assert.equal(schoolsPlace('stuart').district, 'martin')
+  assert.equal(schoolsPlace('palm-city').district, 'martin')
+  assert.equal(schoolsPlace('hobe-sound').district, 'martin')
+  assert.equal(schoolsPlace('port-salerno').district, 'martin')
+  assert.equal(schoolsPlace('port-st-lucie').district, 'st-lucie')
+  // Jupiter Island is a Martin County town even though its parent city here is Jupiter.
+  assert.equal(schoolsPlace('jupiter-island', 'jupiter').district, 'martin')
+  assert.equal(schoolsPlace('abacoa', 'jupiter').district, 'palm-beach')
+  assert.equal(schoolsPlace('preston-estates-pga-national').district, 'palm-beach')
+  assert.equal(schoolsPlace('apex-avenir').district, 'palm-beach')
+  for (const slug of ['tequesta', 'jupiter', 'hobe-sound']) assert.ok(schoolsPlace(slug).alsoCheck, `${slug} sits near a county line`)
+})
+
+test('links go to the city page when GreatSchools has one, and the Florida page otherwise', () => {
+  assert.equal(greatSchoolsUrl(CITY_PLACES['palm-beach-gardens']), 'https://www.greatschools.org/florida/palm-beach-gardens/')
+  assert.equal(greatSchoolsUrl(CITY_PLACES['port-st-lucie']), 'https://www.greatschools.org/florida/port-st.-lucie/')
+  assert.equal(greatSchoolsUrl(CITY_PLACES['singer-island']), 'https://www.greatschools.org/florida/riviera-beach/')
+  for (const slug of ['westlake', 'port-salerno', 'ocean-ridge', 'manalapan']) assert.equal(greatSchoolsUrl(CITY_PLACES[slug]), GREATSCHOOLS_FLORIDA)
+  assert.equal(greatSchoolsUrl(PLACE_OVERRIDES['jupiter-island']), GREATSCHOOLS_FLORIDA)
+})
+
+test('every outbound URL is https and the four counties are covered', () => {
+  for (const u of allSchoolsUrls()) assert.match(u, /^https:\/\//)
+  assert.deepEqual(Object.keys(DISTRICTS).sort(), ['broward', 'martin', 'palm-beach', 'st-lucie'])
+})
+
+const BESPOKE = [
+  'AbacoaLanding', 'AbacoaVillageLanding', 'AdmiralsCoveLanding', 'AltonLanding', 'AvenirLanding', 'AvenirHoodLanding', 'BallenIslesLanding',
+  'BearsClubLanding', 'EastpointeLanding', 'FrenchmansCreekLanding', 'IbisLanding', 'JonathansLandingLanding', 'JupiterCountryClubLanding',
+  'JupiterInletColonyLanding', 'LoxahatcheeClubLanding', 'MirasolLanding', 'OldPalmLanding', 'PantherNationalLanding', 'PgaNationalLanding',
+  'PgaNeighborhoodLanding', 'TrumpNationalLanding',
+  'templates/CategoryPage', 'templates/CityHub', 'templates/CommunityPage', 'templates/MasterHub', 'templates/SubCommunity',
+]
+
+test('every page template renders the section exactly once (idempotent)', () => {
+  for (const f of BESPOKE) {
+    const src = read(`src/components/${f}.tsx`)
+    assert.equal(src.match(/<SchoolsEducation\b/g)?.length, 1, `${f} renders it ${src.match(/<SchoolsEducation\b/g)?.length ?? 0} times`)
+    assert.match(src, /import SchoolsEducation from '@\/components\/SchoolsEducation'/, `${f} imports it`)
+  }
+  const page = read('src/app/communities/[slug]/page.tsx')
+  assert.equal(page.match(/<SchoolsEducation\b/g)?.length, 1, 'generic community template')
+})
+
+test('every bespoke landing in the community route is covered', () => {
+  const page = read('src/app/communities/[slug]/page.tsx')
+  const used = [...page.matchAll(/return <([A-Za-z]+Landing)\b/g)].map((m) => m[1])
+  assert.ok(used.length >= 20)
+  const uncovered = used.filter((n) => !BESPOKE.includes(n))
+  assert.deepEqual(uncovered, [], 'a new landing must render <SchoolsEducation> and be listed in BESPOKE')
+})
+
+test('the component has one fixed id, opens links in a new tab safely and carries the disclaimer', () => {
+  const src = read('src/components/SchoolsEducation.tsx')
+  assert.match(src, /SCHOOLS_SECTION_ID = 'schools-education'/)
+  assert.match(src, /target: '_blank', rel: 'noopener noreferrer'/)
+  assert.match(src, /School attendance boundaries and enrollment eligibility are subject to change/)
+  assert.match(src, /independently verify school\s+assignments by property address/)
+})
+
+test('no community page carries school lists, ratings, rankings or assignments of its own', () => {
+  assert.ok(!/schoolList|schoolOverview/.test(communitiesSrc), 'communities.ts still has school lists')
+  const copy = [communitiesSrc, read('src/lib/agentQuotes.ts')].join('\n')
+  assert.ok(!/A-rated|best schools?|top schools?|(top|highly)[- ]rated schools?|strongest public school|school zoning|zoned to|school pipeline|high marks|school access/i.test(copy), 'school rating language found: ' + (copy.match(/A-rated|best schools?|top schools?|(top|highly)[- ]rated schools?|strongest public school|school zoning|zoned to|school pipeline|high marks|school access/i) || [])[0])
+  const comp = read('src/components/SchoolsEducation.tsx') + read('src/lib/schools.ts')
+  assert.doesNotMatch(comp.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''), /\b(rating|ranked|ranking|best|top-rated|zoned)\b/i)
+})

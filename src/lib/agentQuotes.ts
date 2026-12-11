@@ -13,18 +13,18 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'palm-beach-gardens': {
-    christineQuote: "Palm Beach Gardens is my home market and I recommend it to buyers who want a master-planned lifestyle without sacrificing quality. A-rated school zones, golf and racquet club communities, and direct I-95 and DJT airport access — this market consistently delivers across all three.",
-    johnQuote: "Gardens is the right call for buyers who want choices. PGA National, BallenIsles, Avenir, Mirasol — you can find a $500K townhome or a $5M estate and both sit near A-rated school zones and world-class golf. I help buyers compare communities on the details that matter to them.",
+    christineQuote: "Palm Beach Gardens is my home market and I recommend it to buyers who want a master-planned lifestyle without sacrificing quality. Golf and racquet club communities and direct I-95 and DJT airport access — this market consistently delivers on both.",
+    johnQuote: "Gardens is the right call for buyers who want choices. PGA National, BallenIsles, Avenir, Mirasol — you can find a $500K townhome or a $5M estate and both sit near world-class golf. I help buyers compare communities on the details that matter to them.",
   },
 
   'jupiter': {
     christineQuote: "Jupiter is ideal for buyers who want coastal living without the barrier island premium. The private clubs, the Jupiter Inlet, the walkable Abacoa town center — it's one of the most complete markets in Palm Beach County. I tell lifestyle buyers to start here.",
-    johnQuote: "Jupiter works especially well for buyers who want serious boating access. A-rated school zones, Harbourside Place, the Loxahatchee River, world-class private golf — and you're 25 minutes from DJT Airport. It's a hard market to beat once you spend a day here.",
+    johnQuote: "Jupiter works especially well for buyers who want serious boating access. Harbourside Place, the Loxahatchee River, world-class private golf — and you're 25 minutes from DJT Airport. It's a hard market to beat once you spend a day here.",
   },
 
   'wellington': {
-    christineQuote: "Wellington is the obvious choice for equestrian buyers — there's simply nothing else like it in Florida. But I also recommend it to buyers who want A-rated school zones, larger lots, and extensive parks without coastal pricing. The value here is real.",
-    johnQuote: "Wellington works for two completely different needs — barn and paddock infrastructure near the show grounds, and standard master-planned neighborhoods with A-rated school zones and suburban space at a price that still makes sense. I work both segments well.",
+    christineQuote: "Wellington is the obvious choice for equestrian buyers — there's simply nothing else like it in Florida. But I also recommend it to buyers who want larger lots and extensive parks without coastal pricing. The value here is real.",
+    johnQuote: "Wellington works for two completely different needs — barn and paddock infrastructure near the show grounds, and standard master-planned neighborhoods with suburban space at a price that still makes sense. I work both segments well.",
   },
 
   'boca-raton': {
@@ -81,7 +81,7 @@ export const agentQuotes: Record<string, AgentQuotes> = {
 
   'pga-national': {
     christineQuote: "PGA National is perfect for buyers who want the country club lifestyle with real flexibility in home type and price point. From attached villas near $500K to estate homes at $3M+ — I know every sub-community and which ones offer the best value right now.",
-    johnQuote: "PGA National works great for golf buyers, seasonal owners, and anyone who wants resort amenities with A-rated school zones nearby. Five championship courses and the PGA Resort in your backyard — the lifestyle here is genuinely hard to match.",
+    johnQuote: "PGA National works great for golf buyers, seasonal owners, and anyone who wants resort amenities. Five championship courses and the PGA Resort in your backyard — the lifestyle here is genuinely hard to match.",
   },
 
   'avenir': {
@@ -136,7 +136,7 @@ export const agentQuotes: Record<string, AgentQuotes> = {
 
   'sonoma-isles': {
     christineQuote: "Sonoma Isles is ideal for buyers relocating to Jupiter who want new or newer construction on a lakefront lot with resort amenities. This community moves fast — I keep my clients ahead of listings because inventory doesn't sit here.",
-    johnQuote: "Sonoma Isles works great for buyers who want gated lakefront living with top-tier amenities and A-rated Jupiter school zones. It's one of the most in-demand communities in Jupiter for good reason.",
+    johnQuote: "Sonoma Isles works great for buyers who want gated lakefront living with top-tier amenities. It's one of the most in-demand communities in Jupiter for good reason.",
   },
 
   'jupiter-country-club': {

@@ -1,3 +1,4 @@
+import SchoolsEducation from '@/components/SchoolsEducation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { getCommunityBySlug } from '@/lib/communities'
@@ -9,7 +10,6 @@ import { VILLAGES } from '@/lib/abacoaVillages'
 import YlopoInit from '@/components/YlopoInit'
 import AbacoaListings from '@/components/AbacoaListings'
 import AbacoaRetrieved from '@/components/AbacoaRetrieved'
-import GreatSchoolsCard from '@/components/GreatSchoolsCard'
 import AbacoaMapSection from '@/components/abacoaMap/AbacoaMapSection'
 
 // The hub's listings, the full-search link and the alert request all read the
@@ -344,24 +344,8 @@ export default function AbacoaLanding() {
         <section className="px-6 py-16 sm:px-8 sm:py-20" aria-labelledby="abacoa-practical">
           <div className="mx-auto max-w-7xl">
             <p className={eyebrow}>The practical side</p>
-            <h2 id="abacoa-practical" className={h2}>Schools, commute and outdoors</h2>
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
-              {abacoa.schoolList && (
-                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
-                  <h3 className="font-serif text-xl font-semibold text-slate-900">Schools</h3>
-                  {abacoa.schoolOverview && <p className="mt-3 text-sm leading-7 text-slate-600">{abacoa.schoolOverview}</p>}
-                  <div className="mt-4 space-y-4">
-                    {abacoa.schoolList.map((g) => (
-                      <div key={g.category}>
-                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-report-gold-text">{g.category}</p>
-                        <ul className="mt-2 space-y-1 text-sm text-slate-700">
-                          {g.schools.map((sc) => (<li key={sc.name}>{sc.name}</li>))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+            <h2 id="abacoa-practical" className={h2}>Commute and outdoors</h2>
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
               {abacoa.commuteTimes && (
                 <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
                   <h3 className="font-serif text-xl font-semibold text-slate-900">Getting around</h3>
@@ -390,24 +374,11 @@ export default function AbacoaLanding() {
                 </div>
               )}
             </div>
-            <div className="mt-6">
-              <GreatSchoolsCard citySlug="jupiter" cityName="Abacoa" />
-            </div>
-            <p className="mt-6 text-xs leading-6 text-slate-500">
-              School assignments follow the address and boundaries change. Check any address with the{' '}
-              <a
-                href="https://www.palmbeachschools.org/studentsparents/student-registration/student-enrollment-and-demographics"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2 hover:text-slate-700"
-              >
-                Palm Beach County Schools attendance boundary maps (elementary, middle and high)
-              </a>
-              .
-            </p>
           </div>
         </section>
       )}
+
+      <SchoolsEducation slug="abacoa" parentCitySlug="jupiter" />
 
       {/* ── Agent tip ────────────────────────────────────────── */}
       <section className="bg-navy-950 px-6 py-16 text-white sm:px-8 sm:py-20" aria-labelledby="abacoa-tip">

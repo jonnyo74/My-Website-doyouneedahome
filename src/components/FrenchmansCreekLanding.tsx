@@ -59,6 +59,7 @@ import {
   PHOTOS,
 } from '@/lib/frenchmansCreek'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Frenchman's Creek buyer guide, built from the Admirals Cove and
 // BallenIsles club template (docs/country-club-page-playbook.md). Order follows
@@ -594,6 +595,8 @@ export default function FrenchmansCreekLanding() {
           </p>
         </div>
       </section>
+
+      <SchoolsEducation slug="frenchmans-creek" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="fc-faqs">

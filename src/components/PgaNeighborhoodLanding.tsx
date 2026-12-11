@@ -23,6 +23,7 @@ import {
   moneyShort,
 } from '@/lib/pgaNational'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // One template for every PGA National neighborhood page. All copy and figures
 // come from lib/pgaNational (hand-written, sourced) and lib/pgaNationalMap
@@ -396,6 +397,8 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
           </p>
         </div>
       </section>
+
+      <SchoolsEducation slug={slug} />
 
       {/* FAQ */}
       <section id="faqs" className={`scroll-mt-24 ${g.ownership ? 'bg-slate-50 ' : ''}${section}`} aria-labelledby="pga-n-faq">

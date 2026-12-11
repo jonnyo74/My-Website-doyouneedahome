@@ -72,6 +72,7 @@ import {
 } from '@/lib/bearsClub'
 import { getAgentQuotes } from '@/lib/agentQuotes'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Bear's Club page, built from the club-community template
 // (docs/country-club-page-playbook.md). Facts live in lib/bearsClub, listing
@@ -643,6 +644,8 @@ export default function BearsClubLanding() {
           </div>
         </div>
       </section>
+
+      <SchoolsEducation slug="bears-club" parentCitySlug="jupiter" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="bc-faqs">

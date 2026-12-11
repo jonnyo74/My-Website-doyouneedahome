@@ -23,6 +23,7 @@ import {
 import { JL_SCOPE, JL_SLUG, SEARCHES, jlSearchUrl, jlSoldSearch, jlSoldSearchUrl, villageScope } from '@/lib/jonathansLandingScope'
 import { GROUP_LABEL, VILLAGES, villageAnchor, type Village, type VillageGroup } from '@/lib/jonathansLandingVillages'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // One page for the whole of Jonathan's Landing, villages included: there are no
 // village URLs. Copy reads lib/jonathansLanding and lib/jonathansLandingVillages,
@@ -852,6 +853,8 @@ export default function JonathansLandingLanding() {
           </p>
         </div>
       </section>
+
+      <SchoolsEducation slug="jonathans-landing" parentCitySlug="jupiter" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-32 ${section}`} aria-labelledby="jl-faqs">

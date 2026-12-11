@@ -72,6 +72,7 @@ import {
 } from '@/lib/ibis'
 import data from '@/lib/ibisData.generated.json'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Club at Ibis page, built from the club-community template
 // (docs/country-club-page-playbook.md; BallenIsles and Mirasol are the
@@ -903,6 +904,8 @@ export default function IbisLanding() {
           </div>
         </div>
       </section>
+
+      <SchoolsEducation slug="ibis" parentCitySlug="west-palm-beach" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="ibis-faqs">

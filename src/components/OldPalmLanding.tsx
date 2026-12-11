@@ -88,6 +88,7 @@ import {
 } from '@/lib/oldPalm'
 import { getAgentQuotes } from '@/lib/agentQuotes'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Old Palm page, built from the club-community template
 // (docs/country-club-page-playbook.md). Facts live in lib/oldPalm, listing
@@ -690,6 +691,8 @@ export default function OldPalmLanding() {
           <Link href={GUIDE} className={`mt-6 flex-shrink-0 lg:mt-0 ${btnPrimary}`}>Get the Old Palm Guide</Link>
         </div>
       </section>
+
+      <SchoolsEducation slug="old-palm" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="op-faqs">

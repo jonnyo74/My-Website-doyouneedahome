@@ -106,8 +106,6 @@ export interface CommunityItem {
   // Extended content fields
   lifestyle?: string
   localLoves?: string[]
-  schoolOverview?: string
-  schoolList?: Array<{ category: string; schools: Array<{ name: string; url?: string }> }>
   hospitals?: Array<{ name: string; url: string; note?: string }>
   commuteTimes?: Array<{ destination: string; time: string }>
   dining?: string[]
@@ -238,29 +236,6 @@ export const cities: CommunityItem[] = [
       'Currie Park — water views and boat ramps',
       'Palm Harbor Marina & Palm Beach Yacht Club',
     ],
-    schoolOverview: 'West Palm Beach is served by Palm Beach County public schools and offers a wide range of public, magnet, charter, and private options — including Dreyfoos School of the Arts, a nationally recognized arts magnet high school. Florida Department of Education school grades are published annually and school assignment depends on the specific address.',
-    schoolList: [
-      {
-        category: 'Public & Magnet Schools',
-        schools: [
-          { name: 'Dreyfoos School of the Arts — West Palm Beach, arts magnet', url: 'https://www.dreyfoos.com' },
-          { name: 'Suncoast High School — Riviera Beach, STEM & IB programs', url: 'https://www.palmbeachschools.org/fs/pages/43314' },
-          { name: 'Bak Middle School of the Arts (lottery-based)', url: 'https://www.palmbeachschools.org/fs/pages/15613' },
-          { name: 'Forest Hill Community High School', url: 'https://www.palmbeachschools.org/fs/pages/41116' },
-          { name: 'Palm Beach Lakes Community High School', url: 'https://www.palmbeachschools.org/fs/pages/42372' },
-          { name: 'Conniston Middle School', url: 'https://www.palmbeachschools.org/fs/pages/33080' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'Palm Beach Day Academy', url: 'https://www.pbda.org' },
-          { name: 'Rosarian Academy', url: 'https://www.rosarian.org' },
-          { name: 'Cardinal Newman High School', url: 'https://www.cardinalnewman.com' },
-          { name: 'The Greene School', url: 'https://www.thegreene.org' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Full-service hospital — downtown WPB' },
       { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Level II trauma center — Palm Beach Lakes Blvd' },
@@ -297,7 +272,6 @@ export const cities: CommunityItem[] = [
     highlights: [
       'Directly across the Intracoastal from Palm Beach Island — 3 minutes to Worth Avenue and The Breakers',
       'Brightline station 2–4 minutes away — direct rail to Boca, Fort Lauderdale, and Miami',
-      'Dreyfoos School of the Arts — a Palm Beach County arts magnet high school',
       '41+ condo buildings across all price points — from $200K downtown to $35M+ ultra-luxury on South Flagler',
       'Major new construction wave underway — Olara, Ritz-Carlton Residences, South Flagler House, Shorecrest and more',
       'Historic neighborhoods (El Cid, Flamingo Park, SoSo) rivaling the best in South Florida',
@@ -372,35 +346,6 @@ export const cities: CommunityItem[] = [
       'Juno & Jupiter beaches under 20 minutes',
       'John D. MacArthur State Park, Peanut Island, Carlin Park, DuBois Park',
     ],
-    schoolOverview: 'Palm Beach Gardens is served by Palm Beach County public schools, including Palm Beach Gardens Community High School, along with charter and private options. School access is frequently cited by buyers as a factor in the area\'s housing demand. Buyers should review current Florida Department of Education school grades and confirm attendance boundaries for any specific address.',
-    schoolList: [
-      {
-        category: 'Public Elementary',
-        schools: [
-          { name: 'Allamanda Elementary School', url: 'https://www.palmbeachschools.org/fs/pages/14921' },
-          { name: 'Marsh Pointe Elementary School', url: 'https://www.palmbeachschools.org/fs/pages/24498' },
-          { name: 'Timber Trace Elementary School', url: 'https://www.palmbeachschools.org/fs/pages/30311' },
-        ],
-      },
-      {
-        category: 'Public Middle & High',
-        schools: [
-          { name: 'Watson B. Duncan Middle School', url: 'https://www.palmbeachschools.org/fs/pages/36534' },
-          { name: 'Palm Beach Gardens Community High School', url: 'https://www.palmbeachschools.org/fs/pages/42215' },
-          { name: 'William T. Dwyer High School', url: 'https://www.palmbeachschools.org/fs/pages/43942' },
-          { name: 'Suncoast High School — Riviera Beach, STEM & IB programs', url: 'https://www.palmbeachschools.org/fs/pages/43314' },
-          { name: 'Bak Middle School of the Arts (lottery-based)', url: 'https://www.palmbeachschools.org/fs/pages/15613' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'The Benjamin School', url: 'https://www.thebenjaminschool.org' },
-          { name: 'St. Mark\'s Episcopal School (PK–8)', url: 'https://www.stmarksfl.net' },
-          { name: 'Trinity Christian School', url: 'https://www.trinitypbg.org' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service hospital — located within the city' },
       { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Top-rated — 10 minutes north' },
@@ -436,7 +381,6 @@ export const cities: CommunityItem[] = [
       'Home to Mirasol, BallenIsles, Old Palm, Frenchman\'s Creek, and PGA National — some of Florida\'s top private clubs',
       'Avenir is one of South Florida\'s largest active new construction corridors — still pre-buildout',
       'Burns Road Community Center gives residents Olympic pool, pickleball, tennis, and fitness at reduced rates',
-      'Suncoast High School offers STEM and IB programs',
       'PGA Boulevard corridor offers premier dining from casual to fine — Capital Grille to local favorites',
       'Minutes from Juno and Jupiter beaches — coastal access without barrier island pricing',
       '20 minutes to President Donald J. Trump International Airport and the Brightline station',
@@ -499,29 +443,6 @@ export const cities: CommunityItem[] = [
       'Bioluminescent kayaking on the Loxahatchee River in summer',
       'Painted Buntings at feeders in winter season',
       'Sandbar parties on weekends',
-    ],
-    schoolOverview: 'Jupiter is served by Palm Beach County public schools, including Jupiter High School, Jupiter Middle School, and several elementary schools, plus charter and private options. School access is one of several factors buyers weigh in this market. Attendance boundaries and Florida Department of Education grades are updated annually.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Jupiter Elementary School', url: 'https://www.palmbeachschools.org/fs/pages/21847' },
-          { name: 'Limestone Creek Elementary', url: 'https://www.palmbeachschools.org/fs/pages/23266' },
-          { name: 'Jerry Thomas Elementary', url: 'https://www.palmbeachschools.org/fs/pages/20614' },
-          { name: 'Independence Middle School', url: 'https://www.palmbeachschools.org/fs/pages/34022' },
-          { name: 'Jupiter Middle School', url: 'https://www.palmbeachschools.org/fs/pages/34336' },
-          { name: 'Jupiter High School — Jupiter, medical & engineering academies', url: 'https://www.palmbeachschools.org/fs/pages/41587' },
-        ],
-      },
-      {
-        category: 'Private & Charter',
-        schools: [
-          { name: 'The Benjamin School', url: 'https://www.thebenjaminschool.org' },
-          { name: 'Jupiter Christian School', url: 'https://www.jupiterchristian.org' },
-          { name: 'All Saints Catholic School', url: 'https://allsaintsjupiter.org' },
-          { name: 'Franklin Academy', url: 'https://www.franklinacademy.net' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Top-rated — ranked in top 10% nationally for quality & patient satisfaction' },
@@ -673,35 +594,6 @@ export const cities: CommunityItem[] = [
       'Private club golf — Palm Beach Polo Golf & Country Club, The Wanderers Club and Wellington National, with Wycliffe Golf & Country Club just off the village\'s southern edge',
       'Scott\'s Place — fully accessible playground and splash pad, a community landmark',
     ],
-    schoolOverview: 'Wellington is served by Palm Beach County public schools, with several campuses that have earned A grades under the Florida Department of Education\'s annual school grading system. The area also has established athletics and extracurricular programs and private school options nearby. Grades and attendance boundaries are updated annually.',
-    schoolList: [
-      {
-        category: 'Public Elementary',
-        schools: [
-          { name: 'Binks Forest Elementary School', url: 'https://www.palmbeachschools.org/bfe' },
-          { name: 'Elbridge Gale Elementary School', url: 'https://www.palmbeachschools.org/ege' },
-          { name: 'Wellington Elementary School', url: 'https://www.palmbeachschools.org/wel' },
-          { name: 'New Horizons Elementary School', url: 'https://www.palmbeachschools.org/nhe' },
-        ],
-      },
-      {
-        category: 'Public Middle & High',
-        schools: [
-          { name: 'Polo Park Middle School', url: 'https://www.palmbeachschools.org/ppm' },
-          { name: 'Wellington Landings Middle School', url: 'https://www.palmbeachschools.org/wlm' },
-          { name: 'Wellington Community High School — Wellington, IB program', url: 'https://www.palmbeachschools.org/whs' },
-          { name: 'Palm Beach Central High School — Wellington, academy programs', url: 'https://www.palmbeachschools.org/pbc' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'Trinity Christian School — PK–12', url: 'https://www.trinitychristianwellington.org' },
-          { name: 'Palm Beach Day Academy (West Palm Beach)', url: 'https://www.pbda.org' },
-          { name: 'The Benjamin School (Palm Beach Gardens)', url: 'https://www.thebenjaminschool.org' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Wellington Regional Medical Center', url: 'https://www.wellingtonregional.com', note: 'Full-service hospital — located within Wellington on Forest Hill Blvd' },
       { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Level II trauma center — West Palm Beach, 20 minutes east' },
@@ -729,7 +621,6 @@ export const cities: CommunityItem[] = [
       'International Polo Club Palm Beach draws 200,000+ visitors per season — Sunday polo is a Wellington institution',
       'More than 100 miles of public and private bridle trails run throughout the village — open to walkers and, in most sections, cyclists, not just riders',
       'Four established private clubs — Palm Beach Polo, The Wanderers Club, Wellington National and Binks Forest — with Wycliffe just off the southern edge; The Wellington, a 400-acre private club community with a David McLay Kidd course, is scheduled to open in 2028',
-      'Wellington Community High School and Palm Beach Central High School offer IB and academy programs — verify current assignment by address with the district',
       'Wellington Regional Medical Center is a full-service hospital located directly in the community',
       'Seasonal rental demand from the equestrian circuit is among the strongest in all of South Florida — investors take note',
       'More land and more home for the money than any coastal market in the county — a value play with lifestyle upside',
@@ -748,7 +639,6 @@ export const cities: CommunityItem[] = [
       { label: 'Bravura Italian Restaurant', url: 'https://www.bravurawellington.com', category: 'Dining' },
       { label: 'Wellington Regional Medical Center', url: 'https://www.wellingtonregional.com', category: 'Healthcare' },
       { label: 'Village of Wellington — Official Site', url: 'https://www.wellingtonfl.gov', category: 'City Resources' },
-      { label: 'Wellington Community High School', url: 'https://www.palmbeachschools.org/whs', category: 'Education' },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Equestrian estates, polo acreage, golf communities, gated single-family neighborhoods' },
@@ -828,37 +718,6 @@ export const cities: CommunityItem[] = [
       'Boca Raton Golf Club — public course with strong community access',
       'Intracoastal kayaking and paddleboarding from multiple launch points throughout the city',
     ],
-    schoolOverview: 'Boca Raton has one of the largest concentrations of private school options in South Florida, along with public magnet programs. The private school corridor includes Saint Andrew\'s School and Saint John Paul II Academy, and public options include Olympic Heights Community High School. Buyers should verify current ratings and enrollment requirements directly with each school.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Addison Mizner Elementary School', url: 'https://www.palmbeachschools.org/ame' },
-          { name: 'Calusa Elementary School', url: 'https://www.palmbeachschools.org/cal' },
-          { name: 'Omni Middle School', url: 'https://www.palmbeachschools.org/oms' },
-          { name: 'Spanish River Community High School', url: 'https://www.palmbeachschools.org/srs' },
-          { name: 'Olympic Heights Community High School', url: 'https://www.palmbeachschools.org/ohs' },
-          { name: 'West Boca Raton Community High School', url: 'https://www.palmbeachschools.org/wbr' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'Saint Andrew\'s School — PK–12, Boca Raton', url: 'https://www.saintandrews.net' },
-          { name: 'Saint John Paul II Academy', url: 'https://www.sjp2a.org' },
-          { name: 'Grandview Preparatory School', url: 'https://www.grandviewprep.net' },
-          { name: 'Donna Klein Jewish Academy', url: 'https://www.dkja.org' },
-          { name: 'Boca Raton Christian School', url: 'https://www.bocachristian.com' },
-        ],
-      },
-      {
-        category: 'Higher Education',
-        schools: [
-          { name: 'Florida Atlantic University — main campus', url: 'https://www.fau.edu' },
-          { name: 'Lynn University', url: 'https://www.lynn.edu' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Boca Raton Regional Hospital (Baptist Health)', url: 'https://www.brrh.com', note: 'Full-service hospital — centrally located in Boca Raton' },
       { name: 'West Boca Medical Center', url: 'https://www.westbocamedctr.com', note: 'Full-service — western Boca, convenient for golf community residents' },
@@ -921,7 +780,7 @@ export const cities: CommunityItem[] = [
     quickFacts: [
       { label: 'Market focus', value: 'Private club estates, oceanfront condos, luxury golf communities, waterfront homes' },
       { label: 'Key advantage', value: 'Boca\'s brand carries — consistent buyer demand, strong resale, and no shortage of prestige addresses' },
-      { label: 'Best for', value: 'Country-club and golf communities, private school corridor, oceanfront and Intracoastal condos, I-95 and Tri-Rail access to Fort Lauderdale and Miami' },
+      { label: 'Best for', value: 'Country-club and golf communities, oceanfront and Intracoastal condos, I-95 and Tri-Rail access to Fort Lauderdale and Miami' },
       { label: 'Standout feature', value: 'Deepest concentration of private country clubs in Palm Beach County — Boca West, Broken Sound, RPYCC, Woodfield, Addison Reserve' },
     ],
     hasMembershipCommunities: true,
@@ -993,28 +852,6 @@ export const cities: CommunityItem[] = [
       'Atlantic Dunes Park — natural dune habitat, beach access, and shaded picnic areas',
       'Delray Beach Tennis Center — public courts and home of the ATP Delray Beach Open',
       'Intracoastal kayaking and paddleboarding — multiple launch points through the city',
-    ],
-    schoolOverview: 'Delray Beach is served by Palm Beach County public schools and has private school access, including several Boca Raton private schools within a short drive. Buyers who prioritize specific schools should confirm attendance boundaries, since Delray addresses fall across multiple Palm Beach County school zones.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Pine Grove Elementary School', url: 'https://www.palmbeachschools.org/pge' },
-          { name: 'Orchard View Elementary School', url: 'https://www.palmbeachschools.org/ove' },
-          { name: 'Carver Community Middle School', url: 'https://www.palmbeachschools.org/ccm' },
-          { name: 'Atlantic Community High School', url: 'https://www.palmbeachschools.org/acs' },
-          { name: 'Spanish River Community High School (Boca Raton)', url: 'https://www.palmbeachschools.org/srs' },
-        ],
-      },
-      {
-        category: 'Private & Charter Schools',
-        schools: [
-          { name: 'Donna Klein Jewish Academy (Boca Raton)', url: 'https://www.dkja.org' },
-          { name: 'Saint Andrew\'s School (Boca Raton)', url: 'https://www.saintandrews.net' },
-          { name: 'American Heritage School (Delray/Boca campus)', url: 'https://www.ahschool.com' },
-          { name: 'Grandview Preparatory School (Boca)', url: 'https://www.grandviewprep.net' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'Delray Medical Center', url: 'https://www.delraymedicalctr.com', note: 'Level II trauma center — centrally located in Delray Beach' },
@@ -1145,27 +982,6 @@ export const cities: CommunityItem[] = [
       'Meadows Park — tennis and basketball courts, athletic fields, and a splash pad',
       'Intracoastal kayaking and paddleboarding — multiple launch points from the marina district',
       'Indian Spring and Hunters Run golf courses — semi-private access during off-season rounds',
-    ],
-    schoolOverview: 'Boynton Beach is served by Palm Beach County public schools across elementary, middle, and high school levels, with district magnet programs and private options in nearby Boca Raton and Delray Beach. Buyers should review current Florida Department of Education grades and confirm attendance boundaries for a specific address.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Crosspointe Elementary School', url: 'https://www.palmbeachschools.org/cpe' },
-          { name: 'Citrus Cove Elementary School', url: 'https://www.palmbeachschools.org/cce' },
-          { name: 'Congress Middle School', url: 'https://www.palmbeachschools.org/cms' },
-          { name: 'Santaluces Community High School', url: 'https://www.palmbeachschools.org/scs' },
-          { name: 'Boynton Beach Community High School', url: 'https://www.palmbeachschools.org/bbs' },
-        ],
-      },
-      {
-        category: 'Private & Charter Schools',
-        schools: [
-          { name: 'American Heritage School (Boca/Delray campus)', url: 'https://www.ahschool.com' },
-          { name: 'Saint John Paul II Academy (Boca Raton)', url: 'https://www.sjp2a.org' },
-          { name: 'The King\'s Academy (West Palm Beach)', url: 'https://www.tka.net' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'Bethesda Hospital East', url: 'https://www.bethesdahealthcare.com', note: 'Full-service hospital — centrally located in Boynton Beach' },
@@ -1299,26 +1115,6 @@ export const cities: CommunityItem[] = [
       'Snook Islands Natural Area — a restored 28-acre tidal habitat within the lagoon, perfect for birding and kayaking',
       'Phipps Ocean Park (Palm Beach Island) — quiet Atlantic beach access one bridge away',
       'Fishing the Intracoastal — snook, redfish, and tarpon throughout the lagoon year-round',
-    ],
-    schoolOverview: 'Lake Worth Beach is served by Palm Beach County public schools, with options spanning the Lake Worth and Forest Hill high school zones. District magnet programs and private schools in Boca Raton, West Palm Beach, and Palm Beach are within roughly 20–30 minutes. Buyers should confirm attendance boundaries and current school grades for any specific address.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Highland Elementary School', url: 'https://www.palmbeachschools.org/hes' },
-          { name: 'Lake Worth Community Middle School', url: 'https://www.palmbeachschools.org/lwm' },
-          { name: 'Lake Worth High School', url: 'https://www.palmbeachschools.org/lwh' },
-          { name: 'Forest Hill Community High School', url: 'https://www.palmbeachschools.org/fhh' },
-        ],
-      },
-      {
-        category: 'Private & Charter Schools',
-        schools: [
-          { name: 'Cardinal Newman High School (West Palm Beach)', url: 'https://www.cardinalnewman.com' },
-          { name: 'The Conservatory School at North Palm Beach', url: 'https://www.palmbeachschools.org/csn' },
-          { name: 'American Heritage School (Boca/Delray)', url: 'https://www.ahschool.com' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'JFK Medical Center', url: 'https://www.jfkmc.com', note: 'Full-service hospital — 10 minutes west in Atlantis' },
@@ -1600,24 +1396,6 @@ export const cities: CommunityItem[] = [
       'Palm Beach Par 3 Golf Course — public oceanfront course with some of the most scenic holes in Florida',
       'Bradley Park & Phipps Park — island green spaces for walking, tennis, and community events',
     ],
-    schoolOverview: 'Palm Beach island has limited public school options given its small permanent population, and several private schools are minutes away across the bridges. Palm Beach Day Academy, on the island, serves PK–8. Cardinal Newman High School, Oxbridge Academy, and Dreyfoos School of the Arts are all accessible via the bridges. Buyers should contact each school directly regarding enrollment and tuition.',
-    schoolList: [
-      {
-        category: 'On-Island Private',
-        schools: [
-          { name: 'Palm Beach Day Academy — PK–8, the island\'s premier private school', url: 'https://www.pbda.org' },
-        ],
-      },
-      {
-        category: 'Nearby Private Schools (West Palm Beach)',
-        schools: [
-          { name: 'Cardinal Newman High School', url: 'https://www.cardinalnewman.com' },
-          { name: 'Oxbridge Academy', url: 'https://www.oxbridgeacademy.org' },
-          { name: 'Dreyfoos School of the Arts (magnet)', url: 'https://www.dreyfoos.com' },
-          { name: 'Rosarian Academy (PK–8)', url: 'https://www.rosarian.org' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Level II trauma center — 5 minutes across the Middle Bridge in West Palm Beach' },
       { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Full-service — downtown West Palm Beach, 5–7 minutes via bridge' },
@@ -1644,7 +1422,6 @@ export const cities: CommunityItem[] = [
       'The Breakers, Bath & Tennis Club, Everglades Club, and Sailfish Club define a private social world found nowhere else in Florida',
       'Ocean-to-lake lot configurations on the Estate Section are unique in all of the United States — direct Atlantic frontage with Intracoastal access on the same parcel',
       'Addison Mizner\'s Mediterranean Revival architecture gives the island a historic character unlike any other Florida destination',
-      'Palm Beach Day Academy serves the island\'s families PK–8 — one of the most respected private schools in South Florida',
       'The island\'s 14-mile length and strict zoning ensure density never increases — scarcity is permanent and structural',
       'Off-market transactions are common at the highest price points — relationships and local knowledge determine access',
       'DJT Airport is 10–12 minutes away — one of the easiest major-airport commutes of any ultra-luxury market in the country',
@@ -1793,25 +1570,6 @@ export const cities: CommunityItem[] = [
       'Star-gazing — one of the darkest residential skies in Palm Beach County',
       'Wellington International — world-class equestrian show jumping January–April, 15 min',
     ],
-    schoolOverview: 'Loxahatchee students attend Palm Beach County schools in the Royal Palm Beach / Wellington pyramid. The county has added school capacity on the western side as the population has grown, and private options are available in Royal Palm Beach and Wellington. Because this area is still developing, buyers should confirm current attendance assignments with the district.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Acreage Pines Elementary School', url: 'https://www.palmbeachschools.org/ape' },
-          { name: 'Western Pines Community Middle School', url: 'https://www.palmbeachschools.org/wpc' },
-          { name: 'Seminole Ridge Community High School', url: 'https://www.palmbeachschools.org/src' },
-          { name: 'Wellington High School (alternative assignment)', url: 'https://www.palmbeachschools.org/whs' },
-        ],
-      },
-      {
-        category: 'Private Schools (Nearby)',
-        schools: [
-          { name: 'The King\'s Academy (West Palm Beach)', url: 'https://www.tka.net' },
-          { name: 'Wellington Christian School', url: 'https://www.wellingtonchristian.org' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Wellington Regional Medical Center', url: 'https://www.wellingtonregional.com', note: 'Full-service hospital — 20 minutes south in Wellington' },
       { name: 'JFK Medical Center', url: 'https://www.jfkmc.com', note: 'Full-service — 25 minutes east in Atlantis' },
@@ -1915,26 +1673,6 @@ export const cities: CommunityItem[] = [
       'Juno Beach Pier fishing — one of the most productive fishing piers on the Palm Beach County coast',
       'Snorkeling at MacArthur Beach — natural reef close to shore, one of the best accessible snorkeling spots in the county',
       'Sunrise walks on the beach during turtle nesting season — a Juno Beach experience unlike anything else in Florida',
-    ],
-    schoolOverview: 'Juno Beach is served by Palm Beach County public schools within the Palm Beach Gardens school corridor. Jupiter High School and Palm Beach Gardens Community High School are the primary public options, and The Benjamin School is nearby for private education. Buyers should confirm attendance boundaries for a specific address with the district.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Lighthouse Elementary School', url: 'https://www.palmbeachschools.org/les' },
-          { name: 'Independence Middle School', url: 'https://www.palmbeachschools.org/ims' },
-          { name: 'William T. Dwyer High School — Palm Beach Gardens', url: 'https://www.palmbeachschools.org/wth' },
-          { name: 'Jupiter High School — Jupiter, medical & engineering academies', url: 'https://www.palmbeachschools.org/jhs' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'The Benjamin School (Palm Beach Gardens)', url: 'https://www.thebenjaminschool.org' },
-          { name: 'Jupiter Christian School', url: 'https://www.jupiterchristian.org' },
-          { name: 'All Saints Catholic School (Jupiter)', url: 'https://allsaintsjupiter.org' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Top-rated — 10 minutes north in Jupiter, ranked top 10% nationally' },
@@ -2046,26 +1784,6 @@ export const cities: CommunityItem[] = [
       'Carlin Park (Jupiter) — full park facilities with beach access',
       'Riverbend Park — near Jupiter Farms, extensive trails and kayak launches on the Loxahatchee',
     ],
-    schoolOverview: 'North Palm Beach is served by Palm Beach County public schools within the Palm Beach Gardens and Jupiter school zones, and several private schools are within a short drive. Buyers should review current Florida Department of Education grades and confirm attendance boundaries with the district.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Allamanda Elementary School', url: 'https://www.palmbeachschools.org/ala' },
-          { name: 'Howell L. Watkins Middle School', url: 'https://www.palmbeachschools.org/hwm' },
-          { name: 'Palm Beach Gardens Community High School', url: 'https://www.palmbeachschools.org/pbg' },
-          { name: 'William T. Dwyer High School — Palm Beach Gardens', url: 'https://www.palmbeachschools.org/wth' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'The Benjamin School (Palm Beach Gardens)', url: 'https://www.thebenjaminschool.org' },
-          { name: 'St. Mark\'s Episcopal School (PK–8)', url: 'https://www.stmarksfl.net' },
-          { name: 'Jupiter Christian School', url: 'https://www.jupiterchristian.org' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service hospital in Palm Beach Gardens' },
       { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Hospital in Jupiter' },
@@ -2090,7 +1808,6 @@ export const cities: CommunityItem[] = [
       'North Palm Beach Country Club is Village-owned, with a Nicklaus Design course open to public play',
       'Village marina on the Intracoastal gives residents direct Atlantic Ocean access — one of the most practical boating setups in the county',
       'Low-density, incorporated village with 13,000 residents — zoning protects the character and no developer can change it',
-      'Surrounded by Palm Beach Gardens and Jupiter school zones — access to the county\'s strongest public school pipeline',
       'President Donald J. Trump International Airport (DJT) serves the area; test your own route',
       'Parks, a library and a Village-owned club give the Village its own local gathering places',
       'Atlantic beaches at MacArthur Beach State Park and Juno Beach are nearby, outside the Village',
@@ -2142,7 +1859,7 @@ export const cities: CommunityItem[] = [
     description: 'A small coastal village where the Loxahatchee River meets the Intracoastal — peaceful waterfront living with Jupiter as your backyard and Martin County just across the bridge.',
     overview:
       'Tequesta is one of the most quietly coveted addresses in northern Palm Beach County. This small incorporated village sits at the very top of the county, where the Loxahatchee River flows through a canopy of oaks and palms before meeting the Indian River Lagoon. There are no high-rises, no nightlife corridors, no crowds — just a deeply residential character built on the water, the trees, and the kind of neighborhood calm that buyers drive thirty minutes to find and then never leave.\n\nThe real estate market here reflects exactly what the village is: scarce, steady, and sought after. Riverfront homes with private docks. Canal homes with direct Loxahatchee or Intracoastal access. Single-family streets where neighbors know each other. New construction is rare in Tequesta, which makes The Reserve at Tequesta — a new DiVosta community — notable: its model homes hold their grand opening on October 17, 2026. Tequesta Country Club gives residents a private golf and social option without leaving the village. Jupiter is three minutes south — Harborside Place, Maltz Theatre, downtown Jupiter dining, PGA Boulevard, and the beach at Carlin Park are all within easy reach. But from inside Tequesta, none of that bustle intrudes. It is a rare place: intimate, water-oriented, and genuinely peaceful — in the best possible corner of Palm Beach County.',
-    lifestyle: 'Tequesta is a compact village of roughly two square miles with far less commercial density than Jupiter to the south. The draw is waterfront: Loxahatchee River and Intracoastal frontage with dockage, manatee and wildlife access from private docks, kayak and paddleboard launches, and beach access minutes away. Homes are zoned to Jupiter-area Palm Beach County schools. The lifestyle here runs on the water — morning paddleboard sessions on the river, evening walks on the Intracoastal, weekends on the boat. The social fabric is organic and local. Everything else — dining, shopping, medical, airport — is minutes away in Jupiter. But you come home to quiet.',
+    lifestyle: 'Tequesta is a compact village of roughly two square miles with far less commercial density than Jupiter to the south. The draw is waterfront: Loxahatchee River and Intracoastal frontage with dockage, manatee and wildlife access from private docks, kayak and paddleboard launches, and beach access minutes away. The lifestyle here runs on the water — morning paddleboard sessions on the river, evening walks on the Intracoastal, weekends on the boat. The social fabric is organic and local. Everything else — dining, shopping, medical, airport — is minutes away in Jupiter. But you come home to quiet.',
     localLoves: [
       'Loxahatchee River — kayaking, paddleboarding, and one of the best manatee habitats in South Florida',
       'Indian River Lagoon (Intracoastal) — waterfront walks, private docks, and exceptional birding',
@@ -2179,25 +1896,6 @@ export const cities: CommunityItem[] = [
       'Tequesta Country Club — 18-hole private golf course within the village',
       'Jupiter Inlet Colony Beach — quiet natural beach access minutes from the village',
     ],
-    schoolOverview: 'Tequesta students attend Jupiter-area schools in the Palm Beach County system, including Jupiter High School and Jupiter Middle School. Because Tequesta sits at the Palm Beach / Martin County line, attendance assignments vary by address and should be confirmed directly with the district.',
-    schoolList: [
-      {
-        category: 'Public Schools (Jupiter Pyramid)',
-        schools: [
-          { name: 'Limestone Creek Elementary School', url: 'https://www.palmbeachschools.org/lce' },
-          { name: 'Jupiter Middle School', url: 'https://www.palmbeachschools.org/jms' },
-          { name: 'Jupiter High School', url: 'https://www.palmbeachschools.org/jhs' },
-        ],
-      },
-      {
-        category: 'Private Schools (Nearby)',
-        schools: [
-          { name: 'The Benjamin School (North Palm Beach)', url: 'https://www.thebenjaminschool.org' },
-          { name: 'Jupiter Christian School', url: 'https://www.jupiterchristian.org' },
-          { name: 'Inlet Grove Community High School', url: 'https://www.palmbeachschools.org/igc' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Top-rated regional hospital — 5 minutes south in Jupiter' },
       { name: 'Cleveland Clinic Martin North (Stuart)', url: 'https://my.clevelandclinic.org', note: 'Full-service hospital — 20 min north in Martin County' },
@@ -2219,7 +1917,6 @@ export const cities: CommunityItem[] = [
     highlights: [
       'The Loxahatchee River runs directly through the village — private riverfront dock access and manatee sightings year-round',
       'No high-rises, no commercial strips, and no crowds — Tequesta has consciously preserved its low-density village character',
-      'Tequesta students are served by Palm Beach County schools in the Jupiter area — verify assignment by address',
       'Jonathan Dickinson State Park is 10 minutes north — 11,500 acres of protected Florida wilderness with kayak eco-tours',
       'Harborside Place, downtown Jupiter dining, and the beach at Carlin Park are all 5 minutes away',
       'Martin County border location gives residents access to two county park systems without the density of either county seat',
@@ -2234,13 +1931,12 @@ export const cities: CommunityItem[] = [
       { label: 'Harborside Place', url: 'https://www.harborsideplace.com', category: 'Dining & Entertainment' },
       { label: 'Maltz Jupiter Theatre', url: 'https://www.jupitertheatre.org', category: 'Arts & Culture' },
       { label: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', category: 'Healthcare' },
-      { label: 'Jupiter High School', url: 'https://www.palmbeachschools.org/jhs', category: 'Education' },
       { label: 'Village of Tequesta — Official Site', url: 'https://www.tequesta.org', category: 'City Resources' },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Riverfront homes, Intracoastal waterfront, quiet single-family residential' },
-      { label: 'Key advantage', value: 'The Loxahatchee River in your backyard, Jupiter schools, and no high-rises — ever' },
-      { label: 'Best for', value: 'Loxahatchee River and Intracoastal dockage, golf-community homes, compact two-square-mile village, Jupiter school zone access' },
+      { label: 'Key advantage', value: 'The Loxahatchee River in your backyard and no high-rises — ever' },
+      { label: 'Best for', value: 'Loxahatchee River and Intracoastal dockage, golf-community homes, compact two-square-mile village' },
       { label: 'Standout feature', value: 'Manatee sightings from the dock — one of the most biodiverse freshwater/saltwater transition zones on the entire Florida coast' },
     ],
     hasMembershipCommunities: true,
@@ -2293,27 +1989,6 @@ export const cities: CommunityItem[] = [
       'Jensen Beach and Hutchinson Island — Atlantic beaches 20 minutes from city center',
       'Manatee Pocket (Port Salerno) — protected harbor and fishing destination 15 min north',
       'North Fork St. Lucie River paddle trail — scenic multi-day paddling route through preserved land',
-    ],
-    schoolOverview: 'Port St. Lucie is served by St. Lucie County Public Schools, a growing district that has added facilities as the city\'s population has expanded. Tradition and West Port St. Lucie contain several of the district\'s newest campuses, and the private school sector has expanded alongside the population. Buyers should verify current school grades and attendance boundaries with the district.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Tradition K-8 School', url: 'https://www.stlucie.k12.fl.us' },
-          { name: 'Manatee K-8 Academy', url: 'https://www.stlucie.k12.fl.us' },
-          { name: 'Treasure Coast High School', url: 'https://www.stlucie.k12.fl.us' },
-          { name: 'Port St. Lucie High School', url: 'https://www.stlucie.k12.fl.us' },
-          { name: 'Centennial High School', url: 'https://www.stlucie.k12.fl.us' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'Oxbridge Academy (West Palm Beach)', url: 'https://www.oxbridgeacademy.org' },
-          { name: 'St. Anastasia Catholic School', url: 'https://www.saintanastasia.net' },
-          { name: 'The Pine School (Hobe Sound)', url: 'https://www.thepineschool.org' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'Cleveland Clinic Tradition Hospital', url: 'https://my.clevelandclinic.org', note: 'Full-service Cleveland Clinic facility — located within Tradition community' },
@@ -2385,7 +2060,7 @@ export const cities: CommunityItem[] = [
     description: 'The "Sailfish Capital of the World" — a charming Treasure Coast city with a nationally recognized historic downtown, world-class sportfishing, waterfront dining, and a real-town character that separates it from every other South Florida community.',
     overview:
       'Stuart is, by almost any measure, one of the most underrated small cities in Florida. It sits at the mouth of the St. Lucie River on the Treasure Coast — where the river meets the Indian River Lagoon and flows east to the Atlantic through the St. Lucie Inlet. The fishing is legendary: sailfish, snook, redfish, tarpon, and dolphin, within 20 minutes of the downtown marina. The downtown itself is an architectural gem — Osceola Street\'s preserved 1920s and 1930s storefronts house acclaimed restaurants, art galleries, live music venues, and a farmers market that draws from across Martin and St. Lucie counties.\n\nMartin County, where Stuart sits, is one of the few remaining counties in South Florida that has actively resisted the high-density development that transformed its neighbors. The result is a community that feels preserved — lower building heights, smaller crowds, quieter roads, and a real-town character that is genuinely rare south of Orlando. For buyers who want proximity to Palm Beach County\'s amenities but a lifestyle that feels nothing like suburban South Florida, Stuart is the answer. It is 45 minutes to Palm Beach Gardens, 30 minutes to Jupiter — close enough to access everything, far enough to feel entirely apart.',
-    lifestyle: 'Stuart draws buyers who have made a specific quality-of-life choice: real character over manufactured luxury, fishing over nightlife, a known-your-neighbor downtown over a gated community. The draws are concrete: a preserved historic downtown that is genuinely walkable, dock-distance access to one of the most productive inshore and offshore fisheries on the east coast, waterfront and canal-front homes on the St. Lucie River and Indian River Lagoon, and the Martin County school district. Those attributes — a preserved downtown, extensive water access, and proximity to Palm Beach County — are a specific combination worth weighing against what else is on your list.',
+    lifestyle: 'Stuart draws buyers who have made a specific quality-of-life choice: real character over manufactured luxury, fishing over nightlife, a known-your-neighbor downtown over a gated community. The draws are concrete: a preserved historic downtown that is genuinely walkable, dock-distance access to one of the most productive inshore and offshore fisheries on the east coast, and waterfront and canal-front homes on the St. Lucie River and Indian River Lagoon. Those attributes — a preserved downtown, extensive water access, and proximity to Palm Beach County — are a specific combination worth weighing against what else is on your list.',
     localLoves: [
       'Osceola Street Historic Downtown — one of Florida\'s most intact and beloved small-city downtowns, with acclaimed restaurants, galleries, live music, and zero chain stores',
       'Manatee Pocket (Port Salerno) — Stuart\'s secret harbor with charter fishing, waterfront dining, and the most authentic fishing village atmosphere on the Treasure Coast',
@@ -2422,26 +2097,6 @@ export const cities: CommunityItem[] = [
       'Jonathan Dickinson State Park — 11,500 acres of wilderness 20 min south in Hobe Sound',
       'Martin County Equestrian Trails — preserved green space and equestrian corridors throughout the county',
       'Peck Lake and Hobe Sound National Wildlife Refuge — 735 acres of pristine barrier island and Intracoastal habitat',
-    ],
-    schoolOverview: 'Stuart is served by Martin County Public Schools, a district that has historically received high marks in the Florida Department of Education\'s annual grading system and reports smaller average class sizes than several neighboring counties. Buyers should review current district grades and confirm attendance boundaries directly with Martin County Public Schools.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'J.D. Parker School of Science, Math and Technology (K-8)', url: 'https://www.martinschools.org' },
-          { name: 'Stuart Middle School', url: 'https://www.martinschools.org' },
-          { name: 'Jensen Beach High School', url: 'https://www.martinschools.org' },
-          { name: 'Martin County High School', url: 'https://www.martinschools.org' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'The Pine School (Hobe Sound)', url: 'https://www.thepineschool.org' },
-          { name: 'South Fork High School (Tropical Farms)', url: 'https://www.martinschools.org' },
-          { name: 'St. Joseph Catholic School', url: 'https://www.stjosephstuart.org' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'Cleveland Clinic Martin North Hospital', url: 'https://my.clevelandclinic.org', note: 'Full-service Cleveland Clinic facility — Stuart' },
@@ -2489,8 +2144,8 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Historic downtown homes, waterfront estates, Hutchinson Island oceanfront, Manatee Pocket waterfront' },
-      { label: 'Key advantage', value: 'A preserved historic downtown, world-class inshore and offshore fishing, the Martin County school district, and growth restrictions that protect the low-density character' },
-      { label: 'Best for', value: 'Fishing and boating with river and inlet access, historic downtown housing, waterfront homes with dockage, Martin County school district' },
+      { label: 'Key advantage', value: 'A preserved historic downtown, world-class inshore and offshore fishing, and growth restrictions that protect the low-density character' },
+      { label: 'Best for', value: 'Fishing and boating with river and inlet access, historic downtown housing, and waterfront homes with dockage' },
       { label: 'Standout feature', value: 'Osceola Street Historic Downtown — one of the most intact and beloved small-city downtowns in Florida, with restaurants, galleries, and live music that rival cities five times the size' },
     ],
     hasMembershipCommunities: false,
@@ -2550,24 +2205,6 @@ export const cities: CommunityItem[] = [
       'Loxahatchee National Wildlife Refuge — 147,000 acres of Everglades headwaters 15 min west',
       'Royal Palm Beach Commons Park — trails, disc golf, fishing lake, 10 min east',
     ],
-    schoolOverview: 'Westlake students attend Palm Beach County public schools, including a dedicated K-8 campus (Westlake K-8 Community School) within the community. High school students attend Seminole Ridge Community High School, one of the county\'s newer western-side high schools. Because Westlake is still under active development, buyers should confirm current attendance assignments with the district.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Westlake K-8 Community School', url: 'https://www.palmbeachschools.org' },
-          { name: 'Seminole Ridge Community High School', url: 'https://www.palmbeachschools.org/src' },
-          { name: 'Wellington High School (alternative)', url: 'https://www.palmbeachschools.org/whs' },
-        ],
-      },
-      {
-        category: 'Private Schools (Nearby)',
-        schools: [
-          { name: 'Wellington Christian School', url: 'https://www.wellingtonchristian.org' },
-          { name: 'The King\'s Academy (West Palm Beach)', url: 'https://www.tka.net' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Wellington Regional Medical Center', url: 'https://www.wellingtonregional.com', note: 'Full-service hospital — 15 minutes south in Wellington' },
       { name: 'JFK Medical Center', url: 'https://www.jfkmc.com', note: 'Full-service — 25 min east in Atlantis' },
@@ -2589,7 +2226,6 @@ export const cities: CommunityItem[] = [
     highlights: [
       'Florida\'s newest incorporated city — every home in Westlake was built after 2018, with modern construction standards throughout',
       'Westlake Adventure Park is a 20-acre resort-style recreational complex within the community — among the best community amenity packages in western Palm Beach County',
-      'Dedicated K-8 school within the community footprint — Palm Beach County invested in on-site education as the city\'s population grew',
       'Minto Communities brings institutional master-planning expertise — phased build-out, consistent streetscapes, and long-term infrastructure investment',
       'Wellington International Polo Club is 15 minutes away — world-class equestrian sports accessible from a value-priced new construction neighborhood',
       'Price points are 20–35% below comparable new construction in Palm Beach Gardens or Wellington — the value gap is real and documented',
@@ -2666,24 +2302,6 @@ export const cities: CommunityItem[] = [
       'Atlantic beach — uncrowded, wide, and well-maintained along the full length of the island',
       'Intracoastal paddleboarding and kayaking — calm lagoon water with palm tree-lined shores',
       'Loggerhead Marinelife Center (Juno Beach) — sea turtle nest walks in season, 15 min north',
-    ],
-    schoolOverview: 'Singer Island students attend Riviera Beach and Palm Beach County schools, with additional public options in nearby Palm Beach Gardens and private alternatives within a short drive. The island\'s housing stock is predominantly oceanfront and Intracoastal condominiums, including a significant share of seasonal and second-home ownership. Buyers should confirm attendance boundaries and current school grades with the district.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Lincoln Elementary School', url: 'https://www.palmbeachschools.org' },
-          { name: 'John F. Kennedy Middle School', url: 'https://www.palmbeachschools.org' },
-          { name: 'William T. Dwyer High School (Palm Beach Gardens)', url: 'https://www.palmbeachschools.org/fs/pages/43942' },
-        ],
-      },
-      {
-        category: 'Private Schools (Nearby)',
-        schools: [
-          { name: 'The Benjamin School (Palm Beach Gardens)', url: 'https://www.thebenjaminschool.org' },
-          { name: 'St. Mark\'s Episcopal School (PBG)', url: 'https://www.stmarksfl.net' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service hospital — 15 minutes west via Blue Heron Bridge' },
@@ -2800,24 +2418,6 @@ export const cities: CommunityItem[] = [
       'Peck Lake Park — a free Martin County park off Gomez Avenue where a mile of boardwalk crosses four habitats to a covered deck on the Intracoastal',
       'Peck Lake — the sheltered stretch of Intracoastal off that shoreline, a well-known anchorage and estuary habitat reached by boat, excellent for birding',
     ],
-    schoolOverview: 'Hobe Sound students attend Martin County Public Schools, a district that has historically received high marks in Florida\'s annual school grading system. Private school options include The Pine School in Hobe Sound and Jupiter Christian School roughly 10 minutes south. Buyers should verify current grades and attendance boundaries with the district.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Hobe Sound Elementary School', url: 'https://www.martinschools.org' },
-          { name: 'Murray Middle School', url: 'https://www.martinschools.org' },
-          { name: 'South Fork High School', url: 'https://www.martinschools.org' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'The Pine School (Hobe Sound)', url: 'https://www.thepineschool.org' },
-          { name: 'Jupiter Christian School (10 min south)', url: 'https://www.jupiterchristian.org' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Top-rated regional hospital — 15 minutes south in Jupiter' },
       { name: 'Cleveland Clinic Martin North (Stuart)', url: 'https://my.clevelandclinic.org', note: 'Full-service Cleveland Clinic — 25 min north' },
@@ -2841,10 +2441,8 @@ export const cities: CommunityItem[] = [
       'Martin County\'s strict growth management laws are legally protected — the low-density, small-town character here is structurally preserved, not just hoped for',
       'Blowing Rocks Preserve is one of The Nature Conservancy\'s flagship Florida properties — a beach and snorkeling experience that cannot be replicated anywhere else in South Florida',
       'Hobe Sound National Wildlife Refuge protects nearly 1,000 acres of barrier island habitat including some of the most active sea turtle nesting beaches on the Atlantic coast',
-      'Martin County Schools have historically received high marks in Florida\'s annual district grading system — verify current grades and boundaries with the district',
       'Jupiter is 10 minutes south — every amenity, medical, and dining option accessible without sacrificing the Hobe Sound pace',
       'One of the darkest and quietest communities in South Florida — genuine natural silence within 45 minutes of West Palm Beach',
-      'The Pine School offers a respected private K-12 option within the community itself',
     ],
     keyLinks: [
       { label: 'Jonathan Dickinson State Park', url: 'https://www.floridastateparks.org/parks-and-trails/jonathan-dickinson-state-park', category: 'Parks & Nature' },
@@ -2857,8 +2455,8 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Barrier island cottages and estates, mainland single-family, equestrian acreage' },
-      { label: 'Key advantage', value: 'The most preserved, nature-rich coastal community in South Florida — legally protected low-density character, extensive state park and refuge land, and the Martin County school district' },
-      { label: 'Best for', value: 'State park, refuge and preserve land, Old Florida architecture, gated golf communities, Jupiter Island oceanfront estates, Martin County school district' },
+      { label: 'Key advantage', value: 'The most preserved, nature-rich coastal community in South Florida — legally protected low-density character, and extensive state park and refuge land' },
+      { label: 'Best for', value: 'State park, refuge and preserve land, Old Florida architecture, gated golf communities, and Jupiter Island oceanfront estates' },
       { label: 'Standout feature', value: 'Blowing Rocks Preserve and Jonathan Dickinson State Park — two of Florida\'s most extraordinary natural sites flank the community on both sides' },
     ],
     hasMembershipCommunities: false,
@@ -2880,10 +2478,10 @@ export const cities: CommunityItem[] = [
     name: 'Palm City',
     type: 'City',
     region: 'Treasure Coast',
-    description: 'A water-oriented Martin County community along the South Fork of the St. Lucie River — known for the Martin County school district, gated waterfront communities with private dockage, and a setting that blends suburban ease with genuine Florida nature.',
+    description: 'A water-oriented Martin County community along the South Fork of the St. Lucie River — known for gated waterfront communities with private dockage, and a setting that blends suburban ease with genuine Florida nature.',
     overview:
-      'Palm City sits in one of Martin County\'s most desirable corridors — west of Stuart along I-95 and the South Fork of the St. Lucie River, with quick access north to Port St. Lucie and south toward Jupiter. While Stuart gets the attention for its historic downtown and fishing culture, Palm City has quietly become the county\'s preferred address for buyers who prioritize school access, lot size, and waterfront living over downtown walkability.\n\nThe community is defined by the South Fork — a navigable, scenic river that winds through the county\'s landscape and gives Palm City its most distinctive real estate: gated communities with boat docks, riverfront estates on private coves, and newer construction neighborhoods set back from the water at accessible prices. Harbour Ridge Yacht & Country Club, one of the Treasure Coast\'s most acclaimed private clubs, anchors the luxury market here. Crane Creek Country Club, Cobblestone Country Club, and a series of well-regarded gated communities round out the offering at multiple price points.\n\nThe Martin County school district is the other defining draw, having historically received high marks in Florida\'s annual grading system. Buyers choosing Palm City over Palm Beach Gardens typically cite school access, the lower density, and the ability to buy significantly more home for the same dollar. School grades and attendance boundaries are updated annually and should be verified directly with Martin County Public Schools.',
-    lifestyle: 'Palm City draws a deliberate buyer — someone who has considered their options across the Treasure Coast and Palm Beach County and made a specific quality-of-life choice. The draws are the Martin County school district, South Fork riverfront and canal-front homes with dockage, gated golf and country-club communities, multi-acre equestrian parcels in Palm City Farms, and direct I-95 and Turnpike access without downtown Stuart traffic. Housing is more established and lower-density than neighboring Port St. Lucie. The social anchors are the private clubs, the river, and the community events calendar.',
+      'Palm City sits in one of Martin County\'s most desirable corridors — west of Stuart along I-95 and the South Fork of the St. Lucie River, with quick access north to Port St. Lucie and south toward Jupiter. While Stuart gets the attention for its historic downtown and fishing culture, Palm City has quietly become the county\'s preferred address for buyers who prioritize lot size and waterfront living over downtown walkability.\n\nThe community is defined by the South Fork — a navigable, scenic river that winds through the county\'s landscape and gives Palm City its most distinctive real estate: gated communities with boat docks, riverfront estates on private coves, and newer construction neighborhoods set back from the water at accessible prices. Harbour Ridge Yacht & Country Club, one of the Treasure Coast\'s most acclaimed private clubs, anchors the luxury market here. Crane Creek Country Club, Cobblestone Country Club, and a series of well-regarded gated communities round out the offering at multiple price points.\n\nBuyers choosing Palm City over Palm Beach Gardens typically cite the lower density and the ability to buy significantly more home for the same dollar.',
+    lifestyle: 'Palm City draws a deliberate buyer — someone who has considered their options across the Treasure Coast and Palm Beach County and made a specific quality-of-life choice. The draws are South Fork riverfront and canal-front homes with dockage, gated golf and country-club communities, multi-acre equestrian parcels in Palm City Farms, and direct I-95 and Turnpike access without downtown Stuart traffic. Housing is more established and lower-density than neighboring Port St. Lucie. The social anchors are the private clubs, the river, and the community events calendar.',
     localLoves: [
       'South Fork of the St. Lucie River — navigable, scenic, and one of the best fishing and paddling waterways on the Treasure Coast',
       'Harbour Ridge Yacht & Country Club — one of Florida\'s most acclaimed private equity clubs, with two golf courses, a marina, tennis, and extensive amenity programming',
@@ -2918,25 +2516,6 @@ export const cities: CommunityItem[] = [
       'Jonathan Dickinson State Park — 11,500 acres of wilderness 20 minutes south near Hobe Sound',
       'St. Lucie Inlet State Park — offshore Atlantic access 30 minutes east via the river',
       'Golf — multiple courses within the community and adjacent to it, from private to semi-private',
-    ],
-    schoolOverview: 'Palm City is served by Martin County Public Schools, a district that has historically received high marks in the Florida Department of Education\'s annual grading system and reports smaller average class sizes than several neighboring counties. Buyers should review current district grades and confirm attendance boundaries directly with Martin County Public Schools.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Palm City Elementary School', url: 'https://www.martinschools.org' },
-          { name: 'Hidden Oaks Middle School', url: 'https://www.martinschools.org' },
-          { name: 'Martin County High School', url: 'https://www.martinschools.org' },
-          { name: 'South Fork High School', url: 'https://www.martinschools.org' },
-        ],
-      },
-      {
-        category: 'Private Schools',
-        schools: [
-          { name: 'The Pine School (Hobe Sound)', url: 'https://www.thepineschool.org' },
-          { name: 'St. Joseph Catholic School (Stuart)', url: 'https://www.stjosephstuart.org' },
-        ],
-      },
     ],
     hospitals: [
       { name: 'Cleveland Clinic Martin North Hospital', url: 'https://my.clevelandclinic.org', note: 'Full-service — 15 minutes east in Stuart' },
@@ -2977,9 +2556,9 @@ export const cities: CommunityItem[] = [
       { label: 'Martin County Government', url: 'https://www.martin.fl.us', category: 'City Resources' },
     ],
     quickFacts: [
-      { label: 'Market focus', value: 'Gated golf and waterfront communities, river estate homes, and move-up single-family homes inside the Martin County school district' },
-      { label: 'Key advantage', value: 'The Martin County school district, Cleveland Clinic hospitals, and waterfront golf living at 25–40% below Palm Beach Gardens pricing' },
-      { label: 'Best for', value: 'Martin County school district, St. Lucie River access and dockage, gated golf and country-club communities, equestrian acreage in Palm City Farms' },
+      { label: 'Market focus', value: 'Gated golf and waterfront communities, river estate homes, and move-up single-family homes' },
+      { label: 'Key advantage', value: 'Cleveland Clinic hospitals and waterfront golf living at 25–40% below Palm Beach Gardens pricing' },
+      { label: 'Best for', value: 'St. Lucie River access and dockage, gated golf and country-club communities, equestrian acreage in Palm City Farms' },
       { label: 'Standout feature', value: 'Harbour Ridge Yacht & Country Club — one of the Treasure Coast\'s most acclaimed private clubs, with a marina giving direct access to the Atlantic Ocean' },
     ],
     hasMembershipCommunities: true,
@@ -3085,25 +2664,6 @@ export const cities: CommunityItem[] = [
       'Bass fishing in the St. Lucie River tributaries — largemouth and peacock bass year-round',
       'Snorkeling — the Manatee Pocket and the Inlet provide shallow reef snorkeling accessible by kayak or small boat',
     ],
-    schoolOverview: 'Port Salerno students attend Martin County Public Schools, a district that has historically received high marks in Florida\'s annual school grading system. Buyers comparing Martin and St. Lucie County addresses should review current district grades and confirm attendance boundaries with each district.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Port Salerno Elementary School', url: 'https://www.martinschools.org' },
-          { name: 'Dr. David L. Anderson Middle School', url: 'https://www.martinschools.org' },
-          { name: 'Martin County High School', url: 'https://www.martinschools.org' },
-          { name: 'Jensen Beach High School', url: 'https://www.martinschools.org' },
-        ],
-      },
-      {
-        category: 'Private Schools (Nearby)',
-        schools: [
-          { name: 'The Pine School (Hobe Sound)', url: 'https://www.thepineschool.org' },
-          { name: 'St. Joseph Catholic School (Stuart)', url: 'https://www.stjosephstuart.org' },
-        ],
-      },
-    ],
     hospitals: [
       { name: 'Cleveland Clinic Martin North Hospital', url: 'https://my.clevelandclinic.org', note: 'Full-service — 15 minutes north in Stuart' },
       { name: 'Cleveland Clinic Martin South Hospital', url: 'https://my.clevelandclinic.org', note: 'Closer campus — Stuart south, 10 min north' },
@@ -3143,7 +2703,7 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Canal homes with docks, Manatee Pocket waterfront, authentic Old Florida waterfront village' },
-      { label: 'Key advantage', value: 'The best-value Intracoastal waterfront on the Treasure Coast — Manatee Pocket dock access and Martin County schools at prices that disappeared from Palm Beach County years ago' },
+      { label: 'Key advantage', value: 'The best-value Intracoastal waterfront on the Treasure Coast — Manatee Pocket dock access at prices that disappeared from Palm Beach County years ago' },
       { label: 'Best for', value: 'Working-waterfront setting at Manatee Pocket, canal-front homes with dockage, Old Florida architecture, lower-priced Martin County waterfront' },
       { label: 'Standout feature', value: 'The Manatee Pocket — a natural harbor with charter boats, beloved waterfront seafood restaurants, and direct access to the Atlantic through one of Florida\'s most pristine inlets' },
     ],
@@ -3244,29 +2804,9 @@ export const neighborhoods: CommunityItem[] = [
       'New Urbanist design — walkable streetscapes, front porches, and town centers built from the ground up',
       'Roger Dean Chevrolet Stadium brings MLB spring training and live events to the neighborhood',
       'Abacoa Golf Club offers a public, recently redesigned course steps from residential streets',
-      'Homes historically hold value well due to location, school zoning, and community design',
+      'Homes historically hold value well due to location and community design',
       'Diverse home types from condos under $400K to golf-front estates over $1.4M',
-      'Nearby public schools include Beacon Cove Intermediate, Dwight D. Eisenhower K-8 and William T. Dwyer High; assignment follows the address',
       '10 minutes to Jupiter Beach, 5 minutes to I-95, 25–30 minutes to Trump International Airport (DJT), depending on traffic',
-    ],
-    schoolOverview: 'Abacoa has both public and private school access. Assignments follow the address and boundaries change, so check each address against the Palm Beach County Schools attendance boundary maps (elementary, middle and high) rather than assuming a village or the whole community feeds one set of schools.',
-    schoolList: [
-      {
-        category: 'Public Schools',
-        schools: [
-          { name: 'Beacon Cove Intermediate', url: 'https://www.palmbeachschools.org/fs/pages/15392' },
-          { name: 'Dwight D. Eisenhower K-8', url: 'https://www.palmbeachschools.org/fs/pages/18689' },
-          { name: 'William T. Dwyer High School', url: 'https://www.palmbeachschools.org/fs/pages/43942' },
-        ],
-      },
-      {
-        category: 'Nearby Private Schools',
-        schools: [
-          { name: 'Jupiter Christian School', url: 'https://www.jupiterchristian.org' },
-          { name: 'St. Francis Catholic School', url: 'https://www.stfrancisfl.org' },
-          { name: 'The Benjamin School', url: 'https://www.thebenjaminschool.org' },
-        ],
-      },
     ],
     commuteTimes: [
       { destination: 'Jupiter Beach', time: '10–12 min' },
@@ -3370,17 +2910,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'Jupiter Beach & Carlin Park', time: '15–20 min' },
       { destination: 'Downtown at the Gardens / Legacy Place', time: '15–20 min' },
       { destination: 'DJT Airport', time: '30 min' },
-    ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Jerry Thomas Elementary School' },
-        { name: 'Independence Middle School' },
-        { name: 'Jupiter Community High School' },
-      ]},
-      { category: 'Nearby Private Schools', schools: [
-        { name: 'Jupiter Christian School', url: 'https://www.jupiterchristian.org' },
-        { name: 'The Benjamin School', url: 'https://www.thebenjaminschool.org' },
-      ]},
     ],
     quickFacts: [
       { label: 'Home style', value: 'Single-family, DiVosta-built 2016–2021 — most on lakefront or water-view lots' },
@@ -4344,12 +3873,12 @@ export const neighborhoods: CommunityItem[] = [
     name: 'East Palm Bay',
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
-    description: 'An established residential community with mature landscaping, quality schools, and easy access to PGA Boulevard.',
+    description: 'An established residential community with mature landscaping and easy access to PGA Boulevard.',
     overview:
       'East Palm Bay offers larger single-family floor plans, community parks, and a central Palm Beach Gardens location close to PGA Boulevard.',
     quickFacts: [
       { label: 'Homes', value: 'Family single-family homes' },
-      { label: 'Amenities', value: 'Schools, parks, proximity to I-95' },
+      { label: 'Amenities', value: 'Parks, proximity to I-95' },
     ],
   },
 
@@ -4445,7 +3974,7 @@ export const neighborhoods: CommunityItem[] = [
       'Palm Beach Lakes offers straightforward access to DJT Airport, I-95, and downtown West Palm Beach.',
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes and townhomes' },
-      { label: 'Amenities', value: 'Shopping, schools, dining, airport proximity' },
+      { label: 'Amenities', value: 'Shopping, dining, airport proximity' },
     ],
   },
 
@@ -4732,12 +4261,12 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Boynton Beach Gardens',
     type: 'Neighborhood',
     region: 'Boynton Beach',
-    description: 'An established residential neighborhood with low-traffic interior streets and convenient access to schools and shopping.',
+    description: 'An established residential neighborhood with low-traffic interior streets and convenient access to shopping.',
     overview:
       'Boynton Beach Gardens offers established single-family homes on interior streets, close to local retail, dining, and I-95 access.',
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes' },
-      { label: 'Amenities', value: 'Schools, shops, parks' },
+      { label: 'Amenities', value: 'Shops, parks' },
     ],
   },
 
@@ -5083,7 +4612,7 @@ export const neighborhoods: CommunityItem[] = [
       'Mediterranean-inspired architecture with premium exterior and interior finishes',
       'Resort-style amenity center with pool, fitness center, and social spaces',
       'Low-density neighborhood with generous lot sizes and manicured common areas',
-      'Convenient access to local shopping, dining, and Palm Beach County schools',
+      'Convenient access to local shopping and dining',
       'Strong resale values in a sought-after Palm Beach County location',
     ],
     photos: [
@@ -5148,17 +4677,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'Downtown At the Gardens / Alton', time: '15 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
     ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
-      { category: 'Nearby Private Schools', schools: [
-        { name: 'The Benjamin School', url: 'https://www.thebenjaminschool.org' },
-        { name: 'Jupiter Christian School', url: 'https://www.jupiterchristian.org' },
-      ]},
-    ],
     quickFacts: [
       { label: 'Home style', value: 'Single-family — Key West & Charleston-inspired architecture' },
       { label: 'Bedrooms', value: '3–5 bedrooms typical; select homes with pools' },
@@ -5179,7 +4697,6 @@ export const neighborhoods: CommunityItem[] = [
     highlights: [
       'Larger 3–5 bedroom floor plans — more space than most Abacoa neighborhoods',
       'Wider streets and mature landscaping create a well-established feel',
-      'Highly sought-after school zoning — Beacon Cove, Eisenhower, Dwyer',
       'Close to Abacoa Community Park, FAU Jupiter campus, and Town Center',
       'Select homes with private pools; many with updated interiors',
     ],
@@ -5192,13 +4709,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'I-95', time: '5 min' },
       { destination: 'Downtown at the Gardens / Alton', time: '15 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
-    ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
     ],
     quickFacts: [
       { label: 'Home style', value: 'Detached single-family, two-story designs common' },
@@ -5233,13 +4743,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'I-95', time: '5 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
     ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
-    ],
     quickFacts: [
       { label: 'Home style', value: 'Townhomes and live/work residences' },
       { label: 'Bedrooms', value: '2–3 bedrooms; select ground-floor live/work units' },
@@ -5272,13 +4775,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'Jupiter Beach', time: '10–15 min' },
       { destination: 'I-95', time: '5 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
-    ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
     ],
     quickFacts: [
       { label: 'Home style', value: 'Courtyard-style single-family; rear-entry garages' },
@@ -5313,13 +4809,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'I-95', time: '5 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
     ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
-    ],
     quickFacts: [
       { label: 'Home style', value: 'Mediterranean-style condos and townhomes' },
       { label: 'Bedrooms', value: '1–3 bedrooms; balconies on select units' },
@@ -5353,13 +4842,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'I-95', time: '5 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
     ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
-    ],
     quickFacts: [
       { label: 'Home style', value: 'Condominiums; 1–2 bedroom layouts' },
       { label: 'Amenities', value: 'Pool, clubhouse, in-unit laundry, assigned parking' },
@@ -5376,7 +4858,7 @@ export const neighborhoods: CommunityItem[] = [
     searchCity: 'Jupiter',
     description: "A lake-view village of 144 single-family homes and 173 townhomes in a Tuscan and French country style, with a pool and clubhouse.",
     overview: 'Canterbury Place is a well-established neighborhood within Abacoa offering a mix of condominiums and townhomes with an easy, lock-and-leave lifestyle. Known for its affordability, central location near Abacoa Golf Club, and community amenities, Canterbury Place appeals to buyers who want Abacoa living without the price point of larger single-family home neighborhoods.\n\nTypical 2–3 bedroom layouts offer open living spaces, balconies or patios on select units, and assigned parking. Canterbury Place typically represents one of the more accessible entry points into Abacoa — popular with first-time buyers, downsizers, and seasonal owners. Well-priced units tend to move quickly.',
-    lifestyle: 'Calm and residential with a strong emphasis on convenience and ease. Canterbury Place is a practical, no-nonsense choice for full-time residents, seasonal owners, and value-focused buyers who still want the Abacoa address and school zoning.',
+    lifestyle: 'Calm and residential with a strong emphasis on convenience and ease. Canterbury Place is a practical, no-nonsense choice for full-time residents, seasonal owners, and value-focused buyers who still want the Abacoa address.',
     highlights: [
       'Affordable condos and townhomes near Abacoa Golf Club',
       '2–3 bedroom layouts with community pool and HOA-managed upkeep',
@@ -5392,13 +4874,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'Jupiter Beach', time: '10–15 min' },
       { destination: 'I-95', time: '5 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
-    ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
     ],
     quickFacts: [
       { label: 'Home style', value: 'Condos and townhomes; 2–3 bedrooms' },
@@ -5432,13 +4907,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'Jupiter Beach', time: '10–15 min' },
       { destination: 'I-95', time: '5 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
-    ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
     ],
     quickFacts: [
       { label: 'Home style', value: 'Three-story townhomes with attached garages' },
@@ -5498,13 +4966,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'I-95', time: '5 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
     ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
-    ],
     quickFacts: [
       { label: 'Home style', value: 'Mediterranean-inspired townhomes and single-family homes' },
       { label: 'Bedrooms', value: '2–4 bedrooms; low HOA fees' },
@@ -5538,13 +4999,6 @@ export const neighborhoods: CommunityItem[] = [
       { destination: 'Jupiter Beach', time: '10–15 min' },
       { destination: 'I-95', time: '5 min' },
       { destination: 'DJT Airport', time: '25–30 min' },
-    ],
-    schoolList: [
-      { category: 'Public Schools', schools: [
-        { name: 'Beacon Cove Intermediate' },
-        { name: 'Dwight D. Eisenhower Middle School' },
-        { name: 'William T. Dwyer High School' },
-      ]},
     ],
     quickFacts: [
       { label: 'Home style', value: 'Townhomes; 2–3 bedrooms with attached garages' },

@@ -46,6 +46,7 @@ import {
 import type { CompareRow } from '@/lib/pgaCompare'
 import { NEIGHBORHOODS, TOTAL_HOMES } from '@/lib/pgaNationalMap'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The PGA National hub. Facts and copy live in lib/pgaNational; counts, sizes,
 // sales and the map come from county records through lib/pgaNationalMap. Built
@@ -500,6 +501,8 @@ export default function PgaNationalLanding() {
           </p>
         </div>
       </section>
+
+      <SchoolsEducation slug="pga-national" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQ */}
       <section id="faqs" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="pga-faq">
