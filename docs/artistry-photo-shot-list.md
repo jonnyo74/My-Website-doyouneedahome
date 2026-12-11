@@ -29,3 +29,7 @@ Originals live in OneDrive: DO Homes Group Master / Website Folders / doyouneeda
 Reviewed (19 of 285): artistry-001, 220, 240, 260, 270, 280, 285, 010, 031, 049, 071, 090, 100, 118, 140, 150, 185, 200. All were staged model interiors; none showed
 streetscape, gate, clubhouse or lake. Rejected: any frame with a TV on (071, 090, 100 show third-party marketing video).
 Also seen: bedrooms (201-285 range), game room, model backyards. Still no exterior, gate or clubhouse in the sample; the remaining ~265 files were not reviewed. Still needed: gatehouse, entry, streetscape, clubhouse, lake, pool.
+
+## Exteriors added
+
+Hero: `artistry-model-residence-b-exterior.jpg` (source artistry-021). Gallery adds Residence D exterior (086), Residence 1 from the street (085), and five pool/backyard shots (097, 013, 130, 188, 036). All are John Oliver's own photos from the Kolter model homes, 2019. The 285-photo set has no gate, monument sign or clubhouse exterior and only one street shot (085), so those are still needed.

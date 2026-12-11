@@ -83,7 +83,7 @@ describe('Artistry public copy', () => {
   it('does not claim golf membership', () => assert.match(data, /No golf membership/))
   it('only uses the vetted model-home photos', () => {
     const files = [...landing.matchAll(/file: '([^']+)'/g)].map((m) => m[1])
-    assert.equal(files.length, 10)
-    for (const f of files) assert.match(f, /^artistry-model-[a-z-]+\.jpg$/)
+    assert.equal(files.length, 18)
+    for (const f of files) assert.match(f, /^artistry-model-[a-z0-9-]+\.jpg$/)
   })
 })

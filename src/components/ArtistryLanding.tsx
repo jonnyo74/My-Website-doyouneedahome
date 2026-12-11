@@ -63,7 +63,19 @@ import { SITE_URL } from '@/lib/site'
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 const PAGE = `${SITE_URL}/communities/${ARTISTRY_SLUG}`
 
+const HERO_PHOTO = {
+  file: 'artistry-model-residence-b-exterior.jpg',
+  alt: 'Artistry Residence B model home in Palm Beach Gardens with a black garage door, stone accents and a paver driveway',
+}
+
 const GALLERY = [
+  { file: 'artistry-model-residence-d-exterior.jpg', caption: 'Residence D, a two-story model home', alt: 'Two-story white Artistry model home with a stone-clad entry, black-framed windows and a dark garage door' },
+  { file: 'artistry-model-residence-1-street.jpg', caption: 'Residence 1 from the street', alt: 'Single-story Artistry Residence 1 model home seen from the street, with a paver driveway and a lamp post' },
+  { file: 'artistry-model-pool-spa-preserve-view.jpg', caption: 'Pool and raised spa backing to preserve', alt: 'Backyard pool with a tiled raised spa, loungers and tall palms backing to a preserve at an Artistry model home' },
+  { file: 'artistry-model-pool-raised-lake-view.jpg', caption: 'Raised pool with lake and preserve views', alt: 'Raised backyard pool with a black fence overlooking a lake and preserve at an Artistry model home' },
+  { file: 'artistry-model-pool-rear-elevation.jpg', caption: 'Rear elevation with pool and covered balcony', alt: 'Rear of a two-story Artistry model home with a freeform pool, loungers and an upstairs balcony' },
+  { file: 'artistry-model-pool-overhead-stepping-stones.jpg', caption: 'Pool and spa from the upper level', alt: 'Overhead view of a freeform pool with stepping stones, a round spa and travertine deck at an Artistry model home' },
+  { file: 'artistry-model-pool-reflections.jpg', caption: 'Travertine pool deck with lounge seating', alt: 'Pool reflecting palms beside a travertine deck and outdoor lounge seating at an Artistry model home' },
   { file: 'artistry-model-foyer.jpg', caption: 'Double-height foyer with glass entry doors', alt: 'Two-story foyer in an Artistry model home with a glass chandelier and double entry doors' },
   { file: 'artistry-model-kitchen.jpg', caption: 'Kitchen with beamed ceiling and island seating', alt: 'Kitchen in an Artistry model home with dark cabinetry, a beamed ceiling and a stone island with four stools' },
   { file: 'artistry-model-dining-room.jpg', caption: 'Formal dining room with floor-to-ceiling glass', alt: 'Dining room in an Artistry model home set for eight beneath a crystal chandelier' },
@@ -123,7 +135,7 @@ export default function ArtistryLanding() {
 
       <DeferredContactCta untilPast="artistry-jump-links" />
 
-      {/* Opening: bright and typographic until original photography exists. */}
+      {/* Opening */}
       <section id="artistry-hero" className="bg-gradient-to-br from-sky-50 via-white to-amber-50">
         <div className={`${wrap} grid gap-10 px-6 pb-12 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center`}>
           <div>
@@ -163,6 +175,18 @@ export default function ArtistryLanding() {
               </ul>
             </nav>
           </div>
+          <div className="space-y-6">
+          <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card">
+            <Image
+              src={`/images/artistry/${HERO_PHOTO.file}`}
+              alt={HERO_PHOTO.alt}
+              width={1600}
+              height={1200}
+              sizes="(min-width: 1024px) 24rem, 100vw"
+              fetchPriority="high"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </figure>
           <aside aria-label="Artistry at a glance" className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
             <p className={eyebrow}>At a glance</p>
             <dl className="mt-4 space-y-4">
@@ -174,6 +198,7 @@ export default function ArtistryLanding() {
               ))}
             </dl>
           </aside>
+          </div>
         </div>
       </section>
 
@@ -292,11 +317,11 @@ export default function ArtistryLanding() {
       {/* Model home gallery */}
       <section id="gallery" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="artistry-gallery">
         <div className={wrap}>
-          <p className={eyebrow}>Inside an Artistry home</p>
-          <h2 id="artistry-gallery" className={h2}>A Look Inside the Kolter Model Home</h2>
+          <p className={eyebrow}>Photos</p>
+          <h2 id="artistry-gallery" className={h2}>Photos of Artistry: Homes, Streets, Pools and Interiors</h2>
           <p className={lead}>
-            Photographed by John Oliver of DO Homes Group inside a Kolter model home. Furnishings, finishes and upgrades
-            vary from home to home.
+            Photographed by John Oliver of DO Homes Group at the Kolter model homes in 2019. Landscaping, furnishings,
+            finishes and upgrades vary from home to home, and the community has matured since.
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {GALLERY.map((g) => (
