@@ -38,6 +38,9 @@ export interface AltonPhoto {
 }
 export const PHOTO_CREDIT = 'Photo: John Oliver'
 export const PHOTOS: AltonPhoto[] = [
+  { src: '/images/alton/alton-club-lap-pool-cabanas.webp', alt: 'Lap pool with lane lines, lounge chairs, cabanas and palm trees under a partly cloudy sky at The Club at Alton', caption: 'Lap pool and cabanas, The Club at Alton.', width: 1600, height: 1200, slot: 'club' },
+  { src: '/images/alton/alton-model-great-room-kitchen.webp', alt: 'Open great room and kitchen with stainless refrigerator, granite island and formal dining room beyond in a furnished Alton model home', caption: 'Great room, kitchen and dining beyond in a larger furnished model.', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-model-media-room.webp', alt: 'Media room with coffered ceiling, built-in cabinetry, wall-mounted television and wet bar in a furnished Alton model home', caption: 'Media room with built-ins and wet bar.', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
   { src: '/images/alton/alton-pool-deck-hero.webp', alt: 'Resort-style pool deck with rows of lounge chairs, cabanas and palm trees under a blue sky in Alton, Palm Beach Gardens', caption: 'Resort-style pool deck at The Club at Alton.', width: 1600, height: 1200, slot: 'hero' },
   { src: '/images/alton/alton-pool-deck-cabanas.webp', alt: 'Pool deck with lounge chairs, red umbrellas, white cabanas and palms beside a paver walkway at The Club at Alton', caption: 'Pool deck and cabanas, The Club at Alton.', width: 1600, height: 1200, slot: 'pool' },
   { src: '/images/alton/alton-model-backyard-pool-sun-shelf.webp', alt: 'Covered lanai and backyard pool with sun shelf, lounge chairs and umbrella backing onto pines in a furnished Alton model home', caption: 'Backyard pool with sun shelf in a furnished model.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },

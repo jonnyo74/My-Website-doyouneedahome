@@ -31,3 +31,11 @@ Same provenance as above: John Oliver's iPhone photos, supplied via his OneDrive
 | alton-model-patio-fireplace.webp | alton-029.jpg | Model-home patio with outdoor fireplace | same |
 
 The pool-deck frames are labelled The Club at Alton on the strength of the folder and the frame (resort deck, cabanas, community scale). Confirm before relying on that label.
+
+| File | Original | Shows | Used on |
+|---|---|---|---|
+| alton-club-lap-pool-cabanas.webp | alton-081.jpg | Club lap pool, loungers, cabanas, palms; no people, a pink flamingo float in the water | "The Club at Alton" section |
+| alton-model-great-room-kitchen.webp | alton-075.jpg | Great room, kitchen, formal dining beyond (larger furnished model) | Gallery, "Kitchen, dining and great room" |
+| alton-model-media-room.webp | alton-080.jpg | Media room with built-ins and wet bar | same |
+
+Reviewed and not used: alton-078/079 (themed child's bedroom), alton-084 (Club pool, near-duplicate of 081). Confirmed by John 2026-12-11: the pool-deck frames are The Club at Alton's pool.
