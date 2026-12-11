@@ -200,7 +200,7 @@ export const SCHOOLS_NOTE =
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Is Avenir gated?',
-    a: 'Not as a whole. Avenir Drive and Coconut Boulevard are public roads. Gating is decided neighborhood by neighborhood. Regency at Avenir is described by Toll Brothers as guard-gated, Panther National has staffed South and East gatehouses, and Apex has a staffed 24-hour gatehouse according to GL Homes. Coral Isles, Avondale, Esprit, L’Ambiance and Solana Bay are described as gated by their builders, and DiVosta calls Orchid Isles a gated enclave. Watermark, Windgate and La Terre are described as gated by brokers, and Essex by a broker; Longview is described as not gated. Gating is not stated for the rest, so confirm the gate and its rules with the association before you assume.',
+    a: 'Not as a whole. Avenir Drive and Coconut Boulevard are public roads. Gating is decided neighborhood by neighborhood. Regency at Avenir is described by Toll Brothers as guard-gated, Panther National has staffed South and East gatehouses, and Apex has a staffed 24-hour gatehouse according to GL Homes. Coral Isles, Avondale, Esprit, L’Ambiance and Solana Bay are described as gated by their builders, and DiVosta calls Orchid Isles a gated enclave. Watermark and Windgate are described as gated by brokers, La Terre in builder marketing and by brokers, and Essex by a broker; Longview is described as not gated. Gating is not stated for the rest, so confirm the gate and its rules with the association before you assume.',
   },
   {
     q: 'What neighborhoods are within Avenir?',

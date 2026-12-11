@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
 import AvenirHeroPhoto from '@/components/AvenirHeroPhoto'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -261,7 +262,7 @@ export default function AvenirLanding() {
           <div>
             <h3 className={h3}>Quick facts</h3>
             <dl className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-card">
-              {QUICK_FACTS.map((f) => (
+              {QUICK_FACTS.filter((f) => f.label !== 'Facts checked').map((f) => (
                 <div key={f.label} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
                   <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
                   <dd className="text-sm leading-6 text-slate-800">{f.value}</dd>
@@ -701,7 +702,7 @@ export default function AvenirLanding() {
                     {g.items.map((src) => (
                       <li key={src.url}>
                         <a href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</a>
-                        <span className="text-slate-600">. {src.used}.</span>
+                        {publicSourceNote(src.used) && <span className="text-slate-600">. {publicSourceNote(src.used)}.</span>}
                       </li>
                     ))}
                   </ul>

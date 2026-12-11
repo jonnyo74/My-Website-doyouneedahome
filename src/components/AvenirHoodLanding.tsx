@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
 import AvenirHeroPhoto from '@/components/AvenirHeroPhoto'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -396,7 +397,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <div className="mt-6 rounded-3xl border-2 border-dashed border-report-gold-dark bg-amber-50/50 p-7 lg:flex lg:items-center lg:justify-between lg:gap-8">
               <div className="max-w-2xl">
                 <h3 className="font-serif text-xl font-semibold text-slate-900">No {page.name} homes in the MLS yet</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-700">We found no MLS listing name for this neighborhood, so there is no live feed to show. Tell us what you are looking for and we will ask the builder what is coming and when.</p>
+                <p className="mt-2 text-sm leading-7 text-slate-700">There are no homes in the MLS for this neighborhood yet. Tell us what you are looking for and we will ask the builders what is coming and when.</p>
               </div>
               <div className="mt-5 flex-shrink-0 lg:mt-0"><InquiryLink type="current-inventory" className={btnPrimary}>Ask what is coming</InquiryLink></div>
             </div>
@@ -555,7 +556,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               {page.sources.map((s) => (
                 <li key={s.url}>
                   <a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a>
-                  <span className="text-slate-600">. {s.used}.</span>
+                  {publicSourceNote(s.used) && <span className="text-slate-600">. {publicSourceNote(s.used)}.</span>}
                 </li>
               ))}
             </ul>

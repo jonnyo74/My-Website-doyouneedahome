@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import PantherNationalListings from '@/components/PantherNationalListings'
@@ -715,7 +716,7 @@ export default function PantherNationalLanding() {
                     {g.items.map((src) => (
                       <li key={src.url}>
                         <a href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</a>
-                        <span className="text-slate-600">. {src.used}.</span>
+                        {publicSourceNote(src.used) && <span className="text-slate-600">. {publicSourceNote(src.used)}.</span>}
                       </li>
                     ))}
                   </ul>
