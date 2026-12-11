@@ -4326,12 +4326,17 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Alton',
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
-    description: 'A contemporary urban village with single-family homes, townhomes, and walkable neighborhood design.',
+    // Rendered by its own template (components/AltonLanding); facts and copy are in lib/alton.
+    dateModified: '2026-12-11',
+    metaTitle: 'Alton Palm Beach Gardens Homes for Sale | Townhomes & Club',
+    metaDescription:
+      'Alton Palm Beach Gardens homes and townhomes: map, The Club at Alton, Town Center, HOA and ownership questions, live listings and recent sales.',
+    description: 'A Kolter-built neighborhood of single-family homes and townhomes with The Club at Alton and Alton Town Center at its edge.',
     overview:
-      'Alton is a vibrant new urbanist community in Palm Beach Gardens, featuring modern architecture, walkable streets, and a community green at its heart. It\'s a great choice for buyers who want new construction with a walkable, connected lifestyle.',
+      'Alton is the newest large neighborhood in Palm Beach Gardens, built by Kolter Homes east of I-95 between Donald Ross Road and Hood Road. It has single-family homes and three-story townhomes on connected streets, a residents\' club on Alton Road and Alton Town Center on Donald Ross Road.',
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes and townhomes' },
-      { label: 'Amenities', value: 'Community center, pool, trails, walkable retail nearby' },
+      { label: 'Amenities', value: 'The Club at Alton and Alton Town Center nearby' },
     ],
   },
   {

@@ -26,6 +26,7 @@ export default function CommunitySoldSection({
   /** A second link, e.g. every sale across the master community. */
   alsoLink,
   notes,
+  homeNoun = 'single-family homes',
   /** Rendered after the cards: used where a community adds a second, separate list (Panther National homesites). */
   children,
 }: {
@@ -38,6 +39,8 @@ export default function CommunitySoldSection({
   alsoLink?: { href: string; label: string }
   /** A caution printed on one card, keyed by MLS number. */
   notes?: Record<string, string>
+  /** What the list covers, e.g. 'single-family homes and townhomes'. */
+  homeNoun?: string
   children?: React.ReactNode
 }) {
   const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
@@ -54,7 +57,7 @@ export default function CommunitySoldSection({
         <p className={eyebrow}>Live MLS feed · Closed sales</p>
         <h2 id={headingId} className={h2}>Recently Sold Homes in {name}</h2>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-          The six most recent closings of single-family homes, newest closing date first, with the price each one sold for. The list
+          The six most recent closings of {homeNoun}, newest closing date first, with the price each one sold for. The list
           reads the MLS feed behind our search each time the page opens, so a new closing appears on its own.
           {scopeNote ? ` ${scopeNote}` : ''}
         </p>
