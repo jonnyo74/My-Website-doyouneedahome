@@ -16,7 +16,7 @@ import { ALTON_SOLD } from '@/lib/altonSold'
 import { MAP_HEADING, mapDescription } from '@/lib/altonMap'
 import {
   ARTICLE_LINKS, BUYER_POINTS, CLUB, COMPARE, COST_LINKS, COSTS, DATE_MODIFIED, DISTINCTIONS, FAQS, HOUSING, LOCATION, LOCATION_NOTE,
-  META, NAME, OVERVIEW, PATH, PHOTOS, PHOTO_CREDIT, PLAT_SECTIONS, MAP_NOTE, QUICK_FACTS, SELLER_POINTS, SOURCES, TOWN_CENTER, photoFor,
+  META, NAME, OVERVIEW, PATH, PHOTOS, PHOTO_CREDIT, PLAT_SECTIONS, MAP_NOTE, MODEL_GALLERIES, MODEL_NOTE, MODEL_PHOTOS, QUICK_FACTS, SELLER_POINTS, SOURCES, TOWN_CENTER, photoFor,
   type AltonPhoto,
 } from '@/lib/alton'
 import { SITE_URL } from '@/lib/site'
@@ -276,6 +276,24 @@ export default function AltonLanding() {
               <a href={altonSearchUrl({ propertyTypes: ['townhouse'] })} {...ext} className={`mt-4 inline-block ${textLink}`}>Search Alton townhomes →</a>
             </div>
           </div>
+          {MODEL_PHOTOS.length > 0 && (
+            <div className="mt-12">
+              <h3 className="font-serif text-2xl font-semibold text-slate-900">Inside an Alton home</h3>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{MODEL_NOTE}</p>
+              {MODEL_GALLERIES.map((g) => {
+                const ph = MODEL_PHOTOS.filter((p) => p.gallery === g.id)
+                if (!ph.length) return null
+                return (
+                  <div key={g.id} className="mt-8">
+                    <h4 className="font-semibold text-slate-900">{g.title}</h4>
+                    <div className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                      {ph.map((p) => <Photo key={p.src} p={p} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" ratio="aspect-[4/3]" />)}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
         </div>
       </section>
 

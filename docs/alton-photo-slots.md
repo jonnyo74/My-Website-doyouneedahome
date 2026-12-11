@@ -1,6 +1,6 @@
 # Alton: original photography slots
 
-**Status (2026-12-11): no Alton photographs exist in the repository.** A search of the whole tree, git history, `public/images/**` (including the Palm Beach Gardens library and its `SOURCES.md` provenance table), docs, and private reports found no image of Alton. The page therefore ships without photographs and renders no placeholder. Nothing generic, stock or AI-generated stands in.
+**Status (2026-12-11): eight furnished model-home photographs are live in the `model` gallery. No community-scale photographs (streetscape, Club, Town Center, aerial) exist yet, so the hero stays photo-free.** Earlier searches of the repo, history and the Palm Beach Gardens library found no Alton imagery.
 
 ## How to add photos
 
@@ -12,6 +12,7 @@ The page picks them up by slot. Nothing else needs editing.
 
 | Slot | Where it appears | Wanted |
 |---|---|---|
+| `model` | "Inside an Alton home" gallery, homes section | Furnished model-home photos (live) |
 | `hero` | Full-width hero, loaded with priority | Brightest wide shot: entrance monument, Alton Road streetscape or aerial. Daylight, blue sky, no dark overlay |
 | `overview` | Overview, beside "What sets Alton apart" | Streetscape |
 | `streets` | Overview, second row | Residential street, landscaping, architectural detail |

@@ -24,7 +24,7 @@ export const META = {
     'Alton Palm Beach Gardens homes and townhomes: map, The Club at Alton, Town Center, HOA and ownership questions, live listings and recent sales.',
 } as const
 
-/** Original photography. Empty until John Oliver's Alton photographs are added; see docs/alton-photo-slots.md. */
+/** Original photography by John Oliver; see docs/alton-photo-slots.md and public/images/alton/SOURCES.md. */
 export interface AltonPhoto {
   src: string
   alt: string
@@ -32,10 +32,29 @@ export interface AltonPhoto {
   width: number
   height: number
   /** Where the page uses it. */
-  slot: 'hero' | 'overview' | 'streets' | 'homes' | 'townhomes' | 'club' | 'pool' | 'town-center' | 'parks' | 'aerial'
+  /** Sub-gallery for slot 'model'. */
+  gallery?: 'outdoor' | 'living' | 'upstairs'
+  slot: 'hero' | 'model' | 'overview' | 'streets' | 'homes' | 'townhomes' | 'club' | 'pool' | 'town-center' | 'parks' | 'aerial'
 }
 export const PHOTO_CREDIT = 'Photo: John Oliver'
-export const PHOTOS: AltonPhoto[] = []
+export const PHOTOS: AltonPhoto[] = [
+  { src: '/images/alton/alton-model-courtyard-pool-outdoor-kitchen.webp', alt: 'Covered patio with outdoor kitchen and seating beside a rectangular courtyard pool in a furnished Alton model home', caption: 'Covered patio, outdoor kitchen and courtyard pool in a furnished Alton model home.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
+  { src: '/images/alton/alton-model-courtyard-pool.webp', alt: 'Rectangular courtyard pool with stone pavers, hedges and a white stucco wall in a furnished Alton model home', caption: 'Courtyard pool with stone pavers in the same model.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
+  { src: '/images/alton/alton-model-great-room.webp', alt: 'Open great room with wood feature wall, sectional seating and sliding glass doors to the pool in a furnished Alton model home', caption: 'Great room opening to the pool courtyard.', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-model-kitchen.webp', alt: 'Kitchen with white cabinets, island seating and pendant lights in a furnished Alton model home', caption: 'Kitchen and island seating.', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-model-dining-room.webp', alt: 'Dining room with table for eight, chandelier and floor-to-ceiling windows in a furnished Alton model home', caption: 'Dining room.', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-model-primary-bath-vanity.webp', alt: 'Primary bathroom with dual vessel sinks, framed mirrors and marble mosaic tile in a furnished Alton model home', caption: 'Primary bath vanity and soaking tub.', width: 1600, height: 1200, gallery: 'upstairs', slot: 'model' },
+  { src: '/images/alton/alton-model-loft-game-room.webp', alt: 'Upstairs loft with white brick wall, sectional sofa and game table in a furnished Alton model home', caption: 'Upstairs loft.', width: 1600, height: 1200, gallery: 'upstairs', slot: 'model' },
+  { src: '/images/alton/alton-model-great-room-pool-view.webp', alt: 'Living area with sliding glass doors looking out to a small courtyard pool in a furnished Alton model home', caption: 'Living area with a view to the pool.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
+]
+/** Furnished model-home gallery. Staging, pool and finishes are the builder's and are not standard on every home. */
+export const MODEL_PHOTOS = PHOTOS.filter((p) => p.slot === 'model')
+export const MODEL_GALLERIES: { id: NonNullable<AltonPhoto['gallery']>; title: string }[] = [
+  { id: 'outdoor', title: 'Courtyard pool and outdoor living' },
+  { id: 'living', title: 'Kitchen, dining and great room' },
+  { id: 'upstairs', title: 'Primary bath and loft' },
+]
+export const MODEL_NOTE = 'A furnished Alton model home. Furniture, pool, outdoor kitchen and finishes shown are the builder\'s staging and upgrades, not standard on every home. Ask for the specifics of any home you are considering.'
 export const photoFor = (slot: AltonPhoto['slot']) => PHOTOS.find((p) => p.slot === slot)
 export const PHOTO_OG = '/images/og-image.jpg'
 
