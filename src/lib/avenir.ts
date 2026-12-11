@@ -256,6 +256,7 @@ export const FAQS: { q: string; a: string }[] = [
 
 export const SIMILAR: { name: string; href: string; why: string }[] = [
   { name: 'Alton', href: '/communities/alton', why: 'Another large, newer master-planned community in Palm Beach Gardens, with a town center and several builders.' },
+  { name: 'Artistry', href: '/communities/artistry', why: 'A gated, single-builder neighborhood of contemporary homes east of the Turnpike, with a clubhouse and no golf membership.' },
   { name: 'PGA National', href: '/communities/pga-national', why: 'Golf-centered, established, with many neighborhoods and club memberships to compare.' },
   { name: 'Mirasol', href: '/communities/mirasol', why: 'Gated golf-club community with a different cost structure from Avenir’s CDD model.' },
   { name: 'Jupiter Country Club', href: '/communities/jupiter-country-club', why: 'Established club community in Jupiter for buyers weighing golf against new construction.' },

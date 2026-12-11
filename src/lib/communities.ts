@@ -423,7 +423,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national', 'old-palm'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'east-palm-bay', 'panther-national', 'old-palm'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -4332,6 +4332,25 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes and townhomes' },
       { label: 'Amenities', value: 'Community center, pool, trails, walkable retail nearby' },
+    ],
+  },
+  {
+    slug: 'artistry',
+    name: 'Artistry',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Rendered by its own template (components/ArtistryLanding); facts are in lib/artistry, listing scopes in lib/artistryScope.
+    dateModified: '2026-12-11',
+    metaTitle: 'Artistry Palm Beach Gardens Homes for Sale | Floor Plans & HOA',
+    metaDescription:
+      'Artistry in Palm Beach Gardens: gated Kolter Homes community of contemporary single-family homes. Floor plans, clubhouse, HOA notes, live listings and recent sales.',
+    description: 'A gated community of contemporary single-family homes by Kolter Homes, with a lakeside clubhouse and no golf membership.',
+    overview:
+      'Artistry is a gated community of Palm Beach Contemporary single-family homes built by Kolter Homes, east of Florida’s Turnpike in Palm Beach Gardens. Residents share a lakeside clubhouse with a pool, fitness center and basketball courts, and no equity membership is attached to the home.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family, 3 to 6 bedrooms, by Kolter Homes' },
+      { label: 'Access', value: 'Gated with a manned gatehouse' },
+      { label: 'Amenities', value: 'Lakeside clubhouse, heated pool, fitness center, basketball courts' },
     ],
   },
   {

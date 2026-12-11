@@ -277,6 +277,8 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/ibis',
   // Panther National's own listings, membership and tour requests replace the county report offers.
   '/communities/panther-national',
+  // Artistry's own showing, cost and valuation requests replace the county report offers.
+  '/communities/artistry',
   // The Bear's Club has its own inquiry topics and buyer guide; county report offers duplicated them.
   '/communities/bears-club',
   // Trump National Jupiter has its own inquiry topics and buyer guide.

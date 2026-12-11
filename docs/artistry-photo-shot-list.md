@@ -1,0 +1,23 @@
+# Artistry: original photography shot list
+
+The page has no Artistry photographs. The repo holds none, and no photograph of another community or a
+builder rendering is substituted. Shoot these in bright, midday-to-golden-hour Florida light, landscape
+orientation, at least 3000 px wide. Name files `artistry-<subject>.jpg`, then add them with the site's
+usual crops (hero, panel, mobile) and a photo-credit line.
+
+1. **Hero (priority).** The entrance monument and gatehouse approach on a clear morning, sun behind the
+   camera, no cars, palms and signage lit. Wide, with room on the left for a headline.
+2. **Contemporary exteriors.** Three streetscapes on Artisan Circle and Renoir Place showing different
+   elevations, straight on and at a 30-degree angle.
+3. **Architectural details.** Entry door and pavers, roofline against sky, garage doors, lanai columns.
+4. **Lake and water view.** The lake beside the clubhouse from the far bank, and any lakefront rear elevation.
+5. **Clubhouse exterior.** From the lake side and from the entry court.
+6. **Clubhouse interior.** Fitness center, yoga/aerobics studio, social room.
+7. **Pool deck.** The heated pool with sun decks and covered seating, no people, loungers set.
+8. **Courts and tot lot.** Basketball courts and the play area.
+9. **Walking paths.** One shot of a path and greenspace at low sun.
+10. **Outdoor living.** Two private pool and summer-kitchen lanais (with the owner's written permission).
+11. **Aerial (drone, FAA Part 107).** The whole community with the Turnpike and Alton visible, and a lower
+    oblique of the clubhouse and lake.
+
+For every private home, get the owner's release. Do not shoot builder models without Kolter's permission.

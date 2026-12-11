@@ -116,7 +116,7 @@ describe('copy rules', () => {
     for (const m of copy.matchAll(/href: '(\/communities\/[a-z-]+)'/g)) {
       assert.match(communities, new RegExp(`slug: '${m[1].split('/').pop()}'`), m[1])
     }
-    assert.doesNotMatch(copy, /old-marsh|artistry/i)
+    assert.doesNotMatch(copy, /old-marsh/i)
   })
 })
 

@@ -48,6 +48,8 @@ import EastpointeLanding from '@/components/EastpointeLanding'
 import { EASTPOINTE_SLUG } from '@/lib/eastpointeScope'
 import { OG_IMAGE as EASTPOINTE_OG } from '@/lib/eastpointe'
 import PantherNationalLanding from '@/components/PantherNationalLanding'
+import ArtistryLanding from '@/components/ArtistryLanding'
+import { ARTISTRY_SLUG } from '@/lib/artistryScope'
 import AvenirLanding from '@/components/AvenirLanding'
 import { SLUG as AVENIR_SLUG } from '@/lib/avenir'
 import { getHood } from '@/lib/avenirHoods'
@@ -280,6 +282,19 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: ['/images/avenir/avenir-og.jpg'] },
     }
   }
+  if (slug === ARTISTRY_SLUG) {
+    const title = community.metaTitle!
+    const description = community.metaDescription!
+    const url = `/communities/${slug}`
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
+      openGraph: { title, description, url: `${SITE_URL}${url}` },
+      twitter: { card: 'summary_large_image' as const, title, description },
+    }
+  }
   if (slug === PANTHER_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -360,6 +375,7 @@ export default async function CommunityPage({ params }: Props) {
   if (hood) return <AvenirHoodLanding page={hood} />
   if (slug === AVENIR_SLUG) return <AvenirLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
+  if (slug === ARTISTRY_SLUG) return <ArtistryLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
   if (slug === BEARS_SLUG) return <BearsClubLanding />
