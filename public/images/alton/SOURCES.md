@@ -30,7 +30,7 @@ Same provenance as above: John Oliver's iPhone photos, supplied via his OneDrive
 | alton-model-backyard-pool-spa.webp | alton-070.jpg | Model-home backyard pool and spa | same |
 | alton-model-patio-fireplace.webp | alton-029.jpg | Model-home patio with outdoor fireplace | same |
 
-The pool-deck frames are labelled The Club at Alton on the strength of the folder and the frame (resort deck, cabanas, community scale). Confirm before relying on that label.
+The pool-deck frames are labelled The Club at Alton on the strength of the folder and the frame (resort deck, cabanas, community scale). Confirmed by John 2026-12-11.
 
 | File | Original | Shows | Used on |
 |---|---|---|---|
@@ -39,3 +39,13 @@ The pool-deck frames are labelled The Club at Alton on the strength of the folde
 | alton-model-media-room.webp | alton-080.jpg | Media room with built-ins and wet bar | same |
 
 Reviewed and not used: alton-078/079 (themed child's bedroom), alton-084 (Club pool, near-duplicate of 081). Confirmed by John 2026-12-11: the pool-deck frames are The Club at Alton's pool.
+
+| File | Original | Shows | Used on |
+|---|---|---|---|
+| alton-model-backyard-pool-spa-deck.webp | alton-034.jpg | Pool, raised spa, wood sun deck | Gallery, "Pools and outdoor living" |
+| alton-model-covered-patio-pool-spa.webp | alton-071.jpg | Covered patio, outdoor kitchen, pool and spa | same |
+| alton-model-great-room-bay-dining.webp | alton-066.jpg | Great room, curved bay dining nook | Gallery, "Kitchen, dining and great room" |
+| alton-model-family-room-fireplace.webp | alton-039.jpg | Family room, tiled fireplace wall | same |
+| alton-model-game-room-bar.webp | alton-049.jpg | Game room, pool table, bar | same |
+
+Sweep result (alton-001 to 084 sampled across the whole range): the set is the furnished model home plus the Club pool. No entrance, streetscape, Town Center, park or aerial frames exist in it. Skipped: alton-024, 076, 077 (builder-branded doormat in frame), 059 (framed personal photo), 003 (near-duplicate of existing outdoor shots).

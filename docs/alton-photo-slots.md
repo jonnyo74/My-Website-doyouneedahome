@@ -1,6 +1,6 @@
 # Alton: original photography slots
 
-**Status (2026-12-11): eight furnished model-home photographs are live in the `model` gallery. No community-scale photographs (streetscape, Club, Town Center, aerial) exist yet, so the hero stays photo-free.** Earlier searches of the repo, history and the Palm Beach Gardens library found no Alton imagery.
+**Status (2026-12-11): the hero (Club pool deck), the Club lap-pool photo and the furnished model-home galleries are live. John's folder of 84 frames was reviewed in full range; it contains no entrance, streetscape, Town Center, park or aerial shots. Those slots still need new photography.** Earlier searches of the repo, history and the Palm Beach Gardens library found no other Alton imagery.
 
 ## How to add photos
 
@@ -25,4 +25,4 @@ The page picks them up by slot. Nothing else needs editing.
 | `parks` | Alton Town Center | Park, path or bike lane on Alton Road |
 
 Hero and other photographs use `next/image` (lazy below the fold, `priority` for the hero), render the credit "Photo: John Oliver" and keep the layout stable through explicit dimensions.
-Add `/images/alton/<hero>.jpg` to `generateMetadata` in `src/app/communities/[slug]/page.tsx` as the Open Graph image once a hero exists (it currently uses the site default).
+The Open Graph image is `/images/alton/alton-og.jpg` (set in `generateMetadata` in `src/app/communities/[slug]/page.tsx`).
