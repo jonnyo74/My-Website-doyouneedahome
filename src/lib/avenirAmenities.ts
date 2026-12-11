@@ -60,7 +60,7 @@ export type GreatEgretAccess = 'builder-states-access' | 'not-stated'
 
 export const GREAT_EGRET_ACCESS: Record<string, { access: GreatEgretAccess; source: string }> = {
   apex: { access: 'builder-states-access', source: 'GL Homes release, August 10, 2026' },
-  esprit: { access: 'builder-states-access', source: 'Kolter Homes’ grand-opening release, written before the clubhouse opened' },
+  esprit: { access: 'builder-states-access', source: 'Kolter Homes’ grand-opening materials' },
   lambiance: { access: 'builder-states-access', source: 'Kolter Homes’ L’Ambiance page' },
   'orchid-isles': { access: 'builder-states-access', source: 'GL Homes releases, November 2026' },
   'coral-isles': { access: 'not-stated', source: '' },
@@ -76,7 +76,7 @@ export const paysBlueHeron = (key: string) => (CLUBHOUSE_CHARGED as readonly str
 
 /** One-sentence access rule for the hub FAQ and the amenity group intro. */
 export const ACCESS_SUMMARY =
-  'Access depends on the neighborhood. Blue Heron serves the neighborhoods that pay the District’s Avenir Clubhouse assessment. Great Egret is described as serving Avenir’s western neighborhoods, and access is stated in writing only for some of them. Regency has its own clubhouse, Esprit is building one, and Panther National is a separate private club. No Avenir page assumes that every resident can use both clubhouses.'
+  'Access depends on the neighborhood. Blue Heron serves the neighborhoods that pay the District’s Avenir Clubhouse assessment. Great Egret is described as serving Avenir’s western neighborhoods, and access is stated in writing only for some of them. Regency has its own clubhouse, Esprit has a private clubhouse planned, and Panther National is a separate private club. No Avenir page assumes that every resident can use both clubhouses.'
 
 const HUB_AMENITIES = '/communities/avenir#amenities'
 
@@ -104,13 +104,13 @@ export function greatEgretItem(key: string): AmenityItem {
   if (a?.access === 'builder-states-access') {
     return {
       ...base,
-      text: `${lead} Access for this neighborhood is stated by its builder (${a.source}). Membership, fees and guest rules are not published, so confirm them in writing.`,
+      text: `${lead} Access for this neighborhood is stated by its builder (${a.source}). Membership, fees and guest rules have not been published, so confirm them in writing.`,
       scope: 'Avenir community-wide',
     }
   }
   return {
     ...base,
-    text: `${lead} No document we read states whether this neighborhood has access, or on what terms. Confirm it in writing before you rely on it.`,
+    text: `${lead} Access for this neighborhood is not stated in the builder or developer materials. Confirm access and terms in writing before you rely on it.`,
     scope: 'Optional or paid',
   }
 }
@@ -158,7 +158,7 @@ export const TOWN_CENTER_OPEN_NAMES = TOWN_CENTER_OPEN.map((t) => t.name).join('
 export function townCenterItem(): AmenityItem {
   return {
     name: 'Avenir Town Center',
-    text: 'Publix and Publix Liquors are open at Avenir Town Center on Northlake Boulevard, outside the neighborhood gates. Other tenants and their status are on the Avenir guide.',
+    text: 'Publix and Publix Liquors are open at Avenir Town Center on Northlake Boulevard, outside the neighborhood gates. More tenants and details are on the Avenir guide.',
     scope: 'Avenir community-wide',
     status: 'Open',
     href: '/communities/avenir#town-center',

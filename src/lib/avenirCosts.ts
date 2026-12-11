@@ -54,7 +54,7 @@ export const CDD: Record<string, CddLine[]> = {
   'panther-national': [{ label: 'Parcel A-12', total: 6524.69 }, { label: 'Parcel A-13/14, 125 ft lots', total: 7681.69 }, { label: 'Parcel A-13/14, 175 ft lots', total: 9333.69 }],
   apex: [{ label: '50 ft lots', total: 3311.69 }, { label: '62 ft lots', total: 3405.69 }],
   'coral-isles': [{ label: 'Parcel A-4', total: 5767.43 }],
-  'orchid-isles': [{ label: 'Parcel A-18 (printed “Orcihid Isles” in the budget)', total: 5669.15 }],
+  'orchid-isles': [{ label: 'Parcel A-18', total: 5669.15 }],
   lambiance: [{ label: '55 ft lots', total: 3357.69 }, { label: '65 ft lots', total: 3452.69 }],
   'solana-bay': [{ label: 'Parcel A-9', total: 5293.2 }],
   avondale: [{ label: 'Parcel A-6', total: 5917.89 }, { label: 'Parcels A-7 and A-8', total: 6149.89 }],
@@ -64,11 +64,11 @@ export const CDD: Record<string, CddLine[]> = {
   regency: [{ label: '50 ft lots', total: 3310.99 }, { label: '60 ft lots', total: 3405.4 }],
   esprit: [{ label: '50 ft lots', total: 4879.69 }, { label: '60 ft lots', total: 5571.69 }, { label: '75 ft lots', total: 6608.69 }],
   longview: [{ label: 'Parcel A-10', total: 7051.69 }],
-  'stone-gate': [{ label: 'Parcel A-11 (printed “Stonegate”)', total: 5909.03 }],
+  'stone-gate': [{ label: 'Parcel A-11', total: 5909.03 }],
   'lake-ridge': [{ label: 'Parcel A-21', total: 5277.47 }],
-  essex: [{ label: '“SF Villas” line in the CDD budget', total: 4659.72 }],
-  lumiere: [{ label: 'Parcel A-17 (144 units, matches Pod 17; name not printed in the budget)', total: 8795.69 }],
-  'le-rivage': [{ label: 'Parcel A-19 (149 units, matches Pod 19; name not printed in the budget)', total: 8795.69 }],
+  essex: [{ label: 'Townhome parcel (CDD “SF Villas” line)', total: 4659.72 }],
+  lumiere: [{ label: 'Parcel A-17 (144 homes, Pod 17)', total: 8795.69 }],
+  'le-rivage': [{ label: 'Parcel A-19 (149 homes, Pod 19)', total: 8795.69 }],
 }
 
 export interface HoaEntry {
@@ -87,16 +87,16 @@ export interface HoaEntry {
 }
 
 export const HOA: Record<string, HoaEntry> = {
-  apex: { seen: [284, 487], headline: 284, note: 'closed sale', asOf: 'October 2025, broker-reported', basis: 'estimated' },
-  'coral-isles': { seen: [250, 474], headline: null, asOf: '2026, listing-reported', basis: 'estimated' },
-  lambiance: { seen: [239, 409], headline: 409, note: 'closed sale', asOf: 'July 2026, broker-reported', basis: 'estimated', clubhouseFee: [95, 105] },
-  'solana-bay': { seen: [258], headline: 258, asOf: '2026, listing-reported', basis: 'estimated' },
-  avondale: { seen: [335], headline: 335, asOf: '2026, listing-reported', basis: 'estimated' },
-  'la-terre': { seen: [385], headline: 385, note: 'resale listing', asOf: '2026, listing-reported', basis: 'estimated' },
-  watermark: { seen: [273], headline: 273, asOf: '2026, listing-reported', basis: 'estimated' },
-  windgate: { seen: [220, 250, 303], headline: null, asOf: 'December 2026, listing-reported', basis: 'estimated' },
-  regency: { seen: [395, 424], headline: 424, asOf: 'October 2026, listing-reported', basis: 'estimated' },
-  esprit: { seen: [515], headline: 515, note: 'two 2026 listings', asOf: '2026, listing-reported', basis: 'estimated' },
+  apex: { seen: [284, 487], headline: 284, note: 'closed sale', asOf: 'an October 2025 closed sale', basis: 'estimated' },
+  'coral-isles': { seen: [250, 474], headline: null, asOf: '2026 listings', basis: 'estimated' },
+  lambiance: { seen: [239, 409], headline: 409, note: 'closed sale', asOf: 'a July 2026 closed sale', basis: 'estimated', clubhouseFee: [95, 105] },
+  'solana-bay': { seen: [258], headline: 258, asOf: 'a 2026 listing', basis: 'estimated' },
+  avondale: { seen: [335], headline: 335, asOf: 'a 2026 listing', basis: 'estimated' },
+  'la-terre': { seen: [385], headline: 385, note: 'resale listing', asOf: 'a 2026 resale listing', basis: 'estimated' },
+  watermark: { seen: [273], headline: 273, asOf: 'a 2026 listing', basis: 'estimated' },
+  windgate: { seen: [220, 250, 303], headline: null, asOf: 'December 2026 listings', basis: 'estimated' },
+  regency: { seen: [395, 424], headline: 424, asOf: 'an October 2026 listing', basis: 'estimated' },
+  esprit: { seen: [515], headline: 515, note: 'two 2026 listings', asOf: 'two 2026 listings', basis: 'estimated' },
 }
 
 /** Property tax: the millage the illustration uses. Update when the county publishes the next rate. */

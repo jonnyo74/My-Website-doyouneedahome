@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
 import AvenirHeroPhoto from '@/components/AvenirHeroPhoto'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -8,15 +9,14 @@ import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
-import SourceRegister from '@/components/clubCommunity/SourceRegister'
 import { btnOutline, btnPrimary, card, eyebrow, h2, h3, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
 import { scopeSearch } from '@/lib/abacoaScopes'
 import { avenirSearchUrl } from '@/lib/avenirScope'
-import { FACTS_DATE, STATUS_LABELS, countyOf, getNeighborhood } from '@/lib/avenirNeighborhoods'
+import { STATUS_LABELS, countyOf, getNeighborhood } from '@/lib/avenirNeighborhoods'
 import { CDD_CLUBHOUSE, CDD_OM, CDD_YEAR, MILLAGE } from '@/lib/avenirCosts'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
 import { AVENIR_SOLD, avenirHoodSold } from '@/lib/avenirSold'
-import type { Confidence, HoodPage } from '@/lib/avenirHoods/types'
+import type { HoodPage } from '@/lib/avenirHoods/types'
 import { SITE_URL } from '@/lib/site'
 
 // One Avenir neighborhood page. Shared structure, separate copy: every sentence
@@ -32,11 +32,6 @@ const HUB = '/communities/avenir'
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 const money2 = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const nf = (n: number) => n.toLocaleString('en-US')
-const CONF: Record<Confidence, string> = {
-  Verified: 'bg-emerald-50 text-emerald-800 ring-emerald-600/30',
-  Reported: 'bg-amber-50 text-amber-900 ring-amber-600/30',
-  Open: 'bg-slate-100 text-slate-700 ring-slate-500/30',
-}
 const Pill = ({ cls, children }: { cls: string; children: React.ReactNode }) => (
   <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cls}`}>{children}</span>
 )
@@ -148,7 +143,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               {page.fullName} Homes for Sale in Palm Beach Gardens
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">{page.lede}</p>
-            <p className="mt-3 text-sm text-slate-600">Facts checked {page.reviewed}. Listings and sales below are live from the MLS.</p>
+            <p className="mt-3 text-sm text-slate-600">Homes for sale and recent closings below update live from the MLS.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <a href={scope ? '#listings' : '#new-construction'} className={btnPrimary}>{scope ? `Search ${page.name} Homes` : 'What to ask before you register'}</a>
               <InquiryLink type="private-consultation" className={btnOutline}>Request a Consultation</InquiryLink>
@@ -203,14 +198,14 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
                 <div className="grid gap-1 px-5 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
                   <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">Platted lots</dt>
                   <dd className="text-sm leading-6 text-slate-800">
-                    {nf(county.lots)} platted lots; {nf(county.improved)} carried a home on the county roll. <Pill cls={CONF.Verified}>Verified</Pill>
+                    {nf(county.lots)} platted lots.
                   </dd>
                 </div>
               )}
               {page.quickFacts.map((f) => (
                 <div key={f.label} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
                   <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
-                  <dd className="text-sm leading-6 text-slate-800">{f.value} <Pill cls={CONF[f.confidence]}>{f.confidence}</Pill></dd>
+                  <dd className="text-sm leading-6 text-slate-800">{f.value}</dd>
                 </div>
               ))}
               <div className="grid gap-1 px-5 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
@@ -218,9 +213,6 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
                 <dd className="text-sm leading-6 text-slate-800">{STATUS_LABELS[reg.status]} · {reg.pods}</dd>
               </div>
             </dl>
-            <p className="mt-3 text-xs leading-5 text-slate-600">
-              Facts checked {page.reviewed}. <Pill cls={CONF.Verified}>Verified</Pill> means a builder, City, county or district document; <Pill cls={CONF.Reported}>Reported</Pill> means a broker, listing or marketing page; <Pill cls={CONF.Open}>Open</Pill> means we could not confirm it.
-            </p>
           </div>
         </div>
       </section>
@@ -245,7 +237,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <table className="w-full min-w-[40rem] divide-y divide-slate-200 text-left">
               <caption className="sr-only">{page.name} collections and floor plans with status</caption>
               <thead className="bg-slate-50"><tr>
-                {['Collection or plan', 'Details', 'Status', 'Source'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
+                {['Collection or plan', 'Details', 'Status'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
               </tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {page.homes.collections.map((c) => (
@@ -253,7 +245,6 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
                     <th scope="row" className={`${td} font-semibold`}>{c.url ? <a href={c.url} {...ext} className={textLink}>{c.name}</a> : c.name}</th>
                     <td className={td}>{c.detail}</td>
                     <td className={td}>{c.status}</td>
-                    <td className={td}><Pill cls={CONF[c.confidence]}>{c.confidence}</Pill></td>
                   </tr>
                 ))}
               </tbody>
@@ -285,7 +276,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
                   <h3 className="font-semibold text-slate-900">{a.name}</h3>
                   <div className="flex gap-2">
                     <Pill cls={a.scope === 'Not included' ? 'bg-rose-50 text-rose-800 ring-rose-600/30' : 'bg-slate-100 text-slate-700 ring-slate-500/30'}>{a.scope}</Pill>
-                    {a.status && <Pill cls={a.status === 'Open' ? CONF.Verified : a.status === 'Confirm' ? CONF.Reported : 'bg-sky-50 text-sky-800 ring-sky-600/30'}>{a.status}</Pill>}
+                    {a.status === 'Under construction' && <Pill cls="bg-sky-50 text-sky-800 ring-sky-600/30">Planned</Pill>}
                   </div>
                 </div>
                 <p className="mt-2 text-sm leading-7 text-slate-700">{a.text}</p>
@@ -330,16 +321,16 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             </table>
           </ScrollTable>
           <p className="mt-3 text-xs leading-5 text-slate-600">
-            Source: <a href={CDD_YEAR.sourceUrl} {...ext} className={textLink}>{CDD_YEAR.sourceLabel}</a>, published {CDD_YEAR.published}; totals last compared with it on {CDD_YEAR.checked}. Totals are gross of the early-payment discount and include the county’s collection fees. Debt service is the budget total less the operations line{clubhouse > 0 ? ' and the clubhouse lines' : ''}, so it is derived, not separately printed. The CDD assessment is billed on the property tax bill as a non-ad valorem charge.
+            Source: <a href={CDD_YEAR.sourceUrl} {...ext} className={textLink}>{CDD_YEAR.sourceLabel}</a>, published {CDD_YEAR.published}. Totals are before the early-payment discount and include the county’s collection fees. Debt service is the part of the total not allocated to operations{clubhouse > 0 ? ' or the clubhouse' : ''}. The assessment appears on the property tax bill as a non-ad valorem charge.
           </p>
           {page.costs.lotNote && <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{page.costs.lotNote}</p>}
 
           <h3 className={`mt-12 ${h3}`}>Every cost in one place</h3>
           <ScrollTable label={`${page.name} cost of ownership summary`} className="mt-4">
             <table className="w-full min-w-[36rem] divide-y divide-slate-200 text-left">
-              <caption className="sr-only">Cost items with amount, period and confidence</caption>
+              <caption className="sr-only">Cost items with amount, period and notes</caption>
               <thead className="bg-slate-50"><tr>
-                {['Cost', 'Amount', 'Period', 'Note', 'Source'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
+                {['Cost', 'Amount', 'Period', 'Note'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
               </tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {page.costs.rows.map((r) => (
@@ -348,7 +339,6 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
                     <td className={td}>{r.amount}</td>
                     <td className={td}>{r.period}</td>
                     <td className={td}>{r.note ?? '—'}</td>
-                    <td className={td}><Pill cls={CONF[r.confidence]}>{r.confidence}</Pill></td>
                   </tr>
                 ))}
               </tbody>
@@ -359,7 +349,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
               <h3 className="font-serif text-xl font-semibold text-slate-900">An illustration, not a quote</h3>
               <p className="mt-2 text-sm leading-7 text-slate-700">
-                {hoaYear && <>HOA at {money(page.costs.hoaMonthly!)} a month is {money(hoaYear)} a year (an estimate from a listing or broker report, {page.costs.hoaAsOf}; not an association statement). </>}
+                {hoaYear && <>HOA at {money(page.costs.hoaMonthly!)} a month is {money(hoaYear)} a year (an estimate based on {page.costs.hoaAsOf}; confirm the current figure with the association). </>}
                 CDD runs {cdd.length > 1 ? `${money(Math.min(...cdd.map((c) => c.total)))} to ${money(Math.max(...cdd.map((c) => c.total)))}` : money(cdd[0].total)} a year.{' '}
                 {hoaYear && <>Together that is {money(hoaYear + Math.min(...cdd.map((c) => c.total)))}{cdd.length > 1 ? ` to ${money(hoaYear + Math.max(...cdd.map((c) => c.total)))}` : ''} a year before property tax, insurance and any club cost. </>}
                 Property tax is separate and is not in those figures. At the {MILLAGE.year} Palm Beach Gardens millage of {MILLAGE.mills}, each $100,000 of taxable value costs about {money(taxPer100k)} a year before exemptions. Which tax code applies to a given lot, the homestead exemption and assessment limits all change that, so ask us to run the numbers for a specific home.
@@ -407,7 +397,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <div className="mt-6 rounded-3xl border-2 border-dashed border-report-gold-dark bg-amber-50/50 p-7 lg:flex lg:items-center lg:justify-between lg:gap-8">
               <div className="max-w-2xl">
                 <h3 className="font-serif text-xl font-semibold text-slate-900">No {page.name} homes in the MLS yet</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-700">We found no MLS listing name for this neighborhood, so there is no live feed to show. Tell us what you are looking for and we will ask the builder what is coming and when.</p>
+                <p className="mt-2 text-sm leading-7 text-slate-700">There are no homes in the MLS for this neighborhood yet. Tell us what you are looking for and we will ask the builders what is coming and when.</p>
               </div>
               <div className="mt-5 flex-shrink-0 lg:mt-0"><InquiryLink type="current-inventory" className={btnPrimary}>Ask what is coming</InquiryLink></div>
             </div>
@@ -445,7 +435,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
         name={page.name}
         id="sold"
         headingId="ah-sold"
-        scopeNote="A closing is placed in this neighborhood by the MLS name for it or by the county street it sits on, so a home filed under a shared Avenir plat still lands in the right place, and a neighbor’s sale never does."
+        scopeNote={`The most recent closings in ${page.name}, pulled live from the MLS.`}
         alsoLink={{ href: AVENIR_SOLD.fullSearchUrl, label: 'Every recently sold home across Avenir' }}
       />
 
@@ -551,27 +541,28 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
       <section className={section} aria-labelledby="ah-authors">
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
-          <h2 id="ah-authors" className={h2}>Researched and reviewed by DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={`${page.name} at Avenir`} reviewed={page.reviewed} compareLink={false} /></div>
+          <h2 id="ah-authors" className={h2}>Local guidance from DO Homes Group</h2>
+          <div className="mt-5"><ReviewedBy community={`${page.name} at Avenir`} compareLink={false} /></div>
         </div>
       </section>
 
       {/* Sources */}
       <section id="sources" className={`scroll-mt-24 border-t border-slate-200 ${section}`} aria-labelledby="ah-sources">
         <div className={wrap}>
-          <p className={eyebrow}>Research and sources</p>
-          <h2 id="ah-sources" className={h2}>Where this page’s facts come from</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Builder, City, county and district material, checked {page.reviewed}. County parcel data read {FACTS_DATE}. Listings and sales come live from the MLS.
-          </p>
-          <details className="group mt-5">
-            <summary className={summaryCls}>Dated sources and what we could not confirm</summary>
-            <div className="mt-6">
-              <SourceRegister groups={[{ group: `${page.name} sources`, items: page.sources }]} notVerified={page.notVerified} reviewed={page.reviewed} recordsDate={FACTS_DATE} />
-            </div>
+          <h2 id="ah-sources" className="font-serif text-2xl font-semibold text-slate-900">Sources and references</h2>
+          <details className="group mt-4">
+            <summary className={summaryCls}>Builder, City, county and District sources for this page</summary>
+            <ul className="mt-5 space-y-2.5 text-sm leading-6">
+              {page.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a>
+                  {publicSourceNote(s.used) && <span className="text-slate-600">. {publicSourceNote(s.used)}.</span>}
+                </li>
+              ))}
+            </ul>
           </details>
-          <p className="mt-10 text-xs leading-6 text-slate-500">
-            This page is for information only and is not legal, tax, insurance or financial advice. Prices, availability, plans, amenities, fees and assessments change. Verify anything that matters to your decision with the builder, the associations, the district and your own advisers before you sign. DO Homes Group is not affiliated with Avenir, its developers, its builders or its district. DO Homes Group at Premier Brokers International is committed to Equal Housing Opportunity.
+          <p className="mt-8 text-xs leading-6 text-slate-500">
+            This page is for information only and is not legal, tax, insurance or financial advice. Prices, availability, plans, amenities, fees and assessments change. Confirm anything that matters to your decision with the builder, the associations, the district and your own advisers before you sign. DO Homes Group is not affiliated with Avenir, its developers, its builders or its district. DO Homes Group at Premier Brokers International is committed to Equal Housing Opportunity.
           </p>
         </div>
       </section>

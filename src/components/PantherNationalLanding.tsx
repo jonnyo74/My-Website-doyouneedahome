@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import PantherNationalListings from '@/components/PantherNationalListings'
@@ -9,7 +10,6 @@ import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import SoldListings from '@/components/clubCommunity/SoldListings'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
 import { PANTHER_SOLD_HOMES, PANTHER_SOLD_LAND } from '@/lib/pantherSold'
-import SourceRegister from '@/components/clubCommunity/SourceRegister'
 import {
   INQUIRY_ID,
   btnGhostDark,
@@ -43,7 +43,6 @@ import {
   COMPARE,
   CONFIRM_LIST,
   COSTS,
-  DEVELOPER_FAQ_DATE,
   DEVELOPER_PRICES,
   ESTATE_PLANS,
   FAQS,
@@ -52,13 +51,11 @@ import {
   MEMBERSHIP_NOTE,
   MEMBERSHIP_STEPS,
   META,
-  NOT_VERIFIED,
   OWNERSHIP,
   PHOTOS,
   PHOTO_CREDIT,
   REVIEWED,
   SETTINGS,
-  SITE_PLAN_DATE,
   SOURCES,
   URLS,
   WAYS,
@@ -297,7 +294,7 @@ export default function PantherNationalLanding() {
           <h2 id="pn-map" className={h2}>Where Panther National sits inside Avenir</h2>
           <p className={lead}>
             Lots, streets and ownership come from county records. The three settings and facility positions follow the
-            developer’s plan dated {SITE_PLAN_DATE}, matched to county lot numbers. Dashed circles mark places not yet
+            developer’s site plan, matched to county lot numbers. Dashed circles mark places not yet
             open.
           </p>
 
@@ -330,7 +327,7 @@ export default function PantherNationalLanding() {
             </ol>
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
               Drawn from Palm Beach County parcel, road and water data, lake outlines traced from the county’s 2026
-              aerial, and the developer’s plan of {SITE_PLAN_DATE}. Approximate, not a survey.{' '}
+              aerial, and the developer’s site plan. Approximate, not a survey.{' '}
               <a href={MAP.src} {...ext} className={textLink}>Open the map full size ↗</a>
             </figcaption>
           </figure>
@@ -425,7 +422,7 @@ export default function PantherNationalLanding() {
 
           <div id="developer-prices" className="mt-10 scroll-mt-24 rounded-3xl border-2 border-dashed border-report-gold-dark bg-amber-50/50 p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-report-gold-text">
-              Developer starting prices · FAQ dated {DEVELOPER_FAQ_DATE}
+              Developer starting prices
             </p>
             <h3 className="mt-2 font-serif text-2xl font-semibold text-slate-900">What the developer says prices start at</h3>
             <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-700">
@@ -463,7 +460,7 @@ export default function PantherNationalLanding() {
                 </table>
               </ScrollTable>
               <p className="mt-3 text-xs leading-6 text-slate-600">
-                From the FAQ of {DEVELOPER_FAQ_DATE}. The developer’s {SITE_PLAN_DATE} release gives the five plans as
+                Starting prices come from the developer’s FAQ and change, so ask us for current figures. The developer’s release gives the five plans as
                 about 4,480 to 7,267 square feet of interior space. Rely on the plan set attached to your contract.
               </p>
             </details>
@@ -491,15 +488,14 @@ export default function PantherNationalLanding() {
           <p className={eyebrow}>Open and planned</p>
           <h2 id="pn-amenities" className={h2}>What is open at Panther National, and what is still coming</h2>
           <p className={lead}>
-            Status as the developer and the city described it, checked {REVIEWED.facts}. Planned dates are targets that
-            can move. Membership terms decide what you may use.
+            Planned amenities are not built yet, and their timing can move. Membership terms decide what you may use.
           </p>
           <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
             <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
               {AMENITIES.map((a) => (
                 <li key={a.name} className="px-5 py-4">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${STATUS[a.status].cls}`}>{STATUS[a.status].label}</span>
+                    {a.status !== 'Confirm' && <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${STATUS[a.status].cls}`}>{STATUS[a.status].label}</span>}
                     <p className="font-semibold text-slate-900">{a.name}</p>
                   </div>
                   <p className="mt-1.5 text-sm leading-6 text-slate-600">{a.detail}</p>
@@ -699,9 +695,9 @@ export default function PantherNationalLanding() {
       <section className={section} aria-labelledby="pn-authors">
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
-          <h2 id="pn-authors" className={h2}>Researched and reviewed by DO Homes Group</h2>
+          <h2 id="pn-authors" className={h2}>Local guidance from DO Homes Group</h2>
           <div className="mt-5">
-            <ReviewedBy community={NAME} reviewed={REVIEWED.facts} quotes={getAgentQuotes(PANTHER_SLUG)} />
+            <ReviewedBy community={NAME} quotes={getAgentQuotes(PANTHER_SLUG)} />
           </div>
         </div>
       </section>
@@ -709,21 +705,28 @@ export default function PantherNationalLanding() {
       {/* Sources */}
       <section id="sources" className={`scroll-mt-24 border-t border-slate-200 ${section}`} aria-labelledby="pn-sources">
         <div className={wrap}>
-          <p className={eyebrow}>Research and sources</p>
-          <h2 id="pn-sources" className={h2}>Where this page’s facts come from</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Developer, city, county and district material, checked {REVIEWED.facts}. Listings and sales come live from
-            the MLS.
-          </p>
-          <details className="group mt-5">
-            <summary className={summaryCls}>Dated sources and what we could not confirm</summary>
-            <div className="mt-6">
-              <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={REVIEWED.facts} />
+          <h2 id="pn-sources" className="font-serif text-2xl font-semibold text-slate-900">Sources and references</h2>
+          <details className="group mt-4">
+            <summary className={summaryCls}>Developer, city, county and district sources for this guide</summary>
+            <div className="mt-5 space-y-6">
+              {SOURCES.map((g) => (
+                <div key={g.group}>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-700">{g.group}</h3>
+                  <ul className="mt-3 space-y-2.5 text-sm leading-6">
+                    {g.items.map((src) => (
+                      <li key={src.url}>
+                        <a href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</a>
+                        {publicSourceNote(src.used) && <span className="text-slate-600">. {publicSourceNote(src.used)}.</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </details>
           <p className="mt-10 text-xs leading-6 text-slate-500">
             This page is for information only and is not legal, tax, insurance or financial advice. Prices,
-            availability, plans, amenities, club rules, fees and assessments change. Verify anything that matters to your
+            availability, plans, amenities, club rules, fees and assessments change. Confirm anything that matters to your
             decision with the developer, the club, the associations and your own advisers before you sign. DO Homes Group
             is not affiliated with Panther National, its developer or its club. DO Homes Group at Premier Brokers
             International is committed to Equal Housing Opportunity.

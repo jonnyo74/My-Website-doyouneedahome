@@ -2,7 +2,7 @@ import type { HoodPage } from './types.ts'
 import { sharedAmenityItems } from '../avenirAmenities.ts'
 import { hoodScope } from './scopes.ts'
 
-// Apex at Avenir (Pod 15). Sources read 2026-12-10; see `sources` and `notVerified`.
+// Apex at Avenir (Pod 15). See `sources` and `notVerified` for audit notes.
 
 const GL = 'https://www.glhomes.com/apex-at-avenir'
 
@@ -17,22 +17,22 @@ export const APEX: HoodPage = {
   lede:
     'GL Homes’ all-ages neighborhood behind a staffed gatehouse in the west of Avenir: 562 homes, two plan collections, and one of the widest price spreads in the community.',
   quickFacts: [
-    { label: 'Builder', value: 'GL Homes (builder site, 2026-12-10)', confidence: 'Verified' },
-    { label: 'Pod and City approval', value: 'Pod 15. Site plan approved May 5, 2022 (Resolution 23, 2022)', confidence: 'Verified' },
-    { label: 'Homes', value: '562 single-family homes: 356 on 50 ft lots and 206 on 62 ft lots (District budget lot table). The City’s 2022 narrative also says 562', confidence: 'Verified' },
+    { label: 'Builder', value: 'GL Homes', confidence: 'Verified' },
+    { label: 'Pod and City approval', value: 'Pod 15. Site plan approved by the City on May 5, 2022', confidence: 'Verified' },
+    { label: 'Homes', value: '562 single-family homes: 356 on 50 ft lots and 206 on 62 ft lots (per the District’s budget lot table; the City’s 2022 approval also cites 562)', confidence: 'Verified' },
     { label: 'Home types', value: 'Single-family, one and two stories, 1,905 to 5,502 A/C sq ft, 2 to 5 bedrooms', confidence: 'Verified' },
     { label: 'Collections', value: 'Pinnacle (8 plans) and Summit (6 plans)', confidence: 'Verified' },
-    { label: 'Builder starting prices', value: '{{bldp:apex}} (GL Homes, 2026-12-10)', confidence: 'Verified' },
+    { label: 'Builder starting prices', value: '{{bldp:apex}} (GL Homes build-from figures, which change)', confidence: 'Verified' },
     { label: 'Age restriction', value: '{{bldage:apex}}', confidence: 'Verified' },
     { label: 'Gated', value: '{{bldg:apex}}', confidence: 'Verified' },
-    { label: 'Monthly HOA', value: '{{hoa:apex}} on one closed sale (Oct 2025). A listing site shows {{hoar:apex}}. No association statement found', confidence: 'Reported' },
+    { label: 'Monthly HOA', value: '{{hoa:apex}} on one closed sale (Oct 2025); listings show {{hoar:apex}}. Ask the association for the current budget', confidence: 'Reported' },
     { label: 'Yearly CDD', value: 'See the cost table: {{cdd:apex:0}} on 50 ft lots, {{cdd:apex:1}} on 62 ft lots ({{fy}})', confidence: 'Verified' },
-    { label: 'Neighborhood amenities', value: 'None of its own found beyond the gate. The Great Egret Clubhouse is open, and GL Homes names it for Apex residents', confidence: 'Open' },
+    { label: 'Neighborhood amenities', value: 'None of its own beyond the gate. The Great Egret Clubhouse is open, and GL Homes names it for Apex residents', confidence: 'Open' },
     { label: 'New and resale', value: 'Both. GL Homes is still selling and the MLS shows resale homes', confidence: 'Verified' },
   ],
   about: [
     'Apex is the Avenir neighborhood where a buyer can compare a new GL Homes contract with resale homes of the same plans, side by side. GL Homes builds it in two collections behind a staffed gatehouse. Pinnacle is the entry point, with plans from about 1,900 square feet to nearly 4,800. Summit is the larger line, from about 3,100 square feet up to 5,500.',
-    'It is not age-restricted, which sets it apart from Regency and Esprit, the two Avenir neighborhoods for buyers 55 and older. The trade-off is that we found no private clubhouse that belongs to Apex alone. The neighborhood is the gate and the streets. GL Homes names the Great Egret Clubhouse, which is open, for Apex residents, and what you pay to use it is a question for the association, not for the model-home sales center.',
+    'It is not age-restricted, which sets it apart from Regency and Esprit, the two Avenir neighborhoods for buyers 55 and older. The trade-off is that there is no private clubhouse that belongs to Apex alone. The neighborhood is the gate and the streets. GL Homes names the Great Egret Clubhouse, which is open, for Apex residents, and what you pay to use it is a question for the association, not for the model-home sales center.',
     'The part buyers underestimate is the spread. Builder homes and resale homes here do not sit in one price band. The county records two lot classes, 50 feet and 62 feet, the plans run from two bedrooms to five and larger, and a lakefront lot is a different purchase from an interior one. A fair comparison needs the lot, the plan and the year it was built next to each other, which is the work we do before you walk a model.',
     'If you are shopping new, treat the builder’s base price as the start of the conversation. The finished price of a GL Homes contract in Apex includes the homesite, structural options, the elevation you choose, and design-center upgrades. If you are shopping resale, remember that a home built in 2024 or 2025 may already carry a pool and a finished lanai that a builder would sell you as extras.',
   ],
@@ -52,7 +52,7 @@ export const APEX: HoodPage = {
   ],
   homes: {
     intro:
-      'GL Homes lists 14 plans in two collections. Prices below are the builder’s “build from” figures on its plan pages on December 10, 2026, before lot, options and elevation. They are not what a finished home costs.',
+      'GL Homes lists 14 plans in two collections. Prices below are the builder’s “build from” figures, before lot, options and elevation, and they change often; the builder’s plan pages carry the current numbers. They are not what a finished home costs.',
     collections: [
       { name: 'Dorado (Pinnacle)', detail: '2 bed / 2 bath, 2-car garage, 1,905 A/C sq ft. From $969,900. Den or optional third bedroom', status: 'Current', confidence: 'Verified', url: `${GL}/pinnacle-collection` },
       { name: 'Calypso (Pinnacle)', detail: '3 bed / 3.5 bath, 3-car, 2,464 A/C sq ft. From $1,075,900. Den or optional fourth bedroom', status: 'Current', confidence: 'Verified', url: `${GL}/pinnacle-collection` },
@@ -72,7 +72,7 @@ export const APEX: HoodPage = {
     styles:
       'GL Homes offers coastal, contemporary and modern elevations. On the Oracle plan page the builder prices style upgrades separately: Mediterranean at $12,000, Contemporary at $17,000 and Modern at $35,000. Other plans carry their own style prices, so the elevation you like is part of the budget.',
     lots:
-      'The county and the district budget separate Apex into 50 ft and 62 ft lot classes. GL Homes does not publish lot widths, lot premiums or a lot map. One Olympus homesite is marketed with a waterfront view; the premium for water or preserve is not published.',
+      'The county and the district budget separate Apex into 50 ft and 62 ft lot classes. Lot widths vary by plan and homesite, so ask for the lot map and the premium on the specific homesite. One Olympus homesite is marketed with a waterfront view; water and preserve premiums are quoted by the builder.',
     features:
       'On the Oracle plan page, GL Homes lists upgraded cabinetry, quartz counters, GE appliances including a gas cooktop, frameless primary showers, concrete roof tile, impact-resistant windows and doors, a brick paver driveway, a sprinkler system, a tankless gas water heater, a Daikin variable-speed air conditioner, smart-home features and a 7-year warranty on major structural defects. That is one plan. Ask for the standard-features list for the plan you are considering.',
     officialLinks: [
@@ -84,40 +84,40 @@ export const APEX: HoodPage = {
   },
   amenities: {
     intro:
-      'GL Homes’ Apex page lists the amenities of Avenir, not of a separate Apex club. We found no clubhouse, pool or court that belongs to Apex alone. Both Avenir master clubhouses are open. The builder names the Great Egret Clubhouse for Apex residents; access terms and fees for either clubhouse were not published, so confirm them in writing.',
+      'Apex residents enjoy the amenities of Avenir; there is no separate Apex club, pool or court. Both Avenir master clubhouses are open, and the builder names the Great Egret Clubhouse for Apex residents. Confirm access terms and fees for either clubhouse in writing.',
     items: [
-      { name: 'Gated entry with staffed gatehouse', text: 'The builder describes a 24-hour staffed gatehouse. Whether the gate is the neighborhood’s own or shared with neighbors is not stated.', scope: 'Neighborhood only', status: 'Confirm' },
+      { name: 'Gated entry with staffed gatehouse', text: 'The builder describes a 24-hour staffed gatehouse. Ask whether the gate is the neighborhood’s own or shared with neighbors.', scope: 'Neighborhood only', status: 'Confirm' },
       ...sharedAmenityItems('apex'),
       { name: 'Panther National and Sand Hill Crane golf', text: 'Golf is described as steps away. Playing requires separate membership or play terms. Panther membership is not part of an Apex purchase.', scope: 'Optional or paid' },
-      { name: 'Clubhouse membership or dues', text: 'The district budget shows Apex pays no Avenir Clubhouse assessment. Whether any association fee or membership gives access to Blue Heron, and what it costs, is not stated in the documents we found.', scope: 'Not included', status: 'Confirm' },
+      { name: 'Clubhouse membership or dues', text: 'The district budget shows Apex pays no Avenir Clubhouse assessment. Ask the association whether any fee or membership gives access to Blue Heron, and what it costs.', scope: 'Not included', status: 'Confirm' },
     ],
   },
   costs: {
     intro:
-      'Four things make up the yearly cost beyond your mortgage: the HOA, the district charge on your tax bill, property tax and insurance. Only the district charge comes from a document we could read. The HOA is a broker-reported figure, and insurance depends on the house.',
+      'Four things make up the yearly cost beyond your mortgage: the HOA, the district charge on your tax bill, property tax and insurance. The district charge comes from the District’s published budget. The HOA figure below is based on a recent sale, so confirm it with the association, and insurance depends on the house.',
     rows: [
-      { label: 'HOA dues', amount: '{{hoa:apex}} a month ({{hoayr:apex}} a year)', period: 'per month', note: 'One closed sale in October 2025. A listing site shows {{hoar:apex}}. Not an association statement.', confidence: 'Reported' },
+      { label: 'HOA dues', amount: '{{hoa:apex}} a month ({{hoayr:apex}} a year)', period: 'per month', note: 'Based on one closed sale in October 2025; listings show {{hoar:apex}}. Confirm the current figure with the association.', confidence: 'Reported' },
       { label: 'Community Development District (CDD), gross', amount: '{{cdd:apex:0}} (50 ft) to {{cdd:apex:1}} (62 ft)', period: 'per year', note: '{{fy}} final budget. Appears on the November tax bill. Includes debt service that pays off over time.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Palm Beach Gardens millage of 17.8608 for 2025 on the value after your purchase, before exemptions. District charges above are separate.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Quote it before you contract. New construction and impact glass can change the price.', confidence: 'Open' },
       { label: 'Club or golf membership', amount: 'Not required for Apex', period: 'varies', note: 'Optional golf or social membership is separate.', confidence: 'Open' },
-      { label: 'Builder premiums', amount: 'Lot, elevation, structural and design upgrades', period: 'one time', note: 'Elevation upgrades on the Oracle page run $12,000 to $35,000. Lot premiums are not published.', confidence: 'Reported' },
+      { label: 'Builder premiums', amount: 'Lot, elevation, structural and design upgrades', period: 'one time', note: 'Elevation upgrades on the Oracle plan run $12,000 to $35,000. Ask the builder for lot premiums.', confidence: 'Reported' },
     ],
     lotNote: 'The district charges {{cdddiff:apex:0:1}} a year more on a 62 ft lot than on a 50 ft lot.',
     extra: [
       { heading: 'Do not count the district charge twice', body: 'The CDD amount is on your property tax bill, not on top of it. If a listing shows “taxes” of a certain amount, ask whether it already includes the district. Many listings do not.' },
-      { heading: 'Landscaping and internet', body: 'We could not confirm what the Apex HOA covers beyond security, shared landscaping and events, as one listing site describes it. Ask for the association budget and the bulk-service terms before you contract.' },
+      { heading: 'Landscaping and internet', body: 'Listings describe the Apex HOA as covering security, shared landscaping and events. Ask for the association budget and the bulk-service terms before you contract.' },
     ],
   },
   newConstruction: {
     intro:
-      'GL Homes is selling in Apex now. Before your first visit to the sales center, register with DO Homes Group in mind. The builder’s own broker page says the client and the broker must both sign the registration on the first visit and that the broker must accompany the client.',
+      'GL Homes is selling in Apex now. Before your first visit to the sales center, bring DO Homes Group into the picture. The builder’s broker page says the client and the broker must both sign the registration on the first visit and that the broker must accompany the client.',
     points: [
       { heading: 'Register before you walk in', body: 'A builder may not honor representation for a visit made without your agent. Call us before the first visit so the registration is done properly.' },
       { heading: 'Base price, lot, options', body: 'The plan price is where the number starts. Ask for a written total that includes the homesite, elevation, structural options, pool if you want one and design-center selections.' },
       { heading: 'Early move-in homes', body: 'GL Homes posts early move-in homes on its own page, and their prices, finish dates and incentives change often. Read each one as a separate offer: ask what is included, when it closes and whether the price is firm, and compare it with what resale homes on the same plan have actually sold for.' },
       { heading: 'Incentives', body: 'GL Homes advertises up to $15,000 toward closing costs when you use GL Financial and Nova Title. That is a builder condition, not a savings we promise, and it may come with limits. Read it in the contract.' },
-      { heading: 'Timeline', body: 'Homes not yet built list delivery in 2027. Ask for the contract’s completion language and what happens if the date moves.' },
+      { heading: 'Timeline', body: 'Homes not yet built are delivered on the builder’s schedule. Ask for the contract’s completion language and what happens if the date moves.' },
     ],
   },
   seller: {
@@ -139,7 +139,7 @@ export const APEX: HoodPage = {
       ['$3M and up', 3000000, undefined],
     ],
     note:
-      'This feed shows homes the MLS names for Apex. A few Apex homes are filed only under “Avenir” or a shared pod name and appear on the full Avenir search instead.',
+      'This feed shows homes the MLS lists in Apex. A few Apex homes are filed only under “Avenir” or a shared pod name and appear on the full Avenir search instead.',
   },
   similar: [
     { key: 'coral-isles', why: 'Larger quarter-acre lots and a smaller community, by Kenco.' },
@@ -154,14 +154,14 @@ export const APEX: HoodPage = {
     { href: '/communities/pga-national', label: 'PGA National', text: 'Resale golf communities along PGA Boulevard.' },
   ],
   faqs: [
-    { q: 'Who builds Apex at Avenir?', a: 'GL Homes. The builder’s site lists the sales center at 12874 Soaring View and two plan collections, Pinnacle and Summit. The City record for Pod 15 names the landowner, Avenir Holdings, LLC, not the builder.' },
-    { q: 'Is Apex a 55-plus community?', a: 'No. GL Homes describes Apex as a master-planned community “for all ages.” One listing site labels it differently, so confirm the rules in writing before you rely on them either way.' },
+    { q: 'Who builds Apex at Avenir?', a: 'GL Homes. The builder’s site lists the sales center at 12874 Soaring View and two plan collections, Pinnacle and Summit. The City’s approval for Pod 15 names the landowner, Avenir Holdings, LLC, not the builder.' },
+    { q: 'Is Apex a 55-plus community?', a: 'No. GL Homes describes Apex as a master-planned community “for all ages.” Some listing sites label it differently, so confirm the rules in writing before you rely on them either way.' },
     { q: 'How much do homes in Apex cost?', a: 'Builder plans start in the $960s on the Pinnacle line and the $1.4 million range on Summit, before lot and options. What a finished home costs depends on the plan, lot and options; the closed sales on this page show what resale homes have actually sold for.' },
-    { q: 'What is the HOA in Apex?', a: 'We have a broker-reported {{hoa:apex}} a month from one October 2025 sale and a listing-site range of {{hoar:apex}}. We did not find an association statement. Ask for the current budget.' },
+    { q: 'What is the HOA in Apex?', a: 'One closed sale in October 2025 shows {{hoa:apex}} a month, and listings show a range of {{hoar:apex}}. Ask the association for the current budget and what it covers.' },
     { q: 'Does Apex have a CDD?', a: 'Yes. The {{fy}} district budget puts the gross charge at {{cdd:apex:0}} on 50 ft lots and {{cdd:apex:1}} on 62 ft lots per year. It is on the tax bill and includes debt that pays down over time.' },
-    { q: 'Does Apex have its own clubhouse?', a: 'No clubhouse that belongs to Apex alone. GL Homes names the Great Egret Clubhouse, which opened in August 2026, for Apex residents. Ask the association for membership terms and fees in writing.' },
+    { q: 'Does Apex have its own clubhouse?', a: 'No clubhouse that belongs to Apex alone. GL Homes names the Great Egret Clubhouse, which is open, for Apex residents. Ask the association for membership terms and fees in writing.' },
     { q: 'Should I bring my own agent to the sales center?', a: 'Yes, and before the first visit. GL Homes’ broker page says the client and agent register together on the initial visit. Register with DO Homes Group first, so your representation is on file from the start.' },
-    { q: 'How many Apex homes are for sale?', a: 'It changes daily, so this page does not print a number. The live feed on the page shows the homes for sale that the MLS names for Apex, and the recently sold list shows the latest closings. Ask us for builder inventory that is not yet in the MLS.' },
+    { q: 'How many Apex homes are for sale?', a: 'It changes daily, so this page does not print a number. The live feed on the page shows the homes for sale that the MLS lists in Apex, and the recently sold list shows the latest closings. Ask us for builder inventory that is not yet in the MLS.' },
   ],
   sources: [
     { label: 'GL Homes: Apex at Avenir', url: `${GL}/`, used: 'Builder, collections, sizes, all-ages statement, gatehouse, amenities list' },

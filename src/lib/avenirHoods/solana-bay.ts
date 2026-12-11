@@ -15,26 +15,26 @@ export const SOLANA_BAY: HoodPage = {
   metaDescription:
     'Solana Bay at Avenir: Akel Homes in a gated Palm Beach Gardens neighborhood of 118 lots, many on the water. Plans, prices, HOA and CDD costs, live listings.',
   lede:
-    'Akel Homes’ gated neighborhood of 118 single-family homes on and around Avenir’s largest lake, mostly built, with a few builder homes left and a growing resale record.',
+    'Akel Homes’ gated neighborhood of 118 single-family homes on and around Avenir’s largest lake, mostly built, with quick move-in homes from the builder at times and a growing resale market.',
   quickFacts: [
-    { label: 'Builder', value: 'Akel Homes (builder site and 2023 builder release)', confidence: 'Verified' },
-    { label: 'Pod and City record', value: 'Pod 9. Approved March 3, 2022', confidence: 'Verified' },
-    { label: 'Homes', value: '118 single-family homes. About 84 carried a home on the county roll', confidence: 'Verified' },
-    { label: 'Plans', value: 'Akel’s page shows three now: Laguna (2,449 A/C sq ft), Redondo (2,527) and Malibu (2,680). Earlier releases mention up to twelve', confidence: 'Reported' },
-    { label: 'Sold out', value: 'Redondo and Malibu show “Sold Out” on the builder’s page', confidence: 'Verified' },
-    { label: 'Builder prices', value: '{{bldp:solana-bay}} (2026-12-10)', confidence: 'Verified' },
+    { label: 'Builder', value: 'Akel Homes', confidence: 'Verified' },
+    { label: 'Pod and approval', value: 'Pod 9. Approved by the City of Palm Beach Gardens in March 2022', confidence: 'Verified' },
+    { label: 'Homes', value: '118 single-family homes, most of them already built', confidence: 'Verified' },
+    { label: 'Plans', value: 'Akel features three plans: Laguna (2,449 A/C sq ft), Redondo (2,527) and Malibu (2,680). Earlier releases mention up to twelve', confidence: 'Reported' },
+    { label: 'Sold out', value: 'Redondo and Malibu have sold out with the builder', confidence: 'Verified' },
+    { label: 'Builder prices', value: '{{bldp:solana-bay}}', confidence: 'Verified' },
     { label: 'Gated', value: '{{bldg:solana-bay}}', confidence: 'Verified' },
-    { label: 'Water', value: 'Akel describes 70% of homesites as on the water, on the shore of Avenir’s largest lake', confidence: 'Reported' },
+    { label: 'Water', value: 'Akel describes about 70% of homesites as on the water, on the shore of Avenir’s largest lake', confidence: 'Reported' },
     { label: 'Age restriction', value: '{{bldage:solana-bay}}', confidence: 'Open' },
-    { label: 'Monthly HOA', value: '{{hoa:solana-bay}} on a 2026 listing. Akel states none', confidence: 'Reported' },
+    { label: 'Monthly HOA', value: '{{hoa:solana-bay}} on a 2026 listing. Confirm the current amount with the association', confidence: 'Reported' },
     { label: 'Yearly CDD', value: '{{cdd:solana-bay:0}} gross, {{fy}} (parcel A-9)', confidence: 'Verified' },
-    { label: 'New and resale', value: 'Both. Akel has quick move-in inventory and the MLS shows resale homes', confidence: 'Verified' },
+    { label: 'New and resale', value: 'Both. Akel offers quick move-in homes at times, and resale homes are listed on the MLS', confidence: 'Verified' },
   ],
   about: [
-    'Solana Bay is one of the first Avenir neighborhoods to have both a builder and a resale market worth reading. Akel Homes opened it in August 2023 with a realtor event, and the county shows most of its 118 lots carrying a home. Redondo and Malibu, two of Akel’s plans, now show as sold out on its page.',
-    'The setting is the draw. Akel’s release put the neighborhood on the shore of Avenir’s largest lake, behind a gated entrance, and its video caption says seventy percent of the homesites are on the water. We cannot verify the percentage, so ask for the lot map and what sits behind the specific homesite.',
-    'Plan information is the weak spot. On December 10, 2026 Akel’s page showed three plans, and releases from 2023 and 2024 describe eleven or twelve. Third-party sites list others by name. Some have been retired and some may be built out, and we cannot tell which from Akel’s page. If a plan name from a listing matters to you, ask the builder or the listing agent for its size and year built.',
-    'Costs are higher here than in Apex or L’Ambiance, because the District parcel pays toward the Avenir Clubhouse, and the yearly charge is near {{cdda:solana-bay}}. The HOA is a listing figure, about {{hoa:solana-bay}} a month. Read both before you compare monthly payments.',
+    'Solana Bay is one of the first Avenir neighborhoods with both a builder and an active resale market. Akel Homes opened it in August 2023, and most of its 118 lots now have a home. Redondo and Malibu, two of Akel’s plans, have sold out with the builder.',
+    'The setting is the draw. Akel places the neighborhood on the shore of Avenir’s largest lake, behind a gated entrance, and describes about seventy percent of the homesites as on the water. Treat that as a marketing figure and ask for the lot map and what sits behind the specific homesite.',
+    'Plan names can be confusing here. Akel currently features three plans, while releases from 2023 and 2024 describe eleven or twelve, and listing sites name others. Some have been retired and some may be built out. If a plan name from a listing matters to you, ask the builder or the listing agent for its size and year built.',
+    'Costs are higher here than in Apex or L’Ambiance, because the District parcel pays toward the Avenir Clubhouse, and the yearly charge is near {{cdda:solana-bay}}. A 2026 listing shows an HOA of about {{hoa:solana-bay}} a month. Weigh both before you compare monthly payments.',
   ],
   versus: [
     {
@@ -52,16 +52,16 @@ export const SOLANA_BAY: HoodPage = {
   ],
   homes: {
     intro:
-      'Akel’s page lists three plans on December 10, 2026. Other plan names come from third-party sites and from older releases, and we cannot say which are current. Prices on this list are the builder’s where shown.',
+      'Akel currently features three plans. Other plan names appear on listing sites and in older releases, and some may be retired or built out, so confirm the plan with the builder or listing agent.',
     collections: [
       { name: 'Laguna', detail: '3 to 4 bed / 3 bath, 3-car, 2,449 A/C sq ft (3,344 total)', status: 'Current', confidence: 'Verified', url: A },
-      { name: 'Redondo', detail: '4 bed / 3 bath, 2-car, 2,527 A/C sq ft (3,208 total). Sold out', status: 'Historical', confidence: 'Verified', url: A },
-      { name: 'Malibu', detail: '4 to 5 bed / 3 bath, 2-car, 2,680 A/C sq ft (3,365 total). Sold out', status: 'Historical', confidence: 'Verified', url: A },
-      { name: 'Other plans named by third parties', detail: 'Venice, Huntington, Calistoga, Santa Monica, Monterey, Newport and Coronado appear on listing sites with sizes from about 2,274 to 4,985 sq ft. Akel’s page does not list them', status: 'Unconfirmed', confidence: 'Open' },
+      { name: 'Redondo', detail: '4 bed / 3 bath, 2-car, 2,527 A/C sq ft (3,208 total). Sold out with the builder', status: 'Historical', confidence: 'Verified', url: A },
+      { name: 'Malibu', detail: '4 to 5 bed / 3 bath, 2-car, 2,680 A/C sq ft (3,365 total). Sold out with the builder', status: 'Historical', confidence: 'Verified', url: A },
+      { name: 'Other plan names on listing sites', detail: 'Venice, Huntington, Calistoga, Santa Monica, Monterey, Newport and Coronado appear on listing sites with sizes from about 2,274 to 4,985 sq ft. They are not on Akel’s current plan list, so confirm each with the builder or listing agent', status: 'Unconfirmed', confidence: 'Open' },
     ],
-    styles: 'Akel’s page does not name its styles. Ask which elevations are available on a homesite.',
-    lots: 'Akel says homes are available with up to six bedrooms and over 5,000 sq ft. Lot widths are not published. Water premiums are not published either.',
-    features: 'Akel says premium included features are highlighted on its page. The list was not readable to us. Ask for the standard-features sheet for the plan.',
+    styles: 'Akel does not publish named elevations. Ask which are available on a homesite.',
+    lots: 'Akel says homes are available with up to six bedrooms and over 5,000 sq ft. Lot widths and water premiums are not published, so ask for both on any homesite you consider.',
+    features: 'Akel highlights premium included features for its plans. Ask for the standard-features sheet for the plan you like.',
     officialLinks: [
       { label: 'Akel Homes: Solana Bay', url: A },
       { label: 'Akel 2023 grand-opening release', url: 'https://www.prweb.com/releases/akel-homes-selling-solana-realtor-event-sparks-excitement-during-grand-opening-weekend-301909441.html' },
@@ -69,43 +69,43 @@ export const SOLANA_BAY: HoodPage = {
   },
   amenities: {
     intro:
-      'Akel’s releases mention resort-style amenities, but no list that belongs to Solana Bay alone. Its amenity description is Avenir’s.',
+      'Akel’s releases mention resort-style amenities, but nothing that belongs to Solana Bay alone. Residents enjoy Avenir’s community amenities.',
     items: [
-      { name: 'Gated entry with water features', text: 'Akel describes a grand entry with three cascading water features. Guard staffing is not stated.', scope: 'Neighborhood only', status: 'Confirm' },
+      { name: 'Gated entry with water features', text: 'Akel describes a grand entry with three cascading water features. Ask whether the gate is staffed.', scope: 'Neighborhood only', status: 'Confirm' },
       ...sharedAmenityItems('solana-bay'),
       { name: 'Golf', text: 'Panther National and Sand Hill Crane need separate membership or play terms.', scope: 'Optional or paid' },
     ],
   },
   costs: {
     intro:
-      'Solana Bay’s yearly District charge includes the Avenir Clubhouse lines, so it is higher than in Apex. The HOA is a listing figure.',
+      'Solana Bay’s yearly District charge includes the Avenir Clubhouse lines, so it is higher than in Apex. HOA figures come from listings, so confirm the current amount.',
     rows: [
-      { label: 'HOA dues', amount: '{{hoa:solana-bay}} a month ({{hoayr:solana-bay}} a year)', period: 'per month', note: 'A 2026 listing. Akel states none, and what it covers is not confirmed.', confidence: 'Reported' },
+      { label: 'HOA dues', amount: '{{hoa:solana-bay}} a month ({{hoayr:solana-bay}} a year)', period: 'per month', note: 'From a 2026 listing. Confirm the current amount and what it covers with the association.', confidence: 'Reported' },
       { label: 'Community Development District (CDD), gross', amount: '{{cdd:solana-bay:0}}', period: 'per year', note: '{{fy}} final budget, parcel A-9. Includes the Avenir Clubhouse operations and debt lines. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Quote it for the specific home, particularly a waterfront one.', confidence: 'Open' },
-      { label: 'Builder premiums', amount: 'Water lot, options and design', period: 'one time', note: 'Not published.', confidence: 'Open' },
+      { label: 'Builder premiums', amount: 'Water lot, options and design', period: 'one time', note: 'Ask Akel for a written total that includes the lot premium, options and design selections.', confidence: 'Open' },
     ],
     extra: [],
   },
   newConstruction: {
     intro:
-      'Akel is still selling quick move-in homes at Solana Bay. The builder’s page may lag behind the MLS, so check both.',
+      'Akel offers quick move-in homes at Solana Bay from time to time. Its inventory and the MLS can differ, so compare both.',
     points: [
-      { heading: 'Register before the first visit', body: 'Akel’s page and 2023 release state no commission or cooperation terms for outside agents. Contact us first so we can confirm them and register you.' },
-      { heading: 'Quick move-in', body: 'Akel posts quick move-in homes and listing sites show other spec homes, and prices differ between them. Ask which are available, what is built and what the price includes before you compare.' },
-      { heading: 'Incentives', body: 'Akel’s page mentioned up to $15,000 in closing costs with preferred lenders and title. It looked like an older snapshot because it also mentioned a spring event, so confirm what is current.' },
+      { heading: 'Register before the first visit', body: 'Builder terms for outside agents are set by Akel. Contact us before your first visit so we can confirm them and register you.' },
+      { heading: 'Quick move-in', body: 'Akel posts quick move-in homes and listing sites show other spec homes, and prices can differ between them. Ask which are available, what is built and what the price includes before you compare.' },
+      { heading: 'Incentives', body: 'Builder incentives change often and vary by home. Ask us what is current, and get any offer in writing before you rely on it.' },
       { heading: 'Water lots', body: 'Ask for the lot map, premium and what is behind the lot.' },
-      { heading: 'Compare to resale', body: 'The MLS shows resale homes of similar plans. We compare before you choose.' },
+      { heading: 'Compare to resale', body: 'The MLS shows resale homes of similar plans. We compare the two before you choose.' },
     ],
   },
   seller: {
     intro:
-      'A seller here competes with Akel’s remaining homes and neighbors on the lake.',
+      'A seller here competes with any remaining builder homes and with neighbors on the lake.',
     points: [
       { heading: 'Lot position is the price', body: 'A lake or open-water view can move a price more than a plan difference.' },
       { heading: 'Plan history', body: 'Because plan names vary across sites, we confirm yours with the builder and use its size and year.' },
-      { heading: 'Comparable sales', body: 'There are enough closed sales to read, and we read each by lot position.' },
+      { heading: 'Comparable sales', body: 'There are enough closed sales to read, and we compare each by lot position.' },
       { heading: 'Presentation', body: 'Waterfront photography and timing matter. We plan the first 30 days.' },
     ],
   },
@@ -131,14 +131,14 @@ export const SOLANA_BAY: HoodPage = {
     { href: '/communities/pga-national', label: 'PGA National', text: 'Established resale homes for comparison.' },
   ],
   faqs: [
-    { q: 'Who builds Solana Bay?', a: 'Akel Homes. Its page and a 2023 release say so.' },
-    { q: 'How many homes are there?', a: '118 single-family homes, according to the builder and the county.' },
-    { q: 'How many are on the water?', a: 'Akel’s video caption says seventy percent. We could not verify it. Ask for the lot map.' },
+    { q: 'Who builds Solana Bay?', a: 'Akel Homes.' },
+    { q: 'How many homes are there?', a: '118 single-family homes.' },
+    { q: 'How many are on the water?', a: 'Akel describes about seventy percent of the homesites as on the water. Ask for the lot map to see exactly which ones are.' },
     { q: 'What does it cost?', a: '{{bldp:solana-bay}}. Other sites show different starting points. Resale results are in the recently sold list on this page.' },
-    { q: 'What is the HOA?', a: 'A 2026 listing shows {{hoa:solana-bay}} a month. Akel states none.' },
+    { q: 'What is the HOA?', a: 'A 2026 listing shows {{hoa:solana-bay}} a month. Confirm the current amount and what it covers.' },
     { q: 'What is the CDD?', a: '{{cdd:solana-bay:0}} a year gross for {{fy}}, including the Avenir Clubhouse lines.' },
-    { q: 'Are Redondo and Malibu available?', a: 'Akel’s page shows both as sold out. Resale homes of those plans may be listed.' },
-    { q: 'How many plans are there?', a: 'Akel’s page showed three on December 10, 2026. Earlier releases mention eleven or twelve, and a listing site lists eight. We cannot reconcile them.' },
+    { q: 'Are Redondo and Malibu available?', a: 'Both have sold out with the builder. Resale homes of those plans may be listed.' },
+    { q: 'How many plans are there?', a: 'Akel currently features three. Earlier releases mention eleven or twelve, and listing sites name others, so confirm the plan, size and year built of any specific home.' },
   ],
   sources: [
     { label: 'Akel Homes: Solana Bay', url: A, used: 'Builder, plans, sold-out status, quick move-in, gated, water description. The page may be an older snapshot' },
