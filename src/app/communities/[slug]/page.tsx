@@ -54,6 +54,8 @@ import AvenirLanding from '@/components/AvenirLanding'
 import { SLUG as AVENIR_SLUG } from '@/lib/avenir'
 import { SLUG as ALTON_SLUG, META as ALTON_META, DATE_MODIFIED as ALTON_MODIFIED, PHOTO_OG as ALTON_OG } from '@/lib/alton'
 import AltonLanding from '@/components/AltonLanding'
+import { SLUG as SONOMA_SLUG, META as SONOMA_META, DATE_MODIFIED as SONOMA_MODIFIED, PHOTO_OG as SONOMA_OG } from '@/lib/sonomaIsles'
+import SonomaIslesLanding from '@/components/SonomaIslesLanding'
 import { getHood } from '@/lib/avenirHoods'
 import AvenirHoodLanding from '@/components/AvenirHoodLanding'
 import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
@@ -283,6 +285,17 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title: ALTON_META.title, description: ALTON_META.description, images: [img] },
     }
   }
+  if (slug === SONOMA_SLUG) {
+    const url = `/communities/${slug}`
+    return {
+      title: SONOMA_META.title,
+      description: SONOMA_META.description,
+      alternates: { canonical: url },
+      other: { 'last-modified': SONOMA_MODIFIED },
+      openGraph: { title: SONOMA_META.title, description: SONOMA_META.description, url: `${SITE_URL}${url}`, images: [{ url: SONOMA_OG, width: 1200, height: 630, alt: 'Aerial view of Sonoma Isles in Jupiter, Florida. DO Homes Group' }] },
+      twitter: { card: 'summary_large_image' as const, title: SONOMA_META.title, description: SONOMA_META.description, images: [SONOMA_OG] },
+    }
+  }
   if (slug === AVENIR_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -389,6 +402,7 @@ export default async function CommunityPage({ params }: Props) {
   if (hood) return <AvenirHoodLanding page={hood} />
   if (slug === AVENIR_SLUG) return <AvenirLanding />
   if (slug === ALTON_SLUG) return <AltonLanding />
+  if (slug === SONOMA_SLUG) return <SonomaIslesLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === ARTISTRY_SLUG) return <ArtistryLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />

@@ -135,8 +135,8 @@ export const agentQuotes: Record<string, AgentQuotes> = {
   },
 
   'sonoma-isles': {
-    christineQuote: "Sonoma Isles is ideal for buyers relocating to Jupiter who want new or newer construction on a lakefront lot with resort amenities. This community moves fast — I keep my clients ahead of listings because inventory doesn't sit here.",
-    johnQuote: "Sonoma Isles works great for buyers who want gated lakefront living with top-tier amenities and A-rated Jupiter school zones. It's one of the most in-demand communities in Jupiter for good reason.",
+    christineQuote: "Sonoma Isles is ideal for buyers relocating to Jupiter who want newer construction on a lakefront lot with resort amenities.",
+    johnQuote: "Sonoma Isles works great for buyers who want gated lakefront living with top-tier amenities.",
   },
 
   'jupiter-country-club': {
