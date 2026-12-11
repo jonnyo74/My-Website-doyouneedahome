@@ -16,3 +16,18 @@ All frames are John Oliver's own photographs of a furnished model home in Alton 
 Not used: duplicate and darker versions of these frames, and a themed children's bedroom (licensed franchise decor).
 
 Still needed for a community hero: Alton Road streetscape or entrance, the Club, Town Center, parks, aerial. Slots are listed in `docs/alton-photo-slots.md`.
+
+## Added from the OneDrive Alton set (alton-001 to alton-084, same shoot as IMG_4216 to IMG_4300)
+
+Same provenance as above: John Oliver's iPhone photos, supplied via his OneDrive "Alton" folder, 2026-12-11. Resized to 1600 × 1200 WebP, no EXIF.
+
+| File | Original | Shows | Used on |
+|---|---|---|---|
+| alton-pool-deck-hero.webp | alton-082.jpg | Resort-style pool deck, loungers, cabanas, palms, blue sky | Hero, `/communities/alton` |
+| alton-og.jpg | alton-082.jpg | 1200 × 630 crop of the same frame | Open Graph / Twitter image |
+| alton-pool-deck-cabanas.webp | alton-083.jpg | Pool deck, umbrellas, cabanas, paver walk; a few swimmers far in the background, no faces identifiable | "The Club at Alton" section |
+| alton-model-backyard-pool-sun-shelf.webp | alton-055.jpg | Model-home lanai and backyard pool with sun shelf | Gallery, "Pools and outdoor living" |
+| alton-model-backyard-pool-spa.webp | alton-070.jpg | Model-home backyard pool and spa | same |
+| alton-model-patio-fireplace.webp | alton-029.jpg | Model-home patio with outdoor fireplace | same |
+
+The pool-deck frames are labelled The Club at Alton on the strength of the folder and the frame (resort deck, cabanas, community scale). Confirm before relying on that label.

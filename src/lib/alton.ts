@@ -38,6 +38,11 @@ export interface AltonPhoto {
 }
 export const PHOTO_CREDIT = 'Photo: John Oliver'
 export const PHOTOS: AltonPhoto[] = [
+  { src: '/images/alton/alton-pool-deck-hero.webp', alt: 'Resort-style pool deck with rows of lounge chairs, cabanas and palm trees under a blue sky in Alton, Palm Beach Gardens', caption: 'Resort-style pool deck at The Club at Alton.', width: 1600, height: 1200, slot: 'hero' },
+  { src: '/images/alton/alton-pool-deck-cabanas.webp', alt: 'Pool deck with lounge chairs, red umbrellas, white cabanas and palms beside a paver walkway at The Club at Alton', caption: 'Pool deck and cabanas, The Club at Alton.', width: 1600, height: 1200, slot: 'pool' },
+  { src: '/images/alton/alton-model-backyard-pool-sun-shelf.webp', alt: 'Covered lanai and backyard pool with sun shelf, lounge chairs and umbrella backing onto pines in a furnished Alton model home', caption: 'Backyard pool with sun shelf in a furnished model.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
+  { src: '/images/alton/alton-model-backyard-pool-spa.webp', alt: 'Backyard pool and spa with paver deck and wicker lounge chairs behind a hedge and fence in a furnished Alton model home', caption: 'Backyard pool and spa in a furnished model.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
+  { src: '/images/alton/alton-model-patio-fireplace.webp', alt: 'Paver patio with outdoor fireplace and lounge seating beside a preserve of slash pines in a furnished Alton model home', caption: 'Patio with outdoor fireplace in a furnished model.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
   { src: '/images/alton/alton-model-courtyard-pool-outdoor-kitchen.webp', alt: 'Covered patio with outdoor kitchen and seating beside a rectangular courtyard pool in a furnished Alton model home', caption: 'Covered patio, outdoor kitchen and courtyard pool in a furnished Alton model home.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
   { src: '/images/alton/alton-model-courtyard-pool.webp', alt: 'Rectangular courtyard pool with stone pavers, hedges and a white stucco wall in a furnished Alton model home', caption: 'Courtyard pool with stone pavers in the same model.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
   { src: '/images/alton/alton-model-great-room.webp', alt: 'Open great room with wood feature wall, sectional seating and sliding glass doors to the pool in a furnished Alton model home', caption: 'Great room opening to the pool courtyard.', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
@@ -50,13 +55,13 @@ export const PHOTOS: AltonPhoto[] = [
 /** Furnished model-home gallery. Staging, pool and finishes are the builder's and are not standard on every home. */
 export const MODEL_PHOTOS = PHOTOS.filter((p) => p.slot === 'model')
 export const MODEL_GALLERIES: { id: NonNullable<AltonPhoto['gallery']>; title: string }[] = [
-  { id: 'outdoor', title: 'Courtyard pool and outdoor living' },
+  { id: 'outdoor', title: 'Pools and outdoor living' },
   { id: 'living', title: 'Kitchen, dining and great room' },
   { id: 'upstairs', title: 'Primary bath and loft' },
 ]
 export const MODEL_NOTE = 'A furnished Alton model home. Furniture, pool, outdoor kitchen and finishes shown are the builder\'s staging and upgrades, not standard on every home. Ask for the specifics of any home you are considering.'
 export const photoFor = (slot: AltonPhoto['slot']) => PHOTOS.find((p) => p.slot === slot)
-export const PHOTO_OG = '/images/og-image.jpg'
+export const PHOTO_OG = '/images/alton/alton-og.jpg'
 
 export const QUICK_FACTS: { label: string; value: string }[] = [
   { label: 'Where', value: 'Palm Beach Gardens, between Donald Ross Road and Hood Road, east of I-95' },
