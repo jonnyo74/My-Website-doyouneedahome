@@ -81,5 +81,9 @@ describe('Artistry public copy', () => {
     assert.deepEqual(FLOOR_PLANS.map((p) => p.name), ['Michelangelo', 'Mondrian', 'Trumbull', 'Vasari', 'West'].sort((a, b) => FLOOR_PLANS.findIndex((p) => p.name === a) - FLOOR_PLANS.findIndex((p) => p.name === b)))
   })
   it('does not claim golf membership', () => assert.match(data, /No golf membership/))
-  it('uses no photographs', () => assert.doesNotMatch(landing, /<img|next\/image/))
+  it('only uses the vetted model-home photos', () => {
+    const files = [...landing.matchAll(/file: '([^']+)'/g)].map((m) => m[1])
+    assert.equal(files.length, 8)
+    for (const f of files) assert.match(f, /^artistry-model-[a-z-]+\.jpg$/)
+  })
 })

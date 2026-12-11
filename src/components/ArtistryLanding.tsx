@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import ArtistryListings from '@/components/ArtistryListings'
@@ -61,6 +62,17 @@ import { SITE_URL } from '@/lib/site'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 const PAGE = `${SITE_URL}/communities/${ARTISTRY_SLUG}`
+
+const GALLERY = [
+  { file: 'artistry-model-foyer.jpg', caption: 'Double-height foyer with glass entry doors', alt: 'Two-story foyer in an Artistry model home with a glass chandelier and double entry doors' },
+  { file: 'artistry-model-kitchen.jpg', caption: 'Kitchen with beamed ceiling and island seating', alt: 'Kitchen in an Artistry model home with dark cabinetry, a beamed ceiling and a stone island with four stools' },
+  { file: 'artistry-model-dining-room.jpg', caption: 'Formal dining room with floor-to-ceiling glass', alt: 'Dining room in an Artistry model home set for eight beneath a crystal chandelier' },
+  { file: 'artistry-model-breakfast-nook.jpg', caption: 'Breakfast nook overlooking the pool area', alt: 'Round breakfast table beneath a chandelier in an Artistry model home with garden views' },
+  { file: 'artistry-model-office.jpg', caption: 'Home office with built-in shelving', alt: 'Home office in an Artistry model home with wood-wall built-ins and a tray ceiling' },
+  { file: 'artistry-model-primary-bath-vanity.jpg', caption: 'Primary bath with dual vessel sinks', alt: 'Primary bath vanity in an Artistry model home with two vessel sinks and a mosaic tile wall' },
+  { file: 'artistry-model-guest-bath-vanity.jpg', caption: 'Bath vanity with mosaic tile backsplash', alt: 'Double vanity in an Artistry model home with a hexagon tile wall and quartz counters' },
+  { file: 'artistry-model-covered-lanai.jpg', caption: 'Covered lanai off the living areas', alt: 'Covered lanai in an Artistry model home with wicker chairs and sliding glass doors' },
+]
 
 export default function ArtistryLanding() {
   const homesUrl = artistrySearchUrl()
@@ -272,6 +284,34 @@ export default function ArtistryLanding() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Model home gallery */}
+      <section id="gallery" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="artistry-gallery">
+        <div className={wrap}>
+          <p className={eyebrow}>Inside an Artistry home</p>
+          <h2 id="artistry-gallery" className={h2}>A Look Inside the Kolter Model Home</h2>
+          <p className={lead}>
+            Photographed by John Oliver of DO Homes Group inside a Kolter model home. Furnishings, finishes and upgrades
+            vary from home to home.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {GALLERY.map((g) => (
+              <li key={g.file} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <Image
+                  src={`/images/artistry/${g.file}`}
+                  alt={g.alt}
+                  width={1600}
+                  height={1200}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <p className="px-3 py-2 text-sm text-slate-700">{g.caption}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
