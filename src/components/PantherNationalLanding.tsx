@@ -42,7 +42,6 @@ import {
   COMPARE,
   CONFIRM_LIST,
   COSTS,
-  DEVELOPER_FAQ_DATE,
   DEVELOPER_PRICES,
   ESTATE_PLANS,
   FAQS,
@@ -56,7 +55,6 @@ import {
   PHOTO_CREDIT,
   REVIEWED,
   SETTINGS,
-  SITE_PLAN_DATE,
   SOURCES,
   URLS,
   WAYS,
@@ -295,7 +293,7 @@ export default function PantherNationalLanding() {
           <h2 id="pn-map" className={h2}>Where Panther National sits inside Avenir</h2>
           <p className={lead}>
             Lots, streets and ownership come from county records. The three settings and facility positions follow the
-            developer’s plan dated {SITE_PLAN_DATE}, matched to county lot numbers. Dashed circles mark places not yet
+            developer’s site plan, matched to county lot numbers. Dashed circles mark places not yet
             open.
           </p>
 
@@ -328,7 +326,7 @@ export default function PantherNationalLanding() {
             </ol>
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
               Drawn from Palm Beach County parcel, road and water data, lake outlines traced from the county’s 2026
-              aerial, and the developer’s plan of {SITE_PLAN_DATE}. Approximate, not a survey.{' '}
+              aerial, and the developer’s site plan. Approximate, not a survey.{' '}
               <a href={MAP.src} {...ext} className={textLink}>Open the map full size ↗</a>
             </figcaption>
           </figure>
@@ -423,7 +421,7 @@ export default function PantherNationalLanding() {
 
           <div id="developer-prices" className="mt-10 scroll-mt-24 rounded-3xl border-2 border-dashed border-report-gold-dark bg-amber-50/50 p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-report-gold-text">
-              Developer starting prices · FAQ dated {DEVELOPER_FAQ_DATE}
+              Developer starting prices
             </p>
             <h3 className="mt-2 font-serif text-2xl font-semibold text-slate-900">What the developer says prices start at</h3>
             <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-700">
@@ -461,7 +459,7 @@ export default function PantherNationalLanding() {
                 </table>
               </ScrollTable>
               <p className="mt-3 text-xs leading-6 text-slate-600">
-                From the FAQ of {DEVELOPER_FAQ_DATE}. The developer’s {SITE_PLAN_DATE} release gives the five plans as
+                Starting prices come from the developer’s FAQ and change, so ask us for current figures. The developer’s release gives the five plans as
                 about 4,480 to 7,267 square feet of interior space. Rely on the plan set attached to your contract.
               </p>
             </details>

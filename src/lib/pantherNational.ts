@@ -127,7 +127,7 @@ export const SETTINGS = [
     lots: preserve.lots,
     streets: 'Monte Rosa Court, north side',
     countySizes: `${acres(preserve)}: all about half an acre`,
-    developerSizes: '½ and ⅓ acre (no ⅓-acre lot is among those the plan colors as Preserve)',
+    developerSizes: '½ and ⅓ acre; the Preserve lots on the plan all measure about half an acre',
     outlook: 'Toward the nature preserve to the north',
     distance: miles(preserve),
   },
@@ -147,7 +147,7 @@ export const MAP_SUMMARY: string[] = [
   'The two staffed gatehouses are the South Gatehouse at 10391 Panther National Boulevard and the East Gatehouse at 10991 Panther National Boulevard, near Coconut Boulevard.',
   `Bernina Drive and Bernina Court run along the southwest side of the course. ${golf.lots} lots there are Golf Estates on the outer row, and Lake Estates lots face the water on the course side.`,
   `Monte Rosa Drive and Monte Rosa Court sit at the northeast. Most of their lots are Lake Estates; the ${preserve.lots} Preserve Estates lots line the north edge, next to city-owned preserve land.`,
-  `${UNASSIGNED_LOTS} of the ${mapData.homeLots} platted house lots, mostly in the northwest and inside the southwest loop, are drawn on the developer’s plan with no setting. Treat their availability and timing as unknown.`,
+  `${UNASSIGNED_LOTS} of the ${mapData.homeLots} platted house lots, mostly in the northwest and inside the southwest loop, are not assigned to a setting on the developer’s plan, so ask us about availability and timing for those lots.`,
   'The 18-hole course fills the middle. The practice area is on its west side; the nine-hole short course and putting course are at the east end; Red Door 14 is by the 14th green. The clubhouse site is just north of Panther National Boulevard and the Lifestyle Club and Racquet Center site just south of it.',
 ]
 
@@ -171,7 +171,7 @@ export const WAYS = [
     key: 'estate',
     name: 'A developer Estate Home designed by Max Strang',
     source: 'Developer',
-    tour: 'The Design Gallery and Showroom, 10391 Panther National Boulevard, Monday to Friday, 10 a.m. to 5 p.m. (developer FAQ). Ask which finished or model homes can be walked now.',
+    tour: 'The Design Gallery and Showroom, 10391 Panther National Boulevard, Monday to Friday, 10 a.m. to 5 p.m. Ask which finished or model homes can be walked now.',
     included: 'The developer lists a golf cart garage bay, electric car charger, private pool and a choice of two finish packages. Upgrades such as hot tubs, longer pools and fire features are extra. Built by Ohana Design & Build.',
     timing: 'Request the current schedule, the completion date and what happens if it slips.',
     check: [
@@ -196,10 +196,10 @@ export const WAYS = [
 ]
 
 export const DEVELOPER_PRICES = [
-  { what: 'Estate Home', kind: 'Home', price: '$5,690,000', note: 'Five Max Strang plans. The developer does not say in this material whether a homesite is included.' },
+  { what: 'Estate Home', kind: 'Home', price: '$5,690,000', note: 'Five Max Strang plans. Confirm whether a homesite is included.' },
   { what: 'Golf Estates homesite', kind: 'Land', price: '$2,095,000', note: '⅓ acre' },
   { what: 'Preserve Estates homesite', kind: 'Land', price: '$2,950,000', note: '½ acre' },
-  { what: 'Lake Estates homesite', kind: 'Land', price: '$3,950,000', note: 'The FAQ lists ⅓, ½ and 1 acre without saying which size this price buys' },
+  { what: 'Lake Estates homesite', kind: 'Land', price: '$3,950,000', note: 'Lake Estates lots come in ⅓, ½ and 1 acre; confirm which size this price applies to' },
 ]
 
 export const ESTATE_PLANS = [
@@ -221,12 +221,12 @@ export const AMENITIES: { name: string; status: Status; detail: string }[] = [
   { name: 'Practice facilities', status: 'Open', detail: 'Driving range, short game area and AimPoint putting green.' },
   { name: 'Range House dining', status: 'Open', detail: 'Described by the developer as serving breakfast and an all-day menu, with a full bar.' },
   { name: 'Red Door 14, at the 14th green', status: 'Open', detail: 'Listed hours 10 a.m. to 5 p.m. during course hours.' },
-  { name: 'South and East gatehouses', status: 'Open', detail: 'Staffed 24 hours, with rover patrols (developer).' },
-  { name: 'Pickleball courts', status: 'Confirm', detail: 'The November 2 FAQ says open play is available. The November 23 release lists the Racquet Center as planned. Ask what is playable today.' },
-  { name: 'Racquet Center: tennis, pickleball and padel', status: 'Planned', detail: 'Next phase of development (developer release, November 23). The city lists the lifestyle center project as under construction. No developer opening date.' },
-  { name: 'Clubhouse, about 60,000 sq ft', status: 'Planned', detail: 'Scheduled, not guaranteed, to open in December 2027: restaurant and bar, golf shop, grab-and-go market, fitness center and locker rooms.' },
-  { name: 'Lifestyle Club: pools, hot tub and cabanas', status: 'Planned', detail: 'Called “forthcoming” on November 23. No developer opening date.' },
-  { name: 'Spa and wellness center', status: 'Planned', detail: 'Part of the next phase. No developer opening date.' },
+  { name: 'South and East gatehouses', status: 'Open', detail: 'Staffed 24 hours, with rover patrols.' },
+  { name: 'Pickleball courts', status: 'Confirm', detail: 'The developer describes pickleball open play, while the full Racquet Center is a planned phase. Ask what is playable today.' },
+  { name: 'Racquet Center: tennis, pickleball and padel', status: 'Planned', detail: 'Planned as part of the next phase of development. No opening date has been announced.' },
+  { name: 'Clubhouse, about 60,000 sq ft', status: 'Planned', detail: 'Planned main clubhouse with a restaurant and bar, golf shop, grab-and-go market, fitness center and locker rooms. The developer has given a projected opening but does not guarantee it, so ask us for the current schedule.' },
+  { name: 'Lifestyle Club: pools, hot tub and cabanas', status: 'Planned', detail: 'Planned. The developer describes it as forthcoming and has not announced an opening date.' },
+  { name: 'Spa and wellness center', status: 'Planned', detail: 'Planned as part of the next phase. No opening date has been announced.' },
   { name: 'Kids’ playground and preserve trails', status: 'Confirm', detail: 'The developer lists a playground and more than 10 miles of trails in the surrounding preserve. Ask what is open and how residents reach it.' },
 ]
 
@@ -252,11 +252,11 @@ export const MEMBERSHIP_NOTE =
  * one place the annual CDD update is made; debt service is the district's total less its operations line.
  */
 const PANTHER_CDD = CDD_DATA['panther-national']
-const PANTHER_CDD_LABELS = ['Parcel A-12 (the Pod 12 plat’s district label)', 'Parcel A-13/14, “125 ft” lots', 'Parcel A-13/14, “175 ft” lots']
+const PANTHER_CDD_LABELS = ['Parcel A-12 (Pod 12)', 'Parcel A-13/14, “125 ft” lots', 'Parcel A-13/14, “175 ft” lots']
 export const CDD = {
   year: `Fiscal year ${CDD_YEAR.fyShort.replace('FY ', '')} (October 1, 2026 to September 30, 2027)`,
   rows: PANTHER_CDD.map((l, i) => ({ parcel: PANTHER_CDD_LABELS[i], om: usd2(CDD_OM), debt: usd2(l.total - CDD_OM), total: usd2(l.total) })),
-  note: 'Gross yearly amounts per unit. The district says they include the 4% early-payment discount and the county’s two 1% fees. Which row a lot falls in, and whether any bond debt on it has been paid off, must be read from that parcel’s tax bill.',
+  note: 'Gross yearly amounts per unit, before the 4% early-payment discount and including the county’s two 1% fees. Which row applies to a lot, and any bond debt already paid off, shows on that parcel’s tax bill.',
 }
 
 export const COSTS = [
@@ -286,7 +286,7 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
   { name: 'BallenIsles', href: '/communities/ballen-isles', golf: 'Three 18-hole courses', membership: 'Mandatory; every new resident becomes a member' },
   { name: 'Mirasol', href: '/communities/mirasol', golf: 'Two 18-hole courses', membership: 'Comes with the home and is mandatory' },
   { name: 'Old Palm', href: '/communities/old-palm', golf: 'Raymond Floyd 18, bye hole and a new nine-hole par 3', membership: 'Member-owned; requirement depends on the property' },
-  { name: 'Admirals Cove (Jupiter)', href: '/communities/admirals-cove', golf: '45 holes, plus a marina', membership: 'Required (confirmed by John Oliver, December 4, 2026)' },
+  { name: 'Admirals Cove (Jupiter)', href: '/communities/admirals-cove', golf: '45 holes, plus a marina', membership: 'Required' },
 ]
 
 export const FAQS: { q: string; a: string }[] = [
@@ -300,7 +300,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What does it cost to buy in Panther National?',
-    a: `The developer’s FAQ dated ${DEVELOPER_FAQ_DATE} says Estate Homes start at $5,690,000 and homesites start at $2,095,000, subject to change. Resale asking prices are in the live MLS listings above and recent closings are shown with their sale prices. These are three different numbers.`,
+    a: 'The developer sells Estate Homes and homesites directly, and its starting prices change often, so ask us for the current figures. Resale asking prices are in the live MLS listings above, and recent closings are shown with their sale prices. Developer starting prices, resale asking prices and sold prices are three different things.',
   },
   {
     q: 'Is club membership required in Panther National?',
@@ -316,7 +316,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'When does the clubhouse open?',
-    a: `The developer’s FAQ dated ${DEVELOPER_FAQ_DATE} says it is scheduled to open in December 2027. Treat that as a projection. We found no newer date on ${REVIEWED.facts}.`,
+    a: 'The main clubhouse is planned and is not open yet. The developer has given a projected opening date but does not guarantee it, so ask us for the current schedule before you rely on it. The golf course, practice facilities and Range House are open now.',
   },
   {
     q: 'Can I use my own builder or architect?',
