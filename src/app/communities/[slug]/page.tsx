@@ -87,6 +87,11 @@ import LocalGuideLanding from '@/components/LocalGuideLanding'
 import { getLocalGuide } from '@/lib/localGuides'
 import { HUB_PATH, isHubClub } from '@/lib/countryClubs'
 
+const ARTISTRY_OG = {
+  url: '/images/artistry/artistry-og.jpg',
+  alt: 'Artistry Residence B model home in Palm Beach Gardens with a black garage door and paver driveway',
+}
+
 const SEARCH_URL = 'https://search.doyouneedahome.com'
 
 /** Social-share image for Admirals Cove: John Oliver's photo of the entrance. */
@@ -339,8 +344,8 @@ export async function generateMetadata({ params }: Props) {
       description,
       alternates: { canonical: url },
       other: { ...(community.dateModified && { 'last-modified': community.dateModified }) },
-      openGraph: { title, description, url: `${SITE_URL}${url}` },
-      twitter: { card: 'summary_large_image' as const, title, description },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [{ url: ARTISTRY_OG.url, width: 1200, height: 630, alt: ARTISTRY_OG.alt }] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [ARTISTRY_OG.url] },
     }
   }
   if (slug === PANTHER_SLUG) {
