@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import ArtistryMapLazy from '@/components/artistryMap/ArtistryMapLazy'
+import { MAP_DESCRIPTION } from '@/lib/artistryMap'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import ArtistryListings from '@/components/ArtistryListings'
@@ -410,6 +412,16 @@ export default function ArtistryLanding() {
               Distances are Kolter Homes’ measurements from its Artistry sales center. Your route and drive time will vary.
             </p>
           </div>
+        </div>
+        <div className={`${wrap} mt-10`}>
+          <figure>
+            <ArtistryMapLazy />
+            <figcaption className="mt-3 text-sm leading-7 text-slate-700">
+              <span className="sr-only">{MAP_DESCRIPTION} </span>
+              Artistry sits between Florida’s Turnpike to the west and I-95 to the east, so both are close. Drag the map or use
+              the arrow keys to look around; on a phone, use two fingers.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
