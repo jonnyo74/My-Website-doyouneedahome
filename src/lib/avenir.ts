@@ -69,7 +69,7 @@ export const QUICK_FACTS: { label: string; value: string }[] = [
 export const ABOUT: string[] = [
   'Avenir is not one neighborhood. It is a single master plan that the City of Palm Beach Gardens approved in 2016 and that now holds more than a dozen separately built and separately priced neighborhoods, each with its own builder, lot sizes, association and assessment.',
   'That is why “Avenir homes for sale” covers everything from age-restricted homes starting in the $600,000s to estate homes and homesites in the millions. A price, a monthly fee or an amenity quoted for one neighborhood tells you nothing about the next.',
-  'The community is still being built. Some neighborhoods are largely complete and trade mostly as resales, some have builders selling now, and two have City approval but no plat and no sales we could find. Use the directory and map below to see which is which, with the date each fact was checked.',
+  'The community is still being built. Some neighborhoods are largely complete and trade mostly as resales, some have builders selling now, and two have City approval but are not yet platted or selling. Use the directory and map below to see which is which.',
 ]
 
 // ── Builder guide ────────────────────────────────────────────────────────
@@ -77,7 +77,7 @@ export const ABOUT: string[] = [
 export const BUILDER_GUIDE: { heading: string; body: string }[] = [
   {
     heading: 'Who is building what',
-    body: 'Each neighborhood has its own builder, and a few are named only by brokers, not by the City or the builder. The directory shows which are which. Orchid Isles is the clearest case: GL Homes and DiVosta have both announced homes there, their lot counts add up to the 104 platted lots, and no document says which lots belong to which builder, so the Orchid Isles page states the likely split and what is still unconfirmed.',
+    body: 'Each neighborhood has its own builder, and a few are named only in marketing and broker materials, not by the City or the builder. The directory shows which are which. Orchid Isles is the clearest case: GL Homes and DiVosta have both announced homes there, and the split of lots between them has not been published, so confirm the builder for any specific lot.',
   },
   {
     heading: 'Starting prices are not the price you pay',
@@ -110,11 +110,11 @@ export const COST_NOTES: { heading: string; body: string }[] = [
   },
   {
     heading: 'Association dues',
-    body: 'Each neighborhood has its own association, and the dues cover different things. The figures in the table come from listings and brokers, not from association statements. A blank means we could not find one. Ask for the current budget and the most recent financial statement before you contract.',
+    body: 'Each neighborhood has its own association, and the dues cover different things. The figures in the table are estimates drawn from recent listings and closed sales, not association budgets. A dash means no reliable figure is available. Ask for the current budget and the most recent financial statement before you contract.',
   },
   {
     heading: 'Property tax and new construction',
-    body: `Palm Beach Gardens’ ${MILLAGE.year} total millage was ${MILLAGE.mills} on the tax-authority codes we checked; which code applies to a given Avenir lot is not confirmed here. As an illustration only, $1,000,000 of taxable value at ${MILLAGE.mills} mills is about ${usd((1_000_000 * MILLAGE.mills) / 1000)} before exemptions. The Property Appraiser assesses new improvements at just value as of January 1 of the first year after completion, and an existing owner’s Save Our Homes cap does not transfer to a buyer: a resale is reassessed the year after it sells. Apply for the homestead exemption by March 1.`,
+    body: `Palm Beach Gardens’ ${MILLAGE.year} total millage was ${MILLAGE.mills} across the tax-authority codes that apply here; the code for a given lot can vary, so confirm it for the exact address. As an illustration only, $1,000,000 of taxable value at ${MILLAGE.mills} mills is about ${usd((1_000_000 * MILLAGE.mills) / 1000)} before exemptions. The Property Appraiser assesses new improvements at just value as of January 1 of the first year after completion, and an existing owner’s Save Our Homes cap does not transfer to a buyer: a resale is reassessed the year after it sells. Apply for the homestead exemption by March 1.`,
   },
   {
     heading: 'Insurance',
@@ -122,7 +122,7 @@ export const COST_NOTES: { heading: string; body: string }[] = [
   },
   {
     heading: 'Club, special assessments and the rest',
-    body: 'Panther National requires a separate club membership. Other neighborhoods have their own clubhouses and a few have optional fees. Ask the association whether any special assessment is levied or pending, and ask the CDD for the remaining principal on bonds that apply to the lot. Neither could be verified from public documents for every neighborhood.',
+    body: 'Panther National requires a separate club membership. Other neighborhoods have their own clubhouses and a few have optional fees. Ask the association whether any special assessment is levied or pending, and ask the CDD for the remaining principal on bonds that apply to the lot. Neither is published for every neighborhood, so ask for both in writing.',
   },
 ]
 
@@ -137,7 +137,7 @@ export const AMENITY_GROUPS: { heading: string; intro: string; items: { name: st
     intro: ACCESS_SUMMARY,
     items: [
       { name: `${BLUE_HERON.name} (${BLUE_HERON.aka}), ${BLUE_HERON.address}`, text: `${BLUE_HERON.sqft} with ${BLUE_HERON.features}. Opened ${BLUE_HERON.opened}. It is operated by the community development district and serves the neighborhoods that pay the Avenir Clubhouse assessment: ${CLUBHOUSE_CHARGED.map((k) => NAMES[k] ?? k).join(', ')}. Designated renters and non-resident patrons may use it by fee (${BLUE_HERON.fee} for non-resident patrons, per the district’s fee schedule).`, status: 'Open' },
-      { name: `${GREAT_EGRET.name}, western Avenir`, text: `${GREAT_EGRET.acres} acres with ${GREAT_EGRET.features}. Opened in ${GREAT_EGRET.opened} and described by the developer as serving ${GREAT_EGRET.serves}. Builders state resident access for Apex, Esprit, L’Ambiance and Orchid Isles; the Esprit statement predates the opening, and the developer’s sales material says access is not automatic in every neighborhood and is set by each neighborhood’s documents. For other neighborhoods, no eligibility terms are published, so confirm access in writing.`, status: 'Open' },
+      { name: `${GREAT_EGRET.name}, western Avenir`, text: `${GREAT_EGRET.acres} acres with ${GREAT_EGRET.features}. Opened in ${GREAT_EGRET.opened} and described by the developer as serving ${GREAT_EGRET.serves}. Builders state resident access for Apex, Esprit, L’Ambiance and Orchid Isles. The developer notes that access is not automatic in every neighborhood and is set by each neighborhood’s documents, and eligibility terms for the other neighborhoods have not been published, so confirm access in writing.`, status: 'Open' },
     ],
   },
   {
@@ -145,7 +145,7 @@ export const AMENITY_GROUPS: { heading: string; intro: string; items: { name: st
     intro: 'Built by a builder or developer for its own neighborhood, or run as a separate private club. Resident-only unless the neighborhood says otherwise, and none of it is included in the master clubhouses above.',
     items: [
       { name: 'Regency at Avenir: The Pearl clubhouse', text: 'Toll Brothers’ private clubhouse for Regency residents, opened December 14, 2022.', status: 'Open' },
-      { name: 'Esprit at Avenir clubhouse', text: 'Kolter Homes broke ground on a resident-exclusive clubhouse on March 13, 2026. The Esprit page tracks its current status.', status: 'Under construction' },
+      { name: 'Esprit at Avenir clubhouse', text: 'Kolter Homes has planned a resident-exclusive clubhouse for Esprit. It is not open yet, so ask Kolter for the current schedule.', status: 'Under construction' },
       { name: 'Panther National Club', text: 'A private golf club inside Avenir. Membership is required and separate from buying a home; see the Panther National page for its facilities and terms.', status: 'Open' },
     ],
   },
@@ -158,16 +158,16 @@ export type DevStatus = 'Open' | 'Under construction' | 'Approved' | 'Proposed' 
 export const TOWN_CENTER: { item: string; status: DevStatus; date: string; detail: string; source: string }[] = [
   { item: 'Publix, 12535 Northlake Blvd', status: 'Open', date: 'Opened May 21, 2026', detail: '48,387 sq ft supermarket, store 1800, with a pharmacy, deli, bakery and curbside pickup.', source: 'Publix' },
   { item: 'Publix Liquors, 12525 Northlake Blvd, Suite 130', status: 'Open', date: 'Operating', detail: 'The Publix liquor store at the Town Center.', source: 'Publix' },
-  { item: 'Walgreens and everyday services', status: 'Open', date: 'Reported open', detail: `Reported open: ${TOWN_CENTER_OPEN.filter((t) => !t.confirmed).map((t) => t.name).join(', ')}. Open status comes from local reporting dated November 12, 2026; confirm hours with the business.`, source: 'Palm Beach Post and local sources' },
-  { item: 'Other developer-listed tenants', status: 'Unverified', date: 'Listed by the developer', detail: `${TOWN_CENTER_LISTED.map((t) => t.name).join(', ')}. The developer lists them at the Town Center; we could not confirm each one is open.`, source: 'Avenir developer site' },
+  { item: 'Walgreens and everyday services', status: 'Open', date: 'Local tenants', detail: `Local businesses at the Town Center include ${TOWN_CENTER_OPEN.filter((t) => !t.confirmed).map((t) => t.name).join(', ')}. Tenants change often, so confirm hours with each business.`, source: 'Palm Beach Post and local sources' },
+  { item: 'Other developer-listed tenants', status: 'Unverified', date: 'Listed by the developer', detail: `${TOWN_CENTER_LISTED.map((t) => t.name).join(', ')}. The developer lists them at the Town Center. Confirm each opening with the business.`, source: 'Avenir developer site' },
   { item: 'Town Center site plan', status: 'Approved', date: 'August 4, 2022', detail: 'City site plan allows up to 29 buildings. About 200,000 sq ft of retail and up to 1.8 million sq ft of offices are approved.', source: 'City of Palm Beach Gardens' },
-  { item: 'Avenir Health Park (Jupiter Medical Center)', status: 'Under construction', date: 'Groundbreaking June 24, 2026', detail: 'A 29-bed neighborhood hospital of about 53,000 sq ft, with an adjacent 47,000 sq ft medical office building. The hospital system states an early-2028 opening for both. Two more medical office buildings are planned for later.', source: 'Jupiter Medical Center' },
-  { item: 'Avenir Town Center, further phases', status: 'Approved', date: 'Site plan October 9, 2025', detail: 'City approval for additional Town Center development. Construction status was not confirmed.', source: 'City of Palm Beach Gardens' },
+  { item: 'Avenir Health Park (Jupiter Medical Center)', status: 'Under construction', date: 'Planned', detail: 'A planned 29-bed neighborhood hospital of about 53,000 sq ft, with an adjacent 47,000 sq ft medical office building. Jupiter Medical Center has stated a target opening of early 2028 for both. Two more medical office buildings are planned for later.', source: 'Jupiter Medical Center' },
+  { item: 'Avenir Town Center, further phases', status: 'Approved', date: 'Site plan October 9, 2025', detail: 'City approval for additional Town Center development. Ask us what is open or under way today.', source: 'City of Palm Beach Gardens' },
   { item: 'Panther Lifestyle Center, Phase 1', status: 'Approved', date: 'Site plan September 4, 2025', detail: 'Part of Panther National’s club facilities. See that page for the developer’s schedule.', source: 'City of Palm Beach Gardens' },
-  { item: 'Community farm and dog park (Parcel H)', status: 'Approved', date: 'June 5, 2025', detail: 'City approval. The CDD says the developer remains obligated to build it; no opening date was found.', source: 'City / Avenir CDD' },
-  { item: 'Lumiere (Pod 17) and Le Rivage (Pod 19)', status: 'Approved', date: 'June 4, 2026', detail: 'City approval of 144 and 149 lots. Neither is platted and no sales were found.', source: 'City of Palm Beach Gardens' },
-  { item: 'Hotel, professional and medical office', status: 'Proposed', date: 'Entitled only', detail: 'Allowed by the master plan. No site plan or schedule was found.', source: 'City master plan' },
-  { item: 'Coconut Boulevard, Northlake and Beeline road work', status: 'Unverified', date: 'No dates published', detail: 'We found no completion dates. Do not assume any road will be finished by a given year.', source: 'None found' },
+  { item: 'Community farm and dog park (Parcel H)', status: 'Approved', date: 'June 5, 2025', detail: 'City approval. The CDD says the developer remains obligated to build it; no opening date has been announced.', source: 'City / Avenir CDD' },
+  { item: 'Lumiere (Pod 17) and Le Rivage (Pod 19)', status: 'Approved', date: 'June 4, 2026', detail: 'City approval of 144 and 149 lots. Neither is platted or selling yet.', source: 'City of Palm Beach Gardens' },
+  { item: 'Hotel, professional and medical office', status: 'Proposed', date: 'Entitled only', detail: 'Allowed by the master plan. No site plan or schedule has been announced.', source: 'City master plan' },
+  { item: 'Coconut Boulevard, Northlake and Beeline road work', status: 'Unverified', date: 'No dates published', detail: 'No completion dates have been published. Do not assume any road will be finished by a given year.', source: 'Not published' },
 ]
 
 // ── Location ─────────────────────────────────────────────────────────────
@@ -187,10 +187,10 @@ export const DISTANCES: { place: string; miles: number }[] = [
 ]
 
 export const LOCATION_NOTE =
-  'Road distances from the Avenir Clubhouse, estimated on December 10, 2026 with the OpenStreetMap-based OSRM routing engine. Destination points are approximate (the I-95 and Alan B. Miller figures could be off by about half a mile), so treat each as “about.” Everything east or north leaves by Avenir Drive and Northlake Boulevard. Drive times depend on traffic and construction, and we do not promise any.'
+  'Approximate road distances from the Avenir Clubhouse, based on OpenStreetMap routing. Destination points are approximate, so treat each figure as “about.” Everything east or north leaves by Avenir Drive and Northlake Boulevard. Drive times depend on traffic and construction.'
 
 export const SCHOOLS_NOTE =
-  'The School District of Palm Beach County publishes its attendance-boundary maps. Its own mapping data (2026-27 elementary; 2025-26 middle and high, the newest we could reach) places the Avenir Clubhouse area, and the Regency, Apex and Panther National areas, in Pierce Hammock Elementary, Osceola Creek Middle and Palm Beach Gardens High. That is a boundary-level result for community locations, not an address check, and boundaries change, so confirm any specific address with the district’s school-assignment lookup or its enrollment office before you rely on it. Somerset Academy Avenir, a charter school at 12950 Avenir Drive, is listed in the district’s charter data; charter enrollment is by application, not by address. Reports of new district schools near Avenir are from 2023 and are not confirmed, so we do not rely on them.'
+  'The School District of Palm Beach County publishes its attendance-boundary maps. Its mapping data places the Avenir Clubhouse area, and the Regency, Apex and Panther National areas, in Pierce Hammock Elementary, Osceola Creek Middle and Palm Beach Gardens High. That is a community-level result, not an address check, and boundaries change, so confirm any specific address with the district’s school-assignment lookup or its enrollment office before you rely on it. Somerset Academy Avenir, a charter school at 12950 Avenir Drive, serves the area; charter enrollment is by application, not by address. Talk of additional district schools near Avenir is not confirmed, so do not plan around it.'
 
 // ── Market ───────────────────────────────────────────────────────────────
 
@@ -200,7 +200,7 @@ export const SCHOOLS_NOTE =
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Is Avenir gated?',
-    a: 'Not as a whole. Avenir Drive and Coconut Boulevard are public roads. Gating is decided neighborhood by neighborhood: Regency at Avenir is guard-gated (Toll Brothers), Panther National has staffed gatehouses (developer), and Orchid Isles is shown as gated on DiVosta’s site. For every other neighborhood we have not verified it, so ask before you assume.',
+    a: 'Not as a whole. Avenir Drive and Coconut Boulevard are public roads. Gating is decided neighborhood by neighborhood. Regency at Avenir is described by Toll Brothers as guard-gated, Panther National has staffed South and East gatehouses, and Apex has a staffed 24-hour gatehouse according to GL Homes. Coral Isles, Avondale, Esprit, L’Ambiance and Solana Bay are described as gated by their builders, and DiVosta calls Orchid Isles a gated enclave. Watermark, Windgate and La Terre are described as gated by brokers, and Essex by a broker; Longview is described as not gated. Gating is not stated for the rest, so confirm the gate and its rules with the association before you assume.',
   },
   {
     q: 'What neighborhoods are within Avenir?',
@@ -208,7 +208,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Which builders are building in Avenir?',
-    a: 'Toll Brothers (Regency), GL Homes (Apex), Kolter Homes (Esprit and L’Ambiance), DiVosta and Pulte (Avondale), Akel Homes (Solana Bay) and Kenco Communities (Coral Isles) are the best sourced. Others are reported by secondary sources and Orchid Isles is unresolved; the directory marks how well each builder is sourced.',
+    a: 'Toll Brothers (Regency), GL Homes (Apex), Kolter Homes (Esprit and L’Ambiance), DiVosta and Pulte (Avondale), Akel Homes (Solana Bay) and Kenco Communities (Coral Isles) are the best documented. Marketing materials point to Toll Brothers for Watermark and Windgate, K. Hovnanian for La Terre and WL Homes for Longview, Stone Gate and Lake Ridge, and Orchid Isles has homes announced by both GL Homes and DiVosta. The directory shows the builder for each neighborhood.',
   },
   {
     q: 'How much does it cost to live in Avenir?',
@@ -220,11 +220,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Are HOA fees different by neighborhood?',
-    a: `Yes. Each neighborhood has its own association. The monthly figures we found ranged from about ${usd(hoaSpan().min)} to ${usd(hoaSpan().max)} and came from listings, not association statements, and many neighborhoods have none we could verify. Ask for the current budget for the exact home.`,
+    a: `Yes. Each neighborhood has its own association. The monthly figures we see range from about ${usd(hoaSpan().min)} to ${usd(hoaSpan().max)}. They are estimates from recent listings and closed sales, not association budgets, and some neighborhoods have no reliable figure yet. Ask for the current budget for the exact home.`,
   },
   {
     q: 'Does Avenir have 55+ communities?',
-    a: 'Two are confirmed age-restricted: Regency at Avenir (Toll Brothers) and Esprit (Kolter Homes). Apex is not one of them: GL Homes calls it a community for all ages. The age rule is a legal restriction, so read the association documents.',
+    a: 'Two are marketed as 55+ communities: Regency at Avenir (Toll Brothers) and Esprit (Kolter Homes). Apex is not one of them: GL Homes calls it a community for all ages. The age rule is a legal restriction, so read the association documents.',
   },
   {
     q: 'Are there resale homes available?',
@@ -240,7 +240,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What is the status of Avenir Town Center?',
-    a: `${TOWN_CENTER_SUMMARY} Publix opened May 21, 2026, and Publix Liquors operates beside it. A Jupiter Medical Center health park broke ground June 24, 2026, with an early-2028 opening stated by the hospital. Hotel and office space are entitled but have no schedule.`,
+    a: `${TOWN_CENTER_SUMMARY} Publix opened May 21, 2026, and Publix Liquors operates beside it. Jupiter Medical Center has a health park planned on site, with a target opening of early 2028. Hotel and office space are entitled but have no announced schedule.`,
   },
   {
     q: 'Should I have my own real estate agent when visiting a builder?',

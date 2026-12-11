@@ -9,7 +9,7 @@ export const ORCHID_ISLES: HoodPage = {
   slug: 'orchid-isles-avenir',
   name: 'Orchid Isles',
   fullName: 'Orchid Isles at Avenir',
-  metaTitle: 'Orchid Isles at Avenir: Planned Estate Homes | DO Homes Group',
+  metaTitle: 'Orchid Isles at Avenir: Planned Homes | DO Homes Group',
   metaDescription:
     'Orchid Isles at Avenir in Palm Beach Gardens: a planned estate neighborhood. Lots, announced pricing, yearly costs and what to ask before you register.',
   lede:

@@ -105,7 +105,7 @@ export const SOLANA_BAY: HoodPage = {
     points: [
       { heading: 'Lot position is the price', body: 'A lake or open-water view can move a price more than a plan difference.' },
       { heading: 'Plan history', body: 'Because plan names vary across sites, we confirm yours with the builder and use its size and year.' },
-      { heading: 'Comparable sales', body: 'There are enough closed sales to read, and we read each by lot position.' },
+      { heading: 'Comparable sales', body: 'There are enough closed sales to read, and we compare each by lot position.' },
       { heading: 'Presentation', body: 'Waterfront photography and timing matter. We plan the first 30 days.' },
     ],
   },
