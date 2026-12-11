@@ -24,8 +24,8 @@ For every private home, get the owner's release. Do not shoot builder models wit
 
 ## Photos on the page now (supplied by John Oliver)
 
-Eight interior shots from a Kolter model home, taken by John (January 2019) and stored in `public/images/artistry/`.
+Ten shots (eight interiors, two pools) from a Kolter model home, taken by John (January 2019) and stored in `public/images/artistry/`.
 Originals live in OneDrive: DO Homes Group Master / Website Folders / doyouneedahome.com / public / public / Artistry (285 files).
-Reviewed: artistry-001, 010, 031, 049, 071, 090, 100, 118, 140, 150, 185, 200. All were staged model interiors; none showed
+Reviewed (19 of 285): artistry-001, 220, 240, 260, 270, 280, 285, 010, 031, 049, 071, 090, 100, 118, 140, 150, 185, 200. All were staged model interiors; none showed
 streetscape, gate, clubhouse or lake. Rejected: any frame with a TV on (071, 090, 100 show third-party marketing video).
-The remaining ~270 files were not reviewed. Still needed: gatehouse, entry, streetscape, clubhouse, lake, pool.
+Also seen: bedrooms (201-285 range), game room, model backyards. Still no exterior, gate or clubhouse in the sample; the remaining ~265 files were not reviewed. Still needed: gatehouse, entry, streetscape, clubhouse, lake, pool.

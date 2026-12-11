@@ -71,6 +71,8 @@ const GALLERY = [
   { file: 'artistry-model-office.jpg', caption: 'Home office with built-in shelving', alt: 'Home office in an Artistry model home with wood-wall built-ins and a tray ceiling' },
   { file: 'artistry-model-primary-bath-vanity.jpg', caption: 'Primary bath with dual vessel sinks', alt: 'Primary bath vanity in an Artistry model home with two vessel sinks and a mosaic tile wall' },
   { file: 'artistry-model-guest-bath-vanity.jpg', caption: 'Bath vanity with mosaic tile backsplash', alt: 'Double vanity in an Artistry model home with a hexagon tile wall and quartz counters' },
+  { file: 'artistry-model-pool-spa-outdoor-kitchen.jpg', caption: 'Pool, raised spa and outdoor kitchen', alt: 'Backyard pool with a raised spa, water jets and an outdoor grill at an Artistry model home' },
+  { file: 'artistry-model-pool-tanning-ledge.jpg', caption: 'Pool with tanning ledge and tiled spa', alt: 'Backyard pool with a tanning ledge and a tiled raised spa surrounded by palms at an Artistry model home' },
   { file: 'artistry-model-covered-lanai.jpg', caption: 'Covered lanai off the living areas', alt: 'Covered lanai in an Artistry model home with wicker chairs and sliding glass doors' },
 ]
 
