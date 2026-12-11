@@ -26,9 +26,9 @@ describe('registry', () => {
     assert.equal(new Set(keys).size, 18)
     assert.equal(pages.length, 18)
   })
-  it('links Panther National and the eight Phase 2 pages, and every linked slug is a real route', () => {
+  it('links Panther National and the eleven neighborhood pages, and every linked slug is a real route', () => {
     const live = pages.filter((p) => p.page !== 'null')
-    assert.equal(live.length, 9)
+    assert.equal(live.length, 12)
     assert.ok(live.some((p) => p.page === "'/communities/panther-national'"))
     assert.match(communities, /slug: 'panther-national'/)
     const hoodDir = new URL('./avenirHoods/', import.meta.url)

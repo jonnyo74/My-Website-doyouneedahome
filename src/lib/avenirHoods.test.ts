@@ -1,5 +1,5 @@
 // Run with: npm test
-// Guards the eight Avenir neighborhood pages: unique routes and metadata, registry
+// Guards the eleven Avenir neighborhood pages: unique routes and metadata, registry
 // agreement, scope integrity, copy rules, and only real cross-links.
 
 import assert from 'node:assert/strict'
@@ -15,12 +15,12 @@ const NEIGHBORHOODS = reg.split("\n    key: '").slice(1).map((chunk) => ({
   plannedSlug: /plannedSlug: '([^']+)'/.exec(chunk)?.[1] ?? '',
 }))
 
-const LIVE_OTHER = ['/communities/palm-beach-gardens', '/communities/alton', '/communities/pga-national', '/communities/old-palm', '/communities/mirasol', '/communities/jupiter-country-club', '/communities/panther-national']
+const LIVE_OTHER = ['/communities/palm-beach-gardens', '/communities/alton', '/communities/pga-national', '/communities/old-palm', '/communities/mirasol', '/communities/jupiter-country-club', '/communities/panther-national', '/blog/best-neighborhoods-in-palm-beach-gardens-florida', '/blog/cost-of-living-in-palm-beach-gardens-florida', '/blog/palm-beach-gardens-vs-nearby-cities']
 const text = (h: (typeof HOODS)[number]) => JSON.stringify(h)
 
 describe('Avenir neighborhood pages', () => {
-  it('has eight pages in the briefed order', () => {
-    assert.deepEqual(HOODS.map((h) => h.key), ['apex', 'coral-isles', 'avondale', 'regency', 'esprit', 'lambiance', 'solana-bay', 'orchid-isles'])
+  it('has eleven pages in the briefed order', () => {
+    assert.deepEqual(HOODS.map((h) => h.key), ['apex', 'coral-isles', 'avondale', 'regency', 'esprit', 'lambiance', 'solana-bay', 'orchid-isles', 'watermark', 'windgate', 'la-terre'])
   })
   it('has unique slugs, titles and descriptions of search-friendly length', () => {
     for (const k of ['slug', 'metaTitle', 'metaDescription'] as const) assert.equal(new Set(HOODS.map((h) => h[k])).size, HOODS.length, k)

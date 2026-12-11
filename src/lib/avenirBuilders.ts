@@ -17,7 +17,7 @@ const AS = 'December 10, 2026'
 
 export const BUILDER_FACTS: Record<string, BuilderFacts> = {
   apex: {
-    gated: 'Yes, with a staffed gatehouse the builder describes as 24-hour',
+    gated: 'A staffed gatehouse that GL Homes describes as 24-hour. GL does not use the word “gated”',
     age: 'None. GL Homes calls it a community “for all ages”',
     price: { text: 'Pinnacle “from the $960s”, Summit “from $1.4M”', as: AS, source: 'GL Homes' },
   },
@@ -50,6 +50,21 @@ export const BUILDER_FACTS: Record<string, BuilderFacts> = {
     gated: 'Yes (Akel, 2023 builder release)',
     age: 'None found',
     price: { text: 'Akel’s navigation says “from $1.2 million”', as: AS, source: 'Akel Homes' },
+  },
+  watermark: {
+    gated: 'Described as gated by brokers. We found no builder or association statement',
+    age: 'None found',
+    price: { text: 'Resale market. We found no builder inventory', as: AS, source: 'Toll Brothers archive and MLS' },
+  },
+  windgate: {
+    gated: 'Described as gated by brokers. We found no builder or association statement',
+    age: 'None found',
+    price: { text: 'Resale market. We found no builder inventory', as: AS, source: 'Toll Brothers archive and MLS' },
+  },
+  'la-terre': {
+    gated: 'Described as gated in builder marketing and by brokers. We found no association statement',
+    age: 'None found',
+    price: { text: 'Resale market. We found no builder inventory', as: AS, source: 'K. Hovnanian marketing and MLS' },
   },
   'orchid-isles': {
     gated: 'DiVosta calls it a gated enclave. GL Homes does not say',

@@ -277,5 +277,142 @@
   "missed": [
    "R11169362"
   ]
+ },
+ "watermark": {
+  "locations": [
+   {
+    "community": "Watermark By Toll Brs At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Watermark At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Watermark By Toll Br",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Watermark",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Watermark At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-11",
+  "rows": 8,
+  "missed": [
+   "A11526130",
+   "B26000704",
+   "B26019063",
+   "B26058495",
+   "B26087810",
+   "R10896305",
+   "R10896317",
+   "R10916350",
+   "R10937968",
+   "R11024519",
+   "R11059809",
+   "R11076774",
+   "R11164361"
+  ]
+ },
+ "windgate": {
+  "locations": [
+   {
+    "community": "Windgate At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Windgate",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Windgate At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Windgate",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avenir-Windgate",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-11",
+  "rows": 10,
+  "missed": [
+   "B26000465",
+   "B26000894",
+   "B26075996",
+   "R10873490",
+   "R10876523",
+   "R10876525",
+   "R10892202",
+   "R10954006",
+   "R10972631",
+   "R11018602",
+   "R11110312",
+   "R11112031",
+   "R11140480",
+   "R11159216",
+   "R11159998"
+  ]
+ },
+ "la-terre": {
+  "locations": [
+   {
+    "community": "La Terre At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "La Terre",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "La Terre At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "LaTerre At Avenir",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "subdivision": "Avenir - La Terre",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   },
+   {
+    "community": "Avenir - La Terre",
+    "city": "Palm Beach Gardens",
+    "state": "FL"
+   }
+  ],
+  "checked": "2026-12-11",
+  "rows": 25,
+  "missed": [
+   "B26080258",
+   "R10973115",
+   "R11075543",
+   "R11123139",
+   "R11169905"
+  ]
  }
 }

@@ -60,13 +60,16 @@ export type GreatEgretAccess = 'builder-states-access' | 'not-stated'
 
 export const GREAT_EGRET_ACCESS: Record<string, { access: GreatEgretAccess; source: string }> = {
   apex: { access: 'builder-states-access', source: 'GL Homes release, August 10, 2026' },
-  esprit: { access: 'builder-states-access', source: 'Kolter Homes grand-opening release' },
+  esprit: { access: 'builder-states-access', source: 'Kolter Homes’ grand-opening release, written before the clubhouse opened' },
   lambiance: { access: 'builder-states-access', source: 'Kolter Homes’ L’Ambiance page' },
-  'orchid-isles': { access: 'builder-states-access', source: 'GL Homes release, August 10, 2026' },
+  'orchid-isles': { access: 'builder-states-access', source: 'GL Homes releases, November 2026' },
   'coral-isles': { access: 'not-stated', source: '' },
   avondale: { access: 'not-stated', source: '' },
   regency: { access: 'not-stated', source: '' },
   'solana-bay': { access: 'not-stated', source: '' },
+  watermark: { access: 'not-stated', source: '' },
+  windgate: { access: 'not-stated', source: '' },
+  'la-terre': { access: 'not-stated', source: '' },
 }
 
 export const paysBlueHeron = (key: string) => (CLUBHOUSE_CHARGED as readonly string[]).includes(key)
