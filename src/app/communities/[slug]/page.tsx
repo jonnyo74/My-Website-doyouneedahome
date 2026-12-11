@@ -50,6 +50,8 @@ import { OG_IMAGE as EASTPOINTE_OG } from '@/lib/eastpointe'
 import PantherNationalLanding from '@/components/PantherNationalLanding'
 import AvenirLanding from '@/components/AvenirLanding'
 import { SLUG as AVENIR_SLUG } from '@/lib/avenir'
+import { SLUG as ALTON_SLUG, META as ALTON_META, DATE_MODIFIED as ALTON_MODIFIED, PHOTO_OG as ALTON_OG } from '@/lib/alton'
+import AltonLanding from '@/components/AltonLanding'
 import { getHood } from '@/lib/avenirHoods'
 import AvenirHoodLanding from '@/components/AvenirHoodLanding'
 import { PANTHER_SLUG } from '@/lib/pantherNationalScope'
@@ -267,6 +269,18 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: ['/images/avenir/avenir-og.jpg'] },
     }
   }
+  if (slug === ALTON_SLUG) {
+    const url = `/communities/${slug}`
+    const img = ALTON_OG
+    return {
+      title: ALTON_META.title,
+      description: ALTON_META.description,
+      alternates: { canonical: url },
+      other: { 'last-modified': ALTON_MODIFIED },
+      openGraph: { title: ALTON_META.title, description: ALTON_META.description, url: `${SITE_URL}${url}`, images: [{ url: img, width: 1200, height: 630, alt: 'Resort-style pool deck at The Club at Alton, Palm Beach Gardens' }] },
+      twitter: { card: 'summary_large_image' as const, title: ALTON_META.title, description: ALTON_META.description, images: [img] },
+    }
+  }
   if (slug === AVENIR_SLUG) {
     const title = community.metaTitle!
     const description = community.metaDescription!
@@ -359,6 +373,7 @@ export default async function CommunityPage({ params }: Props) {
   const hood = getHood(slug)
   if (hood) return <AvenirHoodLanding page={hood} />
   if (slug === AVENIR_SLUG) return <AvenirLanding />
+  if (slug === ALTON_SLUG) return <AltonLanding />
   if (slug === PANTHER_SLUG) return <PantherNationalLanding />
   if (slug === MIRASOL_SLUG) return <MirasolLanding />
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />

@@ -9,8 +9,8 @@
 //
 // HOW A COMMUNITY PLUGS IN
 //  * `locations`: provider-valid names, as for the live-listing feed.
-//  * `propertyTypes`: ['house'] for homes, ['land'] for vacant homesites. They
-//    are never mixed: the provider treats them as separate result sets.
+//  * `propertyTypes`: ['house'] for homes ('townhouse' may be added where a
+//    community has townhomes), ['land'] for vacant homesites. Land is never mixed: the provider treats them as separate result sets.
 //  * `nameScope` (optional): the community's MLS names. A row passes when the MLS
 //    itself files it under one of them.
 //  * `streets` (optional): county-recorded street ownership. The MLS often files
@@ -38,7 +38,7 @@ export interface SoldConfig {
   /** Visitor-facing name: "Recently Sold Homes in {name}". */
   name: string
   locations: ScopeLocation[]
-  propertyTypes: ['house'] | ['land']
+  propertyTypes: ('house' | 'townhouse')[] | ['land']
   nameScope?: AbacoaScope
   streets?: StreetOwnership
   /** Pages of 50 provider rows to read for `locations`, newest first. Defaults to 1. */
