@@ -100,7 +100,7 @@ describe('builder facts are typed once', () => {
       const val = (re: RegExp) => h.quickFacts.find((q) => re.test(q.label))?.value ?? ''
       assert.equal(val(/^Gated/), f.gated, `${h.key} gated`)
       if (val(/^Age/)) assert.equal(val(/^Age/), f.age, `${h.key} age`)
-      if (h.key !== 'orchid-isles') assert.ok(h.quickFacts.some((q) => /price|Collections|Series/i.test(q.label) && q.value.includes(f.price.text)), `${h.key} price`)
+      if (!['orchid-isles', 'watermark', 'windgate', 'la-terre'].includes(h.key)) assert.ok(h.quickFacts.some((q) => /price|Collections|Series/i.test(q.label) && q.value.includes(f.price.text)), `${h.key} price`)
     }
   })
   it('the hub registry reads the same facts', () => {

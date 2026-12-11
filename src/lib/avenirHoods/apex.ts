@@ -15,11 +15,11 @@ export const APEX: HoodPage = {
   metaDescription:
     'Apex at Avenir in Palm Beach Gardens: GL Homes plans and prices, true yearly cost with CDD, live homes for sale, and how to buy new or resale.',
   lede:
-    'GL Homes’ gated, all-ages neighborhood in the west of Avenir: 562 planned homes, two plan collections, and one of the widest price spreads in the community.',
+    'GL Homes’ all-ages neighborhood behind a staffed gatehouse in the west of Avenir: 562 homes, two plan collections, and one of the widest price spreads in the community.',
   quickFacts: [
     { label: 'Builder', value: 'GL Homes (builder site, 2026-12-10)', confidence: 'Verified' },
     { label: 'Pod and City approval', value: 'Pod 15. Site plan approved May 5, 2022 (Resolution 23, 2022)', confidence: 'Verified' },
-    { label: 'Planned homes', value: '562 single-family homes (City narrative, 2022). One listing site says “over 550”', confidence: 'Reported' },
+    { label: 'Homes', value: '562 single-family homes: 356 on 50 ft lots and 206 on 62 ft lots (District budget lot table). The City’s 2022 narrative also says 562', confidence: 'Verified' },
     { label: 'Home types', value: 'Single-family, one and two stories, 1,905 to 5,502 A/C sq ft, 2 to 5 bedrooms', confidence: 'Verified' },
     { label: 'Collections', value: 'Pinnacle (8 plans) and Summit (6 plans)', confidence: 'Verified' },
     { label: 'Builder starting prices', value: '{{bldp:apex}} (GL Homes, 2026-12-10)', confidence: 'Verified' },
@@ -171,7 +171,7 @@ export const APEX: HoodPage = {
     { label: 'GL Homes: Brokers', url: 'https://www.glhomes.com/brokers/', used: 'Registration and commission terms, as written by the builder' },
     { label: 'City of Palm Beach Gardens: Projects', url: 'https://pbgfl.gov/650/Projects-Under-Construction', used: 'Pod 15 petition SPLN-21-06-000052 and Resolution 23, 2022' },
     { label: 'GL Homes release, August 10, 2026', url: 'https://www.prweb.com/releases/gl-homes-apex-at-avenir-residents-welcome-new-great-egret-clubhouse-302846518.html', used: 'Great Egret Clubhouse description and Apex resident access' },
-    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Per-unit district charges by lot class' },
+    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Lot counts (356 and 206) and per-unit district charges by lot class' },
     { label: '55places: Apex at Avenir', url: 'https://www.55places.com/florida/communities/apex-at-avenir', used: 'HOA range and home count. Secondary; not verified by the association' },
   ],
   notVerified: [
@@ -180,7 +180,7 @@ export const APEX: HoodPage = {
     'Which Apex homes sit on which lot class. The district budget lists two, and the county shows the lots, but a specific address needs the plat.',
     'Whether any membership or fee gives Apex residents access to the Avenir clubhouses, and the price.',
     'Whether GL Homes’ limited-time $5,000 broker bonus applies to Apex.',
-    'The City’s current approved home count. The 2022 narrative says 562, one listing site says over 550, and a City entry shows a later Pod 15 approval we could not open.',
+    'Whether the City’s current approved home count still matches the District’s 562. A later City entry for Pod 15 could not be opened.',
     'School assignment for a specific address. Use the district’s address lookup.',
   ],
   reviewed: 'December 10, 2026',

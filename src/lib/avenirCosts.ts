@@ -94,6 +94,7 @@ export const HOA: Record<string, HoaEntry> = {
   avondale: { seen: [335], headline: 335, asOf: '2026, listing-reported', basis: 'estimated' },
   'la-terre': { seen: [385], headline: 385, note: 'resale listing', asOf: '2026, listing-reported', basis: 'estimated' },
   watermark: { seen: [273], headline: 273, asOf: '2026, listing-reported', basis: 'estimated' },
+  windgate: { seen: [220, 250, 303], headline: null, asOf: 'December 2026, listing-reported', basis: 'estimated' },
   regency: { seen: [395, 424], headline: 424, asOf: 'October 2026, listing-reported', basis: 'estimated' },
   esprit: { seen: [515], headline: 515, note: 'two 2026 listings', asOf: '2026, listing-reported', basis: 'estimated' },
 }

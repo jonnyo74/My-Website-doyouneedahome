@@ -77,7 +77,7 @@ export const ABOUT: string[] = [
 export const BUILDER_GUIDE: { heading: string; body: string }[] = [
   {
     heading: 'Who is building what',
-    body: 'Builders differ by neighborhood and several are not confirmed from a City or builder source. The directory shows the builder, how well it is sourced and where it is not resolved. Orchid Isles is the clearest example: GL Homes and DiVosta have both announced homes there, their lot counts add up to the 104 platted lots, and no document says which lots belong to which builder, so the Orchid Isles page states the likely split and what is still unconfirmed.',
+    body: 'Each neighborhood has its own builder, and a few are named only by brokers, not by the City or the builder. The directory shows which are which. Orchid Isles is the clearest case: GL Homes and DiVosta have both announced homes there, their lot counts add up to the 104 platted lots, and no document says which lots belong to which builder, so the Orchid Isles page states the likely split and what is still unconfirmed.',
   },
   {
     heading: 'Starting prices are not the price you pay',
@@ -118,7 +118,7 @@ export const COST_NOTES: { heading: string; body: string }[] = [
   },
   {
     heading: 'Insurance',
-    body: 'Homeowners, wind and flood premiums depend on the home’s age, roof and construction, elevation and coverage. We do not publish an Avenir premium because we found no official source. Request quotes for the exact address before you offer.',
+    body: 'Homeowners, wind and flood premiums depend on the home’s age, roof, construction, elevation and coverage, so any single Avenir figure would mislead. Get quotes for the exact address before you offer.',
   },
   {
     heading: 'Club, special assessments and the rest',
@@ -137,7 +137,7 @@ export const AMENITY_GROUPS: { heading: string; intro: string; items: { name: st
     intro: ACCESS_SUMMARY,
     items: [
       { name: `${BLUE_HERON.name} (${BLUE_HERON.aka}), ${BLUE_HERON.address}`, text: `${BLUE_HERON.sqft} with ${BLUE_HERON.features}. Opened ${BLUE_HERON.opened}. It is operated by the community development district and serves the neighborhoods that pay the Avenir Clubhouse assessment: ${CLUBHOUSE_CHARGED.map((k) => NAMES[k] ?? k).join(', ')}. Designated renters and non-resident patrons may use it by fee (${BLUE_HERON.fee} for non-resident patrons, per the district’s fee schedule).`, status: 'Open' },
-      { name: `${GREAT_EGRET.name}, western Avenir`, text: `${GREAT_EGRET.acres} acres with ${GREAT_EGRET.features}. Opened in ${GREAT_EGRET.opened} and described by the developer as serving ${GREAT_EGRET.serves}. Builders state resident access for Apex, Esprit, L’Ambiance and Orchid Isles. For other neighborhoods, no membership, fee or eligibility terms are published, so confirm access in writing.`, status: 'Open' },
+      { name: `${GREAT_EGRET.name}, western Avenir`, text: `${GREAT_EGRET.acres} acres with ${GREAT_EGRET.features}. Opened in ${GREAT_EGRET.opened} and described by the developer as serving ${GREAT_EGRET.serves}. Builders state resident access for Apex, Esprit, L’Ambiance and Orchid Isles; the Esprit statement predates the opening, and the developer’s sales material says access is not automatic in every neighborhood and is set by each neighborhood’s documents. For other neighborhoods, no eligibility terms are published, so confirm access in writing.`, status: 'Open' },
     ],
   },
   {
@@ -161,7 +161,7 @@ export const TOWN_CENTER: { item: string; status: DevStatus; date: string; detai
   { item: 'Walgreens and everyday services', status: 'Open', date: 'Reported open', detail: `Reported open: ${TOWN_CENTER_OPEN.filter((t) => !t.confirmed).map((t) => t.name).join(', ')}. Open status comes from local reporting dated November 12, 2026; confirm hours with the business.`, source: 'Palm Beach Post and local sources' },
   { item: 'Other developer-listed tenants', status: 'Unverified', date: 'Listed by the developer', detail: `${TOWN_CENTER_LISTED.map((t) => t.name).join(', ')}. The developer lists them at the Town Center; we could not confirm each one is open.`, source: 'Avenir developer site' },
   { item: 'Town Center site plan', status: 'Approved', date: 'August 4, 2022', detail: 'City site plan allows up to 29 buildings. About 200,000 sq ft of retail and up to 1.8 million sq ft of offices are approved.', source: 'City of Palm Beach Gardens' },
-  { item: 'Avenir Health Park (Jupiter Medical Center)', status: 'Under construction', date: 'Groundbreaking June 24, 2026', detail: '29 beds and about 53,000 sq ft. The hospital system states an early-2028 opening.', source: 'Jupiter Medical Center' },
+  { item: 'Avenir Health Park (Jupiter Medical Center)', status: 'Under construction', date: 'Groundbreaking June 24, 2026', detail: 'A 29-bed neighborhood hospital of about 53,000 sq ft, with an adjacent 47,000 sq ft medical office building. The hospital system states an early-2028 opening for both. Two more medical office buildings are planned for later.', source: 'Jupiter Medical Center' },
   { item: 'Avenir Town Center, further phases', status: 'Approved', date: 'Site plan October 9, 2025', detail: 'City approval for additional Town Center development. Construction status was not confirmed.', source: 'City of Palm Beach Gardens' },
   { item: 'Panther Lifestyle Center, Phase 1', status: 'Approved', date: 'Site plan September 4, 2025', detail: 'Part of Panther National’s club facilities. See that page for the developer’s schedule.', source: 'City of Palm Beach Gardens' },
   { item: 'Community farm and dog park (Parcel H)', status: 'Approved', date: 'June 5, 2025', detail: 'City approval. The CDD says the developer remains obligated to build it; no opening date was found.', source: 'City / Avenir CDD' },
@@ -224,7 +224,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Does Avenir have 55+ communities?',
-    a: 'Two are confirmed age-restricted: Regency at Avenir (Toll Brothers) and Esprit (Kolter Homes). One listing site shows conflicting labels for Apex, so treat Apex as unrestricted unless the builder confirms otherwise. The age rule is a legal restriction, so read the association documents.',
+    a: 'Two are confirmed age-restricted: Regency at Avenir (Toll Brothers) and Esprit (Kolter Homes). Apex is not one of them: GL Homes calls it a community for all ages. The age rule is a legal restriction, so read the association documents.',
   },
   {
     q: 'Are there resale homes available?',
@@ -260,6 +260,9 @@ export const SIMILAR: { name: string; href: string; why: string }[] = [
   { name: 'Mirasol', href: '/communities/mirasol', why: 'Gated golf-club community with a different cost structure from Avenir’s CDD model.' },
   { name: 'Jupiter Country Club', href: '/communities/jupiter-country-club', why: 'Established club community in Jupiter for buyers weighing golf against new construction.' },
   { name: 'Old Palm Golf Club', href: '/communities/old-palm', why: 'Ultra-luxury private club in Palm Beach Gardens, a comparison for Panther National buyers.' },
+  { name: 'Palm Beach Gardens', href: '/communities/palm-beach-gardens', why: 'The city guide: neighborhoods, schools and lifestyle around Avenir.' },
+  { name: 'Living in Palm Beach Gardens', href: '/blog/what-its-really-like-living-in-palm-beach-gardens-florida', why: 'Our local read on what daily life is like, before you narrow to a neighborhood.' },
+  { name: 'Best neighborhoods in Palm Beach Gardens', href: '/blog/best-neighborhoods-in-palm-beach-gardens-florida', why: 'How Avenir fits among the city’s other neighborhoods.' },
 ]
 
 // ── Sources and gaps ─────────────────────────────────────────────────────
@@ -327,8 +330,7 @@ export const NOT_VERIFIED: string[] = [
   'Insurance costs and which Property Appraiser tax code applies to each lot.',
   'Which Town Center tenants beyond Publix and Publix Liquors are open. Most rest on one news report and change often.',
   'Membership, fee and eligibility terms for the Great Egret Clubhouse, and whether neighborhoods other than Apex, Esprit, L’Ambiance and Orchid Isles have access.',
-  'Whether the county’s Avenir West Clubhouse parcel is the Great Egret Clubhouse. We match them by name and location; no street address is published.',
-  'Whether Apex is age-restricted. We treat it as unrestricted.',
+  'Whether the county’s Avenir West Clubhouse parcel is the Great Egret Clubhouse. GL Homes’ own page uses both names for the same building and the county gives no street address, so we treat them as one.',
   'Completion dates for road work on Coconut Boulevard, Northlake Boulevard and the Beeline Highway.',
   'Drive times. We publish none.',
 ]

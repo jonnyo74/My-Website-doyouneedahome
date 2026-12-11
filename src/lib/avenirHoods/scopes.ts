@@ -31,6 +31,9 @@ const NAMES: Record<string, string> = {
   esprit: 'Esprit',
   lambiance: 'L’Ambiance',
   'solana-bay': 'Solana Bay',
+  watermark: 'Watermark',
+  windgate: 'Windgate',
+  'la-terre': 'La Terre',
 }
 
 export function hoodScope(key: string): AbacoaScope | null {

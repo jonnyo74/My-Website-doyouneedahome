@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
+import AvenirHeroPhoto from '@/components/AvenirHeroPhoto'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import AbacoaListings from '@/components/AbacoaListings'
 import AvenirMapSection from '@/components/avenirMap/AvenirMapSection'
@@ -8,7 +9,7 @@ import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
 import { TOWN_CENTER_SUMMARY } from '@/lib/avenirAmenities'
 import { AVENIR_SOLD } from '@/lib/avenirSold'
-import { CDD as CDD_DATA, usd2 } from '@/lib/avenirCosts'
+import { CDD as CDD_DATA, usd, usd2 } from '@/lib/avenirCosts'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import SourceRegister from '@/components/clubCommunity/SourceRegister'
@@ -130,6 +131,8 @@ function HoodName({ n }: { n: Neighborhood }) {
   )
 }
 
+const cddAll = Object.values(CDD_DATA).flatMap((rows) => rows.map((r) => r.total)).sort((a, b) => a - b)
+
 export default function AvenirLanding() {
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
   const breadcrumbSchema = {
@@ -190,7 +193,7 @@ export default function AvenirLanding() {
 
       <DeferredContactCta untilPast="av-jump-links" />
 
-      {/* Hero: light, no stock photography. Authentic photos are listed as needed in the build notes. */}
+      {/* Hero: light, with the real entrance photograph. No stock photography. */}
       <section id="av-hero" className="border-b border-slate-200 bg-gradient-to-b from-amber-50/70 to-white">
         <div className={`${wrap} px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -204,19 +207,24 @@ export default function AvenirLanding() {
               <li aria-current="page" className="text-slate-900">{NAME}</li>
             </ol>
           </nav>
-          <p className={eyebrow}>Palm Beach Gardens, Florida · Master-planned community</p>
-          <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-slate-900 sm:text-5xl xl:text-6xl">
-            Avenir Homes for Sale in Palm Beach Gardens
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
-            Avenir is {NEIGHBORHOODS.length} separate neighborhoods under one master plan, each with its own builder,
-            price range, fees and amenities. This guide maps them, compares what each costs to own, and shows what is
-            for sale. Facts are dated and sourced; what we could not verify is listed, not guessed.
-          </p>
-          <p className="mt-3 text-sm text-slate-600">Facts checked {REVIEWED.facts}. Listings and sales below are live from the MLS.</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <a href="#listings" className={btnPrimary}>Search Avenir Homes</a>
-            <InquiryLink type="private-consultation" className={btnOutline}>Request a New-Construction Consultation</InquiryLink>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start">
+            <div>
+              <p className={eyebrow}>Palm Beach Gardens, Florida · Master-planned community</p>
+              <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-slate-900 sm:text-5xl xl:text-6xl">
+                Avenir Homes for Sale in Palm Beach Gardens
+              </h1>
+              <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
+                Avenir is {NEIGHBORHOODS.length} separate neighborhoods under one master plan, each with its own builder,
+                price range, fees and amenities. This guide maps them, compares what each costs to own, and shows what is
+                for sale. Every fact carries a date and a source, and anything we could not confirm is flagged.
+              </p>
+              <p className="mt-3 text-sm text-slate-600">Facts checked {REVIEWED.facts}. Listings and sales below are live from the MLS.</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                <a href="#listings" className={btnPrimary}>Search Avenir Homes</a>
+                <InquiryLink type="private-consultation" className={btnOutline}>Request a New-Construction Consultation</InquiryLink>
+              </div>
+            </div>
+            <AvenirHeroPhoto />
           </div>
           <p className="mt-6 text-sm leading-7 text-slate-700">
             <span className="font-semibold text-slate-900">Search by price: </span>
@@ -353,9 +361,10 @@ export default function AvenirLanding() {
           <p className={eyebrow}>Compare</p>
           <h2 id="av-compare" className={h2}>Neighborhoods side by side</h2>
           <p className={lead}>
-            Facts checked {REVIEWED.facts}. CDD totals are the district’s {CDD_FY} gross annual assessment per home and
-            are not the whole cost of ownership. HOA figures come from listings, not association statements. A dash
-            means we could not verify it.
+            Two columns change the monthly picture more than the price does. The CDD is a yearly charge on your tax bill
+            that runs from about {usd(Math.round(cddAll[0] / 100) * 100)} to about {usd(Math.round(cddAll[cddAll.length - 1] / 100) * 100)} depending on the neighborhood, and the HOA is on top of it. CDD
+            totals are the district’s {CDD_FY} gross figure per home. HOA figures come from listings, not association
+            statements. A dash means we could not confirm it. Facts checked {REVIEWED.facts}.
           </p>
           <ScrollTable label="Avenir neighborhood comparison table" className="mt-8">
             <table className="min-w-[72rem] w-full divide-y divide-slate-200 text-left">

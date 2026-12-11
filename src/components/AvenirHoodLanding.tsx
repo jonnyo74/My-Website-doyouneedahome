@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
+import AvenirHeroPhoto from '@/components/AvenirHeroPhoto'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import AbacoaListings from '@/components/AbacoaListings'
 import AvenirMapSection from '@/components/avenirMap/AvenirMapSection'
@@ -125,7 +126,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
 
       {/* Hero */}
       <section id="ah-hero" className="border-b border-slate-200 bg-gradient-to-b from-amber-50/70 to-white">
-        <div className={`${wrap} grid gap-10 px-6 pb-12 pt-12 sm:px-8 sm:pt-16 ${page.photo ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center' : ''}`}>
+        <div className={`${wrap} grid gap-10 px-6 pb-12 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start`}>
           <div>
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
@@ -163,12 +164,14 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               </ul>
             </nav>
           </div>
-          {page.photo && (
+          {page.photo ? (
             <figure className="mx-auto w-full max-w-xl lg:max-w-none">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={page.photo.src} alt={page.photo.alt} width={page.photo.width} height={page.photo.height} fetchPriority="high" decoding="async" className="aspect-[4/3] w-full rounded-3xl object-cover" />
               <figcaption className="mt-2 text-xs leading-5 text-slate-600">{page.photo.credit}</figcaption>
             </figure>
+          ) : (
+            <AvenirHeroPhoto neighborhood={page.fullName} />
           )}
         </div>
       </section>

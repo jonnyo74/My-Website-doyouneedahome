@@ -30,6 +30,9 @@ PURE = {
     'esprit': [sub('Esprit At Avenir'), com('Esprit At Avenir'), sub('Avenir Pod 16')],
     'lambiance': [sub('Lambiance At Avenir'), com('Lambiance At Avenir')],
     'solana-bay': [sub('Solana Bay At Avenir'), sub('Solana Bay'), com('Solana Bay At Avenir'), com('Solana Bay'), sub('Avenir Pod 9')],
+    'watermark': [com('Watermark By Toll Brs At Avenir'), com('Watermark At Avenir'), com('Watermark By Toll Br'), com('Watermark'), sub('Watermark At Avenir')],
+    'windgate': [com('Windgate At Avenir'), com('Windgate'), sub('Windgate At Avenir'), sub('Windgate'), com('Avenir-Windgate')],
+    'la-terre': [com('La Terre At Avenir'), com('La Terre'), sub('La Terre At Avenir'), sub('LaTerre At Avenir'), sub('Avenir - La Terre'), com('Avenir - La Terre')],
 }
 
 def listings(s):
@@ -56,8 +59,11 @@ def hood(x):
 everything = {**pull(ALL), **pull(ALL, {'soldOnly': True})}
 truth = {}
 for k, x in everything.items(): truth.setdefault(hood(x), set()).add(k)
-out, ok = {}, True
+# Optional: pass keys to refresh only those, keeping the other entries as they are.
+ONLY = sys.argv[1:]
+out, ok = (json.load(open('scripts/data/avenir-hood-scopes.json')) if ONLY else {}), True
 for key, locs in PURE.items():
+    if ONLY and key not in ONLY: continue
     got = {**pull(locs), **pull(locs, {'soldOnly': True})}
     foreign = {k: hood(x) for k, x in got.items() if hood(x) not in (key, None)}
     missed = truth.get(key, set()) - set(got)
@@ -66,6 +72,6 @@ for key, locs in PURE.items():
         for k in missed:
             x = everything[k]; print('   missed', x['address']['fullStreetAddress'], x['addressStandard'].get('communityName'), x['listingAttribute'].get('subdivisionInfo'))
     if foreign: print('   FOREIGN', foreign); ok = False
-    out[key] = {'locations': locs, 'checked': '2026-12-10', 'rows': len(got), 'missed': sorted(missed)}
+    out[key] = {'locations': locs, 'checked': '2026-12-11', 'rows': len(got), 'missed': sorted(missed)}
 json.dump(out, open('scripts/data/avenir-hood-scopes.json', 'w'), indent=1)
 sys.exit(0 if ok else 1)
