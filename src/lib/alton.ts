@@ -59,13 +59,23 @@ export const PHOTOS: AltonPhoto[] = [
   { src: '/images/alton/alton-model-primary-bath-vanity.webp', alt: 'Primary bathroom with dual vessel sinks, framed mirrors and marble mosaic tile in a furnished Alton model home', caption: 'Primary bath vanity and soaking tub.', width: 1600, height: 1200, gallery: 'upstairs', slot: 'model' },
   { src: '/images/alton/alton-model-loft-game-room.webp', alt: 'Upstairs loft with white brick wall, sectional sofa and game table in a furnished Alton model home', caption: 'Upstairs loft.', width: 1600, height: 1200, gallery: 'upstairs', slot: 'model' },
   { src: '/images/alton/alton-model-great-room-pool-view.webp', alt: 'Living area with sliding glass doors looking out to a small courtyard pool in a furnished Alton model home', caption: 'Living area with a view to the pool.', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
+  { src: '/images/alton/alton-028.webp', alt: 'Covered patio outdoor kitchen with a built-in grill, stainless hood, undercounter fridge and a stone-tile backsplash', caption: 'Outdoor kitchen on the covered patio of the model home', width: 1600, height: 1200, gallery: 'outdoor', slot: 'model' },
+  { src: '/images/alton/alton-041.webp', alt: 'Wide kitchen with a large island, pendant lights and a dining nook visible beyond', caption: 'Kitchen with the dining nook behind it', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-045.webp', alt: 'Bright kitchen with white cabinets, a granite-topped island and white barstools', caption: 'Island kitchen with seating', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-068.webp', alt: 'Gray-cabinet kitchen with a large granite island, pot filler, double refrigerator and pendant lights', caption: 'Kitchen with a large island', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-037.webp', alt: 'Round black dining table with white chairs and a chandelier, with a pool visible through the window', caption: 'Breakfast nook overlooking the pool', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-065.webp', alt: 'Two-story foyer with an iron-railed staircase, paneled walls and a marble-inlay floor, with the living room beyond', caption: 'Foyer looking through to the living room', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-026.webp', alt: 'Dark-cabinet kitchen with a granite island and a breakfast nook', caption: 'Kitchen with an adjoining nook', width: 1600, height: 1200, gallery: 'living', slot: 'model' },
+  { src: '/images/alton/alton-050.webp', alt: 'Primary bath with a double vessel-sink vanity, granite top and a mother-of-pearl backsplash', caption: 'Primary bath double vanity', width: 1600, height: 1200, gallery: 'upstairs', slot: 'model' },
+  { src: '/images/alton/alton-053.webp', alt: 'Primary bedroom with a tray ceiling, chandelier and sheer curtains over a large window', caption: 'Primary bedroom with a tray ceiling', width: 1600, height: 1200, gallery: 'upstairs', slot: 'model' },
+  { src: '/images/alton/alton-073.webp', alt: 'Bedroom with blue-gray walls, a gold-toned chandelier and a bed with a wood sleigh headboard', caption: 'Primary bedroom', width: 1600, height: 1200, gallery: 'upstairs', slot: 'model' },
 ]
 /** Furnished model-home gallery. Staging, pool and finishes are the builder's and are not standard on every home. */
 export const MODEL_PHOTOS = PHOTOS.filter((p) => p.slot === 'model')
 export const MODEL_GALLERIES: { id: NonNullable<AltonPhoto['gallery']>; title: string }[] = [
   { id: 'outdoor', title: 'Pools and outdoor living' },
   { id: 'living', title: 'Kitchen, dining and great room' },
-  { id: 'upstairs', title: 'Primary bath and loft' },
+  { id: 'upstairs', title: 'Bedrooms, baths and loft' },
 ]
 export const MODEL_NOTE = 'A furnished Alton model home. Furniture, pool, outdoor kitchen and finishes shown are the builder\'s staging and upgrades, not standard on every home. Ask for the specifics of any home you are considering.'
 export const photoFor = (slot: AltonPhoto['slot']) => PHOTOS.find((p) => p.slot === slot)

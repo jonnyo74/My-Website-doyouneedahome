@@ -49,3 +49,18 @@ Reviewed and not used: alton-078/079 (themed child's bedroom), alton-084 (Club p
 | alton-model-game-room-bar.webp | alton-049.jpg | Game room, pool table, bar | same |
 
 Sweep result (alton-001 to 084 sampled across the whole range): the set is the furnished model home plus the Club pool. No entrance, streetscape, Town Center, park or aerial frames exist in it. Skipped: alton-024, 076, 077 (builder-branded doormat in frame), 059 (framed personal photo), 003 (near-duplicate of existing outdoor shots).
+
+| File | Original (OneDrive, unchanged) | Shows | Gallery |
+|---|---|---|---|
+| alton-028.webp | alton-028.jpg | Covered-patio outdoor kitchen | Pools and outdoor living |
+| alton-041.webp | alton-041.jpg | Kitchen with dining nook beyond | Kitchen, dining and great room |
+| alton-045.webp | alton-045.jpg | White-cabinet island kitchen | same |
+| alton-068.webp | alton-068.jpg | Gray-cabinet kitchen, large island | same |
+| alton-037.webp | alton-037.jpg | Breakfast nook | same |
+| alton-065.webp | alton-065.jpg | Foyer looking to living room | same |
+| alton-026.webp | alton-026.jpg | Dark-cabinet kitchen with nook (energy-program flyers sit on the island) | same |
+| alton-050.webp | alton-050.jpg | Primary bath double vanity | Bedrooms, baths and loft |
+| alton-053.webp | alton-053.jpg | Primary bedroom, tray ceiling | same |
+| alton-073.webp | alton-073.jpg | Primary bedroom | same |
+
+Held for John's call (possible duplicates of rooms already on the page): alton-056 (same patio as alton-055) and alton-014 (looks like the primary bath already shown).
