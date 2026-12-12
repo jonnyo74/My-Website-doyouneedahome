@@ -63,7 +63,7 @@
         <div class="tile">
           <div class="lab">{{ m.label }}</div>
           <div class="val">{{ m | metric }}</div>
-          <div class="chg"><b>{{ m.pct | arrow }} {{ m.pct | signed }}</b> <span>from {{ m | metric_prior }}</span></div>
+          <div class="chg"><b><span class="ar">{{ m.pct | arrow }}</span> {{ m.pct | signed }}</b> <span>from {{ m | metric_prior }}</span></div>
         </div>
         {% endfor %}
       </div>
