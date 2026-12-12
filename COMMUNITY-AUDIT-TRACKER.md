@@ -325,10 +325,10 @@ Research: `docs/historic-wpb/`.
 | Sunshine Park | /communities/sunshine-park | Live (2026-12-12, PR #254) | Batch 2, HD-18. Local-only: history from the marker text the City Commission approved in May 2025 (Res. 108-25) and the Rice House nomination |
 | Northwood Hills | /communities/northwood-hills | Live (2026-12-12, PR #254) | Batch 2, HD-09. Local-only: Pinewood link from two nominations, the rest attributed to the neighborhood association |
 | Northboro Park | /communities/northboro-park | Live (2026-12-12, PR #254) | Batch 2, HD-06. Same listing method and interim hero |
-| Historic Northwest | /communities/historic-northwest | Built, awaiting merge | Batch 3, HD-05. Nomination plus the Historical Society's Styx and segregation pages; Styx removal attributed source by source. City line (127 acres) is larger than the NR district (70). Interim hero is a stucco house, not the district's frame type |
-| Northwood Harbor | /communities/northwood-harbor | Built, awaiting merge | Batch 3, HD-02. Local-only: history from the City's 2007 draft district document |
-| West Northwood | /communities/west-northwood | Built, awaiting merge | Batch 3, HD-08. 18 houses on 36th Street; no written history online, so the page keeps to City and county records. Listings usually empty |
-| Vedado-Hillcrest | /communities/vedado | Built, awaiting merge | Batch 3, HD-15. Nomination, including the state letter on the Hillcrest removals. Post-war district; interim hero is a 1920s stucco house |
+| Historic Northwest | /communities/historic-northwest | Live (2026-12-12, PR #260) | Batch 3, HD-05. Nomination plus the Historical Society's Styx and segregation pages; Styx removal attributed source by source. City line (127 acres) is larger than the NR district (70). Interim hero is a stucco house, not the district's frame type |
+| Northwood Harbor | /communities/northwood-harbor | Live (2026-12-12, PR #260) | Batch 3, HD-02. Local-only: history from the City's 2007 draft district document |
+| West Northwood | /communities/west-northwood | Live (2026-12-12, PR #260) | Batch 3, HD-08. 18 houses on 36th Street; no written history online, so the page keeps to City and county records. Listings usually empty |
+| Vedado-Hillcrest | /communities/vedado | Live (2026-12-12, PR #260) | Batch 3, HD-15. Nomination, including the state letter on the Hillcrest removals. Post-war district; interim hero is a 1920s stucco house |
 
 ## Batch 1 closeout (2026-12-12)
 
