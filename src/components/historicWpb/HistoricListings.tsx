@@ -193,9 +193,8 @@ export function HistoricListings({ names, pageSize = 6, empty, only }: { names: 
         </button>
       )}
       <p className="mt-4 text-xs leading-6 text-slate-500">
-        Active single-family listings from the MLS feed, read {retrievedLabel(view.payload.retrieved)}, kept only where the listing’s map position falls inside a City of West
-        Palm Beach historic district boundary. A home on a boundary street should be confirmed with the City. Pool and guest house filters use what the listing reports. Homes
-        marked coming soon and listings with a withheld address are not shown. Information is deemed reliable but not guaranteed.
+        Active single-family listings from the MLS feed, updated {retrievedLabel(view.payload.retrieved)}. Only homes inside the City’s{' '}
+        {only ? 'district boundary' : 'historic district boundaries'} are shown. Information is deemed reliable but not guaranteed.
       </p>
     </div>
   )

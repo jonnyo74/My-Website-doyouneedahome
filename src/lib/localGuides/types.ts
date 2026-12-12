@@ -82,6 +82,7 @@ export interface LocalGuide {
     scope?: AbacoaScope
     /** "homes", "condos" */
     noun: string
+    /** Shown with name-scoped listings. District guides keep it as a record of scope; the footnote under their listings already says it. */
     areaNote: string
     intro: string
   }
