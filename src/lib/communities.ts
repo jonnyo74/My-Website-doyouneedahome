@@ -254,7 +254,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Boca Raton', time: '25 min' },
       { destination: 'Miami', time: '70–90 min' },
     ],
-    linkedNeighborhoods: ['ibis', 'el-cid', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes', 'prado'],
+    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes', 'prado'],
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'West Palm Beach Condos',
@@ -3935,6 +3935,24 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Homes', value: 'Historic Mediterranean cottages and luxury renovations' },
       { label: 'Amenities', value: 'Waterfront parks, marinas, walkable to restaurants' },
+    ],
+  },
+  {
+    slug: 'historic-west-palm-beach',
+    name: 'Historic West Palm Beach',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    searchCity: 'West Palm Beach',
+    metaTitle: 'Historic West Palm Beach Homes for Sale | District Map & Guide',
+    metaDescription:
+      'Homes for sale inside West Palm Beach’s 19 City historic districts, with a district map, house style guide, designation rules and sourced neighborhood histories.',
+    dateModified: '2026-12-12',
+    description: 'Homes for sale in the City of West Palm Beach’s historic districts, with a district map and sourced neighborhood guide.',
+    overview:
+      'A guide to the 1910s–1940s neighborhoods the City of West Palm Beach protects as historic districts: El Cid, Flamingo Park, Grandview Heights, Old Northwood, the Historic Northwest and more.',
+    quickFacts: [
+      { label: 'Districts', value: '19 City historic districts, 15 residential' },
+      { label: 'Homes', value: 'Mediterranean and Mission Revival, Frame Vernacular, bungalows' },
     ],
   },
   {

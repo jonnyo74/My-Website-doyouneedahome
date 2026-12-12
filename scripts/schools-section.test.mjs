@@ -60,7 +60,7 @@ test('every outbound URL is https and the four counties are covered', () => {
 
 const BESPOKE = [
   'AbacoaLanding', 'AbacoaVillageLanding', 'AdmiralsCoveLanding', 'AltonLanding', 'ArtistryLanding', 'AvenirLanding', 'AvenirHoodLanding', 'BallenIslesLanding',
-  'BearsClubLanding', 'EastpointeLanding', 'FrenchmansCreekLanding', 'IbisLanding', 'JonathansLandingLanding', 'JupiterCountryClubLanding',
+  'BearsClubLanding', 'EastpointeLanding', 'FrenchmansCreekLanding', 'HistoricWpbLanding', 'IbisLanding', 'JonathansLandingLanding', 'JupiterCountryClubLanding',
   'JupiterInletColonyLanding', 'LoxahatcheeClubLanding', 'MirasolLanding', 'OldPalmLanding', 'PantherNationalLanding', 'PgaNationalLanding',
   'PgaNeighborhoodLanding', 'SonomaIslesLanding', 'TrumpNationalLanding',
   'templates/CategoryPage', 'templates/CityHub', 'templates/CommunityPage', 'templates/MasterHub', 'templates/SubCommunity',
