@@ -3,8 +3,8 @@ import { leadMagnets } from '@/lib/leadMagnets'
 import LeadMagnetLanding from '@/components/leadMagnet/LeadMagnetLanding'
 import CountyMarketTables from '@/components/leadMagnet/CountyMarketTables'
 import CountySupplyChart from '@/components/leadMagnet/CountySupplyChart'
-// The same September 2026 data file the PDF is built from.
-import pbcMarket from '../../../scripts/pbc-county-report/data/pbc-market-2026-09.json'
+// The same October 2026 data file the PDF is built from.
+import pbcMarket from '../../../scripts/pbc-county-report/data/pbc-market-2026-10.json'
 
 const magnet = leadMagnets['palm-beach-county-market-report']
 

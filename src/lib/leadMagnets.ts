@@ -131,12 +131,12 @@ export const GUIDE_EDITION = '2026 Edition'
  * Publication month of the three county market reports (Palm Beach, Martin,
  * St. Lucie). The edition month and the data month are the same month.
  */
-export const COUNTY_REPORT_EDITION = 'September 2026'
+export const COUNTY_REPORT_EDITION = 'October 2026'
 /** The month the county report statistics actually cover. */
-export const COUNTY_REPORT_DATA_MONTH = 'September 2026'
+export const COUNTY_REPORT_DATA_MONTH = 'October 2026'
 /** Source line printed in all three county report PDFs. */
 export const COUNTY_REPORT_SOURCE =
-  'BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®), September 2026'
+  'BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®), October 2026'
 
 // Counts printed on the guide landing pages and covers are derived from the
 // content files so they can never drift out of sync with what is actually in
@@ -154,13 +154,13 @@ const CONDO_QUESTION_COUNT =
 
 export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
   // ───────────────────────────────────────────────────────────────────────────
-  // Built by scripts/pbc-county-report/ from data/pbc-market-2026-09.json, which
+  // Built by scripts/pbc-county-report/ from data/pbc-market-2026-10.json, which
   // the landing-page tables also read. Replaces the two July-data Palm Beach
   // County reports (single-family and condo-townhome) — both property types are
   // in this one PDF. Past activity only: no predictions, no valuation claims.
   'palm-beach-county-market-report': {
     key: 'palm-beach-county-market-report',
-    id: 'palm-beach-county-market-report-2026-09',
+    id: 'palm-beach-county-market-report-2026-10',
     kind: 'market-report',
     title: 'Palm Beach County Market Report',
     shortTitle: 'Palm Beach County Market Report',
@@ -168,17 +168,17 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     edition: COUNTY_REPORT_EDITION,
     dataMonth: COUNTY_REPORT_DATA_MONTH,
     dataAttribution: `${COUNTY_REPORT_DATA_MONTH} Palm Beach County market data (BeachesMLS)`,
-    fileName: 'palm-beach-county-market-report-september-2026.pdf',
+    fileName: 'palm-beach-county-market-report-october-2026.pdf',
     coverImage: '/images/reports/palm-beach-county-cover.webp',
     coverImageLarge: '/images/reports/palm-beach-county-cover-lg.webp',
     coverAlt:
-      'Cover of the Palm Beach County Market Report, September 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
+      'Cover of the Palm Beach County Market Report, October 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
     crmTag: 'Lead Magnet - Palm Beach County Market Report',
     landingPage: '/palm-beach-county-market-report',
     ctaEyebrow: `Free — ${COUNTY_REPORT_DATA_MONTH} Palm Beach County Numbers`,
     ctaHeadline: 'What Palm Beach County Homes Actually Sold For',
     ctaDescription:
-      `In ${COUNTY_REPORT_DATA_MONTH}, the typical house sold for $656,000 and went under contract in 43 days, at 94.7% of asking. Condos are a different market: 6.8 months of supply and 53 days. See both, and what each means for your offer or your asking price.`,
+      `In ${COUNTY_REPORT_DATA_MONTH}, the typical house sold for $682,500 and went under contract in 37 days, at 94.2% of asking. Condos are a different market: 7.1 months of supply and 53 days. See both, and what each means for your offer or your asking price.`,
     ctaButtonLabel: 'Send Me the Numbers',
     benefits: [
       `What houses and condos actually sold for in ${COUNTY_REPORT_DATA_MONTH}, and how fast`,
@@ -186,33 +186,33 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       'How much is for sale now versus a year ago, so you can see who has the upper hand',
     ],
     keyStats: [
-      { value: '$656,000', label: 'Single-Family Median', sub: '+6.7% year over year' },
-      { value: '3.6', label: 'Single-Family Months of Supply', sub: 'down from 5.0' },
-      { value: '$310,000', label: 'Condo/Townhome Median', sub: '+3.3% year over year' },
-      { value: '6.8', label: 'Condo/Townhome Months of Supply', sub: 'down from 8.8' },
+      { value: '$682,500', label: 'Single-Family Median', sub: '+6.1% year over year' },
+      { value: '3.9', label: 'Single-Family Months of Supply', sub: 'down from 5.1' },
+      { value: '$300,000', label: 'Condo/Townhome Median', sub: '−4.8% year over year' },
+      { value: '7.1', label: 'Condo/Townhome Months of Supply', sub: 'down from 9.1' },
     ],
     subheadline:
       'Prices, inventory, pace and negotiating conditions across Palm Beach County, with single-family homes and condos/townhomes measured separately.',
     metaTitle: `Palm Beach County Real Estate Market Report | ${COUNTY_REPORT_EDITION}`,
     metaDescription:
-      'Palm Beach County September 2026: single-family median $656,000 at 3.6 months of supply; condos/townhomes $310,000 at 6.8 months. Free PDF with year-over-year tables.',
+      'Palm Beach County October 2026: single-family median $682,500 at 3.9 months of supply; condos/townhomes $300,000 at 7.1 months. Free PDF with year-over-year tables.',
     summaryHeading: `What the ${COUNTY_REPORT_DATA_MONTH} Numbers Say`,
     summary:
-      'Single-family homes and condos/townhomes behaved like two different markets in Palm Beach County in September 2026. Single-family supply tightened from 5.0 to 3.6 months as active inventory fell 19.6% to 4,481, and median days to contract dropped from 51 to 43, even though closed sales slipped 2.7% to 1,132. The median sale price was $656,000, against $615,000 a year earlier, and the typical sale closed at 94.7% of original list price. That reads as seller-leaning. Condos and townhomes still leave more room to negotiate at 6.8 months of supply, with a median of 53 days to contract and sales closing at 93.2% of original list price, but inventory fell 15.3% and supply is down from 8.8 months, so that room is narrower than it was a year ago.',
+      'Single-family homes and condos/townhomes behaved like two different markets in Palm Beach County in October 2026. Single-family supply tightened from 5.1 to 3.9 months as active inventory fell 16.8% to 4,801, and median days to contract dropped from 51 to 37, even though closed sales fell 13.8% to 1,080. The median sale price was $682,500, against $643,000 a year earlier, and the typical sale closed at 94.2% of original list price. That reads as seller-leaning. Condos and townhomes still leave more room to negotiate at 7.1 months of supply, with a median of 53 days to contract and sales closing at 93.0% of original list price, but inventory fell 14.0% and supply is down from 9.1 months, so that room is narrower than it was a year ago. The condo/townhome median was $300,000, against $315,000 a year earlier; a county median moves with which buildings and price points traded that month, so it is not a measure of what any one unit is worth.',
     takeaways: [
-      'Single-family: 1,132 closed sales (−2.7%), median $656,000 (+6.7%), 3.6 months of supply, down from 5.0.',
-      'Single-family median days to contract fell from 51 to 43, and sales closed at 94.7% of original list price, up from 93.4%.',
-      'Condo/townhome: 782 closed sales (−4.3%), median $310,000 (+3.3%), 6.8 months of supply, down from 8.8.',
-      'Condo/townhome sales closed at 93.2% of original list price, with a median of 53 days to contract, down from 65.',
-      'Active inventory fell 19.6% for single-family homes and 15.3% for condos and townhomes.',
-      '44.7% of single-family and 61.1% of condo/townhome closings were paid in cash, calculated from the reported counts.',
+      'Single-family: 1,080 closed sales (−13.8%), median $682,500 (+6.1%), 3.9 months of supply, down from 5.1.',
+      'Single-family median days to contract fell from 51 to 37, and sales closed at 94.2% of original list price, up from 93.5%.',
+      'Condo/townhome: 772 closed sales (+0.5%), median $300,000 (−4.8%), 7.1 months of supply, down from 9.1.',
+      'Condo/townhome sales closed at 93.0% of original list price, up from 91.4%, with a median of 53 days to contract, down from 72.',
+      'Active inventory fell 16.8% for single-family homes and 14.0% for condos and townhomes.',
+      '45.9% of single-family and 59.7% of condo/townhome closings were paid in cash, calculated from the reported counts.',
     ],
     audienceColumns: [
       {
         heading: 'If You Are Buying',
         points: [
-          'See how 3.6 months of single-family supply and a 43-day median contract time shape how ready you need to be.',
-          'Understand the negotiating room 6.8 months of condo/townhome supply still gives buyers, and why it is narrower than a year ago.',
+          'See how 3.9 months of single-family supply and a 37-day median contract time shape how ready you need to be.',
+          'Understand the negotiating room 7.1 months of condo/townhome supply still gives buyers, and why it is narrower than a year ago.',
           'Base offers on what homes actually closed at relative to original list price, not on asking prices.',
         ],
       },
@@ -228,7 +228,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     faqs: [
       {
         q: 'What data is in the Palm Beach County Market Report?',
-        a: 'September 2026 county-level figures for Palm Beach County single-family homes and condos/townhomes: closed sales, paid-in-cash sales, median sale price, percent of original list price received, median days to contract, active inventory and months of supply, each compared with September 2025, plus guidance for buyers and sellers. Source: BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®).',
+        a: 'October 2026 county-level figures for Palm Beach County single-family homes and condos/townhomes: closed sales, paid-in-cash sales, median sale price, percent of original list price received, median days to contract, active inventory and months of supply, each compared with October 2025, plus guidance for buyers and sellers. Source: BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®).',
       },
       {
         q: 'Does it include figures for my city or neighborhood?',
@@ -236,7 +236,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       },
       {
         q: 'Does it cover condos as well as houses?',
-        a: 'Yes. Single-family homes and condos/townhomes are reported separately, because in September 2026 they were behaving like two different markets: 3.6 months of supply for single-family homes against 6.8 for condos and townhomes.',
+        a: 'Yes. Single-family homes and condos/townhomes are reported separately, because in October 2026 they were behaving like two different markets: 3.9 months of supply for single-family homes against 7.1 for condos and townhomes.',
       },
       {
         q: 'Is the report really free?',
@@ -494,14 +494,14 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
 
   // ───────────────────────────────────────────────────────────────────────────
   // The Martin and St. Lucie county reports. Every figure below comes from the
-  // September 2026 data files the PDFs are built from — scripts/pbc-county-report/
-  // data/{martin,st-lucie}-market-2026-09.json — and the landing-page tables
+  // October 2026 data files the PDFs are built from — scripts/pbc-county-report/
+  // data/{martin,st-lucie}-market-2026-10.json — and the landing-page tables
   // read those same files. Past activity only: no predictions, no valuation
-  // claims. Both condo medians rest on small samples (90 and 91 closings) and
-  // must never be presented as a blanket increase in condo values.
+  // claims. Both condo medians rest on small samples (89 and 81 closings) and
+  // must never be presented as a change in condo values.
   'martin-county-market-report': {
     key: 'martin-county-market-report',
-    id: 'martin-county-market-report-2026-09',
+    id: 'martin-county-market-report-2026-10',
     kind: 'market-report',
     title: 'Martin County Market Report',
     shortTitle: 'Martin County Market Report',
@@ -509,17 +509,17 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     edition: COUNTY_REPORT_EDITION,
     dataMonth: COUNTY_REPORT_DATA_MONTH,
     dataAttribution: `${COUNTY_REPORT_DATA_MONTH} Martin County market data (BeachesMLS)`,
-    fileName: 'martin-county-market-report-september-2026.pdf',
+    fileName: 'martin-county-market-report-october-2026.pdf',
     coverImage: '/images/reports/martin-county-cover.webp',
     coverImageLarge: '/images/reports/martin-county-cover-lg.webp',
     coverAlt:
-      'Cover of the Martin County Market Report, September 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
+      'Cover of the Martin County Market Report, October 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
     crmTag: 'Lead Magnet - Martin County Market Report',
     landingPage: '/martin-county-market-report',
     ctaEyebrow: `Free — ${COUNTY_REPORT_DATA_MONTH} Martin County Numbers`,
-    ctaHeadline: 'Martin County Houses Are Selling Three Weeks Faster',
+    ctaHeadline: 'Martin County Has Less for Sale Than a Year Ago',
     ctaDescription:
-      `In ${COUNTY_REPORT_DATA_MONTH}, houses went under contract in 39 days, down from 62 a year ago, and what is for sale dropped by nearly a fifth. The typical house sold for $600,000. Every number is Martin County \u2014 Stuart, Palm City, Hobe Sound and Port Salerno \u2014 not Palm Beach County.`,
+      `In ${COUNTY_REPORT_DATA_MONTH}, the typical house sold for $628,000 and went under contract in 50 days, and single-family supply fell from 5.0 to 3.9 months. Condo and townhome listings dropped by nearly a quarter. Every number is Martin County \u2014 Stuart, Palm City, Hobe Sound and Port Salerno \u2014 not Palm Beach County.`,
     ctaButtonLabel: 'Send Me the Numbers',
     benefits: [
       `What houses and condos actually sold for in ${COUNTY_REPORT_DATA_MONTH}, and how fast`,
@@ -527,32 +527,32 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       'Martin County only, never blended with Palm Beach County',
     ],
     keyStats: [
-      { value: '$600,000', label: 'Single-Family Median', sub: '+5.3% year over year' },
-      { value: '3.6', label: 'Single-Family Months of Supply', sub: 'down from 5.1' },
-      { value: '39', label: 'Single-Family Days to Contract', sub: 'down from 62' },
-      { value: '5.1', label: 'Condo/Townhome Months of Supply', sub: 'down from 7.9' },
+      { value: '$628,000', label: 'Single-Family Median', sub: '+4.7% year over year' },
+      { value: '3.9', label: 'Single-Family Months of Supply', sub: 'down from 5.0' },
+      { value: '50', label: 'Single-Family Days to Contract', sub: 'down from 56' },
+      { value: '5.4', label: 'Condo/Townhome Months of Supply', sub: 'down from 8.3' },
     ],
     subheadline:
       'Stuart, Palm City, Hobe Sound, Port Salerno and the rest of Martin County, measured on their own county’s numbers rather than Palm Beach County’s.',
     metaTitle: `Martin County Real Estate Market Report | ${COUNTY_REPORT_EDITION}`,
     metaDescription:
-      'Martin County September 2026: single-family median $600,000 at 3.6 months of supply; condos/townhomes at 5.1 months. Year-over-year tables in a free PDF.',
+      'Martin County October 2026: single-family median $628,000 at 3.9 months of supply; condos/townhomes at 5.4 months. Year-over-year tables in a free PDF.',
     summaryHeading: `What the ${COUNTY_REPORT_DATA_MONTH} Numbers Say`,
     summary:
-      'Martin County recorded fewer active listings in September 2026 than a year earlier, for both property types. Single-family closed sales fell 4.0% to 168 while active inventory fell 18.1% to 682, taking months of supply from 5.1 to 3.6. Median days to contract dropped from 62 to 39, the typical sale closed at 94.6% of original list price, and the median sale price was $600,000, compared with $570,000 in September 2025. That combination reads as seller-leaning. Condos and townhomes are closer to balanced: supply fell from 7.9 to 5.1 months, the largest move in either property type, and sales closed at 92.3% of original list price, up from 89.0%. Closings rose 13.9% to 90, though median days to contract lengthened from 80 to 89. The condo/townhome median rose 8.0% to $237,500, but it rests on only 90 closings, so it reflects the mix of units that happened to sell rather than a change in what any particular condo is worth.',
+      'Martin County recorded fewer active listings in October 2026 than a year earlier, for both property types. Single-family closed sales fell 17.7% to 144 while active inventory fell 11.9% to 728, taking months of supply from 5.0 to 3.9. Median days to contract dropped from 56 to 50, the typical sale closed at 94.6% of original list price, and the median sale price was $628,000, compared with $600,000 in October 2025. That combination reads as seller-leaning. Condos and townhomes are close to balanced: supply fell from 8.3 to 5.4 months, the largest move in either property type, on 23.9% fewer listings, and sales closed at 93.4% of original list price, up from 91.0%. Closings rose 2.3% to 89 and median days to contract fell from 70 to 45. The condo/townhome median rose 4.4% to $235,000, but it rests on only 89 closings, so it reflects the mix of units that happened to sell rather than a change in what any particular condo is worth.',
     takeaways: [
-      'Single-family: 168 closed sales (−4.0%), median $600,000 (+5.3%), 3.6 months of supply, down from 5.1.',
-      'Single-family median days to contract fell from 62 to 39, and sales closed at 94.6% of original list price, up from 93.1%.',
-      'Condo/townhome: 90 closed sales (+13.9%), 5.1 months of supply, down from 7.9, at 92.3% of original list price.',
-      'The +8.0% condo/townhome median rests on only 90 closings. It is not a blanket conclusion about condo values.',
-      'Active inventory fell 18.1% for single-family homes and 24.8% for condos and townhomes.',
-      '33.3% of single-family and 58.9% of condo/townhome closings were paid in cash, calculated from the reported counts.',
+      'Single-family: 144 closed sales (−17.7%), median $628,000 (+4.7%), 3.9 months of supply, down from 5.0.',
+      'Single-family median days to contract fell from 56 to 50, and sales closed at 94.6% of original list price, up from 93.3%.',
+      'Condo/townhome: 89 closed sales (+2.3%), 5.4 months of supply, down from 8.3, at 93.4% of original list price, with median days to contract down from 70 to 45.',
+      'The +4.4% condo/townhome median rests on only 89 closings. It is not a blanket conclusion about condo values.',
+      'Active inventory fell 11.9% for single-family homes and 23.9% for condos and townhomes.',
+      '50.0% of single-family and 60.7% of condo/townhome closings were paid in cash, calculated from the reported counts.',
     ],
     audienceColumns: [
       {
         heading: 'If You Are Buying',
         points: [
-          'See how 3.6 months of single-family supply and a 39-day median contract time shape how ready you need to be.',
+          'See how 3.9 months of single-family supply and a 50-day median contract time shape how ready you need to be.',
           'Anchor offers to what homes actually closed at, relative to original list price, by property type.',
           'Know which condo and townhome figures rest on small samples before you read too much into them.',
         ],
@@ -569,15 +569,15 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     faqs: [
       {
         q: 'What data is in the Martin County Market Report?',
-        a: 'September 2026 county-level figures for Martin County single-family homes and condos/townhomes: closed sales, paid-in-cash sales, median sale price, percent of original list price received, median days to contract, active inventory and months of supply, each compared with September 2025. Source: BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®).',
+        a: 'October 2026 county-level figures for Martin County single-family homes and condos/townhomes: closed sales, paid-in-cash sales, median sale price, percent of original list price received, median days to contract, active inventory and months of supply, each compared with October 2025. Source: BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®).',
       },
       {
         q: 'Does it include figures for Stuart, Palm City, Hobe Sound or Port Salerno?',
         a: 'No. Every figure is a Martin County total. County numbers blend distinct local markets, and conditions in any one town or neighborhood can differ from the county median. For a specific area, we review recent sales and active competition there with you.',
       },
       {
-        q: 'Did Martin County condo values go up 8.0%?',
-        a: 'Not in any general sense. The condo/townhome median sale price was $237,500 in September 2026, compared with $220,000 a year earlier, but that median is based on only 90 closings. A sample that small moves with the mix of units that happened to sell, so it says nothing reliable about what any particular condo or townhome is worth.',
+        q: 'Did Martin County condo values go up 4.4%?',
+        a: 'Not in any general sense. The condo/townhome median sale price was $235,000 in October 2026, compared with $225,000 a year earlier, but that median is based on only 89 closings. A sample that small moves with the mix of units that happened to sell, so it says nothing reliable about what any particular condo or townhome is worth.',
       },
       {
         q: 'Is the report really free?',
@@ -614,7 +614,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
   // ───────────────────────────────────────────────────────────────────────────
   'st-lucie-county-market-report': {
     key: 'st-lucie-county-market-report',
-    id: 'st-lucie-county-market-report-2026-09',
+    id: 'st-lucie-county-market-report-2026-10',
     kind: 'market-report',
     title: 'St. Lucie County Market Report',
     shortTitle: 'St. Lucie County Market Report',
@@ -622,17 +622,17 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     edition: COUNTY_REPORT_EDITION,
     dataMonth: COUNTY_REPORT_DATA_MONTH,
     dataAttribution: `${COUNTY_REPORT_DATA_MONTH} St. Lucie County market data (BeachesMLS)`,
-    fileName: 'st-lucie-county-market-report-september-2026.pdf',
+    fileName: 'st-lucie-county-market-report-october-2026.pdf',
     coverImage: '/images/reports/st-lucie-county-cover.webp',
     coverImageLarge: '/images/reports/st-lucie-county-cover-lg.webp',
     coverAlt:
-      'Cover of the St. Lucie County Market Report, September 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
+      'Cover of the St. Lucie County Market Report, October 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
     crmTag: 'Lead Magnet - St. Lucie County Market Report',
     landingPage: '/st-lucie-county-market-report',
     ctaEyebrow: `Free — ${COUNTY_REPORT_DATA_MONTH} St. Lucie County Numbers`,
     ctaHeadline: 'Houses Are Near Balanced. Condo Buyers Still Have Choice.',
     ctaDescription:
-      `In ${COUNTY_REPORT_DATA_MONTH}, houses sold at 95.7% of asking in 52 days, so there was less room than most buyers expect. Condos ran 7.8 months of supply and 117 days, which is a different negotiation entirely. Both sets of numbers, in one free PDF.`,
+      `In ${COUNTY_REPORT_DATA_MONTH}, houses sold at 95.9% of asking in 49 days, so there was less room than most buyers expect. Condos had 7.9 months of supply against 5.4 for houses, which is a different negotiation entirely. Both sets of numbers, in one free PDF.`,
     ctaButtonLabel: 'Send Me the Numbers',
     benefits: [
       `What houses and condos actually sold for in ${COUNTY_REPORT_DATA_MONTH}, and how fast`,
@@ -640,34 +640,34 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       'St. Lucie County only, never blended with Palm Beach County',
     ],
     keyStats: [
-      { value: '$395,000', label: 'Single-Family Median', sub: '−1.3% year over year' },
-      { value: '5.2', label: 'Single-Family Months of Supply', sub: 'down from 5.5' },
-      { value: '95.7%', label: 'Single-Family List Price Received', sub: 'up from 95.0%' },
-      { value: '7.8', label: 'Condo/Townhome Months of Supply', sub: 'down from 9.5' },
+      { value: '$399,950', label: 'Single-Family Median', sub: '+2.6% year over year' },
+      { value: '5.4', label: 'Single-Family Months of Supply', sub: 'same as a year ago' },
+      { value: '95.9%', label: 'Single-Family List Price Received', sub: 'up from 95.0%' },
+      { value: '7.9', label: 'Condo/Townhome Months of Supply', sub: 'down from 9.1' },
     ],
     subheadline:
       'Port St. Lucie and the rest of St. Lucie County, measured on their own county’s numbers rather than Palm Beach County’s.',
     metaTitle: `St. Lucie County Real Estate Market Report | ${COUNTY_REPORT_EDITION}`,
     metaDescription:
-      'St. Lucie County September 2026: single-family median $395,000 at 5.2 months of supply; condos/townhomes at 7.8 months. Year-over-year tables in a free PDF.',
+      'St. Lucie County October 2026: single-family median $399,950 at 5.4 months of supply; condos/townhomes at 7.9 months. Year-over-year tables in a free PDF.',
     summaryHeading: `What the ${COUNTY_REPORT_DATA_MONTH} Numbers Say`,
     summary:
-      'St. Lucie County’s two property types sent different signals in September 2026. Single-family homes were close to balanced: supply eased from 5.5 to 5.2 months and the typical sale closed at 95.7% of original list price, up from 95.0%, but median days to contract rose from 44 to 52. The median sale price was $395,000, against $400,000 a year earlier, and closed sales slipped 8.7% to 464. Condos and townhomes remained buyer-leaning. Active inventory fell 10.6% to 635 and supply dropped from 9.5 months, yet 7.8 months still leaves buyers with options, and median days to contract lengthened from 69 to 117. The condo/townhome median rose 24.1% to $337,500, but it is based on only 91 closings in a county without much condo stock, so which buildings happened to trade moves it more than any change in what units are worth. Read it alongside supply and list-price-received figures, not as an increase in condo values.',
+      'St. Lucie County’s two property types sent different signals in October 2026. Single-family homes were close to balanced: supply held at 5.4 months, the same as a year earlier, the typical sale closed at 95.9% of original list price, up from 95.0%, and median days to contract edged up from 47 to 49. The median sale price was $399,950, against $390,000 a year earlier, while closed sales fell 19.5% to 389 and active listings were essentially level at 2,430. Condos and townhomes remained buyer-leaning. Active inventory fell 7.3% to 647 and supply dropped from 9.1 months, yet 7.9 months still leaves buyers with options. Median days to contract fell from 113 to 56 and sales closed at 94.7% of original list price, up from 89.0%, but on 81 closings in a county without much condo stock that is one month’s reading, not a trend. The condo/townhome median was $320,000, against $316,450 a year earlier; at that volume, which buildings happened to trade moves it more than any change in what units are worth.',
     takeaways: [
-      'Single-family: 464 closed sales (−8.7%), median $395,000 (−1.3%), 5.2 months of supply, down from 5.5.',
-      'Single-family sales closed at 95.7% of original list price, but median days to contract rose from 44 to 52.',
-      'Condo/townhome: 91 closed sales (−3.2%), 7.8 months of supply, down from 9.5, with median days to contract up from 69 to 117.',
-      'The +24.1% condo/townhome median rests on only 91 closings. It is not a universal increase in condo values.',
-      'Active inventory fell 1.3% to 2,384 single-family homes and 10.6% to 635 condos and townhomes.',
-      '27.6% of single-family and 42.9% of condo/townhome closings were paid in cash, calculated from the reported counts.',
+      'Single-family: 389 closed sales (−19.5%), median $399,950 (+2.6%), 5.4 months of supply, unchanged from a year ago.',
+      'Single-family sales closed at 95.9% of original list price, with median days to contract up from 47 to 49.',
+      'Condo/townhome: 81 closed sales (−1.2%), 7.9 months of supply, down from 9.1, with median days to contract down from 113 to 56.',
+      'The condo/townhome median rests on only 81 closings. It is not a measure of what condos are worth.',
+      'Active inventory rose 0.4% to 2,430 single-family homes and fell 7.3% to 647 condos and townhomes.',
+      '31.4% of single-family and 49.4% of condo/townhome closings were paid in cash, calculated from the reported counts.',
     ],
     audienceColumns: [
       {
         heading: 'If You Are Buying',
         points: [
-          'See why single-family sales closing at 95.7% of original list price can mean less room than you expect.',
-          'Understand the leverage 7.8 months of condo/townhome supply and a 117-day median contract time give buyers.',
-          'Judge a condo on its own building’s sales and finances, not a county median built on 91 closings.',
+          'See why single-family sales closing at 95.9% of original list price can mean less room than you expect.',
+          'Understand the leverage 7.9 months of condo/townhome supply gives buyers, and why sales closing at 94.7% of list price limit it.',
+          'Judge a condo on its own building’s sales and finances, not a county median built on 81 closings.',
         ],
       },
       {
@@ -682,15 +682,15 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     faqs: [
       {
         q: 'What data is in the St. Lucie County Market Report?',
-        a: 'September 2026 county-level figures for St. Lucie County single-family homes and condos/townhomes: closed sales, paid-in-cash sales, median sale price, percent of original list price received, median days to contract, active inventory and months of supply, each compared with September 2025. Source: BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®).',
+        a: 'October 2026 county-level figures for St. Lucie County single-family homes and condos/townhomes: closed sales, paid-in-cash sales, median sale price, percent of original list price received, median days to contract, active inventory and months of supply, each compared with October 2025. Source: BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®).',
       },
       {
         q: 'Does it include figures for Port St. Lucie?',
         a: 'No. Every figure is a St. Lucie County total. County numbers blend varied local markets, and conditions in any one city or neighborhood can differ from the county median. For a specific area, we review recent sales and active competition there with you.',
       },
       {
-        q: 'Did St. Lucie County condo values go up 24.1%?',
-        a: 'Not in any general sense. The condo/townhome median sale price was $337,500 in September 2026, compared with $272,000 a year earlier, but it is based on only 91 closings in a county without much condo stock. Read it alongside 7.8 months of supply, 635 active listings and 93.3% of original list price received, not as a universal increase in condo values.',
+        q: 'What does the St. Lucie County condo median tell me?',
+        a: 'Less than it seems. The condo/townhome median sale price was $320,000 in October 2026, compared with $316,450 a year earlier, but it is based on only 81 closings in a county without much condo stock. Read it alongside 7.9 months of supply, 647 active listings and 94.7% of original list price received, and judge any unit on its own building’s recent sales.',
       },
       {
         q: 'Is the report really free?',

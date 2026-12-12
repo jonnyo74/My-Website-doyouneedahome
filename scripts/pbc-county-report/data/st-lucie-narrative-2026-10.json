@@ -1,0 +1,119 @@
+{
+  "_note": "Month-specific copy. Strings are Jinja templates rendered against the market data file, so numbers are pulled from data rather than typed. Review every sentence when the data changes — the judgments (e.g. 'buyer-leaning') are not automatic. October 2026 changes from September: single-family inventory turned slightly POSITIVE (+0.4%) and months of supply was FLAT (5.4 both years), so every 'less on the market' and 'supply eased' sentence on the single-family side was rewritten. Single-family median turned positive (+2.6%). Condo days to contract FELL (113 to 56) and condo list-price received jumped (89.0% to 94.7%), so every 'contract time rose/lengthened' condo sentence was rewritten and buyer leverage was qualified. Condo volume is small (81 closings), so the median is still never framed as a change in values.",
+
+  "glanceLede": "Single-family inventory is level with a year ago while condo/townhome inventory is down, and the two property types are sending different signals. Here are the four key measures for each, side by side.",
+
+  "verdicts": [
+    {
+      "label": "Single-family homes",
+      "value": "{{ s.sfh.m.monthsSupply.current | dec1 }} months",
+      "verdict": "Balanced",
+      "note": "Supply unchanged from a year ago; sales closed at {{ s.sfh.m.olpReceived.current | dec1 }}% of original list price, and contract time edged up from {{ s.sfh.m.daysToContract.prior }} to {{ s.sfh.m.daysToContract.current }} days."
+    },
+    {
+      "label": "Condos & townhomes",
+      "value": "{{ s.condo.m.monthsSupply.current | dec1 }} months",
+      "verdict": "Buyer-leaning",
+      "note": "Supply down from {{ s.condo.m.monthsSupply.prior | dec1 }} months but still elevated; contract time fell from {{ s.condo.m.daysToContract.prior }} to {{ s.condo.m.daysToContract.current }} days, on a small number of sales."
+    }
+  ],
+
+  "numbersLede": "Every figure below is as reported for St. Lucie County. Percent change is year over year, {{ dataMonth }} versus {{ priorMonth }}.",
+
+  "insights": {
+    "heading": "What the Market Is Telling Us",
+    "lede": "What the {{ dataMonth }} figures point to, tied directly to the tables on page 3.",
+    "cards": [
+      {
+        "stat": "{{ s.sfh.m.monthsSupply.current | dec1 }} mo",
+        "statLabel": "Single-family months of supply",
+        "title": "Single-family sits close to balanced.",
+        "body": "Supply held at {{ s.sfh.m.monthsSupply.current | dec1 }} months, the same as in {{ priorMonth }}, and the typical sale closed at {{ s.sfh.m.olpReceived.current | dec1 }}% of original list price, up from {{ s.sfh.m.olpReceived.prior | dec1 }}%. Median days to contract edged up to {{ s.sfh.m.daysToContract.current }} from {{ s.sfh.m.daysToContract.prior }}. None of those three moved far from a year ago."
+      },
+      {
+        "stat": "{{ s.sfh.m.medianPrice.pct | signed }}",
+        "statLabel": "Single-family median price",
+        "title": "The single-family median edged up on fewer sales.",
+        "body": "The median sale price was {{ s.sfh.m.medianPrice.current | usd }}, compared with {{ s.sfh.m.medianPrice.prior | usd }} in {{ priorMonth }}, while closed sales fell {{ s.sfh.m.closedSales.pct | abspct }} to {{ s.sfh.m.closedSales.current | int }}. The county median has stayed between $395,000 and $402,500 across August, September and October, so this is not, on its own, evidence of a broad change in values."
+      },
+      {
+        "stat": "{{ s.sfh.m.inventory.pct | signed }}",
+        "statLabel": "Single-family active listings",
+        "title": "Single-family inventory is level with a year ago.",
+        "body": "Active single-family listings stood at {{ s.sfh.m.inventory.current | int }}, against {{ s.sfh.m.inventory.prior | int }} in {{ priorMonth }}. Both counties to the south have markedly fewer listings than a year ago; St. Lucie does not, which is part of why it still reads as the most balanced of the three."
+      },
+      {
+        "stat": "{{ s.condo.m.monthsSupply.current | dec1 }} mo",
+        "statLabel": "Condo/townhome months of supply",
+        "title": "Condos and townhomes remain buyer-leaning.",
+        "body": "Active inventory fell {{ s.condo.m.inventory.pct | abspct }} to {{ s.condo.m.inventory.current | int }} and supply dropped from {{ s.condo.m.monthsSupply.prior | dec1 }} months, yet {{ s.condo.m.monthsSupply.current | dec1 }} months still leaves buyers with options. Median days to contract fell to {{ s.condo.m.daysToContract.current }} from {{ s.condo.m.daysToContract.prior }}, but on {{ s.condo.m.closedSales.current | int }} closings that is one month's reading, not a trend."
+      },
+      {
+        "stat": "{{ s.condo.m.closedSales.current | int }}",
+        "statLabel": "Condo/townhome closings",
+        "title": "The condo median moves on very few sales.",
+        "body": "St. Lucie County is not a large condo market. The median was {{ s.condo.m.medianPrice.current | usd }} against {{ s.condo.m.medianPrice.prior | usd }} a year earlier, but it rests on {{ s.condo.m.closedSales.current | int }} closings, so which buildings happened to trade moves it more than any change in what units are worth. Read it alongside {{ s.condo.m.monthsSupply.current | dec1 }} months of supply, {{ s.condo.m.inventory.current | int }} active listings and {{ s.condo.m.olpReceived.current | dec1 }}% of original list price."
+      },
+      {
+        "stat": "<span class=\"row\">{{ cash.sfh }}%<span class=\"sub\">single-family</span></span><span class=\"row\">{{ cash.condo }}%<span class=\"sub\">condo/townhome</span></span>",
+        "statClass": "two",
+        "statLabel": "Cash share (calculated)",
+        "title": "Cash plays a very different role by property type.",
+        "body": "{{ cash.sfh }}% of single-family closings ({{ s.sfh.m.paidInCash.current | int }} of {{ s.sfh.m.closedSales.current | int }}) and {{ cash.condo }}% of condo/townhome closings ({{ s.condo.m.paidInCash.current | int }} of {{ s.condo.m.closedSales.current | int }}) were paid in cash, calculated from the reported counts."
+      }
+    ],
+    "localLine": "County figures blend varied local markets, such as Port St. Lucie, Fort Pierce, Tradition and Hutchinson Island, and conditions in any one of them can differ from the county median."
+  },
+
+  "guidanceLede": "The same county data calls for different moves depending on which side of the transaction you are on, and which property type you are dealing with.",
+
+  "buyers": {
+    "sfh": [
+      [
+        "You have time, but not unlimited choice.",
+        "At {{ s.sfh.m.monthsSupply.current | dec1 }} months of supply and {{ s.sfh.m.daysToContract.current }} median days to contract, up from {{ s.sfh.m.daysToContract.prior }}, there is room to see a home and do your diligence. Active listings, at {{ s.sfh.m.inventory.current | int }}, are about where they were a year ago, and the well-priced ones still do not wait."
+      ],
+      [
+        "Offer from closed sales.",
+        "Sales closed at {{ s.sfh.m.olpReceived.current | dec1 }}% of original list price, so there may be less room than you expect. {{ cash.sfh }}% of closings were cash (calculated)."
+      ]
+    ],
+    "condo": [
+      [
+        "Use your leverage, priced from closed sales.",
+        "At {{ s.condo.m.monthsSupply.current | dec1 }} months of supply, buyers can often negotiate on price, credits or repairs. Sales closed at {{ s.condo.m.olpReceived.current | dec1 }}% of original list price, up from {{ s.condo.m.olpReceived.prior | dec1 }}%, so the gap may be narrower than the supply figure suggests."
+      ],
+      [
+        "Don't overread the median.",
+        "The {{ s.condo.m.medianPrice.pct | signed }} median reflects {{ s.condo.m.closedSales.current | int }} closings in a small condo market. Judge each unit on its building's recent sales, budget, reserves and assessments."
+      ]
+    ]
+  },
+
+  "sellers": {
+    "sfh": [
+      [
+        "Conditions are balanced, so pricing carries the sale.",
+        "At {{ s.sfh.m.monthsSupply.current | dec1 }} months of supply, homes priced to recent closed sales are still closing at {{ s.sfh.m.olpReceived.current | dec1 }}% of original list price, up from {{ s.sfh.m.olpReceived.prior | dec1 }}%."
+      ],
+      [
+        "Plan for about seven weeks to a contract.",
+        "Median days to contract was {{ s.sfh.m.daysToContract.current }}, against {{ s.sfh.m.daysToContract.prior }} a year earlier. A realistic first price is what keeps a listing from drifting past that."
+      ]
+    ],
+    "condo": [
+      [
+        "Price for a buyer-leaning market.",
+        "With {{ s.condo.m.monthsSupply.current | dec1 }} months of supply and {{ s.condo.m.daysToContract.current }} median days to contract, buyers have options. Precise pricing matters more than usual."
+      ],
+      [
+        "Don't list off the headline.",
+        "The {{ s.condo.m.medianPrice.pct | signed }} median rests on {{ s.condo.m.closedSales.current | int }} closings. Price from comparable sales in your building or community, with association documents ready."
+      ]
+    ]
+  },
+
+  "ctaLede": "County figures only go so far. We'll review recent sales and active competition in your neighborhood or building and map out a plan around your timing, with no obligation.",
+
+  "disclaimer": "These statistics describe past sales activity in St. Lucie County for the months shown. They are not an appraisal, a prediction of future prices, or investment advice, and county medians do not reflect the value of any specific property. Cash shares were calculated by DO Homes Group from the reported counts. Information is believed reliable but not guaranteed. Not intended to solicit properties currently listed with another broker."
+}
