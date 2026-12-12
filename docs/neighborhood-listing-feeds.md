@@ -13,13 +13,12 @@ instead of an empty box. If the request fails, the widget is left as it is.
 | --- | --- | --- |
 | `jupiter-island` | Searched in Jupiter; filed under Hobe Sound and Jupiter Island | `YLOPO_NEIGHBORHOOD_SEARCHES` in `lib/ylopoAliases.ts` |
 | `downtown-west-palm` | Ylopo calls it "Downtown" | `ylopoLocation` |
+| `sea-oats`, `palm-beach-lakes` | Homes only under the $600K widget default | $400K floor for these two (John, 2026-12-12) |
 
 ## Shows the alert request
 
 | Page | What was found |
 | --- | --- |
-| `sea-oats` | Name is right. One listing, under the $600K widget floor |
-| `palm-beach-lakes` | Name is right. Listings exist only under the $600K floor |
 | `prado` | Ylopo name is "The Prado" (now set). No actives |
 | `boynton-beach-gardens` | No such name. Ylopo has "Boynton Gardens" (no actives); not confirmed to be the same place |
 | `harbour-islands` | No such name. Ylopo has "Harbour Isles", whose homes are in North Palm Beach; not confirmed to be the same place |
@@ -31,6 +30,4 @@ verified empty state.
 
 ## Open
 
-- The $600K default floor in `YlopoResultsWidget` hides the Sea Oats and Palm
-  Beach Lakes listings. Changing it needs John's OK.
 - The unconfirmed names above need John to say which place each page means.

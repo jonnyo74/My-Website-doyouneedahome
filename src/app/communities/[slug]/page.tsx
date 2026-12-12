@@ -121,6 +121,9 @@ const ABACOA_VILLAGES = new Set([
   'windsor-park', 'valencia', 'martinique', 'dakota', 'tuscany', 'charleston-court',
 ])
 
+// Neighborhoods whose homes sit under the widget's $600K default (John, 2026-12-12).
+const LOW_FLOOR_NEIGHBORHOODS = new Set(['sea-oats', 'palm-beach-lakes'])
+
 function searchUrl(city: string, opts: {
   minPrice?: number
   maxPrice?: number
@@ -720,7 +723,7 @@ export default async function CommunityPage({ params }: Props) {
               </h2>
             </div>
             <a
-              href={community.listingsSearchUrl ?? searchUrl(searchName, { minPrice: 600000 })}
+              href={community.listingsSearchUrl ?? searchUrl(searchName, { minPrice: LOW_FLOOR_NEIGHBORHOODS.has(community.slug) ? 400000 : 600000 })}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
@@ -739,7 +742,7 @@ export default async function CommunityPage({ params }: Props) {
               city={parentCity?.name ?? community.searchCity ?? community.name}
               neighborhood={community.ylopoLocation ?? community.name}
               // Abacoa's townhome villages sell under the widget's $600K default, so it hid them.
-              minPrice={ABACOA_VILLAGES.has(community.slug) ? 400000 : undefined}
+              minPrice={ABACOA_VILLAGES.has(community.slug) || LOW_FLOOR_NEIGHBORHOODS.has(community.slug) ? 400000 : undefined}
               searchHref={listingsHref}
               searchLabel={community.listingsSearchUrl ? `Open the full ${community.name} search` : `Search all ${searchName} listings`}
             />
