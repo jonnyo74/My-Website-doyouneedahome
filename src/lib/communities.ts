@@ -2937,7 +2937,7 @@ export const neighborhoods: CommunityItem[] = [
     // Leave it as a Jupiter neighborhood until Ylopo's island data improves.
     description: 'An ultra-exclusive barrier island community with oceanfront estates and exceptional privacy.',
     overview:
-      'Jupiter Island is one of the most exclusive coastal addresses in Palm Beach County, ideal for luxury buyers seeking oceanfront living with the highest level of privacy.',
+      'Jupiter Island is one of the most exclusive coastal addresses in Martin County, ideal for luxury buyers seeking oceanfront living with the highest level of privacy.',
     quickFacts: [
       { label: 'Homes', value: 'Oceanfront estate homes' },
       { label: 'Amenities', value: 'Private beaches, luxury privacy' },
