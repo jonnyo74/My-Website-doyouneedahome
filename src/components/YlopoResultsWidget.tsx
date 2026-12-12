@@ -1,5 +1,5 @@
 // Script loading is handled by YlopoInit on the parent page — do not reload here.
-import { getYlopoAliases, getYlopoCitySearch, YLOPO_NEIGHBORHOOD_SEARCHES } from '@/lib/ylopoAliases'
+import { getYlopoCitySearch, neighborhoodLocations } from '@/lib/ylopoAliases'
 
 interface Props {
   city: string
@@ -26,11 +26,7 @@ export function resultsWidgetSearch({ city, neighborhood, minPrice = 600000, pro
   const citySearch = neighborhood ? undefined : getYlopoCitySearch(city)
   // A few neighborhoods are filed under another city (YLOPO_NEIGHBORHOOD_SEARCHES).
   const locations = neighborhood
-    ? YLOPO_NEIGHBORHOOD_SEARCHES[neighborhood] ?? [neighborhood, ...getYlopoAliases(neighborhood)].flatMap((name) => [
-        { community: name, city, state: 'FL' },
-        { neighborhood: name, city, state: 'FL' },
-        { subdivision: name, city, state: 'FL' },
-      ])
+    ? neighborhoodLocations(city, neighborhood)
     : citySearch?.locations ?? [{ city, state: 'FL' }]
 
   // Site-wide floor — never show listings under $400K regardless of caller.

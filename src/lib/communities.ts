@@ -1,15 +1,10 @@
 import { HOODS } from './avenirHoods/index.ts'
-import { getYlopoCitySearch, ylopoLocationParams, YLOPO_NEIGHBORHOOD_SEARCHES, type YlopoLocation } from './ylopoAliases'
+import { getYlopoCitySearch, ylopoLocationParams } from './ylopoAliases'
 
 // Singer Island's house search (see YLOPO_CITY_SEARCHES) as a search-site link.
 function singerIslandHomesUrl(minPrice = 400000) {
   const search = getYlopoCitySearch('Singer Island')!
   return `https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1${ylopoLocationParams(search.locations)}&s[propertyTypes][0]=house&s[minPrice]=${minPrice}`
-}
-
-// A neighborhood's own location list as a search-site link.
-function neighborhoodSearchUrl(locations: YlopoLocation[]) {
-  return `https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1${ylopoLocationParams(locations)}&s[minPrice]=400000`
 }
 
 export type CommunityType = 'City' | 'Neighborhood'
@@ -77,9 +72,9 @@ export interface CommunityItem {
   /** Replaces the hero's "Talk to an Agent" button — e.g. an in-page anchor. */
   heroSecondaryCta?: { label: string; href: string }
   /**
-   * A search URL scoped to this community, used by every "search listings"
-   * button on the page instead of the parent-city search. Only set it when
-   * Ylopo resolves the name (see `ylopoLocation`).
+   * A city's hand-built search URL, used by its "search listings" buttons.
+   * Neighborhoods don't need one: the template builds theirs from the listings
+   * widget's locations (lib/neighborhoodSearch).
    */
   listingsSearchUrl?: string
   overview: string
@@ -2929,7 +2924,6 @@ export const neighborhoods: CommunityItem[] = [
     slug: 'jupiter-island',
     name: 'Jupiter Island',
     // Scoped in lib/ylopoAliases: the island is filed under Hobe Sound.
-    listingsSearchUrl: neighborhoodSearchUrl(YLOPO_NEIGHBORHOOD_SEARCHES['Jupiter Island']),
     type: 'Neighborhood',
     region: 'Jupiter',
     // Tested as type: 'City' — Ylopo has a Jupiter Island city record but it
@@ -4111,7 +4105,6 @@ export const neighborhoods: CommunityItem[] = [
     slug: 'downtown-west-palm',
     name: 'Downtown West Palm Beach',
     ylopoLocation: 'Downtown', // Ylopo's neighborhood name
-    listingsSearchUrl: neighborhoodSearchUrl([{ neighborhood: 'Downtown', city: 'West Palm Beach', state: 'FL' }]),
     type: 'Neighborhood',
     region: 'West Palm Beach',
     description: 'A vibrant urban district with condos, Clematis Street dining, cultural venues, and Intracoastal waterfront access.',
