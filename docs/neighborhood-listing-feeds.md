@@ -17,14 +17,14 @@ instead of an empty box. If the request fails, the widget is left as it is.
 | `sea-oats` | Homes only under the $600K widget default | Own guide page with no price floor (`lib/localGuides/seaOats.ts`) |
 | `prado` | "The Prado" returns nothing; homes are filed as "Prado" and "Pennock Preserve (Aka Prado)" in Jupiter | Own guide page (`lib/localGuides/prado.ts`) |
 
+`harbour-islands` was renamed `harbour-isles` on 2026-12-12 and now shows listings. The other names
+below are assessed in `community-identity-verification.md`. Eight unverified pages were retired the same day.
+
 ## Shows the alert request
 
 | Page | What was found |
 | --- | --- |
 | `boynton-beach-gardens` | No such name. Ylopo has "Boynton Gardens" (no actives); not confirmed to be the same place |
-| `harbour-islands` | No such name. Ylopo has "Harbour Isles", whose homes are in North Palm Beach; not confirmed to be the same place |
-| `delray-beach-harbor` | No such name. "Delray Harbor Club" is a condo complex, not confirmed related |
-| `east-palm-bay`, `wellington-estates`, `lake-club`, `ocean-side`, `shelborne`, `hammock-park`, `water-crest` | Ylopo autocomplete has no matching place in Palm Beach County under the names tried |
 
 `antigua` and `trump-national-jupiter` have their own pages and already show a
 verified empty state.

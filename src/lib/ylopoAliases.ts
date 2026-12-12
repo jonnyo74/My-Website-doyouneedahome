@@ -68,6 +68,13 @@ export const YLOPO_NEIGHBORHOOD_SEARCHES: Record<string, YlopoLocation[]> = {
     { subdivision: 'Jupiter Island', city: 'Jupiter Island', state: 'FL' },
     { city: 'Jupiter Island', state: 'FL' },
   ],
+  // Harbour Isles is in the Village of North Palm Beach, but the MLS indexes it
+  // under the West Palm Beach mailing city. Checked 2026-12-12: all actives
+  // returned were in Harbour Isles.
+  'Harbour Isles': [
+    { community: 'Harbour Isles', city: 'West Palm Beach', state: 'FL' },
+    { subdivision: 'Harbour Isles', city: 'West Palm Beach', state: 'FL' },
+  ],
 }
 
 export function getYlopoAliases(name: string): string[] {

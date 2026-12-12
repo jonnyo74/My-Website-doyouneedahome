@@ -201,6 +201,15 @@ const nextConfig: NextConfig = {
       { source: '/communities/palm-city-real-estate', destination: '/communities/palm-city', permanent: true },
       { source: '/communities/port-salerno-real-estate', destination: '/communities/port-salerno', permanent: true },
 
+      // Renamed 2026-12-12: the recorded subdivision is Harbour Isles.
+      { source: '/communities/harbour-islands', destination: '/communities/harbour-isles', permanent: true },
+
+      // Retired 2026-12-12: no such community could be verified
+      // (docs/community-identity-verification.md). Only the two with a relevant
+      // city page redirect; the other six return 404.
+      { source: '/communities/wellington-estates', destination: '/communities/wellington', permanent: true },
+      { source: '/communities/delray-beach-harbor', destination: '/communities/delray-beach', permanent: true },
+
     ]
   },
 };
