@@ -6,6 +6,7 @@
 // does not match the City line (about 40 acres); only the City figure is used.
 
 import { DISCLAIMER, DUE_DILIGENCE_LINKS, HUB_PATH, OLD_HOUSE_POINTS, READING, SHARED_SOURCES, districtRings, illustrativeHero, preservationSection, sellPoints } from './historicWpbShared.ts'
+import { PBI_NOISE_ZONES } from '../historicWpb/pbiNoise.ts'
 import type { LocalGuide } from './types.ts'
 
 export const VEDADO: LocalGuide = {
@@ -161,8 +162,9 @@ export const VEDADO: LocalGuide = {
   disclaimer: DISCLAIMER,
   map: {
     description: 'Map of the Vedado-Hillcrest historic district boundary in West Palm Beach',
-    caption: 'City of West Palm Beach local historic district boundary.',
-    attribution: 'Boundary: City of West Palm Beach GIS',
+    caption: 'City of West Palm Beach local historic district boundary. Shaded: airport noise contours traced from the airport’s 2024 map, approximate; check a specific address with the airport’s noise office.',
+    attribution: 'Boundary: City of West Palm Beach GIS · Noise contours: Palm Beach County Department of Airports, 2024 (traced)',
     boundary: districtRings('HD-15'),
+    zones: PBI_NOISE_ZONES,
   },
 }

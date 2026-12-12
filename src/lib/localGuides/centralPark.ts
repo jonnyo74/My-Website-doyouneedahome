@@ -5,6 +5,7 @@
 // covers its own boundary; the acreage here is measured from the City's line.
 
 import { DISCLAIMER, DUE_DILIGENCE_LINKS, HUB_PATH, OLD_HOUSE_POINTS, READING, SHARED_SOURCES, districtRings, illustrativeHero, preservationSection, sellPoints } from './historicWpbShared.ts'
+import { PBI_NOISE_ZONES } from '../historicWpb/pbiNoise.ts'
 import type { LocalGuide } from './types.ts'
 
 export const CENTRAL_PARK: LocalGuide = {
@@ -169,8 +170,9 @@ export const CENTRAL_PARK: LocalGuide = {
   disclaimer: DISCLAIMER,
   map: {
     description: 'Map of the Central Park historic district boundary in West Palm Beach',
-    caption: 'City of West Palm Beach local historic district boundary.',
-    attribution: 'Boundary: City of West Palm Beach GIS',
+    caption: 'City of West Palm Beach local historic district boundary. Shaded: airport noise contours traced from the airport’s 2024 map, approximate; check a specific address with the airport’s noise office.',
+    attribution: 'Boundary: City of West Palm Beach GIS · Noise contours: Palm Beach County Department of Airports, 2024 (traced)',
     boundary: districtRings('HD-04'),
+    zones: PBI_NOISE_ZONES,
   },
 }

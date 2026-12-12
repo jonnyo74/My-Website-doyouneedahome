@@ -6,6 +6,7 @@
 // nomination does not say). Krantz's own house is private: named by street only.
 
 import { DISCLAIMER, DUE_DILIGENCE_LINKS, HUB_PATH, OLD_HOUSE_POINTS, READING, SHARED_SOURCES, districtRings, illustrativeHero, preservationSection, sellPoints } from './historicWpbShared.ts'
+import { PBI_NOISE_ZONES } from '../historicWpb/pbiNoise.ts'
 import type { LocalGuide } from './types.ts'
 
 export const PROSPECT_SOUTHLAND: LocalGuide = {
@@ -164,8 +165,9 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
   disclaimer: DISCLAIMER,
   map: {
     description: 'Map of the Prospect Park/Southland Park historic district boundary in West Palm Beach',
-    caption: 'City of West Palm Beach local historic district boundary.',
-    attribution: 'Boundary: City of West Palm Beach GIS',
+    caption: 'City of West Palm Beach local historic district boundary. Shaded: airport noise contours traced from the airport’s 2024 map, approximate; check a specific address with the airport’s noise office.',
+    attribution: 'Boundary: City of West Palm Beach GIS · Noise contours: Palm Beach County Department of Airports, 2024 (traced)',
     boundary: districtRings('HD-11'),
+    zones: PBI_NOISE_ZONES,
   },
 }

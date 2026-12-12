@@ -61,6 +61,13 @@ export interface GuideSection {
 
 export type LngLat = [number, number]
 
+/** A shaded area drawn under the boundary, such as an airport noise contour. Not used to fit the view. */
+export interface GuideMapZone {
+  label: string
+  rings: LngLat[][]
+  tone: 'light' | 'strong'
+}
+
 export interface GuideMapData {
   /** What the map shows, for assistive technology and the caption. */
   description: string
@@ -70,6 +77,8 @@ export interface GuideMapData {
   boundary: LngLat[][]
   lines?: LngLat[][]
   points?: { label: string; detail?: string; position: LngLat; showLabel?: boolean }[]
+  /** Context areas with a legend under the map. */
+  zones?: GuideMapZone[]
 }
 
 export interface LocalGuide {
