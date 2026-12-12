@@ -116,9 +116,10 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
       title: 'Flood zone first, then the house',
       paragraphs: [
         'Flood mapping matters more here than in most historic districts. Of 324 single-family parcels, 96 map in FEMA Zone AE, with base flood elevations of 7 or 8 feet, 113 in the moderate-risk shaded Zone X and 115 in Zone X. Ask for an elevation certificate and an insurance quote early. Of 323 houses with a county year built, 123 predate 1930.',
+        'Aircraft noise is the other check. The line of the airport’s main east-west runway, extended east, passes over the southern part of the district. On the airport’s 2024 noise contour map, about 200 of the 324 single-family parcels, in the southern blocks, fall inside the 60-decibel average-noise line; none fall inside the 65-decibel line the FAA uses as its threshold for residential compatibility. Visit at different times of day.',
       ],
       points: OLD_HOUSE_POINTS,
-      links: DUE_DILIGENCE_LINKS,
+      links: [...DUE_DILIGENCE_LINKS, { label: 'PBI noise abatement office: flight tracks and noise questions', href: 'https://www.pbia.org/noise/' }],
     },
     {
       id: 'compare',
@@ -150,12 +151,14 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
     { q: 'Are Prospect Park and Southland Park separate neighborhoods?', a: 'They began as separate plats, but the City and the National Register treat them as one historic district, along with the Monceaux and El Cid Court plats.' },
     { q: 'Is every house in the district historic?', a: 'No. At listing the nomination counted 410 contributing and 182 noncontributing buildings. The City’s records show the status of a given address.' },
     { q: 'Is the district in a flood zone?', a: 'Parts of it are. Of 324 single-family parcels, 96 map in FEMA Zone AE and the rest in Zone X or shaded Zone X. Check each address and ask for an elevation certificate.' },
+    { q: 'Is the district under the PBI flight path?', a: 'The southern part is near it. On the airport’s 2024 noise contour map, about 200 of 324 single-family parcels fall inside the 60-decibel average-noise line and none inside the 65-decibel line. The airport’s noise office publishes flight tracks.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
     { q: 'Where did the name Prospect Park come from?', a: 'Developer Hubert F. Krantz, a Brooklyn resident, borrowed the design of a Brooklyn subdivision of the same name, the nomination records.' },
     { q: 'Which schools serve the district?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [
     { label: 'National Register nomination, Prospect Park/Southland Park Historic District', url: 'https://npgallery.nps.gov/NRHP/GetAsset/NRHP/11000181_text' },
+    { label: 'Palm Beach County Department of Airports, PBI 2024 DNL noise contours (Citizens Committee on Airport Noise, April 23, 2026)', url: 'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/pbi/PBI_CCAN_Noise_04232026_a23ce143-315c-4c73-9746-db29ded2bb2b.pdf' },
     ...SHARED_SOURCES,
   ],
   disclaimer: DISCLAIMER,

@@ -14,14 +14,18 @@ const CITY: Record<string, string> = {
   lotus: 'Boca Raton', 'boca-west': 'Boca Raton', 'broken-sound': 'Boca Raton', 'royal-palm-yacht-cc': 'Boca Raton', 'woodfield-country-club': 'Boca Raton',
   'central-park-west-palm-beach': 'West Palm Beach', 'belair': 'West Palm Beach', 'sunshine-park': 'West Palm Beach',
   'northwood-hills': 'West Palm Beach', 'northboro-park': 'West Palm Beach',
+  'historic-northwest': 'West Palm Beach', 'northwood-harbor': 'West Palm Beach', 'west-northwood': 'West Palm Beach', vedado: 'West Palm Beach',
 }
 /** Guides whose listings are matched to a City historic district boundary, not MLS names. */
 const DISTRICT_GUIDES: Record<string, string> = {
   'flamingo-park': 'HD-12', 'grandview-heights': 'HD-01', 'old-northwood': 'HD-07', 'prospect-park-southland-park': 'HD-11', 'mango-promenade': 'HD-14',
   'central-park-west-palm-beach': 'HD-04', 'belair': 'HD-03', 'sunshine-park': 'HD-18', 'northwood-hills': 'HD-09', 'northboro-park': 'HD-06',
+  'historic-northwest': 'HD-05', 'northwood-harbor': 'HD-02', 'west-northwood': 'HD-08', vedado: 'HD-15',
 }
 /** Local-only districts: no National Register nomination, so they cite a state marker or a City record instead. */
-const LOCAL_ONLY = new Set(['belair', 'sunshine-park', 'northwood-hills'])
+const LOCAL_ONLY = new Set(['belair', 'sunshine-park', 'northwood-hills', 'northwood-harbor'])
+/** West Northwood has no nomination or City history online: its page keeps to City and county records. */
+const RECORDS_ONLY = new Set(['west-northwood'])
 const NAME_GUIDES = LOCAL_GUIDES.filter((g) => !g.historicDistrict)
 
 test('every guide has a route slug and a pinned mailing city', () => {
@@ -108,10 +112,11 @@ test('historic district guides keep to the brief', () => {
     assert.doesNotMatch(text, /Mizner-designed|designed by (Addison )?Mizner/, `${slug}: no Mizner attribution`)
     assert.doesNotMatch(text, /(?<!No material from this era is )immune/i, `${slug}: no immunity claims`)
     // Private historic houses are named by street, never by house number.
-    assert.doesNotMatch(text, /\b\d{1,4} (Claremore|Flamingo|Argyle|Vallette|Wildermere|Marlborough|Westminster|Monroe|Edgewood|New York|New Jersey|Park Place|Georgia|Florida|Walton|Conniston|Lakeland|Wenonah|Lytton|Central|Kenilworth|Washington|Olive|Plymouth|Pilgrim|Ardmore|Upland|Westwood|Sunset|Avon|Greenwood|Eastview|Westview|Spruce|Calvin|Metcalf|Flagler|Broadway|[23]\dth|40th|3[0-5](st|nd|rd|th))\b/, `${slug}: no private house numbers`)
+    assert.doesNotMatch(text, /\b\d{1,4} (Claremore|Flamingo|Argyle|Vallette|Wildermere|Marlborough|Westminster|Monroe|Edgewood|New York|New Jersey|Park Place|Georgia|Florida|Walton|Conniston|Lakeland|Wenonah|Lytton|Central|Kenilworth|Washington|Olive|Plymouth|Pilgrim|Ardmore|Upland|Westwood|Sunset|Avon|Greenwood|Eastview|Westview|Spruce|Calvin|Metcalf|Flagler|Broadway|Tamarind|Rosemary|Sapodilla|Division|Douglass?|Henrietta|Kirksey|Parker|Merrill|Magnolia|Oak|Van Deventer|Paseo [A-Z][a-z]+|\d{1,2}(st|nd|rd|th)|(Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth|Thirteenth|Fourteenth) Street)\b/, `${slug}: no private house numbers`)
     assert.match(g.hero.caption ?? '', new RegExp(`Not an? ${g.hero.caption?.includes('Prospect') ? 'Prospect Park or Southland Park' : g.name} home`), `${slug}: illustrative hero is labeled`)
     // Local-only districts need a written history source beyond the shared GIS and parcel layers.
-    if (LOCAL_ONLY.has(slug)) assert.ok(g.sources.some((s) => !SHARED_SOURCES.some((x) => x.url === s.url) && !/wpbgisportal/.test(s.url)), `${slug}: cites a history source`)
+    if (RECORDS_ONLY.has(slug)) assert.ok(!g.sources.some((s) => /npgallery/.test(s.url)), `${slug}: claims no nomination`)
+    else if (LOCAL_ONLY.has(slug)) assert.ok(g.sources.some((s) => !SHARED_SOURCES.some((x) => x.url === s.url) && !/wpbgisportal/.test(s.url)), `${slug}: cites a history source`)
     else assert.ok(g.sources.some((s) => /npgallery\.nps\.gov/.test(s.url)), `${slug}: cites its nomination`)
     for (const l of [...g.related, ...g.reading, ...g.sections.flatMap((s) => s.links ?? [])]) {
       if (l.href.startsWith('/communities/')) assert.ok(communities.includes(`slug: '${l.href.slice(13).split('#')[0]}'`), `${slug} links to ${l.href}`)
