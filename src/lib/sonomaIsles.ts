@@ -31,11 +31,11 @@ export const AERIAL_CREDIT = 'Aerial: Palm Beach County, 2026'
 export interface Photo { src: string; alt: string; caption: string; width: number; height: number }
 
 export const HERO: Photo = {
-  src: '/images/sonoma-isles/sonoma-isles-aerial-wide.webp',
-  alt: "Aerial view of Sonoma Isles in Jupiter, Florida, showing homes on a series of peninsulas around a large lake, the clubhouse and pool, and Florida's Turnpike to the east",
-  caption: 'Sonoma Isles from above: homes along the water, the clubhouse right of center, the Turnpike beyond.',
-  width: 2000,
-  height: 900,
+  src: '/images/sonoma-isles/sonoma-isles-resort-pool-lake.webp',
+  alt: 'Resort-style community pool at Sonoma Isles in Jupiter, Florida, with lounge chairs on a paver deck and the lake and homes beyond',
+  caption: 'The Sonoma Isles community pool, with the lake behind it.',
+  width: 1920,
+  height: 798,
 }
 export const AERIAL_FULL: Photo = {
   src: '/images/sonoma-isles/sonoma-isles-aerial-900.webp',

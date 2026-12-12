@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { COMPARE, FAQS, META, OVERVIEW, QUICK_FACTS, PLANS, BUYER_POINTS, SELLER_POINTS, LOCATION, AMENITIES, HOMES } from './sonomaIsles.ts'
+import { HERO, COMPARE, FAQS, META, OVERVIEW, QUICK_FACTS, PLANS, BUYER_POINTS, SELLER_POINTS, LOCATION, AMENITIES, HOMES } from './sonomaIsles.ts'
 import { SONOMA_HOMES_SCOPE, SONOMA_LOCATIONS, sonomaSearchUrl } from './sonomaIslesScope.ts'
 import { SONOMA_SOLD } from './sonomaIslesSold.ts'
 import { MAP_PLATS, TOTAL_LOTS, TOTAL_WATER_TOUCHING, mapBounds } from './sonomaIslesMap.ts'
@@ -54,4 +54,13 @@ test('comparison links go to pages that exist', () => {
     const slug = r.href!.replace('/communities/', '')
     assert.match(slugs, new RegExp(`slug: '${slug}'`), r.href)
   }
+})
+
+test('hero is the pool photograph and the listings sit directly after the introduction', () => {
+  const page = readFileSync(new URL('../components/SonomaIslesLanding.tsx', import.meta.url), 'utf8')
+  assert.match(HERO.src, /resort-pool/)
+  assert.ok(page.indexOf('id="sonoma-hero"') < page.indexOf('id="listings"'))
+  for (const later of ['id="overview"', 'id="map"', 'id="amenities"', '<CommunitySoldSection', 'id="faqs"'])
+    assert.ok(page.indexOf('id="listings"') < page.indexOf(later), later)
+  assert.equal(page.split('YLOPO_resultsWidget').length, 2, 'one active widget')
 })
