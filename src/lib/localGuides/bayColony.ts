@@ -134,9 +134,9 @@ export const BAY_COLONY: LocalGuide = {
       id: 'due-diligence',
       nav: 'Due diligence',
       eyebrow: 'Condo due diligence',
-      title: 'Four floors changes the paperwork',
+      title: 'Building height changes the paperwork',
       paragraphs: [
-        'These are four-story residential buildings, so Florida’s milestone inspection and structural integrity reserve study requirements apply to them. A milestone inspection is due by December 31 of the year a building turns 30, then every 10 years. Going by county build years, those first deadlines have passed for the original buildings and North Bay Colony, while Juno Bay Colony is years away from its first. A reserve study for associations of this age was generally due by December 31, 2025. Ask for both, for the specific building, with any repair plan that followed.',
+        'County records and listings describe the residential buildings as four stories. Florida’s milestone inspection and structural integrity reserve study laws turn on habitable stories, three or more as defined by the Florida Building Code, so confirm the count for the specific building with the association. Where a building qualifies, the milestone inspection is due by December 31 of the year it turns 30, measured from its certificate of occupancy (a local agency may require it at 25 years), then every 10 years. The reserve study is a separate requirement, repeated at least every 10 years; associations that existed by July 2022 generally had to complete it by December 31, 2025, or by the end of 2026 at the latest when paired with a milestone inspection. Ask for both reports and any repair plan that followed.',
       ],
       points: [
         { title: 'Association documents', text: 'Declaration, rules, budget, reserves, minutes and the approval application.' },
@@ -186,7 +186,7 @@ export const BAY_COLONY: LocalGuide = {
   faqs: [
     { q: 'Does every Bay Colony condo come with a boat slip?', a: 'No. Slips are separately owned or recorded with particular units. Confirm what conveys for each listing.' },
     { q: 'How are the three Bay Colony condominiums different?', a: 'The original buildings date to 1987–88, North Bay Colony to 1995 and Juno Bay Colony to 2014–16. Each has its own documents and rules.' },
-    { q: 'Do the milestone inspection rules apply?', a: 'These are four-story buildings, so the requirements for buildings of three or more habitable stories apply. Ask for the reports for the specific building.' },
+    { q: 'Do the milestone inspection rules apply?', a: 'They apply to condominium buildings of three or more habitable stories. These are described as four-story buildings, but confirm the habitable-story count, inspection status and reserve study for the specific building with its association.' },
     { q: 'Is Bay Colony oceanfront?', a: 'No. It is on the Intracoastal side of Juno Beach.' },
     { q: 'Are pets or rentals allowed?', a: 'Rules vary by building and change. Read the current documents for the condominium you are buying into.' },
   ],
