@@ -42,3 +42,14 @@ These are byte-identical to the listing's own `_source/` copies.
 edge. The listing skipped it too. A crop from `x ≈ 0.1` would lose him if it's ever wanted.
 
 The same frames already ship on the 8804 Skyward listing page.
+
+## Added 2026-12-12: John's September 2022 photos
+
+From `OneDrive - John Oliver Realty/Content for Site/Boynton Beach/Lotus/` (filed under the wrong city;
+the sign shows Club Lotus, 8190, the original community's clubhouse address).
+
+| File | From | Depicts |
+|---|---|---|
+| `lotus-pickleball-courts.jpg` | `property-tours-2022-002.jpeg` | Blue hard courts from the pavilion |
+| `lotus-clay-court.jpg` | `property-tours-2022-004.jpeg` | Clay tennis court |
+| `lotus-club-sign.jpg` | `property-tours-2022-005.jpeg` | Club Lotus sign at the clubhouse |

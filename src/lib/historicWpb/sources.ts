@@ -56,6 +56,8 @@ export const SOURCES = {
   npsBriefs: { short: 'NPS Preservation Briefs', title: 'National Park Service, Technical Preservation Services, Preservation Briefs (stucco, clay tile roofs, metal windows, wood windows, porches, cast stone)', url: 'https://www.nps.gov/orgs/1739/preservation-briefs.htm', group: 'Other' },
   npsTaxCredit: { short: 'NPS tax incentives', title: 'National Park Service, Tax Incentives for Preserving Historic Properties', url: 'https://www.nps.gov/subjects/taxincentives/index.htm', group: 'Other' },
   fema: { short: 'FEMA', title: 'FEMA, Floodplain Management Requirements for Historic Structures (44 CFR 59.1, "substantial improvement")', url: 'https://www.ecfr.gov/current/title-44/chapter-I/subchapter-B/part-59/subpart-A/section-59.1', group: 'Other' },
+  feisSlashPine: { short: 'USDA Forest Service', title: 'USDA Forest Service, Fire Effects Information System: Pinus elliottii (common names include Dade County pine)', url: 'https://research.fs.usda.gov/feis/species-reviews/pinell', group: 'Other' },
+  kwPine: { short: 'Key West marker 520', title: 'Key West Historic Marker Tour, marker 520, Dade County pine (building use)', url: 'https://www.keywesthistoricmarkertour.org/marker/520', group: 'Other' },
 } satisfies Record<string, Source>
 
 export type SourceKey = keyof typeof SOURCES

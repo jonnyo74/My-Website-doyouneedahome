@@ -143,9 +143,6 @@ const nextConfig: NextConfig = {
       // ":path+" not ":path*" so bare /condos still reaches its /buy rule.
       { source: '/condos/:path+', destination: '/communities/west-palm-beach', permanent: true },
 
-      // River Road was not a single identifiable neighborhood; page removed Dec 2026
-      { source: '/communities/river-road', destination: '/communities/jupiter', permanent: true },
-
       // ── Squarespace leftovers ──────────────────────────────────────────
       { source: '/home', destination: '/', permanent: true },
       { source: '/seller', destination: '/sell', permanent: true },

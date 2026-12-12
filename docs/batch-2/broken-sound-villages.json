@@ -1,0 +1,475 @@
+[
+  {
+    "name": "Banyans",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1989-1994",
+    "homes": 269,
+    "setting": "North of Clint Moore Road, outside the golf core; large lakes; community pool; no golf frontage shown on club map",
+    "streets": [
+      "NW 23RD TER",
+      "NW 24TH AVE",
+      "NW 24TH TER",
+      "NW 25TH AVE",
+      "NW 25TH CT",
+      "NW 25TH TER",
+      "NW 25TH WAY",
+      "NW 26TH WAY",
+      "NW 27TH AVE",
+      "NW 66TH DR",
+      "NW 67TH ST"
+    ],
+    "platNames": [
+      "BANYANS OF ARVIDA COUNTRY CLUB",
+      "BANYANS PL 2"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Bay Isle",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1992-1993",
+    "homes": 28,
+    "setting": "Lake views (club states all homes); southwest corner",
+    "streets": [
+      "NW 25TH TER"
+    ],
+    "platNames": [
+      "BROKEN SOUND OF UNIVERSITY PARK PAR 28"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Bay Pointe",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1993-1994",
+    "homes": 60,
+    "setting": "Northeast section by Clint Moore Road gate; lake beside village; Club Course hole nearby (map)",
+    "streets": [
+      "NW 21ST CT",
+      "NW 62ND DR"
+    ],
+    "platNames": [
+      "BAY POINTE OF UNIVERSITY PARK"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Bent Creek",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1988-1990",
+    "homes": 36,
+    "setting": "South-central, beside Club Course holes and water (map)",
+    "streets": [
+      "NW 23RD WAY",
+      "NW 53RD ST"
+    ],
+    "platNames": [
+      "ARVIDA COUNTRY CLUB PAR 3"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Bermuda Run",
+    "type": "Single-family estate homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1987-1990",
+    "homes": 32,
+    "setting": "Central, beside water and Club Course holes (map)",
+    "streets": [
+      "NW 23RD TER",
+      "NW 23RD WAY",
+      "NW 59TH ST"
+    ],
+    "platNames": [
+      "BERMUDA RUN PAR 5 ARVIDA COUNTRY CLUB"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Bridgepointe",
+    "type": "Golf villas (condominium, 4 per building)",
+    "ownership": "condominium; condo association",
+    "built": "1993",
+    "homes": 56,
+    "setting": "Golf and lake views (club); community pool",
+    "streets": [
+      "COCO PLUM BLVD"
+    ],
+    "platNames": [
+      "BRIDGEPOINTE AT BROKEN SOUND CON DECL FI"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Cedar Cay",
+    "type": "Townhomes and villas",
+    "ownership": "fee simple townhome (county use code); village association",
+    "built": "1987-1991",
+    "homes": 105,
+    "setting": "Southeast; beside Club Course holes and lake (map); community pool",
+    "streets": [
+      "NW 21ST AVE",
+      "NW 22ND AVE",
+      "NW 52ND ST",
+      "NW 53RD ST"
+    ],
+    "platNames": [
+      "CEDAR CAY"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Cloisters",
+    "type": "Townhomes and villas",
+    "ownership": "fee simple townhome (county use code); village association",
+    "built": "1988-1990",
+    "homes": 39,
+    "setting": "Central, along a Club Course hole (map)",
+    "streets": [
+      "NW 24TH TER"
+    ],
+    "platNames": [
+      "CLOISTER AT BROKEN SOUND ARVIDA COUNTRY",
+      "CLOISTER AT BROKEN SOUND REPL"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Clubside Pointe",
+    "type": "Golf villas (condominium, 4 per building)",
+    "ownership": "condominium; condo association",
+    "built": "1991-1992",
+    "homes": 60,
+    "setting": "Beside main clubhouse; golf and lake views (club); community pool",
+    "streets": [
+      "NW 59TH ST"
+    ],
+    "platNames": [
+      "CLUBSIDE POINT AT BROKEN SOUND COND DECL"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Courtside",
+    "type": "Single-family patio homes (standard and courtyard)",
+    "ownership": "fee simple single-family; village association",
+    "built": "1994",
+    "homes": 21,
+    "setting": "Next to Moonstone and racquets center; lake and Club Course hole (map)",
+    "streets": [
+      "NW 24TH WAY"
+    ],
+    "platNames": [
+      "ARVIDA COUNTRY CLUB PL 6 OF UNIVERSITY P"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Fairway Bend",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1988-1991",
+    "homes": 33,
+    "setting": "Northeast section, along a Club Course hole (map)",
+    "streets": [
+      "NW 60TH CIR"
+    ],
+    "platNames": [
+      "FAIRWAY BEND"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Fairway Lake",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1990-1991",
+    "homes": 37,
+    "setting": "North-central, beside lake (map)",
+    "streets": [
+      "NW 24TH TER",
+      "NW 61ST DIAGONAL"
+    ],
+    "platNames": [
+      "BROKEN SOUND PAR 13-B"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Fairway Landing",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1987-1989",
+    "homes": 48,
+    "setting": "East side, between Club Course holes and water (map)",
+    "streets": [
+      "NW 21ST AVE",
+      "NW 21ST WAY",
+      "NW 57TH ST",
+      "NW 59TH ST"
+    ],
+    "platNames": [
+      "FAIRWAY LANDING"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Fairway Pointe",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1991-1995",
+    "homes": 50,
+    "setting": "Northwest, beside Club Course holes and lake (map)",
+    "streets": [
+      "NW 63RD ST"
+    ],
+    "platNames": [
+      "BROKEN SOUND OF UNIVERSITY PARK PAR 18"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Grand Oaks",
+    "type": "Custom estate homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1990-1992 mostly; later rebuilds to 2021",
+    "homes": 66,
+    "setting": "Northwest corner; large lots; lake and golf (map)",
+    "streets": [
+      "NW 26TH TER",
+      "NW 63RD LN",
+      "NW 63RD PL",
+      "NW 64TH BLVD"
+    ],
+    "platNames": [
+      "GRAND OAKS OF ARVIDA COUNTRY CLUB"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Harbour Green",
+    "type": "Custom estate homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1992-1994",
+    "homes": 14,
+    "setting": "Southwest, on large lake (map)",
+    "streets": [
+      "NW 26TH CT"
+    ],
+    "platNames": [
+      "HARBOUR GREEN OF UNIVERSITY PARK"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Laurel Pointe",
+    "type": "Single-family patio homes plus an attached parcel (Laurel Pointe I and II)",
+    "ownership": "fee simple; club calls 16 units condos, county codes 13 parcels townhouse (conflict); two associations",
+    "built": "1990-1992",
+    "homes": 107,
+    "setting": "Southwest corner, lake (map); community pool",
+    "streets": [
+      "NW 25TH WAY",
+      "NW 26TH CIR",
+      "NW 52ND ST",
+      "NW 53RD DR",
+      "NW 53RD ST"
+    ],
+    "platNames": [
+      "LAUREL POINTE 2",
+      "BROKEN SOUND PAR 29"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Nassau Bay I",
+    "type": "Golf villas (condominium, 4 per building)",
+    "ownership": "condominium; condo association",
+    "built": "1988",
+    "homes": 20,
+    "setting": "Central, beside Club Course hole near clubhouse (map); community pool",
+    "streets": [
+      "NW 24TH AVE"
+    ],
+    "platNames": [
+      "NASSAU BAY COND DECL FILED 6-30-88 IN OR"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Nassau Bay II",
+    "type": "Golf villas (condominium, 4 per building)",
+    "ownership": "condominium; condo association",
+    "built": "1989-1990",
+    "homes": 28,
+    "setting": "Central, beside Club Course hole near clubhouse (map); community pool",
+    "streets": [
+      "NW 24TH AVE"
+    ],
+    "platNames": [
+      "NASSAU BAY II COND DECL FILED  1-3-90 IN"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Oak Run",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1988-1990",
+    "homes": 107,
+    "setting": "North-central, between Clint Moore Road and interior lake/golf (map)",
+    "streets": [
+      "NW 24TH AVE",
+      "NW 25TH WAY",
+      "NW 63RD ST",
+      "NW 64TH ST"
+    ],
+    "platNames": [
+      "OAK RUN OF ARVIDA COUNTRY CLUB REPL"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Tanglewood",
+    "type": "Custom estate homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1988-1990 mostly; later rebuild to 2024",
+    "homes": 71,
+    "setting": "North-central, around large lake (map)",
+    "streets": [
+      "NW 23RD CT",
+      "NW 23RD TER",
+      "NW 23RD WAY",
+      "NW 60TH ST",
+      "NW 64TH ST"
+    ],
+    "platNames": [
+      "TANGLEWOOD ARVIDA COUNTRY CLUB PL 4 OF U"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Timbermill",
+    "type": "Villas and patio homes (attached)",
+    "ownership": "fee simple townhome (county use code); village association",
+    "built": "1989-1992",
+    "homes": 62,
+    "setting": "Northeast, by Clint Moore Road gate; lake and golf (map); community pool",
+    "streets": [
+      "NW 62ND DR"
+    ],
+    "platNames": [
+      "TIMBER MILL"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Vintage Estates",
+    "type": "Custom estate homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1992-1995",
+    "homes": 32,
+    "setting": "Golf or lake views (club)",
+    "streets": [
+      "NW 59TH ST"
+    ],
+    "platNames": [
+      "VINTAGE ESTATES"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Vintage Isle",
+    "type": "Custom estate homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1993-1995",
+    "homes": 18,
+    "setting": "West-central, lake and golf (map); large lots",
+    "streets": [
+      "NW 25TH CT"
+    ],
+    "platNames": [
+      "VINTAGE ISLE"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Vintage Place",
+    "type": "Estate homes (club page) / patio homes (club map): conflict",
+    "ownership": "fee simple single-family; village association",
+    "built": "1989-1992",
+    "homes": 39,
+    "setting": "North-central, near lake (map); large lots (club)",
+    "streets": [
+      "NW 24TH TER",
+      "NW 24TH WAY",
+      "NW 62ND ST"
+    ],
+    "platNames": [
+      "VINTAGE PLACE"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Water Oak Estates",
+    "type": "Custom estate homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1986-1989",
+    "homes": 51,
+    "setting": "East-central, beside Club Course holes (map)",
+    "streets": [
+      "NW 22ND AVE",
+      "NW 23RD AVE",
+      "NW 55TH ST",
+      "NW 56TH ST",
+      "NW 57TH ST",
+      "NW 58TH ST",
+      "NW 59TH ST"
+    ],
+    "platNames": [
+      "ARVIDA COUNTRY CLUB PL 2 UNIVERSITY PARK"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Whisper Trace",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1987-1988",
+    "homes": 96,
+    "setting": "Southeast, beside Club Course hole and water (map)",
+    "streets": [
+      "NW 20TH AVE",
+      "NW 21ST AVE",
+      "NW 21ST DIAGONAL",
+      "NW 21ST WAY",
+      "NW 56TH ST"
+    ],
+    "platNames": [
+      "WHISPER TRACE PAR 8 ARVIDA COUNTRY CLUB"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  },
+  {
+    "name": "Willow Greens",
+    "type": "Single-family patio homes",
+    "ownership": "fee simple single-family; village association",
+    "built": "1987-1990",
+    "homes": 34,
+    "setting": "Northeast, between Club Course holes (map)",
+    "streets": [
+      "NW 22ND AVE",
+      "NW 23RD AVE",
+      "NW 60TH RD",
+      "NW 60TH ST"
+    ],
+    "platNames": [
+      "WILLOW GREENS AT BROKEN SOUND"
+    ],
+    "source": "https://www.brokensoundclub.org/realestate | https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf | https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0"
+  }
+]

@@ -1,0 +1,350 @@
+[
+ {
+  "name": "Avalon Pointe",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1994-1997 (most 1995-1997)",
+  "homes": 23,
+  "setting": "Golf (near hole 8) and lake (per undated club map)",
+  "streets": [
+   "AVALON POINTE DR",
+   "NW 40TH CT"
+  ],
+  "platNames": [
+   "AVALON POINTE AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/avalon-pointe (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Bay Creek",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1994-1997 (most 1995-1996)",
+  "homes": 33,
+  "setting": "Lake; golf to the west (hole 7) (per undated club map)",
+  "streets": [
+   "NW 39TH TER"
+  ],
+  "platNames": [
+   "BAY CREEK AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/bay-creek (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Briarcliff",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1994-1999 (most 1996-1999)",
+  "homes": 99,
+  "setting": "Central lake; golf holes 9 and 10 (per undated club map)",
+  "streets": [
+   "NW BRIARCLIFF CIR"
+  ],
+  "platNames": [
+   "BRIARCLIFF AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/briarcliff (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Cambridge Park",
+  "type": "Townhouse",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1988-1994 (most 1988-1994)",
+  "homes": 94,
+  "setting": "Interior; hole 10 to the north (per undated club map)",
+  "streets": [
+   "NW 39TH AVE",
+   "NW 39TH WAY",
+   "NW 40TH AVE",
+   "NW 40TH TER",
+   "NW 40TH WAY",
+   "NW 57TH ST",
+   "NW 58TH PL",
+   "NW 58TH ST"
+  ],
+  "platNames": [
+   "CAMBRIDGE PARK"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/cambridge-park (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Carlton Place (Carlton Estates)",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1994-2019 (most 1995-2001)",
+  "homes": 23,
+  "setting": "Lake and golf (near hole 1) (per undated club map)",
+  "streets": [
+   "NW 62ND ST"
+  ],
+  "platNames": [
+   "CARLTON ESTS AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/carlton-estates (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Clubside",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1994-1996 (most 1995-1996)",
+  "homes": 70,
+  "setting": "Lake; golf holes 2 and 3 to the west (per undated club map)",
+  "streets": [
+   "NW CLUBSIDE CIR"
+  ],
+  "platNames": [
+   "CLUBSIDE AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/clubside (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Coventry",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1995-2015 (most 1996-2000)",
+  "homes": 56,
+  "setting": "Lake; golf holes 3, 4, 5 (per undated club map)",
+  "streets": [
+   "COVENTRY LN"
+  ],
+  "platNames": [
+   "COVENTRY AT WOODFIELD COUNTRY  CLUB PL 2",
+   "COVENTRY AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/coventry (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Devon Place",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1988-2018 (most 1989-1995)",
+  "homes": 49,
+  "setting": "Golf (holes 14, 15) (per undated club map)",
+  "streets": [
+   "NW 52ND PL",
+   "NW 52ND ST",
+   "NW 53RD ST"
+  ],
+  "platNames": [
+   "DEVON PLACE"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/devon-place (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Enclave",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1996-2000 (most 1997-1999)",
+  "homes": 42,
+  "setting": "Golf (holes 8, 9) and lake (per undated club map)",
+  "streets": [
+   "ENCLAVE WAY"
+  ],
+  "platNames": [
+   "ENCLAVE AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/enclave (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Hamilton Place",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1988-1997 (most 1992-1996)",
+  "homes": 80,
+  "setting": "Central lake; golf holes 12 to 14 (per undated club map)",
+  "streets": [
+   "NW 41ST TER",
+   "NW 42ND AVE",
+   "NW 53RD ST",
+   "NW 55TH PL"
+  ],
+  "platNames": [
+   "HAMILTON PLACE"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/hamilton-place (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "The Hamptons",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1987-2025 (most 1987-2005)",
+  "homes": 150,
+  "setting": "Lakes; no golf hole adjoins; near the Jog Road gate (per undated club map)",
+  "streets": [
+   "HAMILTON WAY",
+   "HARRINGTON DR",
+   "HARRINGTON WAY",
+   "PADDINGTON LN",
+   "PADDINGTON WAY",
+   "ST ANNES DR",
+   "ST ANNES PL",
+   "ST ANNES WAY",
+   "WESTMINSTER AVE",
+   "WESTMINSTER DR"
+  ],
+  "platNames": [
+   "WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/the-hamptons (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Kensington",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1995-1998 (most 1996-1998)",
+  "homes": 108,
+  "setting": "Interior, west side along the Turnpike; north gate (per undated club map)",
+  "streets": [
+   "NW 42ND WAY",
+   "NW 43RD TER",
+   "NW 64TH DR",
+   "NW 64TH LN",
+   "NW 65TH PL",
+   "NW 65TH RD",
+   "NW 66TH DR",
+   "NW 66TH LN",
+   "NW 66TH PL"
+  ],
+  "platNames": [
+   "KENSINGTON AT WOODFIELD COUNTRY CLUB",
+   "KENSINGTON AT WOODFIELD COUNTRY CLUB PL"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/kensington (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "The Landings",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1997-2000 (most 1997-1999)",
+  "homes": 47,
+  "setting": "Lake; golf to the north (holes 5, 6) (per undated club map)",
+  "streets": [
+   "NW 38TH CT",
+   "NW 65TH DR"
+  ],
+  "platNames": [
+   "LANDINGS AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/landings (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Mayfair",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1995-1998 (most 1996-1998)",
+  "homes": 84,
+  "setting": "West side, by the maintenance area and Turnpike (per undated club map)",
+  "streets": [
+   "NW 42ND WAY",
+   "NW 43RD TER",
+   "NW 60TH DR",
+   "NW 61ST LN",
+   "NW 62ND RD",
+   "NW 63RD PL"
+  ],
+  "platNames": [
+   "MAYFAIR AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/mayfair (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Princeton Estates",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1988-2025 (most 1988-2024)",
+  "homes": 18,
+  "setting": "Golf (holes 15 to 17) and lake (per undated club map)",
+  "streets": [
+   "NW 37TH AVE",
+   "NW 52ND ST"
+  ],
+  "platNames": [
+   "PRINCETON ESTATES"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/princeton-estates (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Regents Square",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1988-2017 (most 1989-1995)",
+  "homes": 59,
+  "setting": "Central lake; golf (hole 18) (per undated club map)",
+  "streets": [
+   "NW 38TH AVE",
+   "NW 38TH TER",
+   "NW 56TH RD",
+   "NW 58TH ST"
+  ],
+  "platNames": [
+   "REGENTS SQUARE OF WOODFIELD CC"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/regents-square (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Somerset",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1995-1998 (most 1995-1997)",
+  "homes": 45,
+  "setting": "Clint Moore Road side; hole 7 to the east (per undated club map)",
+  "streets": [
+   "NW 40TH CT"
+  ],
+  "platNames": [
+   "SOMERSET AT WOODFIELD COUNTRY CLUB"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/somerset (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Stratford Green",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1989-1997 (most 1989-1996)",
+  "homes": 94,
+  "setting": "Lake and preserve; near hole 16 and the Yamato gate (per undated club map)",
+  "streets": [
+   "NW 51ST PL",
+   "NW 53RD CIR"
+  ],
+  "platNames": [
+   "STRATFORD GREEN"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/stratford-green (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Victoria Isles",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1989-1995 (most 1991-1994)",
+  "homes": 64,
+  "setting": "Golf (holes 11, 12) (per undated club map)",
+  "streets": [
+   "NW 42ND CT",
+   "NW 42ND TER",
+   "NW 42ND WAY",
+   "NW 58TH LN"
+  ],
+  "platNames": [
+   "VICTORIA ISLES REPL"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club/victoria-isles (type, count; secondary); accessed 2026-12-12"
+ },
+ {
+  "name": "Windsor Bay",
+  "type": "Single-family",
+  "ownership": "Fee-simple platted lot; neighborhood HOA plus master HOA; club membership mandatory",
+  "built": "1993-2017 (most 1994-1997)",
+  "homes": 52,
+  "setting": "Lake; golf near hole 17 (per undated club map)",
+  "streets": [
+   "WINDSOR CT",
+   "WINDSOR PL",
+   "WINDSOR TER"
+  ],
+  "platNames": [
+   "ST JAMES PARK"
+  ],
+  "source": "County tax roll https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (S_LEGAL, years, streets); club map https://www.woodfield.org/getmedia/efbb4aa0-73bc-468d-ae2c-e95271eb754c/Woodfield_Country_Club_Map.aspx; https://bayittitle.com/communities/woodfield-country-club (type, count; secondary); accessed 2026-12-12"
+ }
+]
