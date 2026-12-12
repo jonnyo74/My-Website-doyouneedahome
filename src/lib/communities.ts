@@ -249,7 +249,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Boca Raton', time: '25 min' },
       { destination: 'Miami', time: '70–90 min' },
     ],
-    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes'],
+    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'historic-northwest', 'northwood-harbor', 'west-northwood', 'vedado', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes'],
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'West Palm Beach Condos',
@@ -4098,6 +4098,66 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Homes', value: 'Mission Revival, vernacular and Minimal Traditional houses' },
       { label: 'Built', value: 'Mostly 1923 to 1925 and 1938 to 1940' },
+    ],
+  },
+  {
+    slug: 'historic-northwest',
+    name: 'Historic Northwest',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'The center of Black life in West Palm Beach for half a century: frame houses, shotgun rows and eight churches, listed on the National Register in 1992.',
+    overview:
+      'Historic Northwest is a locally designated historic district between Tamarind and Rosemary Avenues north of downtown. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Frame vernacular, shotgun and bungalow houses, plus new infill' },
+      { label: 'Built', value: 'Historic core 1915 to 1941' },
+    ],
+  },
+  {
+    slug: 'northwood-harbor',
+    name: 'Northwood Harbor',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A West Palm Beach historic district of 1920s Mission houses and post-war cottages between North Flagler Drive and Broadway.',
+    overview:
+      'Northwood Harbor is a locally designated historic district from 44th to 59th Street. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission Revival, bungalow, Minimal Traditional and Ranch houses' },
+      { label: 'Built', value: '1925 to 1956' },
+    ],
+  },
+  {
+    slug: 'west-northwood',
+    name: 'West Northwood',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'The smallest West Palm Beach residential historic district: 18 houses on 36th Street west of Broadway.',
+    overview:
+      'West Northwood is a locally designated historic district on 36th Street. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission Revival and vernacular houses' },
+      { label: 'Built', value: 'Oldest 1925' },
+    ],
+  },
+  {
+    slug: 'vedado',
+    name: 'Vedado-Hillcrest',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A 1924 West Palm Beach suburb of Paseo streets around a park, built out with 1950s Ranch and Minimal Traditional houses.',
+    overview:
+      'Vedado-Hillcrest is a locally designated historic district north of Southern Boulevard and west of Parker Avenue. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Ranch and Minimal Traditional houses, a few 1920s Mission' },
+      { label: 'Built', value: 'Platted 1924; most houses 1946 to 1956' },
     ],
   },
   {

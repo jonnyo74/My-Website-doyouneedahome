@@ -6,9 +6,11 @@ import { CENTRAL_PARK } from './centralPark.ts'
 import { EL_CID } from './elCid.ts'
 import { FLAMINGO_PARK } from './flamingoPark.ts'
 import { GRANDVIEW_HEIGHTS } from './grandviewHeights.ts'
+import { HISTORIC_NORTHWEST } from './historicNorthwest.ts'
 import { LOTUS } from './lotus.ts'
 import { MANGO_PROMENADE } from './mangoPromenade.ts'
 import { NORTHBORO_PARK } from './northboroPark.ts'
+import { NORTHWOOD_HARBOR } from './northwoodHarbor.ts'
 import { NORTHWOOD_HILLS } from './northwoodHills.ts'
 import { OLD_NORTHWOOD } from './oldNorthwood.ts'
 import { PRADO } from './prado.ts'
@@ -16,6 +18,8 @@ import { PROSPECT_SOUTHLAND } from './prospectSouthland.ts'
 import { ROYAL_PALM } from './royalPalm.ts'
 import { SEA_OATS } from './seaOats.ts'
 import { SUNSHINE_PARK } from './sunshinePark.ts'
+import { VEDADO } from './vedado.ts'
+import { WEST_NORTHWOOD } from './westNorthwood.ts'
 import type { LocalGuide } from './types.ts'
 import { WOODFIELD } from './woodfield.ts'
 
@@ -27,6 +31,8 @@ export const LOCAL_GUIDES: LocalGuide[] = [
   FLAMINGO_PARK, GRANDVIEW_HEIGHTS, OLD_NORTHWOOD, PROSPECT_SOUTHLAND, MANGO_PROMENADE,
   // Batch 2 (2026-12-12): same pattern.
   CENTRAL_PARK, BELAIR, SUNSHINE_PARK, NORTHWOOD_HILLS, NORTHBORO_PARK,
+  // Batch 3 (2026-12-12): the last four residential districts.
+  HISTORIC_NORTHWEST, NORTHWOOD_HARBOR, WEST_NORTHWOOD, VEDADO,
 ]
 
 export function getLocalGuide(slug: string): LocalGuide | undefined {

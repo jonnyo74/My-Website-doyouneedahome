@@ -172,6 +172,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-02', name: 'Northwood Harbor', gisName: 'Northwood Harbor', kind: 'residential', priority: 3,
+    guide: { href: '/communities/northwood-harbor', label: 'Northwood Harbor neighborhood guide' },
     where: 'From 44th Street north to 59th Street, between Flagler Drive and the Broadway commercial strip.',
     story:
       'A 2007 City document describes most pre-war houses as vacation homes that became year-round homes after World War II, with a boulevard median on 54th Street.',
@@ -180,6 +181,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-08', name: 'West Northwood', gisName: 'West Northwood', kind: 'residential', priority: 3,
+    guide: { href: '/communities/west-northwood', label: 'West Northwood neighborhood guide' },
     where: 'A few blocks between Old Northwood and Northwood Hills.',
     localYear: 1993,
     story: 'One of the City’s smallest residential districts: the City survey records 35 buildings.',
@@ -188,6 +190,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-15', name: 'Vedado-Hillcrest', gisName: 'Vedado-Hillcrest', kind: 'residential', priority: 3,
+    guide: { href: '/communities/vedado', label: 'Vedado-Hillcrest neighborhood guide' },
     where: 'Just north of Southern Boulevard and west of Parker Avenue, around the Paseo streets.',
     era: '1924 to 1927, then 1946 to 1956',
     nr: { year: 2010, name: 'Vedado Historic District', ref: '10000821' },
@@ -199,6 +202,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-05', name: 'Historic Northwest', gisName: 'Northwest', kind: 'residential', priority: 3,
+    guide: { href: '/communities/historic-northwest', label: 'Historic Northwest neighborhood guide' },
     where: 'Northwest of downtown, roughly Tamarind Avenue to Rosemary Avenue and Third Street to Eleventh Street (the National Register district).',
     era: '1915 to 1941',
     nr: { year: 1992, name: 'Northwest Historic District', ref: '91002005' },
