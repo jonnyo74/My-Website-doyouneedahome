@@ -117,12 +117,12 @@ const nextConfig: NextConfig = {
       // Sonoma Bay is a townhome community in Riviera Beach, not Jupiter.
       { source: '/communities/sonoma-bay', destination: '/communities/sonoma-isles', permanent: true },
       { source: '/new-communities/alton-real-estate', destination: '/communities/alton', permanent: true },
-      // No-match communities (Mirabella, Jupiter Farms, Old Port Cove, Artistry,
+      // No-match communities (Mirabella, Jupiter Farms, Old Port Cove,
       // Jupiter Yacht Club) will be built as neighborhood sections inside city pages.
       { source: '/new-communities/mirabella-real-estate', destination: '/communities/palm-beach-gardens', permanent: true },
       { source: '/new-communities/jupiter-farms-real-estate', destination: '/communities/jupiter', permanent: true },
       { source: '/new-communities/old-port-cove-real-estate', destination: '/communities/north-palm-beach', permanent: true },
-      { source: '/new-communities/artistry-real-estate', destination: '/communities/palm-beach-gardens', permanent: true },
+      { source: '/new-communities/artistry-real-estate', destination: '/communities/artistry', permanent: true },
       { source: '/new-communities/jupiter-yacht-club-real-estate', destination: '/communities/jupiter', permanent: true },
       // Solana Bay and Seaglass pages are being built — index until they ship
       { source: '/new-communities/solana-bay-real-estate', destination: '/communities', permanent: true },

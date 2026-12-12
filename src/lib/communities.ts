@@ -368,7 +368,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'east-palm-bay', 'panther-national', 'old-palm'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'east-palm-bay', 'panther-national', 'old-palm'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -2889,37 +2889,19 @@ export const neighborhoods: CommunityItem[] = [
     type: 'Neighborhood',
     region: 'Jupiter',
     searchCity: 'Jupiter',
-    description: 'A 275-home gated DiVosta community off Indiantown Road — newer construction on lakefront lots, a 24-hour manned gate, and one of the strongest amenity packages in Jupiter.',
-    overview: 'Sonoma Isles is the newest large-scale gated community in Jupiter, built by DiVosta beginning in 2016 on 275 single-family homesites just west of Florida\'s Turnpike off Indiantown Road. Most lots back to water — the community was laid out around a series of interconnected lakes rather than a golf course, which is why so many homes here have a genuine long water view rather than a preserve buffer or a neighbor\'s roofline.\n\nBecause it was built out in a single decade by one builder, Sonoma Isles reads as far more consistent than the older Jupiter communities. Floor plans run from roughly 2,488 to 5,149 square feet under air across eight designs, two to seven bedrooms, with three-car garages common on the larger plans. The trade-off for that newness is price: this is now a $1.6M-plus community, and it competes directly with Jupiter Country Club rather than with Abacoa.',
-    lifestyle: 'Newer-construction, family-heavy, and amenity-driven. The clubhouse is the social center — a resort pool with dedicated lap lanes, heated spa, fire pit, fitness center, and a community lounge with a catering kitchen that residents actually book. Tennis, pickleball, and a playground round it out. The 24-hour manned gate matters to a lot of buyers here, particularly seasonal owners and relocating families who want the house watched while they\'re north. Location is the quiet advantage: the Turnpike entrance is under a mile away and I-95 is a straight shot east, so this is one of the easier Jupiter addresses to commute out of.',
-    highlights: [
-      '275 DiVosta-built homes on lakefront and water-view lots — most homes have a real water view',
-      'Eight floor plans from ~2,488 to 5,149 sq ft under air, 2–7 bedrooms, three-car garages on larger plans',
-      'Clubhouse with resort pool and lap lanes, heated spa, fire pit, fitness center, and catering-kitchen lounge',
-      'Tennis, pickleball, playground, and a 24-hour manned gate',
-      'Half a mile from Florida\'s Turnpike, minutes to I-95 — the easiest commute of Jupiter\'s gated communities',
-      'Newer construction throughout — impact glass, current codes, and no 1990s renovation projects',
-    ],
-    priceRanges: [
-      { type: 'Single-Family Homes', range: '$1.6M – $3M', minPrice: 1600000, propertyTypes: ['house'] },
-    ],
-    commuteTimes: [
-      { destination: 'Florida\'s Turnpike entrance', time: '2 min' },
-      { destination: 'I-95', time: '7 min' },
-      { destination: 'Harbourside Place / Jupiter Riverwalk', time: '12–15 min' },
-      { destination: 'Jupiter Beach & Carlin Park', time: '15–20 min' },
-      { destination: 'Downtown at the Gardens / Legacy Place', time: '15–20 min' },
-      { destination: 'DJT Airport', time: '30 min' },
-    ],
+    // Rendered by its own template (components/SonomaIslesLanding); facts and copy are in lib/sonomaIsles.
+    dateModified: '2026-12-11',
+    metaTitle: 'Sonoma Isles Jupiter FL Homes for Sale | Map, Plans & Clubhouse',
+    metaDescription:
+      'Sonoma Isles Jupiter homes for sale: community map, DiVosta floor plans, clubhouse video, living guide, live listings and recently sold homes from local Realtors.',
+    description: 'A gated community of 275 DiVosta-built single-family homes on the water in west Jupiter, with its own clubhouse, pool and fitness center.',
+    overview:
+      'Sonoma Isles is a gated community of single-family homes in the Town of Jupiter, set on a large lake just north of Indiantown Road. DiVosta Homes built the 275 homes after buying the lots in 2015, and it is now an established resale neighborhood with its own clubhouse, pool and fitness center.',
     quickFacts: [
-      { label: 'Home style', value: 'Single-family, DiVosta-built 2016–2021 — most on lakefront or water-view lots' },
-      { label: 'Size & bedrooms', value: '~2,488 – 5,149 sq ft under air; 2–7 bedrooms across eight floor plans' },
-      { label: 'Price range', value: '$1.6M – $3M' },
-      { label: 'HOA', value: 'Approx. $519/mo — includes lawn care, irrigation, and the manned gate' },
-      { label: 'Amenities', value: 'Resort pool with lap lanes, spa, fire pit, fitness center, tennis, pickleball, playground' },
-      { label: 'Best for', value: 'Buyers who want turnkey newer construction on water inside a 24-hour manned gate' },
+      { label: 'Home style', value: 'Single-family, DiVosta-built, one and two stories' },
+      { label: 'Homes', value: '275 single-family lots in four recorded plats' },
+      { label: 'Amenities', value: 'Clubhouse, fitness center, pool and courts, owned by the homeowners association' },
     ],
-    similarNeighborhoods: ['jupiter-country-club'],
     video: {
       id: 'UC102bsbYQM',
       title: 'Inside Sonoma Isles | Clubhouse, Pool & Fitness Center Tour in Jupiter, FL',
@@ -3866,6 +3848,25 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes and townhomes' },
       { label: 'Amenities', value: 'The Club at Alton and Alton Town Center nearby' },
+    ],
+  },
+  {
+    slug: 'artistry',
+    name: 'Artistry',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // Rendered by its own template (components/ArtistryLanding); facts are in lib/artistry, listing scopes in lib/artistryScope.
+    dateModified: '2026-12-11',
+    metaTitle: 'Artistry Palm Beach Gardens Homes for Sale | Floor Plans & HOA',
+    metaDescription:
+      'Artistry in Palm Beach Gardens: gated Kolter Homes community of contemporary single-family homes. Floor plans, clubhouse, HOA notes, live listings and recent sales.',
+    description: 'A gated community of contemporary single-family homes by Kolter Homes, with a lakeside clubhouse and no golf membership.',
+    overview:
+      'Artistry is a gated community of Palm Beach Contemporary single-family homes built by Kolter Homes, east of Florida’s Turnpike in Palm Beach Gardens. Residents share a lakeside clubhouse with a pool, fitness center and basketball courts, and no equity membership is attached to the home.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family, 3 to 6 bedrooms, by Kolter Homes' },
+      { label: 'Access', value: 'Gated with a manned gatehouse' },
+      { label: 'Amenities', value: 'Lakeside clubhouse, heated pool, fitness center, basketball courts' },
     ],
   },
   {
