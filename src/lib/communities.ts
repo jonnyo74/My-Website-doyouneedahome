@@ -249,7 +249,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Boca Raton', time: '25 min' },
       { destination: 'Miami', time: '70–90 min' },
     ],
-    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes'],
+    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'downtown-west-palm', 'palm-beach-lakes'],
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'West Palm Beach Condos',
@@ -368,7 +368,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'east-palm-bay', 'panther-national', 'old-palm'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -608,7 +608,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Fort Lauderdale', time: '55 min' },
       { destination: 'Miami', time: '1 hr 30 min' },
     ],
-    linkedNeighborhoods: ['wellington-estates', 'lake-club'],
+    linkedNeighborhoods: [],
     priceRanges: [
       { type: 'Single-Family Homes', range: '$450K – $900K', minPrice: 450000, maxPrice: 900000, propertyTypes: ['house'] },
       { type: 'Gated Community Homes', range: '$800K – $2.5M', minPrice: 800000, propertyTypes: ['house'] },
@@ -867,7 +867,7 @@ export const cities: CommunityItem[] = [
       { destination: 'DJT Airport', time: '30 min' },
       { destination: 'Miami', time: '1 hr' },
     ],
-    linkedNeighborhoods: ['ocean-side', 'delray-beach-harbor', 'seagate', 'shelborne', 'seven-bridges', 'delaire-country-club'],
+    linkedNeighborhoods: ['seagate', 'seven-bridges', 'delaire-country-club'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$400K – $800K', minPrice: 400000, maxPrice: 800000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Single-Family Homes', range: '$600K – $1.8M', minPrice: 600000, propertyTypes: ['house'] },
@@ -997,7 +997,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Fort Lauderdale Airport (FLL)', time: '40 min' },
       { destination: 'Brightline (Boca Station)', time: '15 min' },
     ],
-    linkedNeighborhoods: ['hammock-park', 'water-crest', 'boynton-beach-gardens'],
+    linkedNeighborhoods: ['boynton-beach-gardens'],
     priceRanges: [
       { type: 'Condos & Villas', range: '$400K – $550K', minPrice: 400000, maxPrice: 550000, propertyTypes: ['condo'] },
       { type: 'Single-Family Homes', range: '$400K – $900K', minPrice: 400000, propertyTypes: ['house'] },
@@ -1833,6 +1833,7 @@ export const cities: CommunityItem[] = [
     ],
     hasMembershipCommunities: false,
     popularNeighborhoods: ['Old Port Cove', 'Prosperity Farms', 'Harbour Isles', 'Country Club Area', 'Village Center Condos'],
+    linkedNeighborhoods: ['harbour-isles'],
     photos: [
       '/images/north-palm-beach/north-palm-001.jpg',
       '/images/north-palm-beach/north-palm-002.jpg',
@@ -3869,19 +3870,6 @@ export const neighborhoods: CommunityItem[] = [
       { label: 'Amenities', value: 'Lakeside clubhouse, heated pool, fitness center, basketball courts' },
     ],
   },
-  {
-    slug: 'east-palm-bay',
-    name: 'East Palm Bay',
-    type: 'Neighborhood',
-    region: 'Palm Beach Gardens',
-    description: 'An established residential community with mature landscaping and easy access to PGA Boulevard.',
-    overview:
-      'East Palm Bay offers larger single-family floor plans, community parks, and a central Palm Beach Gardens location close to PGA Boulevard.',
-    quickFacts: [
-      { label: 'Homes', value: 'Family single-family homes' },
-      { label: 'Amenities', value: 'Parks, proximity to I-95' },
-    ],
-  },
 
   // ── WEST PALM BEACH ──────────────────────────────────────────
   {
@@ -4101,16 +4089,16 @@ export const neighborhoods: CommunityItem[] = [
     ],
   },
   {
-    slug: 'harbour-islands',
-    name: 'Harbour Islands',
+    slug: 'harbour-isles',
+    name: 'Harbour Isles',
     type: 'Neighborhood',
-    region: 'West Palm Beach',
-    description: 'A gated waterfront community with private boat docks, luxury homes, and an island lifestyle just minutes from downtown.',
+    region: 'North Palm Beach',
+    description: 'A waterfront subdivision of single-family homes in the Village of North Palm Beach.',
     overview:
-      'Harbour Islands offers island-style living just minutes from downtown West Palm Beach, with private docks, waterfront access, and an intimate gated community atmosphere.',
+      'Harbour Isles is a recorded residential subdivision in the Village of North Palm Beach, with single-family homes on Harbour Isles Place, Court, Way and Drive. Water frontage and dock rights differ by lot, so confirm both for the address you are considering.',
     quickFacts: [
-      { label: 'Homes', value: 'Waterfront estates and luxury condos' },
-      { label: 'Amenities', value: 'Private boat docks, gated security' },
+      { label: 'Homes', value: 'Single-family homes' },
+      { label: 'Municipality', value: 'Village of North Palm Beach' },
     ],
   },
   {
@@ -4173,32 +4161,6 @@ export const neighborhoods: CommunityItem[] = [
   // section on the Wellington city page, which names the clubs that do exist —
   // Palm Beach Polo, The Wanderers Club, Wellington National and Wycliffe.
   // /communities/wellington-country-club now 301s to /communities/wellington.
-  {
-    slug: 'wellington-estates',
-    name: 'Wellington Estates',
-    type: 'Neighborhood',
-    region: 'Wellington',
-    description: 'A premier equestrian community with luxury residences, barn facilities, and horse-friendly acreage.',
-    overview:
-      'Wellington Estates offers upscale equestrian living with gated neighborhoods, world-class riding facilities nearby, and a community built around the horse lifestyle.',
-    quickFacts: [
-      { label: 'Homes', value: 'Equestrian estates and luxury homes' },
-      { label: 'Amenities', value: 'Barn facilities, trails, gated security' },
-    ],
-  },
-  {
-    slug: 'lake-club',
-    name: 'The Lake Club',
-    type: 'Neighborhood',
-    region: 'Wellington',
-    description: 'A private gated community built around a scenic lake with custom homes and a tranquil lifestyle.',
-    overview:
-      'The Lake Club provides quiet gated living with custom homes surrounding a beautiful lake, perfect for buyers who value privacy and an intimate community feel.',
-    quickFacts: [
-      { label: 'Homes', value: 'Custom gated homes' },
-      { label: 'Amenities', value: 'Lake views, private security' },
-    ],
-  },
 
   // ── BOCA RATON ───────────────────────────────────────────────
   {
@@ -4361,32 +4323,6 @@ export const neighborhoods: CommunityItem[] = [
 
   // ── DELRAY BEACH ─────────────────────────────────────────────
   {
-    slug: 'ocean-side',
-    name: 'Ocean Side',
-    type: 'Neighborhood',
-    region: 'Delray Beach',
-    description: 'A beachfront neighborhood with direct Atlantic access, ocean views, and a laid-back coastal lifestyle.',
-    overview:
-      'Ocean Side is a top choice for buyers seeking direct beach access and ocean-facing living in Delray Beach, steps from the sand and surf.',
-    quickFacts: [
-      { label: 'Homes', value: 'Beach cottages and coastal homes' },
-      { label: 'Amenities', value: 'Direct beach access, ocean views' },
-    ],
-  },
-  {
-    slug: 'delray-beach-harbor',
-    name: 'Delray Beach Harbor',
-    type: 'Neighborhood',
-    region: 'Delray Beach',
-    description: 'A waterfront community blending residential comfort with marina access and Intracoastal boating.',
-    overview:
-      'Delray Beach Harbor gives buyers access to boating, beaches, and downtown Delray\'s Atlantic Avenue within a calm residential waterfront setting.',
-    quickFacts: [
-      { label: 'Homes', value: 'Waterfront condos and single-family homes' },
-      { label: 'Amenities', value: 'Marina access, Intracoastal views' },
-    ],
-  },
-  {
     slug: 'seagate',
     name: 'Seagate',
     type: 'Neighborhood',
@@ -4399,47 +4335,8 @@ export const neighborhoods: CommunityItem[] = [
       { label: 'Amenities', value: 'Private boat docks, canal access' },
     ],
   },
-  {
-    slug: 'shelborne',
-    name: 'Shelborne',
-    type: 'Neighborhood',
-    region: 'Delray Beach',
-    description: 'A beachside community with coastal homes and close proximity to the Atlantic.',
-    overview:
-      'Shelborne is a great fit for buyers seeking beach living with a close-knit neighborhood feel just steps from the ocean.',
-    quickFacts: [
-      { label: 'Homes', value: 'Beach cottages and coastal homes' },
-      { label: 'Amenities', value: 'Beach access, ocean proximity' },
-    ],
-  },
 
   // ── BOYNTON BEACH ────────────────────────────────────────────
-  {
-    slug: 'hammock-park',
-    name: 'Hammock Park',
-    type: 'Neighborhood',
-    region: 'Boynton Beach',
-    description: 'A relaxed waterfront neighborhood with marina access and coastal charm.',
-    overview:
-      'Hammock Park appeals to buyers seeking boating access and a lower-key coastal community in Boynton Beach.',
-    quickFacts: [
-      { label: 'Homes', value: 'Canal homes and waterfront residences' },
-      { label: 'Amenities', value: 'Marina access, parks' },
-    ],
-  },
-  {
-    slug: 'water-crest',
-    name: 'Water Crest',
-    type: 'Neighborhood',
-    region: 'Boynton Beach',
-    description: 'A luxury gated community with country club amenities and well-appointed estate homes.',
-    overview:
-      'Water Crest offers resort-style private community living with beautifully designed homes in a secure, amenity-rich setting.',
-    quickFacts: [
-      { label: 'Homes', value: 'Estate homes and villas' },
-      { label: 'Amenities', value: 'Clubhouse, pool, fitness' },
-    ],
-  },
   {
     slug: 'boynton-beach-gardens',
     name: 'Boynton Beach Gardens',

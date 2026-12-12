@@ -12,15 +12,6 @@ import { neighborhoodLocations } from './ylopoAliases.ts'
  * city and say so. Take a slug out once its search returns homes.
  */
 export const CITYWIDE_ONLY = new Set([
-  'east-palm-bay',
-  'harbour-islands',
-  'wellington-estates',
-  'lake-club',
-  'ocean-side',
-  'delray-beach-harbor',
-  'shelborne',
-  'hammock-park',
-  'water-crest',
   'boynton-beach-gardens',
 ])
 
