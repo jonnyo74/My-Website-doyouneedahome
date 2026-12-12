@@ -4,14 +4,14 @@ Branch `feat/community-batch-1`. Nothing is live until it is merged. CondoWPB.co
 
 ## Grades
 
-Grades are self-assessed against the brief's rubric. Four pages land between 91 and 95; only Prado reaches the 95 target, because Sea Oats and El Cid have no verified community photo and no Lighthouse run was made.
+Grades are self-assessed against the brief's rubric. Four pages land between 92 and 95; only Prado reaches the 95 target, because Sea Oats has no community photo, El Cid’s is not certainly of El Cid and no Lighthouse run was made.
 
 | Page | Before | Accuracy /20 | IDX /20 | Placement /15 | Buyer /15 | Hero /10 | SEO /10 | Map /5 | Mobile /5 | After |
 |---|---|---|---|---|---|---|---|---|---|---|
 | The Prado | 35 | 19 | 20 | 15 | 14 | 9 | 9 | 5 | 4 | **95** |
 | Bay Colony | 58 | 19 | 20 | 15 | 14 | 9 | 9 | 4 | 4 | **94** |
 | Sea Oats | 25 | 19 | 20 | 15 | 14 | 7 | 9 | 4 | 4 | **92** |
-| El Cid | 48 | 19 | 19 | 15 | 14 | 6 | 9 | 5 | 4 | **91** |
+| El Cid | 48 | 19 | 19 | 15 | 14 | 8 | 9 | 5 | 4 | **93** |
 | River Road | 30 | - | - | - | - | - | - | - | - | **Not complete** |
 
 Backlog: 27 to 23 (target 22; River Road is still open).
@@ -47,11 +47,9 @@ Source links and the access date for each page are in `src/lib/localGuides/<page
 
 - **Identity:** El Cid Historic District, West Palm Beach, with local and National Register designation explained and no claim that every property carries the same rules.
 - **Corrected:** generic copy and unsupported agent quote removed.
-- **Hero:** Unsplash (Adrian Kusznirewicz, `public/images/el-cid/SOURCES.md`), labelled "Not a home in El Cid".
+- **Hero:** John Oliver's December 2020 photo, captioned as West Palm Beach because it is El Cid or Flamingo Park (`public/images/el-cid/SOURCES.md`).
 - **Active and sold scope:** neighborhood "El Cid" and five subdivision names, West Palm Beach, houses. Sold rows are also limited to the city's district boundary.
 - **Evidence:** 4 active, none outside the district; 33 sold, one outside (291 Austin Lane), now excluded. The active widget cannot be geofenced.
-- **Open:** an original El Cid photograph.
-
 ## River Road: /communities/river-road
 
 - **Finding:** no subdivision by this name in the Palm Beach or Martin County layers, and the MLS search returns nothing. The record arrived in bulk commit `508fa45` with no source. Look-alikes: River Rd (Pennock Point area), River Rd N/S/W in Jupiter River Park, Loxahatchee River Road.

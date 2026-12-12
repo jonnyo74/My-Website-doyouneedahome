@@ -1,0 +1,42 @@
+# Historic West Palm Beach: neighborhood and blog roadmap
+
+Planning only. Nothing here is built yet. Each neighborhood page follows `docs/historic-neighborhood-playbook.md` and reuses the El Cid guide layout from the Batch 1 refurbishment once it is merged. These pages are tracked in the "Historic West Palm Beach" section of `COMMUNITY-AUDIT-TRACKER.md`, separately from the 27-page refurbishment backlog.
+
+When a page goes live, add its `guide` link to its district in `src/lib/historicWpb/content.ts`. The hub card and comparison row then link to it, and the "only El Cid links" test must be updated in the same PR.
+
+## Neighborhood pages, in batches of five
+
+| Batch | Pages | Research on file | Notes |
+|---|---|---|---|
+| 1 | Flamingo Park, Grandview Heights, Old Northwood, Prospect Park / Southland Park, Mango Promenade | Files 02, 03, 04 | Strongest National Register documentation. Flamingo Park and Grandview have the most listings history. Mango Promenade is small; check that inventory supports a full page before writing it. |
+| 2 | Central Park, Belair, Sunshine Park, Northwood Hills, Northboro Park | Files 03, 04 | Belair and Sunshine Park are local-only, so their history rests on the state marker, the Rice House nomination and the City survey. Need more primary sources before writing. |
+| 3 | Historic Northwest, Northwood Harbor, West Northwood, Vedado-Hillcrest | File 03 | Historic Northwest must carry the African American history the nomination and the Historical Society document, written with care and checked against the Mickens House and Pine Ridge Hospital nominations. Vedado-Hillcrest needs its 2010 nomination read in full. |
+
+El Cid already has a page (`/communities/el-cid`) and is being refurbished in Batch 1 by another session. Do not change it from this project.
+
+**Before writing any batch:**
+
+- Confirm the City boundary and the listing scope with `/api/historic-wpb-listings` (filter by district ID).
+- Look for John's own street photos. Per the 2026-12-12 GPS scan, none of his library is inside a district yet; see the shot list in `public/images/historic-west-palm-beach/SOURCES.md`.
+- Clear any archival image in writing before use.
+
+## Blog roadmap
+
+Ideas only; not written. Each one links back to the hub and to the relevant district page once it exists. Condo buildings belong to CondoWPB.com, so keep these to houses.
+
+1. **Buying a house in a West Palm Beach historic district: the Certificate of Appropriateness explained.** Walk through the City's process from its FAQ: what needs review, staff versus board review, and timelines as the City states them.
+2. **Mission Revival vs. Mediterranean Revival: how to tell them apart on a West Palm Beach street.** Uses the style guide drawings, with John's own street photos once shot.
+3. **Insuring a 1920s house in Palm Beach County.** Covers the FEMA historic-structure exclusion, wind mitigation on older roofs, and four-point inspections. Must cite current carrier and Citizens rules, with no premium figures.
+4. **The 10-year historic property tax exemption in West Palm Beach: who qualifies and when to apply.** The key point is applying before the work starts.
+5. **Old Northwood's alleys and garage apartments: what to check before you buy.** Cover permits, the zoning status of the apartment, and the rental rules as the City states them.
+6. **A short history of the 1920s land boom in West Palm Beach, told through its neighborhoods.** Draws on the timeline research in file 01.
+7. **Historic Northwest: the Sunset Lounge, the Mickens House and the neighborhood's documented history.** Written with sources from the CRA, the Historical Society and the nominations.
+
+## Then & Now
+
+The hub's Then & Now section stays hidden until at least one pair is cleared:
+
+- The archival half needs written permission from the Historical Society of Palm Beach County, the Preservation Foundation or the State Archives (Florida Memory). An image confirmed as public domain also qualifies.
+- The current half needs to be John's own photo from the same viewpoint.
+
+Add pairs to `THEN_AND_NOW` in `content.ts` with the credit and licence recorded in `public/images/historic-west-palm-beach/SOURCES.md`.

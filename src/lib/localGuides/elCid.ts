@@ -51,7 +51,7 @@ export const EL_CID: LocalGuide = {
   dateModified: '2026-12-12',
   reviewedLabel: 'December 2026',
   hero: {
-    src: '/images/el-cid/el-cid-hero.webp',
+    src: '/images/el-cid/el-cid-wpb-home.webp',
     width: 1600,
     height: 1000,
     alt: 'White stucco Mediterranean Revival house with a barrel-tile entry roof and red ti plants in West Palm Beach',

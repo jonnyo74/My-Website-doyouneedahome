@@ -248,7 +248,7 @@ Columns: Hero = quality and source of the image at the top of the page. Own phot
 | 90 | Delaire Country Club | Delray Beach | [/communities/delaire-country-club](https://www.doyouneedahome.com/communities/delaire-country-club) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 1 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P1 (linked from country club hub) | - |
 | 91 | Jupiter Island | Jupiter Island (own town, Martin County; filed under Jupiter) | [/communities/jupiter-island](https://www.doyouneedahome.com/communities/jupiter-island) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 5 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P1 (top price tier; fix town and county framing) | - |
 | 92 | Jupiter Yacht Club | Jupiter | [/communities/jupiter-yacht-club](https://www.doyouneedahome.com/communities/jupiter-yacht-club) | Major Upgrade Required | John Oliver's marina photo, 2400×1800. Good | Yes: 6 own photos | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | Airport and rail map only | No | Fair: also referenced from 5 other source file(s) | Partial: custom title and description, 9 FAQs, reviewed 2026-09-30 | P2 | - |
-| 93 | El Cid | West Palm Beach | [/communities/el-cid](https://www.doyouneedahome.com/communities/el-cid) | Complete | Unsplash house, labelled "Not a home in El Cid". Placeholder | None verified as El Cid | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards, district geofence) | Interactive (Leaflet, city district line) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None (community photo) | HERO, VIDEO |
+| 93 | El Cid | West Palm Beach | [/communities/el-cid](https://www.doyouneedahome.com/communities/el-cid) | Complete | John Oliver's 2020 photo of a West Palm Beach Mediterranean Revival house, captioned by city. Good | Own photo; El Cid or Flamingo Park | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards, district geofence) | Interactive (Leaflet, city district line) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
 | 94 | Harbour Islands | West Palm Beach | [/communities/harbour-islands](https://www.doyouneedahome.com/communities/harbour-islands) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
 | 95 | Bay Colony | Juno Beach | [/communities/bay-colony](https://www.doyouneedahome.com/communities/bay-colony) | Complete | Bay Colony building photo from the repo set. Good | Yes: hero and 3 marina photos | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, address blocks) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
 | 96 | The Prado | West Palm Beach | [/communities/prado](https://www.doyouneedahome.com/communities/prado) | Complete | John Oliver's 2019 model-home pool, 1600×1067. Good | Yes: 4 own photos | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, county plat) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
@@ -322,6 +322,26 @@ Not community pages, so not counted above. Listed because they share `/communiti
 | Ocean Ridge | [/communities/ocean-ridge](https://www.doyouneedahome.com/communities/ocean-ridge) | No (text header) | 0 | - |
 | Manalapan | [/communities/manalapan](https://www.doyouneedahome.com/communities/manalapan) | Yes | 0 | - |
 
+## Expansion projects (not part of the 27-page backlog)
+
+New pages, not refurbishments. They do not change the backlog count.
+
+### Historic West Palm Beach
+
+Brief: `docs/historic-wpb/hub-brief.md`. Standard: `docs/historic-neighborhood-playbook.md`.
+Research: `docs/historic-wpb/`.
+
+| Page | URL | Status | Notes |
+|---|---|---|---|
+| Historic WPB hub | /communities/historic-west-palm-beach | Built, awaiting merge | Branch feat/historic-wpb-hub. New communities.ts entry: tracked here, not in the master table or backlog. Listings matched to City district polygons; map, data and refresh steps in docs/historic-wpb/map-data.md |
+| El Cid | /communities/el-cid | Rebuilt in Batch 1, awaiting merge | Its new guide layout becomes the historic framework |
+| Flamingo Park | - | Research done, page not started | Priority 1; neighborhood batch 1 (docs/historic-wpb/roadmap.md) |
+| Grandview Heights | - | Research done, page not started | Priority 1; neighborhood batch 1 |
+| Old Northwood | - | Research done, page not started | Priority 1; neighborhood batch 1 |
+| Prospect Park / Southland Park | - | Research done, page not started | Priority 1; one National Register district (2011); neighborhood batch 1 |
+| Mango Promenade, Sunshine Park, Belair, Northwood Hills, Central Park | - | Research in progress | Priority 2; Mango Promenade in batch 1, the rest in batch 2 |
+| Northboro Park, Northwood Harbor, West Northwood, Vedado-Hillcrest, Historic Northwest | - | Research in progress | Priority 3; Northboro Park in batch 2, the rest in batch 3 |
+
 ## Keeping this file current
 
 After **every** community page upgrade, in the same PR:
@@ -337,4 +357,6 @@ After **every** community page upgrade, in the same PR:
 | Date | Change | By |
 |---|---|---|
 | 2026-12-12 | Initial inventory: 111 community pages, backlog 27, baseline `9841e15` | Claude (read-only audit) |
+| 2026-12-12 | Added Historic West Palm Beach expansion section (separate from backlog) | Claude |
+| 2026-12-12 | Historic WPB hub built on feat/historic-wpb-hub; neighborhood batches set in docs/historic-wpb/roadmap.md | Claude |
 | 2026-12-12 | Batch 1: Prado, Sea Oats, Bay Colony, El Cid rebuilt (on `feat/community-batch-1`, live after merge); River Road audited, awaiting redirect decision. Backlog 27 to 23. Report: `docs/community-batch-1-report.md` | Claude |
