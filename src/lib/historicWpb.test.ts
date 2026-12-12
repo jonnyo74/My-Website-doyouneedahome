@@ -141,8 +141,30 @@ test('internal links go to pages that exist', () => {
   }
 })
 
-test('only El Cid links to a guide until more neighborhood pages are built', () => {
-  assert.deepEqual(DISTRICTS.filter((d) => d.guide).map((d) => d.name), ['El Cid'])
+test('only districts with a built guide link to one (El Cid plus batch 1)', () => {
+  assert.deepEqual(
+    DISTRICTS.filter((d) => d.guide).map((d) => d.name).sort(),
+    ['El Cid', 'Flamingo Park', 'Grandview Heights', 'Mango Promenade', 'Old Northwood', 'Prospect Park / Southland Park'],
+  )
+})
+
+test('sales are capped per district, so a quiet district keeps its own', () => {
+  const at = (id: string): LngLat => {
+    const ring = SHAPES.find((s) => s.id === id)!.rings[0]
+    for (let i = 0; i < ring.length; i++) {
+      const [a, b, c] = [ring[0], ring[(i + 1) % ring.length], ring[(i + 2) % ring.length]]
+      const p: LngLat = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3]
+      if (districtAt(p, SHAPES)?.id === id) return p
+    }
+    throw new Error(id)
+  }
+  const [busy, quiet] = [at('HD-11'), at('HD-14')]
+  const row = (n: number, day: string, [lng, lat]: LngLat) => ({ id: n, soldDate: day, soldPrice: '900000', address: { fullStreetAddress: `${n} Test Road`, mlsLongitude: lng, mlsLatitude: lat } })
+  const rows = [...Array.from({ length: 20 }, (_, i) => row(i + 1, `2026-11-${String(i + 1).padStart(2, '0')}`, busy)), row(99, '2026-01-05', quiet)]
+  const out = toHistoricSales(rows, SHAPES, '2026-12-12', Infinity, 12)
+  assert.equal(out.filter((s) => s.district === 'HD-11').length, 12)
+  assert.equal(out.filter((s) => s.district === 'HD-14').length, 1)
+  assert.equal(toHistoricSales(rows, SHAPES, '2026-12-12').length, 12)
 })
 
 test('Then & Now stays empty until cleared image pairs exist', () => {

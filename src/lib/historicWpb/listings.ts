@@ -159,8 +159,10 @@ export function saleDay(v: string | null | undefined): string | null {
 /**
  * Provider sold rows to page sales: a sale price and a closing date on or
  * before `today`, inside a City district, one row per home, newest first.
+ * `perDistrict` caps each district separately, so a district guide still has
+ * its own sales when a busier district fills the newest rows.
  */
-export function toHistoricSales(rows: unknown[], shapes: DistrictShape[], today: string, count = 12): HistoricSale[] {
+export function toHistoricSales(rows: unknown[], shapes: DistrictShape[], today: string, count = 12, perDistrict = Infinity): HistoricSale[] {
   const seen = new Set<string>()
   const out: HistoricSale[] = []
   const sorted = [...(rows as ProviderRow[])].sort((a, b) => (saleDay(b?.soldDate) ?? '').localeCompare(saleDay(a?.soldDate) ?? ''))
@@ -173,6 +175,7 @@ export function toHistoricSales(rows: unknown[], shapes: DistrictShape[], today:
     if (!district) continue
     const key = homeKey(street)
     if (seen.has(key)) continue
+    if (out.filter((s) => s.district === district.id).length >= perDistrict) continue
     seen.add(key)
     out.push({ id: r.id, district: district.id, street: street.trim(), soldPrice, soldDate: day, bedrooms: r.bedrooms ?? null, bathrooms: r.bathrooms ?? null, sqft: sqftOf(r), photo: r.mainPhotoLarge ?? r.mainPhoto ?? null })
     if (out.length >= count) break

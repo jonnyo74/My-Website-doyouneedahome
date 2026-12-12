@@ -61,6 +61,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-12', name: 'Flamingo Park', gisName: 'Flamingo Park', kind: 'residential', priority: 1,
+    guide: { href: '/communities/flamingo-park', label: 'Flamingo Park neighborhood guide' },
     where: 'South of Grandview Heights, between Parker Avenue on the west and Georgia Avenue, Florida Avenue and the FEC tracks on the east, from Park Place south to Avon Road and Claremore Drive.',
     era: 'about 1921 to 1949',
     nr: { year: 2000, name: 'Flamingo Park Historic Residential District', ref: '00000785' },
@@ -72,6 +73,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-01', name: 'Grandview Heights', gisName: 'Grandview Heights', kind: 'residential', priority: 1,
+    guide: { href: '/communities/grandview-heights', label: 'Grandview Heights neighborhood guide' },
     where: 'South of downtown and Okeechobee Boulevard, from M Street south to Park Place, between Howard Park and the FEC tracks.',
     era: 'about 1914 to 1948',
     nr: { year: 1999, name: 'Grandview Heights Historic District', ref: '99000795' },
@@ -83,6 +85,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-07', name: 'Old Northwood', gisName: 'Old Northwood', kind: 'residential', priority: 1,
+    guide: { href: '/communities/old-northwood', label: 'Old Northwood neighborhood guide' },
     where: 'North of downtown, from 26th Street to 35th Street between Broadway and North Dixie Highway.',
     era: '1921 to 1944',
     nr: { year: 1994, name: 'Old Northwood Historic District', ref: '94000368' },
@@ -94,6 +97,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-11', name: 'Prospect Park / Southland Park', gisName: 'Prospect/Southland Park', kind: 'residential', priority: 1,
+    guide: { href: '/communities/prospect-park-southland-park', label: 'Prospect Park / Southland Park neighborhood guide' },
     where: 'Between El Cid and Central Park, from Monceaux Road south to Monroe Drive and from Lake Worth back to South Dixie Highway.',
     era: 'about 1920 to 1948',
     nr: { year: 2011, name: 'Prospect Park/Southland Park Historic District', ref: '11000181' },
@@ -106,7 +110,8 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-14', name: 'Mango Promenade', gisName: 'Mango Promenade', kind: 'residential', priority: 2,
-    where: 'South of downtown, between South Dixie Highway and the lagoon, around Austin Lane, Coconut Lane and Cranesnest Way.',
+    guide: { href: '/communities/mango-promenade', label: 'Mango Promenade neighborhood guide' },
+    where: 'South of downtown, just east of South Dixie Highway between El Cid and the Norton Museum of Art, around Austin Lane, Coconut Lane and Cranesnest Way.',
     era: 'about 1910 to 1947',
     nr: { year: 1999, name: 'Mango Promenade Historic District', ref: '99000801' },
     story:

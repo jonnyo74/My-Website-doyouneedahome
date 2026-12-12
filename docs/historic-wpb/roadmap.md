@@ -1,14 +1,16 @@
 # Historic West Palm Beach: neighborhood and blog roadmap
 
-Planning only. Nothing here is built yet. Each neighborhood page follows `docs/historic-neighborhood-playbook.md` and reuses the El Cid guide layout from the Batch 1 refurbishment once it is merged. These pages are tracked in the "Historic West Palm Beach" section of `COMMUNITY-AUDIT-TRACKER.md`, separately from the 27-page refurbishment backlog.
+Batch 1 is built (branch feat/historic-batch-1, 2026-12-12). Batches 2 and 3 are planning only. Each neighborhood page follows `docs/historic-neighborhood-playbook.md` and reuses the El Cid guide layout from the Batch 1 refurbishment once it is merged. These pages are tracked in the "Historic West Palm Beach" section of `COMMUNITY-AUDIT-TRACKER.md`, separately from the 27-page refurbishment backlog.
 
-When a page goes live, add its `guide` link to its district in `src/lib/historicWpb/content.ts`. The hub card and comparison row then link to it, and the "only El Cid links" test must be updated in the same PR.
+When a page is built, add its `guide` link to its district in `src/lib/historicWpb/content.ts`. The hub card and comparison row then link to it, and the guide-link test in `src/lib/historicWpb.test.ts` must list it in the same PR.
+
+**How a district guide is built (batch 1 pattern):** a data file in `src/lib/localGuides/` rendered by the El Cid layout (`LocalGuideLanding`), with `historicDistrict` set to the City id (HD-xx) and no `listings.scope` or `sold`. The page then reads `/api/historic-wpb-listings` and shows only homes whose MLS map position is inside that district line; it never falls back to an MLS name search. Shared parts (preservation rules, old-house checks, interim hero, City boundary rings) are in `src/lib/localGuides/historicWpbShared.ts`. Parcel figures come from the Florida statewide cadastral layer and FEMA's flood layer, read for the parcels whose centroid falls inside the City line.
 
 ## Neighborhood pages, in batches of five
 
 | Batch | Pages | Research on file | Notes |
 |---|---|---|---|
-| 1 | Flamingo Park, Grandview Heights, Old Northwood, Prospect Park / Southland Park, Mango Promenade | Files 02, 03, 04 | Strongest National Register documentation. Flamingo Park and Grandview have the most listings history. Mango Promenade is small; check that inventory supports a full page before writing it. |
+| 1 (built) | Flamingo Park, Grandview Heights, Old Northwood, Prospect Park / Southland Park, Mango Promenade | Files 02, 03, 04 | Built 2026-12-12. On that day the feed held 7, 4, 8, 14 and 2 active homes in these districts. Mango Promenade has only 46 single-family houses, so its listings block is often empty and says so. All five use the hub's illustrative Unsplash hero until John's street photos exist. |
 | 2 | Central Park, Belair, Sunshine Park, Northwood Hills, Northboro Park | Files 03, 04 | Belair and Sunshine Park are local-only, so their history rests on the state marker, the Rice House nomination and the City survey. Need more primary sources before writing. |
 | 3 | Historic Northwest, Northwood Harbor, West Northwood, Vedado-Hillcrest | File 03 | Historic Northwest must carry the African American history the nomination and the Historical Society document, written with care and checked against the Mickens House and Pine Ridge Hospital nominations. Vedado-Hillcrest needs its 2010 nomination read in full. |
 
