@@ -112,10 +112,10 @@ export const VEDADO: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Airport neighbor, older house',
       paragraphs: [
-        'All 137 single-family parcels map in FEMA Zone X, outside the high-risk flood zone. The airport is next door, so spend time in the house at different hours and ask about aircraft noise. Most houses are about 70 years old: check the roof, wiring, plumbing and earlier repairs.',
+        'All 137 single-family parcels map in FEMA Zone X, outside the high-risk flood zone. The airport is next door. On its 2024 noise contour map, about 100 of the 137 single-family parcels fall inside the 60-decibel average-noise line, and none inside the 65-decibel line the FAA uses as its threshold for residential compatibility. Spend time in the house at different hours. Most houses are about 70 years old: check the roof, wiring, plumbing and earlier repairs.',
       ],
       points: OLD_HOUSE_POINTS,
-      links: DUE_DILIGENCE_LINKS,
+      links: [...DUE_DILIGENCE_LINKS, { label: 'PBI noise abatement office: flight tracks and noise questions', href: 'https://www.pbia.org/noise/' }],
     },
     {
       id: 'compare',
@@ -148,12 +148,14 @@ export const VEDADO: LocalGuide = {
     { q: 'Can a 1950s house be historic?', a: 'Yes. In Vedado the post-war houses are the main reason the district is listed: the nomination’s second period of significance runs from 1946 to 1956. Check the specific address in the City’s survey.' },
     { q: 'What happened to Hillcrest?', a: 'Nearly all of the houses in the adjoining Hillcrest neighborhood were removed because of airport noise, the state historic preservation office noted in correspondence filed with the 2010 nomination. The City district keeps the Hillcrest name.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
+    { q: 'How loud is the airport in Vedado?', a: 'On the airport’s 2024 noise contour map, about 100 of 137 single-family parcels fall inside the 60-decibel average-noise line and none inside the 65-decibel line. Visit at different times of day; the airport’s noise office publishes flight tracks.' },
     { q: 'Is Vedado in a flood zone?', a: 'All 137 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
     { q: 'Which schools serve Vedado?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [
     { label: 'National Register nomination, Vedado Historic District', url: 'https://npgallery.nps.gov/NRHP/GetAsset/NRHP/10000821_text' },
     { label: 'City GIS: historic structures survey', url: 'https://wpbgisportal.wpb.org/server/rest/services/Planning/Historic_Structures/FeatureServer/0' },
+    { label: 'Palm Beach County Department of Airports, PBI 2024 DNL noise contours (Citizens Committee on Airport Noise, April 23, 2026)', url: 'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/pbi/PBI_CCAN_Noise_04232026_a23ce143-315c-4c73-9746-db29ded2bb2b.pdf' },
     ...SHARED_SOURCES,
   ],
   disclaimer: DISCLAIMER,

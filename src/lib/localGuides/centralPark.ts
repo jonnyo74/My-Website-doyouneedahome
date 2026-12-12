@@ -120,9 +120,10 @@ export const CENTRAL_PARK: LocalGuide = {
       title: 'Check the flood zone first',
       paragraphs: [
         'Of 91 single-family houses with a county year built, 41 predate 1930 and only one dates from 1990 or later. Flood zones vary across this small district: 46 single-family parcels map in FEMA Zone X, 41 in the shaded Zone X (the 0.2% annual chance area) and 4 in Zone AE, the high-risk zone, where lenders require flood insurance. Look up the specific address before you make an offer.',
+        'Aircraft on the line of the airport’s main runway pass just north of the district. On the airport’s 2024 noise contour map, the 60-decibel average-noise line reaches only Central Park’s northern edge.',
       ],
       points: OLD_HOUSE_POINTS,
-      links: DUE_DILIGENCE_LINKS,
+      links: [...DUE_DILIGENCE_LINKS, { label: 'PBI noise abatement office: flight tracks and noise questions', href: 'https://www.pbia.org/noise/' }],
     },
     {
       id: 'compare',
@@ -162,6 +163,7 @@ export const CENTRAL_PARK: LocalGuide = {
   sources: [
     { label: 'National Register nomination, Central Park Historic District', url: 'https://npgallery.nps.gov/NRHP/GetAsset/NRHP/99000898_text' },
     { label: 'City GIS: historic structures survey', url: 'https://wpbgisportal.wpb.org/server/rest/services/Planning/Historic_Structures/FeatureServer/0' },
+    { label: 'Palm Beach County Department of Airports, PBI 2024 DNL noise contours (Citizens Committee on Airport Noise, April 23, 2026)', url: 'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/pbi/PBI_CCAN_Noise_04232026_a23ce143-315c-4c73-9746-db29ded2bb2b.pdf' },
     ...SHARED_SOURCES,
   ],
   disclaimer: DISCLAIMER,
