@@ -172,19 +172,16 @@ export default function LocalGuideLanding({
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{listings.intro}</p>
           <div className="mt-6">
             {district ? (
-              <>
-                <HistoricListings
-                  names={DISTRICT_NAMES}
-                  only={district}
-                  empty={
-                    <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                      <InquiryLink type="listing-alerts" className={btnPrimary}>Email me new {name} listings</InquiryLink>
-                      <Link href={`${HUB}#listings`} className={btnOutline}>See homes in the other historic districts</Link>
-                    </div>
-                  }
-                />
-                <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">{listings.areaNote}</p>
-              </>
+              <HistoricListings
+                names={DISTRICT_NAMES}
+                only={district}
+                empty={
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <InquiryLink type="listing-alerts" className={btnPrimary}>Email me new {name} listings</InquiryLink>
+                    <Link href={`${HUB}#listings`} className={btnOutline}>See homes in the other historic districts</Link>
+                  </div>
+                }
+              />
             ) : listings.scope && (
               <>
                 <YlopoInit city={listings.scope.locations[0].city} />
