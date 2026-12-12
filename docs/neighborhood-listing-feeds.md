@@ -24,7 +24,6 @@ instead of an empty box. If the request fails, the widget is left as it is.
 | `boynton-beach-gardens` | No such name. Ylopo has "Boynton Gardens" (no actives); not confirmed to be the same place |
 | `harbour-islands` | No such name. Ylopo has "Harbour Isles", whose homes are in North Palm Beach; not confirmed to be the same place |
 | `delray-beach-harbor` | No such name. "Delray Harbor Club" is a condo complex, not confirmed related |
-| `river-road` | No single place by this name; page is a noindexed address-inquiry notice, not a feed |
 | `east-palm-bay`, `wellington-estates`, `lake-club`, `ocean-side`, `shelborne`, `hammock-park`, `water-crest` | Ylopo autocomplete has no matching place in Palm Beach County under the names tried |
 
 `antigua` and `trump-national-jupiter` have their own pages and already show a
