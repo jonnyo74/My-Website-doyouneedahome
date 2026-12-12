@@ -58,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
-  const neighborhoodPages: MetadataRoute.Sitemap = [...neighborhoods, ...avenirHoods].filter((n) => n.slug !== 'river-road').map((n) => ({
+  const neighborhoodPages: MetadataRoute.Sitemap = [...neighborhoods, ...avenirHoods].map((n) => ({
     url: `${BASE}/communities/${n.slug}`,
     ...(n.dateModified && { lastModified: n.dateModified }),
     changeFrequency: 'weekly',

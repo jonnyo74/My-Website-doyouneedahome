@@ -492,7 +492,7 @@ export const cities: CommunityItem[] = [
       { label: 'Hospitals nearby', value: 'Jupiter Medical Center (top-rated), Palm Beach Gardens Medical Center' },
       { label: 'Shopping & dining', value: 'Harbourside Place, Riverwalk, Downtown at The Gardens, Legacy Place, Gardens Mall' },
     ],
-    linkedNeighborhoods: ['abacoa', 'jupiter-inlet-colony', 'jupiter-country-club', 'admirals-cove', 'loxahatchee-club', 'jonathans-landing', 'jupiter-yacht-club', 'trump-national-jupiter', 'bears-club', 'sonoma-isles', 'prado', 'jupiter-island', 'river-road', 'mallory-creek', 'newhaven', 'antigua', 'windsor-park', 'valencia', 'martinique', 'canterbury-place', 'osceola-woods', 'dakota', 'tuscany', 'charleston-court'],
+    linkedNeighborhoods: ['abacoa', 'jupiter-inlet-colony', 'jupiter-country-club', 'admirals-cove', 'loxahatchee-club', 'jonathans-landing', 'jupiter-yacht-club', 'trump-national-jupiter', 'bears-club', 'sonoma-isles', 'prado', 'jupiter-island', 'mallory-creek', 'newhaven', 'antigua', 'windsor-park', 'valencia', 'martinique', 'canterbury-place', 'osceola-woods', 'dakota', 'tuscany', 'charleston-court'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $900K', minPrice: 450000, maxPrice: 900000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Gated Communities', range: '$700K – $1.5M', minPrice: 700000, maxPrice: 1500000, propertyTypes: ['house'] },
@@ -2967,16 +2967,6 @@ export const neighborhoods: CommunityItem[] = [
     ],
     searchCity: 'Juno Beach',
     dateModified: '2026-12-12',
-  },
-  {
-    slug: 'river-road',
-    name: 'River Road',
-    type: 'Neighborhood',
-    region: 'Jupiter',
-    description: 'Looking for a home on a River Road address in Jupiter? Send us the address and we will pull the records for it.',
-    overview:
-      'River Road is a street name used in more than one part of Jupiter rather than a single recorded neighborhood.',
-    quickFacts: [],
   },
 
   // ── PALM BEACH GARDENS ───────────────────────────────────────
