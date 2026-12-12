@@ -13,6 +13,7 @@ import { getAgentQuotes } from '@/lib/agentQuotes'
 import { getArticlesByCity, marketTrendsCity } from '@/lib/articles'
 import MarketTrendsBlock from '@/components/MarketTrendsBlock'
 import YlopoResultsWidget from '@/components/YlopoResultsWidget'
+import NeighborhoodListings from '@/components/NeighborhoodListings'
 import YlopoInit from '@/components/YlopoInit'
 import TransportMapWrapper from '@/components/TransportMapWrapper'
 import CitySearchButtons from '@/components/CitySearchButtons'
@@ -119,6 +120,9 @@ const ABACOA_VILLAGES = new Set([
   'mallory-creek', 'newhaven', 'osceola-woods', 'antigua', 'canterbury-place',
   'windsor-park', 'valencia', 'martinique', 'dakota', 'tuscany', 'charleston-court',
 ])
+
+// Neighborhoods whose homes sit under the widget's $600K default (John, 2026-12-12).
+const LOW_FLOOR_NEIGHBORHOODS = new Set(['sea-oats', 'palm-beach-lakes'])
 
 function searchUrl(city: string, opts: {
   minPrice?: number
@@ -719,7 +723,7 @@ export default async function CommunityPage({ params }: Props) {
               </h2>
             </div>
             <a
-              href={community.listingsSearchUrl ?? searchUrl(searchName, { minPrice: 600000 })}
+              href={community.listingsSearchUrl ?? searchUrl(searchName, { minPrice: LOW_FLOOR_NEIGHBORHOODS.has(community.slug) ? 400000 : 600000 })}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
@@ -728,12 +732,21 @@ export default async function CommunityPage({ params }: Props) {
             </a>
           </div>
           <YlopoInit city={isCity ? community.name : (parentCity?.name ?? community.searchCity ?? community.name)} />
-          <YlopoResultsWidget
-            city={isCity ? community.name : (parentCity?.name ?? community.searchCity ?? community.name)}
-            neighborhood={!isCity ? (community.ylopoLocation ?? community.name) : undefined}
-            // Abacoa's townhome villages sell under the widget's $600K default, so it hid them.
-            minPrice={ABACOA_VILLAGES.has(community.slug) ? 400000 : undefined}
-          />
+          {isCity ? (
+            <YlopoResultsWidget city={community.name} />
+          ) : (
+            <NeighborhoodListings
+              key={community.slug}
+              slug={community.slug}
+              name={community.name}
+              city={parentCity?.name ?? community.searchCity ?? community.name}
+              neighborhood={community.ylopoLocation ?? community.name}
+              // Abacoa's townhome villages sell under the widget's $600K default, so it hid them.
+              minPrice={ABACOA_VILLAGES.has(community.slug) || LOW_FLOOR_NEIGHBORHOODS.has(community.slug) ? 400000 : undefined}
+              searchHref={listingsHref}
+              searchLabel={community.listingsSearchUrl ? `Open the full ${community.name} search` : `Search all ${searchName} listings`}
+            />
+          )}
 
           {community.savedSearches && community.savedSearches.length > 0 && (
             <div className="mt-8">

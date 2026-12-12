@@ -1,10 +1,15 @@
 import { HOODS } from './avenirHoods/index.ts'
-import { getYlopoCitySearch, ylopoLocationParams } from './ylopoAliases'
+import { getYlopoCitySearch, ylopoLocationParams, YLOPO_NEIGHBORHOOD_SEARCHES, type YlopoLocation } from './ylopoAliases'
 
 // Singer Island's house search (see YLOPO_CITY_SEARCHES) as a search-site link.
 function singerIslandHomesUrl(minPrice = 400000) {
   const search = getYlopoCitySearch('Singer Island')!
   return `https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1${ylopoLocationParams(search.locations)}&s[propertyTypes][0]=house&s[minPrice]=${minPrice}`
+}
+
+// A neighborhood's own location list as a search-site link.
+function neighborhoodSearchUrl(locations: YlopoLocation[]) {
+  return `https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1${ylopoLocationParams(locations)}&s[minPrice]=400000`
 }
 
 export type CommunityType = 'City' | 'Neighborhood'
@@ -2922,6 +2927,8 @@ export const neighborhoods: CommunityItem[] = [
   {
     slug: 'jupiter-island',
     name: 'Jupiter Island',
+    // Scoped in lib/ylopoAliases: the island is filed under Hobe Sound.
+    listingsSearchUrl: neighborhoodSearchUrl(YLOPO_NEIGHBORHOOD_SEARCHES['Jupiter Island']),
     type: 'Neighborhood',
     region: 'Jupiter',
     // Tested as type: 'City' — Ylopo has a Jupiter Island city record but it
@@ -3946,6 +3953,8 @@ export const neighborhoods: CommunityItem[] = [
   {
     slug: 'downtown-west-palm',
     name: 'Downtown West Palm Beach',
+    ylopoLocation: 'Downtown', // Ylopo's neighborhood name
+    listingsSearchUrl: neighborhoodSearchUrl([{ neighborhood: 'Downtown', city: 'West Palm Beach', state: 'FL' }]),
     type: 'Neighborhood',
     region: 'West Palm Beach',
     description: 'A vibrant urban district with condos, Clematis Street dining, cultural venues, and Intracoastal waterfront access.',
@@ -4596,6 +4605,7 @@ export const neighborhoods: CommunityItem[] = [
   {
     slug: 'prado',
     name: 'The Prado',
+    ylopoLocation: 'The Prado',
     type: 'Neighborhood',
     region: 'West Palm Beach',
     description: 'A beautifully appointed residential community featuring Mediterranean-inspired architecture, lush landscaping, and resort-style amenity living.',
