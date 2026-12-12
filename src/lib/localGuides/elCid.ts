@@ -165,7 +165,7 @@ export const EL_CID: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Old house, careful inspection',
       paragraphs: [
-        'More than half of the district’s single-family homes with a recorded year predate 1940. County year-built figures can be wrong for houses this old, so check them against permits and the city’s survey records.',
+        'About half of the district’s single-family homes with a recorded year predate 1940. County year-built figures can be wrong for houses this old, so check them against permits and the city’s survey records.',
       ],
       points: [
         { title: 'Plumbing and electrical', text: 'Ask what has been replaced and when. Cast iron drains and old wiring affect both safety and insurability.' },
