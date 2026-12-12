@@ -141,10 +141,10 @@ test('internal links go to pages that exist', () => {
   }
 })
 
-test('only districts with a built guide link to one (El Cid plus batch 1)', () => {
+test('only districts with a built guide link to one (El Cid plus batches 1 and 2)', () => {
   assert.deepEqual(
     DISTRICTS.filter((d) => d.guide).map((d) => d.name).sort(),
-    ['El Cid', 'Flamingo Park', 'Grandview Heights', 'Mango Promenade', 'Old Northwood', 'Prospect Park / Southland Park'],
+    ['Belair', 'Central Park', 'El Cid', 'Flamingo Park', 'Grandview Heights', 'Mango Promenade', 'Northboro Park', 'Northwood Hills', 'Old Northwood', 'Prospect Park / Southland Park', 'Sunshine Park'],
   )
 })
 

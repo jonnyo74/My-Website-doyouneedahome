@@ -331,15 +331,19 @@ Research: `docs/historic-wpb/`.
 
 | Page | URL | Status | Notes |
 |---|---|---|---|
-| Historic WPB hub | /communities/historic-west-palm-beach | Live (2026-12-12) | New communities.ts entry: tracked here, not in the master table or backlog. Listings matched to City district polygons; map, data and refresh steps in docs/historic-wpb/map-data.md. Links to each batch 1 guide |
+| Historic WPB hub | /communities/historic-west-palm-beach | Live (2026-12-12) | New communities.ts entry: tracked here, not in the master table or backlog. Listings matched to City district polygons; map, data and refresh steps in docs/historic-wpb/map-data.md. Links to each batch 1 and 2 guide |
 | El Cid | /communities/el-cid | Live (refurbishment Batch 1) | Its guide layout is the historic framework |
-| Flamingo Park | /communities/flamingo-park | Built, awaiting merge | Neighborhood batch 1, branch feat/historic-batch-1. El Cid layout with `historicDistrict: 'HD-12'`: listings and sales matched to the City line. Illustrative Unsplash hero until John's own photo |
-| Grandview Heights | /communities/grandview-heights | Built, awaiting merge | Batch 1, HD-01. Same listing method and interim hero |
-| Old Northwood | /communities/old-northwood | Built, awaiting merge | Batch 1, HD-07. Same listing method and interim hero |
-| Prospect Park / Southland Park | /communities/prospect-park-southland-park | Built, awaiting merge | Batch 1, HD-11. Same listing method and interim hero; 96 of 324 single-family parcels in FEMA Zone AE |
-| Mango Promenade | /communities/mango-promenade | Built, awaiting merge | Batch 1, HD-14. 46 single-family houses, so listings are often empty; the page says so rather than widening |
-| Sunshine Park, Belair, Northwood Hills, Central Park | - | Research in progress | Priority 2; neighborhood batch 2 |
-| Northboro Park, Northwood Harbor, West Northwood, Vedado-Hillcrest, Historic Northwest | - | Research in progress | Priority 3; Northboro Park in batch 2, the rest in batch 3 |
+| Flamingo Park | /communities/flamingo-park | Live (2026-12-12) | Neighborhood batch 1, branch feat/historic-batch-1. El Cid layout with `historicDistrict: 'HD-12'`: listings and sales matched to the City line. Illustrative Unsplash hero until John's own photo |
+| Grandview Heights | /communities/grandview-heights | Live (2026-12-12) | Batch 1, HD-01. Same listing method and interim hero |
+| Old Northwood | /communities/old-northwood | Live (2026-12-12) | Batch 1, HD-07. Same listing method and interim hero |
+| Prospect Park / Southland Park | /communities/prospect-park-southland-park | Live (2026-12-12) | Batch 1, HD-11. Same listing method and interim hero; 96 of 324 single-family parcels in FEMA Zone AE |
+| Mango Promenade | /communities/mango-promenade | Live (2026-12-12) | Batch 1, HD-14. 46 single-family houses, so listings are often empty; the page says so rather than widening |
+| Central Park | /communities/central-park-west-palm-beach | Built, awaiting merge | Batch 2, HD-04. Same listing method and interim hero. Its ZIP (33405) needed 8 sold pages to reach its sales; 4 of 91 single-family parcels in Zone AE |
+| Belair | /communities/belair | Built, awaiting merge | Batch 2, HD-03. Local-only district: history from the 2022 state marker alone, attributed to it |
+| Sunshine Park | /communities/sunshine-park | Built, awaiting merge | Batch 2, HD-18. Local-only: history from the marker text the City Commission approved in May 2025 (Res. 108-25) and the Rice House nomination |
+| Northwood Hills | /communities/northwood-hills | Built, awaiting merge | Batch 2, HD-09. Local-only: Pinewood link from two nominations, the rest attributed to the neighborhood association |
+| Northboro Park | /communities/northboro-park | Built, awaiting merge | Batch 2, HD-06. Same listing method and interim hero |
+| Northwood Harbor, West Northwood, Vedado-Hillcrest, Historic Northwest | - | Research in progress | Priority 3; batch 3 |
 
 ## Keeping this file current
 
@@ -359,6 +363,7 @@ After **every** community page upgrade, in the same PR:
 | 2026-12-12 | Added Historic West Palm Beach expansion section (separate from backlog) | Claude |
 | 2026-12-12 | Historic WPB hub built on feat/historic-wpb-hub; neighborhood batches set in docs/historic-wpb/roadmap.md | Claude |
 | 2026-12-12 | Historic neighborhood batch 1 built on feat/historic-batch-1: Flamingo Park, Grandview Heights, Old Northwood, Prospect Park / Southland Park, Mango Promenade | Claude |
+| 2026-12-12 | Batch 1 live. Historic neighborhood batch 2 built on feat/historic-batch-2: Central Park, Belair, Sunshine Park, Northwood Hills, Northboro Park | Claude |
 | 2026-12-12 | Batch 1: Prado, Sea Oats, Bay Colony, El Cid rebuilt (on `feat/community-batch-1`, live after merge); River Road audited, awaiting redirect decision. Backlog 27 to 23. Report: `docs/community-batch-1-report.md` | Claude |
 | 2026-12-12 | River Road removed (record, page, links); `/communities/river-road` redirects to `/communities/jupiter`. Pages in scope 111 to 110, backlog 23 to 22 | Claude |
 | 2026-12-12 | Batch 1 final QA (`fix/batch1-final-qa`, live after merge): Prado now offers the Martin County report; Sea Oats leasing and Bay Colony inspection wording checked against records and statute; El Cid history expanded and five missing in-district listings restored. River Road removal confirmed live. Lighthouse and Search Console not checked. Details: `docs/community-batch-1-report.md` |
