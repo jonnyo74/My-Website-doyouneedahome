@@ -63,6 +63,7 @@ import {
   SOURCES,
 } from '@/lib/eastpointe'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Eastpointe buyer guide, built from the Admirals Cove and BallenIsles club
 // template (docs/country-club-page-playbook.md). Facts live in lib/eastpointe,
@@ -617,6 +618,8 @@ export default function EastpointeLanding() {
           <InquiryLink type="club-options" className={`mt-6 ${btnPrimary}`}>{COMPARE_LABEL}</InquiryLink>
         </div>
       </section>
+
+      <SchoolsEducation slug="eastpointe" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="ep-faqs">

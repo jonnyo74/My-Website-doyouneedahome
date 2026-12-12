@@ -9,8 +9,8 @@ import { getAbacoaScope, scopeFullSearchUrl } from '@/lib/abacoaScopes'
 import YlopoInit from '@/components/YlopoInit'
 import AbacoaListings from '@/components/AbacoaListings'
 import AbacoaRetrieved from '@/components/AbacoaRetrieved'
-import GreatSchoolsCard from '@/components/GreatSchoolsCard'
 import AbacoaMapSection from '@/components/abacoaMap/AbacoaMapSection'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 const SITE = 'https://www.doyouneedahome.com'
 
@@ -254,17 +254,17 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* Location + schools */}
+      {/* Location */}
       <section className="bg-slate-50 px-6 py-14 sm:px-8 sm:py-16" aria-labelledby="village-practical">
         <div className="mx-auto max-w-7xl">
           <p className={eyebrow}>The practical side</p>
-          <h2 id="village-practical" className={h2}>Where it sits and schools</h2>
+          <h2 id="village-practical" className={h2}>Where it sits</h2>
           {scope && (
             <div className="mt-8">
               <AbacoaMapSection view={{ view: 'village', slug }} id="village-map" />
             </div>
           )}
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="mt-8 grid gap-6">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
               <h3 className="font-serif text-xl font-semibold text-slate-900">Where it sits</h3>
               <ul className="mt-4 space-y-2.5 text-sm leading-7 text-slate-600">
@@ -279,20 +279,7 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
                 Distances to Town Center, the beaches and I-95 vary by address, so we measure them for you on a tour.
               </p>
             </div>
-            <GreatSchoolsCard citySlug="jupiter" cityName={v.name} />
           </div>
-          <p className="mt-4 text-xs leading-6 text-slate-500">
-            School assignments follow the address, not the village, and boundaries change. Check any address with the{' '}
-            <a
-              href="https://www.palmbeachschools.org/studentsparents/student-registration/student-enrollment-and-demographics"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-slate-700"
-            >
-              Palm Beach County Schools attendance boundary maps (elementary, middle and high)
-            </a>
-            .
-          </p>
         </div>
       </section>
 
@@ -313,6 +300,8 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
           </ul>
         </div>
       </section>
+
+      <SchoolsEducation slug={slug} parentCitySlug="jupiter" />
 
       {/* FAQ */}
       <section className="bg-slate-50 px-6 py-14 sm:px-8 sm:py-16" aria-labelledby="village-faq">

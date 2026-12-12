@@ -189,9 +189,6 @@ export const DISTANCES: { place: string; miles: number }[] = [
 export const LOCATION_NOTE =
   'Approximate road distances from the Avenir Clubhouse, based on OpenStreetMap routing. Destination points are approximate, so treat each figure as “about.” Everything east or north leaves by Avenir Drive and Northlake Boulevard. Drive times depend on traffic and construction.'
 
-export const SCHOOLS_NOTE =
-  'The School District of Palm Beach County publishes its attendance-boundary maps. Its mapping data places the Avenir Clubhouse area, and the Regency, Apex and Panther National areas, in Pierce Hammock Elementary, Osceola Creek Middle and Palm Beach Gardens High. That is a community-level result, not an address check, and boundaries change, so confirm any specific address with the district’s school-assignment lookup or its enrollment office before you rely on it. Somerset Academy Avenir, a charter school at 12950 Avenir Drive, serves the area; charter enrollment is by application, not by address. Talk of additional district schools near Avenir is not confirmed, so do not plan around it.'
-
 // ── Market ───────────────────────────────────────────────────────────────
 
 

@@ -63,6 +63,7 @@ import {
 } from '@/lib/pantherNational'
 import { getAgentQuotes } from '@/lib/agentQuotes'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Panther National page, built from the club-community template
 // (docs/country-club-page-playbook.md). Order follows the buyer's decision:
@@ -625,6 +626,8 @@ export default function PantherNationalLanding() {
           </div>
         </div>
       </section>
+
+      <SchoolsEducation slug="panther-national" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs and comparisons */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="pn-faqs">

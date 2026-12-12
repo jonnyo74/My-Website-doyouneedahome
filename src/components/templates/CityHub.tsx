@@ -5,7 +5,7 @@ import YlopoMarketTrendsWidget from '@/components/YlopoMarketTrendsWidget'
 import YlopoResultsWidget from '@/components/YlopoResultsWidget'
 import YlopoInit from '@/components/YlopoInit'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import GreatSchoolsCard from '@/components/GreatSchoolsCard'
+import SchoolsEducation from '@/components/SchoolsEducation'
 import type { CommunityItem } from '@/lib/communities'
 
 export default function CityHub({
@@ -210,10 +210,10 @@ export default function CityHub({
         </section>
       )}
 
-      {/* GreatSchools */}
+      {/* Schools & Education */}
       <section className="bg-gray-50 py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-6 sm:px-8">
-          <GreatSchoolsCard citySlug={cityKey} cityName={data.name} />
+          <SchoolsEducation slug={cityKey} variant="inline" />
         </div>
       </section>
 

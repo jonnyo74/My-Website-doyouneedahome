@@ -5,7 +5,7 @@ import YlopoMarketTrendsWidget from '@/components/YlopoMarketTrendsWidget'
 import YlopoResultsWidget from '@/components/YlopoResultsWidget'
 import YlopoInit from '@/components/YlopoInit'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import GreatSchoolsCard from '@/components/GreatSchoolsCard'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 export default function CategoryPage({
   data,
@@ -114,7 +114,7 @@ export default function CategoryPage({
 
       <section className="py-12 sm:py-20">
         <div className="mx-auto max-w-4xl px-6 sm:px-8">
-          <GreatSchoolsCard citySlug={cityKey} cityName={data.name} />
+          <SchoolsEducation slug={cityKey} variant="inline" />
         </div>
       </section>
 
