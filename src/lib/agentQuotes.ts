@@ -144,11 +144,6 @@ export const agentQuotes: Record<string, AgentQuotes> = {
     johnQuote: "The golf course is being reworked, so ask the club which holes are open and what is still scheduled. Then confirm membership and association terms for the address in writing.",
   },
 
-  'prado': {
-    christineQuote: "The Prado is a great fit for buyers who want resort-style gated living with Mediterranean architecture and real attention to design detail — at a price point that represents genuine value in today's Palm Beach County market.",
-    johnQuote: "The Prado works well for buyers who want the feel of a private resort without the country club commitment. Beautifully landscaped, low-density, resort amenities — it's a community that surprises buyers with how good it looks in person.",
-  },
-
   'manalapan': {
     christineQuote: "Manalapan is for ultra-luxury buyers who want the most private barrier island address in South Florida. Ocean-to-lake estates on expansive lots — I work this market with the discretion and access it demands.",
     johnQuote: "Manalapan buyers want maximum privacy, oceanfront living, and some of the largest estate lots on the barrier island. Most inventory here is off-market. If this is the address you're pursuing, you need an agent with real relationships — that's what I bring.",
@@ -164,10 +159,6 @@ export const agentQuotes: Record<string, AgentQuotes> = {
     johnQuote: "Singer Island works great for seasonal buyers and investors who want a true beachfront lifestyle without Palm Beach island pricing. I know the buildings well and help buyers understand which ones offer the best value, views, and rental potential.",
   },
 
-  'el-cid': {
-    christineQuote: "El Cid works beautifully for buyers who want historic character and Intracoastal proximity in West Palm Beach. Spanish Mediterranean architecture, walkable streets, waterfront parks — it's one of the most charming addresses in the city.",
-    johnQuote: "El Cid is the right pick for buyers who are tired of new construction and want a neighborhood with real history and character. The vintage Florida architecture, the mature trees, the Intracoastal access — buyers who discover El Cid are usually sold immediately.",
-  },
 }
 
 export function getAgentQuotes(slug: string): AgentQuotes {

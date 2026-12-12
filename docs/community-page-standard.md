@@ -53,3 +53,4 @@ A new landing component named `*Landing.tsx` is checked automatically.
 | City pages (`type: 'City'`) | "Ask Us" form still sits above the listings | City landing pages were outside the 2026-12-12 change; review separately |
 | `dakota` | Listings section is a search link, no live widget | Dakota Drive is a street, with no MLS name to scope a feed to |
 | `orchid-isles-avenir` | Listings section says none are in the MLS yet and takes an inquiry | No homes listed there yet; give it a scope in `lib/avenirScope.ts` when they appear |
+| `river-road` | No listings section; noindexed notice asking for an address | Not a single identifiable neighborhood (2026-12-12); redirect awaits approval |

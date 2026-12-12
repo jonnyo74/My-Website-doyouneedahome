@@ -12,11 +12,11 @@ Inventory of every community, neighborhood, subdivision and master-planned commu
 | Measure | Count |
 |---|---|
 | Community pages in scope | 111 |
-| Complete | 70 |
+| Complete | 74 |
 | Minor Improvements | 14 |
-| Major Upgrade Required | 2 |
-| Unaudited | 25 |
-| **Remaining audit backlog (Unaudited + Major Upgrade Required)** | **27** |
+| Major Upgrade Required | 3 |
+| Unaudited | 20 |
+| **Remaining audit backlog (Unaudited + Major Upgrade Required)** | **23** |
 | City hub pages (listed in the appendix, not counted above) | 23 |
 
 Pages by template:
@@ -28,7 +28,8 @@ Pages by template:
 | Abacoa villages (incl. Dakota street guide) | 11 | `AbacoaVillageLanding` |
 | Avenir neighborhoods | 11 | `AvenirHoodLanding` |
 | Premium club and community pages | 17 | one `*Landing.tsx` each |
-| Generic-template neighborhoods | 27 | default branch of `communities/[slug]/page.tsx` |
+| Source-backed neighborhood guides | 4 | `LocalGuideLanding` (`lib/localGuides/`) |
+| Generic-template neighborhoods | 23 | default branch of `communities/[slug]/page.tsx` (River Road renders `RiverRoadNotice`) |
 
 ### Reconciling the 39-page estimate
 
@@ -73,7 +74,7 @@ Pages in the IDX track:
 | [Windgate at Avenir](https://www.doyouneedahome.com/communities/windgate-avenir) | Yes, verified scope. Section 7 of 14 (lower half) |
 | [La Terre at Avenir](https://www.doyouneedahome.com/communities/la-terre-avenir) | Yes, verified scope. Section 7 of 14 (lower half) |
 
-## Remaining audit backlog (27 pages)
+## Remaining audit backlog (23 pages)
 
 Ordered by priority. P1 means the page is linked from a high-intent hub (the country club hub) or is tied to your own business (the Lotus farm). P3 means the first step is deciding whether the page should exist at all, or fold into its city page with a 301, before any money goes into it.
 
@@ -89,21 +90,17 @@ Ordered by priority. P1 means the page is linked from a high-intent hub (the cou
 | 8 | [Delray Beach Harbor](https://www.doyouneedahome.com/communities/delray-beach-harbor) | Delray Beach | Unaudited | P2 |  |
 | 9 | [Seagate](https://www.doyouneedahome.com/communities/seagate) | Delray Beach | Unaudited | P2 |  |
 | 10 | [Seven Bridges](https://www.doyouneedahome.com/communities/seven-bridges) | Delray Beach | Unaudited | P2 |  |
-| 11 | [Bay Colony](https://www.doyouneedahome.com/communities/bay-colony) | Juno Beach | Unaudited | P2 |  |
-| 12 | [Sea Oats](https://www.doyouneedahome.com/communities/sea-oats) | Juno Beach | Unaudited | P2 |  |
 | 13 | [Jupiter Yacht Club](https://www.doyouneedahome.com/communities/jupiter-yacht-club) | Jupiter | Major Upgrade Required | P2 | Sourced copy and 9 FAQs from 2026-09-30. Condo building pages: decide what DYNAH covers here. |
 | 14 | [East Palm Bay](https://www.doyouneedahome.com/communities/east-palm-bay) | Palm Beach Gardens | Unaudited | P2 |  |
 | 15 | [The Lake Club](https://www.doyouneedahome.com/communities/lake-club) | Wellington | Unaudited | P2 |  |
 | 16 | [Wellington Estates](https://www.doyouneedahome.com/communities/wellington-estates) | Wellington | Unaudited | P2 |  |
-| 17 | [El Cid](https://www.doyouneedahome.com/communities/el-cid) | West Palm Beach | Unaudited | P2 |  |
 | 18 | [Harbour Islands](https://www.doyouneedahome.com/communities/harbour-islands) | West Palm Beach | Unaudited | P2 |  |
-| 19 | [The Prado](https://www.doyouneedahome.com/communities/prado) | West Palm Beach | Unaudited | P2 |  |
 | 20 | [Boynton Beach Gardens](https://www.doyouneedahome.com/communities/boynton-beach-gardens) | Boynton Beach | Unaudited | P3 (decide upgrade or fold into the city page) |  |
 | 21 | [Hammock Park](https://www.doyouneedahome.com/communities/hammock-park) | Boynton Beach | Unaudited | P3 (decide upgrade or fold into the city page) |  |
 | 22 | [Water Crest](https://www.doyouneedahome.com/communities/water-crest) | Boynton Beach | Unaudited | P3 (decide upgrade or fold into the city page) |  |
 | 23 | [Ocean Side](https://www.doyouneedahome.com/communities/ocean-side) | Delray Beach | Unaudited | P3 (decide upgrade or fold into the city page) |  |
 | 24 | [Shelborne](https://www.doyouneedahome.com/communities/shelborne) | Delray Beach | Unaudited | P3 (decide upgrade or fold into the city page) |  |
-| 25 | [River Road](https://www.doyouneedahome.com/communities/river-road) | Jupiter | Unaudited | P3 (decide upgrade or fold into the city page) |  |
+| 25 | [River Road](https://www.doyouneedahome.com/communities/river-road) | Jupiter | Major Upgrade Required | P3 (your decision: redirect to Jupiter, or name the real place) | Audited 2026-12-12: no single neighborhood by this name. Now a noindexed address-inquiry notice, out of the sitemap. See `docs/community-batch-1-report.md`. |
 | 26 | [Downtown West Palm Beach](https://www.doyouneedahome.com/communities/downtown-west-palm) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Downtown condos are CondoWPB territory. Decide between a short hand-off page and a 301. |
 | 27 | [Palm Beach Lakes](https://www.doyouneedahome.com/communities/palm-beach-lakes) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) |  |
 
@@ -239,7 +236,7 @@ Columns: Hero = quality and source of the image at the top of the page. Own phot
 | 83 | Windgate at Avenir | Palm Beach Gardens | [/communities/windgate-avenir](https://www.doyouneedahome.com/communities/windgate-avenir) | Complete | Shared Avenir entrance photo (John Oliver), the same on all 11 pages | No per-neighborhood photos in repo | Yes, verified scope. Section 7 of 14 (lower half) | Yes (shared sold standard) | Interactive (Leaflet, neighborhood focus) | No | Strong (hub plus similar neighborhoods) | Complete | None (IDX reposition, hero) | IDX, HERO, VIDEO |
 | 84 | La Terre at Avenir | Palm Beach Gardens | [/communities/la-terre-avenir](https://www.doyouneedahome.com/communities/la-terre-avenir) | Complete | Shared Avenir entrance photo (John Oliver), the same on all 11 pages | No per-neighborhood photos in repo | Yes, verified scope. Section 7 of 14 (lower half) | Yes (shared sold standard) | Interactive (Leaflet, neighborhood focus) | No | Strong (hub plus similar neighborhoods) | Complete | None (IDX reposition, hero) | IDX, HERO, VIDEO |
 
-### Generic-template neighborhoods: the backlog (27)
+### Generic-template neighborhoods and Batch 1 guides (27 rows, 23 in backlog)
 
 | # | Community | City | URL | Audit status | Hero (quality, source) | Own photos | Active listings IDX (presence, placement) | Recently sold | Interactive map | Video | Internal linking | SEO completeness | Priority | Tracks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -251,20 +248,20 @@ Columns: Hero = quality and source of the image at the top of the page. Own phot
 | 90 | Delaire Country Club | Delray Beach | [/communities/delaire-country-club](https://www.doyouneedahome.com/communities/delaire-country-club) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 1 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P1 (linked from country club hub) | - |
 | 91 | Jupiter Island | Jupiter Island (own town, Martin County; filed under Jupiter) | [/communities/jupiter-island](https://www.doyouneedahome.com/communities/jupiter-island) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 5 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P1 (top price tier; fix town and county framing) | - |
 | 92 | Jupiter Yacht Club | Jupiter | [/communities/jupiter-yacht-club](https://www.doyouneedahome.com/communities/jupiter-yacht-club) | Major Upgrade Required | John Oliver's marina photo, 2400×1800. Good | Yes: 6 own photos | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | Airport and rail map only | No | Fair: also referenced from 5 other source file(s) | Partial: custom title and description, 9 FAQs, reviewed 2026-09-30 | P2 | - |
-| 93 | El Cid | West Palm Beach | [/communities/el-cid](https://www.doyouneedahome.com/communities/el-cid) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 3 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
+| 93 | El Cid | West Palm Beach | [/communities/el-cid](https://www.doyouneedahome.com/communities/el-cid) | Complete | John Oliver's 2020 photo of a West Palm Beach Mediterranean Revival house, captioned by city. Good | Own photo; El Cid or Flamingo Park | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards, district geofence) | Interactive (Leaflet, city district line) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
 | 94 | Harbour Islands | West Palm Beach | [/communities/harbour-islands](https://www.doyouneedahome.com/communities/harbour-islands) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
-| 95 | Bay Colony | Juno Beach | [/communities/bay-colony](https://www.doyouneedahome.com/communities/bay-colony) | Unaudited | Bay Colony photo, 2048×1536; provenance not recorded | 4 photos in repo, provenance not recorded | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 1 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
-| 96 | The Prado | West Palm Beach | [/communities/prado](https://www.doyouneedahome.com/communities/prado) | Unaudited | Prado photo, 2048×1536, from your curated library | 4 photos in repo, from your curated library | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 1 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
+| 95 | Bay Colony | Juno Beach | [/communities/bay-colony](https://www.doyouneedahome.com/communities/bay-colony) | Complete | Bay Colony building photo from the repo set. Good | Yes: hero and 3 marina photos | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, address blocks) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
+| 96 | The Prado | West Palm Beach | [/communities/prado](https://www.doyouneedahome.com/communities/prado) | Complete | John Oliver's 2019 model-home pool, 1600×1067. Good | Yes: 4 own photos | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, county plat) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
 | 97 | Seven Bridges | Delray Beach | [/communities/seven-bridges](https://www.doyouneedahome.com/communities/seven-bridges) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 2 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
 | 98 | The Lake Club | Wellington | [/communities/lake-club](https://www.doyouneedahome.com/communities/lake-club) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
 | 99 | Wellington Estates | Wellington | [/communities/wellington-estates](https://www.doyouneedahome.com/communities/wellington-estates) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
 | 100 | Seagate | Delray Beach | [/communities/seagate](https://www.doyouneedahome.com/communities/seagate) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
 | 101 | Delray Beach Harbor | Delray Beach | [/communities/delray-beach-harbor](https://www.doyouneedahome.com/communities/delray-beach-harbor) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
 | 102 | East Palm Bay | Palm Beach Gardens | [/communities/east-palm-bay](https://www.doyouneedahome.com/communities/east-palm-bay) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
-| 103 | Sea Oats | Juno Beach | [/communities/sea-oats](https://www.doyouneedahome.com/communities/sea-oats) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
+| 103 | Sea Oats | Juno Beach | [/communities/sea-oats](https://www.doyouneedahome.com/communities/sea-oats) | Complete | John Oliver's Juno Beach dune crossover, labelled as not Sea Oats | None of the community in repo | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, address blocks) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None (community photo) | HERO, VIDEO |
 | 104 | Downtown West Palm Beach | West Palm Beach | [/communities/downtown-west-palm](https://www.doyouneedahome.com/communities/downtown-west-palm) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
 | 105 | Palm Beach Lakes | West Palm Beach | [/communities/palm-beach-lakes](https://www.doyouneedahome.com/communities/palm-beach-lakes) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
-| 106 | River Road | Jupiter | [/communities/river-road](https://www.doyouneedahome.com/communities/river-road) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
+| 106 | River Road | Jupiter | [/communities/river-road](https://www.doyouneedahome.com/communities/river-road) | Major Upgrade Required | No hero image | None in repo | None (address inquiry form) | No | None | No | Jupiter page and directory only | Noindexed, out of sitemap | P3 (redirect decision) | - |
 | 107 | Ocean Side | Delray Beach | [/communities/ocean-side](https://www.doyouneedahome.com/communities/ocean-side) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
 | 108 | Shelborne | Delray Beach | [/communities/shelborne](https://www.doyouneedahome.com/communities/shelborne) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
 | 109 | Hammock Park | Boynton Beach | [/communities/hammock-park](https://www.doyouneedahome.com/communities/hammock-park) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
@@ -337,7 +334,7 @@ Research: `docs/historic-wpb/`.
 | Page | URL | Status | Notes |
 |---|---|---|---|
 | Historic WPB hub | /communities/historic-west-palm-beach | Built, awaiting merge | Branch feat/historic-wpb-hub. New communities.ts entry: tracked here, not in the master table or backlog. Listings matched to City district polygons; map, data and refresh steps in docs/historic-wpb/map-data.md |
-| El Cid | /communities/el-cid | In Batch 1 refurbishment | Its new guide layout becomes the historic framework |
+| El Cid | /communities/el-cid | Rebuilt in Batch 1, awaiting merge | Its new guide layout becomes the historic framework |
 | Flamingo Park | - | Research done, page not started | Priority 1; neighborhood batch 1 (docs/historic-wpb/roadmap.md) |
 | Grandview Heights | - | Research done, page not started | Priority 1; neighborhood batch 1 |
 | Old Northwood | - | Research done, page not started | Priority 1; neighborhood batch 1 |
@@ -362,3 +359,4 @@ After **every** community page upgrade, in the same PR:
 | 2026-12-12 | Initial inventory: 111 community pages, backlog 27, baseline `9841e15` | Claude (read-only audit) |
 | 2026-12-12 | Added Historic West Palm Beach expansion section (separate from backlog) | Claude |
 | 2026-12-12 | Historic WPB hub built on feat/historic-wpb-hub; neighborhood batches set in docs/historic-wpb/roadmap.md | Claude |
+| 2026-12-12 | Batch 1: Prado, Sea Oats, Bay Colony, El Cid rebuilt (on `feat/community-batch-1`, live after merge); River Road audited, awaiting redirect decision. Backlog 27 to 23. Report: `docs/community-batch-1-report.md` | Claude |
