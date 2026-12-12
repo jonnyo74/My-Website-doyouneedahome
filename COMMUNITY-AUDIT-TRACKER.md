@@ -336,14 +336,14 @@ Research: `docs/historic-wpb/`.
 
 | Page | URL | Status | Notes |
 |---|---|---|---|
-| Historic WPB hub | /communities/historic-west-palm-beach | In progress | Docs and research first, hub on its own branch |
+| Historic WPB hub | /communities/historic-west-palm-beach | Built, awaiting merge | Branch feat/historic-wpb-hub. New communities.ts entry: tracked here, not in the master table or backlog. Listings matched to City district polygons; map, data and refresh steps in docs/historic-wpb/map-data.md |
 | El Cid | /communities/el-cid | In Batch 1 refurbishment | Its new guide layout becomes the historic framework |
-| Flamingo Park | - | Research done, page not started | Priority 1 |
-| Grandview Heights | - | Research done, page not started | Priority 1 |
-| Old Northwood | - | Research in progress | Priority 1 |
-| Prospect Park / Southland Park | - | Research done, page not started | Priority 1; one National Register district (2011) |
-| Mango Promenade, Sunshine Park, Belair, Northwood Hills, Central Park | - | Research in progress | Priority 2 |
-| Northboro Park, Northwood Harbor, West Northwood, Vedado-Hillcrest, Historic Northwest | - | Research in progress | Priority 3 |
+| Flamingo Park | - | Research done, page not started | Priority 1; neighborhood batch 1 (docs/historic-wpb/roadmap.md) |
+| Grandview Heights | - | Research done, page not started | Priority 1; neighborhood batch 1 |
+| Old Northwood | - | Research done, page not started | Priority 1; neighborhood batch 1 |
+| Prospect Park / Southland Park | - | Research done, page not started | Priority 1; one National Register district (2011); neighborhood batch 1 |
+| Mango Promenade, Sunshine Park, Belair, Northwood Hills, Central Park | - | Research in progress | Priority 2; Mango Promenade in batch 1, the rest in batch 2 |
+| Northboro Park, Northwood Harbor, West Northwood, Vedado-Hillcrest, Historic Northwest | - | Research in progress | Priority 3; Northboro Park in batch 2, the rest in batch 3 |
 
 ## Keeping this file current
 
@@ -361,3 +361,4 @@ After **every** community page upgrade, in the same PR:
 |---|---|---|
 | 2026-12-12 | Initial inventory: 111 community pages, backlog 27, baseline `9841e15` | Claude (read-only audit) |
 | 2026-12-12 | Added Historic West Palm Beach expansion section (separate from backlog) | Claude |
+| 2026-12-12 | Historic WPB hub built on feat/historic-wpb-hub; neighborhood batches set in docs/historic-wpb/roadmap.md | Claude |
