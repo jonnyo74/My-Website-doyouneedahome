@@ -97,6 +97,8 @@ export const CITY_PLACES: Record<string, SchoolsPlace> = {
  */
 export const PLACE_OVERRIDES: Record<string, SchoolsPlace> = {
   'jupiter-island': { label: 'Jupiter Island', district: 'martin', alsoCheck: 'palm-beach' },
+  // Pennock Preserve has Jupiter mailing addresses but sits in Martin County.
+  prado: { label: 'Pennock Preserve', district: 'martin' },
 }
 
 /**

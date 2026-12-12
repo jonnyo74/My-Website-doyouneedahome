@@ -1,0 +1,344 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import YlopoInit from '@/components/YlopoInit'
+import DeferredContactCta from '@/components/DeferredContactCta'
+import AbacoaListings from '@/components/AbacoaListings'
+import SchoolsEducation from '@/components/SchoolsEducation'
+import CommunitySoldSection from '@/components/CommunitySoldSection'
+import LeadMagnetCTA from '@/components/leadMagnet/LeadMagnetCTA'
+import LocalGuideMap from '@/components/localGuide/LocalGuideMap'
+import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
+import InquiryLink from '@/components/clubCommunity/InquiryLink'
+import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
+import ScrollTable from '@/components/clubCommunity/ScrollTable'
+import { btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
+import { scopeFullSearchUrl, scopeSearch } from '@/lib/abacoaScopes'
+import type { LeadMagnetSelection } from '@/lib/leadMagnets'
+import type { GuidePhoto, GuideSection, LocalGuide } from '@/lib/localGuides/types'
+import { SITE_URL } from '@/lib/site'
+
+const INQUIRY = 'club-inquiry'
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
+
+function A({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  return href.startsWith('/') || href.startsWith('#') ? (
+    <Link href={href} className={className}>{children}</Link>
+  ) : (
+    <a href={href} {...ext} className={className}>{children}</a>
+  )
+}
+
+function Figure({ p }: { p: GuidePhoto }) {
+  return (
+    <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+      <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+      <figcaption className="px-4 py-2 text-xs leading-5 text-slate-600">{p.caption ? `${p.caption} ` : ''}{p.credit}.</figcaption>
+    </figure>
+  )
+}
+
+function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; shaded: boolean }) {
+  const hid = `${s.id}-heading`
+  return (
+    <section id={s.id} className={`scroll-mt-24 ${shaded ? 'bg-slate-50' : ''} ${section}`} aria-labelledby={hid}>
+      <div className={wrap}>
+        <p className={eyebrow}>{s.eyebrow}</p>
+        <h2 id={hid} className={h2}>{s.title}</h2>
+        {s.paragraphs?.map((p) => <p key={p} className={lead}>{p}</p>)}
+        {s.map && guide.map && <div className="mt-8"><LocalGuideMap data={guide.map} /></div>}
+        {s.table && (
+          <div className="mt-8">
+            <ScrollTable label={s.table.label}>
+              <table className="w-full min-w-[640px] divide-y divide-slate-200 text-left">
+                <thead className="bg-slate-50">
+                  <tr>{s.table.head.map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {s.table.rows.map((r) => (
+                    <tr key={r[0]}>
+                      <th scope="row" className={`${td} font-semibold text-slate-900`}>{r[0]}</th>
+                      {r.slice(1).map((c, i) => <td key={i} className={td}>{c}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollTable>
+            {s.table.note && <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">{s.table.note}</p>}
+          </div>
+        )}
+        {s.points && (
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {s.points.map((p) => (
+              <li key={p.title} className={card}>
+                <h3 className="font-serif text-lg font-semibold text-slate-900">{p.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {s.photos && (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {s.photos.map((p) => <Figure key={p.src} p={p} />)}
+          </div>
+        )}
+        {s.links && (
+          <ul className="mt-6 flex flex-col gap-2 text-sm">
+            {s.links.map((l) => (
+              <li key={l.href}>
+                <A href={l.href} className={textLink}>{l.label} →</A>
+                {l.note && <span className="text-slate-600"> {l.note}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        {s.note && <p className="mt-5 max-w-3xl text-xs leading-6 text-slate-500">{s.note}</p>}
+      </div>
+    </section>
+  )
+}
+
+export default function LocalGuideLanding({
+  guide,
+  magnet,
+}: {
+  guide: LocalGuide
+  magnet: LeadMagnetSelection
+}) {
+  const { name, slug, listings } = guide
+  const path = `/communities/${slug}`
+  const page = `${SITE_URL}${path}`
+  const fullSearch = scopeFullSearchUrl(listings.scope)
+  const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
+  const jumpId = `${slug}-jump-links`
+
+  const jump: [string, string][] = [
+    ['#listings', `${listings.noun === 'condos' ? 'Condos' : 'Homes'} for sale`],
+    ...guide.sections.filter((s) => s.nav).map((s) => [`#${s.id}`, s.nav!] as [string, string]),
+    ['#sold', 'Recently sold'],
+    ['#sellers', 'Selling'],
+    ['#schools-education', 'Schools'],
+    ['#faqs', 'FAQs'],
+  ]
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      ['Home', `${SITE_URL}/`],
+      ['Communities', `${SITE_URL}/communities`],
+      [guide.cityName, `${SITE_URL}/communities/${guide.citySlug}`],
+      [name, page],
+    ].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })),
+  }
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: guide.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': page,
+    url: page,
+    name: guide.meta.title,
+    description: guide.meta.description,
+    dateModified: guide.dateModified,
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}${encodeURI(guide.hero.src)}`, caption: guide.hero.alt },
+    about: {
+      '@type': 'Place',
+      name,
+      address: { '@type': 'PostalAddress', addressLocality: guide.locality, addressRegion: 'FL', postalCode: guide.postalCode, addressCountry: 'US' },
+    },
+    publisher: { '@type': 'RealEstateAgent', name: 'DO Homes Group', url: SITE_URL },
+  }
+
+  return (
+    <div className="min-h-screen bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(breadcrumbSchema)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageSchema)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqSchema)} />
+
+      <DeferredContactCta untilPast={jumpId} />
+
+      <section className="border-b border-slate-200 bg-gradient-to-b from-sky-50 via-amber-50/50 to-white">
+        <div className="relative aspect-[4/3] w-full sm:aspect-[21/9] sm:max-h-[560px]">
+          <Image src={guide.hero.src} alt={guide.hero.alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" />
+          <p className="absolute bottom-2 right-3 max-w-[92%] rounded bg-white/85 px-2 py-0.5 text-[11px] text-slate-700">
+            {guide.hero.caption ? `${guide.hero.caption} ` : ''}{guide.hero.credit}
+          </p>
+        </div>
+        <div className={`${wrap} px-6 pb-10 pt-8 sm:px-8 sm:pt-12`}>
+          <nav aria-label="Breadcrumb" className="mb-5">
+            <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+              <li><Link href="/" className="hover:text-slate-900">Home</Link></li>
+              <li aria-hidden="true">/</li>
+              <li><Link href="/communities" className="hover:text-slate-900">Communities</Link></li>
+              <li aria-hidden="true">/</li>
+              <li><Link href={`/communities/${guide.citySlug}`} className="hover:text-slate-900">{guide.cityName}</Link></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-slate-900">{name}</li>
+            </ol>
+          </nav>
+          <p className={eyebrow}>{guide.eyebrow}</p>
+          <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-slate-900 sm:text-5xl">{guide.h1}</h1>
+          <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-700">{guide.intro}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
+            <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
+            <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>
+          </div>
+          <dl className="mt-8 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            {guide.quickFacts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
+                <dd className="mt-1 text-sm leading-6 text-slate-800">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <nav id={jumpId} aria-label="On this page" className="mt-6 border-t border-slate-200 pt-5">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
+              {jump.map(([href, label]) => (
+                <li key={href}><a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </section>
+
+      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="listings-heading">
+        <div className={wrap}>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className={eyebrow}>Live MLS feed · Active</p>
+              <h2 id="listings-heading" className={h2}>
+                {listings.noun === 'condos' ? `${name} Condos for Sale` : `${name} Homes for Sale`}
+              </h2>
+            </div>
+            <a href={fullSearch} {...ext} className={`text-sm ${textLink}`}>View All Listings →</a>
+          </div>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{listings.intro}</p>
+          <div className="mt-6">
+            <YlopoInit city={listings.scope.locations[0].city} />
+            <AbacoaListings slug={slug} scope={listings.scope} areaNote={listings.areaNote} noun={listings.noun}>
+              <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(listings.scope))} />
+            </AbacoaListings>
+          </div>
+          {guide.searches && (
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {guide.searches.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} {...ext} className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-900">{s.label}</a>
+                </li>
+              ))}
+              <li><InquiryLink type="listing-alerts" className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-900">Email me new {name} listings</InquiryLink></li>
+            </ul>
+          )}
+        </div>
+      </section>
+
+      {guide.sections.map((s, i) => <Section key={s.id} s={s} guide={guide} shaded={i % 2 === 0} />)}
+
+      <CommunitySoldSection config={guide.sold} name={name} homeNoun={guide.soldNoun} sellHref="#sellers" scopeNote={guide.soldNote} />
+
+      <section id="sellers" className={`scroll-mt-24 ${section}`} aria-labelledby="sellers-heading">
+        <div className={wrap}>
+          <p className={eyebrow}>For owners</p>
+          <h2 id="sellers-heading" className={h2}>{guide.sell.title}</h2>
+          {guide.sell.paragraphs.map((p) => <p key={p} className={lead}>{p}</p>)}
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {guide.sell.points.map((p) => (
+              <li key={p.title} className={card}>
+                <h3 className="font-serif text-lg font-semibold text-slate-900">{p.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <InquiryLink type="home-valuation" className={btnPrimary}>Request your valuation</InquiryLink>
+            <Link href="/sell" className={btnOutline}>How we sell homes</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={`bg-slate-50 ${section}`} aria-labelledby="related-heading">
+        <div className={wrap}>
+          <p className={eyebrow}>Nearby</p>
+          <h2 id="related-heading" className={h2}>Related communities and reading</h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[...guide.related, ...guide.reading].map((r) => (
+              <li key={r.href} className={card}>
+                <A href={r.href} className={textLink}>{r.label}</A>
+                {r.note && <p className="mt-1 text-sm leading-6 text-slate-600">{r.note}</p>}
+              </li>
+            ))}
+          </ul>
+          <LeadMagnetCTA selection={magnet} variant="inline" pageCategory="community" />
+        </div>
+      </section>
+
+      <SchoolsEducation slug={slug} parentCitySlug={guide.citySlug} />
+
+      <section id="faqs" className={`scroll-mt-24 border-t border-slate-200 bg-slate-50 ${section}`} aria-labelledby="faqs-heading">
+        <div className={wrap}>
+          <p className={eyebrow}>FAQs</p>
+          <h2 id="faqs-heading" className={h2}>Questions about {name}</h2>
+          <div className="mt-8 space-y-3">
+            {guide.faqs.map((f) => (
+              <details key={f.q} className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+                <summary className="cursor-pointer list-none font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">{f.q}</summary>
+                <p className="mt-3 leading-8 text-slate-700">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id={INQUIRY} className={`scroll-mt-24 bg-navy-950 text-white ${section}`} aria-labelledby="inquiry-heading">
+        <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]`}>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">Ask us</p>
+            <h2 id="inquiry-heading" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">Questions about {name}?</h2>
+            <p className="mt-4 max-w-xl leading-8 text-white/90">
+              Pick what you need. For a specific home, put the address or listing link in the message. Your phone number is optional.
+            </p>
+            <p className="mt-6 text-sm text-white/85">
+              Would you rather talk? Call{' '}
+              <a href="tel:+15617837733" className="font-semibold text-white underline underline-offset-4">(561) 783-7733</a>.
+            </p>
+          </div>
+          <div className="rounded-3xl bg-white p-6 text-slate-900 shadow-card sm:p-8">
+            <ClubInquiry
+              community={name}
+              defaultType="private-showing"
+              types={['private-showing', 'listing-alerts', 'ownership-costs', 'recent-sales', 'home-valuation']}
+              labels={{ 'private-showing': 'Request a showing' }}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className={section} aria-labelledby="authors-heading">
+        <div className={wrap}>
+          <p className={eyebrow}>Who is behind this guide</p>
+          <h2 id="authors-heading" className={h2}>Local guidance from DO Homes Group</h2>
+          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} compareLink={false} /></div>
+        </div>
+      </section>
+
+      <section id="sources" className={`scroll-mt-24 border-t border-slate-200 ${section}`} aria-labelledby="sources-heading">
+        <div className={wrap}>
+          <h2 id="sources-heading" className="font-serif text-2xl font-semibold text-slate-900">Sources and references</h2>
+          <details className="group mt-4">
+            <summary className={summaryCls}>Public records and community sources</summary>
+            <ul className="mt-5 space-y-2.5 text-sm leading-6">
+              {guide.sources.map((s) => (
+                <li key={s.url}><a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a></li>
+              ))}
+            </ul>
+          </details>
+          <p className="mt-8 text-xs leading-6 text-slate-500">{guide.disclaimer}</p>
+        </div>
+      </section>
+    </div>
+  )
+}

@@ -274,7 +274,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Boca Raton', time: '25 min' },
       { destination: 'Miami', time: '70–90 min' },
     ],
-    linkedNeighborhoods: ['ibis', 'el-cid', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes', 'prado'],
+    linkedNeighborhoods: ['ibis', 'el-cid', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes'],
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'West Palm Beach Condos',
@@ -566,7 +566,7 @@ export const cities: CommunityItem[] = [
       { label: 'Hospitals nearby', value: 'Jupiter Medical Center (top-rated), Palm Beach Gardens Medical Center' },
       { label: 'Shopping & dining', value: 'Harbourside Place, Riverwalk, Downtown at The Gardens, Legacy Place, Gardens Mall' },
     ],
-    linkedNeighborhoods: ['abacoa', 'jupiter-inlet-colony', 'jupiter-country-club', 'admirals-cove', 'loxahatchee-club', 'jonathans-landing', 'jupiter-yacht-club', 'trump-national-jupiter', 'bears-club', 'sonoma-isles', 'jupiter-island', 'river-road', 'mallory-creek', 'newhaven', 'antigua', 'windsor-park', 'valencia', 'martinique', 'canterbury-place', 'osceola-woods', 'dakota', 'tuscany', 'charleston-court'],
+    linkedNeighborhoods: ['abacoa', 'jupiter-inlet-colony', 'jupiter-country-club', 'admirals-cove', 'loxahatchee-club', 'jonathans-landing', 'jupiter-yacht-club', 'trump-national-jupiter', 'bears-club', 'sonoma-isles', 'prado', 'jupiter-island', 'river-road', 'mallory-creek', 'newhaven', 'antigua', 'windsor-park', 'valencia', 'martinique', 'canterbury-place', 'osceola-woods', 'dakota', 'tuscany', 'charleston-court'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $900K', minPrice: 450000, maxPrice: 900000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Gated Communities', range: '$700K – $1.5M', minPrice: 700000, maxPrice: 1500000, propertyTypes: ['house'] },
@@ -3401,26 +3401,25 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Sea Oats',
     type: 'Neighborhood',
     region: 'Juno Beach',
-    description: 'A gated community with canal-front homes, private docks, and waterfront amenities.',
+    description: 'Two-story condos and villas around a lake in Juno Beach, beside Juno Dunes and a short walk from Loggerhead Marinelife Center.',
     overview:
-      'Sea Oats offers gated waterfront living in Juno Beach with private docks and direct boat access to the Intracoastal.',
+      'Sea Oats is a low-rise condominium community of 214 homes built from 1984 to 1988, run by two condominium associations under one property owners’ association. It is built around a lake, not on a canal, and homes do not include boat docks.',
     quickFacts: [
-      { label: 'Homes', value: 'Canal-front estates and homes' },
-      { label: 'Amenities', value: 'Private docks, gated security' },
+      { label: 'Homes', value: '214 condos and villas, two stories' },
+      { label: 'Amenities', value: 'Pool, clubhouse, courts, lake' },
     ],
+    searchCity: 'Juno Beach',
+    dateModified: '2026-12-12',
   },
   {
     slug: 'river-road',
     name: 'River Road',
     type: 'Neighborhood',
     region: 'Jupiter',
-    description: 'A canal-side neighborhood with boat access and a relaxed, close-knit community appeal.',
+    description: 'Looking for a home on a River Road address in Jupiter? Send us the address and we will pull the records for it.',
     overview:
-      'River Road is ideal for buyers wanting waterway living with a relaxed Jupiter lifestyle and direct access to the Loxahatchee River.',
-    quickFacts: [
-      { label: 'Homes', value: 'Canal waterfront homes' },
-      { label: 'Amenities', value: 'Boat docks, low-traffic interior streets' },
-    ],
+      'River Road is a street name used in more than one part of Jupiter rather than a single recorded neighborhood.',
+    quickFacts: [],
   },
 
   // ── PALM BEACH GARDENS ───────────────────────────────────────
@@ -4374,9 +4373,11 @@ export const neighborhoods: CommunityItem[] = [
     name: 'El Cid',
     type: 'Neighborhood',
     region: 'West Palm Beach',
-    description: 'A historic, walkable neighborhood with Spanish Mediterranean homes and scenic Intracoastal frontage.',
+    description: 'A 1920s West Palm Beach historic district of Mediterranean Revival and other period homes between Dixie Highway and Flagler Drive.',
     overview:
-      'El Cid is one of West Palm Beach\'s most charming and historic districts, prized for its Mediterranean-style architecture, pedestrian-friendly streets, and waterfront access.',
+      'El Cid is a locally designated historic district just south of downtown West Palm Beach. Exterior changes generally need city approval, and what applies depends on the individual property.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'Condos Near El Cid',
@@ -4386,8 +4387,8 @@ export const neighborhoods: CommunityItem[] = [
       ],
     },
     quickFacts: [
-      { label: 'Homes', value: 'Historic Mediterranean cottages and luxury renovations' },
-      { label: 'Amenities', value: 'Waterfront parks, marinas, walkable to restaurants' },
+      { label: 'Homes', value: 'Historic and newer single-family homes' },
+      { label: 'Setting', value: 'Walkable streets beside Flagler Drive' },
     ],
   },
   {
@@ -5057,58 +5058,43 @@ export const neighborhoods: CommunityItem[] = [
     slug: 'prado',
     name: 'The Prado',
     type: 'Neighborhood',
-    region: 'West Palm Beach',
-    description: 'A beautifully appointed residential community featuring Mediterranean-inspired architecture, lush landscaping, and resort-style amenity living.',
+    region: 'Jupiter',
+    description: 'Prado at Pennock Preserve: 127 estate homes on half-acre-plus lots behind a gate, with a Jupiter address in Martin County.',
     overview:
-      'The Prado is a refined gated community offering elegantly designed single-family homes in a private, amenity-rich setting. Known for meticulous attention to architectural detail and lush tropical landscaping, The Prado delivers the feel of a private resort with the warmth of a true neighborhood — a rare combination in today\'s Palm Beach County market.',
+      'The Prado at Pennock Preserve is a gated community of 127 single-family homes among lakes, wetlands and preserve in unincorporated Martin County. It has no community pool or clubhouse; most homes have their own pool.',
     quickFacts: [
-      { label: 'Homes', value: 'Single-family homes and estate residences' },
-      { label: 'Amenities', value: 'Resort pool, clubhouse, fitness, walking paths' },
-    ],
-    priceRanges: [
-      { type: 'Single-Family Homes', range: '$600K – $1.5M', propertyTypes: ['house'] },
-      { type: 'Estate Residences', range: '$1.5M – $3M+', propertyTypes: ['house'] },
-    ],
-    highlights: [
-      'Mediterranean-inspired architecture with premium exterior and interior finishes',
-      'Resort-style amenity center with pool, fitness center, and social spaces',
-      'Low-density neighborhood with generous lot sizes and manicured common areas',
-      'Convenient access to local shopping, dining, and Palm Beach County schools',
-      'Strong resale values in a sought-after Palm Beach County location',
+      { label: 'Homes', value: '127 single-family homes, lots 0.5 acre and up' },
+      { label: 'County', value: 'Martin (Jupiter mailing address)' },
     ],
     photos: [
-      '/images/prado/prado-005.jpeg',
-      '/images/prado/prado-006.jpeg',
-      '/images/prado/prado-007.jpeg',
-      '/images/prado/prado-008.jpeg',
+      '/images/prado/prado-hero.webp',
+      '/images/prado/prado-pool-lawn.webp',
+      '/images/prado/prado-entry-tower.webp',
+      '/images/prado/prado-model-kitchen.webp',
     ],
+    searchCity: 'Jupiter',
+    dateModified: '2026-12-12',
   },
   {
     slug: 'bay-colony',
     name: 'Bay Colony',
     type: 'Neighborhood',
     region: 'Juno Beach',
-    description: 'A gated Intracoastal enclave in Juno Beach with a private marina, lush tropical grounds, and low-rise waterfront residences minutes from the beach.',
+    description: 'Intracoastal condominiums in Juno Beach built from 1987 to 2016, with a marina of separately owned boat slips.',
     overview:
-      'Bay Colony is one of Juno Beach\'s premier waterfront addresses — a gated community set directly on the Intracoastal Waterway with its own private marina. Low-rise residences overlook the water and the docks, surrounded by mature palms and meticulously kept grounds. For boaters, the appeal is obvious: a protected slip steps from your door and quick access to the Jupiter and Palm Beach inlets. For everyone else, it\'s the rare combination of true waterfront living, a quiet gated setting, and a location minutes from Juno Beach\'s uncrowded Atlantic beaches.',
+      'Bay Colony is three residential condominiums, 172 homes in all, on Bay Colony Drive beside the Intracoastal Waterway. Boat slips are owned separately or recorded with particular units, so not every home has one.',
     quickFacts: [
-      { label: 'Homes', value: 'Low-rise Intracoastal residences in a gated waterfront setting' },
-      { label: 'Amenities', value: 'Private marina with boat slips and lifts, pool, tennis, gated entry' },
-    ],
-    highlights: [
-      'Direct Intracoastal Waterway frontage with a private residents\' marina',
-      'Protected boat slips with lifts — quick runs to the Jupiter and Palm Beach inlets',
-      'Gated community with lush tropical landscaping and manicured grounds',
-      'Minutes to Juno Beach Park, the pier, and the Loggerhead Marinelife Center',
-      'Walkable, low-density Juno Beach location with Jupiter and Palm Beach Gardens amenities 10–15 minutes away',
+      { label: 'Homes', value: '172 condos in three condominiums' },
+      { label: 'Boating', value: 'Marina slips owned separately' },
     ],
     photos: [
-      '/images/bay-colony/bay-colony-001.jpeg',
-      '/images/bay-colony/bay-colony-002.jpeg',
-      '/images/bay-colony/bay-colony-003.jpeg',
-      '/images/bay-colony/bay-colony-004.jpeg',
+      '/images/bay-colony/bay-colony-hero.webp',
+      '/images/bay-colony/bay-colony-marina-1.webp',
+      '/images/bay-colony/bay-colony-marina-2.webp',
+      '/images/bay-colony/bay-colony-marina-4.webp',
     ],
     searchCity: 'Juno Beach',
+    dateModified: '2026-12-12',
   },
 
   // ── Abacoa Villages ─────────────────────────────────────────────────────────

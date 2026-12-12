@@ -78,6 +78,9 @@ import PgaNationalLanding from '@/components/PgaNationalLanding'
 import PgaNeighborhoodLanding from '@/components/PgaNeighborhoodLanding'
 import { HEROES as PGA_HEROES, HUB_META as PGA_HUB_META, HUB_SLUG as PGA_SLUG, getGuide as getPgaGuide } from '@/lib/pgaNational'
 import { SITE_URL } from '@/lib/site'
+import LocalGuideLanding from '@/components/LocalGuideLanding'
+import RiverRoadNotice from '@/components/RiverRoadNotice'
+import { getLocalGuide } from '@/lib/localGuides'
 import { HUB_PATH, isHubClub } from '@/lib/countryClubs'
 
 const SEARCH_URL = 'https://search.doyouneedahome.com'
@@ -351,6 +354,32 @@ export async function generateMetadata({ params }: Props) {
       twitter: { card: 'summary_large_image' as const, title, description, images: [og.url] },
     }
   }
+  if (slug === 'river-road') {
+    // Not a single identifiable neighborhood: keep the URL, say so, and stay out of the index.
+    return {
+      title: 'River Road Addresses in Jupiter | DO Homes Group',
+      description: 'River Road is a street name in more than one part of Jupiter. Send us the address and we will look up the records.',
+      alternates: { canonical: '/communities/river-road' },
+      robots: { index: false, follow: true },
+    }
+  }
+  const guide = getLocalGuide(slug)
+  if (guide) {
+    const url = `/communities/${slug}`
+    const { title, description } = guide.meta
+    const image = { url: guide.hero.src, width: guide.hero.width, height: guide.hero.height, alt: guide.hero.alt }
+    return {
+      title,
+      description,
+      alternates: { canonical: url },
+      other: {
+        'lead-magnet-selection': selectMagnetForCommunity(community, guide.citySlug),
+        'last-modified': guide.dateModified,
+      },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [image] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [image.url] },
+    }
+  }
   const preview = previewImage(community, slug)
   const ogImage = preview.url
   return {
@@ -409,6 +438,10 @@ export default async function CommunityPage({ params }: Props) {
   if (slug === LOXCLUB_SLUG) return <LoxahatcheeClubLanding />
   if (slug === BEARS_SLUG) return <BearsClubLanding />
   if (slug === JCC_SLUG) return <JupiterCountryClubLanding />
+
+  if (slug === 'river-road') return <RiverRoadNotice />
+  const guide = getLocalGuide(slug)
+  if (guide) return <LocalGuideLanding guide={guide} magnet={selectMagnetForCommunity(community, guide.citySlug)} />
 
   const isCity = community.type === 'City'
   const linkedNeighborhoods = isCity ? getLinkedNeighborhoods(community) : []

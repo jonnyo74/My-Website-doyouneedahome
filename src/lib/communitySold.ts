@@ -38,9 +38,16 @@ export interface SoldConfig {
   /** Visitor-facing name: "Recently Sold Homes in {name}". */
   name: string
   locations: ScopeLocation[]
-  propertyTypes: ('house' | 'townhouse')[] | ['land']
+  /** Leave empty for every residential type (condo MLS rows are not always sub-typed). */
+  propertyTypes: ('house' | 'townhouse' | 'condo')[] | ['land']
   nameScope?: AbacoaScope
   streets?: StreetOwnership
+  /**
+   * Optional outer ring [lng, lat] from an official boundary. A row whose
+   * coordinates fall outside it is dropped: a plat or neighborhood name in the
+   * MLS can reach past the line a page describes.
+   */
+  within?: [number, number][]
   /** Pages of 50 provider rows to read for `locations`, newest first. Defaults to 1. */
   pages?: number
   /**
@@ -56,14 +63,34 @@ export interface SoldRowLike {
   soldPrice?: string | null
   soldDate?: string | null
   listingPropertyType?: { displayPropertyType?: string }
-  address?: { fullStreetAddress?: string; city?: string }
+  address?: { fullStreetAddress?: string; city?: string; mlsLatitude?: string | number | null; mlsLongitude?: string | number | null }
+  addressStandard?: { latitude?: string | number | null; longitude?: string | number | null }
+}
+
+/** Ray casting against one ring of [lng, lat] points. */
+export function inRing(point: [number, number], ring: [number, number][]): boolean {
+  const [x, y] = point
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+
+/** [lng, lat] for a row, or null when the feed gives no usable position. */
+function rowPoint(row: SoldRowLike): [number, number] | null {
+  const lng = Number(row.addressStandard?.longitude || row.address?.mlsLongitude)
+  const lat = Number(row.addressStandard?.latitude || row.address?.mlsLatitude)
+  return lng && lat ? [lng, lat] : null
 }
 
 export const PROVIDER_PAGE = 50
 
 /** The provider searches for a config: one per page, newest sale first. */
 export function soldSearches(cfg: SoldConfig): Record<string, unknown>[] {
-  const page = (locations: ScopeLocation[], n: number) => ({ locations, limit: PROVIDER_PAGE, page: n, soldOnly: true, propertyTypes: cfg.propertyTypes })
+  const page = (locations: ScopeLocation[], n: number) => ({ locations, limit: PROVIDER_PAGE, page: n, soldOnly: true, ...(cfg.propertyTypes.length > 0 && { propertyTypes: cfg.propertyTypes }) })
   return [
     ...Array.from({ length: cfg.pages ?? 1 }, (_, i) => page(cfg.locations, i + 1)),
     ...(cfg.sweep ? Array.from({ length: cfg.sweep.pages }, (_, i) => page(cfg.sweep!.locations, i + 1)) : []),
@@ -104,8 +131,13 @@ export function acceptSold(row: SoldRowLike, cfg: SoldConfig, today: string): bo
   if (!day || day > today) return false
   if (!(Number(row.soldPrice) > 0)) return false
   const type = row.listingPropertyType?.displayPropertyType ?? ''
-  if (cfg.propertyTypes[0] === 'house' && /land|vacant|lot/i.test(type)) return false
-  if (cfg.propertyTypes[0] === 'house' && /rental|lease|commercial/i.test(type)) return false
+  if (cfg.propertyTypes[0] !== 'land' && /land|vacant|lot/i.test(type)) return false
+  if (cfg.propertyTypes[0] !== 'land' && /rental|lease|commercial/i.test(type)) return false
+
+  if (cfg.within) {
+    const point = rowPoint(row)
+    if (point && !inRing(point, cfg.within)) return false
+  }
 
   const named = cfg.nameScope ? inScope(row as unknown as ProviderListing, cfg.nameScope) : null
   if (cfg.streets) {
