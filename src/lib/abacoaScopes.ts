@@ -63,6 +63,12 @@ export interface AbacoaScope {
    * residential results, which do not include land.
    */
   propertyTypes?: string[]
+  /**
+   * Optional outer ring [lng, lat] from an official boundary. The provider cannot
+   * search by a line, so a returned row whose map position falls outside it is
+   * hidden on the page. The full-search link cannot apply it.
+   */
+  within?: [number, number][]
   status: ScopeStatus
   /** What was checked, and what is still open. Surfaced in the validation matrix. */
   evidence: string[]
@@ -316,8 +322,8 @@ export interface ProviderListing {
   /** Ylopo's own listing id: the number in each widget card's /search/detail/<id> link. */
   id?: number | string
   mlsNumber?: string
-  address?: { city?: string; stateOrProvince?: string }
-  addressStandard?: { neighborhoodName?: string; communityName?: string }
+  address?: { city?: string; stateOrProvince?: string; mlsLatitude?: string | number | null; mlsLongitude?: string | number | null }
+  addressStandard?: { neighborhoodName?: string; communityName?: string; latitude?: string | number | null; longitude?: string | number | null }
   listingAttribute?: { subdivisionInfo?: string[] }
   listingStatus?: { displayStatus?: string; ylopoStatus?: string }
   listingPropertyType?: { displayPropertyType?: string }
@@ -343,6 +349,26 @@ export function inScope(listing: ProviderListing, scope: AbacoaScope): boolean {
   })
 }
 
+/** Ray casting against one ring of [lng, lat] points. */
+export function inRing(point: [number, number], ring: [number, number][]): boolean {
+  const [x, y] = point
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+
+/** False only when the scope has a line and the row's position is known to be outside it. */
+export function insideLine(listing: ProviderListing, scope: AbacoaScope): boolean {
+  if (!scope.within) return true
+  const lng = Number(listing.addressStandard?.longitude || listing.address?.mlsLongitude)
+  const lat = Number(listing.addressStandard?.latitude || listing.address?.mlsLatitude)
+  return !lng || !lat || inRing([lng, lat], scope.within)
+}
+
 const INELIGIBLE_TYPE = /rental|lease|land|vacant|commercial|business/i
 
 /** Strictly "Active": Coming Soon, pending, contingent and sold do not qualify. */
@@ -363,7 +389,7 @@ export function selectCards(listings: ProviderListing[], scope: AbacoaScope, lim
   const seen = new Set<string>()
   const out: ProviderListing[] = []
   for (const l of listings) {
-    if (!inScope(l, scope) || !isStrictActive(l) || !isEligibleType(l)) continue
+    if (!inScope(l, scope) || !insideLine(l, scope) || !isStrictActive(l) || !isEligibleType(l)) continue
     const id = l.mlsNumber ?? ''
     if (id && seen.has(id)) continue
     seen.add(id)
@@ -397,9 +423,10 @@ export function classifyProbe(
   if (raw.length === 0) return { state: 'empty' }
   const rows = raw as ProviderListing[]
   if (rows.some((r) => !inScope(r, scope))) return { state: 'unavailable', reason: 'out-of-scope' }
-  const active = rows.filter(isStrictActive).length
-  const comingSoon = rows.filter((r) => r.listingStatus?.displayStatus === 'Coming Soon').length
+  const inside = rows.filter((r) => insideLine(r, scope))
+  const active = inside.filter(isStrictActive).length
+  const comingSoon = inside.filter((r) => r.listingStatus?.displayStatus === 'Coming Soon').length
   // Ylopo's widget cannot filter by status, so the page hides these cards itself.
-  const hiddenIds = rows.filter((r) => !isStrictActive(r) && r.id != null).map((r) => String(r.id))
-  return { state: 'results', total: rows.length, active, comingSoon, hiddenIds }
+  const hiddenIds = rows.filter((r) => (!isStrictActive(r) || !insideLine(r, scope)) && r.id != null).map((r) => String(r.id))
+  return { state: 'results', total: inside.length, active, comingSoon, hiddenIds }
 }

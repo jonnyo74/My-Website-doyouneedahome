@@ -24,7 +24,9 @@
 //  * Nothing is ever substituted when a community is thin: fewer than six cards
 //    is the honest answer.
 
-import { inScope, type AbacoaScope, type ProviderListing, type ScopeLocation } from './abacoaScopes.ts'
+import { inScope, type AbacoaScope, type ProviderListing, type ScopeLocation, inRing } from './abacoaScopes.ts'
+
+export { inRing }
 
 export interface StreetOwnership {
   /** Normalized street name (see streetKey) → neighborhood key. */
@@ -65,18 +67,6 @@ export interface SoldRowLike {
   listingPropertyType?: { displayPropertyType?: string }
   address?: { fullStreetAddress?: string; city?: string; mlsLatitude?: string | number | null; mlsLongitude?: string | number | null }
   addressStandard?: { latitude?: string | number | null; longitude?: string | number | null }
-}
-
-/** Ray casting against one ring of [lng, lat] points. */
-export function inRing(point: [number, number], ring: [number, number][]): boolean {
-  const [x, y] = point
-  let inside = false
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i]
-    const [xj, yj] = ring[j]
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
-  }
-  return inside
 }
 
 /** [lng, lat] for a row, or null when the feed gives no usable position. */

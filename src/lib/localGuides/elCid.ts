@@ -1,8 +1,8 @@
 // El Cid, West Palm Beach. Facts checked 2026-12-12 against the National Register
 // nomination, City of West Palm Beach historic preservation pages and GIS, and
-// parcel records. Listing names checked against the Ylopo autocomplete and live
-// rows the same day: every active row, and all but one sold row, fell inside the
-// city's district line. SOLD `within` drops that one.
+// parcel records. Listing names checked against live rows the same day. The district takes in
+// parts of differently named plats, so the search names several and both the
+// active cards and the sold rows are filtered to the city's district line.
 
 import type { AbacoaScope, ScopeLocation } from '../abacoaScopes.ts'
 import { EL_CID_BOUNDARY } from './elCidBoundary.ts'
@@ -18,6 +18,11 @@ export const EL_CID_LOCATIONS: ScopeLocation[] = [
   place('subdivision', 'El Cid West Palm Beach'),
   place('subdivision', 'El Cid Second Add'),
   place('subdivision', 'El Cid North Add'),
+  // Other plats that sit partly inside the district line. Rows outside it are hidden.
+  place('subdivision', 'Lafayette Park'),
+  place('subdivision', 'Pershing Park Lake Add'),
+  place('subdivision', 'Aravale'),
+  place('subdivision', 'Almeria'),
 ]
 
 export const EL_CID_SCOPE: AbacoaScope = {
@@ -29,7 +34,11 @@ export const EL_CID_SCOPE: AbacoaScope = {
   area: 'West Palm Beach',
   locations: EL_CID_LOCATIONS,
   propertyTypes: ['house'],
-  evidence: ['2026-12-12: all active single-family rows sat inside the city historic district boundary.'],
+  within: EL_CID_BOUNDARY,
+  evidence: [
+    '2026-12-12: compared with every single-family listing in ZIPs 33401 and 33405 falling inside the district line.',
+    'Not searchable by name: homes filed as "Census County Division" (one active that day, 230 Pershing Way) and Sunshine Park, most of which lies outside the district.',
+  ],
 }
 
 export const EL_CID: LocalGuide = {
@@ -68,7 +77,7 @@ export const EL_CID: LocalGuide = {
   listings: {
     scope: EL_CID_SCOPE,
     noun: 'homes',
-    areaNote: 'These are single-family listings the MLS files in El Cid. Condos downtown and homes in neighboring districts are not included.',
+    areaNote: 'These are single-family listings inside the El Cid historic district line, found under El Cid and the other plat names used there. The MLS does not file every home consistently, so a few may be missing, and the full search link can include homes just outside the line.',
     intro: 'Current single-family listings in El Cid, straight from the MLS. Inventory in a neighborhood this small changes quickly and can be very thin.',
   },
   searches: [
@@ -91,7 +100,8 @@ export const EL_CID: LocalGuide = {
       eyebrow: 'How El Cid was built',
       title: 'A 1920s boom neighborhood that held together',
       paragraphs: [
-        'Benjamin Lanehart settled the north end of this shoreline in 1875, and Elizabeth Wilder Moore homesteaded to the south. In the Florida land boom the Palm Beach Company, the Phipps family’s development firm, platted El Cid, El Cid Second and El Cid Park, and most houses went up between 1923 and 1926.',
+        'Before there were streets here there were farms. Benjamin Lanehart arrived in December 1875, later filed on land that became much of El Cid and grew pineapples commercially. Elizabeth Wilder Moore, a widow who arrived in 1874, homesteaded the southern end. Pineapple growing on the tract had died out by about 1910.',
+        'In the Florida land boom John S. Phipps, whose father had been Andrew Carnegie’s partner, assembled the old fields. The family’s Palm Beach Company platted El Cid, filed in 1922, then El Cid Second and El Cid Park, keeping existing citrus and mango trees. Most houses went up between 1923 and 1926. The name honors the medieval Spanish hero Rodrigo Díaz de Vivar.',
         'The district takes in more than the plats named El Cid. Parts of Pershing Park, Lafayette Park, Sunshine Park and the Almeria addition sit inside the same line, which is why an address can belong to the historic district while the deed names a different subdivision. The National Register gives the period of significance as 1921 to 1945.',
       ],
     },
@@ -101,14 +111,41 @@ export const EL_CID: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'What the houses look like',
       paragraphs: [
-        'Mediterranean Revival leads: the 1995 National Register survey counted 113 of 281 contributing buildings in that style. Architects whose work appears in the district include Harvey and Clarke, Maurice Fatio and Belford Shoumate.',
+        'Mediterranean Revival leads: the 1995 National Register survey counted 113 of 281 contributing buildings in that style. The firm of Harvey and Clarke designed at least 15 houses here, and Maurice Fatio, Marion Sims Wyeth, Belford Shoumate and William Manly King also worked in the district. Builders Vincent S. Hall and E. B. Walton are each credited with 14 houses.',
+        'Addison Mizner arrived in Palm Beach in 1918, and his work helped make the Mediterranean look fashionable across the county. His workshops, Mizner Industries, founded in 1919, turned out roof and floor tile, furniture, wrought iron and cast stone, some of it made in West Palm Beach. That influence is not the same as authorship: ask for documentation before relying on any listing that calls an El Cid house a Mizner design.',
+        'Florida houses of this era often used Dade County pine, a dense old-growth longleaf pine, for floors and framing, and pecky cypress for ceilings and doors. Ask what survives in the specific house.',
       ],
+      table: {
+        label: 'Documented architecture in the El Cid district',
+        head: ['Address', 'Built', 'Style', 'Architect'],
+        rows: [
+          ['253 Barcelona Road (Norton house)', '1920s, remade 1935', 'Monterey', 'Marion Sims Wyeth (remodel)'],
+          ['259 Barcelona Road', '1925', 'Mediterranean Revival', 'Harvey and Clarke'],
+          ['315 Almeria Road (El Cid Apartments)', '1926', 'Apartment building', 'William Manly King'],
+          ['204 Valencia Road', '1936', 'Monterey', 'Maurice Fatio'],
+          ['2421 South Flagler Drive', '1936', 'Colonial Revival', 'Maurice Fatio'],
+          ['2111 South Flagler Drive', '1938', 'Moderne', 'Maurice Fatio'],
+          ['2631 South Flagler Drive', '1937', 'Moderne', 'Belford Shoumate'],
+        ],
+      },
+      note: 'As recorded in the 1995 National Register nomination. These are largely private properties: view them from the street, and check what has changed since.',
       points: [
         { title: 'Mediterranean Revival', text: 'Stucco walls, barrel tile roofs, arched openings, wrought iron and courtyards.' },
         { title: 'Mission', text: 'Shaped parapets, simpler stucco surfaces and covered entries.' },
         { title: 'Monterey and Colonial Revival', text: 'Second-floor balconies, symmetrical fronts and wood detailing.' },
         { title: 'Vernacular, Moderne and later', text: 'Modest frame and masonry houses, many from the late 1930s, a few streamlined Moderne designs, and newer construction on rebuilt lots.' },
       ],
+    },
+    {
+      id: 'nortons',
+      nav: 'Nortons',
+      eyebrow: 'People of El Cid',
+      title: 'The Nortons and Barcelona Road',
+      paragraphs: [
+        'Ralph H. Norton, a Chicago steel executive and art collector, bought 253 Barcelona Road in 1935 and had Marion Sims Wyeth remake the 1920s house in the Monterey style. Norton and his first wife, Elizabeth Calhoun Norton, founded the Norton Gallery and School of Art in 1941.',
+        'Ann Weaver, a sculptor, became the school’s first sculpture instructor in 1942 and married Norton in 1948. Wyeth designed her studio. She set up the nonprofit for the sculpture gardens in 1977 and died in 1982. The house was listed on the National Register on its own in 1990, and the gardens around it can be visited today.',
+      ],
+      links: [{ label: 'Ann Norton Sculpture Gardens', href: 'https://ansg.org/' }],
     },
     {
       id: 'district',
@@ -202,6 +239,7 @@ export const EL_CID: LocalGuide = {
       paragraphs: [
         'Buyers who like El Cid often look at Flamingo Park and Grandview Heights, two other West Palm Beach historic districts west of Dixie Highway. Both have 1920s houses and city review of exterior work. El Cid sits on the Intracoastal side of Dixie; the other two sit inland, closer to Parker Avenue and the Howard Park area. Compare the specific house, its lot and its designation status rather than the district name.',
       ],
+      links: [{ label: 'Historic West Palm Beach: every district on one map', href: '/communities/historic-west-palm-beach' }],
     },
   ],
   sell: {
@@ -217,6 +255,7 @@ export const EL_CID: LocalGuide = {
     ],
   },
   related: [
+    { label: 'Historic West Palm Beach homes and districts', href: '/communities/historic-west-palm-beach' },
     { label: 'West Palm Beach homes and neighborhoods', href: '/communities/west-palm-beach' },
     { label: 'El Cid condo and neighborhood notes on CondoWPB', href: 'https://www.condowpb.com/neighborhoods/el-cid', note: 'Our sister site' },
   ],
@@ -235,6 +274,8 @@ export const EL_CID: LocalGuide = {
   ],
   sources: [
     { label: 'National Register of Historic Places nomination, El Cid Historic District', url: 'https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/95001064.pdf' },
+    { label: 'National Register nomination, Norton House', url: 'https://npgallery.nps.gov/NRHP/GetAsset/NRHP/90001106_text' },
+    { label: 'Historical Society of Palm Beach County: the great architects', url: 'https://education.pbchistory.org/land-boom-bust/the-great-architects/' },
     { label: 'City of West Palm Beach Historic Preservation', url: 'https://www.wpb.org/Departments/Development-Services/Planning-Division/Historic-Preservation' },
     { label: 'City GIS: historic district boundaries', url: 'https://wpbgisportal.wpb.org/server/rest/services/Planning/HistoricDistrict/FeatureServer/0' },
     { label: 'City code, historic preservation', url: 'http://westpalmbeach.elaws.us/code/coor_ch94_artiii_sec94-49' },
