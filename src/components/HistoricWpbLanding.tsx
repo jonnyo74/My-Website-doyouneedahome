@@ -166,7 +166,7 @@ export default function HistoricWpbLanding() {
                 Historic West Palm Beach Homes for Sale &amp; Neighborhood Guide
               </h1>
               <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
-                West Palm Beach kept more of its 1910s to 1940s neighborhoods than most Florida cities: Mission and Mediterranean Revival streets in El Cid and
+                West Palm Beach kept whole neighborhoods from the 1910s to the 1940s: Mission and Mediterranean Revival streets in El Cid and
                 Flamingo Park, alley blocks in Old Northwood, bungalows in Grandview Heights, shotgun rows in the Historic Northwest. This guide shows the homes for sale
                 inside the City’s historic districts, explains what designation means for an owner, and tells each neighborhood’s documented history, with sources.
               </p>
@@ -222,7 +222,7 @@ export default function HistoricWpbLanding() {
             />
           </div>
           <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm leading-6 text-slate-700">Want the next historic listing before it reaches the portals? We will send matching homes as they come on the market.</p>
+            <p className="text-sm leading-6 text-slate-700">Want to hear about the next historic listing? We will send matching homes as they come on the market.</p>
             <InquiryLink type="listing-alerts" className={btnPrimary}>Get new listing alerts</InquiryLink>
           </div>
         </div>
@@ -255,7 +255,7 @@ export default function HistoricWpbLanding() {
             id="districts"
             kicker="The neighborhoods"
             title="West Palm Beach’s residential historic districts"
-            intro="Fifteen of the City’s nineteen districts are residential. Each has its own plats, builders and character; these summaries come from the National Register nominations and the City’s own survey. Full neighborhood guides are being added one district at a time."
+            intro="Fifteen of the City’s nineteen districts are residential. Each has its own plats, builders and character, and its own guide. The other four districts (Clematis Street, Northwood Road, St. Ann’s and Dreyfoos School of the Arts) are commercial or institutional, so there are no homes to list. Summaries come from National Register nominations where a district has one, and from City and county records."
           />
           <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {RESIDENTIAL.map((d) => {
@@ -361,7 +361,7 @@ export default function HistoricWpbLanding() {
       <section id="architects" className={`scroll-mt-24 bg-[#f7f3ea] ${section}`} aria-labelledby="architects-h">
         <div className={wrap}>
           <SectionHead id="architects" kicker="Mizner & the architects" title="Who designed historic West Palm Beach" />
-          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <h3 className="font-serif text-2xl font-semibold text-slate-900">Addison Mizner: influence, not houses</h3>
               <p className="mt-3 leading-8 text-slate-700">{MIZNER.intro}</p>
@@ -692,6 +692,9 @@ export default function HistoricWpbLanding() {
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
             Every fact on this page comes from a source below, read in December 2026. Where sources disagree we say so or leave the detail out. National Register
             nominations are free to read and describe many houses street by street.
+          </p>
+          <p className="mt-3 text-sm">
+            <Link href="/historic-research-methodology" className={textLink}>How we research these pages: methodology and editorial standards →</Link>
           </p>
           <details className="group mt-4">
             <summary className={summaryCls}>All sources</summary>

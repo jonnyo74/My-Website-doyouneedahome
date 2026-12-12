@@ -4,16 +4,17 @@ Mandatory for every DYNAH historic neighborhood page and hub. West Palm Beach is
 the first ecosystem. The same rules apply to Lake Worth Beach, Delray Beach, Boca
 Raton and any later city.
 
-## Page order
+## Page order (district guide)
 
-1. Aspirational hero photograph.
-2. H1 and a short introduction.
-3. Compact neighborhood navigation or quick facts.
-4. Active Homes for Sale widget.
-5. History, architecture and lifestyle.
+1. Compact hero: photo, H1, one introductory line, "View Homes for Sale" and a listing-alert link.
+2. Active Homes for Sale. Nothing in between.
+3. Rest of the introduction, showing and valuation links, quick facts, in-page links.
+4. History, architecture, map and due diligence.
+5. Recently sold, selling, related reading, schools links, FAQs, inquiry form, reviewers, sources.
 
-Recently Sold sits farther down. History never pushes the active widget down.
-Existing lead capture, IDX, tracking and Follow Up Boss integrations are preserved.
+`LocalGuideLanding` does this for any guide with `historicDistrict` set. Existing lead
+capture, IDX, tracking and Follow Up Boss integrations are preserved. City pages and the
+hub follow `docs/community-page-standard.md`.
 
 ## Required history, per neighborhood
 
@@ -95,3 +96,49 @@ Research lives in `docs/<city>/`, with a "Not verified - do not publish" section
 
 Check search intent and the existing blog before adding a page. No thin pages and
 no second page for a question an existing page already answers.
+
+## District boundary and listings
+
+- Use the City's own district layer, not plats or MLS names. Refresh with
+  `scripts/build-historic-wpb-districts.mjs`.
+- Set `historicDistrict`; never give a district page an MLS name scope or a name-based
+  "View All" link. `/api/historic-wpb-listings` matches by map position.
+- Validate: compare the page's cards and sales with the district line, check the empty and
+  failed states, and check for overlap between districts.
+- Zero inventory names the district, offers alerts, links that district's sales when the
+  feed has any, and offers the nearest other guides. It never substitutes inventory.
+- GA4 events: `historic_listings_view`, `historic_empty_inventory_view`,
+  `historic_feed_error_view`, `historic_listing_click`, `historic_sold_view`
+  (params `district` and counts). Form leads are `generate_lead` with `page_name` and
+  `inquiry_type`. No personal data in any event.
+
+## Parcel, flood and noise figures
+
+- Statewide cadastral layer, parcel center inside the line, use code 001. FEMA NFHL at the
+  same points. Date every reading and describe the method on
+  `/historic-research-methodology`; change that page when the method changes.
+- Airport noise: `docs/historic-wpb/pbi-noise.md`. Say "modeled", "DNL contour" and
+  "our tracing, approximate". Never a measurement at a house.
+- Flood: Zone X is not "no risk". State the lender requirement as federally backed or
+  regulated loans in A or V zones, and say lenders may require it elsewhere.
+
+## Advertising and Fair Housing
+
+- No "before Zillow" or "before the portals" promises.
+- Premier Brokers International appears next to phone and email contact points.
+- No school names, ratings or assignments; no competitor links; no claims about safety,
+  quiet or who a neighborhood suits. Historical accounts of segregation and displacement
+  stay, sourced and in the past tense.
+- Houses in A or V zones, insurance and investment value: facts and questions, no promises.
+
+## Photography
+
+John's own district photos first. Public streets and public landmarks only; no house
+numbers in captions. See `docs/historic-wpb/photo-list.md`.
+
+## SEO and testing before a PR
+
+Unique title and description, one H1, canonical, sitemap entry, breadcrumb and page
+JSON-LD, share image, working internal and source links. Then `npm test`, type check,
+lint, `npm run build`, `npm run audit:listings`, and a browser check at 360, 390, 768 and
+1440 px. Report anything not run as not tested. Deployment is verified on the live pages.

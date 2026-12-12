@@ -29,7 +29,7 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
   quickFacts: [
     { label: 'Setting', value: '44th to 59th Street, North Flagler Drive to Broadway' },
     { label: 'Built', value: 'Period of significance 1925 to 1956' },
-    { label: 'Designation', value: 'Local historic district, 2006' },
+    { label: 'Designation', value: 'City local historic district' },
     { label: 'Home age', value: 'Median single-family year built: 1949 (250 houses)' },
   ],
   historicDistrict: 'HD-02',
@@ -48,7 +48,7 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
       eyebrow: 'How Northwood Harbor was built',
       title: 'Winter homes that became a neighborhood',
       paragraphs: [
-        'Northwood Harbor grew later than the historic districts closer to downtown, the City’s 2007 district document says. Most of the houses built before World War II were vacation homes; after the war it became a year-round residential area, and building continued into the 1950s. The City designated it a local historic district in 2006, with a period of significance from 1925 to 1956. County parcel records date 69 of its 250 single-family houses to before 1930, and the median year built is 1949.',
+        'Northwood Harbor grew later than the historic districts closer to downtown, the City’s 2007 district document says. Most of the houses built before World War II were vacation homes; after the war it became a year-round residential area, and building continued into the 1950s. It is a City local historic district; the 2007 document, a draft, gives designation in 2006 and a period of significance from 1925 to 1956. County parcel records date 69 of its 250 single-family houses to before 1930, and the median year built is 1949.',
         'The City document points to one feature unique to the district: the wide, boulevard-like median along 54th Street. Streets are relatively wide, and small multifamily buildings sit mainly along Flagler Drive, with taller waterfront buildings just outside the district to the east.',
       ],
     },
@@ -138,7 +138,7 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
     { q: 'Is Northwood Harbor part of Old Northwood?', a: 'No. It is a separate City historic district farther north, from 44th to 59th Street.' },
     { q: 'Are condos on the waterfront included?', a: 'No. The multifamily buildings on the water east of the district are outside the City’s line.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Northwood Harbor in a flood zone?', a: 'Most single-family parcels map in Zone X; 31 are in the shaded Zone X and 2 in Zone AE. Check the specific address.' },
+    { q: 'Is Northwood Harbor in a flood zone?', a: 'Most single-family parcels map in Zone X; 31 are in the shaded Zone X and 2 in Zone AE. Zone X homes can still flood; check the specific address.' },
     { q: 'Which schools serve Northwood Harbor?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

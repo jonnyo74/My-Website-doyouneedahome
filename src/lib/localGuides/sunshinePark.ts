@@ -151,7 +151,7 @@ export const SUNSHINE_PARK: LocalGuide = {
     { q: 'Is Sunshine Park on the National Register?', a: 'Not as a district of its own. It is a local historic district, and the local designation is what brings City review of exterior work.' },
     { q: 'Is every house in Sunshine Park historic?', a: 'Most are. The City’s survey counts 188 contributing buildings. Check the status of the specific address before you plan work.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Sunshine Park in a flood zone?', a: 'All 115 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
+    { q: 'Is Sunshine Park in a flood zone?', a: 'All 115 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Sunshine Park?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [
