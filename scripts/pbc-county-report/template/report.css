@@ -5,6 +5,13 @@
 @font-face { font-family: "Inter"; font-weight: 500; src: url("../assets/fonts/inter-latin-500-normal.ttf"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url("../assets/fonts/inter-latin-600-normal.ttf"); }
 @font-face { font-family: "Inter"; font-weight: 700; src: url("../assets/fonts/inter-latin-700-normal.ttf"); }
+/* The Inter files above are the Fontsource "latin" subset: it has ↑ and ↓ but not →, and WeasyPrint does
+   not fall back to the next font in the stack for a missing glyph (a flat change printed as a blank gap).
+   "Inter Arrows" holds ↑ → ↓ from the same Inter 4.0 release; arrows are set in it explicitly via .ar. */
+@font-face { font-family: "Inter Arrows"; font-weight: 400; src: url("../assets/fonts/inter-arrows-400-normal.otf"); }
+@font-face { font-family: "Inter Arrows"; font-weight: 500; src: url("../assets/fonts/inter-arrows-500-normal.otf"); }
+@font-face { font-family: "Inter Arrows"; font-weight: 600; src: url("../assets/fonts/inter-arrows-600-normal.otf"); }
+@font-face { font-family: "Inter Arrows"; font-weight: 700; src: url("../assets/fonts/inter-arrows-700-normal.otf"); }
 @font-face { font-family: "Playfair"; font-weight: 500; src: url("../assets/fonts/playfair-display-latin-500-normal.ttf"); }
 @font-face { font-family: "Playfair"; font-weight: 600; src: url("../assets/fonts/playfair-display-latin-600-normal.ttf"); }
 @font-face { font-family: "Playfair"; font-weight: 700; src: url("../assets/fonts/playfair-display-latin-700-normal.ttf"); }
@@ -104,7 +111,7 @@ h2 { font-family: "Playfair", serif; font-weight: 600; color: var(--navy-950); f
              letter-spacing: -.01em; }
 .tile .chg { font-size: 8pt; margin-top: 2px; color: var(--body); }
 .tile .chg b { color: var(--teal-700); font-weight: 700; }
-.tile .chg span { color: var(--muted); white-space: nowrap; }
+.tile .chg > span { color: var(--muted); white-space: nowrap; }
 
 .chart-block { margin-top: 0.22in; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 6px; background: var(--paper); }
 .chart-block .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
@@ -149,6 +156,7 @@ table.data td.cur { font-weight: 700; color: var(--navy-950); }
 table.data td.pri { color: var(--muted); }
 table.data td.chg { font-weight: 700; color: var(--teal-700); width: 1.05in; }
 table.data td.chg .ar { font-weight: 600; margin-right: 3px; }
+.ar { font-family: "Inter Arrows"; }
 
 .cash-row { display: flex; gap: 0.2in; margin-top: 2px; }
 .cash { flex: 1; border-radius: 12px; background: var(--teal-50); border: 1px solid var(--teal-100); padding: 9px 16px; display: flex; gap: 14px; align-items: center; }

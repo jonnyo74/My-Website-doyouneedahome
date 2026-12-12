@@ -71,3 +71,38 @@ Source links and the access date for each page are in `src/lib/localGuides/<page
 - `src/lib/paddle/communities.ts` says Bay Colony has 215 units and a 32-boat marina; county records show 172 homes and 19 slip parcels.
 - `src/lib/articles.ts` has El Cid statements that conflict with each other and with city records (parcel count, median year, "seawall or dock").
 - `src/lib/paddle/launches.ts` calls Loxahatchee River Road private and gated; the county road layer shows it county-maintained.
+
+## Final QA: December 12, 2026 (branch fix/batch1-final-qa, live after merge)
+
+### Corrections made
+- **Prado:** the page now offers the Martin County market report. Bridgewater added as a comparison with a link to its recent MLS sales (it has no page here and had no active listings that day).
+- **Sea Oats:** leasing rule restated from the recorded amendment (OR Book 35741, page 1660, recorded May 13, 2025), with exemptions and the existing-lease rule. The association's rules booklet says May 19; the page states both.
+- **Bay Colony:** milestone inspection and reserve study wording now gives the statutory timing (Florida Statutes 2026, 553.899 and 718.112).
+- **El Cid:** added pioneer and pineapple history, architects and seven documented houses, Mizner Industries, Dade County pine and pecky cypress, a Norton section and links to the Historic West Palm Beach page. No house is attributed to Mizner.
+- **El Cid listings:** five active homes inside the district were missing from the page. Added Lafayette Park, Pershing Park Lake Add, Aravale and Almeria to the search, with a district-line filter on the active cards.
+
+### Verified, no change needed
+- "Pennock Preserve (Aka Pra" is in the provider's own location list. It matched no listing.
+- The live directory and Juno Beach page describe Sea Oats as lake-side condos and villas; no gate, canal or dock claim.
+- Sea Oats results cover both associations (sold: 10 Condo I, 16 Condo Two apartments, 10 villas).
+- Bay Colony counts (36 + 17 + 119 = 172) and address ranges match the county records. A condo type filter changes nothing today, so none was added. No slip-only parcel appears in results.
+- River Road: 308 to /communities/jupiter is live; no River Road entry remains in the directory, city page or sitemap.
+
+### Differences between MLS search and the El Cid district line
+- A home filed as "Census County Division" (230 Pershing Way that day) cannot be searched by name.
+- Sunshine Park is mostly outside the district and is not searched.
+- The full-search link cannot apply the district line.
+
+### Tests performed
+- npm test: 634 of 636. The two failures are older and in files this work does not touch.
+- Type check, build, link audit, listing-placement audit and schools audit passed.
+- Local preview at 1280 and 390 px: active and sold cards rendered; maps checked on Prado and El Cid by eye, Sea Oats and Bay Colony by marker count.
+- One lead form per page submitted locally with no CRM key: all four returned success and nothing reached Follow Up Boss.
+- Live pages at phone width: hero crops checked; largest paint 1.1 to 2.2 seconds (one unthrottled load each).
+
+### Not tested
+Lighthouse, Ylopo registration, delivery into Follow Up Boss, Search Console and backlink data (no access).
+
+### Still open
+- Sea Oats and El Cid district photography (docs/community-batch-1-photo-shot-list.md).
+- DBPR lists 133 Juno Bay units against 119 county parcels.

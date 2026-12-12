@@ -117,7 +117,7 @@ export const SEA_OATS: LocalGuide = {
       title: 'Leasing and pet rules',
       paragraphs: ['These are the headline rules in the property owners’ association documents revised in May 2025. Condominium rules apply on top, and boards amend them.'],
       points: [
-        { title: 'New owners and leasing', text: 'Homes bought after May 2025 cannot be leased for the first two years of ownership.' },
+        { title: 'New owners and leasing', text: 'An amendment recorded May 13, 2025 bars leasing for two years after an owner takes title; the rules booklet gives the date as May 19. Some transfers are exempt, including to immediate family, by inheritance and to or from an estate-planning trust. If a lease is already running when you buy, the tenant may finish it, up to one year, and the two years start when it ends.' },
         { title: 'Lease length', text: 'Leases run at least three months, no more than once in a 12-month period.' },
         { title: 'Pets', text: 'One dog of 30 pounds or less, or one cat. Condo I also allows a small bird.' },
         { title: 'Get it in writing', text: 'Ask for the current declaration, bylaws, rules and approval application before you write an offer, especially if you plan to rent.' },
@@ -180,7 +180,7 @@ export const SEA_OATS: LocalGuide = {
   faqs: [
     { q: 'Is Sea Oats on the water with boat docks?', a: 'It is built around a lake. It is not a canal-front community and homes do not include boat docks.' },
     { q: 'How many homes are there?', a: 'County records show 214 homes in 35 two-story buildings, built from 1984 to 1988.' },
-    { q: 'Can I rent out a Sea Oats condo?', a: 'Under the 2025 rules, a home bought after May 2025 cannot be leased for two years. After that, leases run at least three months, once in 12 months. Confirm the current rules for the building.' },
+    { q: 'Can I rent out a Sea Oats condo?', a: 'Under an amendment recorded in May 2025, an owner who takes title after it cannot lease for two years, with limited exemptions. Leases run at least three months, once in a 12-month period. Confirm how the rules apply to the home before you buy.' },
     { q: 'Are dogs allowed?', a: 'One dog of 30 pounds or less, or one cat, under the property owners’ association rules.' },
     { q: 'What is the difference between Condo I and Condo Two?', a: 'They are separate condominium associations with their own budgets and rules. Both belong to the Sea Oats Property Owners’ Association.' },
   ],

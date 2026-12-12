@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
+import { classifyProbe } from './abacoaScopes.ts'
 import { acceptSold, inRing, soldSearches } from './communitySold.ts'
 import { LOCAL_GUIDES, getLocalGuide } from './localGuides/index.ts'
 
@@ -107,4 +108,26 @@ test('historic district guides keep to the brief', () => {
     }
     assert.ok(communities.includes(`slug: '${slug}'`), `${slug} is in the directory`)
   }
+})
+
+// The Prado has a Jupiter address but sits in Martin County. The routing module
+// uses path aliases, so this reads its source instead of importing it.
+test('the Prado is routed to the Martin County report', () => {
+  const src = readFileSync('src/lib/leadMagnetRouting.ts', 'utf8')
+  assert.match(src, /MARTIN_COUNTY_COMMUNITY_SLUGS = \['prado'\]/)
+  assert.match(src, /MARTIN_COUNTY_COMMUNITY_SLUGS\.some[^\n]*\n\s*\? 'martin'/)
+})
+
+test('El Cid hides active rows that sit outside the district line', () => {
+  const scope = getLocalGuide('el-cid')!.listings.scope!
+  const row = (id: number, latitude: number, longitude: number) => ({
+    id,
+    listingStatus: { displayStatus: 'Active' },
+    address: { city: 'West Palm Beach' },
+    addressStandard: { latitude, longitude },
+    listingAttribute: { subdivisionInfo: ['LAFAYETTE PARK'] },
+  })
+  const outcome = classifyProbe([row(1, 26.69524, -80.0513), row(2, 26.67, -80.05)], scope)
+  assert.equal(outcome.state, 'results')
+  assert.deepEqual(outcome.state === 'results' && [outcome.active, outcome.hiddenIds], [1, ['2']])
 })

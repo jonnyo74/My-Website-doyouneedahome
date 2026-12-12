@@ -15,6 +15,8 @@ export const PRADO_LOCATIONS: ScopeLocation[] = [
   place('community', 'Prado'),
   place('subdivision', 'Prado'),
   place('subdivision', 'Pennock Preserve (Aka Prado)'),
+  // Not a typo: the provider's own location list carries this cut-off form of the
+  // name. It matched no listing on 2026-12-12 and is kept in case one is filed under it.
   place('subdivision', 'Pennock Preserve (Aka Pra'),
 ]
 
@@ -146,10 +148,11 @@ export const PRADO: LocalGuide = {
       eyebrow: 'Also consider',
       title: 'Pennock Preserve against its alternatives',
       paragraphs: [
-        'Choose Pennock Preserve for lot size and house size behind a gate without a club or shared amenities to pay for. If you want a clubhouse and community pool in a newer Jupiter neighborhood, look at Sonoma Isles, where homesites are smaller and shared facilities come with the fees.',
+        'Choose Pennock Preserve for lot size and house size behind a gate without a club or shared amenities to pay for. If you want a clubhouse and community pool in a newer Jupiter neighborhood, look at Sonoma Isles, where homesites are smaller and shared facilities come with the fees. Also in Martin County with a Jupiter address, Bridgewater is worth comparing if you want a newer estate home on a large lot.',
       ],
       links: [
         { label: 'Sonoma Isles homes for sale', href: '/communities/sonoma-isles' },
+        { label: 'Recent Bridgewater sales', href: guideSearchUrl('Jupiter', [place('community', 'Bridgewater')], { sold: true }), note: 'MLS search, Martin County' },
         { label: 'Looking for The Prado condo in West Palm Beach?', href: 'https://www.condowpb.com/buildings/the-prado', note: 'On our sister site, CondoWPB' },
       ],
     },

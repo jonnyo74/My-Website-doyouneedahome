@@ -83,6 +83,9 @@ function treasureCoastCountyForPath(pathname: string): TreasureCoastCounty | und
 /** Jupiter Island: Martin County geography, filed under Jupiter. */
 const TWO_COUNTY_COMMUNITY_SLUGS = ['jupiter-island'] as const
 
+/** Jupiter mailing addresses that sit in Martin County, where the city slug would pick the wrong county. */
+const MARTIN_COUNTY_COMMUNITY_SLUGS = ['prado'] as const
+
 function isTwoCountyCommunity(slug: string | undefined): boolean {
   return !!slug && TWO_COUNTY_COMMUNITY_SLUGS.some((s) => s === slug)
 }
@@ -193,7 +196,9 @@ export function selectMagnetForCommunity(
 ): LeadMagnetSelection {
   if (isTwoCountyCommunity(community.slug)) return twoCountyMagnet()
 
-  const county = treasureCoastCountyForCity(citySlug ?? community.slug)
+  const county = MARTIN_COUNTY_COMMUNITY_SLUGS.some((s) => s === community.slug)
+    ? 'martin'
+    : treasureCoastCountyForCity(citySlug ?? community.slug)
   if (county || community.region === 'Treasure Coast') {
     return countyMagnet(county)
   }

@@ -53,6 +53,7 @@ another county's or month's copy.
 - website (`/contact` with UTM) and `tel:` hyperlinks present
 - QR code rendered at 200 dpi and decoded back to the exact expected URL
 - no fallback fonts embedded (a missing glyph would pull in DejaVu)
+- every printed character exists in a bundled font (a missing glyph can also print as blank space)
 
 ## Links / QR
 Destination is `SITE_URL` from `src/lib/site.ts` (`https://www.doyouneedahome.com`) + `/contact`,
@@ -66,5 +67,8 @@ Use `--no-qr` to omit the code.
 - `assets/img/christine-dekant.jpg`, `john-oliver.jpg` — headshots, square-cropped.
 - `assets/fonts/` — Inter and Playfair Display (SIL Open Font License), matching the site's
   `--font-sans` / `--font-serif`.
+  The Inter files are the Fontsource latin subset, which lacks `→` (U+2192); `inter-arrows-*.otf`
+  holds ↑ → ↓ cut from Inter 4.0, applied to arrows explicitly through `.ar` (WeasyPrint does
+  not fall back per glyph, so listing it later in the font stack does not work).
 - Colours mirror `src/app/globals.css` (navy-950/900/800, report gold) plus a deep teal accent.
 - No MLS or REALTOR® association logos are used.

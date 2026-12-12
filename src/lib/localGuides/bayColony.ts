@@ -136,7 +136,7 @@ export const BAY_COLONY: LocalGuide = {
       eyebrow: 'Condo due diligence',
       title: 'Four floors changes the paperwork',
       paragraphs: [
-        'These are four-story residential buildings, so Florida’s milestone inspection and structural integrity reserve study requirements apply to them. The original and North Bay Colony buildings are old enough that milestone inspections should be on file. Ask for them, with the reserve study, for the specific building.',
+        'These are four-story residential buildings, so Florida’s milestone inspection and structural integrity reserve study requirements apply to them. A milestone inspection is due by December 31 of the year a building turns 30, then every 10 years. Going by county build years, those first deadlines have passed for the original buildings and North Bay Colony, while Juno Bay Colony is years away from its first. A reserve study for associations of this age was generally due by December 31, 2025. Ask for both, for the specific building, with any repair plan that followed.',
       ],
       points: [
         { title: 'Association documents', text: 'Declaration, rules, budget, reserves, minutes and the approval application.' },
@@ -193,7 +193,8 @@ export const BAY_COLONY: LocalGuide = {
   sources: [
     { label: 'Palm Beach County Property Appraiser unit records', url: 'https://pbcpao.gov/' },
     { label: 'Florida DBPR condominium filings', url: 'https://www2.myfloridalicense.com/sto/file_download/extracts/condo_PB.csv' },
-    { label: 'Florida Statutes 553.899, milestone inspections', url: 'http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.899.html' },
+    { label: 'Florida Statutes 553.899, milestone inspections', url: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+    { label: 'Florida Statutes 718.112, reserve studies', url: 'https://www.flsenate.gov/Laws/Statutes/2026/718.112' },
   ],
   disclaimer:
     'Counts, sizes, slip records and flood mapping are from public records retrieved December 2026. Amenities, rules, assessments and marina terms are set by the associations and change; verify them for the specific home and slip.',
