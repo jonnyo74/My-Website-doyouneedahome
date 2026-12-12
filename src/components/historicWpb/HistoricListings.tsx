@@ -62,9 +62,14 @@ function facts(l: { bedrooms: number | null; bathrooms: number | null; sqft: num
   return [l.bedrooms ? `${l.bedrooms} bd` : null, l.bathrooms ? `${l.bathrooms} ba` : null, l.sqft ? `${l.sqft.toLocaleString('en-US')} sq ft` : null].filter(Boolean).join(' · ')
 }
 
-export function HistoricListings({ names, pageSize = 6, empty }: { names: Record<string, string>; pageSize?: number; empty: React.ReactNode }) {
+/**
+ * `only` fixes the block to one district (a district guide page): the district
+ * picker is hidden and nothing from another district is ever counted or shown.
+ */
+export function HistoricListings({ names, pageSize = 6, empty, only }: { names: Record<string, string>; pageSize?: number; empty: React.ReactNode; only?: string }) {
   const view = useFeed()
-  const [district, setDistrict] = useState<string>('')
+  const [picked, setDistrict] = useState<string>('')
+  const district = only ?? picked
   const [band, setBand] = useState<number | null>(null)
   const [pool, setPool] = useState(false)
   const [guest, setGuest] = useState(false)
@@ -79,24 +84,25 @@ export function HistoricListings({ names, pageSize = 6, empty }: { names: Record
   const filtered = useMemo(() => (rows ? rows.filter((l) => match(l)) : []), [rows, match])
   const shown = all ? filtered : filtered.slice(0, pageSize)
 
-  if (view.state === 'loading') return <Skeleton label="Loading homes for sale in the historic districts" />
+  const where = only ? names[only] : 'the historic districts'
+  if (view.state === 'loading') return <Skeleton label={`Loading homes for sale in ${where}`} />
 
-  if (view.state === 'failed' || view.payload.listings.length === 0) {
+  if (view.state === 'failed' || !view.payload.listings.some((l) => !only || l.district === only)) {
     const failed = view.state === 'failed'
     return (
       <div role="status" className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-        <p className="font-serif text-2xl font-semibold text-slate-900">{failed ? 'The listing feed did not load just now' : 'No homes are listed in the historic districts right now'}</p>
+        <p className="font-serif text-2xl font-semibold text-slate-900">{failed ? 'The listing feed did not load just now' : `No homes are listed in ${where} right now`}</p>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
           {failed
-            ? 'We could not read the MLS feed, so we are not showing listings rather than risk showing homes outside the districts. Try again in a few minutes, or ask us and we will send what is on the market today.'
-            : `We checked the MLS feed ${retrievedLabel(view.payload.retrieved)} against the City’s district boundaries. We do not fill this space with homes from elsewhere in the city.`}
+            ? `We could not read the MLS feed, so we are not showing listings rather than risk showing homes outside ${only ? 'the district' : 'the districts'}. Try again in a few minutes, or ask us and we will send what is on the market today.`
+            : `We checked the MLS feed ${retrievedLabel(view.payload.retrieved)} against the City’s district ${only ? 'boundary' : 'boundaries'}. We do not fill this space with homes from elsewhere in the city.`}
         </p>
         {empty}
       </div>
     )
   }
 
-  const listings = view.payload.listings
+  const listings = only ? view.payload.listings.filter((l) => l.district === only) : view.payload.listings
   const districtsWithHomes = Object.entries(names)
     .map(([id, name]) => ({ id, name, n: listings.filter((l) => l.district === id).length }))
     .filter((d) => d.n > 0)
@@ -107,7 +113,7 @@ export function HistoricListings({ names, pageSize = 6, empty }: { names: Record
   return (
     <div>
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <label className="block text-sm font-semibold text-slate-900">
+        {only ? <p className="text-sm font-semibold text-slate-900">{listings.length} {listings.length === 1 ? 'home' : 'homes'} for sale in {names[only]}</p> : <label className="block text-sm font-semibold text-slate-900">
           District
           <select
             value={district}
@@ -121,7 +127,7 @@ export function HistoricListings({ names, pageSize = 6, empty }: { names: Record
               </option>
             ))}
           </select>
-        </label>
+        </label>}
         <div role="group" aria-label="Features, as the listing reports them" className="flex flex-wrap gap-2">
           <button type="button" aria-pressed={pool} onClick={() => { setPool(!pool); reset() }} className={chip(pool)}>Private pool</button>
           <button type="button" aria-pressed={guest} onClick={() => { setGuest(!guest); reset() }} className={chip(guest)}>Guest house</button>
@@ -187,25 +193,26 @@ export function HistoricListings({ names, pageSize = 6, empty }: { names: Record
         </button>
       )}
       <p className="mt-4 text-xs leading-6 text-slate-500">
-        Active single-family listings from the MLS feed, read {retrievedLabel(view.payload.retrieved)}, kept only where the listing’s map position falls inside a City of West
-        Palm Beach historic district boundary. A home on a boundary street should be confirmed with the City. Pool and guest house filters use what the listing reports. Homes
-        marked coming soon and listings with a withheld address are not shown. Information is deemed reliable but not guaranteed.
+        Active single-family listings from the MLS feed, updated {retrievedLabel(view.payload.retrieved)}. Only homes inside the City’s{' '}
+        {only ? 'district boundary' : 'historic district boundaries'} are shown. Information is deemed reliable but not guaranteed.
       </p>
     </div>
   )
 }
 
-export function HistoricSold({ names }: { names: Record<string, string> }) {
+/** The newest dozen sales across the districts, or with `only` the sales in one district. */
+export function HistoricSold({ names, only }: { names: Record<string, string>; only?: string }) {
   const view = useFeed()
-  if (view.state === 'loading') return <Skeleton label="Loading recent sales in the historic districts" />
-  if (view.state === 'failed' || view.payload.sold.length === 0) {
+  const where = only ? names[only] : 'the historic districts'
+  if (view.state === 'loading') return <Skeleton label={`Loading recent sales in ${where}`} />
+  const rows: HistoricSale[] = view.state !== 'ready' ? [] : only ? view.payload.sold.filter((s) => s.district === only) : view.payload.sold.slice(0, 12)
+  if (view.state === 'failed' || rows.length === 0) {
     return (
       <p role="status" className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm leading-7 text-slate-700">
-        {view.state === 'failed' ? 'Recent sales did not load just now. Try again in a few minutes, or ask us for them.' : 'No closed sales inside the districts came through the MLS feed in the window we read. Ask us and we will pull the full sales history.'}
+        {view.state === 'failed' ? 'Recent sales did not load just now. Try again in a few minutes, or ask us for them.' : `No closed sales inside ${only ? names[only] : 'the districts'} came through the MLS feed in the window we read. Ask us and we will pull the full sales history.`}
       </p>
     )
   }
-  const rows: HistoricSale[] = view.payload.sold
   return (
     <div>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -229,7 +236,7 @@ export function HistoricSold({ names }: { names: Record<string, string> }) {
         ))}
       </ul>
       <p className="mt-4 text-xs leading-6 text-slate-500">
-        The most recent closed single-family sales from the MLS feed whose map position falls inside a City historic district, read {retrievedLabel(view.payload.retrieved)}.
+        The most recent closed single-family sales from the MLS feed whose map position falls inside {only ? `the City’s ${names[only]} district boundary` : 'a City historic district'}, read {retrievedLabel(view.payload.retrieved)}.
         Information is deemed reliable but not guaranteed.
       </p>
     </div>

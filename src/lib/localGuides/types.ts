@@ -69,16 +69,27 @@ export interface LocalGuide {
   reviewedLabel: string
   hero: GuidePhoto
   quickFacts: { label: string; value: string }[]
+  /**
+   * A City of West Palm Beach historic district id ("HD-12"). When set, the page's
+   * listings and sales come from /api/historic-wpb-listings, matched by MLS map
+   * position to the City's district boundary, and `listings.scope` and `sold` are
+   * left out: the MLS names for these districts also cover homes outside them
+   * (see lib/historicWpb/listings). Exactly one of the two sources is set.
+   */
+  historicDistrict?: string
   listings: {
-    scope: AbacoaScope
+    /** Name-based provider scope. Required unless `historicDistrict` is set. */
+    scope?: AbacoaScope
     /** "homes", "condos" */
     noun: string
+    /** Shown with name-scoped listings. District guides keep it as a record of scope; the footnote under their listings already says it. */
     areaNote: string
     intro: string
   }
   /** Extra full-search links that keep the community filter. */
   searches?: GuideLink[]
-  sold: SoldConfig
+  /** Required unless `historicDistrict` is set. */
+  sold?: SoldConfig
   soldNoun: string
   soldNote?: string
   sections: GuideSection[]

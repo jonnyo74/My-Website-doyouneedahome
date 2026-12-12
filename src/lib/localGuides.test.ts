@@ -5,7 +5,16 @@ import { classifyProbe } from './abacoaScopes.ts'
 import { acceptSold, inRing, soldSearches } from './communitySold.ts'
 import { LOCAL_GUIDES, getLocalGuide } from './localGuides/index.ts'
 
-const CITY: Record<string, string> = { prado: 'Jupiter', 'sea-oats': 'Juno Beach', 'bay-colony': 'Juno Beach', 'el-cid': 'West Palm Beach' }
+const CITY: Record<string, string> = {
+  prado: 'Jupiter', 'sea-oats': 'Juno Beach', 'bay-colony': 'Juno Beach', 'el-cid': 'West Palm Beach',
+  'flamingo-park': 'West Palm Beach', 'grandview-heights': 'West Palm Beach', 'old-northwood': 'West Palm Beach',
+  'prospect-park-southland-park': 'West Palm Beach', 'mango-promenade': 'West Palm Beach',
+}
+/** Guides whose listings are matched to a City historic district boundary, not MLS names. */
+const DISTRICT_GUIDES: Record<string, string> = {
+  'flamingo-park': 'HD-12', 'grandview-heights': 'HD-01', 'old-northwood': 'HD-07', 'prospect-park-southland-park': 'HD-11', 'mango-promenade': 'HD-14',
+}
+const NAME_GUIDES = LOCAL_GUIDES.filter((g) => !g.historicDistrict)
 
 test('every guide has a route slug and a pinned mailing city', () => {
   assert.deepEqual(LOCAL_GUIDES.map((g) => g.slug).sort(), Object.keys(CITY).sort())
@@ -13,7 +22,8 @@ test('every guide has a route slug and a pinned mailing city', () => {
 })
 
 test('active, sold and View All searches stay inside the community, with no price floor', () => {
-  for (const g of LOCAL_GUIDES) {
+  for (const g of NAME_GUIDES) {
+    assert.ok(g.listings.scope && g.sold, `${g.slug} needs a scope and a sold config`)
     for (const scope of [g.listings.scope, g.sold]) {
       assert.ok(scope.locations.length > 0)
       for (const l of scope.locations) {
@@ -31,12 +41,12 @@ test('active, sold and View All searches stay inside the community, with no pric
 
 test('condo pages do not filter sold rows by sub-type', () => {
   for (const slug of ['sea-oats', 'bay-colony']) {
-    for (const s of soldSearches(getLocalGuide(slug)!.sold)) assert.equal('propertyTypes' in s, false)
+    for (const s of soldSearches(getLocalGuide(slug)!.sold!)) assert.equal('propertyTypes' in s, false)
   }
 })
 
 test('El Cid sold rows outside the district line are dropped', () => {
-  const cfg = getLocalGuide('el-cid')!.sold
+  const cfg = getLocalGuide('el-cid')!.sold!
   const row = (latitude: number, longitude: number) => ({
     soldDate: '2026-05-15', soldPrice: '1000000', address: { fullStreetAddress: '1 Test Road', city: 'West Palm Beach' }, addressStandard: { latitude, longitude },
   })
@@ -67,6 +77,36 @@ test('false claims are gone from the directory entries', () => {
   const src = readFileSync('src/lib/communities.ts', 'utf8')
   for (const bad of ['canal-front homes, private docks', 'canal-side neighborhood with boat access', 'Resort pool, clubhouse, fitness, walking paths']) {
     assert.equal(src.includes(bad), false, bad)
+  }
+})
+
+test('historic district guides use the City boundary feed and nothing name-based', () => {
+  const shapes = JSON.parse(readFileSync('src/lib/historicWpb/districtShapes.generated.json', 'utf8')) as { districts: { id: string; rings: [number, number][][] }[] }
+  for (const [slug, id] of Object.entries(DISTRICT_GUIDES)) {
+    const g = getLocalGuide(slug)!
+    assert.equal(g.historicDistrict, id, slug)
+    assert.equal(g.listings.scope, undefined, `${slug} must not fall back to an MLS name scope`)
+    assert.equal(g.sold, undefined, `${slug} must not fall back to a name-based sold search`)
+    assert.equal((g.searches ?? []).length, 0, `${slug} must not offer a citywide search link`)
+    assert.deepEqual(g.map?.boundary, shapes.districts.find((d) => d.id === id)!.rings, `${slug} map is the City line`)
+  }
+})
+
+test('historic district guides keep to the brief', () => {
+  const communities = readFileSync('src/lib/communities.ts', 'utf8')
+  for (const slug of Object.keys(DISTRICT_GUIDES)) {
+    const g = getLocalGuide(slug)!
+    const text = JSON.stringify(g)
+    assert.doesNotMatch(text, /Mizner-designed|designed by (Addison )?Mizner/, `${slug}: no Mizner attribution`)
+    assert.doesNotMatch(text, /(?<!No material from this era is )immune/i, `${slug}: no immunity claims`)
+    // Private historic houses are named by street, never by house number.
+    assert.doesNotMatch(text, /\b\d{3,4} (Claremore|Flamingo|Argyle|Vallette|Wildermere|Marlborough|Westminster|Monroe|Edgewood|New York|New Jersey|Park Place|Georgia|Florida|[23]\dth|3[0-5](st|nd|rd|th))\b/, `${slug}: no private house numbers`)
+    assert.match(g.hero.caption ?? '', new RegExp(`Not an? ${g.hero.caption?.includes('Prospect') ? 'Prospect Park or Southland Park' : g.name} home`), `${slug}: illustrative hero is labeled`)
+    assert.ok(g.sources.some((s) => /npgallery\.nps\.gov/.test(s.url)), `${slug}: cites its nomination`)
+    for (const l of [...g.related, ...g.reading, ...g.sections.flatMap((s) => s.links ?? [])]) {
+      if (l.href.startsWith('/communities/')) assert.ok(communities.includes(`slug: '${l.href.slice(13).split('#')[0]}'`), `${slug} links to ${l.href}`)
+    }
+    assert.ok(communities.includes(`slug: '${slug}'`), `${slug} is in the directory`)
   }
 })
 

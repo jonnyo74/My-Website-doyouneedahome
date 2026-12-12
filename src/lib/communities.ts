@@ -217,7 +217,7 @@ export const cities: CommunityItem[] = [
     subNeighborhoods: [
       { name: 'El Cid', description: 'Historic waterfront neighborhood with Spanish Mediterranean homes, Intracoastal proximity, and one of the most charming streetscapes in WPB.' },
       { name: 'SoSo (South of Southern)', description: 'A renovation-heavy area of WPB — modern updates on historic homes, close to downtown and walkable.' },
-      { name: 'Flamingo Park', description: 'Charming historic district with vintage Florida bungalows, tree-lined streets, and a tight-knit community feel.' },
+      { name: 'Flamingo Park', description: 'Historic district of 1920s Mission Revival houses on a ridge southwest of downtown.' },
       { name: 'Northwood Village', description: 'Artsy and revitalized district with galleries, independent cafés, piano bars, and a creative community identity.' },
       { name: 'Downtown / CityPlace', description: 'Urban condo living steps from Clematis Street, the Brightline, waterfront parks, and every convenience.' },
       { name: 'Palm Beach Lakes', description: 'Larger single-family homes west of downtown with easy airport and I-95 access at more accessible price points.' },
@@ -254,7 +254,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Boca Raton', time: '25 min' },
       { destination: 'Miami', time: '70–90 min' },
     ],
-    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes'],
+    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes'],
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'West Palm Beach Condos',
@@ -3954,6 +3954,81 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Districts', value: '19 City historic districts, 15 residential' },
       { label: 'Homes', value: 'Mediterranean and Mission Revival, Frame Vernacular, bungalows' },
+    ],
+  },
+  {
+    slug: 'flamingo-park',
+    name: 'Flamingo Park',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A 1920s West Palm Beach historic district of Mission Revival houses on a ridge between Parker Avenue and the FEC tracks.',
+    overview:
+      'Flamingo Park is a locally designated historic district southwest of downtown West Palm Beach, built mostly from 1924 to 1926. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission Revival, Mediterranean Revival and vernacular houses' },
+      { label: 'Built', value: 'Mostly 1924 to 1926' },
+    ],
+  },
+  {
+    slug: 'grandview-heights',
+    name: 'Grandview Heights',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A West Palm Beach historic district of 1914 to 1926 frame cottages, bungalows and Mission houses south of downtown.',
+    overview:
+      'Grandview Heights is a locally designated historic district between Howard Park and the FEC tracks, with many duplexes and garage apartments. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Frame vernacular, Craftsman bungalows and Mission houses' },
+      { label: 'Built', value: 'Mostly 1914 to 1926' },
+    ],
+  },
+  {
+    slug: 'old-northwood',
+    name: 'Old Northwood',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A 1920s West Palm Beach historic district of Mediterranean Revival houses, alleys and garage apartments north of downtown.',
+    overview:
+      'Old Northwood is a locally designated historic district from 26th to 35th Street between Broadway and North Dixie Highway. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mediterranean Revival, Mission and vernacular houses' },
+      { label: 'Built', value: 'Lots sold from 1921; most houses by 1926' },
+    ],
+  },
+  {
+    slug: 'prospect-park-southland-park',
+    name: 'Prospect Park / Southland Park',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A West Palm Beach historic district of 1920s to 1940s houses on curving streets between South Dixie Highway and the lagoon.',
+    overview:
+      'Prospect Park and Southland Park form one locally designated historic district south of El Cid. Flood zone varies by block, and exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission, Mediterranean Revival, Monterey and early modern houses' },
+      { label: 'Built', value: '1920 to the late 1940s' },
+    ],
+  },
+  {
+    slug: 'mango-promenade',
+    name: 'Mango Promenade',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A small West Palm Beach historic district of 1910s and 1920s houses facing pedestrian walkways, just north of El Cid.',
+    overview:
+      'Mango Promenade is a locally designated historic district of fewer than fifty single-family houses east of South Dixie Highway. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'American Foursquare, frame vernacular and bungalows' },
+      { label: 'Built', value: 'Plats from 1913 to 1936' },
     ],
   },
   {

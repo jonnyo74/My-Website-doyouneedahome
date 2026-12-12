@@ -11,11 +11,17 @@ import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
+import { HistoricListings, HistoricSold } from '@/components/historicWpb/HistoricListings'
 import { btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
 import { scopeFullSearchUrl, scopeSearch } from '@/lib/abacoaScopes'
 import type { LeadMagnetSelection } from '@/lib/leadMagnets'
 import type { GuidePhoto, GuideSection, LocalGuide } from '@/lib/localGuides/types'
 import { SITE_URL } from '@/lib/site'
+import { DISTRICTS } from '@/lib/historicWpb/content'
+
+/** Hub district names by City id, for the district-matched listing blocks. */
+const DISTRICT_NAMES = Object.fromEntries(DISTRICTS.map((d) => [d.id, d.name]))
+const HUB = '/communities/historic-west-palm-beach'
 
 const INQUIRY = 'club-inquiry'
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
@@ -47,7 +53,8 @@ export default function LocalGuideLanding({
   const { name, slug, listings } = guide
   const path = `/communities/${slug}`
   const page = `${SITE_URL}${path}`
-  const fullSearch = scopeFullSearchUrl(listings.scope)
+  const district = guide.historicDistrict
+  const fullSearch = listings.scope ? scopeFullSearchUrl(listings.scope) : null
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
   const jumpId = `${slug}-jump-links`
 
@@ -154,14 +161,33 @@ export default function LocalGuideLanding({
                 {listings.noun === 'condos' ? `${name} Condos for Sale` : `${name} Homes for Sale`}
               </h2>
             </div>
-            <a href={fullSearch} {...ext} className={`text-sm ${textLink}`}>View All Listings →</a>
+            {fullSearch ? (
+              <a href={fullSearch} {...ext} className={`text-sm ${textLink}`}>View All Listings →</a>
+            ) : (
+              <Link href={`${HUB}#listings`} className={`text-sm ${textLink}`}>All historic district listings →</Link>
+            )}
           </div>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{listings.intro}</p>
           <div className="mt-6">
-            <YlopoInit city={listings.scope.locations[0].city} />
-            <AbacoaListings slug={slug} scope={listings.scope} areaNote={listings.areaNote} noun={listings.noun}>
-              <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(listings.scope))} />
-            </AbacoaListings>
+            {district ? (
+              <HistoricListings
+                names={DISTRICT_NAMES}
+                only={district}
+                empty={
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <InquiryLink type="listing-alerts" className={btnPrimary}>Email me new {name} listings</InquiryLink>
+                    <Link href={`${HUB}#listings`} className={btnOutline}>See homes in the other historic districts</Link>
+                  </div>
+                }
+              />
+            ) : listings.scope && (
+              <>
+                <YlopoInit city={listings.scope.locations[0].city} />
+                <AbacoaListings slug={slug} scope={listings.scope} areaNote={listings.areaNote} noun={listings.noun}>
+                  <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(listings.scope))} />
+                </AbacoaListings>
+              </>
+            )}
           </div>
           {guide.searches && (
             <ul className="mt-6 flex flex-wrap gap-3">
@@ -178,7 +204,22 @@ export default function LocalGuideLanding({
 
       {guide.sections.map((s, i) => <Section key={s.id} s={s} guide={guide} shaded={i % 2 === 0} />)}
 
-      <CommunitySoldSection config={guide.sold} name={name} homeNoun={guide.soldNoun} sellHref="#sellers" scopeNote={guide.soldNote} />
+      {district ? (
+        <section id="sold" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="sold-heading">
+          <div className={wrap}>
+            <p className={eyebrow}>Live MLS feed · Closed sales</p>
+            <h2 id="sold-heading" className={h2}>Recently Sold Homes in {name}</h2>
+            {guide.soldNote && <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{guide.soldNote}</p>}
+            <div className="mt-8"><HistoricSold names={DISTRICT_NAMES} only={district} /></div>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <InquiryLink type="recent-sales" className={btnOutline}>Ask for the full {name} sales history</InquiryLink>
+              <a href="#sellers" className={`self-center text-sm ${textLink}`}>See what your {name} home is worth</a>
+            </div>
+          </div>
+        </section>
+      ) : guide.sold && (
+        <CommunitySoldSection config={guide.sold} name={name} homeNoun={guide.soldNoun} sellHref="#sellers" scopeNote={guide.soldNote} />
+      )}
 
       <section id="sellers" className={`scroll-mt-24 ${section}`} aria-labelledby="sellers-heading">
         <div className={wrap}>

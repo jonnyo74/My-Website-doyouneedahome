@@ -56,8 +56,8 @@ Feed queried 2026-12-12. Counts change daily.
 | Layout shift | | 0 measured | |
 | Contact forms | | not re-run: unchanged since this morning's local test with no CRM key | not submitted |
 
-- Build and type check pass. Lint on changed files is clean. Tests 634 of 636; the two failures existed before this work ("the extractor finds article bodies", Panther National inquiry topics).
-- `audit:listings` compliant (111 pages), `audit:links` clean, `audit:schools` 134 of 134.
+- Build and type check pass. Lint on changed files is clean. Tests 637 of 639; the two failures existed before this work ("the extractor finds article bodies", Panther National inquiry topics).
+- `audit:listings` compliant (116 pages), `audit:links` clean, `audit:schools` 134 of 134 (run before the district guides were merged in).
 - 78 external and internal links checked. Palm Beach Schools answers 403 to automated checks. The city-code link on El Cid (westpalmbeach.elaws.us) returned 503 "service unavailable"; it was left in place.
 - **Not verified:** Lighthouse or page speed scores, Ylopo registration, delivery of a lead into Follow Up Boss, listing alerts, analytics events, Search Console, backlinks, production rendering of this branch.
 
@@ -72,11 +72,11 @@ Shot lists updated in `docs/community-batch-1-photo-shot-list.md` and the DYNAH 
 ## Inventory
 
 - Original backlog: **22** remaining.
-- Original baseline after retirement: **110**. Live community pages: **111** (110 plus the Historic West Palm Beach hub).
-- Historic expansion, separate: hub live; district guides are on `feat/historic-batch-1`, not merged.
+- Original baseline after retirement: **110**. Community pages live: **116** (110, plus the Historic West Palm Beach hub and five district guides).
+- Historic expansion, separate: hub and five district guides (Flamingo Park, Grandview Heights, Old Northwood, Prospect Park / Southland Park, Mango Promenade) live, merged in PRs #252 and #253 during this closeout. They are merged into this branch and were not audited.
 
 ## Open items
 
 - Production check after merge (River Road 404, corrected copy, El Cid cards).
 - The Juno Beach city page links "Town of Juno Beach" to jupiter.fl.us. Outside Batch 1, not changed.
-- The historic hub session was asked not to reintroduce the pine wording; no reply yet.
+- The newly merged district guides contain no wrong pine description.
