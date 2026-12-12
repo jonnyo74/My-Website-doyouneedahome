@@ -1,0 +1,626 @@
+[
+  {
+    "name": "Akoya",
+    "type": "10-story condo building, 12 floor plans, 2-4 bedrooms",
+    "ownership": "Condominium",
+    "built": "2019",
+    "homes": 113,
+    "setting": "Golf and lake views",
+    "streets": [
+      "Boca West Dr"
+    ],
+    "platNames": [
+      "AKOYA AT BOCA WEST COUNTRY CLUB CONDO"
+    ],
+    "source": "https://bocawest.com/neighborhoods/akoya-boca-west/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Arbor Lake",
+    "type": "Townhome/villa style, 2 bed/2 bath",
+    "ownership": "Condominium",
+    "built": "1980",
+    "homes": 46,
+    "setting": "Lake and golf views",
+    "streets": [
+      "Boca West Dr"
+    ],
+    "platNames": [
+      "ARBOR LAKE AT BOCA WEST COND"
+    ],
+    "source": "https://bocawest.com/neighborhoods/arbor-lake-villas/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Baywood",
+    "type": "Attached 1-2 story villas, 3-4 bed, private pools",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1982-1989",
+    "homes": 71,
+    "setting": "Golf or water views; NW area by Dye IV",
+    "streets": [
+      "Bay Cove Dr",
+      "Bay View Rd"
+    ],
+    "platNames": [
+      "BAY WOOD AT BOCA WEST",
+      "BAY WOOD PL 2 AT BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/baywood/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Bridgewood",
+    "type": "Villas, townhomes and mid-rise condos",
+    "ownership": "Condominium",
+    "built": "1974-1979",
+    "homes": 368,
+    "setting": "Two private lakes, walking path; near Glades entrance side",
+    "streets": [
+      "Bridgewood Ct",
+      "Bridgewood Dr",
+      "Bridgewood Pl"
+    ],
+    "platNames": [
+      "BOCA WEST REPLAT OF HAMLET S AS IN PB 29",
+      "BRIDGEWOOD MID-RISE COND I & II",
+      "BRIDGEWOOD TOWNHOUSE COND I II & III AS",
+      "BRIDGEWOOD VILLA COND AS IN DECL IN"
+    ],
+    "source": "https://bocawest.com/neighborhoods/bridgewood/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Brookwood",
+    "type": "Two-story townhome-style, upper and lower residences, 2/2",
+    "ownership": "Condominium",
+    "built": "1980",
+    "homes": 44,
+    "setting": "Lake and golf views; community pool",
+    "streets": [
+      "Boca West Dr"
+    ],
+    "platNames": [
+      "BROOKWOOD OF BOCA WEST COND DECL DILED 3"
+    ],
+    "source": "https://bocawest.com/neighborhoods/brookwood/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Cedar Glen",
+    "type": "Single-family patio homes, 1-2 story, 3-4 bed",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1984-1987",
+    "homes": 50,
+    "setting": "Fairway views (NW, Dye IV area); private pools",
+    "streets": [
+      "Cedar Glen Dr"
+    ],
+    "platNames": [
+      "CEDAR GLEN IN BOCA WEST PAR H4"
+    ],
+    "source": "https://bocawest.com/neighborhoods/cedar-glen/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Cedarwood",
+    "type": "Single-family homes, 2-4 bed",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1977-1980 (one record 2019)",
+    "homes": 33,
+    "setting": "Many view Fazio II; private pools",
+    "streets": [
+      "Cedarwood Cir"
+    ],
+    "platNames": [
+      "CEDARWOOD OF BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/cedarwood/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Chapel Creek",
+    "type": "Patio homes, 3-4 bed, 2,900-4,000 sq ft",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1984-1985",
+    "homes": 37,
+    "setting": "Dye IV; golf or water views",
+    "streets": [
+      "Chapel Creek Dr"
+    ],
+    "platNames": [
+      "CHAPEL CREEK"
+    ],
+    "source": "https://bocawest.com/neighborhoods/chapel-creek/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Charter Cay",
+    "type": "Plantation-style 2-story residences, 2,500-3,000 sq ft",
+    "ownership": "Condominium",
+    "built": "1986-1987",
+    "homes": 52,
+    "setting": "Garden, lake or golf views; pool",
+    "streets": [
+      "Planters Blvd"
+    ],
+    "platNames": [
+      "CHARTER CAY COND DECL FILED 6-30-86 IN O"
+    ],
+    "source": "https://bocawest.com/neighborhoods/charter-cay/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Clubside Villas",
+    "type": "Plantation-style 2-story residences, 2,400-3,400 sq ft",
+    "ownership": "Condominium",
+    "built": "1987-1989",
+    "homes": 107,
+    "setting": "Palmer III or lake views; pools",
+    "streets": [
+      "Clubside Dr"
+    ],
+    "platNames": [
+      "CLUBSIDE AT BOCA WEST",
+      "CLUBSIDE COND DECL FILED 8-21- 87 IN OR5"
+    ],
+    "source": "https://bocawest.com/neighborhoods/clubside-villas/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Courtside",
+    "type": "Two-story condos (marketed as townhomes), 1-3 bed",
+    "ownership": "Condominium",
+    "built": "1977-1979",
+    "homes": 47,
+    "setting": "Garden, lake, golf; walk to main clubhouse; pool",
+    "streets": [
+      "Boca West Dr"
+    ],
+    "platNames": [
+      "HAMMOCKS I AT BOCA WEST COND AS IN DECL"
+    ],
+    "source": "https://bocawest.com/neighborhoods/courtside/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Cypress Point Villas",
+    "type": "Semi-detached and a few detached homes, 2-5 bed",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1983",
+    "homes": 51,
+    "setting": "Fazio II fairway/water views; pools",
+    "streets": [
+      "Linksview Dr",
+      "Linksview Way"
+    ],
+    "platNames": [
+      "CYPRESS POINT VILLAS OF BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/cypress-point-villas/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Cypress Walk",
+    "type": "Attached 1-2 story townhomes, 3-5 bed",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1984",
+    "homes": 43,
+    "setting": "Golf or water views; Fazio II area",
+    "streets": [
+      "Woodbridge Dr"
+    ],
+    "platNames": [
+      "CYPRESS WALK AT BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/cypress-walk/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Fairway Oaks",
+    "type": "Attached 1-2 story villas, 3-4 bed, private pools",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1981",
+    "homes": 34,
+    "setting": "Golf or water views",
+    "streets": [
+      "Fairfax Dr",
+      "Melbourne Ln",
+      "Northcote Dr"
+    ],
+    "platNames": [
+      "FAIRWAY OAKS AT BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/fairway-oaks/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Fairway Point",
+    "type": "Three 8-story condo buildings, 3 bed/3 bath",
+    "ownership": "Condominium",
+    "built": "1988-1995",
+    "homes": 89,
+    "setting": "Palmer III and water views",
+    "streets": [
+      "Fairway Oaks Dr"
+    ],
+    "platNames": [
+      "FAIRWAY POINT COND & COND II 8/13/88 IN"
+    ],
+    "source": "https://bocawest.com/neighborhoods/fairway-point/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Island Court",
+    "type": "Attached villas, 4 per building, 1-2 story",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1987-1988",
+    "homes": 40,
+    "setting": "Dye IV, water or tropical views; private pools",
+    "streets": [
+      "Island Court Dr"
+    ],
+    "platNames": [
+      "ISLAND COURT AT BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/island-court/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Lakewood Gardens",
+    "type": "Two-story garden condos, 2-3 bed",
+    "ownership": "Condominium",
+    "built": "1977-1979",
+    "homes": 94,
+    "setting": "Golf, water or garden views",
+    "streets": [
+      "Lakeside Blvd"
+    ],
+    "platNames": [
+      "GARDENS OF LAKEWOOD COND I,II  & III AS"
+    ],
+    "source": "https://bocawest.com/neighborhoods/lakewood-gardens/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Lakewood Midrise",
+    "type": "Mid-rise condos, 2-3 bed",
+    "ownership": "Condominium",
+    "built": "1976",
+    "homes": 350,
+    "setting": "Palmer I; golf and lake views; pool",
+    "streets": [
+      "Lakeside Blvd"
+    ],
+    "platNames": [
+      "LAKEWOOD MIDRISE COND I,II, III & IV AS"
+    ],
+    "source": "https://bocawest.com/neighborhoods/lakewood-midrise/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Laurel Oaks",
+    "type": "Mid-rise condos with elevators",
+    "ownership": "Condominium",
+    "built": "1980-1985",
+    "homes": 200,
+    "setting": "Garden, lake or golf views; pool",
+    "streets": [
+      "Boca West Dr"
+    ],
+    "platNames": [
+      "LAUREL OAKS & LAUREL OAKS 400  COND DECL"
+    ],
+    "source": "https://bocawest.com/neighborhoods/laurel-oaks/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Mahogany Bend",
+    "type": "Custom single-family homes",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1983-1987",
+    "homes": 39,
+    "setting": "Dye IV or water views; private pools",
+    "streets": [
+      "Mahogany Bend Ct",
+      "Mahogany Bend Pl"
+    ],
+    "platNames": [
+      "MAHOGANY BEND OF BOCA WEST PARCELS C-4 &"
+    ],
+    "source": "https://bocawest.com/neighborhoods/mahogany-bend-of-boca-west/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Oakbrook",
+    "type": "Custom single-family homes, 3,600-10,000 sq ft",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1978-2013 (custom lots, staggered)",
+    "homes": 42,
+    "setting": "Palmer III and private lake; own guard gate",
+    "streets": [
+      "Oakbrook Cir",
+      "Oakbrook Ct"
+    ],
+    "platNames": [
+      "OAKBROOK OF BOCA WEST",
+      "OAKBROOK OF BOCA WEST PUD REPL IN",
+      "OAKBROOK OF BOCA WEST REPL 1"
+    ],
+    "source": "https://bocawest.com/neighborhoods/oakbrook/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Peppertree",
+    "type": "Villa-style condos, 1,400-2,000 sq ft",
+    "ownership": "Condominium",
+    "built": "1979-1980",
+    "homes": 208,
+    "setting": "Golf course or lakes; pool",
+    "streets": [
+      "Sawgrass Cir",
+      "Sawgrass Ct",
+      "Sawgrass Dr",
+      "Sawgrass Ln"
+    ],
+    "platNames": [
+      "PEPPERTREE OF BOCA WEST",
+      "VILLAGE OF PEPPERTREE COND I,  II & III"
+    ],
+    "source": "https://bocawest.com/neighborhoods/peppertree/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Pinelake",
+    "type": "Townhome-style condos, 1-2 story, 2-3 bed",
+    "ownership": "Condominium",
+    "built": "1978",
+    "homes": 64,
+    "setting": "Garden, lake and golf views; pool",
+    "streets": [
+      "Bridgewood Dr"
+    ],
+    "platNames": [
+      "PINELAKE COND AS IN DECL IN"
+    ],
+    "source": "https://bocawest.com/neighborhoods/pinelake/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Plantation Colony",
+    "type": "Plantation-style residences with wrap porches",
+    "ownership": "Condominium",
+    "built": "1983-1985",
+    "homes": 119,
+    "setting": "Around Palmer III; pool",
+    "streets": [
+      "Rain Forest Dr",
+      "Trevi Way"
+    ],
+    "platNames": [
+      "PLANTATION COLONY",
+      "PLANTATION COLONY OF BOCA WEST COND DECL"
+    ],
+    "source": "https://bocawest.com/neighborhoods/plantation-colony/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Planters Point",
+    "type": "Attached townhomes, private pools",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1986-1987",
+    "homes": 48,
+    "setting": "Dye IV, water or tropical views",
+    "streets": [
+      "Planters Point Dr"
+    ],
+    "platNames": [
+      "BOCA WEST PAR I-4 REPL",
+      "BOCA WEST PAR I-4 REPL, REPL"
+    ],
+    "source": "https://bocawest.com/neighborhoods/planters-point/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Quail Hollow",
+    "type": "Two-story townhome-style, upper and lower, 2-5 bed",
+    "ownership": "Condominium",
+    "built": "1981",
+    "homes": 65,
+    "setting": "Lake views; pool",
+    "streets": [
+      "Boca West Dr"
+    ],
+    "platNames": [
+      "QUAIL HOLLOW COND DECL FILED 4-16-81"
+    ],
+    "source": "https://bocawest.com/neighborhoods/quail-hollow/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Sabal Lake",
+    "type": "1-2 story plantation-style condos and townhomes",
+    "ownership": "Condominium",
+    "built": "1984-1989",
+    "homes": 108,
+    "setting": "Dye IV, lakes and lagoons; pool",
+    "streets": [
+      "Sabal Lake Dr"
+    ],
+    "platNames": [
+      "SABAL LAKE OF BOCA WEST",
+      "SABAL LAKE OF BOCA WEST COND DECL FILED",
+      "SABAL LAKE PL 2 AT BOCA WEST PAR A-4 REP",
+      "SABAL LAKE WEST OF BOCA WEST COND DECL F"
+    ],
+    "source": "https://bocawest.com/neighborhoods/sabal-lake/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "The Cove",
+    "type": "Two floor plans, about 1,700 sq ft, 2 bed+den or 3 bed",
+    "ownership": "Condominium",
+    "built": "1987-1991",
+    "homes": 76,
+    "setting": "Mostly golf views, some lake; walk to clubhouse; pool",
+    "streets": [
+      "Boca West Dr"
+    ],
+    "platNames": [
+      "COVE AT BOCA WEST",
+      "COVE AT BOCA WEST COND DECL FILED 11-5-8"
+    ],
+    "source": "https://bocawest.com/neighborhoods/the-cove/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "The Island",
+    "type": "Custom single-family estates, gated enclave",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1985-2013 (custom lots, staggered)",
+    "homes": 12,
+    "setting": "Golf (Dye IV) and water",
+    "streets": [
+      "Wood Duck Dr"
+    ],
+    "platNames": [
+      "ISLAND AT BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/the-island/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "The Pointe",
+    "type": "Single-family homes, 1-2 story, private pools",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1983-1987",
+    "homes": 33,
+    "setting": "Many view Fazio II fairways",
+    "streets": [
+      "Links Cir",
+      "Linksview Cir",
+      "Woodbridge Dr"
+    ],
+    "platNames": [
+      "CYPRESS POINT PATIO HOMES BOCA WEST",
+      "CYPRESS POINT PATIO HOMES PH 11-A BOCA W",
+      "CYPRESS POINT PATIO HOMES PH II B BOCA W",
+      "CYPRESS POINT PATIO HOMES PH IIB BOCA WE"
+    ],
+    "source": "https://bocawest.com/neighborhoods/the-pointe/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Waters Bend",
+    "type": "Attached one-story villas, 2-3 bed",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1984-1986",
+    "homes": 54,
+    "setting": "Lake and fairway views; pool. Club page says Fazio II, but map position is among Dye IV holes",
+    "streets": [
+      "Waters Bay Ct",
+      "Waters End Dr",
+      "Waters Pond Ln"
+    ],
+    "platNames": [
+      "WATERS BEND AT BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/waters-bend/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Waters Edge",
+    "type": "Attached villas plus detached patio homes",
+    "ownership": "Fee-simple townhouse and single-family with HOA",
+    "built": "1986-1989",
+    "homes": 81,
+    "setting": "Fazio II; lake and fairway views; pool",
+    "streets": [
+      "Waters Edge Cir",
+      "Waters Edge Dr",
+      "Waters Edge Ln"
+    ],
+    "platNames": [
+      "WATERS EDGE AT BOCA WEST PL 1",
+      "WATERS EDGE AT BOCA WEST PL 2",
+      "WATERS EDGE AT BOCA WEST PL 3"
+    ],
+    "source": "https://bocawest.com/neighborhoods/waters-edge/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Waters Reach",
+    "type": "Attached 1-2 story villas, 2-3 bed",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1982-1984",
+    "homes": 54,
+    "setting": "Dye IV; lake and fairway views; pool",
+    "streets": [
+      "Waters Ct",
+      "Waters Curve Way",
+      "Waters Reach Ln",
+      "Waters Reach Trl"
+    ],
+    "platNames": [
+      "WATERS REACH AT BOCA WEST PH 1",
+      "WATERS REACH AT BOCA WEST PH 2 REPL 1",
+      "WATERS REACH AT BOCA WEST PH II",
+      "WATERS REACH AT BOCA WEST PH III"
+    ],
+    "source": "https://bocawest.com/neighborhoods/waters-reach/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Wedgewood",
+    "type": "Patio homes, 3,200 to 4,000+ sq ft, guard-gated",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1986-1988",
+    "homes": 43,
+    "setting": "Dye IV fairway and water",
+    "streets": [
+      "Rexford Rd"
+    ],
+    "platNames": [
+      "BOCA WEST PAR E-4"
+    ],
+    "source": "https://bocawest.com/neighborhoods/wedgewood/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Willow Wood",
+    "type": "Garden condos and three mid-rise buildings",
+    "ownership": "Condominium",
+    "built": "1979-1983",
+    "homes": 410,
+    "setting": "East side near East entrance; large village pool",
+    "streets": [
+      "Willow Wood Dr"
+    ],
+    "platNames": [
+      "BOCA WEST VILLAGE OF WILLOWWOOD",
+      "WILLOW WOOD MIDRISE COND I,II  & III DEC",
+      "WILLOWWOOD GARDENS COND DECL FILED 11-7-"
+    ],
+    "source": "https://bocawest.com/neighborhoods/willowwood/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Wind Key",
+    "type": "Attached townhomes, 4 per building, private pools",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1985-1990",
+    "homes": 31,
+    "setting": "Dye IV, water or tropical views",
+    "streets": [
+      "Wind Key Dr"
+    ],
+    "platNames": [
+      "WIND KEY AT BOCA WEST"
+    ],
+    "source": "https://bocawest.com/neighborhoods/wind-key/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Woodbridge",
+    "type": "Single-family homes",
+    "ownership": "Fee-simple single-family with HOA",
+    "built": "1980-1981 (single records 1970, 1996, 1997)",
+    "homes": 54,
+    "setting": "Fazio II fairway or lake views; community pool",
+    "streets": [
+      "Woodbridge Cir",
+      "Woodbridge Ct",
+      "Woodbridge Dr",
+      "Woodbridge Ln",
+      "Woodbridge Way"
+    ],
+    "platNames": [
+      "VILLAGE OF WOODBRIDGE COND DECL FILED 6-",
+      "WOODBRIDGE DRIVE EXTENSION PH II BOCA WE"
+    ],
+    "source": "https://bocawest.com/neighborhoods/woodbridge/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  },
+  {
+    "name": "Woodcrest",
+    "type": "Attached 1-2 story townhomes, 3 bed",
+    "ownership": "Fee-simple townhouse/villa with HOA",
+    "built": "1980",
+    "homes": 72,
+    "setting": "Palmer III and water views",
+    "streets": [
+      "Bondsberry Ct",
+      "Saywood Trl",
+      "Woodmont Ct"
+    ],
+    "platNames": [
+      "HAMLET C AT BOCA WEST PL 1",
+      "HAMLET C AT BOCA WEST PL 2",
+      "HAMLET C AT BOCA WEST PL 3"
+    ],
+    "source": "https://bocawest.com/neighborhoods/woodcrest/ ; https://bocawestmaster.com/your-management-company/ ; PBC Property Appraiser parcel layer (Parcels_and_Property_Details_WebMercator); accessed 2026-12-12"
+  }
+]

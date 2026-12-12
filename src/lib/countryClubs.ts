@@ -357,7 +357,7 @@ export const CLUBS: Club[] = [
     area: 'Boca Raton and Delray Beach',
     location: '2401 Willow Springs Drive, Boca Raton',
     group: 'required',
-    membership: 'A 2021 Florida appeals court opinion records that all property owners in the community must become club members.',
+    membership: 'The club’s General Rules require every purchaser of a residence to become a member and pay a capital contribution; a 2021 Florida appeals court opinion describes the same requirement.',
     golf: 'Two 18-hole courses: the Old Course and the Club Course',
     boating: NO_MARINA,
     homes: 'Condominiums, homes and estate homes; the club counts more than 1,600 in 28 villages',
@@ -365,6 +365,7 @@ export const CLUBS: Club[] = [
     ask: 'The membership level the address requires and what the master and village associations add to it.',
     sources: [
       { label: 'Fourth District Court of Appeal: Share v. Broken Sound Club (2021)', url: 'https://flcourts-media.flcourts.gov/content/download/724183/opinion/201244_DC05_03102021_100225_i.pdf' },
+      { label: 'Broken Sound Club General Rules and Regulations', url: 'https://www.brokensoundclub.org/files/01%2017%202024%20BSC%20Rules%20and%20Regs.pdf' },
       { label: 'Broken Sound Club: Golf', url: 'https://www.brokensoundclub.org/golf' },
       { label: 'Broken Sound Club: Real Estate', url: 'https://www.brokensoundclub.org/realestate' },
     ],
@@ -378,7 +379,7 @@ export const CLUBS: Club[] = [
     membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The club says membership requires owning a residence in Boca West, plus a sponsor and vetting.',
     golf: 'Four 18-hole courses by Arnold Palmer, Jim Fazio and Pete Dye',
     boating: NO_MARINA,
-    homes: 'Townhomes, patio homes, villas, garden apartments and single-family homes in 55 villages',
+    homes: 'Townhomes, patio homes, villas, garden apartments and single-family homes in 38 named villages (56 residential associations)',
     lifestyle: 'Tennis, pickleball, fitness, aquatics and dining.',
     ask: 'The minimum category, who may sponsor you, and what to expect if an application is declined.',
     sources: [
@@ -395,7 +396,7 @@ export const CLUBS: Club[] = [
     membership: 'The club says membership is by invitation, with no residency requirement. The residential improvement association is separate.',
     golf: 'One 18-hole course, originally by Robert Trent Jones, Sr., since redesigned',
     boating: 'Club marina with more than 60 slips, for yachts up to 130 feet. Slip eligibility is not stated',
-    homes: 'About 680 homes, about a third on the Intracoastal, per the improvement association',
+    homes: 'About 680 single-family homes on Intracoastal, canal, golf and interior lots',
     lifestyle: 'Tennis, pickleball, a wellness center, pool, spa and dining.',
     ask: 'What membership requires if you buy in the subdivision, and, for a boat, slip availability and the dock and bridge limits at the address.',
     sources: [
@@ -411,7 +412,7 @@ export const CLUBS: Club[] = [
     location: '3650 Club Place, Boca Raton',
     group: 'required',
     membership: 'The club says membership is mandatory at Woodfield Boca Raton. Its Hunt Club and Carriage Homes owners are offered a one-year trial instead.',
-    golf: '18 holes, designed by Kipp Schulties',
+    golf: '18 holes, originally by Joe Lee, redesigned by Kipp Schulties in 2020',
     boating: NO_MARINA,
     homes: '20 neighborhoods on 830 gated acres',
     lifestyle: 'Tennis, pickleball, a fitness and spa building, pools and dining.',

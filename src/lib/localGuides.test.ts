@@ -10,6 +10,7 @@ const CITY: Record<string, string> = {
   prado: 'Jupiter', 'sea-oats': 'Juno Beach', 'bay-colony': 'Juno Beach', 'el-cid': 'West Palm Beach',
   'flamingo-park': 'West Palm Beach', 'grandview-heights': 'West Palm Beach', 'old-northwood': 'West Palm Beach',
   'prospect-park-southland-park': 'West Palm Beach', 'mango-promenade': 'West Palm Beach',
+  lotus: 'Boca Raton', 'boca-west': 'Boca Raton', 'broken-sound': 'Boca Raton', 'royal-palm-yacht-cc': 'Boca Raton', 'woodfield-country-club': 'Boca Raton',
   'central-park-west-palm-beach': 'West Palm Beach', 'belair': 'West Palm Beach', 'sunshine-park': 'West Palm Beach',
   'northwood-hills': 'West Palm Beach', 'northboro-park': 'West Palm Beach',
 }
