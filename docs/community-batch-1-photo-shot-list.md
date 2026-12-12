@@ -20,3 +20,9 @@ The hero is one of John's West Palm Beach house photos, captioned at city level.
 - The Flagler Drive waterfront beside the district
 
 No house numbers, people or licence plates.
+
+## Closeout additions (2026-12-12)
+
+Sea Oats, in order: community pool and clubhouse (preferred hero), entrance, lake and landscaping, condominium exteriors, recreational amenities, streetscapes.
+
+Historic West Palm Beach (El Cid and the other districts): Mediterranean Revival homes; Spanish Mission architecture; historic streetscapes; original architectural details; decorative ironwork; historic windows; original tilework; courtyards and porches; Dade County pine interiors and pecky cypress ceilings (only with owner permission); publicly accessible landmarks; Ann Norton Sculpture Gardens (only if photography and publication are permitted).

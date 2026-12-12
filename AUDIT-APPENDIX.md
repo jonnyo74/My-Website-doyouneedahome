@@ -236,7 +236,7 @@
 | /communities/sonoma-isles | Minor Revisions | 1 |
 | /communities/jupiter-island | Pass | 0 |
 | /communities/sea-oats | Pass | 0 |
-| /communities/river-road | Minor Revisions | 1 |
+| /communities/river-road | Retired: invalid community (2026-12-12) | n/a |
 | /communities/pga-national | Moderate Revisions | 4 |
 | /communities/ballen-isles | Pass | 0 |
 | /communities/avenir | Moderate Revisions | 5 |

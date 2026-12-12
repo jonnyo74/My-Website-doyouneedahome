@@ -55,6 +55,11 @@ No celebrity rumors. Nothing about anyone's current private residence.
 
 ## Materials
 
+Dade County pine is South Florida slash pine (*Pinus elliottii* var. *densa*),
+never longleaf pine. "Heart pine" is a timber term for heartwood, not a species,
+and neither name is a synonym for the other or for Southern yellow pine generally
+(source: https://research.fs.usda.gov/feis/species-reviews/pinell).
+
 No historic material is described as immune to termites, moisture or decay. Say
 whether a feature is original, reclaimed or a reproduction, and only when known.
 

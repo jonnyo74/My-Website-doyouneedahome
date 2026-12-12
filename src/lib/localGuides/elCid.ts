@@ -23,6 +23,9 @@ export const EL_CID_LOCATIONS: ScopeLocation[] = [
   place('subdivision', 'Pershing Park Lake Add'),
   place('subdivision', 'Aravale'),
   place('subdivision', 'Almeria'),
+  place('subdivision', 'Sunshine Park'),
+  // The MLS files a few in-district homes under this census label.
+  place('subdivision', 'Census County Division'),
 ]
 
 export const EL_CID_SCOPE: AbacoaScope = {
@@ -37,7 +40,7 @@ export const EL_CID_SCOPE: AbacoaScope = {
   within: EL_CID_BOUNDARY,
   evidence: [
     '2026-12-12: compared with every single-family listing in ZIPs 33401 and 33405 falling inside the district line.',
-    'Not searchable by name: homes filed as "Census County Division" (one active that day, 230 Pershing Way) and Sunshine Park, most of which lies outside the district.',
+    'Sunshine Park and "Census County Division" rows are searched too; the district line removes the ones outside it. 230 Pershing Way is filed under the census label.',
   ],
 }
 
@@ -113,7 +116,7 @@ export const EL_CID: LocalGuide = {
       paragraphs: [
         'Mediterranean Revival leads: the 1995 National Register survey counted 113 of 281 contributing buildings in that style. The firm of Harvey and Clarke designed at least 15 houses here, and Maurice Fatio, Marion Sims Wyeth, Belford Shoumate and William Manly King also worked in the district. Builders Vincent S. Hall and E. B. Walton are each credited with 14 houses.',
         'Addison Mizner arrived in Palm Beach in 1918, and his work helped make the Mediterranean look fashionable across the county. His workshops, Mizner Industries, founded in 1919, turned out roof and floor tile, furniture, wrought iron and cast stone, some of it made in West Palm Beach. That influence is not the same as authorship: ask for documentation before relying on any listing that calls an El Cid house a Mizner design.',
-        'Florida houses of this era often used Dade County pine, a dense old-growth longleaf pine, for floors and framing, and pecky cypress for ceilings and doors. Ask what survives in the specific house.',
+        'South Florida builders of the period framed and floored houses with Dade County pine, the local name for South Florida slash pine (Pinus elliottii var. densa), a dense, resin-rich wood. Pecky cypress turns up in ceilings and doors. Old pine can still rot when wet and termites can still eat it, so ask what survives in the specific house and have it inspected.',
       ],
       table: {
         label: 'Documented architecture in the El Cid district',
@@ -281,6 +284,7 @@ export const EL_CID: LocalGuide = {
     { label: 'City code, historic preservation', url: 'http://westpalmbeach.elaws.us/code/coor_ch94_artiii_sec94-49' },
     { label: 'FEMA National Flood Hazard Layer', url: 'https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28' },
     { label: 'Ann Norton Sculpture Gardens', url: 'https://ansg.org/visit/' },
+    { label: 'USDA Forest Service: slash pine, including Dade County pine', url: 'https://research.fs.usda.gov/feis/species-reviews/pinell' },
   ],
   disclaimer:
     'Parcel counts, ages and flood mapping come from public records retrieved December 2026 and describe the district, not any one property. Verify designation, permitted work, flood zone, insurance and school assignment for the address you are considering.',

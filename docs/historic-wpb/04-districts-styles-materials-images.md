@@ -213,16 +213,18 @@ International (Central Park, 2; El Cid) [S10][S12]; Contemporary and Split Level
 Rule for this section: nothing is described as immune to termites, moisture or decay. Where a source says a wood "resists" damage, that is the source's claim, labelled as such.
 
 ### Dade County pine
-- Why used: dense old-growth longleaf pine, widely used for floors, framing, trim, doors and stairs in early Florida buildings. [S40]
-- How to identify: tight growth rings, little sapwood, dense and heavy; confirmation usually needs a woodworker or lumber specialist.
-- Naming: the Key West marker says "Dade County" is a misleading name because much was cut elsewhere, and it came to mean any longleaf pine of this kind. [S40]
-- Durability: the marker says it resists rot and termites because of slow growth. That is a claim by a single local marker page, not a guarantee; old pine still decays when wet and can be eaten by termites. SINGLE-SOURCE. [S40]
-- Original vs reclaimed vs reproduction: the marker says old-growth stock is available now mainly from salvage; modern farmed pine is a different grade. [S40] I found no West Palm Beach document naming Dade County pine in a specific local house.
+- Species: South Florida slash pine, *Pinus elliottii* var. *densa*. The USDA Forest Service lists "Dade County pine" among its common names. NOT longleaf pine (*Pinus palustris*). [S45]
+- Properties: denser wood than typical slash pine; slash pine is high in resin and its strong, heavy wood is used in construction. [S45]
+- Building use: framing and floors in early South Florida houses. [S40]
+- Correction 2026-12-12: an earlier version followed S40 in calling it longleaf pine. Do not use S40 for the species.
+- Durability: never describe it as termite-proof, rot-proof or indestructible. Old pine decays when wet and can be eaten by termites.
+- Original vs reclaimed: old-growth stock is now mainly salvage. I found no West Palm Beach document naming it in a specific local house.
+- S45: https://research.fs.usda.gov/feis/species-reviews/pinell
 
 ### Heart pine
-No source I opened treats heart pine separately from the longleaf pine description above. Do not publish a separate heart pine entry.
+A timber term for resinous heartwood, not a species, and not a synonym for Dade County pine. Do not publish a separate heart pine entry.
 
-### Pecky cypress
+## Pecky cypress
 - Why used: a decorative cypress with pockets, used on ceilings, doors, window surrounds and balustrades. The Rice House form lists a pecky cypress door, cathedral ceiling with four beams, dining room and family room ceilings, window surrounds and a balcony balustrade. [S14] Central Park's 241 Walton Blvd also has a pecky cypress entry door. [S10]
 - How it forms: a fungus (Stereum taxodi) attacks the heart of the tree and leaves vertical pockets; the pockets are seen only after sawing. Much of it comes from old "sinker" cypress from logging c.1880-1930. SINGLE-SOURCE (Florida Historical Society blog). [S41]
 - Restoration: reclaimed pecky cypress is usually the only way to match old stock; I have no source on treatment.
