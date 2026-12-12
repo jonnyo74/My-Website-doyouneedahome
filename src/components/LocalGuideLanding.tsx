@@ -17,6 +17,7 @@ import { HistoricListings, HistoricSold } from '@/components/historicWpb/Histori
 import { btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
 import { scopeFullSearchUrl, scopeSearch } from '@/lib/abacoaScopes'
 import type { LeadMagnetSelection } from '@/lib/leadMagnets'
+import { isNoLinkUrl } from '@/lib/localGuides/outbound'
 import type { GuidePhoto, GuideSection, LocalGuide } from '@/lib/localGuides/types'
 import { SITE_URL } from '@/lib/site'
 import { DISTRICTS } from '@/lib/historicWpb/content'
@@ -315,7 +316,11 @@ export default function LocalGuideLanding({
             <summary className={summaryCls}>Public records and community sources</summary>
             <ul className="mt-5 space-y-2.5 text-sm leading-6">
               {guide.sources.map((s) => (
-                <li key={s.url}><a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a></li>
+                <li key={s.url}>
+                  {isNoLinkUrl(s.url)
+                    ? <span className="text-slate-700">{s.label}</span>
+                    : <a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a>}
+                </li>
               ))}
             </ul>
           </details>
@@ -329,6 +334,7 @@ export default function LocalGuideLanding({
 // Below the page on purpose: scripts/listing-placement.test.mjs counts <section tags in source order.
 function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; shaded: boolean }) {
   const hid = `${s.id}-heading`
+  const links = (s.links ?? []).filter((l) => !isNoLinkUrl(l.href))
   return (
     <section id={s.id} className={`scroll-mt-24 ${shaded ? 'bg-slate-50' : ''} ${section}`} aria-labelledby={hid}>
       <div className={wrap}>
@@ -373,9 +379,9 @@ function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; sha
         )}
         {s.directory && <div className="mt-8"><GuideDirectory directory={s.directory} /></div>}
         {s.membershipCta && <div className="mt-8"><ClubMembershipCta community={guide.name} slug={guide.slug} secondary="membership-check" /></div>}
-        {s.links && (
+        {links.length > 0 && (
           <ul className="mt-6 flex flex-col gap-2 text-sm">
-            {s.links.map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <A href={l.href} className={textLink}>{l.label} →</A>
                 {l.note && <span className="text-slate-600"> {l.note}</span>}
