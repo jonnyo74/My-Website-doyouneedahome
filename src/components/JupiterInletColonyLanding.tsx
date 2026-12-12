@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import ContactForm from '@/components/ContactForm'
 import YlopoInit from '@/components/YlopoInit'
@@ -92,7 +93,7 @@ export default function JupiterInletColonyLanding() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#listings" className={btnPrimary}>See Colony homes for sale</a>
-            <a href={INQUIRY} className={btnGhostDark}>{COLONY_LEAD_CTA}</a>
+            <ExtLink href={INQUIRY} className={btnGhostDark}>{COLONY_LEAD_CTA}</ExtLink>
           </div>
         </div>
       </section>
@@ -109,9 +110,9 @@ export default function JupiterInletColonyLanding() {
               Only homes inside the town limits, at any price. The MLS files some Colony homes with a
               Jupiter mailing city; they are included. Nearby Jupiter and Tequesta homes are not.
             </p>
-            <a href={searchUrl} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${textLink}`}>
+            <ExtLink href={searchUrl} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${textLink}`}>
               Open all Colony homes in the full search →
-            </a>
+            </ExtLink>
           </div>
           <YlopoInit city="Jupiter Inlet Colony" />
           <ColonyListings>
@@ -129,9 +130,9 @@ export default function JupiterInletColonyLanding() {
                 Every active listing inside the town, newest first, on the full search site. Below them the
                 search site adds its own “similar listings nearby”. Those are outside the Colony.
               </p>
-              <a href={searchUrl} target="_blank" rel="noopener noreferrer" className={`mt-3 text-sm ${textLink}`}>
+              <ExtLink href={searchUrl} target="_blank" rel="noopener noreferrer" className={`mt-3 text-sm ${textLink}`}>
                 Search all Colony homes →
-              </a>
+              </ExtLink>
             </li>
             <li className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
               <p className="font-semibold text-slate-900">Oceanfront homes</p>
@@ -139,7 +140,7 @@ export default function JupiterInletColonyLanding() {
                 The search site’s oceanfront filter mislabels homes here, so we do not link to it. We check
                 each listing against the lot and send you the ones on the Atlantic.
               </p>
-              <a href={INQUIRY} className={`mt-3 text-sm ${textLink}`}>Ask for oceanfront homes →</a>
+              <ExtLink href={INQUIRY} className={`mt-3 text-sm ${textLink}`}>Ask for oceanfront homes →</ExtLink>
             </li>
             <li className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
               <p className="font-semibold text-slate-900">Inlet &amp; Intracoastal homes</p>
@@ -147,7 +148,7 @@ export default function JupiterInletColonyLanding() {
                 No search filter picks these out reliably either. Tell us you want the waterway side and we
                 will send matching homes, with what we know about each dock and seawall.
               </p>
-              <a href={INQUIRY} className={`mt-3 text-sm ${textLink}`}>Ask for inlet &amp; Intracoastal homes →</a>
+              <ExtLink href={INQUIRY} className={`mt-3 text-sm ${textLink}`}>Ask for inlet &amp; Intracoastal homes →</ExtLink>
             </li>
           </ul>
           <p className="mt-6 text-xs leading-6 text-slate-500">
@@ -233,9 +234,9 @@ export default function JupiterInletColonyLanding() {
                 <h4 className="font-semibold text-slate-900">{d.title}</h4>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{d.body}</p>
                 {d.link && (
-                  <a href={d.link.url} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${textLink}`}>
+                  <ExtLink href={d.link.url} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${textLink}`}>
                     {d.link.label} ↗
-                  </a>
+                  </ExtLink>
                 )}
               </div>
             ))}
@@ -243,9 +244,9 @@ export default function JupiterInletColonyLanding() {
           <p className="mt-6 text-sm leading-7 text-slate-600">
             Schools follow the address and can change. Look up any address with the School District of Palm
             Beach County’s{' '}
-            <a href={SCHOOL_FINDER_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
+            <ExtLink href={SCHOOL_FINDER_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
               Find My School tool ↗
-            </a>
+            </ExtLink>
             .
           </p>
 
@@ -292,7 +293,7 @@ export default function JupiterInletColonyLanding() {
                     ` Left out: ${SALES_PERIOD.excludedOtherUse} qualified sale${SALES_PERIOD.excludedOtherUse === 1 ? '' : 's'} of a parcel the county now classes as vacant land.`}{' '}
                   These are public records, not MLS data, and recording can lag a closing by weeks.
                 </p>
-                <a href={INQUIRY} className={`mt-6 ${btnPrimary}`}>Ask for a Colony comp review</a>
+                <ExtLink href={INQUIRY} className={`mt-6 ${btnPrimary}`}>Ask for a Colony comp review</ExtLink>
               </div>
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
                 <table className="w-full text-left text-sm">
@@ -325,7 +326,7 @@ export default function JupiterInletColonyLanding() {
                 honestly. We will pull the closed sales for the streets you care about and walk you through
                 them.
               </p>
-              <a href={INQUIRY} className={`mt-6 ${btnPrimary}`}>Ask for a Colony comp review</a>
+              <ExtLink href={INQUIRY} className={`mt-6 ${btnPrimary}`}>Ask for a Colony comp review</ExtLink>
             </div>
           )}
 
@@ -349,9 +350,9 @@ export default function JupiterInletColonyLanding() {
               </div>
               <p className="mt-4 text-sm text-slate-600">
                 Nearby, outside the Colony:{' '}
-                <a href={GREATER_JUPITER_SEARCH_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
+                <ExtLink href={GREATER_JUPITER_SEARCH_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
                   browse Jupiter-area listings →
-                </a>
+                </ExtLink>
               </p>
             </div>
           )}
@@ -416,9 +417,9 @@ export default function JupiterInletColonyLanding() {
           <ul className="mt-2 space-y-1 text-sm">
             {SOURCES.map((s) => (
               <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-gold-600 underline underline-offset-2 hover:text-gold-700">
+                <ExtLink href={s.url} target="_blank" rel="noopener noreferrer" className="text-gold-600 underline underline-offset-2 hover:text-gold-700">
                   {s.label}
-                </a>
+                </ExtLink>
               </li>
             ))}
           </ul>

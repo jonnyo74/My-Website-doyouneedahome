@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import AvenirMapLazy from './AvenirMapLazy'
 import { MAP_HEADING, MAP_HOODS, SOURCE_LINKS, UNPLATTED, mapDescription } from '@/lib/avenirMap'
@@ -82,11 +83,11 @@ export default function AvenirMapSection({ id = 'avenir-map', focus, headingLeve
             development are not drawn: only parcels and roads that exist in county records on the date above.
           </p>
           <ul className="list-disc space-y-1 pl-5">
-            <li><a className={link} href={SOURCE_LINKS.parcels} target="_blank" rel="noopener noreferrer">Palm Beach County parcel layer (PARCEL_INFO)</a></li>
-            <li><a className={link} href={SOURCE_LINKS.centerline} target="_blank" rel="noopener noreferrer">Palm Beach County road centerlines</a></li>
-            <li><a className={link} href={SOURCE_LINKS.water} target="_blank" rel="noopener noreferrer">Palm Beach County waterbodies</a></li>
-            <li><a className={link} href="https://www.pbgfl.gov/650/Projects-Under-Construction" target="_blank" rel="noopener noreferrer">City of Palm Beach Gardens: Projects Under Construction</a></li>
-            <li><a className={link} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Basemap: OpenStreetMap contributors</a></li>
+            <li><ExtLink className={link} href={SOURCE_LINKS.parcels} target="_blank" rel="noopener noreferrer">Palm Beach County parcel layer (PARCEL_INFO)</ExtLink></li>
+            <li><ExtLink className={link} href={SOURCE_LINKS.centerline} target="_blank" rel="noopener noreferrer">Palm Beach County road centerlines</ExtLink></li>
+            <li><ExtLink className={link} href={SOURCE_LINKS.water} target="_blank" rel="noopener noreferrer">Palm Beach County waterbodies</ExtLink></li>
+            <li><ExtLink className={link} href="https://www.pbgfl.gov/650/Projects-Under-Construction" target="_blank" rel="noopener noreferrer">City of Palm Beach Gardens: Projects Under Construction</ExtLink></li>
+            <li><ExtLink className={link} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Basemap: OpenStreetMap contributors</ExtLink></li>
           </ul>
         </div>
       </details>

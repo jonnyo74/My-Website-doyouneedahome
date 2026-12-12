@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -60,7 +61,7 @@ function Cite({ keys, className = '' }: { keys: SourceKey[]; className?: string 
       Sources:{' '}
       {list.map((s, i) => (
         <span key={s.url + s.short}>
-          <a href={s.url} {...ext} className="underline underline-offset-2 hover:text-slate-800">{s.short}</a>
+          <ExtLink href={s.url} {...ext} className="underline underline-offset-2 hover:text-slate-800">{s.short}</ExtLink>
           {i < list.length - 1 ? ', ' : ''}
         </span>
       ))}
@@ -193,7 +194,7 @@ export default function HistoricWpbLanding() {
           <nav id="hwpb-jump-links" aria-label="On this page" className="mt-8 border-t border-slate-300/70 pt-5">
             <ul className="-mx-6 flex gap-x-5 overflow-x-auto whitespace-nowrap px-6 pb-2 text-sm text-slate-700 sm:mx-0 sm:flex-wrap sm:gap-y-2 sm:overflow-visible sm:whitespace-normal sm:px-0 sm:pb-0">
               {JUMP.map(([href, label]) => (
-                <li key={href}><a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a></li>
+                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
               ))}
             </ul>
           </nav>
@@ -241,7 +242,7 @@ export default function HistoricWpbLanding() {
           </div>
           <p className="mt-5 text-sm leading-7 text-slate-600">
             To check one address, use the City’s{' '}
-            <a href="https://www.wpb.org/Departments/Development-Services/Planning-Division/Historic-Preservation" {...ext} className={textLink}>historic preservation page and district map</a>{' '}
+            <ExtLink href="https://www.wpb.org/Departments/Development-Services/Planning-Division/Historic-Preservation" {...ext} className={textLink}>historic preservation page and district map</ExtLink>{' '}
             or call its preservation staff. Boundaries read from the City GIS on December 12, 2026.
           </p>
         </div>
@@ -643,7 +644,7 @@ export default function HistoricWpbLanding() {
               </li>
             ))}
             <li className={card}>
-              <a href="https://www.condowpb.com" {...ext} className={textLink}>Condos near the historic districts</a>
+              <ExtLink href="https://www.condowpb.com" {...ext} className={textLink}>Condos near the historic districts</ExtLink>
               <p className="mt-1 text-sm leading-6 text-slate-600">Prefer a condo or townhome? Our sister site CondoWPB.com covers West Palm Beach buildings one by one.</p>
             </li>
           </ul>
@@ -699,7 +700,7 @@ export default function HistoricWpbLanding() {
                 <div key={group}>
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-600">{group}</h3>
                   <ul className="mt-3 space-y-2 text-sm leading-6">
-                    {list.map((s) => <li key={s.url + s.short}><a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.title}</a></li>)}
+                    {list.map((s) => <li key={s.url + s.short}><ExtLink href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.title}</ExtLink></li>)}
                   </ul>
                 </div>
               ))}

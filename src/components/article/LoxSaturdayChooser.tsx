@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useState } from 'react'
 import { headingId } from '@/lib/headingId'
 import { SATURDAY_ROUTES, type SaturdayRoute } from '@/lib/loxSaturday'
@@ -54,18 +55,18 @@ export default function LoxSaturdayChooser() {
             <p className="mt-2 leading-7 text-slate-700">{route.vibe}</p>
             <p className="mt-2 text-sm leading-6 text-slate-600">{route.good}</p>
             <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-              <a href={routeAnchor(route)} className="font-semibold text-gold-700 underline decoration-gold-300 underline-offset-4 hover:text-gold-800">
+              <ExtLink href={routeAnchor(route)} className="font-semibold text-gold-700 underline decoration-gold-300 underline-offset-4 hover:text-gold-800">
                 Read the section →
-              </a>
+              </ExtLink>
               {route.official && (
-                <a
+                <ExtLink
                   href={route.official.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
                 >
                   {route.official.label} ↗
-                </a>
+                </ExtLink>
               )}
             </p>
           </div>

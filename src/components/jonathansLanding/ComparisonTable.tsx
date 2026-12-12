@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useMemo, useState } from 'react'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import { asPrice, useActiveListings, villageRows } from './activeListings'
@@ -120,7 +121,7 @@ export default function ComparisonTable({ rows, minSample }: { rows: CompareRow[
             {shown.map((r) => (
               <tr key={r.slug}>
                 <th scope="row" className={`${td} text-left`}>
-                  <a href={`#village-${r.slug}`} className="font-semibold text-gold-600 underline-offset-4 hover:underline">{r.name}</a>
+                  <ExtLink href={`#village-${r.slug}`} className="font-semibold text-gold-600 underline-offset-4 hover:underline">{r.name}</ExtLink>
                 </th>
                 <td className={td}>{r.type}</td>
                 <td className={td}>{r.residences}</td>
@@ -140,11 +141,11 @@ export default function ComparisonTable({ rows, minSample }: { rows: CompareRow[
                 </td>
                 <td className={td}>
                   {r.searchUrl ? (
-                    <a href={r.searchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 hover:underline" aria-label={`View homes in ${r.name}`}>
+                    <ExtLink href={r.searchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 hover:underline" aria-label={`View homes in ${r.name}`}>
                       View
-                    </a>
+                    </ExtLink>
                   ) : (
-                    <a href={`#village-${r.slug}`} className="font-semibold text-gold-600 hover:underline">Details</a>
+                    <ExtLink href={`#village-${r.slug}`} className="font-semibold text-gold-600 hover:underline">Details</ExtLink>
                   )}
                 </td>
               </tr>

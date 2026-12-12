@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Metadata } from 'next'
@@ -290,12 +291,12 @@ export default function Home() {
           <p className="text-sm leading-7 text-slate-600">
             Looking at condos in West Palm Beach or on Singer Island? We cover those building by
             building on our sister site,{' '}
-            <a
+            <ExtLink
               href={SISTER_SITE_URL}
               className="font-semibold text-gold-600 underline underline-offset-4 transition hover:text-gold-700"
             >
               CondoWPB.com
-            </a>
+            </ExtLink>
             .
           </p>
         </div>
@@ -435,13 +436,13 @@ function CtaCard({
           "Learn More" tells a screen-reader user nothing about where it goes.
           The hidden suffix carries the card title into the link's name. */}
       {external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex text-sm font-semibold transition ${ctaColor}`}>
+        <ExtLink href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex text-sm font-semibold transition ${ctaColor}`}>
           {cta}<span className="sr-only"> — {title}</span> →
-        </a>
+        </ExtLink>
       ) : (
-        <a href={href} className={`inline-flex text-sm font-semibold transition ${ctaColor}`}>
+        <ExtLink href={href} className={`inline-flex text-sm font-semibold transition ${ctaColor}`}>
           {cta}<span className="sr-only"> — {title}</span> →
-        </a>
+        </ExtLink>
       )}
     </div>
   )
@@ -463,12 +464,12 @@ function AgentCard({
           misses both the 24px target size and the 24px spacing exception
           (WCAG 2.2 — 2.5.8). Padding absorbs it without moving anything. */}
       <div className="border-t border-slate-200 pt-2">
-        <a href={phoneHref} className="block py-1 text-sm text-slate-700 transition hover:text-gold-600">
+        <ExtLink href={phoneHref} className="block py-1 text-sm text-slate-700 transition hover:text-gold-600">
           {phone}
-        </a>
-        <a href={`mailto:${email}`} className="block truncate py-1 text-xs text-slate-500 transition hover:text-gold-600">
+        </ExtLink>
+        <ExtLink href={`mailto:${email}`} className="block truncate py-1 text-xs text-slate-500 transition hover:text-gold-600">
           {email}
-        </a>
+        </ExtLink>
       </div>
     </div>
   )

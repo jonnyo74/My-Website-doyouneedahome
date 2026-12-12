@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -194,14 +195,14 @@ export default function LoxahatcheeClubLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
           </nav>
           <p className="mt-6 text-xs leading-5 text-white/85">
             {PHOTOS.hero.caption}{' '}
-            <a href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
+            <ExtLink href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</ExtLink>
           </p>
         </div>
       </section>
@@ -216,9 +217,9 @@ export default function LoxahatcheeClubLanding() {
             has all of them. Stonebriar, Egret Cove, the other Maplewood neighborhoods and the town of
             Loxahatchee are left out.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all club listings in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <YlopoInit city={NAME} />
             <LoxahatcheeClubListings>
@@ -233,14 +234,14 @@ export default function LoxahatcheeClubLanding() {
           <ul className="mt-5 grid gap-4 sm:grid-cols-3">
             {PRICE_BANDS.map((b) => (
               <li key={b.label}>
-                <a
+                <ExtLink
                   href={loxClubSearchUrl(b.filter)}
                   {...ext}
                   className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark"
                 >
                   <span className="font-serif text-lg font-semibold text-slate-900">{b.label}</span>
                   <span className="mt-3 text-sm font-semibold text-gold-600">Search club homes →</span>
-                </a>
+                </ExtLink>
               </li>
             ))}
           </ul>
@@ -489,9 +490,9 @@ export default function LoxahatcheeClubLanding() {
               </ol>
               <p className="mt-6 text-sm leading-7 text-slate-600">
                 Look up any address on{' '}
-                <a href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</a>, its taxes on the{' '}
-                <a href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</a>, and its schools with
-                the district’s <a href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</a>.
+                <ExtLink href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</ExtLink>, its taxes on the{' '}
+                <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>, and its schools with
+                the district’s <ExtLink href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</ExtLink>.
               </p>
             </div>
             <aside className="rounded-3xl bg-navy-950 p-7 text-white">
@@ -519,9 +520,9 @@ export default function LoxahatcheeClubLanding() {
             The most recent closed sales on the club’s plats, newest first, with the sold price and date. These
             are what homes have sold for, not what membership cost the buyer.
           </p>
-          <a href={loxClubSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={loxClubSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             See every club sale in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <SoldListings
               search={loxClubSoldSearch(12)}

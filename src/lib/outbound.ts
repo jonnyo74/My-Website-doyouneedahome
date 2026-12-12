@@ -1,0 +1,31 @@
+/**
+ * Sites we never send visitors to (John, 2026-12-12: "do not want to send folks to my
+ * competition"). Data files keep the URLs as research records; `ExtLink` shows the name
+ * without a link. Restaurants, parks, government, news and owners' associations stay linked.
+ */
+export const NO_LINK_HOSTS = [
+  // Private clubs and their operators
+  'woodfield.org', 'brokensoundclub.org', 'bocawestcc.org', 'rpycc.org', 'ballenisles.org',
+  'frenchmanscreek.com', 'mirasolcc.com', 'mirasolmembers.com', 'thebearsclub.com', 'admiralscove.net',
+  'admiralscove.com', 'northpalmbeachcc.com', 'pgaresort.com', 'pgamembersclub.com', 'frenchmansreservecc.com',
+  'eastpointe-cc.com', 'theloxahatcheeclub.org', 'oldpalmgc.com', 'panthernational.com', 'clubatibis.com',
+  'experienceibis.com', 'welcometoibis.com', 'ibisplatinum.com', 'jonathanslanding.com', 'trumpnationaljupiter.com',
+  'delaire.org', 'thesanctuaryofbocaraton.com', 'standrewscc.com', 'losttreeclub.com', 'oldmarshgolf.com',
+  'harbourridge.com', 'tequestacountryclub.com', 'invitedclubs.com',
+  // Builders and developers selling homes
+  'glhomes.com', 'kolterhomes.com', 'divosta.com', 'minto.com', 'tollbrothers.com', 'akelhomes.com',
+  'pultegroupseflorida.com', 's204.q4cdn.com', 'avenirpbg.com', 'touravenir.com', 'relatedross.com',
+  'kitsonpartners.com', 'timbersresorts.com', 'ohanare.com', 'whitefencesflorida.com',
+  // Brokerages, listing portals and title companies
+  'bocawest.com', 'premierlivingfl.com', 'bayittitle.com', 'redfin.com', '55places.com', 'newhomesource.com',
+  'jome.com', 'homes.com', 'echofineproperties.com', 'waterfront-properties.com', 'mirasolrealty.com',
+  'u.realgeeks.media', 'meyerlucas.com', 'randrflorida.com', 'nvrealtygroup.com', 'luxuryfloridaproperties.com',
+  'jupiteroceancondos.com', 'kristinwallacerealestate.com', 'frankel-realty.com', 'losttreerealty.com',
+  'amprorealty.com', 'optimaproperties.com',
+]
+
+export function isNoLinkUrl(url: string): boolean {
+  if (!/^https?:\/\//i.test(url)) return false
+  const host = url.slice(url.indexOf('//') + 2).split(/[/?#]/)[0].toLowerCase()
+  return NO_LINK_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))
+}

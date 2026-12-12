@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import { DISTRICTS, greatSchoolsUrl, schoolsPlace, type SchoolsPlace } from '@/lib/schools'
 
 /**
@@ -66,11 +67,11 @@ function Body({ place }: { place: SchoolsPlace }) {
               </p>
             </div>
           </div>
-          <a href={greatSchoolsUrl(place)} {...ext} className={linkCls}>
+          <ExtLink href={greatSchoolsUrl(place)} {...ext} className={linkCls}>
             {gsLabel}
             <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          </ExtLink>
         </div>
 
         <div className={cardCls}>
@@ -83,17 +84,17 @@ function Body({ place }: { place: SchoolsPlace }) {
               </p>
             </div>
           </div>
-          <a href={district.locatorUrl} {...ext} className={linkCls}>
+          <ExtLink href={district.locatorUrl} {...ext} className={linkCls}>
             Check an address with the {district.name}
             <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          </ExtLink>
           {also && (
             <p className="mt-3 text-sm leading-6 text-slate-600">
               Near the county line? The district follows where the property sits, not its mailing address.{' '}
-              <a href={also.locatorUrl} {...ext} className="font-semibold text-gold-600 underline underline-offset-4 hover:text-gold-700">
+              <ExtLink href={also.locatorUrl} {...ext} className="font-semibold text-gold-600 underline underline-offset-4 hover:text-gold-700">
                 {also.name} locator<span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              </ExtLink>
             </p>
           )}
         </div>

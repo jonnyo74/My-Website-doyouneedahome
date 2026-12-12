@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useMemo, useState } from 'react'
 import { inBand, listingUrl, type PgaListing, type PgaListingsPayload, type PriceBand } from '@/lib/pgaNationalListings'
 
@@ -132,7 +133,7 @@ export default function PgaListings({
           ].filter(Boolean)
           return (
             <li key={l.id} className="flex flex-col">
-              <a
+              <ExtLink
                 href={listingUrl(l.id)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -158,7 +159,7 @@ export default function PgaListings({
                   {facts.length > 0 && <p className="mt-2 text-sm text-slate-700">{facts.join(' · ')}</p>}
                   {l.office && <p className="mt-auto pt-4 text-xs text-slate-500">Listing courtesy of {l.office}</p>}
                 </div>
-              </a>
+              </ExtLink>
             </li>
           )
         })}
@@ -170,9 +171,9 @@ export default function PgaListings({
             Show all {filtered.length} homes
           </button>
         )}
-        <a href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
+        <ExtLink href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
           {fullSearchLabel} →
-        </a>
+        </ExtLink>
       </div>
       <p className="mt-4 text-xs leading-6 text-slate-500">
         Active listings from the MLS feed, read {retrievedLabel(view.retrieved)} and matched to {name} by street address

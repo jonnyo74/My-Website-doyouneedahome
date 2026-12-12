@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { Metadata } from 'next'
 import { OFFICE_ADDRESS } from '@/lib/site'
 
@@ -120,14 +121,14 @@ export default function PrivacyPolicyPage() {
               <li>
                 <strong className="text-slate-900">Google Analytics</strong> — site-usage analytics
                 to understand how visitors find and move through this site. Subject to the{' '}
-                <a
+                <ExtLink
                   href="https://policies.google.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkCls}
                 >
                   Google Privacy Policy
-                </a>
+                </ExtLink>
                 .
               </li>
               <li>

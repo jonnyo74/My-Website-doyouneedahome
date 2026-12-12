@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import type { WhatsNewItem } from '@/lib/communities'
 
@@ -34,14 +35,14 @@ function NewsItem({ item }: { item: WhatsNewItem }) {
         <span className="text-slate-500">
           Source:{' '}
           {item.source.url ? (
-            <a
+            <ExtLink
               href={item.source.url}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-gold-600 transition hover:text-gold-700"
             >
               {item.source.name}
-            </a>
+            </ExtLink>
           ) : (
             <span className="font-medium text-slate-700">{item.source.name}</span>
           )}

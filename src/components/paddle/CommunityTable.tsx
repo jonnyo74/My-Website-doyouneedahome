@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useMemo, useState } from 'react'
 import { paddleCommunities } from '@/lib/paddle/communities'
 import type { AccessTier, PaddleCommunity, RouteOut, Sourcing } from '@/lib/paddle/types'
@@ -121,7 +122,7 @@ function DetailPanel({ community }: { community: PaddleCommunity }) {
         </dt>
         <dd className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
           {community.sources.map((source) => (
-            <a
+            <ExtLink
               key={source.href}
               href={source.href}
               target="_blank"
@@ -129,7 +130,7 @@ function DetailPanel({ community }: { community: PaddleCommunity }) {
               className="text-gold-600 underline underline-offset-4 hover:text-gold-700"
             >
               {source.label}
-            </a>
+            </ExtLink>
           ))}
         </dd>
       </dl>

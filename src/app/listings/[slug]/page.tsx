@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -250,18 +251,18 @@ export default async function ListingPage({ params }: Props) {
               </div>
 
               <div className="mt-7 flex flex-wrap gap-4">
-                <a
+                <ExtLink
                   href={`/contact?${contactCtx}&action=schedule-showing`}
                   className="inline-flex items-center rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-600"
                 >
                   Schedule a Private Showing
-                </a>
-                <a
+                </ExtLink>
+                <ExtLink
                   href={`mailto:${listing.listingAgent.email}?subject=${encodeURIComponent(`Question about ${listing.address}`)}&body=${encodeURIComponent(`Hi ${listing.listingAgent.name}, I'd like more information about ${listing.address}, ${listing.city}, ${listing.state} ${listing.zip}${mlsRef}.`)}`}
                   className="inline-flex items-center rounded-full border border-white/40 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
                 >
                   Ask a Question
-                </a>
+                </ExtLink>
               </div>
             </div>
           </div>
@@ -329,18 +330,18 @@ export default async function ListingPage({ params }: Props) {
                 </div>
 
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <a
+                  <ExtLink
                     href={`/contact?${contactCtx}&action=schedule-showing`}
                     className="inline-flex items-center rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-600"
                   >
                     Schedule a Private Showing
-                  </a>
-                  <a
+                  </ExtLink>
+                  <ExtLink
                     href={`mailto:${listing.listingAgent.email}?subject=${encodeURIComponent(`Question about ${listing.address}`)}&body=${encodeURIComponent(`Hi ${listing.listingAgent.name}, I'd like more information about ${listing.address}, ${listing.city}, ${listing.state} ${listing.zip}${mlsRef}.`)}`}
                     className="inline-flex items-center rounded-full border border-slate-300 px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
                   >
                     Ask a Question
-                  </a>
+                  </ExtLink>
                 </div>
               </div>
 
@@ -355,18 +356,18 @@ export default async function ListingPage({ params }: Props) {
                     answers on financing and ownership costs.
                   </p>
                   <div className="mt-5 space-y-3">
-                    <a
+                    <ExtLink
                       href={`/contact?${contactCtx}&action=schedule-showing`}
                       className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
                       Schedule a Showing
-                    </a>
-                    <a
+                    </ExtLink>
+                    <ExtLink
                       href={listing.listingAgent.phoneHref}
                       className="flex w-full items-center justify-center rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
                     >
                       Call {listing.listingAgent.phone}
-                    </a>
+                    </ExtLink>
                   </div>
                   <div className="mt-6 border-t border-slate-100 pt-5 space-y-3">
                     <div>
@@ -427,14 +428,14 @@ export default async function ListingPage({ params }: Props) {
                     Photos{listing.photos.length > 0 ? ` (${listing.photos.length + (heroPhoto ? 1 : 0)})` : ''}
                   </p>
                   {listing.virtualTourUrl && (
-                    <a
+                    <ExtLink
                       href={listing.virtualTourUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
                     >
                       View Full Photo Tour ↗
-                    </a>
+                    </ExtLink>
                   )}
                 </div>
 
@@ -443,7 +444,7 @@ export default async function ListingPage({ params }: Props) {
                     {/* Bento grid — first 5 photos */}
                     <div className="hidden overflow-hidden rounded-2xl md:grid md:h-[460px] md:grid-cols-3 md:grid-rows-2 md:gap-1.5">
                       {listing.photos.slice(0, 5).map((photo, i) => (
-                        <a
+                        <ExtLink
                           key={photo.src}
                           href={photo.src}
                           target="_blank"
@@ -457,17 +458,17 @@ export default async function ListingPage({ params }: Props) {
                             loading={i === 0 ? 'eager' : 'lazy'}
                             className="h-full w-full object-cover transition duration-500 hover:scale-105"
                           />
-                        </a>
+                        </ExtLink>
                       ))}
                     </div>
 
                     {/* Mobile 2-col grid — first 5 photos */}
                     <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-2xl md:hidden">
                       {listing.photos.slice(0, 4).map((photo, i) => (
-                        <a key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden">
+                        <ExtLink key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={photo.src} alt={photo.alt} loading={i === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover" />
-                        </a>
+                        </ExtLink>
                       ))}
                     </div>
 
@@ -475,10 +476,10 @@ export default async function ListingPage({ params }: Props) {
                     {listing.photos.length > 5 && (
                       <div className="mt-1.5 grid grid-cols-2 gap-1.5 overflow-hidden rounded-2xl sm:grid-cols-3 lg:grid-cols-4">
                         {listing.photos.slice(5).map((photo) => (
-                          <a key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden">
+                          <ExtLink key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-105" />
-                          </a>
+                          </ExtLink>
                         ))}
                       </div>
                     )}
@@ -498,14 +499,14 @@ export default async function ListingPage({ params }: Props) {
                           : 'Professional photography for this home is being scheduled. Reach out and we’ll send you the photos as soon as they’re shot.'}
                     </p>
                     {listing.virtualTourUrl && (
-                      <a
+                      <ExtLink
                         href={listing.virtualTourUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-5 inline-flex items-center rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                       >
                         View Full Photo Tour ↗
-                      </a>
+                      </ExtLink>
                     )}
                   </div>
                 )}
@@ -536,7 +537,7 @@ export default async function ListingPage({ params }: Props) {
                   <div className="mt-6 grid gap-6 sm:grid-cols-2">
                     {listing.communityPhotos.map((photo) => (
                       <figure key={photo.src} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                        <a href={photo.src} target="_blank" rel="noopener noreferrer" className="block aspect-[4/3] overflow-hidden">
+                        <ExtLink href={photo.src} target="_blank" rel="noopener noreferrer" className="block aspect-[4/3] overflow-hidden">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={photo.src}
@@ -544,7 +545,7 @@ export default async function ListingPage({ params }: Props) {
                             loading="lazy"
                             className="h-full w-full object-cover transition duration-500 hover:scale-105"
                           />
-                        </a>
+                        </ExtLink>
                         <figcaption className="px-5 py-4 text-sm leading-7 text-slate-600">
                           {photo.caption}
                         </figcaption>
@@ -565,7 +566,7 @@ export default async function ListingPage({ params }: Props) {
                   <div className={`mt-4 grid gap-5 ${listing.floorPlans.length > 1 ? 'sm:grid-cols-2' : ''}`}>
                     {listing.floorPlans.map((plan) => (
                       <figure key={plan.src}>
-                        <a
+                        <ExtLink
                           href={plan.src}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -578,7 +579,7 @@ export default async function ListingPage({ params }: Props) {
                             loading="lazy"
                             className="mx-auto max-h-[70vh] w-auto max-w-full object-contain"
                           />
-                        </a>
+                        </ExtLink>
                         <figcaption className="mt-2 text-sm leading-6 text-slate-500">{plan.caption}</figcaption>
                       </figure>
                     ))}
@@ -846,12 +847,12 @@ export default async function ListingPage({ params }: Props) {
                     : `Reach out any time — we'll confirm availability, answer questions on financing or ownership costs, and get you the MLS sheet.`}
                 </p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  <a href={`/contact?${contactCtx}&action=schedule-showing`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
+                  <ExtLink href={`/contact?${contactCtx}&action=schedule-showing`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                     <span className="font-semibold text-slate-900">
                       {isComingSoon ? 'Request a Pre-Market Showing' : 'Schedule a Private Showing'}
                     </span>
                     <span className="text-gold-600">→</span>
-                  </a>
+                  </ExtLink>
                   {/* A Coming Soon listing has no MLS sheet to send yet — the ask
                       that actually matters is the price and the list date. */}
                   {isComingSoon ? (
@@ -860,21 +861,21 @@ export default async function ListingPage({ params }: Props) {
                       <span className="text-gold-600">→</span>
                     </a>
                   ) : (
-                    <a href={`mailto:${listing.listingAgent.email}?subject=${encodeURIComponent(`MLS sheet request — ${listing.address}`)}&body=${encodeURIComponent(`Hi ${listing.listingAgent.name}, could you send me the full MLS sheet / property brochure for ${listing.address}${mlsRef}?`)}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
+                    <ExtLink href={`mailto:${listing.listingAgent.email}?subject=${encodeURIComponent(`MLS sheet request — ${listing.address}`)}&body=${encodeURIComponent(`Hi ${listing.listingAgent.name}, could you send me the full MLS sheet / property brochure for ${listing.address}${mlsRef}?`)}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                       <span className="font-semibold text-slate-900">Request the MLS Sheet</span>
                       <span className="text-gold-600">→</span>
-                    </a>
+                    </ExtLink>
                   )}
-                  <a href={`mailto:${listing.listingAgent.email}?subject=${encodeURIComponent(`Financing question — ${listing.address}`)}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
+                  <ExtLink href={`mailto:${listing.listingAgent.email}?subject=${encodeURIComponent(`Financing question — ${listing.address}`)}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                     <span className="font-semibold text-slate-900">Ask About Financing</span>
                     <span className="text-gold-600">→</span>
-                  </a>
-                  <a href={`mailto:${listing.listingAgent.email}?subject=${encodeURIComponent(isComingSoon ? `Questions about ${listing.address}` : `Is ${listing.address} still available?`)}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
+                  </ExtLink>
+                  <ExtLink href={`mailto:${listing.listingAgent.email}?subject=${encodeURIComponent(isComingSoon ? `Questions about ${listing.address}` : `Is ${listing.address} still available?`)}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                     <span className="font-semibold text-slate-900">
                       {isComingSoon ? 'Ask a Question About This Home' : 'Is It Still Available?'}
                     </span>
                     <span className="text-gold-600">→</span>
-                  </a>
+                  </ExtLink>
                 </div>
               </div>
 
@@ -882,17 +883,17 @@ export default async function ListingPage({ params }: Props) {
               <div>
                 <h2 className="font-serif text-2xl font-semibold text-slate-900">Continue Your Search</h2>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  <a href={searchUrl(listing.city)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
+                  <ExtLink href={searchUrl(listing.city)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                     <div>
                       <p className="font-semibold text-slate-900">Homes for Sale in {listing.city}</p>
                       <p className="text-xs text-slate-500">All active listings, updated daily</p>
                     </div>
                     <span className="text-gold-600">→</span>
-                  </a>
+                  </ExtLink>
                   {/* No price yet means no comparable band to point at — the tile
                       is dropped rather than guessing one. */}
                   {priceBand && (
-                    <a href={searchUrl(listing.city, { propertyTypes: ['house'], minPrice: priceBand.min, maxPrice: priceBand.max })} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
+                    <ExtLink href={searchUrl(listing.city, { propertyTypes: ['house'], minPrice: priceBand.min, maxPrice: priceBand.max })} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                       <div>
                         <p className="font-semibold text-slate-900">
                           Single-Family Homes {shortPrice(priceBand.min)}–{shortPrice(priceBand.max)}
@@ -900,7 +901,7 @@ export default async function ListingPage({ params }: Props) {
                         <p className="text-xs text-slate-500">Comparable price range in {listing.city}</p>
                       </div>
                       <span className="text-gold-600">→</span>
-                    </a>
+                    </ExtLink>
                   )}
                   <Link href={`/communities/${listing.citySlug}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                     <div>
@@ -942,14 +943,14 @@ export default async function ListingPage({ params }: Props) {
                     widget renders nothing rather than saying so — this keeps an
                     exit to the wider market either way. */}
                 {listing.subdivision && (
-                  <a
+                  <ExtLink
                     href={searchUrl(listing.city)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-flex text-sm font-semibold text-gold-600 transition hover:text-gold-700"
                   >
                     See everything for sale in {listing.city} →
-                  </a>
+                  </ExtLink>
                 )}
               </div>
 
@@ -990,30 +991,30 @@ export default async function ListingPage({ params }: Props) {
                     {bedsLabel(listing, 'tight').toLowerCase()} · {bathsDisplay} bath · {listing.livingSqft.toLocaleString()} sq ft
                   </p>
                   <div className="mt-5 space-y-3">
-                    <a
+                    <ExtLink
                       href={`/contact?${contactCtx}&action=schedule-showing`}
                       className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
                       Schedule a Showing
-                    </a>
-                    <a
+                    </ExtLink>
+                    <ExtLink
                       href={listing.listingAgent.phoneHref}
                       className="flex w-full items-center justify-center rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
                     >
                       Call {listing.listingAgent.phone}
-                    </a>
+                    </ExtLink>
                   </div>
                 </div>
 
                 {listing.virtualTourUrl && (
-                  <a
+                  <ExtLink
                     href={listing.virtualTourUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-card transition hover:border-gold-500/40"
                   >
                     <p className="font-semibold text-slate-900">View Full Photo Tour ↗</p>
-                  </a>
+                  </ExtLink>
                 )}
 
                 <Link
@@ -1032,18 +1033,18 @@ export default async function ListingPage({ params }: Props) {
       <section className="px-6 pb-16 lg:hidden sm:px-8">
         <div className="mx-auto max-w-7xl rounded-3xl border border-slate-200 bg-white p-7 shadow-card">
           <div className="space-y-3">
-            <a
+            <ExtLink
               href={`/contact?${contactCtx}&action=schedule-showing`}
               className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
               Schedule a Private Showing
-            </a>
-            <a
+            </ExtLink>
+            <ExtLink
               href={listing.listingAgent.phoneHref}
               className="flex w-full items-center justify-center rounded-full border border-slate-200 px-5 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
             >
               Call {listing.listingAgent.phone}
-            </a>
+            </ExtLink>
           </div>
         </div>
       </section>
@@ -1061,18 +1062,18 @@ export default async function ListingPage({ params }: Props) {
             {`Contact ${listing.listingAgent.name} directly, or call the office and we'll connect you with the listing team.`}
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
+            <ExtLink
               href={`/contact?${contactCtx}&action=schedule-showing`}
               className="inline-flex items-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-gold-700 shadow transition hover:bg-blue-50"
             >
               Schedule a Private Showing
-            </a>
-            <a
+            </ExtLink>
+            <ExtLink
               href={OFFICE_PHONE.href}
               className="inline-flex items-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-white/80 hover:bg-white/10"
             >
               Call {OFFICE_PHONE.display}
-            </a>
+            </ExtLink>
           </div>
         </div>
       </section>
@@ -1115,12 +1116,12 @@ function AgentBlurb({ agent, brokerage }: { agent: ListingAgentInfo; brokerage: 
           <p className="text-xs text-slate-500">{brokerage} · License #{agent.license}</p>
         </div>
         <div className="mt-1 flex gap-4">
-          <a href={agent.phoneHref} className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
+          <ExtLink href={agent.phoneHref} className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
             {agent.phone}
-          </a>
-          <a href={`mailto:${agent.email}`} className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
+          </ExtLink>
+          <ExtLink href={`mailto:${agent.email}`} className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
             Email
-          </a>
+          </ExtLink>
         </div>
       </div>
     </div>

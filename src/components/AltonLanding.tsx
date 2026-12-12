@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
@@ -160,7 +161,7 @@ export default function AltonLanding() {
           <nav id="alton-jump-links" aria-label="On this page" className="mt-10 border-t border-slate-200 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
               {JUMP.map(([href, label]) => (
-                <li key={href}><a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a></li>
+                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
               ))}
             </ul>
           </nav>
@@ -177,10 +178,10 @@ export default function AltonLanding() {
           </p>
           <YlopoInit city="Palm Beach Gardens" />
           <ul className="mt-6 flex flex-wrap gap-3">
-            <li><a href={altonSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Alton homes →</a></li>
-            <li><a href={altonSearchUrl({ propertyTypes: ['house'] })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Single-family →</a></li>
-            <li><a href={altonSearchUrl({ propertyTypes: ['townhouse'] })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Townhomes →</a></li>
-            <li><a href={altonSearchUrl({ sold: true })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
+            <li><ExtLink href={altonSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Alton homes →</ExtLink></li>
+            <li><ExtLink href={altonSearchUrl({ propertyTypes: ['house'] })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Single-family →</ExtLink></li>
+            <li><ExtLink href={altonSearchUrl({ propertyTypes: ['townhouse'] })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Townhomes →</ExtLink></li>
+            <li><ExtLink href={altonSearchUrl({ sold: true })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</ExtLink></li>
           </ul>
           <div className="mt-8 grid gap-10">
             <div>
@@ -304,13 +305,13 @@ export default function AltonLanding() {
               <h3 className="font-serif text-2xl font-semibold text-slate-900">Single-family homes</h3>
               <p className="mt-3 leading-8 text-slate-700">{HOUSING.singleFamily}</p>
               <p className="mt-3 leading-8 text-slate-700">{HOUSING.styles}</p>
-              <a href={altonSearchUrl({ propertyTypes: ['house'] })} {...ext} className={`mt-4 inline-block ${textLink}`}>Search Alton single-family homes →</a>
+              <ExtLink href={altonSearchUrl({ propertyTypes: ['house'] })} {...ext} className={`mt-4 inline-block ${textLink}`}>Search Alton single-family homes →</ExtLink>
             </div>
             <div>
               <Photo p={photoFor('townhomes')} sizes="(min-width: 1024px) 50vw, 100vw" className="mb-5" />
               <h3 className="font-serif text-2xl font-semibold text-slate-900">Townhomes</h3>
               <p className="mt-3 leading-8 text-slate-700">{HOUSING.townhome}</p>
-              <a href={altonSearchUrl({ propertyTypes: ['townhouse'] })} {...ext} className={`mt-4 inline-block ${textLink}`}>Search Alton townhomes →</a>
+              <ExtLink href={altonSearchUrl({ propertyTypes: ['townhouse'] })} {...ext} className={`mt-4 inline-block ${textLink}`}>Search Alton townhomes →</ExtLink>
             </div>
           </div>
           {MODEL_PHOTOS.length > 0 && (
@@ -372,7 +373,7 @@ export default function AltonLanding() {
             </p>
             <p className="mt-4 leading-8 text-slate-700">{TOWN_CENTER.walk}</p>
             <div className="mt-5 flex flex-wrap gap-4">
-              <a href={TOWN_CENTER.directory} {...ext} className={textLink}>Official Town Center directory →</a>
+              <ExtLink href={TOWN_CENTER.directory} {...ext} className={textLink}>Official Town Center directory →</ExtLink>
               <Link href="/blog/best-places-to-eat-drink-hang-out-in-palm-beach-gardens-florida" className={textLink}>Where to eat in Palm Beach Gardens →</Link>
             </div>
           </div>
@@ -421,8 +422,8 @@ export default function AltonLanding() {
             ))}
           </div>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <a href={COST_LINKS.registry} {...ext} className={textLink}>City association registry →</a>
-            <a href={COST_LINKS.nonAdValorem} {...ext} className={textLink}>Non-ad valorem assessments, explained →</a>
+            <ExtLink href={COST_LINKS.registry} {...ext} className={textLink}>City association registry →</ExtLink>
+            <ExtLink href={COST_LINKS.nonAdValorem} {...ext} className={textLink}>Non-ad valorem assessments, explained →</ExtLink>
             <InquiryLink type="home-costs" className={textLink}>Request current ownership costs</InquiryLink>
           </p>
         </div>
@@ -501,7 +502,7 @@ export default function AltonLanding() {
                   {COMPARE.map((r) => (
                     <tr key={r.name}>
                       <th scope="row" className={`${td} font-semibold text-slate-900`}>
-                        {r.href ? <Link href={r.href} className={textLink}>{r.name}</Link> : r.external ? <a href={r.external} {...ext} className={textLink}>{r.name}</a> : r.name}
+                        {r.href ? <Link href={r.href} className={textLink}>{r.name}</Link> : r.external ? <ExtLink href={r.external} {...ext} className={textLink}>{r.name}</ExtLink> : r.name}
                       </th>
                       <td className={td}>{r.homes}</td><td className={td}>{r.amenities}</td><td className={td}>{r.walkability}</td><td className={td}>{r.design}</td><td className={td}>{r.ownership}</td>
                     </tr>
@@ -578,7 +579,7 @@ export default function AltonLanding() {
             <summary className={summaryCls}>City, county and community sources</summary>
             <ul className="mt-5 space-y-2.5 text-sm leading-6">
               {SOURCES.map((s) => (
-                <li key={s.url}><a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a></li>
+                <li key={s.url}><ExtLink href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</ExtLink></li>
               ))}
             </ul>
           </details>

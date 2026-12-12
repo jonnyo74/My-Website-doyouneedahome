@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -180,14 +181,14 @@ export default function CanadaHomeSellerPage() {
                   your options. Ask questions, get updates on the Palm Beach market, and connect with
                   others in the same situation.
                 </p>
-                <a
+                <ExtLink
                   href="https://www.facebook.com/profile.php?id=61573736736277"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center justify-center rounded-full bg-[#1877F2] px-8 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1565d8]"
                 >
                   Join on Facebook
-                </a>
+                </ExtLink>
               </div>
               <div className="flex-shrink-0 rounded-2xl bg-slate-50 p-8 text-center">
                 <p className="font-serif text-5xl font-semibold text-gold-600">Free</p>

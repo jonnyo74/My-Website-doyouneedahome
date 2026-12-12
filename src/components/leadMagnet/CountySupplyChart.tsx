@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 interface SupplyMetric {
   current: number
   prior: number
@@ -109,9 +110,9 @@ export default function CountySupplyChart({
 
       <p className="mt-5 text-xs leading-5 text-white/60">
         {data.source.replace(/\.$/, '')}. These figures may be quoted with attribution.{' '}
-        <a href={tableHref} className="text-white underline underline-offset-4 hover:text-report-gold">
+        <ExtLink href={tableHref} className="text-white underline underline-offset-4 hover:text-report-gold">
           See every figure in the full table
-        </a>
+        </ExtLink>
         , no form needed.
       </p>
     </figure>

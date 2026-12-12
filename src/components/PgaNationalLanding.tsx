@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
@@ -150,7 +151,7 @@ export default function PgaNationalLanding() {
   const emptyState = (
     <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <InquiryLink type="listing-alerts" className={btnPrimary}>Send Me PGA National Listings</InquiryLink>
-      <a href={HUB_SEARCH_URL} {...ext} className={btnOutline}>Open the PGA National search</a>
+      <ExtLink href={HUB_SEARCH_URL} {...ext} className={btnOutline}>Open the PGA National search</ExtLink>
     </div>
   )
 
@@ -213,9 +214,9 @@ export default function PgaNationalLanding() {
             <ul className="mt-3 flex flex-wrap gap-2">
               {HUB_BANDS.map((b) => (
                 <li key={b.label}>
-                  <a href={hubBandSearchUrl(b)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold hover:text-gold-600">
+                  <ExtLink href={hubBandSearchUrl(b)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold hover:text-gold-600">
                     {b.label}
-                  </a>
+                  </ExtLink>
                 </li>
               ))}
             </ul>
@@ -231,7 +232,7 @@ export default function PgaNationalLanding() {
       <nav aria-label="On this page" className="border-b border-slate-200 bg-white px-6 py-3 sm:px-8">
         <ul className={`${wrap} flex gap-x-5 gap-y-2 overflow-x-auto whitespace-nowrap text-sm font-semibold text-slate-700 sm:flex-wrap`}>
           {JUMP.map(([href, label]) => (
-            <li key={href}><a href={href} className="hover:text-gold-700">{label}</a></li>
+            <li key={href}><ExtLink href={href} className="hover:text-gold-700">{label}</ExtLink></li>
           ))}
         </ul>
       </nav>
@@ -288,7 +289,7 @@ export default function PgaNationalLanding() {
           </p>
           <nav aria-label="Jump to a home type" className="mt-5 flex flex-wrap gap-2">
             {GUIDE_GROUPS.map((group, i) => (
-              <a key={group.label} href={`#guides-${i}`} className={jump}>{group.label} ({group.guides.length})</a>
+              <ExtLink key={group.label} href={`#guides-${i}`} className={jump}>{group.label} ({group.guides.length})</ExtLink>
             ))}
           </nav>
           {GUIDE_GROUPS.map((group, i) => (
@@ -456,7 +457,7 @@ export default function PgaNationalLanding() {
           </ul>
           <p className="mt-6 text-xs text-slate-500">
             Schools: assignment follows the address and boundaries change. Check any home with the{' '}
-            <a href={SOURCES.schools} {...ext} className="underline underline-offset-2 hover:text-slate-700">School District of Palm Beach County boundary maps</a>.
+            <ExtLink href={SOURCES.schools} {...ext} className="underline underline-offset-2 hover:text-slate-700">School District of Palm Beach County boundary maps</ExtLink>.
           </p>
         </div>
       </section>

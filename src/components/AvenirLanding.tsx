@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
@@ -228,10 +229,10 @@ export default function AvenirLanding() {
           <p className="mt-6 text-sm leading-7 text-slate-700">
             <span className="font-semibold text-slate-900">Search by price: </span>
             {([['Under $1M', undefined, 1000000], ['$1M to $1.5M', 1000000, 1500000], ['$1.5M to $2M', 1500000, 2000000], ['$2M and up', 2000000, undefined]] as [string, number | undefined, number | undefined][]).map(([label, min, max]) => (
-              <a key={label} href={avenirSearchUrl({ minPrice: min, maxPrice: max })} {...ext} className={`mr-4 ${textLink}`}>{label}</a>
+              <ExtLink key={label} href={avenirSearchUrl({ minPrice: min, maxPrice: max })} {...ext} className={`mr-4 ${textLink}`}>{label}</ExtLink>
             ))}
-            <a href={avenirSearchUrl({ seniorOnly: true })} {...ext} className={`mr-4 ${textLink}`}>55+ communities</a>
-            <a href={avenirSearchUrl({ sold: true })} {...ext} className={textLink}>Recently sold</a>
+            <ExtLink href={avenirSearchUrl({ seniorOnly: true })} {...ext} className={`mr-4 ${textLink}`}>55+ communities</ExtLink>
+            <ExtLink href={avenirSearchUrl({ sold: true })} {...ext} className={textLink}>Recently sold</ExtLink>
           </p>
           <p className="mt-2 text-sm leading-7 text-slate-700">
             <span className="font-semibold text-slate-900">Neighborhood guides: </span>
@@ -242,7 +243,7 @@ export default function AvenirLanding() {
           <nav id="av-jump-links" aria-label="On this page" className="mt-10 border-t border-slate-200 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
               {JUMP.map(([href, label]) => (
-                <li key={href}><a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a></li>
+                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
               ))}
             </ul>
           </nav>
@@ -261,14 +262,14 @@ export default function AvenirLanding() {
           </p>
           <YlopoInit city="Palm Beach Gardens" />
           <ul className="mt-6 flex flex-wrap gap-3">
-            <li><a href={avenirSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Avenir homes →</a></li>
+            <li><ExtLink href={avenirSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Avenir homes →</ExtLink></li>
             {PRICE_BANDS.map((b) => (
               <li key={b.label}>
-                <a href={avenirSearchUrl(b.filter)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{b.label} →</a>
+                <ExtLink href={avenirSearchUrl(b.filter)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{b.label} →</ExtLink>
               </li>
             ))}
-            <li><a href={avenirSearchUrl(ACTIVE_ADULT_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Active adult (55+) →</a></li>
-            <li><a href={avenirSearchUrl(SOLD_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
+            <li><ExtLink href={avenirSearchUrl(ACTIVE_ADULT_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Active adult (55+) →</ExtLink></li>
+            <li><ExtLink href={avenirSearchUrl(SOLD_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</ExtLink></li>
           </ul>
           <div className="mt-6">
             <AbacoaListings
@@ -500,7 +501,7 @@ export default function AvenirLanding() {
           </ScrollTable>
           <p className="mt-3 text-xs leading-5 text-slate-600">
             {COST_SOURCE_NOTE} Source:{' '}
-            <a href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</a>. The budget prints parcels A-17 (144 units)
+            <ExtLink href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</ExtLink>. The budget prints parcels A-17 (144 units)
             and A-19 (149 units) at {usd2(CDD_DATA.lumiere[0].total)} without a name. Those counts match the City’s approved Lumiere (144 lots)
             and Le Rivage (149 lots), so the match is very likely, but no District document prints the names.
           </p>
@@ -697,7 +698,7 @@ export default function AvenirLanding() {
                   <ul className="mt-3 space-y-2.5 text-sm leading-6">
                     {g.items.map((src) => (
                       <li key={src.url}>
-                        <a href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</a>
+                        <ExtLink href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</ExtLink>
                         {publicSourceNote(src.used) && <span className="text-slate-600">. {publicSourceNote(src.used)}.</span>}
                       </li>
                     ))}

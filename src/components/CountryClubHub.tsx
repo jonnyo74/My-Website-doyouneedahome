@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import ClubShortlistInquiry from '@/components/clubCommunity/ClubShortlistInquiry'
@@ -134,7 +135,7 @@ export default function CountryClubHub() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
@@ -228,7 +229,7 @@ export default function CountryClubHub() {
             <ul className="flex flex-wrap gap-2">
               {AREAS.map((area) => (
                 <li key={area}>
-                  <a href={`#${areaId(area)}`} className={`inline-block text-sm ${textLink}`}>{area} →</a>
+                  <ExtLink href={`#${areaId(area)}`} className={`inline-block text-sm ${textLink}`}>{area} →</ExtLink>
                 </li>
               ))}
             </ul>
@@ -260,7 +261,7 @@ export default function CountryClubHub() {
                       <Link href={clubHref(c.slug)} className={`text-sm ${textLink}`}>
                         {c.name} homes and guide →
                       </Link>
-                      <a
+                      <ExtLink
                         href={`#${INQUIRY_ID}`}
                         data-inquiry="club-options"
                         data-club={c.slug}
@@ -268,7 +269,7 @@ export default function CountryClubHub() {
                         className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:border-slate-900"
                       >
                         Ask about this club
-                      </a>
+                      </ExtLink>
                     </div>
                   </li>
                 ))}

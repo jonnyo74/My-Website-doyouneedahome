@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import {
   GEM_TEST_HEADING,
   GEM_TEST_HEADING_ID,
@@ -55,9 +56,9 @@ export function LoxAcreagePinesGlance() {
       </dl>
       <p className="border-t border-lime-900/20 bg-[#f4efdf] px-6 py-4 text-sm text-slate-600 sm:px-9">
         Source:{' '}
-        <a className="font-medium text-lime-900 underline" href={GLANCE_SOURCE.href} rel="noopener noreferrer" target="_blank">
+        <ExtLink className="font-medium text-lime-900 underline" href={GLANCE_SOURCE.href} rel="noopener noreferrer" target="_blank">
           {GLANCE_SOURCE.label}
-        </a>
+        </ExtLink>
         , checked {GLANCE_SOURCE.checked}. Hours and rules can change, so use the county page for current conditions.
       </p>
     </section>

@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
@@ -275,7 +276,7 @@ export default function TrumpNationalLanding() {
           <nav id="tnj-jump-links" aria-label="On this page" className="mt-10 border-t border-white/15 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
-                <li key={href}><a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a></li>
+                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink></li>
               ))}
             </ul>
           </nav>
@@ -287,9 +288,9 @@ export default function TrumpNationalLanding() {
       <nav aria-label="Sections" className="sticky top-[73px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <ul className={`${wrap} flex gap-5 overflow-x-auto whitespace-nowrap px-6 py-3 text-sm font-medium text-slate-700 sm:px-8`}>
           {JUMP.map(([href, label]) => (
-            <li key={href}><a href={href} className="hover:text-slate-900 hover:underline">{label}</a></li>
+            <li key={href}><ExtLink href={href} className="hover:text-slate-900 hover:underline">{label}</ExtLink></li>
           ))}
-          <li><a href={`#${INQUIRY_ID}`} className="font-semibold text-report-gold-text hover:underline">Contact</a></li>
+          <li><ExtLink href={`#${INQUIRY_ID}`} className="font-semibold text-report-gold-text hover:underline">Contact</ExtLink></li>
         </ul>
       </nav>
 
@@ -303,7 +304,7 @@ export default function TrumpNationalLanding() {
             condominium residences on Royal Tern Court, which are not among the 82 Eagle Tree homes. Check the
             street: the homes are on White Pelican Way, Red Hawk Drive and Bald Eagle Drive.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all community homes in the full search →</a>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all community homes in the full search →</ExtLink>
           <div className="mt-6">
             <YlopoInit city="TrumpNationalJupiter" />
             <TrumpNationalListings>
@@ -317,7 +318,7 @@ export default function TrumpNationalLanding() {
               <li key={c.key} className={`flex flex-col ${card}`}>
                 <p className="font-semibold text-slate-900">{c.name}</p>
                 <p className="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{c.street}</p>
-                <a href={tnjCollectionUrl(c.key)} {...ext} className={`mt-3 text-sm ${textLink}`}>Open the plat-name search →</a>
+                <ExtLink href={tnjCollectionUrl(c.key)} {...ext} className={`mt-3 text-sm ${textLink}`}>Open the plat-name search →</ExtLink>
               </li>
             ))}
           </ul>
@@ -360,9 +361,9 @@ export default function TrumpNationalLanding() {
               notes={SOLD_NOTES}
             />
           </div>
-          <a href={soldUrl} {...ext} className={`mt-5 inline-block text-sm ${textLink}`}>
+          <ExtLink href={soldUrl} {...ext} className={`mt-5 inline-block text-sm ${textLink}`}>
             See every sale in the full search (includes condominium residences) →
-          </a>
+          </ExtLink>
 
           <h3 className={`mt-12 ${h3}`}>Community market snapshot</h3>
           <p className="mt-2 text-sm text-slate-600">
@@ -448,7 +449,7 @@ export default function TrumpNationalLanding() {
               >
                 <div className="min-w-[620px] [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:hover_path]:brightness-90" dangerouslySetInnerHTML={{ __html: MAP_SVG }} />
               </div>
-              <a href={`${IMG}/eagle-tree-community-map.svg`} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open the map full screen →</a>
+              <ExtLink href={`${IMG}/eagle-tree-community-map.svg`} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open the map full screen →</ExtLink>
               <p className="mt-2 text-xs leading-5 text-slate-500">
                 Drawn from Palm Beach County parcel, water and road data; numbered amenity positions were read from the
                 county’s aerial. Not a survey. It identifies no resident.
@@ -506,7 +507,7 @@ export default function TrumpNationalLanding() {
                 </details>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <InquiryLink type={INTEREST[c.key]} className={btnPrimary}>Ask About {c.name.replace('The ', 'the ')}</InquiryLink>
-                  <a href={tnjCollectionUrl(c.key)} {...ext} className={btnOutline}>Search {c.street}</a>
+                  <ExtLink href={tnjCollectionUrl(c.key)} {...ext} className={btnOutline}>Search {c.street}</ExtLink>
                 </div>
               </div>
               <div className="self-center">
@@ -545,7 +546,7 @@ export default function TrumpNationalLanding() {
                 <tr>
                   <th scope="row" className={`${td} text-left font-semibold text-slate-900`}>Listings</th>
                   {COLLECTIONS.map((c) => (
-                    <td key={c.key} className={td}><a href={tnjCollectionUrl(c.key)} {...ext} className={textLink}>Search →</a></td>
+                    <td key={c.key} className={td}><ExtLink href={tnjCollectionUrl(c.key)} {...ext} className={textLink}>Search →</ExtLink></td>
                   ))}
                 </tr>
               </tbody>

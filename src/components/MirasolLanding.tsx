@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
@@ -285,7 +286,7 @@ export default function MirasolLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
@@ -302,7 +303,7 @@ export default function MirasolLanding() {
             Active listings on Mirasol’s village streets, including those the MLS files under a village or county plat
             name. Mirabella and other neighbors outside Mirasol’s club and association are left out.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all Mirasol homes in the full search →</a>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all Mirasol homes in the full search →</ExtLink>
           <div className="mt-6">
             <YlopoInit city="Mirasol" />
             <MirasolListings>
@@ -314,10 +315,10 @@ export default function MirasolLanding() {
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PRICE_BANDS.map((b) => (
               <li key={b.label}>
-                <a href={mirasolSearchUrl(b.filter)} {...ext} className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark">
+                <ExtLink href={mirasolSearchUrl(b.filter)} {...ext} className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark">
                   <span className="font-serif text-lg font-semibold text-slate-900">{b.label}</span>
                   <span className="mt-3 text-sm font-semibold text-gold-600">Search →</span>
-                </a>
+                </ExtLink>
               </li>
             ))}
           </ul>
@@ -362,9 +363,9 @@ export default function MirasolLanding() {
             <ol className="mt-4 grid gap-x-8 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
               {STREETS.map((s) => (
                 <li key={s.id}>
-                  <a href={`#${s.anchor}`} className={textLink}>
+                  <ExtLink href={`#${s.anchor}`} className={textLink}>
                     {s.marker}. {s.title}
-                  </a>
+                  </ExtLink>
                   {s.village && <span className="text-slate-500"> · {s.village}</span>}
                 </li>
               ))}
@@ -582,8 +583,8 @@ export default function MirasolLanding() {
                 ))}
               </ol>
               <p className="mt-6 text-sm leading-7 text-slate-600">
-                Look up any address on <a href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</a> and its tax
-                record on the <a href={URLS.pao} {...ext} className={textLink}>Property Appraiser’s site ↗</a>.
+                Look up any address on <ExtLink href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</ExtLink> and its tax
+                record on the <ExtLink href={URLS.pao} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>.
               </p>
             </div>
             <aside className="rounded-3xl bg-navy-950 p-7 text-white">
@@ -624,7 +625,7 @@ export default function MirasolLanding() {
             <div>
               <h3 className={h3}>Latest closed sales</h3>
               <p className="mt-2 text-sm leading-7 text-slate-600">From the live MLS feed, newest first, with sold price and date.</p>
-              <a href={soldUrl} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>See every Mirasol sale in the full search →</a>
+              <ExtLink href={soldUrl} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>See every Mirasol sale in the full search →</ExtLink>
               <div className="mt-5 [&>ul]:!grid-cols-1 sm:[&>ul]:!grid-cols-2">
                 <SoldListings search={mirasolSoldSearch(12)} count={6} community={NAME} fullSearchUrl={soldUrl} askAboutStreet />
               </div>

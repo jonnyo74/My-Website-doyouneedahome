@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
@@ -228,7 +229,7 @@ export default function BearsClubLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
@@ -247,11 +248,11 @@ export default function BearsClubLanding() {
           </p>
           <YlopoInit city={NAME} />
           <ul className="mt-6 flex flex-wrap gap-3">
-            <li><a href={bearsSearchUrl()} {...ext} className={pill}>All Bear’s Club listings →</a></li>
-            <li><a href={bearsSearchUrl({ locations: GOLF_VILLA_LOCATIONS })} {...ext} className={pill}>Golf villas →</a></li>
-            <li><a href={bearsSearchUrl({ locations: COTTAGE_LOCATIONS })} {...ext} className={pill}>Cottage units →</a></li>
+            <li><ExtLink href={bearsSearchUrl()} {...ext} className={pill}>All Bear’s Club listings →</ExtLink></li>
+            <li><ExtLink href={bearsSearchUrl({ locations: GOLF_VILLA_LOCATIONS })} {...ext} className={pill}>Golf villas →</ExtLink></li>
+            <li><ExtLink href={bearsSearchUrl({ locations: COTTAGE_LOCATIONS })} {...ext} className={pill}>Cottage units →</ExtLink></li>
             {PRICE_BANDS.map((b) => (
-              <li key={b.label}><a href={bearsSearchUrl(b.filter)} {...ext} className={pill}>{b.label} →</a></li>
+              <li key={b.label}><ExtLink href={bearsSearchUrl(b.filter)} {...ext} className={pill}>{b.label} →</ExtLink></li>
             ))}
           </ul>
           <p className="mt-3 text-xs leading-5 text-slate-600">
@@ -323,7 +324,7 @@ export default function BearsClubLanding() {
           <h2 id="bc-map" className={h2}>Where everything sits</h2>
           <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
             <figure>
-              <a href={MAP.src} {...ext} aria-label="Open the community map full screen">
+              <ExtLink href={MAP.src} {...ext} aria-label="Open the community map full screen">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={MAP.src}
@@ -334,12 +335,12 @@ export default function BearsClubLanding() {
                   decoding="async"
                   className="h-auto w-full rounded-2xl border border-slate-200 bg-white"
                 />
-              </a>
+              </ExtLink>
               <figcaption className="mt-3 text-xs leading-6 text-slate-600">
                 Our own drawing from county parcel, water and road data. Approximate, not a survey, and not published by
                 the club.
               </figcaption>
-              <a href={MAP.src} {...ext} className={`mt-3 ${btnOutline}`}>Open the map full screen ↗</a>
+              <ExtLink href={MAP.src} {...ext} className={`mt-3 ${btnOutline}`}>Open the map full screen ↗</ExtLink>
             </figure>
             <div>
               <h3 className="font-serif text-xl font-semibold text-slate-900">Numbered places</h3>
@@ -531,7 +532,7 @@ export default function BearsClubLanding() {
             ))}
           </dl>
           <h3 className={`mt-12 ${h3}`}>Most recent closings</h3>
-          <a href={bearsSoldSearchUrl()} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>See every Bear’s Club sale in the full search →</a>
+          <ExtLink href={bearsSoldSearchUrl()} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>See every Bear’s Club sale in the full search →</ExtLink>
           <div className="mt-5">
             <SoldListings search={bearsSoldSearch()} count={6} community={NAME} notes={SOLD_NOTES} scope={BEARS_SCOPE} fullSearchUrl={bearsSoldSearchUrl()} />
           </div>

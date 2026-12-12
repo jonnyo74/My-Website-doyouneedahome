@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useState } from 'react'
 import { inScope, type AbacoaScope, type ProviderListing } from '@/lib/abacoaScopes'
 import { pickSold, soldSearches, type SoldConfig } from '@/lib/communitySold'
@@ -160,9 +161,9 @@ export default function SoldListings({
           {view.state === 'failed'
             ? 'The sales feed did not load just now.'
             : `No recent ${noun} in ${community} came back from the feed.`}{' '}
-          <a href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:underline">
+          <ExtLink href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:underline">
             See every sale in the full search →
-          </a>
+          </ExtLink>
         </p>
         {emptyAction}
       </div>
@@ -187,7 +188,7 @@ export default function SoldListings({
         const href = r.id != null ? `https://search.doyouneedahome.com/search/detail/${r.id}` : fullSearchUrl
         return (
           <li key={`${homeKey(r)}-${r.soldDate}`} className="flex flex-col">
-            <a
+            <ExtLink
               href={href}
               target="_blank"
               rel="noopener noreferrer"
@@ -219,7 +220,7 @@ export default function SoldListings({
                   <p className="mt-auto pt-4 text-xs text-slate-500">Listing courtesy of {r.listingOfficeName}</p>
                 )}
               </div>
-            </a>
+            </ExtLink>
             {askAboutStreet && r.address?.fullStreetAddress && (
               <InquiryLink type="street-sales" address={street.trim()} className="mt-2 self-start text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
                 Own on this street? Ask about its sales →

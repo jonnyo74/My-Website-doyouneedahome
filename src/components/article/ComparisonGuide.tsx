@@ -1,4 +1,5 @@
-import Link from 'next/link'
+import SourceLink from '@/components/SourceLink'
+import ExtLink from '@/components/ExtLink'
 import Prose from '@/components/Prose'
 import type { ArticleComparison, ComparisonPlace } from '@/lib/articles'
 
@@ -90,13 +91,13 @@ export default function ComparisonGuide({ comparison }: { comparison: ArticleCom
                   <span key={s.href}>
                     {j > 0 && <span className="text-slate-500">, then </span>}
                     {s.href.startsWith('#') ? (
-                      <a href={s.href} className={START}>
+                      <ExtLink href={s.href} className={START}>
                         {s.label}
-                      </a>
+                      </ExtLink>
                     ) : (
-                      <Link href={s.href} className={START}>
+                      <SourceLink href={s.href} className={START}>
                         {s.label}
-                      </Link>
+                      </SourceLink>
                     )}
                   </span>
                 ))}

@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useMemo, useState } from 'react'
 import { INQUIRY_ID } from '@/components/clubCommunity/ui'
 
@@ -204,12 +205,12 @@ export default function NeighborhoodDirectory({ entries, matchLabel }: { entries
                 </dl>
                 {e.note && <p className="mt-4 text-sm leading-6 text-slate-700">{e.note}</p>}
                 <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                  <a href={e.searchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
+                  <ExtLink href={e.searchUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
                     Homes for sale in {e.name} →
-                  </a>
-                  <a href={`#${INQUIRY_ID}`} data-inquiry="neighborhood-match" data-address={e.name} className="font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
+                  </ExtLink>
+                  <ExtLink href={`#${INQUIRY_ID}`} data-inquiry="neighborhood-match" data-address={e.name} className="font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
                     Ask about {e.name} →
-                  </a>
+                  </ExtLink>
                 </div>
               </div>
             </details>
@@ -262,13 +263,13 @@ export default function NeighborhoodDirectory({ entries, matchLabel }: { entries
           Tell us the home type, the setting, the budget and how often you will play, and we will send the three
           or four neighborhoods worth a visit, with what is for sale in each.
         </p>
-        <a
+        <ExtLink
           href={`#${INQUIRY_ID}`}
           data-inquiry="neighborhood-match"
           className="mt-5 inline-flex flex-shrink-0 items-center justify-center rounded-full bg-report-gold px-7 py-3.5 text-center text-sm font-semibold text-navy-950 shadow-sm transition hover:bg-report-gold-light sm:mt-0"
         >
           {matchLabel}
-        </a>
+        </ExtLink>
       </div>
     </div>
   )

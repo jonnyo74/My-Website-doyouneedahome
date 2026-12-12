@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -89,9 +90,9 @@ export default function PressPage() {
               {isPlaceholder(contact.phone) ? (
                 <Unfilled name={contact.phone} />
               ) : (
-                <a href={phoneHref(contact.phone)} className={linkCls}>
+                <ExtLink href={phoneHref(contact.phone)} className={linkCls}>
                   {contact.phone}
-                </a>
+                </ExtLink>
               )}
             </p>
             <p>
@@ -99,9 +100,9 @@ export default function PressPage() {
               {isPlaceholder(contact.email) ? (
                 <Unfilled name={contact.email} />
               ) : (
-                <a href={`mailto:${contact.email}`} className={linkCls}>
+                <ExtLink href={`mailto:${contact.email}`} className={linkCls}>
                   {contact.email}
-                </a>
+                </ExtLink>
               )}
             </p>
             <p>{text(contact.responseTime)}</p>
@@ -146,7 +147,7 @@ export default function PressPage() {
                   </p>
                   <p className="mt-1 text-xs text-slate-500">Florida license #{agent.license}</p>
                   <p className="mt-4 text-sm leading-7 text-slate-600">{text(person.shortBio)}</p>
-                  <a
+                  <ExtLink
                     href={person.headshot.src}
                     download={person.headshot.downloadName}
                     className="mt-5 inline-flex rounded-full bg-gold-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gold-700"
@@ -156,7 +157,7 @@ export default function PressPage() {
                     <span className="ml-1.5 font-normal text-white/80">
                       (JPG, {person.headshot.width} × {person.headshot.height})
                     </span>
-                  </a>
+                  </ExtLink>
                 </article>
               )
             })}

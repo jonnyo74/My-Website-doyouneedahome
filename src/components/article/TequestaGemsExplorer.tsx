@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import { useId, useState } from 'react'
 import { AREA_LABEL, CATEGORY_LABEL, GEMS, directionsUrl, type GemCategory } from '@/lib/tequestaGems'
@@ -67,22 +68,22 @@ export default function TequestaGemsExplorer() {
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-600">{g.where}</p>
             <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-sm font-semibold">
-              <a
+              <ExtLink
                 href={directionsUrl(g)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gold-600 underline decoration-gold-300 underline-offset-4 hover:text-gold-700"
               >
                 Directions<span className="sr-only"> to {g.name} (opens in a new tab)</span>
-              </a>
-              <a
+              </ExtLink>
+              <ExtLink
                 href={g.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
               >
                 Source<span className="sr-only"> for {g.name} (opens in a new tab)</span>
-              </a>
+              </ExtLink>
             </div>
           </li>
         ))}

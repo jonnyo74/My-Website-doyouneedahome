@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -245,7 +246,7 @@ export default function AdmiralsCoveLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
@@ -262,9 +263,9 @@ export default function AdmiralsCoveLanding() {
             Active listings inside the gates only, East Side and Golf Village, at any price. Some homes are
             entered in more than one MLS and can appear twice; that is the feed, not two homes.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Admirals Cove homes in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <YlopoInit city="Admirals Cove" />
             <AdmiralsCoveListings>
@@ -286,9 +287,9 @@ export default function AdmiralsCoveLanding() {
               <li key={x.t} className={`flex flex-col ${card}`}>
                 <p className="font-semibold text-slate-900">{x.t}</p>
                 <p className="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{x.d}</p>
-                <a href={x.u} {...ext} className={`mt-3 text-sm ${textLink}`} aria-label={`Search ${x.t} homes in Admirals Cove`}>
+                <ExtLink href={x.u} {...ext} className={`mt-3 text-sm ${textLink}`} aria-label={`Search ${x.t} homes in Admirals Cove`}>
                   Search {x.t.toLowerCase().replace('east side', 'East Side').replace('golf village', 'Golf Village')} →
-                </a>
+                </ExtLink>
               </li>
             ))}
           </ul>
@@ -300,14 +301,14 @@ export default function AdmiralsCoveLanding() {
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {PRICE_BANDS.map((b) => (
               <li key={b.label}>
-                <a
+                <ExtLink
                   href={admiralsSearchUrl(ADMIRALS_COVE_SCOPE, b.filter)}
                   {...ext}
                   className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark"
                 >
                   <span className="font-serif text-lg font-semibold text-slate-900">{b.label}</span>
                   <span className="mt-3 text-sm font-semibold text-gold-600">Search →</span>
-                </a>
+                </ExtLink>
               </li>
             ))}
           </ul>
@@ -434,8 +435,8 @@ export default function AdmiralsCoveLanding() {
             </table>
           </ScrollTable>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <a href={admiralsSearchUrl(EAST_SIDE_SCOPE)} {...ext} className={btnOutline}>Explore East Side Homes</a>
-            <a href={admiralsSearchUrl(GOLF_VILLAGE_SCOPE)} {...ext} className={btnOutline}>Explore Golf Village Homes</a>
+            <ExtLink href={admiralsSearchUrl(EAST_SIDE_SCOPE)} {...ext} className={btnOutline}>Explore East Side Homes</ExtLink>
+            <ExtLink href={admiralsSearchUrl(GOLF_VILLAGE_SCOPE)} {...ext} className={btnOutline}>Explore Golf Village Homes</ExtLink>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -503,7 +504,7 @@ export default function AdmiralsCoveLanding() {
             an owner’s assessed value can rise, and a sale resets it to market value the next January 1. Use the
             purchase price, not the current bill, and apply for the Homestead exemption by March 1 if it will be
             your permanent home.{' '}
-            <a href={URLS.papaHomestead} {...ext} className={textLink}>Homestead, Palm Beach County ↗</a>
+            <ExtLink href={URLS.papaHomestead} {...ext} className={textLink}>Homestead, Palm Beach County ↗</ExtLink>
           </p>
           <InquiryLink type="ownership-costs" className={`mt-6 ${btnPrimary}`} />
         </div>
@@ -556,9 +557,9 @@ export default function AdmiralsCoveLanding() {
                 </table>
               </ScrollTable>
               <p className="mt-3 text-xs leading-6 text-slate-500">
-                Sources: <a href={URLS.coastPilotIcw} {...ext} className="underline">NOAA Coast Pilot 4, chapter 12</a>;{' '}
-                <a href={URLS.bridgeRule} {...ext} className="underline">33 CFR 117.261</a>;{' '}
-                <a href={URLS.fdotBridge} {...ext} className="underline">Florida DOT</a>. Clearances are at the center
+                Sources: <ExtLink href={URLS.coastPilotIcw} {...ext} className="underline">NOAA Coast Pilot 4, chapter 12</ExtLink>;{' '}
+                <ExtLink href={URLS.bridgeRule} {...ext} className="underline">33 CFR 117.261</ExtLink>;{' '}
+                <ExtLink href={URLS.fdotBridge} {...ext} className="underline">Florida DOT</ExtLink>. Clearances are at the center
                 of the span at mean high water and schedules change. Confirm with the bridge tender on VHF 9.
               </p>
             </div>
@@ -575,7 +576,7 @@ export default function AdmiralsCoveLanding() {
               </ul>
               <p className="mt-4 text-sm leading-7 text-slate-600">
                 The association’s map marks canal depths of 4 to 8 feet. The owner maintains the dock.{' '}
-                <a href={URLS.mpoaDocks} {...ext} className={textLink}>Dock rules ↗</a>
+                <ExtLink href={URLS.mpoaDocks} {...ext} className={textLink}>Dock rules ↗</ExtLink>
               </p>
             </div>
             <div className={card}>
@@ -650,9 +651,9 @@ export default function AdmiralsCoveLanding() {
             The most recent closed sales inside the gates, East Side and Golf Village, newest first. This list
             updates itself from the MLS as homes close.
           </p>
-          <a href={admiralsSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={admiralsSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             See every Admirals Cove sale in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             {/* Our own cards: the Ylopo widget shows the list price on sold homes. */}
             <SoldListings search={soldSearch(12)} count={6} community={NAME} fullSearchUrl={admiralsSoldSearchUrl()} />
@@ -689,16 +690,16 @@ export default function AdmiralsCoveLanding() {
                 </summary>
                 <p className="mt-3 text-sm leading-7 text-slate-600">{d.body}</p>
                 {d.link && (
-                  <a href={d.link.url} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>
+                  <ExtLink href={d.link.url} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>
                     {d.link.label} ↗
-                  </a>
+                  </ExtLink>
                 )}
               </details>
             ))}
           </div>
           <p className="mt-6 text-sm leading-7 text-slate-600">
             Schools follow the address and can change. Look up any address with the School District of Palm
-            Beach County’s <a href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</a>.
+            Beach County’s <ExtLink href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</ExtLink>.
           </p>
         </div>
       </section>

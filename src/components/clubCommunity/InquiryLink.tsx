@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
 import { CLUB_INQUIRY_TYPES } from '@/lib/clubInquiry'
 import { INQUIRY_ID, btnPrimary } from './ui'
@@ -27,8 +28,8 @@ export default function InquiryLink({
   village?: string
 }) {
   return (
-    <a href={`#${INQUIRY_ID}`} data-inquiry={type} data-address={address} data-village={village} data-ask-photos={askAboutPhotos ? '' : undefined} className={className}>
+    <ExtLink href={`#${INQUIRY_ID}`} data-inquiry={type} data-address={address} data-village={village} data-ask-photos={askAboutPhotos ? '' : undefined} className={className}>
       {children ?? CLUB_INQUIRY_TYPES[type].label}
-    </a>
+    </ExtLink>
   )
 }

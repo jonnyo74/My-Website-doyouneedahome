@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -649,14 +650,14 @@ export default async function CommunityPage({ params }: Props) {
                 {community.description}
               </p>
               <div className="mt-7 flex flex-wrap gap-4">
-                <a
+                <ExtLink
                   href={listingsHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-600"
                 >
                   {heroSearchLabel} →
-                </a>
+                </ExtLink>
                 <Link
                   href={heroSecondary.href}
                   className="inline-flex items-center rounded-full border border-white/40 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
@@ -704,14 +705,14 @@ export default async function CommunityPage({ params }: Props) {
                   {community.description}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <a
+                  <ExtLink
                     href={listingsHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-600"
                   >
                     {heroSearchLabel} →
-                  </a>
+                  </ExtLink>
                   <Link
                     href={heroSecondary.href}
                     className="inline-flex items-center rounded-full border border-slate-300 px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
@@ -736,14 +737,14 @@ export default async function CommunityPage({ params }: Props) {
                     Get a personalized market consultation from Christine or John — same-day response guaranteed.
                   </p>
                   <div className="mt-5 space-y-3">
-                    <a
+                    <ExtLink
                       href={listingsHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
                       {scope?.citywide ? `Search ${searchPlace} Listings` : 'Search Listings'}
-                    </a>
+                    </ExtLink>
                     <Link
                       href="/contact"
                       className="flex w-full items-center justify-center rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
@@ -787,14 +788,14 @@ export default async function CommunityPage({ params }: Props) {
                   : `Homes for Sale in ${community.name}`}
               </h2>
             </div>
-            <a
+            <ExtLink
               href={viewAllHref}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
             >
               {scope?.citywide ? `View all ${widgetCity} listings →` : 'View all listings →'}
-            </a>
+            </ExtLink>
           </div>
           <YlopoInit city={isCity ? community.name : widgetCity} />
           {isCity ? (
@@ -1083,38 +1084,38 @@ export default async function CommunityPage({ params }: Props) {
                   <h2 className="font-serif text-2xl font-semibold text-slate-900">Quick Property Searches</h2>
                   <p className="mt-2 text-sm text-slate-500">Filtered searches for the most common buyer requests in {community.name}.</p>
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                    <a href={searchUrl(searchName, { propertyTypes: ['condo'], minPrice: 450000 })} target="_blank" rel="noopener noreferrer"
+                    <ExtLink href={searchUrl(searchName, { propertyTypes: ['condo'], minPrice: 450000 })} target="_blank" rel="noopener noreferrer"
                       className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                       <div>
                         <p className="font-semibold text-slate-900">Condos & Townhomes</p>
                         <p className="text-xs text-slate-500">$450K+ · All condo listings</p>
                       </div>
                       <span className="text-gold-600">→</span>
-                    </a>
-                    <a href={searchUrl(searchName, { amenities: [MEMBERSHIP_AMENITY] })} target="_blank" rel="noopener noreferrer"
+                    </ExtLink>
+                    <ExtLink href={searchUrl(searchName, { amenities: [MEMBERSHIP_AMENITY] })} target="_blank" rel="noopener noreferrer"
                       className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                       <div>
                         <p className="font-semibold text-slate-900">Membership Communities</p>
                         <p className="text-xs text-slate-500">Golf clubs · Country clubs · Private communities</p>
                       </div>
                       <span className="text-gold-600">→</span>
-                    </a>
-                    <a href={searchUrl(searchName, { amenities: [SENIOR_AMENITY] })} target="_blank" rel="noopener noreferrer"
+                    </ExtLink>
+                    <ExtLink href={searchUrl(searchName, { amenities: [SENIOR_AMENITY] })} target="_blank" rel="noopener noreferrer"
                       className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                       <div>
                         <p className="font-semibold text-slate-900">55+ Active Adult</p>
                         <p className="text-xs text-slate-500">Age-restricted communities</p>
                       </div>
                       <span className="text-gold-600">→</span>
-                    </a>
-                    <a href={searchUrl(searchName, { minPrice: 600000 })} target="_blank" rel="noopener noreferrer"
+                    </ExtLink>
+                    <ExtLink href={searchUrl(searchName, { minPrice: 600000 })} target="_blank" rel="noopener noreferrer"
                       className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-card transition hover:border-gold-500/40 hover:shadow-card-hover">
                       <div>
                         <p className="font-semibold text-slate-900">All Homes $600K+</p>
                         <p className="text-xs text-slate-500">Every active listing above $600K</p>
                       </div>
                       <span className="text-gold-600">→</span>
-                    </a>
+                    </ExtLink>
                   </div>
                 </div>
               )}
@@ -1128,7 +1129,7 @@ export default async function CommunityPage({ params }: Props) {
                   <p className="mt-2 text-sm text-slate-500">Typical price ranges by home type in today's market.</p>
                   <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200">
                     {community.priceRanges.map((pr, i) => (
-                      <a
+                      <ExtLink
                         key={pr.type}
                         href={(scope?.url ?? ((f: Parameters<typeof searchUrl>[1]) => searchUrl(searchName, f)))({ minPrice: pr.minPrice, maxPrice: pr.maxPrice, amenities: pr.amenities, propertyTypes: pr.propertyTypes })}
                         target="_blank"
@@ -1139,7 +1140,7 @@ export default async function CommunityPage({ params }: Props) {
                       >
                         <span className="text-sm font-medium text-slate-700">{pr.type}</span>
                         <span className="text-sm font-semibold text-gold-600">{pr.range} →</span>
-                      </a>
+                      </ExtLink>
                     ))}
                   </div>
                   <p className="mt-3 text-xs text-slate-500">
@@ -1148,25 +1149,25 @@ export default async function CommunityPage({ params }: Props) {
                   {community.priceNote && (
                     <p className="mt-3 text-sm leading-7 text-slate-600">
                       {community.priceNote.lead}
-                      <a
+                      <ExtLink
                         href={community.priceNote.href}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-semibold text-gold-600 underline underline-offset-2 transition hover:text-gold-700"
                       >
                         {community.priceNote.linkText}
-                      </a>
+                      </ExtLink>
                       {community.priceNote.tail}
                     </p>
                   )}
-                  <a
+                  <ExtLink
                     href={listingsHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-flex text-sm font-semibold text-gold-600 transition hover:text-gold-700"
                   >
                     Browse active listings →
-                  </a>
+                  </ExtLink>
                 </div>
               )}
 
@@ -1215,7 +1216,7 @@ export default async function CommunityPage({ params }: Props) {
                   <p className="mt-2 text-sm leading-7 text-slate-500">{community.sisterSite.intro}</p>
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {community.sisterSite.links.map((link) => (
-                      <a
+                      <ExtLink
                         key={link.url}
                         href={link.url}
                         className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:border-gold-500/40 hover:shadow-card-hover"
@@ -1227,7 +1228,7 @@ export default async function CommunityPage({ params }: Props) {
                           <p className="mt-1 text-xs leading-5 text-slate-500">{link.sublabel}</p>
                         )}
                         <span className="mt-2 inline-block text-xs font-semibold text-gold-600">Explore →</span>
-                      </a>
+                      </ExtLink>
                     ))}
                   </div>
                 </div>
@@ -1244,9 +1245,9 @@ export default async function CommunityPage({ params }: Props) {
                     {community.hospitals.map((h) => (
                       <div key={h.name} className="flex items-start gap-4 rounded-2xl border border-slate-100 bg-slate-50 p-5">
                         <div>
-                          <a href={h.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 transition hover:text-gold-700 hover:underline">
+                          <ExtLink href={h.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 transition hover:text-gold-700 hover:underline">
                             {h.name} ↗
-                          </a>
+                          </ExtLink>
                           {h.note && <p className="mt-1 text-sm text-slate-500">{h.note}</p>}
                         </div>
                       </div>
@@ -1346,7 +1347,7 @@ export default async function CommunityPage({ params }: Props) {
                             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">{cat}</p>
                             <div className="mt-3 grid gap-2 sm:grid-cols-2">
                               {community.keyLinks!.filter(l => l.category === cat).map(link => (
-                                <a
+                                <ExtLink
                                   key={link.url}
                                   href={link.url}
                                   target="_blank"
@@ -1355,7 +1356,7 @@ export default async function CommunityPage({ params }: Props) {
                                 >
                                   {link.label}
                                   <span className="ml-2 flex-shrink-0 text-slate-500">↗</span>
-                                </a>
+                                </ExtLink>
                               ))}
                             </div>
                           </div>
@@ -1521,14 +1522,14 @@ export default async function CommunityPage({ params }: Props) {
                     and we'll send you homes that match before they hit Zillow.
                   </p>
                   <div className="mt-5 space-y-3">
-                    <a
+                    <ExtLink
                       href={listingsHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
                       {scope?.citywide ? `Search ${searchPlace} Listings` : 'Search Listings'}
-                    </a>
+                    </ExtLink>
                     <Link
                       href="/contact"
                       className="flex w-full items-center justify-center rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
@@ -1608,14 +1609,14 @@ export default async function CommunityPage({ params }: Props) {
       <section className="px-6 pb-16 lg:hidden sm:px-8">
         <div className="mx-auto max-w-7xl rounded-3xl border border-slate-200 bg-white p-7 shadow-card">
           <div className="space-y-3">
-            <a
+            <ExtLink
               href={listingsHref}
               target="_blank"
               rel="noopener noreferrer"
               className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
               Search {searchPlace} Listings →
-            </a>
+            </ExtLink>
             <Link
               href="/contact"
               className="flex w-full items-center justify-center rounded-full border border-slate-200 px-5 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
@@ -1640,14 +1641,14 @@ export default async function CommunityPage({ params }: Props) {
             we'll hand-pick homes that match your criteria.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
+            <ExtLink
               href={listingsHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-gold-700 shadow transition hover:bg-blue-50"
             >
               Search {searchPlace} Listings
-            </a>
+            </ExtLink>
             <a
               href="tel:+15617837733"
               className="inline-flex items-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-white/80 hover:bg-white/10"
@@ -1692,9 +1693,9 @@ function AgentBlurb({
           <p className="text-xs text-gold-600">{credentials}</p>
         </div>
         <p className="text-sm leading-7 text-slate-600 italic">"{quote}"</p>
-        <a href={phoneHref} className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
+        <ExtLink href={phoneHref} className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
           {phone}
-        </a>
+        </ExtLink>
       </div>
     </div>
   )

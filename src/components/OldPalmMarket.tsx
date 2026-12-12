@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useState } from 'react'
 import { fetchSold as fetchRows } from '@/components/clubCommunity/SoldListings'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
@@ -79,7 +80,7 @@ export default function OldPalmMarket() {
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-7 text-slate-600">
         <p>
           The MLS feed did not load, so we are showing no figures.{' '}
-          <a href={oldPalmSearchUrl()} target="_blank" rel="noopener noreferrer" className={textLink}>Open Old Palm in the full search →</a>
+          <ExtLink href={oldPalmSearchUrl()} target="_blank" rel="noopener noreferrer" className={textLink}>Open Old Palm in the full search →</ExtLink>
         </p>
         <InquiryLink type="closed-sales" className={`mt-2 inline-block ${textLink}`}>Ask us for recent closed sales →</InquiryLink>
       </div>
@@ -190,14 +191,14 @@ export default function OldPalmMarket() {
                 <ul className="mt-2 space-y-1.5 text-sm leading-6">
                   {rows.map((r) => (
                     <li key={String(r.id ?? r.mlsNumber)}>
-                      <a
+                      <ExtLink
                         href={r.id != null ? `https://search.doyouneedahome.com/search/detail/${r.id}` : oldPalmSearchUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={textLink}
                       >
                         {r.address?.fullStreetAddress}
-                      </a>{' '}
+                      </ExtLink>{' '}
                       <span className="text-slate-600">· {dollars(Number(r.price))}</span>
                     </li>
                   ))}

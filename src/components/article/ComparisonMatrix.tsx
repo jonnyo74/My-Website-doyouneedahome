@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import SourceLink from '@/components/SourceLink'
 import type { ComparisonMatrixData } from '@/lib/articles'
 import { headingId } from '@/lib/headingId'
 
@@ -29,12 +29,12 @@ export default function ComparisonMatrix({ data }: { data: ComparisonMatrixData 
           <li key={row.name} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
             <h3 className="font-serif text-lg font-semibold leading-7 text-slate-900">
               {row.href ? (
-                <Link
+                <SourceLink
                   href={row.href}
                   className="rounded underline decoration-slate-300 underline-offset-4 transition hover:text-gold-600 hover:decoration-gold-500"
                 >
                   {row.name}
-                </Link>
+                </SourceLink>
               ) : (
                 row.name
               )}

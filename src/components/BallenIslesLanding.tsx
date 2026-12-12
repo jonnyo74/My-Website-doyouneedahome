@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -175,14 +176,14 @@ export default function BallenIslesLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
           </nav>
           <p className="mt-6 text-xs leading-5 text-white/85">
             {PHOTOS.hero.caption}{' '}
-            <a href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
+            <ExtLink href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</ExtLink>
           </p>
         </div>
       </section>
@@ -196,9 +197,9 @@ export default function BallenIslesLanding() {
             Active listings inside the gates only, every neighborhood and home type. Nearby communities such as
             PGA National, Gardenia Isles and Old Palm are left out.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all BallenIsles homes in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <YlopoInit city="BallenIsles" />
             <BallenIslesListings>
@@ -217,9 +218,9 @@ export default function BallenIslesLanding() {
                   <li key={x.label} className={`flex flex-col ${card}`}>
                     <p className="font-semibold text-slate-900">{x.label}</p>
                     <p className="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{x.note}</p>
-                    <a href={ballenIslesSearchUrl(x.filter)} {...ext} className={`mt-3 text-sm ${textLink}`} aria-label={`Search ${x.label} in BallenIsles`}>
+                    <ExtLink href={ballenIslesSearchUrl(x.filter)} {...ext} className={`mt-3 text-sm ${textLink}`} aria-label={`Search ${x.label} in BallenIsles`}>
                       Search →
-                    </a>
+                    </ExtLink>
                   </li>
                 ))}
               </ul>
@@ -229,14 +230,14 @@ export default function BallenIslesLanding() {
               <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {PRICE_BANDS.map((b) => (
                   <li key={b.label}>
-                    <a
+                    <ExtLink
                       href={ballenIslesSearchUrl(b.filter)}
                       {...ext}
                       className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark"
                     >
                       <span className="font-serif text-lg font-semibold text-slate-900">{b.label}</span>
                       <span className="mt-3 text-sm font-semibold text-gold-600">Search →</span>
-                    </a>
+                    </ExtLink>
                   </li>
                 ))}
               </ul>
@@ -361,12 +362,12 @@ export default function BallenIslesLanding() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {groups.map((g) => (
-              <a key={g.type} href={`#hood-${g.type.split(' ')[0].toLowerCase()}`} className={`${card} block transition hover:border-report-gold-dark`}>
+              <ExtLink key={g.type} href={`#hood-${g.type.split(' ')[0].toLowerCase()}`} className={`${card} block transition hover:border-report-gold-dark`}>
                 <p className="font-serif text-lg font-semibold text-slate-900">{g.type}</p>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{g.hoods.length} neighborhoods</p>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{g.who}</p>
                 <p className="mt-3 text-sm leading-6 text-slate-700"><span className="font-semibold">Check: </span>{g.check}</p>
-              </a>
+              </ExtLink>
             ))}
           </div>
 
@@ -469,9 +470,9 @@ export default function BallenIslesLanding() {
               </ol>
               <p className="mt-6 text-sm leading-7 text-slate-600">
                 Look up any address on{' '}
-                <a href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</a>, its taxes on the{' '}
-                <a href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</a>, and its schools with
-                the district’s <a href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</a>.
+                <ExtLink href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</ExtLink>, its taxes on the{' '}
+                <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>, and its schools with
+                the district’s <ExtLink href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</ExtLink>.
               </p>
             </div>
             <aside className="rounded-3xl bg-navy-950 p-7 text-white">
@@ -499,9 +500,9 @@ export default function BallenIslesLanding() {
             The most recent closed sales inside the gates, newest first, with the sold price and date. The list
             updates itself from the MLS as homes close.
           </p>
-          <a href={ballenIslesSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={ballenIslesSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             See every BallenIsles sale in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <SoldListings search={ballenIslesSoldSearch(12)} count={6} community={NAME} fullSearchUrl={ballenIslesSoldSearchUrl()} />
           </div>

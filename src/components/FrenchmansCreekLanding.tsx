@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
@@ -209,14 +210,14 @@ export default function FrenchmansCreekLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
           </nav>
           <p className="mt-6 text-xs leading-5 text-white/85">
             {PHOTOS.hero.caption}{' '}
-            <a href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
+            <ExtLink href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</ExtLink>
           </p>
         </div>
       </section>
@@ -231,9 +232,9 @@ export default function FrenchmansCreekLanding() {
             Harbor, the Azure condominiums and other neighbors are left out. A listing entered under an unusual
             subdivision name can be missed, so ask if you are looking for a particular address.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Frenchman’s Creek homes in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <YlopoInit city="FrenchmansCreek" />
             <FrenchmansCreekListings>
@@ -269,9 +270,9 @@ export default function FrenchmansCreekLanding() {
           <div className="mt-7">
             <SoldListings search={frenchmansCreekSoldSearch(12)} count={6} community={NAME} fullSearchUrl={soldUrl} />
           </div>
-          <a href={soldUrl} {...ext} className={`mt-5 inline-block text-sm ${textLink}`}>
+          <ExtLink href={soldUrl} {...ext} className={`mt-5 inline-block text-sm ${textLink}`}>
             See every Frenchman’s Creek sale in the full search →
-          </a>
+          </ExtLink>
         </div>
       </section>
 

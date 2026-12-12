@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -129,10 +130,10 @@ const Bullets = ({ items, className = '' }: { items: string[]; className?: strin
 function Photo({ photo, caption, className = 'aspect-[3/2]' }: { photo: { src: string; alt: string; width: number; height: number }; caption: string; className?: string }) {
   return (
     <figure>
-      <a href={photo.src} {...ext} aria-label={`Open full size: ${photo.alt}`}>
+      <ExtLink href={photo.src} {...ext} aria-label={`Open full size: ${photo.alt}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" className={`w-full rounded-2xl object-cover ${className}`} />
-      </a>
+      </ExtLink>
       <figcaption className="mt-2 text-xs leading-5 text-slate-600">{caption} {PHOTO_CREDIT}</figcaption>
     </figure>
   )
@@ -212,7 +213,7 @@ export default function OldPalmLanding() {
             <nav id="op-jump-links" aria-label="On this page" className="mt-10 border-t border-white/15 pt-5">
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
                 {JUMP.map(([href, label]) => (
-                  <li key={href}><a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a></li>
+                  <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink></li>
                 ))}
               </ul>
             </nav>
@@ -241,7 +242,7 @@ export default function OldPalmLanding() {
               { label: 'Recently closed', href: oldPalmSoldSearchUrl() },
             ].map((l) => (
               <li key={l.label}>
-                <a href={l.href} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{l.label} →</a>
+                <ExtLink href={l.href} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{l.label} →</ExtLink>
               </li>
             ))}
           </ul>
@@ -292,7 +293,7 @@ export default function OldPalmLanding() {
           </p>
           <ul className="mt-5 flex flex-wrap gap-3" aria-label="Jump to a residential collection">
             {COLLECTIONS.map((c) => (
-              <li key={c.key}><a href={`#${c.id}`} className={btnOutline}>{c.name} · {c.lots} lots</a></li>
+              <li key={c.key}><ExtLink href={`#${c.id}`} className={btnOutline}>{c.name} · {c.lots} lots</ExtLink></li>
             ))}
             <li><a href="#golf-cottages" className={btnOutline}>Golf cottages</a></li>
           </ul>
@@ -320,7 +321,7 @@ export default function OldPalmLanding() {
               </div>
               <figcaption className="mt-3 text-xs leading-6 text-slate-500">
                 Drawn from Palm Beach County parcel, road and water data. Approximate, not a survey; no owners or homes are
-                identified. <a href={MAP.src} {...ext} className={textLink}>Open the map full screen ↗</a>
+                identified. <ExtLink href={MAP.src} {...ext} className={textLink}>Open the map full screen ↗</ExtLink>
               </figcaption>
             </figure>
             <div>
@@ -589,7 +590,7 @@ export default function OldPalmLanding() {
           <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Add each of these for the specific address before you make an offer:</p>
           <Bullets items={COST_BUDGET} className="mt-4 max-w-3xl" />
           <p className="mt-4 text-sm leading-7 text-slate-600">
-            Look up a parcel’s record on the <a href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</a>.
+            Look up a parcel’s record on the <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>.
             This is a checklist, not legal, insurance, tax or financial advice.
           </p>
         </div>
@@ -603,7 +604,7 @@ export default function OldPalmLanding() {
           <div className="mt-6"><OldPalmMarket /></div>
 
           <h3 id="sales" className={`mt-14 scroll-mt-24 ${h3}`}>Recently closed in Old Palm</h3>
-          <a href={oldPalmSoldSearchUrl()} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>See every Old Palm sale in the full search →</a>
+          <ExtLink href={oldPalmSoldSearchUrl()} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>See every Old Palm sale in the full search →</ExtLink>
           <div className="mt-5">
             <SoldListings search={oldPalmSoldSearch(24)} scope={OLDPALM_SCOPE} count={6} community={NAME} fullSearchUrl={oldPalmSoldSearchUrl()} askAboutStreet />
           </div>

@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 export interface SourceGroup {
   group: string
   items: { label: string; url: string; used: string }[]
@@ -26,9 +27,9 @@ export default function SourceRegister({
             <ul className="mt-3 space-y-2.5 text-sm leading-6">
               {g.items.map((s) => (
                 <li key={s.label}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium text-gold-600 underline underline-offset-2 hover:text-gold-700">
+                  <ExtLink href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium text-gold-600 underline underline-offset-2 hover:text-gold-700">
                     {s.label}
-                  </a>
+                  </ExtLink>
                   <span className="text-slate-600">. {s.used}.</span>
                 </li>
               ))}

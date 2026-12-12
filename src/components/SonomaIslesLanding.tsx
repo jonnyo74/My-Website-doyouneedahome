@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
@@ -145,7 +146,7 @@ export default function SonomaIslesLanding() {
           <nav id="sonoma-jump-links" aria-label="On this page" className="mt-10 border-t border-slate-200 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
               {JUMP.map(([href, label]) => (
-                <li key={href}><a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a></li>
+                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
               ))}
             </ul>
           </nav>
@@ -162,8 +163,8 @@ export default function SonomaIslesLanding() {
           </p>
           <YlopoInit city="Jupiter" />
           <ul className="mt-6 flex flex-wrap gap-3">
-            <li><a href={sonomaSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Sonoma Isles homes →</a></li>
-            <li><a href={sonomaSearchUrl({ sold: true })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
+            <li><ExtLink href={sonomaSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Sonoma Isles homes →</ExtLink></li>
+            <li><ExtLink href={sonomaSearchUrl({ sold: true })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</ExtLink></li>
           </ul>
           <div className="mt-8">
             <AbacoaListings slug={SONOMA_HOMES_SCOPE.slug} scope={SONOMA_HOMES_SCOPE} noun="homes" areaNote="Sonoma Isles, Jupiter" inquiryType="current-inventory" submitLabel="Request Current Sonoma Isles Homes">
@@ -259,7 +260,7 @@ export default function SonomaIslesLanding() {
                   {PLANS.map((p) => (
                     <tr key={p.name}>
                       <th scope="row" className={`${td} font-semibold text-slate-900`}>
-                        <a href={PLAN_SOURCES[p.source]} {...ext} className={textLink}>{p.name}<span className="sr-only"> (builder’s plan page, opens in a new tab)</span></a>
+                        <ExtLink href={PLAN_SOURCES[p.source]} {...ext} className={textLink}>{p.name}<span className="sr-only"> (builder’s plan page, opens in a new tab)</span></ExtLink>
                       </th>
                       <td className={td}>{p.living}</td><td className={td}>{p.beds}</td><td className={td}>{p.baths}</td><td className={td}>{p.garage}</td><td className={td}>{p.stories}</td><td className={td}>{p.features}</td>
                     </tr>
@@ -308,7 +309,7 @@ export default function SonomaIslesLanding() {
               <CommunityVideo video={VIDEO} communityName={NAME} eyebrow="Video tour of the clubhouse, pool and fitness center" />
               <p className="mt-4 text-sm leading-7 text-slate-700">{VIDEO_TEXT}</p>
               <p className="mt-2 text-xs leading-6 text-slate-600">
-                <a href={`https://www.youtube.com/watch?v=${VIDEO.id}`} {...ext} className={textLink}>Watch on YouTube<span className="sr-only"> (opens in a new tab)</span></a>
+                <ExtLink href={`https://www.youtube.com/watch?v=${VIDEO.id}`} {...ext} className={textLink}>Watch on YouTube<span className="sr-only"> (opens in a new tab)</span></ExtLink>
                 {' '}for captions and full-screen controls.
               </p>
             </div>
@@ -360,9 +361,9 @@ export default function SonomaIslesLanding() {
             <Link href="/sun-shade" className={btnOutline}>Open the Sun &amp; Shade Analyzer</Link>
           </div>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <a href={COST_LINKS.propertyAppraiser} {...ext} className={textLink}>Palm Beach County Property Appraiser →</a>
-            <a href={COST_LINKS.nonAdValorem} {...ext} className={textLink}>Non-ad valorem assessments, explained →</a>
-            <a href={COST_LINKS.flood} {...ext} className={textLink}>FEMA flood map →</a>
+            <ExtLink href={COST_LINKS.propertyAppraiser} {...ext} className={textLink}>Palm Beach County Property Appraiser →</ExtLink>
+            <ExtLink href={COST_LINKS.nonAdValorem} {...ext} className={textLink}>Non-ad valorem assessments, explained →</ExtLink>
+            <ExtLink href={COST_LINKS.flood} {...ext} className={textLink}>FEMA flood map →</ExtLink>
             <InquiryLink type="home-costs" className={textLink}>Request current ownership costs</InquiryLink>
           </p>
         </div>
@@ -494,7 +495,7 @@ export default function SonomaIslesLanding() {
             <summary className={summaryCls}>Builder, county and community sources</summary>
             <ul className="mt-5 space-y-2.5 text-sm leading-6">
               {SOURCES.map((s) => (
-                <li key={s.url}><a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a></li>
+                <li key={s.url}><ExtLink href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</ExtLink></li>
               ))}
             </ul>
           </details>

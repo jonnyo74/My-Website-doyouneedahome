@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
@@ -17,7 +18,7 @@ import { HistoricListings, HistoricSold } from '@/components/historicWpb/Histori
 import { btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
 import { scopeFullSearchUrl, scopeSearch } from '@/lib/abacoaScopes'
 import type { LeadMagnetSelection } from '@/lib/leadMagnets'
-import { isNoLinkUrl } from '@/lib/localGuides/outbound'
+import { isNoLinkUrl } from '@/lib/outbound'
 import type { GuidePhoto, GuideSection, LocalGuide } from '@/lib/localGuides/types'
 import { SITE_URL } from '@/lib/site'
 import { DISTRICTS } from '@/lib/historicWpb/content'
@@ -33,7 +34,7 @@ function A({ href, className, children }: { href: string; className?: string; ch
   return href.startsWith('/') || href.startsWith('#') ? (
     <Link href={href} className={className}>{children}</Link>
   ) : (
-    <a href={href} {...ext} className={className}>{children}</a>
+    <ExtLink href={href} {...ext} className={className}>{children}</ExtLink>
   )
 }
 
@@ -148,7 +149,7 @@ export default function LocalGuideLanding({
           <nav id={jumpId} aria-label="On this page" className="mt-6 border-t border-slate-200 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
               {jump.map(([href, label]) => (
-                <li key={href}><a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a></li>
+                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
               ))}
             </ul>
           </nav>
@@ -165,7 +166,7 @@ export default function LocalGuideLanding({
               </h2>
             </div>
             {fullSearch ? (
-              <a href={fullSearch} {...ext} className={`text-sm ${textLink}`}>View All Listings →</a>
+              <ExtLink href={fullSearch} {...ext} className={`text-sm ${textLink}`}>View All Listings →</ExtLink>
             ) : (
               <Link href={`${HUB}#listings`} className={`text-sm ${textLink}`}>All historic district listings →</Link>
             )}
@@ -196,7 +197,7 @@ export default function LocalGuideLanding({
             <ul className="mt-6 flex flex-wrap gap-3">
               {guide.searches.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} {...ext} className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-900">{s.label}</a>
+                  <ExtLink href={s.href} {...ext} className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-900">{s.label}</ExtLink>
                 </li>
               ))}
               <li><InquiryLink type="listing-alerts" className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-900">Email me new {name} listings</InquiryLink></li>
@@ -319,7 +320,7 @@ export default function LocalGuideLanding({
                 <li key={s.url}>
                   {isNoLinkUrl(s.url)
                     ? <span className="text-slate-700">{s.label}</span>
-                    : <a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a>}
+                    : <ExtLink href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</ExtLink>}
                 </li>
               ))}
             </ul>

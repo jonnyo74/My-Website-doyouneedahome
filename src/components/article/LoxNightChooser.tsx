@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import { NIGHT_HEADING, NIGHT_HEADING_ID, NIGHT_INTRO, NIGHT_ROUTES, REGULARS, REGULARS_HEADING, REGULARS_HEADING_ID, REGULARS_NOTE } from '@/lib/loxNight'
 
 export { NIGHT_HEADING, NIGHT_HEADING_ID }
@@ -14,7 +15,7 @@ export default function LoxNightChooser() {
       <ol className="mt-6 grid gap-4 sm:grid-cols-2">
         {NIGHT_ROUTES.map((r, i) => (
           <li key={r.title}>
-            <a
+            <ExtLink
               href={`#${r.anchor}`}
               className="group flex h-full flex-col rounded-2xl border border-lime-900/20 bg-white p-5 transition hover:border-lime-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
             >
@@ -24,7 +25,7 @@ export default function LoxNightChooser() {
               <span className="mt-4 text-sm font-semibold text-lime-900 group-hover:underline">
                 {r.place} <span aria-hidden="true">&rarr;</span>
               </span>
-            </a>
+            </ExtLink>
           </li>
         ))}
       </ol>
@@ -51,9 +52,9 @@ export function LoxRegularsGlance() {
             <p className="mt-2 leading-7 text-slate-700">{r.bestFor}</p>
             <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
               {r.links.map((l) => (
-                <a key={l.href} className="font-medium text-lime-900 underline" href={l.href} rel="noopener noreferrer" target="_blank">
+                <ExtLink key={l.href} className="font-medium text-lime-900 underline" href={l.href} rel="noopener noreferrer" target="_blank">
                   {l.label}
-                </a>
+                </ExtLink>
               ))}
             </p>
           </li>

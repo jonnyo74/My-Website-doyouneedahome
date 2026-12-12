@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import { agents } from '@/lib/agents'
@@ -53,7 +54,7 @@ export default function ReviewedBy({
                 </p>
                 <p className="mt-1 text-xs text-slate-500">Florida license #{a.license}</p>
                 <p className="mt-2 text-sm">
-                  <a href={a.phoneHref} className="font-semibold text-slate-900 hover:underline">{a.phone}</a>
+                  <ExtLink href={a.phoneHref} className="font-semibold text-slate-900 hover:underline">{a.phone}</ExtLink>
                   <span className="text-slate-400"> · </span>
                   <Link href="/team" className="font-semibold text-gold-600 hover:underline">Profile</Link>
                 </p>
