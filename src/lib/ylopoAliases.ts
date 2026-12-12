@@ -76,6 +76,19 @@ export function getYlopoAliases(name: string): string[] {
 
 export type YlopoLocation = Record<string, string>
 
+// The locations a neighborhood page searches, shared by the listings widget and
+// the page's full-search links (lib/neighborhoodSearch) so the two cannot drift.
+export function neighborhoodLocations(city: string, neighborhood: string): YlopoLocation[] {
+  return (
+    YLOPO_NEIGHBORHOOD_SEARCHES[neighborhood] ??
+    [neighborhood, ...getYlopoAliases(neighborhood)].flatMap((name): YlopoLocation[] => [
+      { community: name, city, state: 'FL' },
+      { neighborhood: name, city, state: 'FL' },
+      { subdivision: name, city, state: 'FL' },
+    ])
+  )
+}
+
 // Cities where a plain `{ city }` search returns the wrong homes, keyed by the
 // city name the widget is given. The widget swaps in these locations and
 // property types whenever it is called for that city with no neighborhood, so

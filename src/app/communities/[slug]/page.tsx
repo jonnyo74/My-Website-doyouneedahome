@@ -19,6 +19,7 @@ import TransportMapWrapper from '@/components/TransportMapWrapper'
 import CitySearchButtons from '@/components/CitySearchButtons'
 import CommunityVideo from '@/components/CommunityVideo'
 import { getYlopoCitySearch, ylopoLocationParams } from '@/lib/ylopoAliases'
+import { neighborhoodSearch } from '@/lib/neighborhoodSearch'
 import SchoolsEducation from '@/components/SchoolsEducation'
 import PaddleCommunityLink from '@/components/paddle/PaddleCommunityLink'
 import ContactForm from '@/components/ContactForm'
@@ -488,11 +489,25 @@ export default async function CommunityPage({ params }: Props) {
   // search only resolves real municipalities, not subdivision/community names
   // (e.g. searching city="Abacoa" returns zero results; it must be "Jupiter").
   const searchName = community.searchCity ?? parentCity?.name ?? community.name
-  // Every plain "search listings" button. Communities Ylopo can resolve by name
-  // supply their own scoped URL; the rest fall back to the parent-city search.
-  const listingsHref = community.listingsSearchUrl ?? searchUrl(searchName)
+  // What the listings widget on this page searches.
+  const widgetCity = parentCity?.name ?? community.searchCity ?? community.name
+  const widgetNeighborhood = community.ylopoLocation ?? community.name
+  // A neighborhood's links search what its widget searches (lib/neighborhoodSearch).
+  // One the feed cannot resolve links to the city, and its labels say so.
+  const scope = isCity
+    ? undefined
+    : neighborhoodSearch({ slug: community.slug, name: community.name, city: widgetCity, neighborhood: widgetNeighborhood })
+  // Every plain "search listings" button.
+  const listingsHref = scope ? scope.url() : community.listingsSearchUrl ?? searchUrl(searchName)
+  const viewAllHref = scope
+    ? listingsHref
+    : community.listingsSearchUrl ?? searchUrl(searchName, { minPrice: 600000 })
+  // The place a search button names: the city when that is all it can search.
+  const searchPlace = scope?.citywide ? widgetCity : community.name
   const heroHeading = community.heroHeading ?? `${community.name} Real Estate`
-  const heroSearchLabel = community.heroSearchLabel ?? `Search ${community.name} Listings`
+  const heroSearchLabel = scope?.citywide
+    ? `Search all ${widgetCity} listings`
+    : community.heroSearchLabel ?? `Search ${community.name} Listings`
   const heroSecondary = community.heroSecondaryCta ?? { label: 'Talk to an Agent', href: '/contact' }
 
   // Mirrors the rendered FAQ block above. Emitted only when the community
@@ -727,7 +742,7 @@ export default async function CommunityPage({ params }: Props) {
                       rel="noopener noreferrer"
                       className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
-                      Search Listings
+                      {scope?.citywide ? `Search ${searchPlace} Listings` : 'Search Listings'}
                     </a>
                     <Link
                       href="/contact"
@@ -773,15 +788,15 @@ export default async function CommunityPage({ params }: Props) {
               </h2>
             </div>
             <a
-              href={community.listingsSearchUrl ?? searchUrl(searchName, { minPrice: LOW_FLOOR_NEIGHBORHOODS.has(community.slug) ? 400000 : 600000 })}
+              href={viewAllHref}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
             >
-              View all listings →
+              {scope?.citywide ? `View all ${widgetCity} listings →` : 'View all listings →'}
             </a>
           </div>
-          <YlopoInit city={isCity ? community.name : (parentCity?.name ?? community.searchCity ?? community.name)} />
+          <YlopoInit city={isCity ? community.name : widgetCity} />
           {isCity ? (
             <YlopoResultsWidget city={community.name} />
           ) : (
@@ -789,12 +804,12 @@ export default async function CommunityPage({ params }: Props) {
               key={community.slug}
               slug={community.slug}
               name={community.name}
-              city={parentCity?.name ?? community.searchCity ?? community.name}
-              neighborhood={community.ylopoLocation ?? community.name}
+              city={widgetCity}
+              neighborhood={widgetNeighborhood}
               // Abacoa's townhome villages sell under the widget's $600K default, so it hid them.
               minPrice={ABACOA_VILLAGES.has(community.slug) || LOW_FLOOR_NEIGHBORHOODS.has(community.slug) ? 400000 : undefined}
               searchHref={listingsHref}
-              searchLabel={community.listingsSearchUrl ? `Open the full ${community.name} search` : `Search all ${searchName} listings`}
+              searchLabel={scope?.citywide ? `Search all ${widgetCity} listings` : `Open the full ${community.name} search`}
             />
           )}
 
@@ -1115,7 +1130,7 @@ export default async function CommunityPage({ params }: Props) {
                     {community.priceRanges.map((pr, i) => (
                       <a
                         key={pr.type}
-                        href={searchUrl(searchName, { minPrice: pr.minPrice, maxPrice: pr.maxPrice, amenities: pr.amenities, propertyTypes: pr.propertyTypes })}
+                        href={(scope?.url ?? ((f: Parameters<typeof searchUrl>[1]) => searchUrl(searchName, f)))({ minPrice: pr.minPrice, maxPrice: pr.maxPrice, amenities: pr.amenities, propertyTypes: pr.propertyTypes })}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`flex items-center justify-between px-6 py-4 transition hover:bg-gold-50 ${
@@ -1512,7 +1527,7 @@ export default async function CommunityPage({ params }: Props) {
                       rel="noopener noreferrer"
                       className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
-                      Search Listings
+                      {scope?.citywide ? `Search ${searchPlace} Listings` : 'Search Listings'}
                     </a>
                     <Link
                       href="/contact"
@@ -1599,7 +1614,7 @@ export default async function CommunityPage({ params }: Props) {
               rel="noopener noreferrer"
               className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
-              Search {community.name} Listings →
+              Search {searchPlace} Listings →
             </a>
             <Link
               href="/contact"
@@ -1615,13 +1630,13 @@ export default async function CommunityPage({ params }: Props) {
       <section className="bg-gradient-to-br from-gold-700 to-gold-500 px-6 py-16 sm:px-8">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-white">
-            {community.name} Listings
+            {searchPlace} Listings
           </p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-white sm:text-4xl">
             Ready to Find Your Home?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-white">
-            Browse all active MLS listings in {community.name} — updated daily. Or call us and
+            Browse all active MLS listings in {searchPlace} — updated daily. Or call us and
             we'll hand-pick homes that match your criteria.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
@@ -1631,7 +1646,7 @@ export default async function CommunityPage({ params }: Props) {
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-gold-700 shadow transition hover:bg-blue-50"
             >
-              Search {community.name} Listings
+              Search {searchPlace} Listings
             </a>
             <a
               href="tel:+15617837733"
