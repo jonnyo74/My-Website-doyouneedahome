@@ -16,9 +16,10 @@ import type { LaunchSite } from './types'
  * a Saturday, and the entries say plainly what they are.
  *
  * Two deliberate exclusions: "Cato's Bridge" and Loxahatchee River Road. Both
- * circulate locally as launches; neither appears in any agency inventory, and
- * Loxahatchee River Road is a private gated community. They are addressed in the
- * page copy so a reader who has heard the names gets an answer.
+ * circulate locally as launches; neither appears in any agency inventory.
+ * Loxahatchee River Road is a county-maintained residential road (county road
+ * centerline layer, checked December 2026). They are addressed in the page copy
+ * so a reader who has heard the names gets an answer.
  */
 export const launches: LaunchSite[] = [
   {

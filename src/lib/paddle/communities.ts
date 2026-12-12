@@ -90,15 +90,16 @@ export const paddleCommunities: PaddleCommunity[] = [
     water: 'Intracoastal',
     route: 'open',
     sourcing: 'corroborated',
-    housing: 'Condo — 215 units in ten low-rise buildings, built 1987 to 2015. Controlled access.',
+    housing: 'Condo — 172 units in ten low-rise buildings, built 1987 to 2016.',
     quote: 'launch kayaks and paddleboards from the marina',
     detail:
-      'A private 32-boat marina for craft up to forty feet, with deeded docks steps from the residences. Slips resell in the twenty to fifty-one foot range. The best paddle-specific find south of the inlet.',
+      'A marina on the Intracoastal with docks steps from the residences. County records show 19 slips owned as separate parcels, so not every home comes with one; check the length of any specific slip. The best paddle-specific find south of the inlet.',
     flag:
       'The launch language reads as marina-wide but is not confirmed in an association document. Ask the COA directly whether an owner without a slip may launch — that answer decides whether this belongs on a buyer’s list at all.',
     sources: [
       { label: 'Waterfront Properties — Bay Colony', href: 'https://www.waterfront-properties.com/junobeachbaycolony.php' },
       { label: 'Frankel Realty — Bay Colony', href: 'https://www.frankel-realty.com/bay-colony-juno-beach.php' },
+      { label: 'Palm Beach County Property Appraiser — unit and slip records', href: 'https://pbcpao.gov/' },
     ],
   },
   {
