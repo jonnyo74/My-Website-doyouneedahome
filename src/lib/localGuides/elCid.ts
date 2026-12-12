@@ -53,10 +53,11 @@ export const EL_CID: LocalGuide = {
   hero: {
     src: '/images/el-cid/el-cid-hero.webp',
     width: 1600,
-    height: 1067,
-    alt: 'Ivy-covered Mediterranean Revival house with an arched entry, tile roof and wood shutters',
-    caption: 'Illustrative Mediterranean Revival house in Florida. Not a home in El Cid.',
-    credit: 'Photo by Adrian Kusznirewicz / Unsplash',
+    height: 1000,
+    alt: 'White stucco Mediterranean Revival house with a barrel-tile entry roof and red ti plants in West Palm Beach',
+    // John places this in El Cid or Flamingo Park, so the caption stays at city level.
+    caption: 'A Mediterranean Revival home in West Palm Beach, December 2020.',
+    credit: 'Photo by John Oliver',
   },
   quickFacts: [
     { label: 'Setting', value: 'South of downtown, Dixie Highway to Flagler Drive' },

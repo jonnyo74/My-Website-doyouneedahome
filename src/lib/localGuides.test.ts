@@ -55,8 +55,11 @@ test('images exist, are credited, and carry no placeholder text', () => {
   }
 })
 
-test('the stock El Cid hero is labelled as not being El Cid', () => {
-  assert.match(getLocalGuide('el-cid')!.hero.caption ?? '', /Not a home in El Cid/)
+test('the El Cid hero is captioned by city, since its district is not certain', () => {
+  const { caption = '', alt, credit } = getLocalGuide('el-cid')!.hero
+  assert.match(caption, /West Palm Beach/)
+  assert.doesNotMatch(`${caption} ${alt}`, /El Cid|Flamingo Park/)
+  assert.equal(credit, 'Photo by John Oliver')
 })
 
 test('false claims are gone from the directory entries', () => {
