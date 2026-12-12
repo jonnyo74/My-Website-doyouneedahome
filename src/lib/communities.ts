@@ -2938,6 +2938,16 @@ export const neighborhoods: CommunityItem[] = [
     description: 'An ultra-exclusive barrier island community with oceanfront estates and exceptional privacy.',
     overview:
       'Jupiter Island is one of the most exclusive coastal addresses in Martin County, ideal for luxury buyers seeking oceanfront living with the highest level of privacy.',
+    photos: [
+      '/images/jupiter-island/jupiter-island-estate-palms-beach.jpg',
+      '/images/jupiter-island/jupiter-island-lawn-catamaran.jpg',
+      '/images/jupiter-island/jupiter-island-modern-home-dock.jpg',
+      '/images/jupiter-island/jupiter-island-home-boat-lift.jpg',
+      '/images/jupiter-island/jupiter-island-seawall-estate.jpg',
+      '/images/jupiter-island/jupiter-island-palms-private-dock.jpg',
+    ],
+    photoCredits: ['Photo: John Oliver'],
+    photoNote: 'Photographed from the water by John Oliver. Homes pictured are not necessarily for sale.',
     quickFacts: [
       { label: 'Homes', value: 'Oceanfront estate homes' },
       { label: 'Amenities', value: 'Private beaches, luxury privacy' },
