@@ -1,0 +1,166 @@
+{
+  "slug": "st-lucie-county-market-report-october-2026",
+  "title": "St. Lucie County Market Report",
+  "docTitle": "St. Lucie County Market Report | October 2026",
+  "resultsLabel": "October 2026 Results",
+  "dataMonth": "October 2026",
+  "priorMonth": "October 2025",
+  "county": "St. Lucie County",
+  "pages": [
+    "cover",
+    "glance",
+    "numbers",
+    "insights",
+    "buyers_sellers",
+    "cta"
+  ],
+  "source": "Source: BeachesMLS (Broward, Palm Beaches & St. Lucie Realtors®), October 2026.",
+  "siteUrl": "https://www.doyouneedahome.com",
+  "siteLabel": "doyouneedahome.com",
+  "ctaPath": "/contact",
+  "utm": {
+    "link": "utm_source=pdf&utm_medium=link&utm_campaign=st-lucie-2026-10",
+    "qr": "utm_source=pdf&utm_medium=qr&utm_campaign=st-lucie-2026-10"
+  },
+  "cta": {
+    "kicker": "Neighborhood game plan",
+    "headline": "Want a St. Lucie County game plan for your neighborhood?",
+    "button": "Build your game plan at doyouneedahome.com",
+    "qrCaption": "Scan to request<br>your game plan",
+    "headlineClass": "long"
+  },
+  "phone": "(561) 783-7733",
+  "phoneTel": "+15617837733",
+  "team": "DO Homes Group",
+  "brokerage": "Premier Brokers International",
+  "agents": [
+    {
+      "name": "Christine Dekant",
+      "credentials": "REALTOR® · RENE · GRI · CLA",
+      "photo": "assets/img/christine-dekant.jpg"
+    },
+    {
+      "name": "John Oliver",
+      "credentials": "REALTOR® · ABR · RENE · RSPS · SRS",
+      "photo": "assets/img/john-oliver.jpg"
+    }
+  ],
+  "segments": [
+    {
+      "key": "sfh",
+      "label": "Single-Family Homes",
+      "short": "Single-family",
+      "metrics": {
+        "closedSales": {
+          "label": "Closed sales",
+          "current": 389,
+          "prior": 483,
+          "pct": -19.5,
+          "fmt": "int"
+        },
+        "paidInCash": {
+          "label": "Paid in cash",
+          "current": 122,
+          "prior": 106,
+          "pct": 15.1,
+          "fmt": "int"
+        },
+        "medianPrice": {
+          "label": "Median sale price",
+          "current": 399950,
+          "prior": 390000,
+          "pct": 2.6,
+          "fmt": "usd"
+        },
+        "olpReceived": {
+          "label": "Original list price received",
+          "current": 95.9,
+          "prior": 95.0,
+          "pct": 0.9,
+          "fmt": "pct"
+        },
+        "daysToContract": {
+          "label": "Median days to contract",
+          "current": 49,
+          "prior": 47,
+          "pct": 4.3,
+          "fmt": "int"
+        },
+        "inventory": {
+          "label": "Active inventory",
+          "current": 2430,
+          "prior": 2421,
+          "pct": 0.4,
+          "fmt": "int"
+        },
+        "monthsSupply": {
+          "label": "Months of supply",
+          "current": 5.4,
+          "prior": 5.4,
+          "pct": 0.0,
+          "fmt": "dec1"
+        }
+      }
+    },
+    {
+      "key": "condo",
+      "label": "Condos & Townhomes",
+      "short": "Condo/townhome",
+      "metrics": {
+        "closedSales": {
+          "label": "Closed sales",
+          "current": 81,
+          "prior": 82,
+          "pct": -1.2,
+          "fmt": "int"
+        },
+        "paidInCash": {
+          "label": "Paid in cash",
+          "current": 40,
+          "prior": 43,
+          "pct": -7.0,
+          "fmt": "int"
+        },
+        "medianPrice": {
+          "label": "Median sale price",
+          "current": 320000,
+          "prior": 316450,
+          "pct": 1.1,
+          "fmt": "usd"
+        },
+        "olpReceived": {
+          "label": "Original list price received",
+          "current": 94.7,
+          "prior": 89.0,
+          "pct": 6.4,
+          "fmt": "pct"
+        },
+        "daysToContract": {
+          "label": "Median days to contract",
+          "current": 56,
+          "prior": 113,
+          "pct": -50.4,
+          "fmt": "int"
+        },
+        "inventory": {
+          "label": "Active inventory",
+          "current": 647,
+          "prior": 698,
+          "pct": -7.3,
+          "fmt": "int"
+        },
+        "monthsSupply": {
+          "label": "Months of supply",
+          "current": 7.9,
+          "prior": 9.1,
+          "pct": -13.2,
+          "fmt": "dec1"
+        }
+      }
+    }
+  ],
+  "cashShare": {
+    "sfh": 31.4,
+    "condo": 49.4
+  }
+}
