@@ -242,19 +242,8 @@ export default function JupiterCountryClubLanding() {
         </div>
       </section>
 
-      {/* Quick facts */}
-      <section className={`bg-slate-50 ${section}`} aria-labelledby="jcc-facts">
-        <div className={wrap}>
-          <p className={eyebrow}>Quick facts · Checked {REVIEWED.facts}</p>
-          <h2 id="jcc-facts" className={h2}>Jupiter Country Club at a glance</h2>
-          <div className="mt-6">
-            <ClubQuickFacts caption="Jupiter Country Club quick facts and where each comes from" facts={QUICK_FACTS} />
-          </div>
-        </div>
-      </section>
-
       {/* Listings */}
-      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="jcc-listings">
+      <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="jcc-listings">
         <div className={wrap}>
           <p className={eyebrow}>Live MLS feed · Active listings · This community only</p>
           <h2 id="jcc-listings" className={h2}>Jupiter Country Club homes for sale</h2>
@@ -286,6 +275,17 @@ export default function JupiterCountryClubLanding() {
           <p className="mt-6 text-sm leading-7 text-slate-600">
             <InquiryLink type="listing-alerts" className={textLink}>{JCC_LEAD_CTA} →</InquiryLink>
           </p>
+        </div>
+      </section>
+
+      {/* Quick facts */}
+      <section className={`${section}`} aria-labelledby="jcc-facts">
+        <div className={wrap}>
+          <p className={eyebrow}>Quick facts · Checked {REVIEWED.facts}</p>
+          <h2 id="jcc-facts" className={h2}>Jupiter Country Club at a glance</h2>
+          <div className="mt-6">
+            <ClubQuickFacts caption="Jupiter Country Club quick facts and where each comes from" facts={QUICK_FACTS} />
+          </div>
         </div>
       </section>
 

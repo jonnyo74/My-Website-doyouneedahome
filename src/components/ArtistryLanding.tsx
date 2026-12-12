@@ -205,6 +205,29 @@ export default function ArtistryLanding() {
         </div>
       </section>
 
+      {/* Listings */}
+      <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="artistry-listings">
+        <div className={wrap}>
+          <p className={eyebrow}>Live MLS feed</p>
+          <h2 id="artistry-listings" className={h2}>Homes for Sale in Artistry</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+            Every home below is filed in the MLS under an Artistry name, and listings from other communities with similar
+            names are left out. The feed updates each time the page opens.
+          </p>
+          <YlopoInit city={NAME} />
+          <a href={homesUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all Artistry homes in the full search →</a>
+          <div className="mt-6">
+            <ArtistryListings>
+              <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(ARTISTRY_HOMES_SCOPE))} />
+            </ArtistryListings>
+          </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <InquiryLink type="private-tour" className={btnPrimary}>Request a Private Showing</InquiryLink>
+            <InquiryLink type="current-inventory" className={btnOutline}>Ask About Current Artistry Homes</InquiryLink>
+          </div>
+        </div>
+      </section>
+
       {/* Overview */}
       <section id="overview" className={`scroll-mt-24 ${section}`} aria-labelledby="artistry-overview">
         <div className={`${wrap} max-w-4xl`}>
@@ -228,29 +251,6 @@ export default function ArtistryLanding() {
               enclave, not a walkable village, and it is a good fit if you want a gated single-family home with space for a pool
               without joining a club.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Listings */}
-      <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="artistry-listings">
-        <div className={wrap}>
-          <p className={eyebrow}>Live MLS feed</p>
-          <h2 id="artistry-listings" className={h2}>Homes for Sale in Artistry</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Every home below is filed in the MLS under an Artistry name, and listings from other communities with similar
-            names are left out. The feed updates each time the page opens.
-          </p>
-          <YlopoInit city={NAME} />
-          <a href={homesUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all Artistry homes in the full search →</a>
-          <div className="mt-6">
-            <ArtistryListings>
-              <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(ARTISTRY_HOMES_SCOPE))} />
-            </ArtistryListings>
-          </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <InquiryLink type="private-tour" className={btnPrimary}>Request a Private Showing</InquiryLink>
-            <InquiryLink type="current-inventory" className={btnOutline}>Ask About Current Artistry Homes</InquiryLink>
           </div>
         </div>
       </section>

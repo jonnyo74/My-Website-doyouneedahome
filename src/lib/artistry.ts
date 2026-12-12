@@ -26,8 +26,8 @@ export const QUICK_FACTS: { label: string; value: string }[] = [
 ]
 
 export const JUMP: [string, string][] = [
-  ['#overview', 'Overview'],
   ['#listings', 'Homes for sale'],
+  ['#overview', 'Overview'],
   ['#sold', 'Recent sales'],
   ['#homes', 'Floor plans'],
   ['#amenities', 'Clubhouse'],

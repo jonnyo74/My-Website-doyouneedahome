@@ -236,29 +236,6 @@ export default function BearsClubLanding() {
         </div>
       </section>
 
-      {/* The Nicklaus story and quick facts */}
-      <section id="legacy" className={`scroll-mt-24 ${section}`} aria-labelledby="bc-legacy">
-        <div className={wrap}>
-          <p className={eyebrow}>The Nicklaus legacy</p>
-          <h2 id="bc-legacy" className={h2}>A golf club first, with homes around it</h2>
-          <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-            <div className="space-y-4 leading-8 text-slate-700">
-              {LEGACY.map((p) => <p key={p}>{p}</p>)}
-            </div>
-            <aside className="self-start rounded-3xl border border-report-gold bg-slate-50 p-6">
-              <h3 className="font-serif text-xl font-semibold text-slate-900">How it differs</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-700">{DIFFERENCE}</p>
-              <a href="#compare" className={`mt-3 inline-block text-sm ${textLink}`}>Compare nine golf communities →</a>
-            </aside>
-          </div>
-          <h3 className={`mt-12 ${h3}`}>Quick facts</h3>
-          <div className="mt-5">
-            <ClubQuickFacts facts={QUICK_FACTS} caption="The Bear’s Club quick facts and their sources" />
-          </div>
-          <p className="mt-3 text-xs text-slate-500">Last verified {REVIEWED.facts}. Full source list at the foot of the page.</p>
-        </div>
-      </section>
-
       {/* Listings */}
       <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="bc-listings">
         <div className={wrap}>
@@ -290,6 +267,29 @@ export default function BearsClubLanding() {
             <InquiryLink type="listing-alerts">Receive Personalized Property Alerts</InquiryLink>
             <InquiryLink type="private-showing" className={btnOutline}>Request a Private Showing</InquiryLink>
           </div>
+        </div>
+      </section>
+
+      {/* The Nicklaus story and quick facts */}
+      <section id="legacy" className={`scroll-mt-24 ${section}`} aria-labelledby="bc-legacy">
+        <div className={wrap}>
+          <p className={eyebrow}>The Nicklaus legacy</p>
+          <h2 id="bc-legacy" className={h2}>A golf club first, with homes around it</h2>
+          <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div className="space-y-4 leading-8 text-slate-700">
+              {LEGACY.map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <aside className="self-start rounded-3xl border border-report-gold bg-slate-50 p-6">
+              <h3 className="font-serif text-xl font-semibold text-slate-900">How it differs</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-700">{DIFFERENCE}</p>
+              <a href="#compare" className={`mt-3 inline-block text-sm ${textLink}`}>Compare nine golf communities →</a>
+            </aside>
+          </div>
+          <h3 className={`mt-12 ${h3}`}>Quick facts</h3>
+          <div className="mt-5">
+            <ClubQuickFacts facts={QUICK_FACTS} caption="The Bear’s Club quick facts and their sources" />
+          </div>
+          <p className="mt-3 text-xs text-slate-500">Last verified {REVIEWED.facts}. Full source list at the foot of the page.</p>
         </div>
       </section>
 

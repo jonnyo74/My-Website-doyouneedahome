@@ -78,6 +78,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 const INQUIRY = 'club-inquiry'
 
 const JUMP: [string, string][] = [
+  ['#listings', 'Homes for sale'],
   ['#facts', 'Quick facts'],
   ['#neighborhoods', 'Neighborhoods'],
   ['#map', 'Map'],
@@ -87,7 +88,6 @@ const JUMP: [string, string][] = [
   ['#amenities', 'Amenities'],
   ['#town-center', 'Town Center'],
   ['#location', 'Location'],
-  ['#listings', 'Homes for sale'],
   ['#sold', 'Recently sold'],
   ['#sell', 'Home value'],
   ['#faqs', 'FAQs'],
@@ -246,6 +246,46 @@ export default function AvenirLanding() {
               ))}
             </ul>
           </nav>
+        </div>
+      </section>
+
+      {/* Listings */}
+      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="av-listings">
+        <div className={wrap}>
+          <p className={eyebrow}>Live MLS feed</p>
+          <h2 id="av-listings" className={h2}>Homes for Sale in Avenir</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+            Limited to the names the MLS uses for Avenir neighborhoods. The MLS feed mixes resale homes and builder
+            inventory, and the feed gives us no way to separate them, so there is no new-construction-only or
+            resale-only search here. Ask us and we will sort it for a specific neighborhood.
+          </p>
+          <YlopoInit city="Palm Beach Gardens" />
+          <ul className="mt-6 flex flex-wrap gap-3">
+            <li><a href={avenirSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Avenir homes →</a></li>
+            {PRICE_BANDS.map((b) => (
+              <li key={b.label}>
+                <a href={avenirSearchUrl(b.filter)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{b.label} →</a>
+              </li>
+            ))}
+            <li><a href={avenirSearchUrl(ACTIVE_ADULT_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Active adult (55+) →</a></li>
+            <li><a href={avenirSearchUrl(SOLD_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
+          </ul>
+          <div className="mt-6">
+            <AbacoaListings
+              slug={AVENIR_HOMES_SCOPE.slug}
+              scope={AVENIR_HOMES_SCOPE}
+              noun="homes"
+              areaNote="Avenir, Palm Beach Gardens"
+              inquiryType="current-inventory"
+              submitLabel="Request Current Avenir Homes"
+            >
+              <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(AVENIR_HOMES_SCOPE))} />
+            </AbacoaListings>
+          </div>
+          <p className="mt-6 text-sm leading-7 text-slate-700">
+            Looking for Panther National homes and homesites specifically?{' '}
+            <Link href="/communities/panther-national#listings" className={textLink}>See its own live listings →</Link>
+          </p>
         </div>
       </section>
 
@@ -542,46 +582,6 @@ export default function AvenirLanding() {
             </ScrollTable>
             <p className="mt-3 text-xs leading-5 text-slate-600">{LOCATION_NOTE}</p>
           </div>
-        </div>
-      </section>
-
-      {/* Listings */}
-      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="av-listings">
-        <div className={wrap}>
-          <p className={eyebrow}>Live MLS feed</p>
-          <h2 id="av-listings" className={h2}>Homes for Sale in Avenir</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Limited to the names the MLS uses for Avenir neighborhoods. The MLS feed mixes resale homes and builder
-            inventory, and the feed gives us no way to separate them, so there is no new-construction-only or
-            resale-only search here. Ask us and we will sort it for a specific neighborhood.
-          </p>
-          <YlopoInit city="Palm Beach Gardens" />
-          <ul className="mt-6 flex flex-wrap gap-3">
-            <li><a href={avenirSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Avenir homes →</a></li>
-            {PRICE_BANDS.map((b) => (
-              <li key={b.label}>
-                <a href={avenirSearchUrl(b.filter)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{b.label} →</a>
-              </li>
-            ))}
-            <li><a href={avenirSearchUrl(ACTIVE_ADULT_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Active adult (55+) →</a></li>
-            <li><a href={avenirSearchUrl(SOLD_FILTER)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
-          </ul>
-          <div className="mt-6">
-            <AbacoaListings
-              slug={AVENIR_HOMES_SCOPE.slug}
-              scope={AVENIR_HOMES_SCOPE}
-              noun="homes"
-              areaNote="Avenir, Palm Beach Gardens"
-              inquiryType="current-inventory"
-              submitLabel="Request Current Avenir Homes"
-            >
-              <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(AVENIR_HOMES_SCOPE))} />
-            </AbacoaListings>
-          </div>
-          <p className="mt-6 text-sm leading-7 text-slate-700">
-            Looking for Panther National homes and homesites specifically?{' '}
-            <Link href="/communities/panther-national#listings" className={textLink}>See its own live listings →</Link>
-          </p>
         </div>
       </section>
 

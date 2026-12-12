@@ -188,41 +188,6 @@ export default function PgaNationalLanding() {
         </div>
       </section>
 
-      {/* Jump links */}
-      <nav aria-label="On this page" className="border-b border-slate-200 bg-white px-6 py-3 sm:px-8">
-        <ul className={`${wrap} flex gap-x-5 gap-y-2 overflow-x-auto whitespace-nowrap text-sm font-semibold text-slate-700 sm:flex-wrap`}>
-          {JUMP.map(([href, label]) => (
-            <li key={href}><a href={href} className="hover:text-gold-700">{label}</a></li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* Intro and at a glance */}
-      <section id="overview" className={`scroll-mt-24 ${section}`} aria-labelledby="pga-overview">
-        <div className={wrap}>
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-            <div>
-              <p className={eyebrow}>The community</p>
-              <h2 id="pga-overview" className={h2}>What PGA National is</h2>
-              <div className="mt-5 space-y-4 leading-8 text-slate-600">
-                {HUB_INTRO.map((p) => (<p key={p.slice(0, 32)}>{p}</p>))}
-              </div>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <InquiryLink type="neighborhood-match" className={btnPrimary}>Help Me Choose a Neighborhood</InquiryLink>
-                <a href="#compare" className={btnOutline}>Compare All {GUIDE_LIST.length} Neighborhoods</a>
-              </div>
-            </div>
-            <div>
-              <p className={eyebrow}>At a glance</p>
-              <h2 className={h2}>PGA National at a glance</h2>
-              <div className="mt-6">
-                <ClubQuickFacts facts={HUB_FACTS} caption="PGA National quick facts, each with its source" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Listings */}
       <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="pga-listings">
         <div className={wrap}>
@@ -258,6 +223,41 @@ export default function PgaNationalLanding() {
               The search site finds homes by the community name the listing agent typed, so it can miss a home entered under a neighborhood
               or plat name. The cards above are matched by address and do not have that gap.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Jump links */}
+      <nav aria-label="On this page" className="border-b border-slate-200 bg-white px-6 py-3 sm:px-8">
+        <ul className={`${wrap} flex gap-x-5 gap-y-2 overflow-x-auto whitespace-nowrap text-sm font-semibold text-slate-700 sm:flex-wrap`}>
+          {JUMP.map(([href, label]) => (
+            <li key={href}><a href={href} className="hover:text-gold-700">{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Intro and at a glance */}
+      <section id="overview" className={`scroll-mt-24 ${section}`} aria-labelledby="pga-overview">
+        <div className={wrap}>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+            <div>
+              <p className={eyebrow}>The community</p>
+              <h2 id="pga-overview" className={h2}>What PGA National is</h2>
+              <div className="mt-5 space-y-4 leading-8 text-slate-600">
+                {HUB_INTRO.map((p) => (<p key={p.slice(0, 32)}>{p}</p>))}
+              </div>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <InquiryLink type="neighborhood-match" className={btnPrimary}>Help Me Choose a Neighborhood</InquiryLink>
+                <a href="#compare" className={btnOutline}>Compare All {GUIDE_LIST.length} Neighborhoods</a>
+              </div>
+            </div>
+            <div>
+              <p className={eyebrow}>At a glance</p>
+              <h2 className={h2}>PGA National at a glance</h2>
+              <div className="mt-6">
+                <ClubQuickFacts facts={HUB_FACTS} caption="PGA National quick facts, each with its source" />
+              </div>
+            </div>
           </div>
         </div>
       </section>

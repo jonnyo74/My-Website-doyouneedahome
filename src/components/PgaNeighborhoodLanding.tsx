@@ -162,6 +162,35 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* Listings: this neighborhood only, with its own price filters */}
+      <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="pga-n-listings">
+        <div className={wrap}>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className={eyebrow}>Live MLS feed</p>
+              <h2 id="pga-n-listings" className={h2}>Homes for sale in {n.name}</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
+                Only homes at {n.name} addresses appear here. Filter by price with the buttons; the ranges are set from what {n.name} homes
+                have actually sold for.
+              </p>
+            </div>
+          </div>
+          <PgaListings
+            key={slug}
+            neighborhood={slug}
+            name={n.name}
+            bands={g.bands}
+            fullSearchUrl={g.fullSearchUrl}
+            fullSearchLabel={`Open a ${n.name} search on our search site`}
+            empty={emptyState}
+          />
+          <p className="mt-4 text-sm text-slate-600">
+            Looking beyond {n.name}?{' '}
+            <Link href={`${HUB_PATH}#listings`} className={textLink}>Browse all PGA National homes for sale →</Link>
+          </p>
+        </div>
+      </section>
+
       {/* Overview and at a glance */}
       <section className={section} aria-labelledby="pga-n-overview">
         <div className={`${wrap} grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]`}>
@@ -192,35 +221,6 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
               show the middle 80 percent of {condo ? 'units' : 'homes'}.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Listings: this neighborhood only, with its own price filters */}
-      <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="pga-n-listings">
-        <div className={wrap}>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className={eyebrow}>Live MLS feed</p>
-              <h2 id="pga-n-listings" className={h2}>Homes for sale in {n.name}</h2>
-              <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-                Only homes at {n.name} addresses appear here. Filter by price with the buttons; the ranges are set from what {n.name} homes
-                have actually sold for.
-              </p>
-            </div>
-          </div>
-          <PgaListings
-            key={slug}
-            neighborhood={slug}
-            name={n.name}
-            bands={g.bands}
-            fullSearchUrl={g.fullSearchUrl}
-            fullSearchLabel={`Open a ${n.name} search on our search site`}
-            empty={emptyState}
-          />
-          <p className="mt-4 text-sm text-slate-600">
-            Looking beyond {n.name}?{' '}
-            <Link href={`${HUB_PATH}#listings`} className={textLink}>Browse all PGA National homes for sale →</Link>
-          </p>
         </div>
       </section>
 
