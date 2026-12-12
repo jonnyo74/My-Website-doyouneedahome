@@ -32,4 +32,5 @@ The northern districts lie far outside both lines. The 65 dB line ends just east
 
 - DNL is a yearly average. People outside the 60 line still hear aircraft, and the FAA changed PBI departure procedures in January 2026.
 - The pages link to the airport's noise office for flight tracks; they do not describe flight paths in more detail.
+- The traced lines are drawn on the three district maps (src/lib/historicWpb/pbiNoise.ts), captioned as approximate. Regenerate that file if the contours are redone.
 - Redo this check when the airport publishes new contours.

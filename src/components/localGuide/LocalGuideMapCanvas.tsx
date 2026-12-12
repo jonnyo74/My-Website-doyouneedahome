@@ -10,6 +10,8 @@ import type { GuideMapData, LngLat } from '@/lib/localGuides/types'
 
 const INK = '#0f2233'
 const GOLD = '#a8832d'
+/** Context zones (airport noise): a muted red, kept under the gold boundary. */
+export const ZONE = '#b4413a'
 const FONT = 'var(--font-sans, system-ui, sans-serif)'
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
@@ -33,6 +35,12 @@ export default function LocalGuideMapCanvas({ data }: { data: GuideMapData }) {
     const fit = () => map.fitBounds(bounds, { padding: [24, 24], maxZoom: 18, animate: false })
     fit()
 
+    for (const z of data.zones ?? []) {
+      const strong = z.tone === 'strong'
+      for (const ring of z.rings) {
+        L.polygon(ring.map(ll), { color: ZONE, weight: 2, opacity: 0.85, dashArray: '6 5', fillColor: ZONE, fillOpacity: strong ? 0.3 : 0.17, interactive: false }).addTo(map)
+      }
+    }
     for (const ring of data.boundary) {
       L.polygon(ring.map(ll), { color: GOLD, weight: 3, fillColor: GOLD, fillOpacity: 0.14, interactive: false }).addTo(map)
     }
