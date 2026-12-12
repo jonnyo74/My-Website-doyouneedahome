@@ -1,5 +1,5 @@
-// Hero and share images for /communities/sonoma-isles.
-//  * the hero and OG card are cut from Palm Beach County's public aerial photography of the
+// Aerial and model-home images for /communities/sonoma-isles (hero and share card: build-sonoma-isles-pool-hero.mjs).
+//  * the aerial is cut from Palm Beach County's public aerial photography of the
 //    community itself (cropped and resized, mild saturation lift; nothing added or removed)
 //  * the model-home photographs are John Oliver's originals already in the repository,
 //    re-encoded to WebP and renamed for what they show (the originals stay untouched)
@@ -33,15 +33,6 @@ const hh = await sharp(out('sonoma-isles-aerial.webp')).metadata()
 await sharp(out('sonoma-isles-aerial.webp')).extract({ left: 0, top: Math.round(hh.height * 0.27), width: hh.width, height: 900 }).webp({ quality: 74 }).toFile(out('sonoma-isles-aerial-wide.webp'))
 const meta = await sharp(out('sonoma-isles-aerial.webp')).metadata()
 console.log('aerial', meta.width, meta.height)
-
-const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B1929" stop-opacity="0.92"/><stop offset="0.42" stop-color="#0B1929" stop-opacity="0.8"/><stop offset="0.7" stop-color="#0B1929" stop-opacity="0"/></linearGradient></defs>
-<rect width="1200" height="630" fill="url(#g)"/>
-<g fill="#fff" font-family="Georgia, serif" font-size="64" font-weight="700"><text x="56" y="250">Sonoma Isles</text><text x="56" y="326">Jupiter, Florida</text></g>
-<text x="56" y="388" font-family="Georgia, serif" font-size="28" fill="#E2C581">Homes for sale and real estate guide</text>
-<g font-family="Arial, sans-serif" font-size="20" fill="#E2E8F0"><text x="56" y="560">DO Homes Group</text><text x="56" y="590">Aerial: Palm Beach County, 2026</text></g></svg>`
-const share = await sharp(src).removeAlpha().modulate({ saturation: 1.12, brightness: 1.06 }).resize({ width: 1200, height: 630, fit: 'cover', position: 'attention' }).toBuffer()
-await sharp(share).composite([{ input: Buffer.from(card) }]).jpeg({ quality: 82, mozjpeg: true }).toFile(out('sonoma-isles-og.jpg'))
 
 const PHOTOS = [
   ['sonoma-isles-001.jpeg', 'sonoma-isles-model-dining-lake-view.webp'],

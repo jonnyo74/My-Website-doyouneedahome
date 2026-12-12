@@ -28,13 +28,13 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 const INQUIRY = 'club-inquiry'
 
 const JUMP: [string, string][] = [
+  ['#listings', 'Homes for sale'],
   ['#overview', 'Overview'],
   ['#map', 'Map'],
   ['#homes', 'Homes & floor plans'],
   ['#amenities', 'Clubhouse & video'],
   ['#location', 'Location'],
   ['#buyers', 'Buying'],
-  ['#listings', 'Homes for sale'],
   ['#sold', 'Recently sold'],
   ['#sellers', 'Selling'],
   ['#compare', 'Compare'],
@@ -99,11 +99,11 @@ export default function SonomaIslesLanding() {
 
       <DeferredContactCta untilPast="sonoma-jump-links" />
 
-      {/* Hero: bright, no dark overlay. County aerial of the community itself; no original exterior photograph exists yet. */}
+      {/* Hero: bright, no overlay. Phones crop the sides a little; wider screens show the whole frame. */}
       <section id="sonoma-hero" className="border-b border-slate-200 bg-gradient-to-b from-sky-50 via-amber-50/50 to-white">
-        <div className="relative h-[260px] w-full sm:h-[400px] lg:h-[520px]">
-          <Image src={HERO.src} alt={HERO.alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover object-[45%_50%]" />
-          <p className="absolute bottom-2 right-3 rounded bg-white/85 px-2 py-0.5 text-[11px] text-slate-700">{AERIAL_CREDIT}</p>
+        <div className="relative aspect-[16/9] w-full sm:aspect-[1920/798] sm:max-h-[600px]">
+          <Image src={HERO.src} alt={HERO.alt} fill priority fetchPriority="high" sizes="(max-width: 639px) 135vw, 100vw" className="object-cover object-[50%_65%]" />
+          <p className="absolute bottom-2 right-3 rounded bg-white/85 px-2 py-0.5 text-[11px] text-slate-700">{PHOTO_CREDIT}</p>
         </div>
         <div className={`${wrap} px-6 pb-12 pt-10 sm:px-8 sm:pt-14`}>
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -128,7 +128,7 @@ export default function SonomaIslesLanding() {
                 fitness center. This is a local Realtor’s guide to how it lives, what to ask before you buy or sell, and what is for sale right now.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-                <a href="#listings" className={btnPrimary}>Search Sonoma Isles homes</a>
+                <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
                 <InquiryLink type="private-tour" className={btnOutline}>Request a showing</InquiryLink>
                 <InquiryLink type="home-valuation" className={btnOutline}>What is my Sonoma Isles home worth?</InquiryLink>
               </div>
@@ -149,6 +149,27 @@ export default function SonomaIslesLanding() {
               ))}
             </ul>
           </nav>
+        </div>
+      </section>
+
+      {/* Listings: directly after the introduction (community page placement standard). */}
+      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="sonoma-listings">
+        <div className={wrap}>
+          <p className={eyebrow}>Live MLS feed</p>
+          <h2 id="sonoma-listings" className={h2}>Homes for Sale in Sonoma Isles</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+            Limited to the names the MLS uses for Sonoma Isles, in Jupiter. Listings update from the MLS each time the page opens.
+          </p>
+          <YlopoInit city="Jupiter" />
+          <ul className="mt-6 flex flex-wrap gap-3">
+            <li><a href={sonomaSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Sonoma Isles homes →</a></li>
+            <li><a href={sonomaSearchUrl({ sold: true })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
+          </ul>
+          <div className="mt-8">
+            <AbacoaListings slug={SONOMA_HOMES_SCOPE.slug} scope={SONOMA_HOMES_SCOPE} noun="homes" areaNote="Sonoma Isles, Jupiter" inquiryType="current-inventory" submitLabel="Request Current Sonoma Isles Homes">
+              <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(SONOMA_HOMES_SCOPE))} />
+            </AbacoaListings>
+          </div>
         </div>
       </section>
 
@@ -344,27 +365,6 @@ export default function SonomaIslesLanding() {
             <a href={COST_LINKS.flood} {...ext} className={textLink}>FEMA flood map →</a>
             <InquiryLink type="home-costs" className={textLink}>Request current ownership costs</InquiryLink>
           </p>
-        </div>
-      </section>
-
-      {/* Listings */}
-      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="sonoma-listings">
-        <div className={wrap}>
-          <p className={eyebrow}>Live MLS feed</p>
-          <h2 id="sonoma-listings" className={h2}>Homes for Sale in Sonoma Isles</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Limited to the names the MLS uses for Sonoma Isles, in Jupiter. Listings update from the MLS each time the page opens.
-          </p>
-          <YlopoInit city="Jupiter" />
-          <ul className="mt-6 flex flex-wrap gap-3">
-            <li><a href={sonomaSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Sonoma Isles homes →</a></li>
-            <li><a href={sonomaSearchUrl({ sold: true })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
-          </ul>
-          <div className="mt-8">
-            <AbacoaListings slug={SONOMA_HOMES_SCOPE.slug} scope={SONOMA_HOMES_SCOPE} noun="homes" areaNote="Sonoma Isles, Jupiter" inquiryType="current-inventory" submitLabel="Request Current Sonoma Isles Homes">
-              <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(SONOMA_HOMES_SCOPE))} />
-            </AbacoaListings>
-          </div>
         </div>
       </section>
 

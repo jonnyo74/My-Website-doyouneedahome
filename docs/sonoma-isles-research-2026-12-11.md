@@ -14,7 +14,7 @@
 HOA dues, gate staffing, CDD status, build dates by plat, Clubview/Pinnacle specs, school assignments or ratings.
 
 ## Photography
-No original exterior or lake photo exists in the repo or on this machine. The hero is the 2026 Palm Beach County aerial (credited on the page, same precedent as Jupiter Country Club). Five model-home interiors were re-encoded to WebP. A shot list for John: gate entry, clubhouse exterior, pool deck, a lake-view backyard, a street scene on Sonoma Isles Circle.
+Hero and share card: John's photograph of the community pool (`Doyouneedphotos/Sonoma Isles/pool.jpg`, 1920x798). That OneDrive folder also holds about 115 model-home photographs (interiors, private pools, lake-view lanais, exteriors) not yet used on the page. The 2026 county aerial stays in the overview.
 
 ## Not included
 Rialto and Bridgewater are not in the comparison table because DYNAH has no pages for them.
