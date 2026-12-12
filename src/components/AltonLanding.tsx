@@ -7,6 +7,7 @@ import AltonMapLazy from '@/components/altonMap/AltonMapLazy'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
+import SchoolsEducation from '@/components/SchoolsEducation'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import { btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
@@ -27,6 +28,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 const INQUIRY = 'club-inquiry'
 
 const JUMP: [string, string][] = [
+  ['#listings', 'Homes for sale'],
   ['#overview', 'Overview'],
   ['#map', 'Map'],
   ['#homes', 'Homes'],
@@ -36,7 +38,6 @@ const JUMP: [string, string][] = [
   ['#costs', 'Ownership costs'],
   ['#buyers', 'Buying'],
   ['#sellers', 'Selling'],
-  ['#listings', 'Homes for sale'],
   ['#sold', 'Recently sold'],
   ['#compare', 'Compare'],
   ['#faqs', 'FAQs'],
@@ -163,6 +164,42 @@ export default function AltonLanding() {
               ))}
             </ul>
           </nav>
+        </div>
+      </section>
+
+      {/* Listings */}
+      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="alton-listings">
+        <div className={wrap}>
+          <p className={eyebrow}>Live MLS feed</p>
+          <h2 id="alton-listings" className={h2}>Homes for Sale in Alton</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+            Limited to the names the MLS uses for Alton, in Palm Beach Gardens. Listings update from the MLS each time the page opens.
+          </p>
+          <YlopoInit city="Palm Beach Gardens" />
+          <ul className="mt-6 flex flex-wrap gap-3">
+            <li><a href={altonSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Alton homes →</a></li>
+            <li><a href={altonSearchUrl({ propertyTypes: ['house'] })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Single-family →</a></li>
+            <li><a href={altonSearchUrl({ propertyTypes: ['townhouse'] })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Townhomes →</a></li>
+            <li><a href={altonSearchUrl({ sold: true })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
+          </ul>
+          <div className="mt-8 grid gap-10">
+            <div>
+              <h3 className="font-serif text-2xl font-semibold text-slate-900">Single-family homes</h3>
+              <div className="mt-4">
+                <AbacoaListings slug={ALTON_HOMES_SCOPE.slug} scope={ALTON_HOMES_SCOPE} noun="homes" areaNote="Alton, Palm Beach Gardens" inquiryType="current-inventory" submitLabel="Request Current Alton Homes">
+                  <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(ALTON_HOMES_SCOPE))} />
+                </AbacoaListings>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-serif text-2xl font-semibold text-slate-900">Townhomes</h3>
+              <div className="mt-4">
+                <AbacoaListings slug={ALTON_TOWNHOMES_SCOPE.slug} scope={ALTON_TOWNHOMES_SCOPE} noun="townhomes" areaNote="Alton, Palm Beach Gardens" inquiryType="current-inventory" submitLabel="Request Current Alton Townhomes">
+                  <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(ALTON_TOWNHOMES_SCOPE))} />
+                </AbacoaListings>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -364,6 +401,8 @@ export default function AltonLanding() {
         </div>
       </section>
 
+      <SchoolsEducation slug="alton" parentCitySlug="palm-beach-gardens" />
+
       {/* Costs */}
       <section id="costs" className={`scroll-mt-24 ${section}`} aria-labelledby="alton-costs">
         <div className={wrap}>
@@ -413,42 +452,6 @@ export default function AltonLanding() {
                 <li key={b.t}><p className="font-semibold text-slate-900">{b.t}</p><p className="mt-1 text-sm leading-7 text-slate-700">{b.d}</p></li>
               ))}
             </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Listings */}
-      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="alton-listings">
-        <div className={wrap}>
-          <p className={eyebrow}>Live MLS feed</p>
-          <h2 id="alton-listings" className={h2}>Homes for Sale in Alton</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Limited to the names the MLS uses for Alton, in Palm Beach Gardens. Listings update from the MLS each time the page opens.
-          </p>
-          <YlopoInit city="Palm Beach Gardens" />
-          <ul className="mt-6 flex flex-wrap gap-3">
-            <li><a href={altonSearchUrl()} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All Alton homes →</a></li>
-            <li><a href={altonSearchUrl({ propertyTypes: ['house'] })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Single-family →</a></li>
-            <li><a href={altonSearchUrl({ propertyTypes: ['townhouse'] })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Townhomes →</a></li>
-            <li><a href={altonSearchUrl({ sold: true })} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
-          </ul>
-          <div className="mt-8 grid gap-10">
-            <div>
-              <h3 className="font-serif text-2xl font-semibold text-slate-900">Single-family homes</h3>
-              <div className="mt-4">
-                <AbacoaListings slug={ALTON_HOMES_SCOPE.slug} scope={ALTON_HOMES_SCOPE} noun="homes" areaNote="Alton, Palm Beach Gardens" inquiryType="current-inventory" submitLabel="Request Current Alton Homes">
-                  <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(ALTON_HOMES_SCOPE))} />
-                </AbacoaListings>
-              </div>
-            </div>
-            <div>
-              <h3 className="font-serif text-2xl font-semibold text-slate-900">Townhomes</h3>
-              <div className="mt-4">
-                <AbacoaListings slug={ALTON_TOWNHOMES_SCOPE.slug} scope={ALTON_TOWNHOMES_SCOPE} noun="townhomes" areaNote="Alton, Palm Beach Gardens" inquiryType="current-inventory" submitLabel="Request Current Alton Townhomes">
-                  <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(ALTON_TOWNHOMES_SCOPE))} />
-                </AbacoaListings>
-              </div>
-            </div>
           </div>
         </div>
       </section>

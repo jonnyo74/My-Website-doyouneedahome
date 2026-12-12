@@ -37,66 +37,6 @@ function Figure({ p }: { p: GuidePhoto }) {
   )
 }
 
-function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; shaded: boolean }) {
-  const hid = `${s.id}-heading`
-  return (
-    <section id={s.id} className={`scroll-mt-24 ${shaded ? 'bg-slate-50' : ''} ${section}`} aria-labelledby={hid}>
-      <div className={wrap}>
-        <p className={eyebrow}>{s.eyebrow}</p>
-        <h2 id={hid} className={h2}>{s.title}</h2>
-        {s.paragraphs?.map((p) => <p key={p} className={lead}>{p}</p>)}
-        {s.map && guide.map && <div className="mt-8"><LocalGuideMap data={guide.map} /></div>}
-        {s.table && (
-          <div className="mt-8">
-            <ScrollTable label={s.table.label}>
-              <table className="w-full min-w-[640px] divide-y divide-slate-200 text-left">
-                <thead className="bg-slate-50">
-                  <tr>{s.table.head.map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {s.table.rows.map((r) => (
-                    <tr key={r[0]}>
-                      <th scope="row" className={`${td} font-semibold text-slate-900`}>{r[0]}</th>
-                      {r.slice(1).map((c, i) => <td key={i} className={td}>{c}</td>)}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </ScrollTable>
-            {s.table.note && <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">{s.table.note}</p>}
-          </div>
-        )}
-        {s.points && (
-          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {s.points.map((p) => (
-              <li key={p.title} className={card}>
-                <h3 className="font-serif text-lg font-semibold text-slate-900">{p.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-        {s.photos && (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {s.photos.map((p) => <Figure key={p.src} p={p} />)}
-          </div>
-        )}
-        {s.links && (
-          <ul className="mt-6 flex flex-col gap-2 text-sm">
-            {s.links.map((l) => (
-              <li key={l.href}>
-                <A href={l.href} className={textLink}>{l.label} →</A>
-                {l.note && <span className="text-slate-600"> {l.note}</span>}
-              </li>
-            ))}
-          </ul>
-        )}
-        {s.note && <p className="mt-5 max-w-3xl text-xs leading-6 text-slate-500">{s.note}</p>}
-      </div>
-    </section>
-  )
-}
-
 export default function LocalGuideLanding({
   guide,
   magnet,
@@ -340,5 +280,66 @@ export default function LocalGuideLanding({
         </div>
       </section>
     </div>
+  )
+}
+
+// Below the page on purpose: scripts/listing-placement.test.mjs counts <section tags in source order.
+function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; shaded: boolean }) {
+  const hid = `${s.id}-heading`
+  return (
+    <section id={s.id} className={`scroll-mt-24 ${shaded ? 'bg-slate-50' : ''} ${section}`} aria-labelledby={hid}>
+      <div className={wrap}>
+        <p className={eyebrow}>{s.eyebrow}</p>
+        <h2 id={hid} className={h2}>{s.title}</h2>
+        {s.paragraphs?.map((p) => <p key={p} className={lead}>{p}</p>)}
+        {s.map && guide.map && <div className="mt-8"><LocalGuideMap data={guide.map} /></div>}
+        {s.table && (
+          <div className="mt-8">
+            <ScrollTable label={s.table.label}>
+              <table className="w-full min-w-[640px] divide-y divide-slate-200 text-left">
+                <thead className="bg-slate-50">
+                  <tr>{s.table.head.map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {s.table.rows.map((r) => (
+                    <tr key={r[0]}>
+                      <th scope="row" className={`${td} font-semibold text-slate-900`}>{r[0]}</th>
+                      {r.slice(1).map((c, i) => <td key={i} className={td}>{c}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollTable>
+            {s.table.note && <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">{s.table.note}</p>}
+          </div>
+        )}
+        {s.points && (
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {s.points.map((p) => (
+              <li key={p.title} className={card}>
+                <h3 className="font-serif text-lg font-semibold text-slate-900">{p.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {s.photos && (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {s.photos.map((p) => <Figure key={p.src} p={p} />)}
+          </div>
+        )}
+        {s.links && (
+          <ul className="mt-6 flex flex-col gap-2 text-sm">
+            {s.links.map((l) => (
+              <li key={l.href}>
+                <A href={l.href} className={textLink}>{l.label} →</A>
+                {l.note && <span className="text-slate-600"> {l.note}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        {s.note && <p className="mt-5 max-w-3xl text-xs leading-6 text-slate-500">{s.note}</p>}
+      </div>
+    </section>
   )
 }

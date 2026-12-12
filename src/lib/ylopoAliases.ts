@@ -54,6 +54,22 @@ export const YLOPO_ALIASES: Record<string, string[]> = {
   ],
 }
 
+// Neighborhoods whose homes are filed outside the parent city the page sits
+// under, keyed like YLOPO_ALIASES. The widget uses these locations as they are.
+//
+// Jupiter Island (2026-12-12): the page belongs to Jupiter, but the Town of
+// Jupiter Island is filed mostly under Hobe Sound, partly under its own city.
+// A Jupiter search returned nothing. The union below returned 17 homes, all
+// ZIP 33455 on the island.
+export const YLOPO_NEIGHBORHOOD_SEARCHES: Record<string, YlopoLocation[]> = {
+  'Jupiter Island': [
+    { community: 'Jupiter Island', city: 'Hobe Sound', state: 'FL' },
+    { subdivision: 'Jupiter Island', city: 'Hobe Sound', state: 'FL' },
+    { subdivision: 'Jupiter Island', city: 'Jupiter Island', state: 'FL' },
+    { city: 'Jupiter Island', state: 'FL' },
+  ],
+}
+
 export function getYlopoAliases(name: string): string[] {
   return YLOPO_ALIASES[name] ?? []
 }

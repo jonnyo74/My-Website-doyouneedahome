@@ -1,5 +1,7 @@
 # Master-planned community framework
 
+> **Listings come first.** Directly under the hero, before any editorial: see [community-page-standard.md](community-page-standard.md).
+
 How the PGA National hub and its 42 neighborhood pages are built, written so the
 next hub (Avenir, then Tradition) can reuse it without changing the architecture.
 
@@ -22,8 +24,8 @@ next hub (Avenir, then Tradition) can reuse it without changing the architecture
 
 ## Hub template
 
-`components/PgaNationalLanding.tsx`, in order: hero, jump links, overview with
-sourced facts, all listings, map, directory by home type, filterable comparison,
+`components/PgaNationalLanding.tsx`, in order: hero, jump links, all listings,
+overview with sourced facts, map, directory by home type, filterable comparison,
 golf, membership and cost layers, amenities, history, nearby communities, FAQs,
 one inquiry form, authorship and source register.
 
@@ -119,9 +121,17 @@ the sitemap), research date and sources on the page, established URLs never chan
   internal links
 - Phone width: no sideways scroll, map readable, comparison usable
 - Listings: spot-check addresses against the neighborhood, filters, empty state
+- Schools: `npm run audit:schools -- <base-url>` reports one section per page
 - Form: one local submission with a test identity
 - After merge: sitemap, live spot check. Indexing is checked in Search Console, not
   assumed.
+
+## Schools
+
+Every hub and neighborhood page renders `<SchoolsEducation>` once, before the FAQs: two
+links (GreatSchools, the district locator) and a disclaimer, with no school names,
+ratings or assignments. See `docs/schools-education.md`. Add the new slug to
+`src/lib/schools.ts` if it has no parent city and no `-pga-national` / `-avenir` suffix.
 
 ## Starting the next hub
 

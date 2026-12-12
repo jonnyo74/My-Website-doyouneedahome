@@ -18,6 +18,7 @@ import CommunitySoldSection from '@/components/CommunitySoldSection'
 import { AVENIR_SOLD, avenirHoodSold } from '@/lib/avenirSold'
 import type { HoodPage } from '@/lib/avenirHoods/types'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // One Avenir neighborhood page. Shared structure, separate copy: every sentence
 // of editorial comes from the HoodPage object. Figures come from the county
@@ -85,12 +86,12 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
   const scope = page.listings.scope
   const searchUrl = scope ? avenirSearchUrl({ seniorOnly: page.listings.seniorOnly }, scope.locations) : null
   const JUMP: [string, string][] = [
+    ['#listings', 'Homes for sale'],
     ['#facts', 'Quick facts'],
     ['#map', 'Map'],
     ['#homes', 'Homes and plans'],
     ['#amenities', 'Amenities'],
     ['#costs', 'Costs'],
-    ['#listings', 'Homes for sale'],
     ['#sold', 'Recently sold'],
     ...(page.newConstruction ? ([['#new-construction', 'New construction']] as [string, string][]) : []),
     ['#sell', 'Home value'],
@@ -168,6 +169,46 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           ) : (
             <AvenirHeroPhoto neighborhood={page.fullName} />
           )}
+        </div>
+      </section>
+
+      {/* Listings */}
+      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="ah-listings">
+        <div className={wrap}>
+          <p className={eyebrow}>Live MLS feed</p>
+          <h2 id="ah-listings" className={h2}>Homes for Sale in {page.name}</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{page.listings.note}</p>
+          {scope && searchUrl ? (
+            <>
+              <YlopoInit city="Palm Beach Gardens" />
+              <ul className="mt-6 flex flex-wrap gap-3">
+                <li><a href={searchUrl} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All {page.name} homes →</a></li>
+                {page.listings.bands.map(([label, min, max]) => (
+                  <li key={label}>
+                    <a href={avenirSearchUrl({ minPrice: min, maxPrice: max, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{label} →</a>
+                  </li>
+                ))}
+                <li><a href={avenirSearchUrl({ sold: true, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
+              </ul>
+              <div className="mt-6">
+                <AbacoaListings slug={scope.slug} scope={scope} noun="homes" areaNote={`${page.name} at Avenir, Palm Beach Gardens`} inquiryType="current-inventory" submitLabel={`Request Current ${page.name} Homes`}>
+                  <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(scope))} />
+                </AbacoaListings>
+              </div>
+            </>
+          ) : (
+            <div className="mt-6 rounded-3xl border-2 border-dashed border-report-gold-dark bg-amber-50/50 p-7 lg:flex lg:items-center lg:justify-between lg:gap-8">
+              <div className="max-w-2xl">
+                <h3 className="font-serif text-xl font-semibold text-slate-900">No {page.name} homes in the MLS yet</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-700">There are no homes in the MLS for this neighborhood yet. Tell us what you are looking for and we will ask the builders what is coming and when.</p>
+              </div>
+              <div className="mt-5 flex-shrink-0 lg:mt-0"><InquiryLink type="current-inventory" className={btnPrimary}>Ask what is coming</InquiryLink></div>
+            </div>
+          )}
+          <p className="mt-6 text-sm text-slate-700">
+            Comparing neighborhoods? <Link href={HUB} className={textLink}>See every Avenir neighborhood side by side</Link>, or the{' '}
+            <Link href="/communities/panther-national" className={textLink}>Panther National guide</Link>.
+          </p>
         </div>
       </section>
 
@@ -369,46 +410,6 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
         </div>
       </section>
 
-      {/* Listings */}
-      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="ah-listings">
-        <div className={wrap}>
-          <p className={eyebrow}>Live MLS feed</p>
-          <h2 id="ah-listings" className={h2}>Homes for Sale in {page.name}</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{page.listings.note}</p>
-          {scope && searchUrl ? (
-            <>
-              <YlopoInit city="Palm Beach Gardens" />
-              <ul className="mt-6 flex flex-wrap gap-3">
-                <li><a href={searchUrl} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All {page.name} homes →</a></li>
-                {page.listings.bands.map(([label, min, max]) => (
-                  <li key={label}>
-                    <a href={avenirSearchUrl({ minPrice: min, maxPrice: max, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{label} →</a>
-                  </li>
-                ))}
-                <li><a href={avenirSearchUrl({ sold: true, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
-              </ul>
-              <div className="mt-6">
-                <AbacoaListings slug={scope.slug} scope={scope} noun="homes" areaNote={`${page.name} at Avenir, Palm Beach Gardens`} inquiryType="current-inventory" submitLabel={`Request Current ${page.name} Homes`}>
-                  <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(scope))} />
-                </AbacoaListings>
-              </div>
-            </>
-          ) : (
-            <div className="mt-6 rounded-3xl border-2 border-dashed border-report-gold-dark bg-amber-50/50 p-7 lg:flex lg:items-center lg:justify-between lg:gap-8">
-              <div className="max-w-2xl">
-                <h3 className="font-serif text-xl font-semibold text-slate-900">No {page.name} homes in the MLS yet</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-700">There are no homes in the MLS for this neighborhood yet. Tell us what you are looking for and we will ask the builders what is coming and when.</p>
-              </div>
-              <div className="mt-5 flex-shrink-0 lg:mt-0"><InquiryLink type="current-inventory" className={btnPrimary}>Ask what is coming</InquiryLink></div>
-            </div>
-          )}
-          <p className="mt-6 text-sm text-slate-700">
-            Comparing neighborhoods? <Link href={HUB} className={textLink}>See every Avenir neighborhood side by side</Link>, or the{' '}
-            <Link href="/communities/panther-national" className={textLink}>Panther National guide</Link>.
-          </p>
-        </div>
-      </section>
-
       {/* New construction */}
       {page.newConstruction && (
         <section id="new-construction" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="ah-new">
@@ -498,6 +499,8 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           <p className="mt-8 text-sm"><Link href={HUB} className={textLink}>← All 18 Avenir neighborhoods</Link></p>
         </div>
       </section>
+
+      <SchoolsEducation slug={page.slug} parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 border-t border-slate-200 bg-slate-50 ${section}`} aria-labelledby="ah-faqs">

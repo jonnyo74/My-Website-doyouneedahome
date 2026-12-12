@@ -1,5 +1,5 @@
 // Script loading is handled by YlopoInit on the parent page — do not reload here.
-import { getYlopoAliases, getYlopoCitySearch } from '@/lib/ylopoAliases'
+import { getYlopoAliases, getYlopoCitySearch, YLOPO_NEIGHBORHOOD_SEARCHES } from '@/lib/ylopoAliases'
 
 interface Props {
   city: string
@@ -9,7 +9,8 @@ interface Props {
   limit?: number
 }
 
-export default function YlopoResultsWidget({ city, neighborhood, minPrice = 600000, propertyTypes, limit = 6 }: Props) {
+/** The widget's `data-search` payload, shared with the empty-feed check in NeighborhoodListings. */
+export function resultsWidgetSearch({ city, neighborhood, minPrice = 600000, propertyTypes, limit = 6 }: Props) {
   // Ylopo files a place under exactly one of `community`, `neighborhood`, or
   // `subdivision`, and which one is not predictable from our side — Abacoa is a
   // neighborhood, Sonoma Isles is a community, El Cid is a subdivision. Querying
@@ -23,8 +24,9 @@ export default function YlopoResultsWidget({ city, neighborhood, minPrice = 6000
   // A few cities need a hand-built search instead of `{ city }` (see
   // YLOPO_CITY_SEARCHES); its property types replace the caller's.
   const citySearch = neighborhood ? undefined : getYlopoCitySearch(city)
+  // A few neighborhoods are filed under another city (YLOPO_NEIGHBORHOOD_SEARCHES).
   const locations = neighborhood
-    ? [neighborhood, ...getYlopoAliases(neighborhood)].flatMap((name) => [
+    ? YLOPO_NEIGHBORHOOD_SEARCHES[neighborhood] ?? [neighborhood, ...getYlopoAliases(neighborhood)].flatMap((name) => [
         { community: name, city, state: 'FL' },
         { neighborhood: name, city, state: 'FL' },
         { subdivision: name, city, state: 'FL' },
@@ -36,11 +38,14 @@ export default function YlopoResultsWidget({ city, neighborhood, minPrice = 6000
   const search: Record<string, unknown> = { locations, limit, minPrice: effectiveMinPrice, sortBy: 'listdate' }
   const types = citySearch?.propertyTypes ?? propertyTypes
   if (types?.length) search.propertyTypes = types
+  return search
+}
 
+export default function YlopoResultsWidget(props: Props) {
   return (
     <div
       className="YLOPO_resultsWidget overflow-hidden rounded-2xl"
-      data-search={JSON.stringify(search)}
+      data-search={JSON.stringify(resultsWidgetSearch(props))}
     />
   )
 }

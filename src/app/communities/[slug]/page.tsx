@@ -13,12 +13,13 @@ import { getAgentQuotes } from '@/lib/agentQuotes'
 import { getArticlesByCity, marketTrendsCity } from '@/lib/articles'
 import MarketTrendsBlock from '@/components/MarketTrendsBlock'
 import YlopoResultsWidget from '@/components/YlopoResultsWidget'
+import NeighborhoodListings from '@/components/NeighborhoodListings'
 import YlopoInit from '@/components/YlopoInit'
 import TransportMapWrapper from '@/components/TransportMapWrapper'
 import CitySearchButtons from '@/components/CitySearchButtons'
 import CommunityVideo from '@/components/CommunityVideo'
 import { getYlopoCitySearch, ylopoLocationParams } from '@/lib/ylopoAliases'
-import GreatSchoolsCard, { greatSchoolsCity } from '@/components/GreatSchoolsCard'
+import SchoolsEducation from '@/components/SchoolsEducation'
 import PaddleCommunityLink from '@/components/paddle/PaddleCommunityLink'
 import ContactForm from '@/components/ContactForm'
 import LeadMagnetCTA from '@/components/leadMagnet/LeadMagnetCTA'
@@ -122,6 +123,9 @@ const ABACOA_VILLAGES = new Set([
   'mallory-creek', 'newhaven', 'osceola-woods', 'antigua', 'canterbury-place',
   'windsor-park', 'valencia', 'martinique', 'dakota', 'tuscany', 'charleston-court',
 ])
+
+// Neighborhoods whose homes sit under the widget's $600K default (John, 2026-12-12).
+const LOW_FLOOR_NEIGHBORHOODS = new Set(['sea-oats', 'palm-beach-lakes'])
 
 function searchUrl(city: string, opts: {
   minPrice?: number
@@ -526,6 +530,37 @@ export default async function CommunityPage({ params }: Props) {
       }
     : null
 
+  // A plain way to ask a question without choosing a download. It never sits
+  // above a neighborhood's listings (docs/community-page-standard.md).
+  const inquiry = (
+    <section className={`px-6 sm:px-8 ${isCity ? 'pt-10' : 'pt-14'}`} aria-labelledby="community-inquiry-heading">
+      <div className="mx-auto grid max-w-7xl gap-8 rounded-3xl border border-slate-200 bg-white p-7 shadow-card sm:p-9 lg:grid-cols-[1fr_minmax(0,28rem)] lg:items-start">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
+            Ask Us
+          </p>
+          <h2
+            id="community-inquiry-heading"
+            className="mt-2 font-serif text-2xl font-semibold text-slate-900 sm:text-3xl"
+          >
+            Questions About {community.name}?
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
+            Tell us what you are weighing and we will reply, usually the same day: recent sales,
+            what is for sale now, HOA and club details, or whether {community.name} fits at all.
+            No account, no obligation.
+          </p>
+        </div>
+        <ContactForm
+          ctaPlacement="community-inline"
+          pageName={community.name}
+          idPrefix="community-inquiry"
+          messagePlaceholder={`What would you like to know about ${community.name}?`}
+        />
+      </div>
+    </section>
+  )
+
   return (
     <div className="min-h-screen bg-white">
       {faqSchema && (
@@ -611,6 +646,11 @@ export default async function CommunityPage({ params }: Props) {
                   {heroSecondary.label}
                 </Link>
               </div>
+              {!isCity && (
+                <a href="#listings" className="mt-4 inline-block text-sm font-semibold text-white underline underline-offset-4 hover:text-gold-200">
+                  View {community.name} homes for sale ↓
+                </a>
+              )}
             </div>
           </div>
         </section>
@@ -661,6 +701,11 @@ export default async function CommunityPage({ params }: Props) {
                     {heroSecondary.label}
                   </Link>
                 </div>
+                {!isCity && (
+                  <a href="#listings" className="mt-4 inline-block text-sm font-semibold text-slate-700 underline underline-offset-4 hover:text-gold-600">
+                    View {community.name} homes for sale ↓
+                  </a>
+                )}
               </div>
 
               {/* Sidebar CTA */}
@@ -709,38 +754,11 @@ export default async function CommunityPage({ params }: Props) {
         </section>
       )}
 
-      {/* ── Ask about this community ───────────────────────────────── */}
-      {/* A plain way to ask a question without choosing a download. Sits right
-          after the hero so a phone visitor meets it before the long page. */}
-      <section className="px-6 pt-10 sm:px-8" aria-labelledby="community-inquiry-heading">
-        <div className="mx-auto grid max-w-7xl gap-8 rounded-3xl border border-slate-200 bg-white p-7 shadow-card sm:p-9 lg:grid-cols-[1fr_minmax(0,28rem)] lg:items-start">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
-              Ask Us
-            </p>
-            <h2
-              id="community-inquiry-heading"
-              className="mt-2 font-serif text-2xl font-semibold text-slate-900 sm:text-3xl"
-            >
-              Questions About {community.name}?
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-              Tell us what you are weighing and we will reply, usually the same day: recent sales,
-              what is for sale now, HOA and club details, or whether {community.name} fits at all.
-              No account, no obligation.
-            </p>
-          </div>
-          <ContactForm
-            ctaPlacement="community-inline"
-            pageName={community.name}
-            idPrefix="community-inquiry"
-            messagePlaceholder={`What would you like to know about ${community.name}?`}
-          />
-        </div>
-      </section>
+      {/* City pages only; neighborhoods get this after their listings. */}
+      {isCity && inquiry}
 
       {/* ── Live Listings ─────────────────────────────────────────── */}
-      <section className="px-6 pt-14 pb-2 sm:px-8">
+      <section id={isCity ? undefined : 'listings'} className={`scroll-mt-24 px-6 pb-2 sm:px-8 ${isCity ? 'pt-14' : 'pt-10'}`}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -752,7 +770,7 @@ export default async function CommunityPage({ params }: Props) {
               </h2>
             </div>
             <a
-              href={community.listingsSearchUrl ?? searchUrl(searchName, { minPrice: 600000 })}
+              href={community.listingsSearchUrl ?? searchUrl(searchName, { minPrice: LOW_FLOOR_NEIGHBORHOODS.has(community.slug) ? 400000 : 600000 })}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
@@ -761,12 +779,21 @@ export default async function CommunityPage({ params }: Props) {
             </a>
           </div>
           <YlopoInit city={isCity ? community.name : (parentCity?.name ?? community.searchCity ?? community.name)} />
-          <YlopoResultsWidget
-            city={isCity ? community.name : (parentCity?.name ?? community.searchCity ?? community.name)}
-            neighborhood={!isCity ? (community.ylopoLocation ?? community.name) : undefined}
-            // Abacoa's townhome villages sell under the widget's $600K default, so it hid them.
-            minPrice={ABACOA_VILLAGES.has(community.slug) ? 400000 : undefined}
-          />
+          {isCity ? (
+            <YlopoResultsWidget city={community.name} />
+          ) : (
+            <NeighborhoodListings
+              key={community.slug}
+              slug={community.slug}
+              name={community.name}
+              city={parentCity?.name ?? community.searchCity ?? community.name}
+              neighborhood={community.ylopoLocation ?? community.name}
+              // Abacoa's townhome villages sell under the widget's $600K default, so it hid them.
+              minPrice={ABACOA_VILLAGES.has(community.slug) || LOW_FLOOR_NEIGHBORHOODS.has(community.slug) ? 400000 : undefined}
+              searchHref={listingsHref}
+              searchLabel={community.listingsSearchUrl ? `Open the full ${community.name} search` : `Search all ${searchName} listings`}
+            />
+          )}
 
           {community.savedSearches && community.savedSearches.length > 0 && (
             <div className="mt-8">
@@ -823,6 +850,8 @@ export default async function CommunityPage({ params }: Props) {
           })()}
         </div>
       </section>
+
+      {!isCity && inquiry}
 
       {/* ── Main content ───────────────────────────────────────────── */}
       <section className="px-6 py-16 sm:px-8">
@@ -1186,53 +1215,8 @@ export default async function CommunityPage({ params }: Props) {
                 </div>
               )}
 
-              {/* Schools */}
-              {(community.schoolOverview ||
-                community.schoolList ||
-                greatSchoolsCity(isCity ? community.slug : (parentCity?.slug ?? community.slug))) && (
-                <div>
-                  <h2 className="font-serif text-2xl font-semibold text-slate-900">Schools</h2>
-                  {community.schoolOverview && (
-                    <p className="mt-3 leading-8 text-slate-600">{community.schoolOverview}</p>
-                  )}
-                  {community.schoolList && (
-                    <div className="mt-6 space-y-6">
-                      {community.schoolList.map((group) => (
-                        <div key={group.category}>
-                          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">{group.category}</p>
-                          <ul className="mt-3 space-y-1.5">
-                            {group.schools.map((s) => (
-                              <li key={s.name}>
-                                {s.url ? (
-                                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm leading-7 text-gold-600 transition hover:text-gold-700 hover:underline">
-                                    · {s.name} ↗
-                                  </a>
-                                ) : (
-                                  <span className="text-sm leading-7 text-slate-600">· {s.name}</span>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  {/* Ratings come from GreatSchools rather than from copy of
-                      ours that would need re-checking every year. Neighborhood
-                      pages have no schoolList, so they resolve to their parent
-                      city — which is how GreatSchools indexes them anyway. */}
-                  <div className="mt-6">
-                    <GreatSchoolsCard
-                      citySlug={isCity ? community.slug : (parentCity?.slug ?? community.slug)}
-                      cityName={isCity ? community.name : (parentCity?.name ?? community.name)}
-                    />
-                  </div>
-                  <p className="mt-6 text-xs leading-6 text-slate-500">
-                    School assignments, boundaries, and ratings may change. Buyers should verify all
-                    school information directly with the appropriate school district.
-                  </p>
-                </div>
-              )}
+              {/* Schools & Education: links only, see docs/schools-education.md */}
+              <SchoolsEducation slug={community.slug} parentCitySlug={parentCity?.slug} variant="inline" />
 
               {/* Hospitals */}
               {community.hospitals && community.hospitals.length > 0 && (
