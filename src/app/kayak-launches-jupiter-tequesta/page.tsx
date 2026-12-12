@@ -148,9 +148,9 @@ export default function KayakLaunchesPage() {
               </strong>{' '}
               — 195 homes, with no municipal facility of that name.{' '}
               <strong className="text-navy-900">
-                Loxahatchee River Road is a private gated community
-              </strong>{' '}
-              of roughly 54 homes. And <strong className="text-navy-900">Cato’s Bridge</strong> is a
+                Loxahatchee River Road is a county road, not a listed launch
+              </strong>
+              : the county maintains it, and no agency inventory shows a paddle launch there. And <strong className="text-navy-900">Cato’s Bridge</strong> is a
               roadside snorkelling spot on S. Beach Road near Coral Cove, nowhere near Riverside
               Drive and not a designated launch.
             </p>

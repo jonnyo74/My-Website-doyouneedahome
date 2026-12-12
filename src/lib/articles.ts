@@ -2509,7 +2509,7 @@ What the county's records show, and what to check first:
 
 | Area | Houses on record | Check first |
 |---|---|---|
-| El Cid | 208; median built 1939 | Design review; flood zone |
+| El Cid | 216; median built 1940 | Design review; flood zone |
 | Flamingo Park | 296; median built 1935 | Design review; additions |
 | Grandview Heights | 127; median built 1929 | Design review; parking |
 | Prospect / Southland Park | 324; median built 1940 | Design review; flood zone |
@@ -2524,9 +2524,9 @@ The counts are single-family parcels inside each City district, from the City's 
 
 **What's documented.** El Cid is a City of West Palm Beach historic district, and the National Park Service listed the El Cid Historic District on the National Register on August 31, 1995. It describes the district as roughly bounded by Flamingo Drive, South Flagler Drive, Dyer Road and South Dixie Highway. The listing records its architecture as late 19th- and 20th-century revivals, early 20th-century American movements and the modern movement, so the district isn't one single style.
 
-**Housing on record.** The City's parcel data shows 208 single-family parcels inside the local district. Their median recorded year built is 1939, and 63% were built before 1950. The median lot is about 9,400 square feet, the largest of the districts in this guide.
+**Housing on record.** The City's parcel data shows 216 single-family parcels inside the local district. Among those with a recorded year built, the median is 1940 and 63% were built before 1950. The median lot is about 9,400 square feet, the largest of the districts in this guide.
 
-**Location.** South of downtown, along South Flagler Drive and the lagoon. Properties near the water bring their own questions: flood zone, elevation, any seawall or dock, and insurance.
+**Location.** South of downtown, along South Flagler Drive and the lagoon. No lot in the district reaches the water: Flagler Drive runs between the easternmost homes and the lagoon. Check the flood zone, elevation and insurance for any house near that edge.
 
 **Check before you tour.** Whether the house is a contributing structure, what design review would mean for the work you have in mind, the flood zone and elevation, and the age of the roof, windows and systems.
 
@@ -2592,7 +2592,7 @@ It isn't one neighborhood, so treat each community separately. Two checks matter
 | Old Northwood | 315 | 1937 |
 | Flamingo Park | 296 | 1935 |
 | Northwood Harbor | 244 | 1948 |
-| El Cid | 208 | 1939 |
+| El Cid | 216 | 1940 |
 | Northwest | 174 | 1962 |
 | Vedado-Hillcrest | 139 | 1950 |
 | Grandview Heights | 127 | 1929 |
@@ -2603,7 +2603,7 @@ It isn't one neighborhood, so treat each community separately. Two checks matter
 | Mango Promenade | 43 | 1923 |
 | West Northwood | 20 | 1938 |
 
-**How these numbers were made.** We took the City of West Palm Beach's historic-district boundaries and its parcel layer, which carries Palm Beach County Property Appraiser attributes, from the City's GIS services on September 23, 2026. "Houses on record" counts parcels coded Single Family whose center falls inside each district, and the year is the county's recorded year built. The City's GIS layer holds 19 district boundaries (its historic-preservation page counts 18 local districts). The four not listed here (Clematis Street, Northwood Road, St. Ann's and the Dreyfoos School of the Arts) have no single-family parcels. These are counts of the housing stock, not market data. They say nothing about prices, sales or availability.
+**How these numbers were made.** We took the City of West Palm Beach's historic-district boundaries and its parcel layer, which carries Palm Beach County Property Appraiser attributes, from the City's GIS services on September 23, 2026, and re-counted El Cid the same way on December 12, 2026. "Houses on record" counts parcels coded Single Family whose center falls inside each district, and the year is the county's recorded year built. The City's GIS layer holds 19 district boundaries (its historic-preservation page counts 18 local districts). The four not listed here (Clematis Street, Northwood Road, St. Ann's and the Dreyfoos School of the Arts) have no single-family parcels. These are counts of the housing stock, not market data. They say nothing about prices, sales or availability.
 
 ## How historic review works
 
@@ -12517,7 +12517,7 @@ The Acreage is not an incorporated municipality. It is a community name and a Ce
 The City [incorporated in 1894](https://www.wpb.org/Our-City/History), and its housing does not behave like one market.
 
 - **Downtown.** Mixed-use buildings and condominiums cluster near Clematis Street, which the American Planning Association named a [Great Street](https://planning.org/greatplaces/streets/2014/clematisstreet.htm), and the waterfront promenade at [Lake Pavilion](https://www.wpb.org/Residents/Community-Events/Lake-Pavilion) on Flagler Drive. Condominium ownership means association documents, reserves and assessments. See our [condo due diligence checklist](/florida-condo-buyers-due-diligence-checklist) and the sister site [CondoWPB](https://www.condowpb.com/west-palm-beach-condos-for-sale) for building-by-building detail.
-- **Historic districts.** The City lists [17 locally designated historic districts](https://www.wpb.org/preservation/district-maps), including El Cid, Old Northwood and Northboro Park. Renovation rules in a district can differ from an ordinary neighborhood.
+- **Historic districts.** The City lists [18 locally designated historic districts](https://www.wpb.org/Departments/Development-Services/Planning-Division/Historic-Preservation), including El Cid, Old Northwood and Northboro Park. Renovation rules in a district can differ from an ordinary neighborhood.
 - **Conventional neighborhoods.** Single-family neighborhoods exist across the city, including areas away from the water and away from downtown. Not every address is walkable or waterfront.
 - **Compared with Wellington.** More housing types, more rentals (see below) and a downtown, with less land per home at many addresses. Our [West Palm Beach guide](/blog/local-guide-to-west-palm-beach-florida) covers the city itself.
 
