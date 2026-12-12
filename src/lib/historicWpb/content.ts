@@ -121,6 +121,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-04', name: 'Central Park', gisName: 'Central Park', kind: 'residential', priority: 2,
+    guide: { href: '/communities/central-park-west-palm-beach', label: 'Central Park neighborhood guide' },
     where: 'East of South Dixie Highway and South Olive Avenue, from Monroe Drive south to Southern Boulevard.',
     era: 'about 1922 to 1949',
     nr: { year: 1999, name: 'Central Park Historic District', ref: '99000898' },
@@ -131,6 +132,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-18', name: 'Sunshine Park', gisName: 'Sunshine Park', kind: 'residential', priority: 2,
+    guide: { href: '/communities/sunshine-park', label: 'Sunshine Park neighborhood guide' },
     where: 'Beside Flamingo Park, on its eastern side.',
     story:
       'The Rice House nomination describes Flamingo Park as developed in two additions, Sunshine Park (1920) and Flamingo Park (1921), both projects of M. E. Gruber. The City now lists Sunshine Park as a district of its own.',
@@ -139,6 +141,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-03', name: 'Belair', gisName: 'Belair', kind: 'residential', priority: 2,
+    guide: { href: '/communities/belair', label: 'Belair neighborhood guide' },
     where: 'Between South Flagler Drive and South Dixie Highway, from Plymouth Road north to Pilgrim Road.',
     localYear: 1993,
     story:
@@ -148,6 +151,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-09', name: 'Northwood Hills', gisName: 'Northwood Hills', kind: 'residential', priority: 2,
+    guide: { href: '/communities/northwood-hills', label: 'Northwood Hills neighborhood guide' },
     where: 'West of Old Northwood and Northboro Park.',
     story:
       'Northwood Hills was one of the Pinewood Development Company’s Northwood projects; the Northboro Park nomination calls it the company’s third development.',
@@ -156,6 +160,7 @@ export const DISTRICTS: District[] = [
   },
   {
     id: 'HD-06', name: 'Northboro Park', gisName: 'Northboro Park', kind: 'residential', priority: 3,
+    guide: { href: '/communities/northboro-park', label: 'Northboro Park neighborhood guide' },
     where: 'Just north of Old Northwood, from 36th Street to 40th Street between Broadway and North Flagler Drive.',
     era: 'about 1923 to 1956',
     nr: { year: 2007, name: 'Northboro Park Historic District', ref: '07000059' },

@@ -338,8 +338,12 @@ Research: `docs/historic-wpb/`.
 | Old Northwood | /communities/old-northwood | Live (2026-12-12, PR #252) | Batch 1, HD-07. Same listing method and interim hero |
 | Prospect Park / Southland Park | /communities/prospect-park-southland-park | Live (2026-12-12, PR #252) | Batch 1, HD-11. Same listing method and interim hero; 96 of 324 single-family parcels in FEMA Zone AE |
 | Mango Promenade | /communities/mango-promenade | Live (2026-12-12, PR #252) | Batch 1, HD-14. 46 single-family houses, so listings are often empty; the page says so rather than widening |
-| Sunshine Park, Belair, Northwood Hills, Central Park | - | Research in progress | Priority 2; neighborhood batch 2 |
-| Northboro Park, Northwood Harbor, West Northwood, Vedado-Hillcrest, Historic Northwest | - | Research in progress | Priority 3; Northboro Park in batch 2, the rest in batch 3 |
+| Central Park | /communities/central-park-west-palm-beach | Live (2026-12-12, PR #254) | Batch 2, HD-04. Same listing method and interim hero. Its ZIP (33405) needed 8 sold pages to reach its sales; 4 of 91 single-family parcels in Zone AE |
+| Belair | /communities/belair | Live (2026-12-12, PR #254) | Batch 2, HD-03. Local-only district: history from the 2022 state marker alone, attributed to it |
+| Sunshine Park | /communities/sunshine-park | Live (2026-12-12, PR #254) | Batch 2, HD-18. Local-only: history from the marker text the City Commission approved in May 2025 (Res. 108-25) and the Rice House nomination |
+| Northwood Hills | /communities/northwood-hills | Live (2026-12-12, PR #254) | Batch 2, HD-09. Local-only: Pinewood link from two nominations, the rest attributed to the neighborhood association |
+| Northboro Park | /communities/northboro-park | Live (2026-12-12, PR #254) | Batch 2, HD-06. Same listing method and interim hero |
+| Northwood Harbor, West Northwood, Vedado-Hillcrest, Historic Northwest | - | Research in progress | Priority 3; batch 3 |
 
 ## Batch 1 closeout (2026-12-12)
 
@@ -351,7 +355,7 @@ Research: `docs/historic-wpb/`.
 | El Cid | Complete | Search is by MLS names filtered to the district line; "View All" can include homes just outside it |
 | River Road | Retired: invalid community | Former URL returns 404; no Search Console or backlink data was available |
 
-Inventory: original baseline 111, less River Road, is 110. The Historic West Palm Beach hub and five district guides are expansion pages, tracked separately, so 116 community pages are in the build. Original major-upgrade backlog: 22.
+Inventory: original baseline 111, less River Road, is 110. The Historic West Palm Beach hub and ten district guides are expansion pages, tracked separately, so 121 community pages are in the build. Original major-upgrade backlog: 22.
 
 ## Keeping this file current
 
@@ -371,6 +375,7 @@ After **every** community page upgrade, in the same PR:
 | 2026-12-12 | Added Historic West Palm Beach expansion section (separate from backlog) | Claude |
 | 2026-12-12 | Historic WPB hub built on feat/historic-wpb-hub; neighborhood batches set in docs/historic-wpb/roadmap.md | Claude |
 | 2026-12-12 | Historic neighborhood batch 1 built on feat/historic-batch-1: Flamingo Park, Grandview Heights, Old Northwood, Prospect Park / Southland Park, Mango Promenade | Claude |
+| 2026-12-12 | Historic neighborhood batch 2 built on feat/historic-batch-2: Central Park, Belair, Sunshine Park, Northwood Hills, Northboro Park | Claude |
 | 2026-12-12 | Batch 1: Prado, Sea Oats, Bay Colony, El Cid rebuilt (on `feat/community-batch-1`, live after merge); River Road audited, awaiting redirect decision. Backlog 27 to 23. Report: `docs/community-batch-1-report.md` | Claude |
 | 2026-12-12 | River Road removed (record, page, links); `/communities/river-road` redirects to `/communities/jupiter`. Pages in scope 111 to 110, backlog 23 to 22 | Claude |
 | 2026-12-12 | Batch 1 final QA (`fix/batch1-final-qa`, live after merge): Prado now offers the Martin County report; Sea Oats leasing and Bay Colony inspection wording checked against records and statute; El Cid history expanded and five missing in-district listings restored. River Road removal confirmed live. Lighthouse and Search Console not checked. Details: `docs/community-batch-1-report.md` |

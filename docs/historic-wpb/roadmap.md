@@ -1,6 +1,6 @@
 # Historic West Palm Beach: neighborhood and blog roadmap
 
-Batch 1 is built (branch feat/historic-batch-1, 2026-12-12). Batches 2 and 3 are planning only. Each neighborhood page follows `docs/historic-neighborhood-playbook.md` and reuses the El Cid guide layout from the Batch 1 refurbishment once it is merged. These pages are tracked in the "Historic West Palm Beach" section of `COMMUNITY-AUDIT-TRACKER.md`, separately from the 27-page refurbishment backlog.
+Batch 1 is live (2026-12-12). Batch 2 is built (branch feat/historic-batch-2, 2026-12-12). Batch 3 is planning only. Each neighborhood page follows `docs/historic-neighborhood-playbook.md` and reuses the El Cid guide layout from the Batch 1 refurbishment once it is merged. These pages are tracked in the "Historic West Palm Beach" section of `COMMUNITY-AUDIT-TRACKER.md`, separately from the 27-page refurbishment backlog.
 
 When a page is built, add its `guide` link to its district in `src/lib/historicWpb/content.ts`. The hub card and comparison row then link to it, and the guide-link test in `src/lib/historicWpb.test.ts` must list it in the same PR.
 
@@ -11,7 +11,7 @@ When a page is built, add its `guide` link to its district in `src/lib/historicW
 | Batch | Pages | Research on file | Notes |
 |---|---|---|---|
 | 1 (built) | Flamingo Park, Grandview Heights, Old Northwood, Prospect Park / Southland Park, Mango Promenade | Files 02, 03, 04 | Built 2026-12-12. On that day the feed held 7, 4, 8, 14 and 2 active homes in these districts. Mango Promenade has only 46 single-family houses, so its listings block is often empty and says so. All five use the hub's illustrative Unsplash hero until John's street photos exist. |
-| 2 | Central Park, Belair, Sunshine Park, Northwood Hills, Northboro Park | Files 03, 04 | Belair and Sunshine Park are local-only, so their history rests on the state marker, the Rice House nomination and the City survey. Need more primary sources before writing. |
+| 2 (built) | Central Park, Belair, Sunshine Park, Northwood Hills, Northboro Park | Files 03, 04, plus City agendas | Built 2026-12-12. Active homes that day: 3, 5, 2, 7 and 5. Belair, Sunshine Park and Northwood Hills have no nomination of their own; their history is attributed source by source (state marker; the marker text approved by Resolution 108-25 and the 2024 Karl Riddle House agenda; two nominations plus the neighborhood association). The City's designation ordinances and staff reports were not online (Legistar 403); get them from the City clerk before expanding these pages. Central Park's sales sat past the fourth sold page in 33405, so that ZIP now reads 8. |
 | 3 | Historic Northwest, Northwood Harbor, West Northwood, Vedado-Hillcrest | File 03 | Historic Northwest must carry the African American history the nomination and the Historical Society document, written with care and checked against the Mickens House and Pine Ridge Hospital nominations. Vedado-Hillcrest needs its 2010 nomination read in full. |
 
 El Cid already has a page (`/communities/el-cid`) and is being refurbished in Batch 1 by another session. Do not change it from this project.

@@ -57,7 +57,7 @@ Feed queried 2026-12-12. Counts change daily.
 | Contact forms | | not re-run: unchanged since this morning's local test with no CRM key | not submitted |
 
 - Build and type check pass. Lint on changed files is clean. Tests 637 of 639; the two failures existed before this work ("the extractor finds article bodies", Panther National inquiry topics).
-- `audit:listings` compliant (116 pages), `audit:links` clean, `audit:schools` 134 of 134 (run before the district guides were merged in).
+- `audit:listings` compliant (121 pages), `audit:links` clean, `audit:schools` 134 of 134 (run before the district guides were merged in).
 - 78 external and internal links checked. Palm Beach Schools answers 403 to automated checks. The city-code link on El Cid (westpalmbeach.elaws.us) returned 503 "service unavailable"; it was left in place.
 - **Not verified:** Lighthouse or page speed scores, Ylopo registration, delivery of a lead into Follow Up Boss, listing alerts, analytics events, Search Console, backlinks, production rendering of this branch.
 
@@ -72,8 +72,8 @@ Shot lists updated in `docs/community-batch-1-photo-shot-list.md` and the DYNAH 
 ## Inventory
 
 - Original backlog: **22** remaining.
-- Original baseline after retirement: **110**. Community pages live: **116** (110, plus the Historic West Palm Beach hub and five district guides).
-- Historic expansion, separate: hub and five district guides (Flamingo Park, Grandview Heights, Old Northwood, Prospect Park / Southland Park, Mango Promenade) live, merged in PRs #252 and #253 during this closeout. They are merged into this branch and were not audited.
+- Original baseline after retirement: **110**. Community pages live: **121** (110, plus the Historic West Palm Beach hub and ten district guides).
+- Historic expansion, separate: hub and ten district guides live, merged in PRs #252 to #254 during this closeout. They are merged into this branch and were not audited.
 
 ## Open items
 

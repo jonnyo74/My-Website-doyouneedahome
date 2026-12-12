@@ -26,8 +26,13 @@ const BATCH = 4
 /** A stop well past anything these ZIPs carry (about 13 pages in 33405 in December 2026). */
 const MAX_PAGES = 60
 const SOLD_PAGE_SIZE = 50
-/** Sold pages per ZIP, newest first (about 21 months of closings in 33401 in December 2026). */
-const SOLD_PAGES = 4
+/**
+ * Sold pages per ZIP, newest first. 33405 closes about twice as many houses as
+ * the other two, so it needs twice the pages to reach back as far: in December
+ * 2026, 4 pages covered about 21 months in 33401 and 14 in 33407, but only 8 in
+ * 33405, which left Central Park's sales just past the cutoff.
+ */
+const SOLD_PAGES: Record<string, number> = { '33401': 4, '33405': 8, '33407': 4 }
 /** Sales kept per district. The hub shows the newest dozen overall; each district guide shows its own. */
 const SOLD_PER_DISTRICT = 12
 
@@ -83,7 +88,7 @@ async function harvest(): Promise<HistoricPayload | null> {
   }
   const sold: unknown[] = []
   for (const zip of ZIPS) {
-    const pages = await Promise.all(Array.from({ length: SOLD_PAGES }, (_, i) => soldPage(zip, i + 1)))
+    const pages = await Promise.all(Array.from({ length: SOLD_PAGES[zip] ?? 4 }, (_, i) => soldPage(zip, i + 1)))
     // Sales are a secondary block: a failed sold page leaves that block shorter, never the listings empty.
     for (const p of pages) if (p) sold.push(...p)
   }
