@@ -325,6 +325,26 @@ Not community pages, so not counted above. Listed because they share `/communiti
 | Ocean Ridge | [/communities/ocean-ridge](https://www.doyouneedahome.com/communities/ocean-ridge) | No (text header) | 0 | - |
 | Manalapan | [/communities/manalapan](https://www.doyouneedahome.com/communities/manalapan) | Yes | 0 | - |
 
+## Expansion projects (not part of the 27-page backlog)
+
+New pages, not refurbishments. They do not change the backlog count.
+
+### Historic West Palm Beach
+
+Brief: `docs/historic-wpb/hub-brief.md`. Standard: `docs/historic-neighborhood-playbook.md`.
+Research: `docs/historic-wpb/`.
+
+| Page | URL | Status | Notes |
+|---|---|---|---|
+| Historic WPB hub | /communities/historic-west-palm-beach | In progress | Docs and research first, hub on its own branch |
+| El Cid | /communities/el-cid | In Batch 1 refurbishment | Its new guide layout becomes the historic framework |
+| Flamingo Park | - | Research done, page not started | Priority 1 |
+| Grandview Heights | - | Research done, page not started | Priority 1 |
+| Old Northwood | - | Research in progress | Priority 1 |
+| Prospect Park / Southland Park | - | Research done, page not started | Priority 1; one National Register district (2011) |
+| Mango Promenade, Sunshine Park, Belair, Northwood Hills, Central Park | - | Research in progress | Priority 2 |
+| Northboro Park, Northwood Harbor, West Northwood, Vedado-Hillcrest, Historic Northwest | - | Research in progress | Priority 3 |
+
 ## Keeping this file current
 
 After **every** community page upgrade, in the same PR:
@@ -340,3 +360,4 @@ After **every** community page upgrade, in the same PR:
 | Date | Change | By |
 |---|---|---|
 | 2026-12-12 | Initial inventory: 111 community pages, backlog 27, baseline `9841e15` | Claude (read-only audit) |
+| 2026-12-12 | Added Historic West Palm Beach expansion section (separate from backlog) | Claude |
