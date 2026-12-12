@@ -1,16 +1,21 @@
 import { BAY_COLONY } from './bayColony.ts'
 import { BOCA_WEST } from './bocaWest.ts'
 import { BROKEN_SOUND } from './brokenSound.ts'
+import { BELAIR } from './belair.ts'
+import { CENTRAL_PARK } from './centralPark.ts'
 import { EL_CID } from './elCid.ts'
 import { FLAMINGO_PARK } from './flamingoPark.ts'
 import { GRANDVIEW_HEIGHTS } from './grandviewHeights.ts'
 import { LOTUS } from './lotus.ts'
 import { MANGO_PROMENADE } from './mangoPromenade.ts'
+import { NORTHBORO_PARK } from './northboroPark.ts'
+import { NORTHWOOD_HILLS } from './northwoodHills.ts'
 import { OLD_NORTHWOOD } from './oldNorthwood.ts'
 import { PRADO } from './prado.ts'
 import { PROSPECT_SOUTHLAND } from './prospectSouthland.ts'
 import { ROYAL_PALM } from './royalPalm.ts'
 import { SEA_OATS } from './seaOats.ts'
+import { SUNSHINE_PARK } from './sunshinePark.ts'
 import type { LocalGuide } from './types.ts'
 import { WOODFIELD } from './woodfield.ts'
 
@@ -20,6 +25,8 @@ export const LOCAL_GUIDES: LocalGuide[] = [
   LOTUS, BOCA_WEST, BROKEN_SOUND, ROYAL_PALM, WOODFIELD,
   // West Palm Beach historic districts, batch 1 (2026-12-12): listings matched to the City boundary.
   FLAMINGO_PARK, GRANDVIEW_HEIGHTS, OLD_NORTHWOOD, PROSPECT_SOUTHLAND, MANGO_PROMENADE,
+  // Batch 2 (2026-12-12): same pattern.
+  CENTRAL_PARK, BELAIR, SUNSHINE_PARK, NORTHWOOD_HILLS, NORTHBORO_PARK,
 ]
 
 export function getLocalGuide(slug: string): LocalGuide | undefined {

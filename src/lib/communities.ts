@@ -254,7 +254,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Boca Raton', time: '25 min' },
       { destination: 'Miami', time: '70–90 min' },
     ],
-    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes'],
+    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'harbour-islands', 'downtown-west-palm', 'palm-beach-lakes'],
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'West Palm Beach Condos',
@@ -4029,6 +4029,81 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Homes', value: 'American Foursquare, frame vernacular and bungalows' },
       { label: 'Built', value: 'Plats from 1913 to 1936' },
+    ],
+  },
+  {
+    slug: 'central-park-west-palm-beach',
+    name: 'Central Park',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A small West Palm Beach historic district of 1920s Mission houses, bungalows and garage apartments, begun in 1918 as the Estates of South Palm Beach.',
+    overview:
+      'Central Park is a locally designated historic district south of Prospect Park, between South Dixie Highway and Washington Road. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission, frame vernacular and Craftsman houses, duplexes and garage apartments' },
+      { label: 'Built', value: 'Mostly 1921 to 1949' },
+    ],
+  },
+  {
+    slug: 'belair',
+    name: 'Belair',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A two-street West Palm Beach historic district of 1920s Mission and Mediterranean Revival houses between South Dixie Highway and the lake.',
+    overview:
+      'Belair is a locally designated historic district on Plymouth Road and Pilgrim Road, platted in 1923. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission and Mediterranean Revival houses and vernacular cottages' },
+      { label: 'Built', value: 'Platted 1923; houses from the 1920s on' },
+    ],
+  },
+  {
+    slug: 'sunshine-park',
+    name: 'Sunshine Park',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A West Palm Beach historic district of 1920s Mission houses and bungalows beside Flamingo Park, on Westwood, Sunset, Avon, Upland and Ardmore Roads.',
+    overview:
+      'Sunshine Park is a locally designated historic district just east of Flamingo Park. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission houses, bungalows and frame vernacular' },
+      { label: 'Built', value: 'Begun 1920; most houses before 1930' },
+    ],
+  },
+  {
+    slug: 'northwood-hills',
+    name: 'Northwood Hills',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'The largest West Palm Beach historic district by house count: 1920s Mission houses and post-war homes west of Old Northwood.',
+    overview:
+      'Northwood Hills is a locally designated historic district built on the Pinewood Development Company’s Northwood plats. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission Revival, masonry vernacular, Minimal Traditional and Ranch' },
+      { label: 'Built', value: 'From 1924 to the 1950s' },
+    ],
+  },
+  {
+    slug: 'northboro-park',
+    name: 'Northboro Park',
+    type: 'Neighborhood',
+    region: 'West Palm Beach',
+    description: 'A small West Palm Beach historic district of 1920s Mission houses and 1940s cottages just north of Old Northwood.',
+    overview:
+      'Northboro Park is a locally designated historic district from 36th to 40th Street between Broadway and North Flagler Drive. Exterior changes generally need City approval.',
+    searchCity: 'West Palm Beach',
+    dateModified: '2026-12-12',
+    quickFacts: [
+      { label: 'Homes', value: 'Mission Revival, vernacular and Minimal Traditional houses' },
+      { label: 'Built', value: 'Mostly 1923 to 1925 and 1938 to 1940' },
     ],
   },
   {
