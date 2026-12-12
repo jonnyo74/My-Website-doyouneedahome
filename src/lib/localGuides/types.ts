@@ -22,6 +22,23 @@ export interface GuideLink {
   note?: string
 }
 
+export interface GuideDirectoryEntry {
+  name: string
+  /** Home type, used by the filter: "Condominium", "Single-family", ... */
+  type: string
+  /** One or two sourced facts. */
+  details: string
+  /** A full search kept to this village, only where its MLS names were checked. */
+  searchUrl?: string
+}
+
+export interface GuideDirectory {
+  /** "village", "neighborhood" */
+  noun: string
+  entries: GuideDirectoryEntry[]
+  note?: string
+}
+
 export interface GuideSection {
   id: string
   /** Jump-link label. Leave out to keep the section off the jump bar. */
@@ -32,6 +49,9 @@ export interface GuideSection {
   points?: { title: string; text: string }[]
   table?: { label: string; head: string[]; rows: string[][]; note?: string }
   photos?: GuidePhoto[]
+  directory?: GuideDirectory
+  /** Renders the shared membership-fee request block under this section (club pages). */
+  membershipCta?: boolean
   links?: GuideLink[]
   /** Short line printed under the section in small type. */
   note?: string
@@ -55,6 +75,8 @@ export interface GuideMapData {
 export interface LocalGuide {
   slug: string
   name: string
+  /** A country club page: adds the membership request type and the club comparison link. */
+  club?: boolean
   /** The /communities/{citySlug} page this one belongs to. */
   citySlug: string
   cityName: string

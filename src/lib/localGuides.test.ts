@@ -9,6 +9,7 @@ const CITY: Record<string, string> = {
   prado: 'Jupiter', 'sea-oats': 'Juno Beach', 'bay-colony': 'Juno Beach', 'el-cid': 'West Palm Beach',
   'flamingo-park': 'West Palm Beach', 'grandview-heights': 'West Palm Beach', 'old-northwood': 'West Palm Beach',
   'prospect-park-southland-park': 'West Palm Beach', 'mango-promenade': 'West Palm Beach',
+  lotus: 'Boca Raton', 'boca-west': 'Boca Raton', 'broken-sound': 'Boca Raton', 'royal-palm-yacht-cc': 'Boca Raton', 'woodfield-country-club': 'Boca Raton',
 }
 /** Guides whose listings are matched to a City historic district boundary, not MLS names. */
 const DISTRICT_GUIDES: Record<string, string> = {

@@ -759,7 +759,7 @@ export const cities: CommunityItem[] = [
     ],
     highlights: [
       'Royal Palm Yacht & Country Club is a private club community with a marina; the club states membership is by invitation, and dockage varies by address',
-      'Boca West is a residential private club community — the club states membership requires owning a home there, and describes four golf courses, six restaurants, and a spa and fitness centre',
+      'Boca West is a residential private club community — the club states membership requires owning a home there, and describes four golf courses, dining, and a spa and fitness centre',
       'Mizner Park is an open-air mixed-use centre downtown with dining, shops, the Boca Raton Museum of Art, and an amphitheatre',
       'Boca Raton Regional Hospital, part of Baptist Health, provides 24-hour emergency services and a broad range of specialties',
       'The Tri-Rail station at 680 Yamato Road provides regional commuter-rail access; check the live schedule and last-mile connections',
@@ -4138,12 +4138,15 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Broken Sound',
     type: 'Neighborhood',
     region: 'Boca Raton',
-    description: 'A private club community in Boca Raton with two 18-hole championship golf courses.',
+    description: 'A member-owned country club community in the City of Boca Raton with 28 villages, two golf courses and required club membership.',
+    metaTitle: 'Broken Sound Homes for Sale | Broken Sound Club, Boca Raton',
+    metaDescription: 'Broken Sound Boca Raton homes for sale: live listings and recent sales, 28 villages, two golf courses, required club membership and what to check before you buy.',
     overview:
-      'Broken Sound is a private club community in Boca Raton. The club describes two 18-hole championship courses — the Old Course and the Club Course — along with tennis and pickleball, a spa and salon, fitness and aquatics, and several dining venues. The club\'s site does not set out whether membership is mandatory for residents, so confirm that, and the current dues and capital contribution, directly with the club in writing.',
+      'Broken Sound is a gated, member-owned country club community of 28 villages and more than 1,600 homes inside the City of Boca Raton. The club’s General Rules require every purchaser of a residence to become a member and pay a capital contribution.',
     quickFacts: [
-      { label: 'Homes', value: 'Luxury estates, villas, and condos' },
-      { label: 'Amenities', value: 'Two golf courses, tennis, fitness, dining' },
+      { label: 'Homes', value: '1,600+ in 28 villages' },
+      { label: 'Amenities', value: 'Two golf courses, tennis, pickleball, spa, fitness, dining' },
+      { label: 'Membership', value: 'Required with a home purchase' },
     ],
   },
   {
@@ -4151,12 +4154,15 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Boca West',
     type: 'Neighborhood',
     region: 'Boca Raton',
-    description: 'A residential private club community in Boca Raton where club membership requires owning a home in the community.',
+    description: 'A member-owned country club community west of Boca Raton with four golf courses, 38 named villages and required membership.',
+    metaTitle: 'Boca West Country Club Homes for Sale | Boca Raton',
+    metaDescription: 'Homes and condos for sale at Boca West Country Club: live listings, recent sales, 38 villages, four golf courses, required membership and condo checks.',
     overview:
-      'Boca West is a residential private club community in Boca Raton. The club states that membership requires ownership of a residence within the community, and describes four championship golf courses, six restaurants, 30 hydro tennis courts, pickleball, a spa and fitness centre, and an aquatic centre. Home styles range from condominiums to single-family homes. Membership category, dues, capital contribution, and transfer terms are set by the club and should be obtained in writing before an offer.',
+      'Boca West is a gated, member-owned country club community west of Boca Raton, with 38 named villages, four golf courses and homes from garden condos to custom estates. Every owner joins the club.',
     quickFacts: [
-      { label: 'Homes', value: 'Estates, villas, coach homes' },
-      { label: 'Amenities', value: 'Four golf courses, spa, dining, tennis' },
+      { label: 'Homes', value: 'About 3,500 in 38 villages' },
+      { label: 'Amenities', value: 'Four golf courses, tennis, pickleball, spa, dining' },
+      { label: 'Membership', value: 'Required with a home purchase' },
     ],
   },
   {
@@ -4164,12 +4170,15 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Royal Palm Yacht & Country Club',
     type: 'Neighborhood',
     region: 'Boca Raton',
-    description: 'A private club community in Boca Raton with a marina, golf, and waterfront and canal-front homes.',
+    description: 'A gated City of Boca Raton neighborhood with Intracoastal, canal, golf and interior homes beside an invitation-only private club.',
+    metaTitle: 'Royal Palm Yacht & Country Club Homes for Sale, Boca Raton',
+    metaDescription: 'Royal Palm Boca Raton homes for sale: live listings and recent sales, waterfront and golf lots, the invitation-only club, association approval and boating checks.',
     overview:
-      'Royal Palm Yacht & Country Club is a private club community in Boca Raton. The club states that membership is by invitation and describes a 60-slip marina among its facilities, alongside golf and racquet sports. Water access is not community-wide: dockage, canal depth, and bridge clearance vary by address, so confirm them for the specific property. Membership terms, dues, and transfer requirements come from the club in writing.',
+      'Royal Palm Yacht & Country Club is a gated neighborhood of single-family homes in the City of Boca Raton, with lots on the Intracoastal, on interior canals, on golf and on interior streets. The private club is by invitation, and buying a home does not make you a member.',
     quickFacts: [
-      { label: 'Homes', value: 'Canal-front and Intracoastal estates' },
-      { label: 'Amenities', value: 'Marina, yacht club, golf, tennis, dining' },
+      { label: 'Homes', value: 'About 680 single-family homes' },
+      { label: 'Club', value: 'By invitation; not included with a home' },
+      { label: 'Water', value: 'Intracoastal and canal lots, plus golf and interior' },
     ],
   },
   {
@@ -4177,12 +4186,15 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Woodfield Country Club',
     type: 'Neighborhood',
     region: 'Boca Raton',
-    description: 'A gated golf community in Boca Raton with a private course and a range of single-family homes.',
+    description: 'A gated country club community in west Boca Raton with 20 neighborhoods, 18 holes of golf and required membership.',
+    metaTitle: 'Woodfield Country Club Homes for Sale, Boca Raton',
+    metaDescription: 'Woodfield Country Club Boca Raton homes for sale: live listings and recent sales, 20 neighborhoods, required membership, golf, amenities and buyer checks.',
     overview:
-      'Woodfield Country Club is a gated golf community in Boca Raton with a private course and a range of single-family homes. Membership structure, whether it is required for residents, dues, and HOA obligations vary and are not something to assume from the community name — request the current club and association documents in writing before making an offer.',
+      'Woodfield Country Club is a gated community of 20 neighborhoods and about 1,300 homes west of Jog Road in Boca Raton. The club says every Woodfield Boca Raton buyer becomes a member.',
     quickFacts: [
-      { label: 'Homes', value: 'Villas and estate homes' },
-      { label: 'Amenities', value: 'Golf, pool, clubhouse, tennis' },
+      { label: 'Homes', value: 'About 1,300 in 20 neighborhoods' },
+      { label: 'Amenities', value: 'Golf, tennis, pickleball, fitness, spa, pools, dining' },
+      { label: 'Membership', value: 'Required with a home purchase' },
     ],
   },
   // Lotus is west Boca (unincorporated Palm Beach County, Boca Raton mailing
@@ -4200,19 +4212,19 @@ export const neighborhoods: CommunityItem[] = [
     metaTitle: 'Lotus Boca Raton Homes for Sale | Guard-Gated GL Homes Community',
     metaDescription: 'Lotus in west Boca Raton: about 800 modern GL Homes single-family homes on Lyons Road, a 24-hour manned gate, a 26,000 sq ft clubhouse, indoor sports court, tennis and pickleball, and no golf.',
     overview:
-      'Lotus is a guard-gated community of roughly 800 single-family homes on Lyons Road in west Boca Raton, north of Clint Moore Road. GL Homes built it in a clean, modern style rather than the Mediterranean look of the older communities around it. New-construction sales here have finished, and Lotus now has a very active resale market. With two more Lotus communities under construction nearby, buyers get a real choice: wait for a new build, or buy something lightly broken in and move in now.\n\nThe draw is the amenity package. A clubhouse of about 26,000 square feet holds a restaurant, fitness center, game room, children\'s playroom and an air-conditioned indoor sports court, with resort and lap pools outside plus lighted clay tennis and pickleball courts. A full-time social director runs the calendar. There is no golf course, and the community is not age-restricted.',
+      'Lotus is a guard-gated community of roughly 800 single-family homes on Lyons Road in west Boca Raton, north of Clint Moore Road. GL Homes built it in a clean, modern style rather than the Mediterranean look of the older communities around it. New-construction sales here have finished, and Lotus now has a very active resale market. Two newer GL Homes communities, Lotus Palm and Lotus Edge, are nearby, each separate from this one.\n\nThe draw is the amenity package. A clubhouse of about 26,000 square feet holds a restaurant, fitness center, game room, children\'s playroom and an air-conditioned indoor sports court, with resort and lap pools outside plus lighted clay tennis and pickleball courts. A full-time social director runs the calendar. There is no golf course, and the community is not age-restricted.',
     placeNotes: [
       {
         heading: 'Lotus, Lotus Palm and Lotus Edge are three different communities',
-        body: 'GL Homes has used the Lotus name for three separate gated communities in west Boca Raton. Lotus is the original and is built out. Lotus Palm and Lotus Edge are the newer two, both being built nearby now, and each has its own gate, its own clubhouse and its own homeowners association. Homes in one do not get access to the others\' amenities. The MLS files them separately too, so when you search or compare prices, check which one a listing is actually in.',
+        body: 'GL Homes has used the Lotus name for three separate gated communities in west Boca Raton. Lotus is the original and is built out. Lotus Palm and Lotus Edge are the newer two, and each has its own gate, its own clubhouse and its own homeowners association. Homes in one do not get access to the others\' amenities. The MLS files them separately too, so when you search or compare prices, check which one a listing is actually in.',
       },
       {
         heading: 'Why a search for "Lotus" misses homes in Lotus',
         body: 'Listing agents type the subdivision name by hand, and Lotus homes are filed under a dozen versions of it. Some say Lotus. Many carry the recorded plat name instead, "Bridges Mizner PUD Bridges South Plat" followed by a number, and some of those are cut off partway through. A search for "Lotus" alone can miss a real share of what is for sale here, and a comparable-sales pull that only uses one name will undercount the market. The listings on this page and our Lotus search include every variant we have found, but when you are pricing a home, have your agent pull comps by address and plat, not by the word Lotus.',
       },
       {
-        heading: 'New build nearby, or lightly broken in here?',
-        body: 'This is the real decision most Lotus buyers face. A new build in Lotus Palm or Lotus Edge lets you pick the lot, the floor plan and the finishes, and you get everything under a builder warranty. The trade is time: you wait for construction, and you still owe the extras a builder price rarely includes, such as landscaping upgrades, window treatments, a pool and often the lake-lot premium. A resale in Lotus is the opposite trade. The home is finished, the pool and landscaping are usually already in, the clubhouse is open with the social calendar running, and you can see the actual lot and neighbors before you buy. You give up choosing every finish, so get a full inspection and ask what is left on the builder warranty. Because the Lotus resale market moves quickly, the best homes tend not to sit, so it pays to have a buying plan and a pre-approval ready before you tour.',
+        heading: 'New construction, or a Lotus resale?',
+        body: 'This is the real decision most Lotus buyers face. A new build lets you pick the lot, the floor plan and the finishes, and you get everything under a builder warranty. The trade is time: you wait for construction, and you still owe the extras a builder price rarely includes, such as landscaping upgrades, window treatments, a pool and often the lake-lot premium. A resale in Lotus is the opposite trade. The home is finished, the pool and landscaping are usually already in, the clubhouse is open with the social calendar running, and you can see the actual lot and neighbors before you buy. You give up choosing every finish, so get a full inspection and ask what is left on the builder warranty. Because the Lotus resale market moves quickly, the best homes tend not to sit, so it pays to have a buying plan and a pre-approval ready before you tour.',
       },
       {
         heading: 'A Boca Raton address, but not the City of Boca Raton',
@@ -4229,7 +4241,7 @@ export const neighborhoods: CommunityItem[] = [
     ],
     highlights: [
       'Guard-gated with a manned gate around the clock',
-      'Very active resale market, with two newer Lotus communities being built nearby',
+      'Very active resale market',
       'Clubhouse of about 26,000 sq ft with a restaurant, fitness center, game room and playroom',
       'Air-conditioned indoor sports court for basketball, pickleball and volleyball',
       'Resort pool with cabanas, a separate lap pool and a splash pad',
@@ -4243,8 +4255,8 @@ export const neighborhoods: CommunityItem[] = [
     faqs: [
       { q: 'Does Lotus in Boca Raton have a golf course?', a: 'No. Lotus is built around a resort-style clubhouse, pools, an indoor sports court, tennis and pickleball rather than golf. There is no golf membership to buy into or pay dues on.' },
       { q: 'Is Lotus Boca Raton a 55+ community?', a: 'No. Lotus is not age-restricted, and the amenities include a children\'s playroom, a splash pad and a playground alongside the adult fitness and racquet facilities.' },
-      { q: 'Is Lotus the same as Lotus Palm or Lotus Edge?', a: 'No. They are three separate GL Homes communities in west Boca Raton, each with its own gate, clubhouse and association. Amenities are not shared between them, and the MLS lists them separately. Lotus is built out and trades as resales; Lotus Palm and Lotus Edge are the two still being built nearby.' },
-      { q: 'Should I buy a resale in Lotus or wait for a new build in Lotus Palm or Lotus Edge?', a: 'It comes down to time versus choice. A new build lets you choose the lot, plan and finishes, with a builder warranty, but you wait for construction and usually add landscaping, window treatments and a pool on top of the base price. A Lotus resale is move-in ready, often with the pool and landscaping done, and the clubhouse and social calendar are already running. Lotus has a very active resale market, so good homes move quickly. Line up your pre-approval first.' },
+      { q: 'Is Lotus the same as Lotus Palm or Lotus Edge?', a: 'No. They are three separate GL Homes communities in west Boca Raton, each with its own gate, clubhouse and association. Amenities are not shared between them, and the MLS lists them separately. Lotus is built out and trades as resales.' },
+      { q: 'Should I buy a resale in Lotus or wait for new construction?', a: 'It comes down to time versus choice. A new build lets you choose the lot, plan and finishes, with a builder warranty, but you wait for construction and usually add landscaping, window treatments and a pool on top of the base price. A Lotus resale is move-in ready, often with the pool and landscaping done, and the clubhouse and social calendar are already running. Lotus has a very active resale market, so good homes move quickly. Line up your pre-approval first.' },
       { q: 'What does the Lotus HOA fee cover?', a: 'The assessment covers the manned gate, lawn maintenance for each home, common areas, the clubhouse and the social director\'s programming. Buyers also typically pay a capital contribution at closing. Amounts change, so confirm the current assessment, contribution and any pending special assessments with the association during your inspection period.' },
       { q: 'Where is Lotus in Boca Raton?', a: 'On Lyons Road in west Boca Raton, north of Clint Moore Road, with Delray Marketplace a few minutes north. It is west of the Turnpike, in unincorporated Palm Beach County with a Boca Raton mailing address.' },
       { q: 'What schools serve Lotus?', a: 'Lotus is served by the School District of Palm Beach County. Attendance boundaries change, so confirm the assigned schools for a specific address with the district before you buy.' },

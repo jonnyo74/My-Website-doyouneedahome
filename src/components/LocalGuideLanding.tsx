@@ -7,6 +7,8 @@ import SchoolsEducation from '@/components/SchoolsEducation'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
 import LeadMagnetCTA from '@/components/leadMagnet/LeadMagnetCTA'
 import LocalGuideMap from '@/components/localGuide/LocalGuideMap'
+import GuideDirectory from '@/components/localGuide/GuideDirectory'
+import ClubMembershipCta from '@/components/clubCommunity/ClubMembershipCta'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
@@ -294,7 +296,7 @@ export default function LocalGuideLanding({
             <ClubInquiry
               community={name}
               defaultType="private-showing"
-              types={['private-showing', 'listing-alerts', 'ownership-costs', 'recent-sales', 'home-valuation']}
+              types={[...(guide.club ? (['membership-fees', 'membership-check'] as const) : []), 'private-showing', 'listing-alerts', 'ownership-costs', 'recent-sales', 'home-valuation']}
               labels={{ 'private-showing': 'Request a showing' }}
             />
           </div>
@@ -305,7 +307,7 @@ export default function LocalGuideLanding({
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="authors-heading" className={h2}>Local guidance from DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} compareLink={false} /></div>
+          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} compareLink={Boolean(guide.club)} /></div>
         </div>
       </section>
 
@@ -372,6 +374,8 @@ function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; sha
             {s.photos.map((p) => <Figure key={p.src} p={p} />)}
           </div>
         )}
+        {s.directory && <div className="mt-8"><GuideDirectory directory={s.directory} /></div>}
+        {s.membershipCta && <div className="mt-8"><ClubMembershipCta community={guide.name} slug={guide.slug} secondary="membership-check" /></div>}
         {s.links && (
           <ul className="mt-6 flex flex-col gap-2 text-sm">
             {s.links.map((l) => (
