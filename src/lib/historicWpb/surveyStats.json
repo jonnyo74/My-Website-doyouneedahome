@@ -1,0 +1,406 @@
+{
+ "Prospect/Southland Park": {
+  "n": 651,
+  "contrib": 444,
+  "non": 142,
+  "hist": 651,
+  "styles": {
+   "Mission Revival": 95,
+   "Mediterranean Revival": 78,
+   "TBD": 93,
+   "Colonial Revival": 16,
+   "Vernacular": 43,
+   "Frame Vernacular": 12,
+   "Masonry Vernacular": 48,
+   "Dutch Colonial": 8,
+   "(blank)": 18,
+   "Monterrey": 4,
+   "Bungalow": 10,
+   "American Foursquare": 6,
+   "Minimal Traditional": 2,
+   "Ranch": 4,
+   "Tudor Revival": 2,
+   "Art Moderne": 1,
+   "Modern": 1,
+   "International": 3
+  }
+ },
+ "Vedado-Hillcrest": {
+  "n": 228,
+  "contrib": 129,
+  "non": 92,
+  "hist": 228,
+  "styles": {
+   "TBD": 12,
+   "Frame Vernacular": 8,
+   "Ranch": 88,
+   "Mission Revival": 7,
+   "Spanish Colonial": 4,
+   "(blank)": 2,
+   "Colonial Revival": 2,
+   "Monterrey": 1,
+   "Spanish Eclectic": 2,
+   "Modern": 1,
+   "Split Level": 1,
+   "Mediterranean Revival": 1
+  }
+ },
+ "Old Northwood": {
+  "n": 579,
+  "contrib": 466,
+  "non": 109,
+  "hist": 579,
+  "styles": {
+   "Vernacular": 40,
+   "Mission Revival": 153,
+   "Masonry Vernacular": 80,
+   "Minimal Traditional": 67,
+   "Mediterranean Revival": 50,
+   "Colonial Revival": 4,
+   "Frame Vernacular": 33,
+   "Craftsman": 9,
+   "Art Moderne": 2,
+   "Prairie": 3,
+   "Ranch": 3,
+   "Modern": 3,
+   "TBD": 11,
+   "Bungalow": 5,
+   "Dutch Colonial": 1,
+   "Dutch Colonial Revival": 1,
+   "(blank)": 1
+  }
+ },
+ "Northwest": {
+  "n": 527,
+  "contrib": 233,
+  "non": 260,
+  "hist": 527,
+  "styles": {
+   "Masonry Vernacular": 82,
+   "Frame Vernacular": 27,
+   "Vernacular": 68,
+   "Mediterranean Revival": 2,
+   "TBD": 17,
+   "Bungalow": 12,
+   "Art Deco": 2,
+   "Minimal Traditional": 2,
+   "Mission Revival": 9,
+   "Prairie": 1,
+   "Neo-Classical Revival": 1,
+   "Gothic Revival": 3,
+   "Colonial Revival": 2,
+   "Ranch": 2,
+   "(blank)": 2,
+   "Romanesque Revival": 1
+  }
+ },
+ "Flamingo Park": {
+  "n": 769,
+  "contrib": 598,
+  "non": 164,
+  "hist": 769,
+  "styles": {
+   "Mediterranean Revival": 75,
+   "Mission Revival": 264,
+   "Minimal Traditional": 30,
+   "Frame Vernacular": 13,
+   "TBD": 41,
+   "Ranch": 26,
+   "Vernacular": 94,
+   "Colonial Revival": 4,
+   "(blank)": 16,
+   "Art Deco": 3,
+   "Monterrey": 4,
+   "Bungalow": 8,
+   "Masonry Vernacular": 9,
+   "Split Level": 1,
+   "Contemporary": 4,
+   "Art Moderne": 3,
+   "Minimal Modern": 1,
+   "Modern": 2
+  }
+ },
+ "Northwood Hills": {
+  "n": 817,
+  "contrib": 666,
+  "non": 112,
+  "hist": 817,
+  "styles": {
+   "Minimal Traditional": 105,
+   "Vernacular": 91,
+   "(blank)": 14,
+   "Masonry Vernacular": 112,
+   "Mission Revival": 201,
+   "Modern": 21,
+   "Ranch": 53,
+   "Mediterranean Revival": 16,
+   "Frame Vernacular": 22,
+   "Minimal Modern": 22,
+   "Split Level": 1,
+   "Colonial Revival": 2,
+   "Other": 3,
+   "TBD": 3
+  }
+ },
+ "El Cid": {
+  "n": 455,
+  "contrib": 301,
+  "non": 127,
+  "hist": 455,
+  "styles": {
+   "Mediterranean Revival": 126,
+   "Monterrey": 13,
+   "Colonial Revival": 7,
+   "Mission Revival": 41,
+   "Minimal Traditional": 13,
+   "TBD": 48,
+   "Vernacular": 30,
+   "International": 2,
+   "Bungalow": 5,
+   "Frame Vernacular": 1,
+   "(blank)": 8,
+   "Split Level": 1,
+   "Ranch": 1,
+   "Art Moderne": 3,
+   "American Foursquare": 1,
+   "Cottage": 1
+  }
+ },
+ "Northwood Harbor": {
+  "n": 540,
+  "contrib": 367,
+  "non": 115,
+  "hist": 540,
+  "styles": {
+   "Bungalow": 43,
+   "Minimal Traditional": 120,
+   "Craftsman": 6,
+   "TBD": 19,
+   "Frame Vernacular": 51,
+   "Mission Revival": 27,
+   "Modified Mission": 1,
+   "Ranch": 38,
+   "Masonry Vernacular": 25,
+   "Minimal Modern": 12,
+   "Contemporary": 4,
+   "Neo Spanish": 1,
+   "Art Deco": 2,
+   "Vernacular": 4,
+   "Modern": 4,
+   "Art Moderne": 3,
+   "Colonial Revival": 2,
+   "(blank)": 3,
+   "Florida Vernacular": 2
+  }
+ },
+ "Central Park": {
+  "n": 295,
+  "contrib": 209,
+  "non": 81,
+  "hist": 295,
+  "styles": {
+   "Mission Revival": 68,
+   "Craftsman": 7,
+   "Frame Vernacular": 46,
+   "Minimal Traditional": 11,
+   "Masonry Vernacular": 56,
+   "(blank)": 9,
+   "Ranch": 1,
+   "TBD": 4,
+   "Colonial Revival": 5,
+   "Dutch Colonial Revival": 1,
+   "Dutch Colonial": 1
+  }
+ },
+ "Grandview Heights": {
+  "n": 421,
+  "contrib": 302,
+  "non": 115,
+  "hist": 421,
+  "styles": {
+   "Vernacular": 115,
+   "TBD": 50,
+   "Mission Revival": 59,
+   "Masonry Vernacular": 1,
+   "Bungalow": 37,
+   "American Foursquare": 9,
+   "Mediterranean Revival": 7,
+   "Frame Vernacular": 8,
+   "Minimal Traditional": 4,
+   "(blank)": 4,
+   "Dutch Colonial": 2,
+   "Craftsman": 3,
+   "Monterrey": 2,
+   "Commercial": 1
+  }
+ },
+ "Northboro Park": {
+  "n": 184,
+  "contrib": 154,
+  "non": 28,
+  "hist": 184,
+  "styles": {
+   "Minimal Traditional": 25,
+   "Mediterranean Revival": 4,
+   "Mission Revival": 46,
+   "(blank)": 2,
+   "Frame Vernacular": 15,
+   "Masonry Vernacular": 55,
+   "Romanesque Revival": 2,
+   "TBD": 3,
+   "Ranch": 1,
+   "Modern": 1
+  }
+ },
+ "Historic District Individual Sites": {
+  "n": 99,
+  "contrib": 0,
+  "non": 0,
+  "hist": 99,
+  "styles": {}
+ },
+ "St Anns": {
+  "n": 5,
+  "contrib": 5,
+  "non": 0,
+  "hist": 5,
+  "styles": {
+   "Masonry Vernacular": 1,
+   "Mediterranean Revival": 1,
+   "Frame Vernacular": 1,
+   "Gothic Revival": 1,
+   "Romanesque Revival": 1
+  }
+ },
+ "Sunshine Park": {
+  "n": 232,
+  "contrib": 188,
+  "non": 31,
+  "hist": 232,
+  "styles": {
+   "Mission Revival": 71,
+   "Frame Vernacular": 12,
+   "(blank)": 15,
+   "TBD": 61,
+   "Minimal Traditional": 12,
+   "Prairie": 2,
+   "Masonry Vernacular": 4,
+   "Bungalow": 5,
+   "Ranch": 1,
+   "American Foursquare": 2,
+   "Other": 2,
+   "Mediterranean Revival": 1
+  }
+ },
+ "Belair": {
+  "n": 136,
+  "contrib": 88,
+  "non": 35,
+  "hist": 136,
+  "styles": {
+   "Vernacular": 5,
+   "Mission Revival": 63,
+   "TBD": 7,
+   "Minimal Traditional": 5,
+   "(blank)": 2,
+   "Ranch": 4,
+   "Masonry Vernacular": 1,
+   "Contemporary": 1
+  }
+ },
+ "Mango Promenade": {
+  "n": 148,
+  "contrib": 124,
+  "non": 21,
+  "hist": 148,
+  "styles": {
+   "Commercial": 2,
+   "(blank)": 3,
+   "Vernacular": 37,
+   "Mission Revival": 5,
+   "Craftsman": 8,
+   "Colonial Revival": 7,
+   "TBD": 21,
+   "Craftsman Bungalow": 6,
+   "Bungalow": 12,
+   "Dutch Colonial": 1,
+   "American Foursquare": 10,
+   "Dutch Colonial Revival": 1,
+   "Prairie": 2,
+   "Mediterranean Revival": 4,
+   "Masonry Vernacular": 1,
+   "Commercial vernacular": 1,
+   "Shingle": 1,
+   "Frame Vernacular": 1,
+   "Queen Anne": 1
+  }
+ },
+ "West Northwood": {
+  "n": 35,
+  "contrib": 20,
+  "non": 14,
+  "hist": 35,
+  "styles": {
+   "Mission Revival": 12,
+   "Vernacular": 4,
+   "TBD": 4
+  }
+ },
+ "Clematis St": {
+  "n": 15,
+  "contrib": 11,
+  "non": 2,
+  "hist": 15,
+  "styles": {
+   "Commercial vernacular": 5,
+   "Mediterranean Revival": 1,
+   "Commercial": 3,
+   "Art Deco": 1,
+   "Neoclassical": 1
+  }
+ },
+ "Northwood Road": {
+  "n": 39,
+  "contrib": 27,
+  "non": 11,
+  "hist": 39,
+  "styles": {
+   "Commercial": 22,
+   "Mediterranean Revival": 2,
+   "Art Moderne": 1,
+   "Masonry Vernacular": 1,
+   "Mission Revival": 1
+  }
+ },
+ "Old Northwood+Historic District Individual Sites": {
+  "n": 1,
+  "contrib": 0,
+  "non": 0,
+  "hist": 1,
+  "styles": {}
+ },
+ "(none)": {
+  "n": 2,
+  "contrib": 0,
+  "non": 0,
+  "hist": 2,
+  "styles": {}
+ },
+ "Dreyfoos School of the Arts": {
+  "n": 4,
+  "contrib": 4,
+  "non": 0,
+  "hist": 4,
+  "styles": {
+   "Mediterranean Revival": 3,
+   "Art Deco": 1
+  }
+ },
+ "Mango Promenade+Historic District Individual Sites": {
+  "n": 1,
+  "contrib": 0,
+  "non": 0,
+  "hist": 1,
+  "styles": {}
+ }
+}
