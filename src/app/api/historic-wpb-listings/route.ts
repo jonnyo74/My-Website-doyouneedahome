@@ -26,8 +26,10 @@ const BATCH = 4
 /** A stop well past anything these ZIPs carry (about 13 pages in 33405 in December 2026). */
 const MAX_PAGES = 60
 const SOLD_PAGE_SIZE = 50
-/** Sold pages per ZIP, newest first: about four to six months of closings in 33405. */
-const SOLD_PAGES = 2
+/** Sold pages per ZIP, newest first (about 21 months of closings in 33401 in December 2026). */
+const SOLD_PAGES = 4
+/** Sales kept per district. The hub shows the newest dozen overall; each district guide shows its own. */
+const SOLD_PER_DISTRICT = 12
 
 const SHAPES = (shapes as unknown as { districts: DistrictShape[] }).districts
 
@@ -86,7 +88,7 @@ async function harvest(): Promise<HistoricPayload | null> {
     for (const p of pages) if (p) sold.push(...p)
   }
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
-  return { retrieved: new Date().toISOString(), listings: toHistoricListings(active, SHAPES), sold: toHistoricSales(sold, SHAPES, today) }
+  return { retrieved: new Date().toISOString(), listings: toHistoricListings(active, SHAPES), sold: toHistoricSales(sold, SHAPES, today, Infinity, SOLD_PER_DISTRICT) }
 }
 
 function read(): Promise<HistoricPayload | null> {
