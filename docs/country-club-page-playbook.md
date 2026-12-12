@@ -1,5 +1,7 @@
 # Country club community pages: playbook
 
+> **Listings come first.** Directly under the hero, before any editorial: see [community-page-standard.md](community-page-standard.md).
+
 Admirals Cove (`/communities/admirals-cove`, rebuilt 2026-11-24) is the template for
 every club community on the site. This file says how it is put together, how to
 build the next one, and how to keep them current.

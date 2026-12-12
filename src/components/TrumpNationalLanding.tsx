@@ -292,22 +292,6 @@ export default function TrumpNationalLanding() {
         </ul>
       </nav>
 
-      {/* Quick facts */}
-      <section className="px-6 pt-12 sm:px-8" aria-label="Quick facts">
-        <div className={wrap}>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {QUICK_FACTS.map((f) => (
-              <div key={f.label} className={card}>
-                <dt className={eyebrow}>{f.label}</dt>
-                <dd className="mt-2 text-sm leading-6 text-slate-800">{f.value}</dd>
-                <dd className="mt-3 text-xs text-slate-500">{f.source}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-xs text-slate-500">Last verified {REVIEWED.facts}. Sources are listed at the foot of the page.</p>
-        </div>
-      </section>
-
       {/* Listings */}
       <section id="listings" className={`scroll-mt-32 ${section}`} aria-labelledby="tnj-listings">
         <div className={wrap}>
@@ -341,6 +325,22 @@ export default function TrumpNationalLanding() {
             full search above is the wider one. There is no golf-front filter: the association says every home has
             golf views.
           </p>
+        </div>
+      </section>
+
+      {/* Quick facts */}
+      <section className="px-6 pt-12 sm:px-8" aria-label="Quick facts">
+        <div className={wrap}>
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {QUICK_FACTS.map((f) => (
+              <div key={f.label} className={card}>
+                <dt className={eyebrow}>{f.label}</dt>
+                <dd className="mt-2 text-sm leading-6 text-slate-800">{f.value}</dd>
+                <dd className="mt-3 text-xs text-slate-500">{f.source}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-slate-500">Last verified {REVIEWED.facts}. Sources are listed at the foot of the page.</p>
         </div>
       </section>
 

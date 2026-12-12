@@ -224,25 +224,8 @@ export default function OldPalmLanding() {
         </div>
       </section>
 
-      {/* Quick facts */}
-      <section id="facts" className={`bg-slate-50 ${section}`} aria-labelledby="op-facts">
-        <div className={wrap}>
-          <p className={eyebrow}>At a glance</p>
-          <h2 id="op-facts" className={h2}>Old Palm Golf Club quick facts</h2>
-          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {QUICK_FACTS.map((f) => (
-              <div key={f.label} className={card}>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">{f.label}</dt>
-                <dd className="mt-2 text-sm font-semibold leading-6 text-slate-900">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-5 max-w-3xl text-xs leading-6 text-slate-600">{COUNT_NOTE} Checked {REVIEWED.facts}; sources at the foot of the page.</p>
-        </div>
-      </section>
-
       {/* Listings */}
-      <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="op-listings">
+      <section id="listings" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="op-listings">
         <div className={wrap}>
           <p className={eyebrow}>Live MLS feed</p>
           <h2 id="op-listings" className={h2}>Old Palm homes for sale</h2>
@@ -277,6 +260,23 @@ export default function OldPalmLanding() {
             </div>
             <InquiryLink type="listing-alerts" className={`mt-5 flex-shrink-0 lg:mt-0 ${btnPrimary}`}>{ALERTS_LABEL}</InquiryLink>
           </div>
+        </div>
+      </section>
+
+      {/* Quick facts */}
+      <section id="facts" className={`${section}`} aria-labelledby="op-facts">
+        <div className={wrap}>
+          <p className={eyebrow}>At a glance</p>
+          <h2 id="op-facts" className={h2}>Old Palm Golf Club quick facts</h2>
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {QUICK_FACTS.map((f) => (
+              <div key={f.label} className={card}>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">{f.label}</dt>
+                <dd className="mt-2 text-sm font-semibold leading-6 text-slate-900">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 max-w-3xl text-xs leading-6 text-slate-600">{COUNT_NOTE} Checked {REVIEWED.facts}; sources at the foot of the page.</p>
         </div>
       </section>
 

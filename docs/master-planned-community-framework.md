@@ -1,5 +1,7 @@
 # Master-planned community framework
 
+> **Listings come first.** Directly under the hero, before any editorial: see [community-page-standard.md](community-page-standard.md).
+
 How the PGA National hub and its 42 neighborhood pages are built, written so the
 next hub (Avenir, then Tradition) can reuse it without changing the architecture.
 
@@ -22,8 +24,8 @@ next hub (Avenir, then Tradition) can reuse it without changing the architecture
 
 ## Hub template
 
-`components/PgaNationalLanding.tsx`, in order: hero, jump links, overview with
-sourced facts, all listings, map, directory by home type, filterable comparison,
+`components/PgaNationalLanding.tsx`, in order: hero, jump links, all listings,
+overview with sourced facts, map, directory by home type, filterable comparison,
 golf, membership and cost layers, amenities, history, nearby communities, FAQs,
 one inquiry form, authorship and source register.
 
