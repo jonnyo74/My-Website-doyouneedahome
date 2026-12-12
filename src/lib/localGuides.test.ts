@@ -79,7 +79,7 @@ test('the Prado is routed to the Martin County report', () => {
 })
 
 test('El Cid hides active rows that sit outside the district line', () => {
-  const scope = getLocalGuide('el-cid')!.listings.scope
+  const scope = getLocalGuide('el-cid')!.listings.scope!
   const row = (id: number, latitude: number, longitude: number) => ({
     id,
     listingStatus: { displayStatus: 'Active' },
