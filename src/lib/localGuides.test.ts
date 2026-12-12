@@ -4,6 +4,7 @@ import test from 'node:test'
 import { classifyProbe } from './abacoaScopes.ts'
 import { acceptSold, inRing, soldSearches } from './communitySold.ts'
 import { LOCAL_GUIDES, getLocalGuide } from './localGuides/index.ts'
+import { isNoLinkUrl } from './localGuides/outbound.ts'
 import { SHARED_SOURCES } from './localGuides/historicWpbShared.ts'
 
 const CITY: Record<string, string> = {
@@ -144,4 +145,11 @@ test('El Cid hides active rows that sit outside the district line', () => {
   const outcome = classifyProbe([row(1, 26.69524, -80.0513), row(2, 26.67, -80.05)], scope)
   assert.equal(outcome.state, 'results')
   assert.deepEqual(outcome.state === 'results' && [outcome.active, outcome.hiddenIds], [1, ['2']])
+})
+
+test('guide pages never link out to club, brokerage, builder or title-company sites', () => {
+  for (const url of ['https://woodfield.org/Sports/Golf', 'https://www.rpycc.org/', 'https://bocawest.com/neighborhoods/', 'https://www.glhomes.com/lotus-edge/'])
+    assert.ok(isNoLinkUrl(url), url)
+  for (const url of ['https://www.pbcpao.gov/', 'https://www.woodfieldhoa.com/', 'https://bocawestmaster.com/governance/', '/communities/lotus'])
+    assert.ok(!isNoLinkUrl(url), url)
 })
