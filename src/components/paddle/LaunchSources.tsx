@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import { formatLastVerified, launches } from '@/lib/paddle/launches'
 import { SOURCING_LABEL } from '@/lib/paddle/labels'
@@ -56,14 +57,14 @@ export default function LaunchSources({ printHref }: { printHref?: string }) {
             <ul className="mt-1 space-y-0.5">
               {site.sources.map((source) => (
                 <li key={source.href}>
-                  <a
+                  <ExtLink
                     href={source.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-slate-600 underline underline-offset-4 hover:text-gold-600"
                   >
                     {source.label}
-                  </a>
+                  </ExtLink>
                   <span className="hidden break-all text-xs text-slate-500 print:inline">
                     {' '}
                     {source.href}

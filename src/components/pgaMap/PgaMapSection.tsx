@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import PgaMapLazy from './PgaMapLazy'
 import {
@@ -141,11 +142,11 @@ export default function PgaMapSection({ view, id, intro }: { view: PgaMapView; i
             Champions, not the front door. County data read {DATA_DATE}.
           </p>
           <ul className="list-disc space-y-1 pl-5">
-            <li><a className={link} href={POA_COMMUNITIES} target="_blank" rel="noopener noreferrer">PGA Property Owners Association: community list</a></li>
-            <li><a className={link} href={COUNTY_PARCELS} target="_blank" rel="noopener noreferrer">Palm Beach County parcel layer (PARCEL_INFO)</a></li>
-            <li><a className={link} href={COUNTY_ROADS} target="_blank" rel="noopener noreferrer">Palm Beach County road centerlines</a></li>
-            <li><a className={link} href={COUNTY_WATER} target="_blank" rel="noopener noreferrer">Palm Beach County waterbodies</a></li>
-            <li><a className={link} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Basemap: OpenStreetMap contributors</a></li>
+            <li><ExtLink className={link} href={POA_COMMUNITIES} target="_blank" rel="noopener noreferrer">PGA Property Owners Association: community list</ExtLink></li>
+            <li><ExtLink className={link} href={COUNTY_PARCELS} target="_blank" rel="noopener noreferrer">Palm Beach County parcel layer (PARCEL_INFO)</ExtLink></li>
+            <li><ExtLink className={link} href={COUNTY_ROADS} target="_blank" rel="noopener noreferrer">Palm Beach County road centerlines</ExtLink></li>
+            <li><ExtLink className={link} href={COUNTY_WATER} target="_blank" rel="noopener noreferrer">Palm Beach County waterbodies</ExtLink></li>
+            <li><ExtLink className={link} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Basemap: OpenStreetMap contributors</ExtLink></li>
           </ul>
         </div>
       </details>

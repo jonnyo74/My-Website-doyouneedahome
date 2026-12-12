@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
@@ -229,7 +230,7 @@ export default function EastpointeLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
@@ -247,9 +248,9 @@ export default function EastpointeLanding() {
             Reserve. Old Marsh, Marsh Pointe, Trevi Isle and the Eastpointe towers on Singer Island are left out.
             Agents file these homes under dozens of names, so ask if you are looking for a particular address.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Eastpointe homes in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <YlopoInit city="Eastpointe" />
             <EastpointeListings>
@@ -264,10 +265,10 @@ export default function EastpointeLanding() {
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EASTPOINTE_SEARCHES.map((s) => (
               <li key={s.key}>
-                <a href={eastpointeSearchUrl(s.options)} {...ext} className={`block h-full transition hover:border-slate-900 ${card}`}>
+                <ExtLink href={eastpointeSearchUrl(s.options)} {...ext} className={`block h-full transition hover:border-slate-900 ${card}`}>
                   <span className="font-semibold text-slate-900">{s.label} →</span>
                   <span className="mt-1.5 block text-sm leading-6 text-slate-600">{s.note}</span>
-                </a>
+                </ExtLink>
               </li>
             ))}
           </ul>
@@ -298,7 +299,7 @@ export default function EastpointeLanding() {
             <SoldListings search={eastpointeSoldSearch(12)} count={6} community={NAME} fullSearchUrl={soldUrl} />
           </div>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-            <a href={soldUrl} {...ext} className={`text-sm ${textLink}`}>See every Eastpointe sale in the full search →</a>
+            <ExtLink href={soldUrl} {...ext} className={`text-sm ${textLink}`}>See every Eastpointe sale in the full search →</ExtLink>
             <InquiryLink type="market-report" className={`text-sm ${textLink}`}>{REPORT_LABEL} →</InquiryLink>
           </div>
         </div>
@@ -508,9 +509,9 @@ export default function EastpointeLanding() {
               </table>
             </ScrollTable>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={eastpointeSearchUrl(EASTPOINTE_SEARCHES.find((s) => s.key === 'reserve')!.options)} {...ext} className={btnOutline}>
+              <ExtLink href={eastpointeSearchUrl(EASTPOINTE_SEARCHES.find((s) => s.key === 'reserve')!.options)} {...ext} className={btnOutline}>
                 See Reserve at Eastpointe Listings
-              </a>
+              </ExtLink>
               <InquiryLink type="listing-alerts" className={btnOutline}>{ALERTS_LABEL}</InquiryLink>
             </div>
           </div>

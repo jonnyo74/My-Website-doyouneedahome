@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
@@ -255,7 +256,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
                 <li><span className="font-semibold text-slate-900">Golf. </span>{g.golfNote}</li>
                 <li>
                   <span className="font-semibold text-slate-900">Schools. </span>Assignment follows the address and boundaries change. Check any home with the{' '}
-                  <a href={SOURCES.schools} {...ext} className="underline underline-offset-2 hover:text-slate-900">School District of Palm Beach County boundary maps</a>.
+                  <ExtLink href={SOURCES.schools} {...ext} className="underline underline-offset-2 hover:text-slate-900">School District of Palm Beach County boundary maps</ExtLink>.
                 </li>
               </ul>
             </div>
@@ -478,16 +479,16 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
           <div>
             <h2 id="pga-n-sources" className="text-sm font-semibold uppercase tracking-wider text-slate-700">Sources for this page</h2>
             <ul className="mt-3 grid gap-x-10 gap-y-2 text-sm leading-6 lg:grid-cols-2">
-              <li><a href={SOURCES.poaCommunities} {...ext} className={textLink}>PGA Property Owners Association: communities</a><span className="text-slate-600">. The association’s description of {n.name}.</span></li>
-              <li><a href={SOURCES.poaGates} {...ext} className={textLink}>PGA POA: gate access</a><span className="text-slate-600">. Which gates register guests, and when.</span></li>
-              <li><a href={SOURCES.poaManagers} {...ext} className={textLink}>PGA POA: management companies, November 25, 2025</a><span className="text-slate-600">. The association’s manager.</span></li>
-              <li><a href={SOURCES.poaLease} {...ext} className={textLink}>PGA POA: lease application package</a><span className="text-slate-600">. Master leasing rules.</span></li>
-              <li><a href={SOURCES.cityHoaList} {...ext} className={textLink}>City of Palm Beach Gardens: association list</a><span className="text-slate-600">. The association’s legal name.</span></li>
-              <li><a href={SOURCES.countyParcels} {...ext} className={textLink}>Palm Beach County parcel layer</a><span className="text-slate-600">. Home count, streets, lot sizes, golf and lake adjacency, the map outline.</span></li>
-              <li><a href={SOURCES.propertyAppraiser} {...ext} className={textLink}>Palm Beach County Property Appraiser</a><span className="text-slate-600">. Year built, {condo ? 'total area' : 'area under air'} and recorded sales.</span></li>
-              <li><a href={SOURCES.resortMembership} {...ext} className={textLink}>PGA National Resort: membership</a><span className="text-slate-600">. Membership categories.</span></li>
+              <li><ExtLink href={SOURCES.poaCommunities} {...ext} className={textLink}>PGA Property Owners Association: communities</ExtLink><span className="text-slate-600">. The association’s description of {n.name}.</span></li>
+              <li><ExtLink href={SOURCES.poaGates} {...ext} className={textLink}>PGA POA: gate access</ExtLink><span className="text-slate-600">. Which gates register guests, and when.</span></li>
+              <li><ExtLink href={SOURCES.poaManagers} {...ext} className={textLink}>PGA POA: management companies, November 25, 2025</ExtLink><span className="text-slate-600">. The association’s manager.</span></li>
+              <li><ExtLink href={SOURCES.poaLease} {...ext} className={textLink}>PGA POA: lease application package</ExtLink><span className="text-slate-600">. Master leasing rules.</span></li>
+              <li><ExtLink href={SOURCES.cityHoaList} {...ext} className={textLink}>City of Palm Beach Gardens: association list</ExtLink><span className="text-slate-600">. The association’s legal name.</span></li>
+              <li><ExtLink href={SOURCES.countyParcels} {...ext} className={textLink}>Palm Beach County parcel layer</ExtLink><span className="text-slate-600">. Home count, streets, lot sizes, golf and lake adjacency, the map outline.</span></li>
+              <li><ExtLink href={SOURCES.propertyAppraiser} {...ext} className={textLink}>Palm Beach County Property Appraiser</ExtLink><span className="text-slate-600">. Year built, {condo ? 'total area' : 'area under air'} and recorded sales.</span></li>
+              <li><ExtLink href={SOURCES.resortMembership} {...ext} className={textLink}>PGA National Resort: membership</ExtLink><span className="text-slate-600">. Membership categories.</span></li>
               {g.sources?.map((x) => (
-                <li key={x.url + x.label}><a href={x.url} {...ext} className={textLink}>{x.label}</a><span className="text-slate-600">. {x.used}.</span></li>
+                <li key={x.url + x.label}><ExtLink href={x.url} {...ext} className={textLink}>{x.label}</ExtLink><span className="text-slate-600">. {x.used}.</span></li>
               ))}
             </ul>
           </div>

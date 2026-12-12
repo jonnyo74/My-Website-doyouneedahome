@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useRef, useState } from 'react'
 import FormConsent from '@/components/FormConsent'
 import { trackEvent, trackLeadConversion } from '@/lib/analytics'
@@ -142,12 +143,12 @@ export default function ValueForm() {
           {values.name.trim().split(/\s+/)[0]}, John or Christine will reach out today. Your home value review for{' '}
           {values.address.trim()} will be emailed to {values.email.trim()} within 48 hours.
         </p>
-        <a
+        <ExtLink
           href={PHONE_HREF}
           className="mt-5 inline-flex items-center justify-center rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
         >
           Need it sooner? Call {PHONE_DISPLAY}
-        </a>
+        </ExtLink>
       </div>
     )
   }
@@ -302,9 +303,9 @@ export default function ValueForm() {
         {status === 'error' && (
           <p role="alert" aria-live="assertive" className="text-center text-sm text-red-600">
             Something went wrong sending your request. Please try again, or call us at{' '}
-            <a href={PHONE_HREF} className="font-semibold underline underline-offset-2">
+            <ExtLink href={PHONE_HREF} className="font-semibold underline underline-offset-2">
               {PHONE_DISPLAY}
-            </a>
+            </ExtLink>
             .
           </p>
         )}

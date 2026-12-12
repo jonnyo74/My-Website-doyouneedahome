@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import Image from 'next/image'
 import ArtistryMapLazy from '@/components/artistryMap/ArtistryMapLazy'
@@ -172,7 +173,7 @@ export default function ArtistryLanding() {
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
                 {JUMP.map(([href, label]) => (
                   <li key={href}>
-                    <a href={href} className="underline-offset-4 hover:text-slate-950 hover:underline">{label}</a>
+                    <ExtLink href={href} className="underline-offset-4 hover:text-slate-950 hover:underline">{label}</ExtLink>
                   </li>
                 ))}
               </ul>
@@ -215,7 +216,7 @@ export default function ArtistryLanding() {
             names are left out. The feed updates each time the page opens.
           </p>
           <YlopoInit city={NAME} />
-          <a href={homesUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all Artistry homes in the full search →</a>
+          <ExtLink href={homesUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all Artistry homes in the full search →</ExtLink>
           <div className="mt-6">
             <ArtistryListings>
               <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(ARTISTRY_HOMES_SCOPE))} />
@@ -384,9 +385,9 @@ export default function ArtistryLanding() {
             </div>
             <p className="mt-6 text-sm leading-7 text-slate-700">
               See the community’s sales center, at 5513 Renoir Place, in{' '}
-              <a href="https://www.google.com/maps/search/?api=1&query=5513+Renoir+Place+Palm+Beach+Gardens+FL+33418" {...ext} className={textLink}>
+              <ExtLink href="https://www.google.com/maps/search/?api=1&query=5513+Renoir+Place+Palm+Beach+Gardens+FL+33418" {...ext} className={textLink}>
                 Google Maps ↗
-              </a>.
+              </ExtLink>.
             </p>
           </div>
           <div>
@@ -451,7 +452,7 @@ export default function ArtistryLanding() {
               </ol>
               <p className="mt-4 text-sm leading-7 text-slate-600">
                 Look up the parcel and its tax record on the{' '}
-                <a href="https://www.pbcgov.org/papa/" {...ext} className={textLink}>Property Appraiser’s site ↗</a>.
+                <ExtLink href="https://www.pbcgov.org/papa/" {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>.
               </p>
             </div>
             <aside className="rounded-3xl bg-navy-950 p-7 text-white">
@@ -658,7 +659,7 @@ export default function ArtistryLanding() {
                   <ul className="mt-3 space-y-2.5 text-sm leading-6">
                     {g.items.map((src) => (
                       <li key={src.url}>
-                        <a href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</a>
+                        <ExtLink href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</ExtLink>
                       </li>
                     ))}
                   </ul>

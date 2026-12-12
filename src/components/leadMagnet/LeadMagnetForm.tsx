@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useRef, useState } from 'react'
 import type { LeadMagnet } from '@/lib/leadMagnets'
 import { markDownloaded } from '@/lib/leadMagnetState'
@@ -285,14 +286,14 @@ export default function LeadMagnetForm({
             downloads. Christine or John will follow up shortly.
           </p>
           {downloadUrl && (
-            <a
+            <ExtLink
               href={downloadUrl}
               rel="nofollow"
               onClick={() => trackEvent('lead_magnet_download', analyticsParams)}
               className="mt-5 inline-flex items-center justify-center rounded-full bg-report-gold px-6 py-3 text-sm font-semibold text-navy-950 transition hover:bg-report-gold-dark"
             >
               Didn&rsquo;t start? Download again
-            </a>
+            </ExtLink>
           )}
         </div>
 

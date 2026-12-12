@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import { useId, useState } from 'react'
 import { DINING_AREA_LABEL, DINING_TAGS, VENUES, diningDirectionsUrl, type DiningTag } from '@/lib/tequestaDining'
@@ -60,15 +61,15 @@ export default function TequestaDiningExplorer() {
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-600">{v.address}</p>
             <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-sm font-semibold">
-              <a
+              <ExtLink
                 href={diningDirectionsUrl(v)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gold-600 underline decoration-gold-300 underline-offset-4 hover:text-gold-700"
               >
                 Directions<span className="sr-only"> to {v.name} (opens in a new tab)</span>
-              </a>
-              <a
+              </ExtLink>
+              <ExtLink
                 href={v.websiteUrl ?? v.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -76,7 +77,7 @@ export default function TequestaDiningExplorer() {
               >
                 {v.websiteUrl ? 'Website' : 'Source'}
                 <span className="sr-only"> for {v.name} (opens in a new tab)</span>
-              </a>
+              </ExtLink>
             </div>
           </li>
         ))}

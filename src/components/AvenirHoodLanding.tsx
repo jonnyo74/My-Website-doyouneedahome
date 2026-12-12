@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
@@ -146,7 +147,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">{page.lede}</p>
             <p className="mt-3 text-sm text-slate-600">Homes for sale and recent closings below update live from the MLS.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-              <a href={scope ? '#listings' : '#new-construction'} className={btnPrimary}>{scope ? `Search ${page.name} Homes` : 'What to ask before you register'}</a>
+              <ExtLink href={scope ? '#listings' : '#new-construction'} className={btnPrimary}>{scope ? `Search ${page.name} Homes` : 'What to ask before you register'}</ExtLink>
               <InquiryLink type="private-consultation" className={btnOutline}>Request a Consultation</InquiryLink>
             </div>
             <p className="mt-6 text-sm">
@@ -155,7 +156,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <nav id="ah-jump-links" aria-label="On this page" className="mt-8 border-t border-slate-200 pt-5">
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
                 {JUMP.map(([href, label]) => (
-                  <li key={href}><a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a></li>
+                  <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
                 ))}
               </ul>
             </nav>
@@ -182,13 +183,13 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <>
               <YlopoInit city="Palm Beach Gardens" />
               <ul className="mt-6 flex flex-wrap gap-3">
-                <li><a href={searchUrl} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All {page.name} homes →</a></li>
+                <li><ExtLink href={searchUrl} {...ext} className="inline-flex rounded-full bg-report-gold px-4 py-2 text-sm font-semibold text-navy-950">All {page.name} homes →</ExtLink></li>
                 {page.listings.bands.map(([label, min, max]) => (
                   <li key={label}>
-                    <a href={avenirSearchUrl({ minPrice: min, maxPrice: max, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{label} →</a>
+                    <ExtLink href={avenirSearchUrl({ minPrice: min, maxPrice: max, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">{label} →</ExtLink>
                   </li>
                 ))}
-                <li><a href={avenirSearchUrl({ sold: true, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</a></li>
+                <li><ExtLink href={avenirSearchUrl({ sold: true, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</ExtLink></li>
               </ul>
               <div className="mt-6">
                 <AbacoaListings slug={scope.slug} scope={scope} noun="homes" areaNote={`${page.name} at Avenir, Palm Beach Gardens`} inquiryType="current-inventory" submitLabel={`Request Current ${page.name} Homes`}>
@@ -283,7 +284,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               <tbody className="divide-y divide-slate-100">
                 {page.homes.collections.map((c) => (
                   <tr key={c.name}>
-                    <th scope="row" className={`${td} font-semibold`}>{c.url ? <a href={c.url} {...ext} className={textLink}>{c.name}</a> : c.name}</th>
+                    <th scope="row" className={`${td} font-semibold`}>{c.url ? <ExtLink href={c.url} {...ext} className={textLink}>{c.name}</ExtLink> : c.name}</th>
                     <td className={td}>{c.detail}</td>
                     <td className={td}>{c.status}</td>
                   </tr>
@@ -298,7 +299,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           </div>
           {page.homes.officialLinks.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              {page.homes.officialLinks.map((l) => <li key={l.url}><a href={l.url} {...ext} className={textLink}>{l.label} →</a></li>)}
+              {page.homes.officialLinks.map((l) => <li key={l.url}><ExtLink href={l.url} {...ext} className={textLink}>{l.label} →</ExtLink></li>)}
             </ul>
           )}
         </div>
@@ -362,7 +363,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             </table>
           </ScrollTable>
           <p className="mt-3 text-xs leading-5 text-slate-600">
-            Source: <a href={CDD_YEAR.sourceUrl} {...ext} className={textLink}>{CDD_YEAR.sourceLabel}</a>, published {CDD_YEAR.published}. Totals are before the early-payment discount and include the county’s collection fees. Debt service is the part of the total not allocated to operations{clubhouse > 0 ? ' or the clubhouse' : ''}. The assessment appears on the property tax bill as a non-ad valorem charge.
+            Source: <ExtLink href={CDD_YEAR.sourceUrl} {...ext} className={textLink}>{CDD_YEAR.sourceLabel}</ExtLink>, published {CDD_YEAR.published}. Totals are before the early-payment discount and include the county’s collection fees. Debt service is the part of the total not allocated to operations{clubhouse > 0 ? ' or the clubhouse' : ''}. The assessment appears on the property tax bill as a non-ad valorem charge.
           </p>
           {page.costs.lotNote && <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{page.costs.lotNote}</p>}
 
@@ -558,7 +559,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <ul className="mt-5 space-y-2.5 text-sm leading-6">
               {page.sources.map((s) => (
                 <li key={s.url}>
-                  <a href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</a>
+                  <ExtLink href={s.url} {...ext} className={`font-medium ${textLink}`}>{s.label}</ExtLink>
                   {publicSourceNote(s.used) && <span className="text-slate-600">. {publicSourceNote(s.used)}.</span>}
                 </li>
               ))}

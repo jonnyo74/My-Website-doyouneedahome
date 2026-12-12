@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { Metadata } from 'next'
 import { OFFICE_ADDRESS } from '@/lib/site'
 
@@ -53,14 +54,14 @@ export default function AccessibilityPage() {
             </h2>
             <p>
               We use the{' '}
-              <a
+              <ExtLink
                 href="https://www.w3.org/TR/WCAG22/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={linkCls}
               >
                 Web Content Accessibility Guidelines (WCAG) 2.2, Level AA
-              </a>{' '}
+              </ExtLink>{' '}
               as our target. These guidelines cover things like colour contrast, keyboard
               operability, clear page structure, form labelling, and text that can be enlarged
               without breaking the layout.

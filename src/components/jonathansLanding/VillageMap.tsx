@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useRef, useState } from 'react'
 import { btnOutline } from '@/components/clubCommunity/ui'
 
@@ -56,9 +57,9 @@ export default function VillageMap() {
     <div>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={show} className={btnOutline}>Open full-screen map</button>
-        <a href={SRC} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
+        <ExtLink href={SRC} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
           Open the map on its own →
-        </a>
+        </ExtLink>
       </div>
       <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
         <iframe src={SRC} title={TITLE} loading="lazy" className="block aspect-[1000/1394] w-full" />

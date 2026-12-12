@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useState, useRef, useEffect, useId } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -213,14 +214,14 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a
+          <ExtLink
             href={SEARCH_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-medium text-slate-700 transition hover:text-gold-600"
           >
             Search Homes
-          </a>
+          </ExtLink>
           <Link
             href="/contact"
             className="rounded-full bg-gold-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-600"
@@ -251,7 +252,7 @@ export default function Header() {
         >
           {/* Primary action first — most people opening this on a phone want listings. */}
           <div className="px-4 pb-2 pt-4">
-            <a
+            <ExtLink
               href={SEARCH_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -259,7 +260,7 @@ export default function Header() {
               className="flex items-center justify-center rounded-full bg-gold-500 px-4 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-gold-600"
             >
               Search Homes
-            </a>
+            </ExtLink>
           </div>
 
           <nav aria-label="Mobile" className="px-2">

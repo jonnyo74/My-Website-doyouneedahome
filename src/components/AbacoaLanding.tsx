@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import SchoolsEducation from '@/components/SchoolsEducation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -146,14 +147,14 @@ export default function AbacoaLanding() {
                 Active homes for sale across Abacoa, at any price: single-family homes, townhomes and condos.
               </p>
             </div>
-            <a
+            <ExtLink
               href={ABACOA_SEARCH}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-600 underline-offset-4 transition hover:text-gold-700 hover:underline"
             >
               Open the full Abacoa search →
-            </a>
+            </ExtLink>
           </div>
           <YlopoInit key="init-abacoa" city="Jupiter" />
           <AbacoaListings key="listings-abacoa" slug="abacoa">
@@ -226,9 +227,9 @@ export default function AbacoaLanding() {
           </div>
           <p className="mt-4 text-sm text-slate-600">
             This guide covers ten neighborhoods. The Abacoa POA’s own{' '}
-            <a href="https://www.abacoa.com/neighborhoods" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 hover:text-gold-700">
+            <ExtLink href="https://www.abacoa.com/neighborhoods" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 hover:text-gold-700">
               neighborhood directory
-            </a>{' '}
+            </ExtLink>{' '}
             also lists Cambridge, Somerset, San Palermo and The Island at Abacoa, among others. The Dakota Drive
             question comes up often, so we wrote a guide:{' '}
             <Link href="/communities/dakota" className="font-semibold text-gold-600 hover:text-gold-700">
@@ -285,7 +286,7 @@ export default function AbacoaLanding() {
             Sources:{' '}
             {HISTORY_SOURCES.map((src, i) => (
               <span key={src.url}>
-                <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-700">{src.label}</a>
+                <ExtLink href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-700">{src.label}</ExtLink>
                 {i < HISTORY_SOURCES.length - 1 ? ', ' : '.'}
               </span>
             ))}{' '}
@@ -517,9 +518,9 @@ export default function AbacoaLanding() {
             Tell us what matters, and we’ll walk the villages that fit with you.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href={ABACOA_SEARCH} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+            <ExtLink href={ABACOA_SEARCH} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
               Search Abacoa homes
-            </a>
+            </ExtLink>
             <Link href="/contact" className={btnGhostDark}>Speak with a local expert</Link>
           </div>
         </div>

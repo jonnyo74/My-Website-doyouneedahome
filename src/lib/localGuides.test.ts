@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { classifyProbe } from './abacoaScopes.ts'
 import { acceptSold, inRing, soldSearches } from './communitySold.ts'
 import { LOCAL_GUIDES, getLocalGuide } from './localGuides/index.ts'
-import { isNoLinkUrl } from './localGuides/outbound.ts'
+import { isNoLinkUrl } from './outbound.ts'
 import { SHARED_SOURCES } from './localGuides/historicWpbShared.ts'
 
 const CITY: Record<string, string> = {
@@ -152,4 +152,14 @@ test('guide pages never link out to club, brokerage, builder or title-company si
     assert.ok(isNoLinkUrl(url), url)
   for (const url of ['https://www.pbcpao.gov/', 'https://www.woodfieldhoa.com/', 'https://bocawestmaster.com/governance/', '/communities/lotus'])
     assert.ok(!isNoLinkUrl(url), url)
+})
+
+test('outside links go through ExtLink, so blocked sites are never clickable', () => {
+  const bare = /<a(?=\s)[^>]*?href=["']https?:\/\//
+  for (const file of readdirSync('src', { recursive: true, encoding: 'utf8' })) {
+    if (!file.endsWith('.tsx')) continue
+    const code = readFileSync(`src/${file}`, 'utf8')
+    const hit = code.match(bare)?.[0]
+    if (hit) assert.ok(!isNoLinkUrl(hit.slice(hit.indexOf('http'))), `${file}: ${hit}`)
+  }
 })

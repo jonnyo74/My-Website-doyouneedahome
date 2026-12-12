@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -278,7 +279,7 @@ export default function IbisLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
@@ -297,9 +298,9 @@ export default function IbisLanding() {
             listings at large: homes in Osprey Isles, Bayhill Estates, Rustic Lakes and Carleton Oaks share the ZIP
             code and are left out.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Ibis homes in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <YlopoInit city="Ibis" />
             <IbisListings>
@@ -315,9 +316,9 @@ export default function IbisLanding() {
                   <li key={x.label} className={`flex flex-col ${card}`}>
                     <p className="font-semibold text-slate-900">{x.label}</p>
                     <p className="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{x.note}</p>
-                    <a href={ibisSearchUrl(x.filter)} {...ext} className={`mt-3 text-sm ${textLink}`} aria-label={`Search ${x.label} in Ibis`}>
+                    <ExtLink href={ibisSearchUrl(x.filter)} {...ext} className={`mt-3 text-sm ${textLink}`} aria-label={`Search ${x.label} in Ibis`}>
                       Search →
-                    </a>
+                    </ExtLink>
                   </li>
                 ))}
               </ul>
@@ -327,14 +328,14 @@ export default function IbisLanding() {
               <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {PRICE_BANDS.map((b) => (
                   <li key={b.label}>
-                    <a
+                    <ExtLink
                       href={ibisSearchUrl(b.filter)}
                       {...ext}
                       className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark"
                     >
                       <span className="font-serif text-lg font-semibold text-slate-900">{b.label}</span>
                       <span className="mt-3 text-sm font-semibold text-gold-600">Search →</span>
-                    </a>
+                    </ExtLink>
                   </li>
                 ))}
               </ul>
@@ -388,7 +389,7 @@ export default function IbisLanding() {
                   className="block h-auto w-full"
                 />
                 {entries.map((e, i) => (
-                  <a
+                  <ExtLink
                     key={e.id}
                     href={`#hood-${e.id}`}
                     aria-label={`${e.marker}. ${e.name}: open its entry`}
@@ -402,7 +403,7 @@ export default function IbisLanding() {
                 North is up. Lots, lakes and roads: Palm Beach County GIS, {REVIEWED.facts}. Golf holes and gates:
                 © OpenStreetMap contributors. Neighborhood names follow the club’s 2025 community map. Drawn by DO
                 Homes Group; not a survey, and not the club’s map. Tap a number to open that neighborhood.{' '}
-                <a href={MAP_SRC} {...ext} className={textLink}>Open the map full screen →</a>
+                <ExtLink href={MAP_SRC} {...ext} className={textLink}>Open the map full screen →</ExtLink>
               </figcaption>
             </figure>
 
@@ -424,7 +425,7 @@ export default function IbisLanding() {
                 {entries.map((e) => (
                   <li key={e.id} className="flex gap-2">
                     <span className="w-6 flex-shrink-0 text-right font-semibold text-slate-500">{e.marker}</span>
-                    <a href={`#hood-${e.id}`} className={textLink}>{e.name}</a>
+                    <ExtLink href={`#hood-${e.id}`} className={textLink}>{e.name}</ExtLink>
                   </li>
                 ))}
               </ol>
@@ -781,9 +782,9 @@ export default function IbisLanding() {
                 ))}
               </ol>
               <p className="mt-6 text-sm leading-7 text-slate-600">
-                Look up any address on <a href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</a>, its
-                taxes on the <a href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</a>, and its
-                schools with the district’s <a href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</a>.
+                Look up any address on <ExtLink href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</ExtLink>, its
+                taxes on the <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>, and its
+                schools with the district’s <ExtLink href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</ExtLink>.
                 School assignment is by address and can change.
               </p>
             </div>
@@ -811,9 +812,9 @@ export default function IbisLanding() {
             The most recent closed sales inside the gates, newest first, with the sold price and date. These are
             Ibis sales, not West Palm Beach averages, and the list updates itself from the MLS as homes close.
           </p>
-          <a href={ibisSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={ibisSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             See every Ibis sale in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <SoldListings search={ibisSoldSearch(12)} count={6} community={SHORT} fullSearchUrl={ibisSoldSearchUrl()} />
           </div>

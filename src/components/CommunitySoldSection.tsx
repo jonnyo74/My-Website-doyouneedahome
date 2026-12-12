@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import SoldListings from '@/components/clubCommunity/SoldListings'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import { btnOutline, btnPrimary, eyebrow, h2, section, textLink, wrap } from '@/components/clubCommunity/ui'
@@ -76,8 +77,8 @@ export default function CommunitySoldSection({
               />
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a href={config.fullSearchUrl} {...ext} className={btnPrimary}>View All Recently Sold Homes →</a>
-              {alsoLink && <a href={alsoLink.href} {...(alsoLink.href.startsWith('/') ? {} : ext)} className={`text-sm ${textLink}`}>{alsoLink.label} →</a>}
+              <ExtLink href={config.fullSearchUrl} {...ext} className={btnPrimary}>View All Recently Sold Homes →</ExtLink>
+              {alsoLink && <ExtLink href={alsoLink.href} {...(alsoLink.href.startsWith('/') ? {} : ext)} className={`text-sm ${textLink}`}>{alsoLink.label} →</ExtLink>}
             </div>
           </>
         ) : (
@@ -94,7 +95,7 @@ export default function CommunitySoldSection({
 
         <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-700">
           Selling in {name}? These closings are the comparison a buyer’s agent will bring to your price.{' '}
-          <a href={sellHref} className={textLink}>See what your {name} home is worth</a>.
+          <ExtLink href={sellHref} className={textLink}>See what your {name} home is worth</ExtLink>.
         </p>
         <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
           Sales information comes from the MLS through our IDX feed; each card names the listing office. Closed prices and dates come from MLS

@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 // In-page contents for long articles. Rendered twice on purpose: a collapsed
 // <details> in the reading column below 1280px, and a sticky rail in the right
 // margin from 1280px up. Only one is ever displayed, so assistive tech sees a
@@ -17,9 +18,9 @@ function Links({ sections }: { sections: Section[] }) {
     <ol className="space-y-2.5 text-sm leading-6">
       {sections.map((s) => (
         <li key={s.id}>
-          <a href={`#${s.id}`} className="rounded text-slate-600 transition hover:text-gold-600">
+          <ExtLink href={`#${s.id}`} className="rounded text-slate-600 transition hover:text-gold-600">
             {s.label}
-          </a>
+          </ExtLink>
         </li>
       ))}
     </ol>

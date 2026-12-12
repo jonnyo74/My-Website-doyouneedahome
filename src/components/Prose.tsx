@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import { Fragment, type ReactNode } from 'react'
 import Link from 'next/link'
 import { headingId } from '@/lib/headingId'
@@ -77,9 +78,9 @@ function renderInline(text: string, keyBase: string): ReactNode[] {
       )
     }
     return (
-      <a key={`${keyBase}-l${i}`} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <ExtLink key={`${keyBase}-l${i}`} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
         {renderEmphasis(label, `${keyBase}-l${i}`)}
-      </a>
+      </ExtLink>
     )
   })
 }
@@ -104,7 +105,7 @@ export default function Prose({ content, className = '' }: { content: string; cl
           const wide = !portrait && images.length % 2 === 1 && i === images.length - 1
           return (
             <figure key={i} className={wide ? 'col-span-2' : undefined}>
-              <a href={img.src} target="_blank" rel="noopener" className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500">
+              <ExtLink href={img.src} target="_blank" rel="noopener" className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={img.src}
@@ -114,7 +115,7 @@ export default function Prose({ content, className = '' }: { content: string; cl
                     wide ? 'aspect-[16/9]' : portrait ? 'aspect-[3/4]' : 'aspect-[4/3]'
                   }`}
                 />
-              </a>
+              </ExtLink>
               {(img.caption || img.credit) && (
                 <figcaption className="mt-2 text-xs italic leading-5 text-slate-500 sm:text-sm sm:leading-6">
                   {img.caption}

@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { ArticleComparison } from '@/lib/articles'
 
 // "Shortlist at a glance": every alternative in one scannable view, each row
@@ -62,10 +63,10 @@ export default function ComparisonShortlist({ comparison }: { comparison: Articl
               {places.map((p) => (
                 <tr key={p.id} className="border-b border-slate-200 align-top">
                   <th scope="row" className="py-4 pr-5 font-normal">
-                    <a href={`#${p.id}`} className={`${JUMP} text-base`}>
+                    <ExtLink href={`#${p.id}`} className={`${JUMP} text-base`}>
                       {p.name}
                       <span className="sr-only">: read the full comparison</span>
-                    </a>
+                    </ExtLink>
                     <GroupTag county={p.county} grouping={p.grouping} />
                   </th>
                   <td className="py-4 pr-5 leading-6 text-slate-700">{p.bestFor}</td>
@@ -81,10 +82,10 @@ export default function ComparisonShortlist({ comparison }: { comparison: Articl
         <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:hidden">
           {places.map((p) => (
             <li key={p.id} className="rounded-2xl border border-slate-200 p-5">
-              <a href={`#${p.id}`} className={`${JUMP} font-serif text-lg`}>
+              <ExtLink href={`#${p.id}`} className={`${JUMP} font-serif text-lg`}>
                 {p.name}
                 <span className="sr-only">: read the full comparison</span>
-              </a>
+              </ExtLink>
               <GroupTag county={p.county} grouping={p.grouping} />
               <dl className="mt-4 space-y-3 text-sm leading-6">
                 <div>

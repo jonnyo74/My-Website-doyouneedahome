@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import {
   LIVES,
   LIVES_HEADING,
@@ -32,9 +33,9 @@ export function LoxFiveLives() {
           <li key={l.place} className="rounded-2xl border border-lime-900/20 bg-white p-5">
             <div className="grid gap-4 lg:grid-cols-[10rem_1fr_1fr_1fr] lg:gap-4">
               <h3 className="font-serif text-xl font-semibold text-slate-900">
-                <a className="underline decoration-lime-900/30 underline-offset-4 hover:decoration-lime-900" href={`#${l.anchor}`}>
+                <ExtLink className="underline decoration-lime-900/30 underline-offset-4 hover:decoration-lime-900" href={`#${l.anchor}`}>
                   {l.place}
-                </a>
+                </ExtLink>
               </h3>
               <p className="leading-7 text-slate-700">
                 <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.18em] text-lime-900 lg:hidden">The daily rhythm</span>
@@ -80,9 +81,9 @@ export function LoxThreeQuestions() {
                     {o.look.map((p, k) => (
                       <span key={p.place}>
                         {k > 0 ? ', ' : ''}
-                        <a className="font-medium text-lime-900 underline" href={`#${p.anchor}`}>
+                        <ExtLink className="font-medium text-lime-900 underline" href={`#${p.anchor}`}>
                           {p.place}
-                        </a>
+                        </ExtLink>
                       </span>
                     ))}
                   </span>

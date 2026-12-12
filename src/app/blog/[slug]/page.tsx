@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -601,7 +602,7 @@ export default async function ArticlePage({ params }: Props) {
                 : "We're local experts — let's find the right home for your move."}
             </p>
             <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href="https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[minPrice]=400000" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-gold-500 px-7 py-3 text-sm font-semibold text-white transition hover:bg-gold-600">Search Homes</a>
+              <ExtLink href="https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[minPrice]=400000" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-gold-500 px-7 py-3 text-sm font-semibold text-white transition hover:bg-gold-600">Search Homes</ExtLink>
               <Link href="/contact" className="inline-flex items-center justify-center rounded-full border border-slate-300 px-7 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600">Talk to a Local Expert</Link>
             </div>
           </div>
@@ -620,14 +621,14 @@ export default async function ArticlePage({ params }: Props) {
             {condoSearch && (
               <>
                 {' '}Shopping for a condo?{' '}
-                <a
+                <ExtLink
                   href={condoSearch.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-gold-600 transition hover:text-gold-700"
                 >
                   Search {article.cityName} condos →
-                </a>
+                </ExtLink>
               </>
             )}
           </p>

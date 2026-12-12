@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import dynamic from 'next/dynamic'
 import { useId, useState } from 'react'
 import {
@@ -64,14 +65,14 @@ function Swatch({ shape, color }: { shape: 'dot' | 'square' | 'ring' | 'line'; c
 
 function OfficialLink({ href, label = 'Official page' }: { href: string; label?: string }) {
   return (
-    <a
+    <ExtLink
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       className="rounded font-medium text-gold-600 underline decoration-gold-300 underline-offset-2 transition hover:text-gold-700"
     >
       {label}
-    </a>
+    </ExtLink>
   )
 }
 

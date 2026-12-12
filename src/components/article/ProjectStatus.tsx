@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import type { CivicProject } from '@/lib/articles'
 
@@ -21,11 +22,11 @@ function SourceLink({ link, className = '' }: { link: { label: string; href: str
     )
   }
   return (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <ExtLink href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
       {link.label}
       <span aria-hidden="true">↗</span>
       <span className="sr-only">(opens in a new tab)</span>
-    </a>
+    </ExtLink>
   )
 }
 

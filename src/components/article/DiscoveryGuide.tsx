@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import Prose from '@/components/Prose'
@@ -23,11 +24,11 @@ function PlaceLink({ link }: { link: NonNullable<GuidePlace['link']> }) {
     )
   }
   return (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <ExtLink href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
       {link.label}
       <span aria-hidden="true">↗</span>
       <span className="sr-only">(opens in a new tab)</span>
-    </a>
+    </ExtLink>
   )
 }
 
@@ -113,7 +114,7 @@ export default function DiscoveryGuide({ guide }: { guide: ArticleGuide }) {
         <ul className="mt-6 grid gap-3 sm:grid-cols-3">
           {guide.categories.map((c) => (
             <li key={c.id}>
-              <a
+              <ExtLink
                 href={`#${c.id}`}
                 className="flex h-full items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3.5 font-semibold text-slate-900 transition hover:border-gold-500 hover:text-gold-600"
               >
@@ -124,7 +125,7 @@ export default function DiscoveryGuide({ guide }: { guide: ArticleGuide }) {
                   </span>
                 </span>
                 <span aria-hidden="true" className="text-gold-600">↓</span>
-              </a>
+              </ExtLink>
             </li>
           ))}
         </ul>

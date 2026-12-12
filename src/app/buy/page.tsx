@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { cities } from '@/lib/communities'
@@ -59,14 +60,14 @@ export default function BuyPage() {
             step of the buying process with local expertise and direct communication.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <a
+            <ExtLink
               href={SEARCH_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-600"
             >
               Search All Listings
-            </a>
+            </ExtLink>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center rounded-full border border-slate-300 px-8 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
@@ -104,12 +105,12 @@ export default function BuyPage() {
               Condo shopping in West Palm Beach? Our sister site profiles every building in the city —
               start there, then come back for everything else.
             </p>
-            <a
+            <ExtLink
               href="https://www.condowpb.com"
               className="inline-flex flex-shrink-0 items-center rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
             >
               CondoWPB.com →
-            </a>
+            </ExtLink>
           </div>
         </div>
       </section>
@@ -229,14 +230,14 @@ export default function BuyPage() {
             Browse real-time MLS listings or call us directly — we respond the same day.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
+            <ExtLink
               href={SEARCH_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-gold-700 shadow transition hover:bg-blue-50"
             >
               Search Homes
-            </a>
+            </ExtLink>
             <a
               href="tel:+15617837733"
               className="inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-white/80 hover:bg-white/10"

@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import Image from 'next/image'
 import { OFFICE_ADDRESS, SOCIAL_PROFILES } from '@/lib/site'
@@ -91,14 +92,14 @@ export default function Footer() {
             <p className="text-sm leading-7">
               Search all active MLS listings across Palm Beach County and the Treasure Coast.
             </p>
-            <a
+            <ExtLink
               href={SEARCH_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
               Search Homes →
-            </a>
+            </ExtLink>
             <div className="pt-4">
               <div className="inline-flex rounded-xl bg-white px-3 py-2">
                 {/* Second copy of the same logo in the same footer — decorative
@@ -162,13 +163,13 @@ export default function Footer() {
 
 function SocialLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   return (
-    <a
+    <ExtLink
       href={href}
       aria-label={label}
       className="rounded-full p-2 text-slate-400 transition hover:text-white"
     >
       {children}
-    </a>
+    </ExtLink>
   )
 }
 

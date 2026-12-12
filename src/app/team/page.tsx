@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -136,37 +137,37 @@ export default function TeamPage() {
 
                   <div className="space-y-2 border-t border-slate-100 pt-5 text-sm">
                     <p className="text-slate-500">License #{agent.license}</p>
-                    <a
+                    <ExtLink
                       href={agent.phoneHref}
                       aria-label={`Call ${agent.name} at ${agent.phone}`}
                       className="block text-slate-700 transition hover:text-gold-600"
                     >
                       {agent.phone}
-                    </a>
-                    <a
+                    </ExtLink>
+                    <ExtLink
                       href={`mailto:${agent.email}`}
                       aria-label={`Email ${agent.name} at ${agent.email}`}
                       className="block text-slate-700 transition hover:text-gold-600"
                     >
                       {agent.email}
-                    </a>
+                    </ExtLink>
                   </div>
 
                   <div className="flex flex-col gap-3 sm:flex-row">
-                    <a
+                    <ExtLink
                       href={agent.phoneHref}
                       aria-label={`Call ${agent.name} now at ${agent.phone}`}
                       className="flex items-center justify-center rounded-full bg-gold-500 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
                       Call Now
-                    </a>
-                    <a
+                    </ExtLink>
+                    <ExtLink
                       href={`mailto:${agent.email}`}
                       aria-label={`Send email to ${agent.name} at ${agent.email}`}
                       className="flex items-center justify-center rounded-full border border-slate-200 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
                     >
                       Send Email
-                    </a>
+                    </ExtLink>
                   </div>
                   <Link
                     href={`/sell/${agent.sellSlug}`}
@@ -277,12 +278,12 @@ export default function TeamPage() {
             buyers and sellers throughout Palm Beach County and surrounding areas.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-            <a
+            <ExtLink
               href="https://www.condowpb.com/about"
               className="font-medium text-gold-600 underline decoration-gold-300 underline-offset-2 transition hover:text-gold-700"
             >
               CondoWPB.com
-            </a>{' '}
+            </ExtLink>{' '}
             is dedicated specifically to the West Palm Beach condominium market, with detailed building
             information, comparisons, market insights, and resources for condo buyers, sellers, and owners.
           </p>
@@ -346,32 +347,32 @@ export default function TeamPage() {
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card"
               >
                 <h3 className="font-serif text-lg font-semibold text-slate-900">{agent.name}</h3>
-                <a
+                <ExtLink
                   href={agent.phoneHref}
                   aria-label={`Call ${agent.name} at ${agent.phone}`}
                   className="mt-2 block text-sm text-slate-700 transition hover:text-gold-600"
                 >
                   {agent.phone}
-                </a>
-                <a
+                </ExtLink>
+                <ExtLink
                   href={`mailto:${agent.email}`}
                   aria-label={`Email ${agent.name} at ${agent.email}`}
                   className="mt-1 block break-words text-sm text-slate-700 transition hover:text-gold-600"
                 >
                   {agent.email}
-                </a>
+                </ExtLink>
               </div>
             ))}
           </div>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
+            <ExtLink
               href="https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[minPrice]=400000"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex rounded-full bg-gold-500 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
               Search Homes
-            </a>
+            </ExtLink>
             <Link
               href="/contact"
               className="inline-flex rounded-full border border-slate-300 px-8 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"

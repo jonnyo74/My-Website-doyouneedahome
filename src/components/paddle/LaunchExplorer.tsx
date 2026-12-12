@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import dynamic from 'next/dynamic'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { LAUNCH_DISCLAIMER, MAP_CENTRE, MAP_ZOOM, launches } from '@/lib/paddle/launches'
@@ -186,16 +187,16 @@ function LaunchEntry({
           </dl>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-            <a
+            <ExtLink
               href={`https://www.google.com/maps/search/?api=1&query=${site.lat},${site.lng}`}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-gold-600 underline underline-offset-4 hover:text-gold-700"
             >
               Directions
-            </a>
+            </ExtLink>
             {site.sources.map((source) => (
-              <a
+              <ExtLink
                 key={source.href}
                 href={source.href}
                 target="_blank"
@@ -203,7 +204,7 @@ function LaunchEntry({
                 className="text-slate-600 underline underline-offset-4 hover:text-gold-600"
               >
                 {source.label}
-              </a>
+              </ExtLink>
             ))}
           </div>
         </div>

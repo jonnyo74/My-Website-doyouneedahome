@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useRef, useState } from 'react'
 
 /**
@@ -95,8 +96,8 @@ export default function MirasolCompactContact() {
         <div id="mi-compact-contact" className="fixed right-3 top-[78px] z-[60] w-64 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
           <p className="text-sm font-semibold text-slate-900">DO Homes Group<span className="block whitespace-nowrap">{PHONE_LABEL}</span></p>
           <div className="mt-3 grid gap-2">
-            <a href={`tel:${PHONE}`} className={`${action} bg-navy-950 text-white`}>Call</a>
-            <a href={`sms:${PHONE}`} className={`${action} border border-slate-300 text-slate-900`}>Text</a>
+            <ExtLink href={`tel:${PHONE}`} className={`${action} bg-navy-950 text-white`}>Call</ExtLink>
+            <ExtLink href={`sms:${PHONE}`} className={`${action} border border-slate-300 text-slate-900`}>Text</ExtLink>
             <button
               type="button"
               onClick={() => {

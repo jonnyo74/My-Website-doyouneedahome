@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -129,18 +130,18 @@ export default async function AgentValuationPage({ params }: Props) {
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a
+                <ExtLink
                   href={agent.phoneHref}
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
                 >
                   Call {agent.firstName} — {agent.phone}
-                </a>
-                <a
+                </ExtLink>
+                <ExtLink
                   href={`mailto:${agent.email}`}
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
                 >
                   Email {agent.firstName}
-                </a>
+                </ExtLink>
               </div>
             </div>
 
@@ -245,12 +246,12 @@ export default async function AgentValuationPage({ params }: Props) {
             >
               Get My Free CMA
             </a>
-            <a
+            <ExtLink
               href={agent.phoneHref}
               className="inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-white/80 hover:bg-white/10"
             >
               Call {agent.phone}
-            </a>
+            </ExtLink>
           </div>
         </div>
       </section>

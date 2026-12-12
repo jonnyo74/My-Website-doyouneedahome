@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useState } from 'react'
 import type { GuideDirectory as Directory } from '@/lib/localGuides/types'
 
@@ -41,9 +42,9 @@ export default function GuideDirectory({ directory }: { directory: Directory }) 
             <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-600">{e.type}</p>
             {e.details && <p className="mt-2 text-sm leading-6 text-slate-600">{e.details}</p>}
             {e.searchUrl && (
-              <a href={e.searchUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
+              <ExtLink href={e.searchUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
                 Search {e.name} listings →
-              </a>
+              </ExtLink>
             )}
           </li>
         ))}

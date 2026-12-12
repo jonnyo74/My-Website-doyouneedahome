@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useState } from 'react'
 import type { OpenHouse } from '@/lib/listings'
 
@@ -68,14 +69,14 @@ export default function OpenHouseBanner({
       ))}
       <p className={`text-sm ${onPhoto ? 'text-white/80' : 'text-slate-600'}`}>
         Stop by — no appointment needed.{' '}
-        <a
+        <ExtLink
           href={mailto}
           className={`font-semibold underline underline-offset-2 ${
             onPhoto ? 'text-gold-200 hover:text-white' : 'text-gold-700 hover:text-gold-800'
           }`}
         >
           Let us know you&rsquo;re coming
-        </a>
+        </ExtLink>
       </p>
     </div>
   )

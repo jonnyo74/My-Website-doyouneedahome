@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -174,9 +175,9 @@ function VillageCard({ v }: { v: Village }) {
         <div className="mt-4 border-t border-slate-100 pt-4">
           <VillageActive slug={v.slug} name={v.name} searchUrl={scope && jlSearchUrl(scope)} />
           {scope && (
-            <a href={jlSoldSearchUrl(scope)} {...ext} className={`mt-2 inline-block text-sm ${textLink}`} aria-label={`Sold homes in ${v.name}`}>
+            <ExtLink href={jlSoldSearchUrl(scope)} {...ext} className={`mt-2 inline-block text-sm ${textLink}`} aria-label={`Sold homes in ${v.name}`}>
               Sold homes in {v.name} →
-            </a>
+            </ExtLink>
           )}
           <InquiryLink type="listing-alerts" village={v.slug} className={`mt-2 block text-sm ${textLink}`}>
             Tell me when a {v.name} home lists →
@@ -286,7 +287,7 @@ export default function JonathansLandingLanding() {
           </dl>
           <p className="mt-6 text-xs leading-5 text-white/85">
             {PHOTOS.hero.caption}{' '}
-            <a href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</a>
+            <ExtLink href={PHOTOS.hero.creditUrl} {...ext} className="underline underline-offset-4 hover:text-white">{PHOTOS.hero.credit}</ExtLink>
           </p>
         </div>
       </section>
@@ -295,7 +296,7 @@ export default function JonathansLandingLanding() {
         <ul className={`${wrap} flex gap-5 overflow-x-auto whitespace-nowrap px-6 py-3 text-sm font-medium text-slate-700 sm:px-8`}>
           {JUMP.map(([href, label]) => (
             <li key={href}>
-              <a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a>
+              <ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink>
             </li>
           ))}
         </ul>
@@ -310,7 +311,7 @@ export default function JonathansLandingLanding() {
             Active listings in the community’s villages, at any price. The search includes village names, because some
             homes are filed only under their village.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all {NAME} homes in the full search →</a>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all {NAME} homes in the full search →</ExtLink>
           <div className="mt-6">
             <YlopoInit city="Jonathans Landing" />
             <JonathansLandingListings>
@@ -323,12 +324,12 @@ export default function JonathansLandingLanding() {
               <li key={s.id} className={`flex flex-col ${card}`}>
                 <p className="font-semibold text-slate-900">{s.label}</p>
                 <p className="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{s.note}</p>
-                <a href={jlSearchUrl(JL_SCOPE, s.filter)} {...ext} className={`mt-3 text-sm ${textLink}`} aria-label={`Search: ${s.label}`}>Search →</a>
+                <ExtLink href={jlSearchUrl(JL_SCOPE, s.filter)} {...ext} className={`mt-3 text-sm ${textLink}`} aria-label={`Search: ${s.label}`}>Search →</ExtLink>
               </li>
             ))}
           </ul>
           <p className="mt-4 text-sm text-slate-600">
-            <a href={jlSoldSearchUrl()} {...ext} className={textLink}>Recently sold homes in the full search →</a>
+            <ExtLink href={jlSoldSearchUrl()} {...ext} className={textLink}>Recently sold homes in the full search →</ExtLink>
           </p>
           <div className="mt-8 rounded-3xl bg-navy-950 p-7 text-white sm:flex sm:items-center sm:justify-between sm:gap-8">
             <div className="max-w-2xl">
@@ -401,9 +402,9 @@ export default function JonathansLandingLanding() {
               <ol className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
                 {VILLAGES.map((v) => ({ v, n: record(v.slug).n })).sort((a, b) => a.n - b.n).map(({ v, n }) => (
                   <li key={v.slug}>
-                    <a href={`#${villageAnchor(v.slug)}`} className="text-slate-700 underline-offset-4 hover:text-slate-900 hover:underline">
+                    <ExtLink href={`#${villageAnchor(v.slug)}`} className="text-slate-700 underline-offset-4 hover:text-slate-900 hover:underline">
                       <span className="mr-1.5 font-semibold text-report-gold-text">{n}</span>{v.name}
-                    </a>
+                    </ExtLink>
                   </li>
                 ))}
               </ol>
@@ -438,9 +439,9 @@ export default function JonathansLandingLanding() {
           </p>
           <nav aria-label="Village groups" className="mt-6 flex flex-wrap gap-3">
             {ORDER.map((g) => (
-              <a key={g} href={`#group-${g}`} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:border-slate-900">
+              <ExtLink key={g} href={`#group-${g}`} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:border-slate-900">
                 {GROUP_LABEL[g]} ({VILLAGES.filter((v) => v.group === g).length})
-              </a>
+              </ExtLink>
             ))}
           </nav>
           {ORDER.map((g) => (
@@ -491,7 +492,7 @@ export default function JonathansLandingLanding() {
               <tbody className="divide-y divide-slate-100">
                 {COURSES.map((c) => (
                   <tr key={c.id}>
-                    <th scope="row" className={`${td} text-left font-semibold text-slate-900`}><a href={`#${c.id}`} className={textLink}>{c.name}</a></th>
+                    <th scope="row" className={`${td} text-left font-semibold text-slate-900`}><ExtLink href={`#${c.id}`} className={textLink}>{c.name}</ExtLink></th>
                     <td className={td}>{c.id === 'village-course' ? 'Inside the community' : 'Old Trail, Martin County'}</td>
                     <td className={td}>{c.designer}</td>
                     <td className={td}>{c.work}</td>
@@ -633,9 +634,9 @@ export default function JonathansLandingLanding() {
               </ScrollTable>
               <p className="mt-4 text-sm leading-7 text-slate-700">{INLET_NOTE}</p>
               <p className="mt-2 text-xs text-slate-500">
-                <a href={URLS.coastPilotInlet} {...ext} className="underline">NOAA Coast Pilot</a> ·{' '}
-                <a href={URLS.bridgeRule} {...ext} className="underline">33 CFR 117.261</a> ·{' '}
-                <a href={URLS.poaPier} {...ext} className="underline">Association pier guidelines</a>
+                <ExtLink href={URLS.coastPilotInlet} {...ext} className="underline">NOAA Coast Pilot</ExtLink> ·{' '}
+                <ExtLink href={URLS.bridgeRule} {...ext} className="underline">33 CFR 117.261</ExtLink> ·{' '}
+                <ExtLink href={URLS.poaPier} {...ext} className="underline">Association pier guidelines</ExtLink>
               </p>
             </div>
           </div>
@@ -707,9 +708,9 @@ export default function JonathansLandingLanding() {
             ))}
           </dl>
           <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-600">
-            <a href={URLS.poaRules} {...ext} className={textLink}>Association rules ↗</a>{' · '}
-            <a href={URLS.poaTransferFee} {...ext} className={textLink}>Transfer fee amendment ↗</a>{' · '}
-            <a href={URLS.floodMaps} {...ext} className={textLink}>FEMA flood maps ↗</a>. A sale resets the assessed value for
+            <ExtLink href={URLS.poaRules} {...ext} className={textLink}>Association rules ↗</ExtLink>{' · '}
+            <ExtLink href={URLS.poaTransferFee} {...ext} className={textLink}>Transfer fee amendment ↗</ExtLink>{' · '}
+            <ExtLink href={URLS.floodMaps} {...ext} className={textLink}>FEMA flood maps ↗</ExtLink>. A sale resets the assessed value for
             property tax, so do not budget from the seller’s bill.
           </p>
           <InquiryLink type="ownership-costs" className={`mt-6 ${btnPrimary}`} />
@@ -724,9 +725,9 @@ export default function JonathansLandingLanding() {
           <div className="mt-4 max-w-3xl space-y-4 leading-8 text-slate-600">
             {CONDO_LAW.map((p) => <p key={p}>{p}</p>)}
             <p className="text-sm">
-              <a href={URLS.milestone} {...ext} className={textLink}>Florida Statutes 553.899 ↗</a>{' · '}
-              <a href={URLS.condoAct} {...ext} className={textLink}>718.112 ↗</a>{' · '}
-              <a href={URLS.dbpr} {...ext} className={textLink}>State inspection summary ↗</a> · Read {REVIEWED.facts}; have your attorney confirm how it applies.
+              <ExtLink href={URLS.milestone} {...ext} className={textLink}>Florida Statutes 553.899 ↗</ExtLink>{' · '}
+              <ExtLink href={URLS.condoAct} {...ext} className={textLink}>718.112 ↗</ExtLink>{' · '}
+              <ExtLink href={URLS.dbpr} {...ext} className={textLink}>State inspection summary ↗</ExtLink> · Read {REVIEWED.facts}; have your attorney confirm how it applies.
             </p>
           </div>
           <dl className="mt-8 grid gap-x-8 gap-y-4 md:grid-cols-2 lg:grid-cols-4">
@@ -739,7 +740,7 @@ export default function JonathansLandingLanding() {
           </dl>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <InquiryLink type="condo-checklist">Request the Condo Buyer Checklist</InquiryLink>
-            <a href={jlSearchUrl(JL_SCOPE, { propertyTypes: ['condo'] })} {...ext} className={btnOutline}>Search condos for sale</a>
+            <ExtLink href={jlSearchUrl(JL_SCOPE, { propertyTypes: ['condo'] })} {...ext} className={btnOutline}>Search condos for sale</ExtLink>
           </div>
         </div>
       </section>
@@ -785,7 +786,7 @@ export default function JonathansLandingLanding() {
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <InquiryLink type="closed-sales">Request Recent Closed Sales by Village</InquiryLink>
-            <a href={jlSoldSearchUrl()} {...ext} className={btnOutline}>All sales in the full search</a>
+            <ExtLink href={jlSoldSearchUrl()} {...ext} className={btnOutline}>All sales in the full search</ExtLink>
           </div>
         </div>
       </section>
@@ -849,7 +850,7 @@ export default function JonathansLandingLanding() {
           </ul>
           <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-600">
             {JURISDICTION} School assignments follow the address and can change:{' '}
-            <a href={URLS.schools} {...ext} className={textLink}>Find My School ↗</a>
+            <ExtLink href={URLS.schools} {...ext} className={textLink}>Find My School ↗</ExtLink>
           </p>
         </div>
       </section>

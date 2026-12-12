@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import type { Metadata } from 'next'
 import ContactForm from '@/components/ContactForm'
 import { OFFICE_ADDRESS } from '@/lib/site'
@@ -72,20 +73,20 @@ export default function ContactPage() {
                   <h3 className="font-semibold text-slate-900">{agent.name}</h3>
                   <p className="mt-1 text-xs font-medium text-gold-600">{agent.title}</p>
                   <div className="mt-5 space-y-3">
-                    <a
+                    <ExtLink
                       href={agent.phoneHref}
                       className="flex items-center gap-3 rounded-2xl bg-gold-50 px-4 py-3 text-sm font-semibold text-gold-700 transition hover:bg-gold-100"
                     >
                       <PhoneIcon />
                       {agent.phone}
-                    </a>
-                    <a
+                    </ExtLink>
+                    <ExtLink
                       href={`mailto:${agent.email}`}
                       className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 transition hover:border-gold-500/40 hover:bg-white"
                     >
                       <MailIcon />
                       {agent.email}
-                    </a>
+                    </ExtLink>
                   </div>
                 </div>
               ))}

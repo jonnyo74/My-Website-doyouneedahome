@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { asPrice, useActiveListings, villageRows } from './activeListings'
 
 const link = 'font-semibold text-gold-600 underline-offset-4 hover:underline'
@@ -11,9 +12,9 @@ export default function VillageActive({ slug, name, searchUrl }: { slug: string;
     return <p className="text-sm text-slate-600">The listing feed has no village name for {name} yet. Ask us to watch it for you.</p>
   }
   const all = (
-    <a href={searchUrl} target="_blank" rel="noopener noreferrer" className={link} aria-label={`Open the ${name} search`}>
+    <ExtLink href={searchUrl} target="_blank" rel="noopener noreferrer" className={link} aria-label={`Open the ${name} search`}>
       Open the {name} search →
-    </a>
+    </ExtLink>
   )
   if (view.state !== 'ready') {
     return (
@@ -33,9 +34,9 @@ export default function VillageActive({ slug, name, searchUrl }: { slug: string;
         <ul className="mt-2 space-y-2">
           {rows.slice(0, 3).map((r) => (
             <li key={String(r.mlsNumber ?? r.id)}>
-              <a href={`https://search.doyouneedahome.com/search/detail/${r.id}`} target="_blank" rel="noopener noreferrer" className={link}>
+              <ExtLink href={`https://search.doyouneedahome.com/search/detail/${r.id}`} target="_blank" rel="noopener noreferrer" className={link}>
                 {asPrice(r.price) ?? 'Price on request'} · {r.address?.fullStreetAddress}
-              </a>
+              </ExtLink>
               <span className="block text-xs text-slate-500">
                 {[r.bedrooms ? `${r.bedrooms} bd` : null, r.bathrooms ? `${r.bathrooms} ba` : null, r.listingOfficeName ? `Listing courtesy of ${r.listingOfficeName}` : null]
                   .filter(Boolean)

@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useMemo, useState } from 'react'
 import { PRICE_BANDS, inBand, listingUrl, type HistoricListing, type HistoricPayload, type HistoricSale } from '@/lib/historicWpb/listings'
 
@@ -159,7 +160,7 @@ export function HistoricListings({ names, pageSize = 6, empty, only }: { names: 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((l) => (
             <li key={l.id} className="flex flex-col">
-              <a
+              <ExtLink
                 href={listingUrl(l.id)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -181,7 +182,7 @@ export function HistoricListings({ names, pageSize = 6, empty, only }: { names: 
                   {facts(l) && <p className="mt-2 text-sm text-slate-700">{facts(l)}</p>}
                   {l.office && <p className="mt-auto pt-4 text-xs text-slate-500">Listing courtesy of {l.office}</p>}
                 </div>
-              </a>
+              </ExtLink>
             </li>
           ))}
         </ul>

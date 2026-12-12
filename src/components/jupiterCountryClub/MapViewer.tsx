@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useRef, useState } from 'react'
 import { btnOutline } from '@/components/clubCommunity/ui'
 
@@ -28,9 +29,9 @@ export default function MapViewer({ src, alt, width, height }: Props) {
         <button type="button" onClick={() => dialog.current?.showModal()} className={btnOutline}>
           View map full screen
         </button>
-        <a href={src} target="_blank" rel="noopener" className="text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
+        <ExtLink href={src} target="_blank" rel="noopener" className="text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
           Open the map file ↗
-        </a>
+        </ExtLink>
       </div>
 
       {/* The map is tall, so it is held to a readable width. */}

@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useRef, useState } from 'react'
 import type { ValuationRoute } from '@/lib/agents'
 import { TIMELINE_OPTIONS } from '@/lib/sellerLeadHelpers'
@@ -204,12 +205,12 @@ export default function SellerValuationForm({
           Thanks, {values.name.trim().split(' ')[0]}. {agent.firstName} will reach out today, then
           email your CMA for {values.address.trim()} to {values.email.trim()} within 48 hours.
         </p>
-        <a
+        <ExtLink
           href={agent.phoneHref}
           className="mt-5 inline-flex items-center justify-center rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
         >
           Need it sooner? Call {agent.phone}
-        </a>
+        </ExtLink>
       </div>
     )
   }

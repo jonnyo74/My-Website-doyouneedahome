@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import ContactForm from '@/components/ContactForm'
@@ -309,14 +310,14 @@ export default function AbacoaListings({
             same area, or we can send you matching homes directly.
           </p>
           <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
+            <ExtLink
               href={fullSearch}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
               Open the {scope.name} search →
-            </a>
+            </ExtLink>
           </div>
           <button
             type="button"

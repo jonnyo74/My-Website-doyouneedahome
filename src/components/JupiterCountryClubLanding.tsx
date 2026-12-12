@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import YlopoInit from '@/components/YlopoInit'
 import DeferredContactCta from '@/components/DeferredContactCta'
@@ -233,7 +234,7 @@ export default function JupiterCountryClubLanding() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
               {JUMP.map(([href, label]) => (
                 <li key={href}>
-                  <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                  <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                 </li>
               ))}
             </ul>
@@ -251,9 +252,9 @@ export default function JupiterCountryClubLanding() {
             Active listings on the community’s recorded plats, at every price. Up to six show here; the full search
             has all of them. Sonoma Isles, across Indiantown Road, and other Jupiter neighborhoods are left out.
           </p>
-          <a href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
+          <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Jupiter Country Club listings in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <YlopoInit city={NAME} />
             <JupiterCountryClubListings>
@@ -265,10 +266,10 @@ export default function JupiterCountryClubLanding() {
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[...HOME_TYPE_SEARCHES, ...PRICE_BANDS].map((b) => (
               <li key={b.label}>
-                <a href={jccSearchUrl(b.filter)} {...ext} className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark">
+                <ExtLink href={jccSearchUrl(b.filter)} {...ext} className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:border-report-gold-dark">
                   <span className="font-serif text-lg font-semibold text-slate-900">{b.label}</span>
                   <span className="mt-3 text-sm font-semibold text-gold-600">Search →</span>
-                </a>
+                </ExtLink>
               </li>
             ))}
           </ul>
@@ -409,9 +410,9 @@ export default function JupiterCountryClubLanding() {
                 </dl>
                 <div className="mt-auto pt-6">
                   {t.search ? (
-                    <a href={jccSearchUrl({ propertyTypes: [t.search] })} {...ext} className={btnOutline}>
+                    <ExtLink href={jccSearchUrl({ propertyTypes: [t.search] })} {...ext} className={btnOutline}>
                       {t.search === 'condo' ? 'See carriage homes and condos' : 'See single-family homes'}
-                    </a>
+                    </ExtLink>
                   ) : (
                     <InquiryLink type="listing-alerts" className={btnOutline}>Ask for golf villa listings</InquiryLink>
                   )}
@@ -568,9 +569,9 @@ export default function JupiterCountryClubLanding() {
             ))}
           </div>
           <p className="mt-6 text-sm leading-7 text-slate-600">
-            Check any address on <a href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</a>, its taxes on the{' '}
-            <a href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</a> and its schools with the
-            district’s <a href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</a>.
+            Check any address on <ExtLink href={URLS.fema} {...ext} className={textLink}>FEMA’s flood map ↗</ExtLink>, its taxes on the{' '}
+            <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink> and its schools with the
+            district’s <ExtLink href={URLS.schoolFinder} {...ext} className={textLink}>Find My School tool ↗</ExtLink>.
           </p>
           <InquiryLink type="ownership-costs" className={`mt-5 ${btnOutline}`} />
         </div>
@@ -640,9 +641,9 @@ export default function JupiterCountryClubLanding() {
           </div>
 
           <h3 id="sales" className={`mt-12 scroll-mt-24 ${h3}`}>Recently sold in Jupiter Country Club</h3>
-          <a href={jccSoldSearchUrl()} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>
+          <ExtLink href={jccSoldSearchUrl()} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>
             See every community sale in the full search →
-          </a>
+          </ExtLink>
           <div className="mt-6">
             <SoldListings
               search={jccSoldSearch(12)}

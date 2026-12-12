@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 
 export type SavedSearch = { label: string; sublabel?: string; url: string }
@@ -36,7 +37,7 @@ export default function CitySearchButtons({ searches, heading, eyebrow, phone, c
 
       <div className="grid gap-3 sm:grid-cols-2">
         {searches.map((s) => (
-          <a
+          <ExtLink
             key={s.label}
             href={s.url}
             target="_blank"
@@ -57,7 +58,7 @@ export default function CitySearchButtons({ searches, heading, eyebrow, phone, c
                 <path d="m14 14 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </span>
-          </a>
+          </ExtLink>
         ))}
       </div>
 
@@ -71,9 +72,9 @@ export default function CitySearchButtons({ searches, heading, eyebrow, phone, c
         {phone && (
           <>
             <span className="hidden text-slate-300 sm:inline">·</span>
-            <a href={phone.href} className="text-sm font-semibold text-slate-600 transition hover:text-gold-600">
+            <ExtLink href={phone.href} className="text-sm font-semibold text-slate-600 transition hover:text-gold-600">
               Call {phone.display}
-            </a>
+            </ExtLink>
           </>
         )}
       </div>

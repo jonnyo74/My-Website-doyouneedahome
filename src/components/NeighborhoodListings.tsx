@@ -1,5 +1,6 @@
 'use client'
 
+import ExtLink from '@/components/ExtLink'
 import { useEffect, useState } from 'react'
 import ContactForm from '@/components/ContactForm'
 import YlopoResultsWidget, { resultsWidgetSearch } from '@/components/YlopoResultsWidget'
@@ -80,14 +81,14 @@ export default function NeighborhoodListings({ slug, name, city, neighborhood, m
               >
                 Request listing alerts
               </button>
-              <a
+              <ExtLink
                 href={searchHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
               >
                 {searchLabel} →
-              </a>
+              </ExtLink>
             </div>
           )}
         </div>

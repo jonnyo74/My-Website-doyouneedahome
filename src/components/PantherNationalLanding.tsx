@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
@@ -206,7 +207,7 @@ export default function PantherNationalLanding() {
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
                 {JUMP.map(([href, label]) => (
                   <li key={href}>
-                    <a href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</a>
+                    <ExtLink href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</ExtLink>
                   </li>
                 ))}
               </ul>
@@ -243,13 +244,13 @@ export default function PantherNationalLanding() {
           <div className="mt-10">
             <p className={sourceTag}>Source: live MLS feed</p>
             <h3 className={`mt-3 ${h3}`}>Homes for sale</h3>
-            <a href={homesUrl} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>Open all Panther National homes in the full search →</a>
+            <ExtLink href={homesUrl} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>Open all Panther National homes in the full search →</ExtLink>
             <ul className="mt-4 flex flex-wrap gap-3">
               {HOME_PRICE_BANDS.map((b) => (
                 <li key={b.label}>
-                  <a href={pantherSearchUrl(b.filter)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">
+                  <ExtLink href={pantherSearchUrl(b.filter)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">
                     {b.label} →
-                  </a>
+                  </ExtLink>
                 </li>
               ))}
             </ul>
@@ -263,7 +264,7 @@ export default function PantherNationalLanding() {
           <div id="homesites" className="mt-14 scroll-mt-24">
             <p className={sourceTag}>Source: live MLS feed</p>
             <h3 className={`mt-3 ${h3}`}>Vacant homesites</h3>
-            <a href={landUrl} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>Open all Panther National homesites in the full search →</a>
+            <ExtLink href={landUrl} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>Open all Panther National homesites in the full search →</ExtLink>
             {/* Land cards would otherwise read "Beds 0, Baths 0": keep only the price. */}
             <div className="mt-6 [&_.summary-info_.info-block:not(:first-child)]:hidden!">
               <PantherNationalListings feed="homesites">
@@ -329,7 +330,7 @@ export default function PantherNationalLanding() {
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
               Drawn from Palm Beach County parcel, road and water data, lake outlines traced from the county’s 2026
               aerial, and the developer’s site plan. Approximate, not a survey.{' '}
-              <a href={MAP.src} {...ext} className={textLink}>Open the map full size ↗</a>
+              <ExtLink href={MAP.src} {...ext} className={textLink}>Open the map full size ↗</ExtLink>
             </figcaption>
           </figure>
 
@@ -570,7 +571,7 @@ export default function PantherNationalLanding() {
               </ol>
               <p className="mt-4 text-sm leading-7 text-slate-600">
                 Look up the parcel’s owner, size and tax record on the{' '}
-                <a href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</a>.
+                <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>.
               </p>
             </div>
             <aside className="rounded-3xl bg-navy-950 p-7 text-white">
@@ -605,7 +606,7 @@ export default function PantherNationalLanding() {
           <div className="mt-5">
             <SoldListings config={PANTHER_SOLD_LAND} count={6} community={NAME} noun="homesite sales" fullSearchUrl={PANTHER_SOLD_LAND.fullSearchUrl} />
           </div>
-          <a href={PANTHER_SOLD_LAND.fullSearchUrl} {...ext} className={`mt-5 inline-flex ${btnOutline}`}>View All Recently Sold Homesites →</a>
+          <ExtLink href={PANTHER_SOLD_LAND.fullSearchUrl} {...ext} className={`mt-5 inline-flex ${btnOutline}`}>View All Recently Sold Homesites →</ExtLink>
         </div>
       </CommunitySoldSection>
 
@@ -718,7 +719,7 @@ export default function PantherNationalLanding() {
                   <ul className="mt-3 space-y-2.5 text-sm leading-6">
                     {g.items.map((src) => (
                       <li key={src.url}>
-                        <a href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</a>
+                        <ExtLink href={src.url} {...ext} className={`font-medium ${textLink}`}>{src.label}</ExtLink>
                         {publicSourceNote(src.used) && <span className="text-slate-600">. {publicSourceNote(src.used)}.</span>}
                       </li>
                     ))}

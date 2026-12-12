@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import ScrollTable from './ScrollTable'
 import { td, th } from './ui'
 
@@ -28,9 +29,9 @@ export default function ClubQuickFacts({ facts, caption }: { facts: QuickFact[];
               <td className={td}>{f.value}</td>
               <td className={`${td} w-52 text-xs text-slate-600`}>
                 {f.url ? (
-                  <a href={f.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-900">
+                  <ExtLink href={f.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-900">
                     {f.source}
-                  </a>
+                  </ExtLink>
                 ) : (
                   f.source
                 )}

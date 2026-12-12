@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import AbacoaMapLazy from './AbacoaMapLazy'
 import {
@@ -134,11 +135,11 @@ export default function AbacoaMapSection({
             zone or taxing area an individual address is in, and map distance is not a walking time.
           </p>
           <ul className="list-disc space-y-1 pl-5">
-            <li><a className={link} href={MASTER_PLAN_URL} target="_blank" rel="noopener noreferrer">Town of Jupiter: Abacoa master site plan</a></li>
-            <li><a className={link} href={POA_DIRECTORY_URL} target="_blank" rel="noopener noreferrer">Abacoa POA neighborhood directory</a></li>
-            <li><a className={link} href={COUNTY_PARCELS} target="_blank" rel="noopener noreferrer">Palm Beach County parcel layer (PARCEL_INFO)</a></li>
-            <li><a className={link} href={COUNTY_ROADS} target="_blank" rel="noopener noreferrer">Palm Beach County road centerlines</a></li>
-            <li><a className={link} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Basemap: OpenStreetMap contributors</a></li>
+            <li><ExtLink className={link} href={MASTER_PLAN_URL} target="_blank" rel="noopener noreferrer">Town of Jupiter: Abacoa master site plan</ExtLink></li>
+            <li><ExtLink className={link} href={POA_DIRECTORY_URL} target="_blank" rel="noopener noreferrer">Abacoa POA neighborhood directory</ExtLink></li>
+            <li><ExtLink className={link} href={COUNTY_PARCELS} target="_blank" rel="noopener noreferrer">Palm Beach County parcel layer (PARCEL_INFO)</ExtLink></li>
+            <li><ExtLink className={link} href={COUNTY_ROADS} target="_blank" rel="noopener noreferrer">Palm Beach County road centerlines</ExtLink></li>
+            <li><ExtLink className={link} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Basemap: OpenStreetMap contributors</ExtLink></li>
           </ul>
           {pinOnly.length > 0 && (
             <ul className="space-y-1">

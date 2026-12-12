@@ -1,3 +1,4 @@
+import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import Image from 'next/image'
 import { getCommunityBySlug } from '@/lib/communities'
@@ -129,14 +130,14 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
                 <p className={eyebrow}>Live MLS feed</p>
                 <h2 className={h2}>{c.listingsHeading ?? `Homes for sale in ${v.name}`}</h2>
               </div>
-              <a
+              <ExtLink
                 href={searchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline"
               >
                 Open the full {v.name} search →
-              </a>
+              </ExtLink>
             </div>
             <YlopoInit key={`init-${slug}`} city="Jupiter" />
             <AbacoaListings key={`listings-${slug}`} slug={slug}>
@@ -371,7 +372,7 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
           <p className="mt-3 text-white/90">Tell us what matters and we’ll walk it with you.</p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             {searchUrl ? (
-              <a href={searchUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>Search {v.name} homes</a>
+              <ExtLink href={searchUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>Search {v.name} homes</ExtLink>
             ) : (
               <Link href="/communities/canterbury-place#listings" className={btnPrimary}>Canterbury Place homes</Link>
             )}
@@ -388,9 +389,9 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
             {c.sources.map((s) => (
               <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-gold-600 underline underline-offset-2 hover:text-gold-700">
+                <ExtLink href={s.url} target="_blank" rel="noopener noreferrer" className="text-gold-600 underline underline-offset-2 hover:text-gold-700">
                   {s.label}
-                </a>
+                </ExtLink>
               </li>
             ))}
           </ul>
