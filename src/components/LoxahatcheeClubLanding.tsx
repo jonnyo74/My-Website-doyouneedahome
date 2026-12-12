@@ -60,6 +60,7 @@ import {
   URLS,
 } from '@/lib/loxahatcheeClub'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Loxahatchee Club page, built from the club template
 // (docs/country-club-page-playbook.md). Order follows the buyer's decision:
@@ -559,6 +560,8 @@ export default function LoxahatcheeClubLanding() {
           </ul>
         </div>
       </section>
+
+      <SchoolsEducation slug="loxahatchee-club" parentCitySlug="jupiter" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="lc-faqs">

@@ -76,6 +76,7 @@ import {
   URLS,
 } from '@/lib/jupiterCountryClub'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Jupiter Country Club page, built from the club template
 // (docs/country-club-page-playbook.md). Facts live in lib/jupiterCountryClub,
@@ -750,6 +751,8 @@ export default function JupiterCountryClubLanding() {
           </div>
         </div>
       </section>
+
+      <SchoolsEducation slug="jupiter-country-club" parentCitySlug="jupiter" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="jcc-faqs">

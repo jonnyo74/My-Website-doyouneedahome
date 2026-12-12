@@ -87,6 +87,9 @@ production test is ever needed, John should send it and delete the contact after
    `src/app/communities/[slug]/page.tsx` and set `metaTitle`, `metaDescription`
    and `dateModified` on the community entry.
 6. Copy the test file. Keep the "no dollar figures in copy" test.
+7. Render `<SchoolsEducation>` once, before the FAQs, and add the landing to `BESPOKE` in
+   `scripts/schools-section.test.mjs`. No school names, ratings or assignments anywhere
+   else on the page; see `docs/schools-education.md`.
 
 Candidates, in rough order of fit: Jonathan's Landing (golf + marina), Frenchman's
 Creek (built 2026-12-04: lib/frenchmansCreek, `node scripts/build-frenchmans-creek-data.mjs`), Mirasol (already a guide; move its fee table into

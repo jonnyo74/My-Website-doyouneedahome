@@ -59,7 +59,6 @@ import {
   NAME,
   QUICK_FACTS,
   REVIEWED,
-  SCHOOLS_NOTE,
   SIMILAR,
   SOURCES,
   TOWN_CENTER,
@@ -68,6 +67,7 @@ import {
 } from '@/lib/avenir'
 import { PHOTOS as PANTHER_PHOTOS, PHOTO_CREDIT as PANTHER_CREDIT } from '@/lib/pantherNational'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Avenir hub. Facts live in lib/avenir and lib/avenirNeighborhoods, the
 // county-derived map data in lib/avenirData.generated.json, listing scopes in
@@ -520,9 +520,9 @@ export default function AvenirLanding() {
         </div>
       </section>
 
-      {/* Location and schools */}
+      {/* Location */}
       <section id="location" className={`scroll-mt-24 ${section}`} aria-labelledby="av-location">
-        <div className={`${wrap} grid gap-12 lg:grid-cols-2`}>
+        <div className={wrap}>
           <div>
             <p className={eyebrow}>Location and access</p>
             <h2 id="av-location" className={h2}>How far Avenir is from the places people ask about</h2>
@@ -541,12 +541,6 @@ export default function AvenirLanding() {
               </table>
             </ScrollTable>
             <p className="mt-3 text-xs leading-5 text-slate-600">{LOCATION_NOTE}</p>
-          </div>
-          <div id="schools" className="scroll-mt-24">
-            <p className={eyebrow}>Schools</p>
-            <h2 className={h2}>Check the school for the exact address</h2>
-            <p className="mt-4 leading-8 text-slate-700">{SCHOOLS_NOTE}</p>
-            <a href={URLS.schools} {...ext} className={`mt-4 inline-block ${textLink}`}>School District of Palm Beach County →</a>
           </div>
         </div>
       </section>
@@ -636,6 +630,8 @@ export default function AvenirLanding() {
           </ul>
         </div>
       </section>
+
+      <SchoolsEducation slug="avenir" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 border-t border-slate-200 bg-slate-50 ${section}`} aria-labelledby="av-faqs">

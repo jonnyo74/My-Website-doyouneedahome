@@ -7,6 +7,7 @@ import AltonMapLazy from '@/components/altonMap/AltonMapLazy'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
+import SchoolsEducation from '@/components/SchoolsEducation'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import { btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
@@ -363,6 +364,8 @@ export default function AltonLanding() {
           </ul>
         </div>
       </section>
+
+      <SchoolsEducation slug="alton" parentCitySlug="palm-beach-gardens" />
 
       {/* Costs */}
       <section id="costs" className={`scroll-mt-24 ${section}`} aria-labelledby="alton-costs">

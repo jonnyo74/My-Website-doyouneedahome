@@ -119,9 +119,17 @@ the sitemap), research date and sources on the page, established URLs never chan
   internal links
 - Phone width: no sideways scroll, map readable, comparison usable
 - Listings: spot-check addresses against the neighborhood, filters, empty state
+- Schools: `npm run audit:schools -- <base-url>` reports one section per page
 - Form: one local submission with a test identity
 - After merge: sitemap, live spot check. Indexing is checked in Search Console, not
   assumed.
+
+## Schools
+
+Every hub and neighborhood page renders `<SchoolsEducation>` once, before the FAQs: two
+links (GreatSchools, the district locator) and a disclaimer, with no school names,
+ratings or assignments. See `docs/schools-education.md`. Add the new slug to
+`src/lib/schools.ts` if it has no parent city and no `-pga-national` / `-avenir` suffix.
 
 ## Starting the next hub
 

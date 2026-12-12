@@ -56,6 +56,7 @@ import {
   PHOTOS,
 } from '@/lib/ballenIsles'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The BallenIsles page, built from the Admirals Cove club template
 // (docs/country-club-page-playbook.md). Order follows the buyer's decision:
@@ -541,6 +542,8 @@ export default function BallenIslesLanding() {
           </details>
         </div>
       </section>
+
+      <SchoolsEducation slug="ballen-isles" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="bi-faqs">

@@ -59,6 +59,7 @@ import {
   URLS,
 } from '@/lib/admiralsCove'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Admirals Cove page, and the pattern for every club community after it.
 // Facts read lib/admiralsCove, listing surfaces read lib/admiralsCoveScope, and
@@ -751,6 +752,8 @@ export default function AdmiralsCoveLanding() {
           </div>
         </div>
       </section>
+
+      <SchoolsEducation slug="admirals-cove" parentCitySlug="jupiter" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="ac-faqs">

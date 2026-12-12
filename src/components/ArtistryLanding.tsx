@@ -55,6 +55,7 @@ import {
 } from '@/lib/artistry'
 import { getAgentQuotes } from '@/lib/agentQuotes'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Artistry page, on the community template used by the other community
 // guides. Facts and copy live in lib/artistry, listing scopes in
@@ -570,6 +571,8 @@ export default function ArtistryLanding() {
           </div>
         </div>
       </section>
+
+      <SchoolsEducation slug="artistry" parentCitySlug="palm-beach-gardens" />
 
       {/* FAQs */}
       <section id="faqs" className={`scroll-mt-24 ${section}`} aria-labelledby="artistry-faqs">

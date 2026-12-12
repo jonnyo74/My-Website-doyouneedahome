@@ -22,6 +22,7 @@ import {
   usd,
 } from '@/lib/colonyGuide'
 import { SITE_URL } from '@/lib/site'
+import SchoolsEducation from '@/components/SchoolsEducation'
 
 // The Jupiter Inlet Colony page. Section order is the buyer's path: listings,
 // where the town is, what each kind of lot involves, what has sold, what else
@@ -376,6 +377,8 @@ export default function JupiterInletColonyLanding() {
           </ul>
         </div>
       </section>
+
+      <SchoolsEducation slug="jupiter-inlet-colony" parentCitySlug="jupiter" />
 
       {/* Inquiry */}
       <section id="colony-inquiry" className={`scroll-mt-24 bg-navy-950 ${section}`} aria-labelledby="colony-inquiry-heading">
