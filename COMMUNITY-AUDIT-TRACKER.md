@@ -12,11 +12,11 @@ Inventory of every community, neighborhood, subdivision and master-planned commu
 | Measure | Count |
 |---|---|
 | Community pages in scope | 102 |
-| Complete | 76 |
+| Complete | 77 |
 | Minor Improvements | 17 |
 | Major Upgrade Required | 1 |
-| Unaudited | 8 |
-| **Remaining audit backlog (Unaudited + Major Upgrade Required)** | **9** |
+| Unaudited | 7 |
+| **Remaining audit backlog (Unaudited + Major Upgrade Required)** | **8** |
 | City hub pages (listed in the appendix, not counted above) | 23 |
 
 Pages by template:
@@ -74,7 +74,7 @@ Pages in the IDX track:
 | [Windgate at Avenir](https://www.doyouneedahome.com/communities/windgate-avenir) | Yes, verified scope. Section 7 of 14 (lower half) |
 | [La Terre at Avenir](https://www.doyouneedahome.com/communities/la-terre-avenir) | Yes, verified scope. Section 7 of 14 (lower half) |
 
-## Remaining audit backlog (9 pages)
+## Remaining audit backlog (8 pages)
 
 Ordered by priority. P1 means the page is linked from a high-intent hub (the country club hub) or is tied to your own business (the Lotus farm). P3 means the first step is deciding whether the page should exist at all, or fold into its city page with a 301, before any money goes into it.
 
@@ -85,7 +85,6 @@ Ordered by priority. P1 means the page is linked from a high-intent hub (the cou
 | 9 | [Seagate](https://www.doyouneedahome.com/communities/seagate) | Delray Beach | Unaudited | P2 | Identity confirmed (City of Delray Beach). Batch 3. |
 | 10 | [Seven Bridges](https://www.doyouneedahome.com/communities/seven-bridges) | Delray Beach | Unaudited | P2 | Identity confirmed. Unincorporated, not the City of Delray Beach. Batch 3. |
 | 13 | [Jupiter Yacht Club](https://www.doyouneedahome.com/communities/jupiter-yacht-club) | Jupiter | Major Upgrade Required | P2 | Identity confirmed (Town of Jupiter). Batch 3. |
-| 18 | [Harbour Isles](https://www.doyouneedahome.com/communities/harbour-isles) | North Palm Beach | Unaudited | P2 | Identity corrected 2026-12-12 (was Harbour Islands). Still a generic page. |
 | 20 | [Boynton Beach Gardens](https://www.doyouneedahome.com/communities/boynton-beach-gardens) | Boynton Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity: only "Boynton Gardens" exists (unincorporated, townhouses). John to confirm rename or retire. |
 | 26 | [Downtown West Palm Beach](https://www.doyouneedahome.com/communities/downtown-west-palm) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity confirmed. Keep as a short gateway to CondoWPB. |
 | 27 | [Palm Beach Lakes](https://www.doyouneedahome.com/communities/palm-beach-lakes) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity: recommend Palm Beach Lakes South (City of WPB). Rename at rebuild. |
@@ -238,7 +237,7 @@ Columns: Hero = quality and source of the image at the top of the page. Own phot
 | 91 | Jupiter Island | Jupiter Island (own town, Martin County; filed under Jupiter) | [/communities/jupiter-island](https://www.doyouneedahome.com/communities/jupiter-island) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 5 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P1 (top price tier; fix town and county framing) | - |
 | 92 | Jupiter Yacht Club | Jupiter | [/communities/jupiter-yacht-club](https://www.doyouneedahome.com/communities/jupiter-yacht-club) | Major Upgrade Required | John Oliver's marina photo, 2400×1800. Good | Yes: 6 own photos | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | Airport and rail map only | No | Fair: also referenced from 5 other source file(s) | Partial: custom title and description, 9 FAQs, reviewed 2026-09-30 | P2 | - |
 | 93 | El Cid | West Palm Beach | [/communities/el-cid](https://www.doyouneedahome.com/communities/el-cid) | Complete | John Oliver's 2020 photo of a West Palm Beach Mediterranean Revival house, captioned by city. Good | Own photo; El Cid or Flamingo Park | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards, district geofence) | Interactive (Leaflet, city district line) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
-| 94 | Harbour Isles | North Palm Beach | [/communities/harbour-isles](https://www.doyouneedahome.com/communities/harbour-isles) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P2 | Identity corrected 2026-12-12 (was Harbour Islands). Still a generic page. |
+| 94 | Harbour Isles | North Palm Beach | [/communities/harbour-isles](https://www.doyouneedahome.com/communities/harbour-isles) | Complete | Palm Beach County 2023 aerial of the plat, 2000×1140. Interim (no owned photo inside the plat) | None in repo | Yes, verified name scope (community + subdivision) kept to the plat line. Directly under hero (top) | Yes (shared sold standard, plat line) | Plat boundary map | No | Fair: city page, two waterfront club pages, three North Palm Beach articles | Strong: custom title and description, 6 FAQs, reviewed 2026-12-12 | - | HERO, VIDEO |
 | 95 | Bay Colony | Juno Beach | [/communities/bay-colony](https://www.doyouneedahome.com/communities/bay-colony) | Complete | Bay Colony building photo from the repo set. Good | Yes: hero and 3 marina photos | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, address blocks) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
 | 96 | The Prado | Jupiter (Martin County) | [/communities/prado](https://www.doyouneedahome.com/communities/prado) | Complete | John Oliver's 2019 model-home pool, 1600×1067. Good | Yes: 4 own photos | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, county plat) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None | VIDEO |
 | 97 | Seven Bridges | Delray Beach | [/communities/seven-bridges](https://www.doyouneedahome.com/communities/seven-bridges) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Fair: also referenced from 2 other source file(s) | Weak: default title and description, no FAQ, no reviewed date | P2 | - |
@@ -378,3 +377,4 @@ See `docs/community-identity-verification.md` for the decision table. Harbour Is
 | 2026-12-12 | Batch 1 final QA (`fix/batch1-final-qa`, live after merge): Prado now offers the Martin County report; Sea Oats leasing and Bay Colony inspection wording checked against records and statute; El Cid history expanded and five missing in-district listings restored. River Road removal confirmed live. Lighthouse and Search Console not checked. Details: `docs/community-batch-1-report.md` |
 | 2026-12-12 | Batch 1 closeout (`fix/batch1-closeout`, live after merge): River Road redirect removed (404); Dade County pine corrected to South Florida slash pine; Bay Colony statute wording made conditional; two more MLS labels added to the El Cid search. Report: `docs/community-batch-1-closeout.md` | Claude |
 | 2026-12-12 | Batch 2 (`feat/community-batch-2`, live after merge): Lotus, Boca West, Broken Sound, Royal Palm Yacht & CC and Woodfield rebuilt as source-backed guides with verified listing and sold scopes. Backlog 22 to 17. Grades, scopes, provenance and limits: `docs/community-batch-2-report.md` | Claude |
+| 2026-12-12 | Harbour Isles rebuilt as a source-backed guide (`feat/harbour-isles`, live after merge): plat-line listing and sold scope, county aerial hero, boating and flood sections. Unaudited 8 to 7, backlog 9 to 8. Research and owner-dependent items: `docs/harbour-isles-research.md` | Claude |

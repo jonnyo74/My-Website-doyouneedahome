@@ -6,6 +6,7 @@ import { CENTRAL_PARK } from './centralPark.ts'
 import { EL_CID } from './elCid.ts'
 import { FLAMINGO_PARK } from './flamingoPark.ts'
 import { GRANDVIEW_HEIGHTS } from './grandviewHeights.ts'
+import { HARBOUR_ISLES } from './harbourIsles.ts'
 import { HISTORIC_NORTHWEST } from './historicNorthwest.ts'
 import { LOTUS } from './lotus.ts'
 import { MANGO_PROMENADE } from './mangoPromenade.ts'
@@ -33,6 +34,8 @@ export const LOCAL_GUIDES: LocalGuide[] = [
   CENTRAL_PARK, BELAIR, SUNSHINE_PARK, NORTHWOOD_HILLS, NORTHBORO_PARK,
   // Batch 3 (2026-12-12): the last four residential districts.
   HISTORIC_NORTHWEST, NORTHWOOD_HARBOR, WEST_NORTHWOOD, VEDADO,
+  // North Palm Beach (2026-12-12): name scope kept to the recorded plat line.
+  HARBOUR_ISLES,
 ]
 
 export function getLocalGuide(slug: string): LocalGuide | undefined {
