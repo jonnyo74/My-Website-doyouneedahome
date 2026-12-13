@@ -90,7 +90,7 @@ Feed read 2026-12-12: 80 active, 132 sales.
 
 **Independent check against county parcels by street address:** active listings, 79 of 80 inside the
 claimed district (one of them, 818 8th Street, confirmed by hand because the feed doubles "Street").
-524 55th Street has no matching county address and is unverified. Sales: the same check was still running when this was written; the first 28 matched their district except one with no county address match.
+524 55th Street has no matching county address and is unverified. Sales: all 132 are inside the claimed district (125 matched automatically; the other 7 had address formats the county writes differently and were looked up by hand).
 
 District polygons overlap only by slivers (about 6 and 85 square metres).
 
