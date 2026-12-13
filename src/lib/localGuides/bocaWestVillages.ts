@@ -34,7 +34,7 @@ export const BOCA_WEST_VILLAGES: VillageRecord[] = [
   {
     name: 'Bridgewood',
     type: 'Condominium',
-    homes: 368,
+    homes: 371,
     built: '1974 to 1979',
     note: 'Villas, townhomes and mid-rise condos. Two private lakes, walking path; near Glades entrance side.',
     plats: ["BOCA WEST REPLAT OF HAMLET S AS IN PB 29", "BRIDGEWOOD MID-RISE COND I & II", "BRIDGEWOOD TOWNHOUSE COND I II & III AS", "BRIDGEWOOD VILLA COND AS IN DECL IN"],
@@ -96,7 +96,7 @@ export const BOCA_WEST_VILLAGES: VillageRecord[] = [
   {
     name: 'Courtside',
     type: 'Condominium',
-    homes: 47,
+    homes: 48,
     built: '1977 to 1979',
     note: 'Two-story condos (marketed as townhomes), 1-3 bed. Garden, lake, golf; walk to main clubhouse; pool.',
     plats: ["HAMMOCKS I AT BOCA WEST COND AS IN DECL"],
@@ -157,7 +157,7 @@ export const BOCA_WEST_VILLAGES: VillageRecord[] = [
   {
     name: 'Lakewood Midrise',
     type: 'Condominium',
-    homes: 350,
+    homes: 354,
     built: '1976',
     note: 'Mid-rise condos, 2-3 bed. Palmer I; golf and lake views; pool.',
     plats: ["LAKEWOOD MIDRISE COND I,II, III & IV AS"],
@@ -210,7 +210,7 @@ export const BOCA_WEST_VILLAGES: VillageRecord[] = [
   {
     name: 'Plantation Colony',
     type: 'Condominium',
-    homes: 119,
+    homes: 120,
     built: '1983 to 1985',
     note: 'Plantation-style residences with wrap porches. Around Palmer III; pool.',
     plats: ["PLANTATION COLONY", "PLANTATION COLONY OF BOCA WEST COND DECL"],

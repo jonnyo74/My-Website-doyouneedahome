@@ -103,6 +103,26 @@ export default function LocalGuideLanding({
     publisher: { '@type': 'RealEstateAgent', name: 'DO Homes Group', url: SITE_URL },
   }
 
+  const overview = (
+    <>
+          <dl className="mt-8 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            {guide.quickFacts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
+                <dd className="mt-1 text-sm leading-6 text-slate-800">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <nav id={jumpId} aria-label="On this page" className="mt-6 border-t border-slate-200 pt-5">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
+              {jump.map(([href, label]) => (
+                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
+              ))}
+            </ul>
+          </nav>
+    </>
+  )
+
   return (
     <div className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(breadcrumbSchema)} />
@@ -138,21 +158,7 @@ export default function LocalGuideLanding({
             <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
             <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>
           </div>
-          <dl className="mt-8 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-            {guide.quickFacts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-6 text-slate-800">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <nav id={jumpId} aria-label="On this page" className="mt-6 border-t border-slate-200 pt-5">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
-              {jump.map(([href, label]) => (
-                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
-              ))}
-            </ul>
-          </nav>
+          {!guide.factsBelowListings && overview}
         </div>
       </section>
 
@@ -205,6 +211,8 @@ export default function LocalGuideLanding({
           )}
         </div>
       </section>
+
+      {guide.factsBelowListings && <div className={`border-t border-slate-200 pb-8 ${wrap}`}>{overview}</div>}
 
       {guide.sections.map((s, i) => <Section key={s.id} s={s} guide={guide} shaded={i % 2 === 0} />)}
 
@@ -290,6 +298,7 @@ export default function LocalGuideLanding({
               Would you rather talk? Call{' '}
               <a href="tel:+15617837733" className="font-semibold text-white underline underline-offset-4">(561) 783-7733</a>.
             </p>
+            <p className="mt-2 text-sm text-white/85">DO Homes Group, Premier Brokers International.</p>
           </div>
           <div className="rounded-3xl bg-white p-6 text-slate-900 shadow-card sm:p-8">
             <ClubInquiry
