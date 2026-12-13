@@ -160,7 +160,7 @@ export const CLUB_INQUIRY_TYPES = {
     label: 'Request the Condo Buyer Checklist',
     crmLabel: 'Condo Buyer Checklist',
     tag: 'Condo Checklist Request',
-    placeholder: 'The condominium village or unit you are looking at.',
+    placeholder: 'The building, village or unit you are looking at.',
   },
   'home-valuation': {
     label: 'Request a Home Valuation',
