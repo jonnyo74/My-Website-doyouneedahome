@@ -120,7 +120,7 @@ export const CENTRAL_PARK: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Check the flood zone first',
       paragraphs: [
-        'Of 91 single-family houses with a county year built, 41 predate 1930 and only one dates from 1990 or later. Flood zones vary across this small district: 46 single-family parcels map in FEMA Zone X, 41 in the shaded Zone X (the 0.2% annual chance area) and 4 in Zone AE, the high-risk zone, where lenders require flood insurance. Look up the specific address before you make an offer.',
+        'Of 91 single-family houses with a county year built, 41 predate 1930 and only one dates from 1990 or later. Flood zones vary across this small district: 46 single-family parcels map in FEMA Zone X, 41 in the shaded Zone X (the 0.2% annual chance area) and 4 in Zone AE, a high-risk zone, where flood insurance is generally required with a federally backed or regulated loan. Look up the specific address before you make an offer.',
         'Aircraft on the line of the airport’s main runway pass just north of the district. On our tracing of the airport’s map of modeled 2024 noise, the DNL 60 contour reaches only Central Park’s northern edge. DNL is the FAA’s yearly day-night average sound level: a year of modeled aircraft noise, with flights from 10 p.m. to 7 a.m. counted 10 decibels louder. It is not how loud any one plane is, and aircraft can be heard outside the lines. The FAA treats homes below DNL 65 as compatible, which is a land-use standard and not a promise of quiet.',
       ],
       points: OLD_HOUSE_POINTS,

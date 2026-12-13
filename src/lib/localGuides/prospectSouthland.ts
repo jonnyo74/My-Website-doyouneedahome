@@ -107,7 +107,7 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
           ['1920s revival house', 'Period character on a larger lot', 'Roof, stucco, windows, plumbing and City approvals'],
           ['Postwar or newer house', 'Simpler or modern layouts', 'Elevation, how it was approved, and fit with the street'],
         ],
-        note: 'Median single-family lot: about 8,070 square feet, from county parcel records.',
+        note: 'Median single-family lot: about 8,050 square feet, from county parcel records.',
       },
     },
     {
