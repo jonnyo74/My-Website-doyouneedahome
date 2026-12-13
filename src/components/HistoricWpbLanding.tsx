@@ -659,7 +659,7 @@ export default function HistoricWpbLanding() {
             <h2 id="inquiry-h" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">Tell us what you are looking for</h2>
             <p className="mt-4 max-w-xl leading-8 text-white/90">Pick what you need. For a specific home, put the address or listing link in the message. Your phone number is optional.</p>
             <p className="mt-6 text-sm text-white/85">
-              Would you rather talk? Call <a href="tel:+15617837733" className="font-semibold text-white underline underline-offset-4">(561) 783-7733</a>.
+              Would you rather talk? Call <a href="tel:+15617837733" className="font-semibold text-white underline underline-offset-4">(561) 783-7733</a>. DO Homes Group, Premier Brokers International.
             </p>
           </div>
           <div className="rounded-3xl bg-white p-6 text-slate-900 shadow-card sm:p-8">

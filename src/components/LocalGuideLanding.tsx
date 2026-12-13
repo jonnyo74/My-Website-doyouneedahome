@@ -316,7 +316,7 @@ export default function LocalGuideLanding({
             </p>
             <p className="mt-6 text-sm text-white/85">
               Would you rather talk? Call{' '}
-              <a href="tel:+15617837733" className="font-semibold text-white underline underline-offset-4">(561) 783-7733</a>.
+              <a href="tel:+15617837733" className="font-semibold text-white underline underline-offset-4">(561) 783-7733</a>. DO Homes Group, Premier Brokers International.
             </p>
           </div>
           <div className="rounded-3xl bg-white p-6 text-slate-900 shadow-card sm:p-8">

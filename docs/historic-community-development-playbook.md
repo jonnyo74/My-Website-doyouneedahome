@@ -108,8 +108,8 @@ no second page for a question an existing page already answers.
 - Zero inventory names the district, offers alerts, links that district's sales when the
   feed has any, and offers the nearest other guides. It never substitutes inventory.
 - GA4 events: `historic_listings_view`, `historic_empty_inventory_view`,
-  `historic_feed_error_view`, `historic_listing_click`, `historic_sold_view`
-  (params `district` and counts). Form leads are `generate_lead` with `page_name` and
+  `historic_feed_error_view`, `historic_listing_click`, `historic_view_all_click`,
+  `historic_sold_view` (params `district`, counts, and `listing_id` on a click). Form leads are `generate_lead` with `page_name` and
   `inquiry_type`. No personal data in any event.
 
 ## Parcel, flood and noise figures
@@ -142,3 +142,15 @@ Unique title and description, one H1, canonical, sitemap entry, breadcrumb and p
 JSON-LD, share image, working internal and source links. Then `npm test`, type check,
 lint, `npm run build`, `npm run audit:listings`, and a browser check at 360, 390, 768 and
 1440 px. Report anything not run as not tested. Deployment is verified on the live pages.
+
+## Lead events: what is sent and how to check it
+
+Forms already send `contact_form_start`, `contact_form_submit`, `contact_form_success`,
+`contact_form_error` and, only after the server accepts the lead, `generate_lead`
+(`page_name` is the district, plus `cta_location`, `inquiry_type`). To verify: GA4 Admin,
+DebugView, open a district page with `?_dbg=1` or the Tag Assistant, scroll the listings
+and click a card. To report by district, register `district` and `page_name` as custom
+dimensions in GA4. A form button click is not counted as a lead.
+
+Lead routing into Follow Up Boss is tested only with a designated test contact and John's
+go-ahead.

@@ -227,7 +227,7 @@ export function HistoricListings({ names, pageSize = 6, empty, only }: { names: 
       )}
 
       {filtered.length > shown.length && (
-        <button type="button" onClick={() => setAll(true)} className="mt-6 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-900">
+        <button type="button" onClick={() => { setAll(true); trackEvent('historic_view_all_click', { district: shownDistrict, listing_count: filtered.length }) }} className="mt-6 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-900">
           Show all {filtered.length} homes
         </button>
       )}

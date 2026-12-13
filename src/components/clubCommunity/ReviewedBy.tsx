@@ -56,7 +56,7 @@ export default function ReviewedBy({
                 <p className="text-sm text-slate-600">
                   {a.title} · {a.credentials.join(' · ')}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">Florida license #{a.license}</p>
+                <p className="mt-1 text-xs text-slate-500">Florida license #{a.license} · Premier Brokers International</p>
                 <p className="mt-2 text-sm">
                   <ExtLink href={a.phoneHref} className="font-semibold text-slate-900 hover:underline">{a.phone}</ExtLink>
                   <span className="text-slate-400"> · </span>
