@@ -308,7 +308,7 @@ New pages, not refurbishments. They do not change the backlog count.
 
 ### Historic West Palm Beach
 
-Brief: `docs/historic-wpb/hub-brief.md`. Standard: `docs/historic-neighborhood-playbook.md`.
+Brief: `docs/historic-wpb/hub-brief.md`. Standard: `docs/historic-community-development-playbook.md`.
 Research: `docs/historic-wpb/`.
 
 | Page | URL | Status | Notes |

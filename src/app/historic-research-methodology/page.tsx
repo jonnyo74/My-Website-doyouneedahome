@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ExtLink from '@/components/ExtLink'
 import { PBI_NOISE_SOURCE } from '@/lib/historicWpb/pbiNoise'
 import { SITE_URL } from '@/lib/site'
 
@@ -27,7 +28,7 @@ type Block = { id: string; title: string; text: React.ReactNode[] }
 
 const link = 'font-semibold text-gold-600 underline underline-offset-4'
 const Out = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className={link}>{children}</a>
+  <ExtLink href={href} target="_blank" rel="noopener noreferrer" className={link}>{children}</ExtLink>
 )
 
 const BLOCKS: Block[] = [
