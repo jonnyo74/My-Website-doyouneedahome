@@ -130,6 +130,7 @@ All five had inventory on 2026-12-12, so the empty state was not seen live on th
 | Server validation | All 10 page-and-topic pairs pass the API's checks; a made-up topic is rejected (400) |
 | CRM delivery into Follow Up Boss | **NOT TESTED** (no production submission; no FUB key in the test server) |
 | GA4 events | `inquiry_cta_click`, `contact_form_submit`, `contact_form_success`, `generate_lead`, `lead_magnet_view`. Parameters are page, topic and placement only; no name, email or phone (phone is a yes/no flag) |
+| Vercel preview | All five pages 200 with the new titles (commit `a642c73`) |
 | Production URLs | NOT TESTED until merge |
 
 ## E. Screenshots
@@ -166,6 +167,7 @@ No CRM contact was created, so there is nothing to delete in Follow Up Boss.
 |---|---|
 | Branch | `feat/community-batch-3` |
 | PR | Opened by John from the compare link (pushes to `main` are blocked) |
+| Vercel preview | `dpl_EJUiLC7XYWkYSpDw7WGHCRkZMEhg` (commit `a642c73`), READY; all five URLs 200 with the new titles, no club or builder links |
 | Merge commit / deployment | Recorded after merge |
 | Inventory at build time (active / sold) | Jupiter Island 19 / 49; Jupiter Yacht Club 3 / 15; Delaire 3 / 52; Seven Bridges 11 / 100; Seagate 6 / 15 |
 
