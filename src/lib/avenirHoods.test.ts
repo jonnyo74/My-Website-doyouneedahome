@@ -82,4 +82,14 @@ describe('Avenir neighborhood pages', () => {
   it('only the age-restricted neighborhoods filter the feed to 55+', () => {
     for (const h of HOODS) assert.equal(!!h.listings.seniorOnly, h.key === 'regency' || h.key === 'esprit', h.key)
   })
+  it('names each neighborhood with Avenir once, never "at Avenir at Avenir"', () => {
+    for (const h of HOODS) {
+      assert.match(h.fullName, /\bat Avenir$/, h.key)
+      assert.doesNotMatch(h.fullName, /at Avenir at Avenir/, h.key)
+    }
+    const landing = readFileSync(new URL('../components/AvenirHoodLanding.tsx', import.meta.url), 'utf8')
+    const registry = readFileSync(new URL('./communities.ts', import.meta.url), 'utf8')
+    assert.doesNotMatch(landing, /name\} at Avenir/, 'AvenirHoodLanding should use page.fullName')
+    assert.doesNotMatch(registry, /name\} at Avenir/, 'communities.ts should use h.fullName')
+  })
 })

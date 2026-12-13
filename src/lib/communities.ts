@@ -5141,7 +5141,7 @@ export const neighborhoods: CommunityItem[] = [
 // metadata see the pages; none of the generic fields below is rendered for them.
 export const avenirHoods: CommunityItem[] = HOODS.map((h) => ({
   slug: h.slug,
-  name: `${h.name} at Avenir`,
+  name: h.fullName,
   type: 'Neighborhood',
   region: 'Palm Beach Gardens',
   description: h.lede,
