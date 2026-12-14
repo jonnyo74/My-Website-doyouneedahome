@@ -24,8 +24,26 @@ export const NO_LINK_HOSTS = [
   'amprorealty.com', 'optimaproperties.com',
 ]
 
+/**
+ * Single pages on otherwise linkable hosts: press releases a club or builder issued
+ * through a newswire. They stay in the source lists as a record, named but not linked.
+ */
+export const NO_LINK_PAGES = [
+  'prweb.com/releases/construction_begins_on_delaire_country_club', // Delaire Country Club
+  'prnewswire.com/news-releases/delaire-country-club', // Delaire Country Club
+  'prweb.com/releases/2014/02/prweb11549038', // GL Homes, Seven Bridges
+]
+
 export function isNoLinkUrl(url: string): boolean {
   if (!/^https?:\/\//i.test(url)) return false
-  const host = url.slice(url.indexOf('//') + 2).split(/[/?#]/)[0].toLowerCase()
+  const rest = url.slice(url.indexOf('//') + 2)
+  const host = rest.split(/[/?#]/)[0].toLowerCase()
+  // An archived copy of a blocked site is still that site.
+  if (host === 'web.archive.org') {
+    const inner = rest.match(/\/web\/[^/]+\/(https?:\/\/.+)$/i)?.[1]
+    return inner ? isNoLinkUrl(inner) : false
+  }
+  const page = rest.replace(/^www\./i, '').toLowerCase()
+  if (NO_LINK_PAGES.some((p) => page.startsWith(p))) return true
   return NO_LINK_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))
 }
