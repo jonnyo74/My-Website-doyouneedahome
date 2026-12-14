@@ -103,6 +103,38 @@ The same rules apply to every city, so a re-run after the work is comparable.
 
 **Average: 67.1.** For comparison, the upgraded neighborhood guides were graded about 95 on the QA report's own scale. That scale is not this rubric, so the gap is directional rather than exact.
 
+### After Batch 6 (city template)
+
+Same rubric. Two rows move for every city: IDX +2 (the recent-sales list is the sold component no city had) and Conversion 11 → 15 (the two named losses are fixed: a seller path now sits in the body, and the inquiry form follows the listings and recent sales). Nothing else moves under the rubric as written; the neighborhood groups and the market-trends labels are improvements the rubric does not score.
+
+| City | Before | After |
+|---|---|---|
+| Jupiter | 78 | 84 |
+| Delray Beach | 78 | 84 |
+| West Palm Beach | 77 | 83 |
+| Palm Beach Gardens | 76 | 82 |
+| Boca Raton | 76 | 82 |
+| Loxahatchee | 73 | 79 |
+| Juno Beach | 73 | 79 |
+| North Palm Beach | 73 | 79 |
+| Boynton Beach | 72 | 78 |
+| Port Salerno | 72 | 78 |
+| Wellington | 70 | 76 |
+| Lake Worth Beach | 70 | 76 |
+| Palm Beach | 69 | 75 |
+| Singer Island | 66 | 72 |
+| Royal Palm Beach | 65 | 71 |
+| Port St. Lucie | 64 | 70 |
+| Stuart | 63 | 69 |
+| Hobe Sound | 63 | 69 |
+| Westlake | 62 | 68 |
+| Tequesta | 61 | 67 |
+| Palm City | 61 | 67 |
+| Ocean Ridge | 41 | 47 |
+| Manalapan | 41 | 47 |
+
+**Average: 73.1** (was 67.1). Mobile stays at 6: Lighthouse on Palm Beach Gardens swung too much between runs on one machine (branch 0.60–0.67, live 0.53–0.70) to claim a change. The sold list does not load until it nears the screen, so it adds no requests at page load.
+
 ### DYNAH homepage: 73 / 100
 
 | Criterion | Score | Basis |
