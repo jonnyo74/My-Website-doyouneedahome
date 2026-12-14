@@ -1,7 +1,7 @@
 'use client'
 
 import ExtLink from '@/components/ExtLink'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { inScope, type AbacoaScope, type ProviderListing } from '@/lib/abacoaScopes'
 import { pickSold, soldSearches, type SoldConfig } from '@/lib/communitySold'
 import InquiryLink from './InquiryLink'
@@ -93,6 +93,7 @@ export default function SoldListings({
   noun = 'sales',
   askAboutStreet = false,
   streets,
+  deferUntilVisible = false,
 }: {
   /** The provider search, with `soldOnly: true`. Ask for more than `count`: duplicates are merged. Not needed with `config`. */
   search?: Record<string, unknown>
@@ -113,11 +114,31 @@ export default function SoldListings({
   askAboutStreet?: boolean
   /** When given, only addresses naming one of these streets are shown. A module-level constant. */
   streets?: string[]
+  /** Wait to read the feed until the list is near the screen: keeps the JSONP calls off page load. */
+  deferUntilVisible?: boolean
 }) {
   const [view, setView] = useState<View>({ state: 'loading' })
+  const holder = useRef<HTMLUListElement>(null)
+  const [visible, setVisible] = useState(!deferUntilVisible)
+
+  useEffect(() => {
+    if (visible || !holder.current) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setVisible(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '600px 0px' },
+    )
+    io.observe(holder.current)
+    return () => io.disconnect()
+  }, [visible])
   const searchKey = JSON.stringify(config ? soldSearches(config) : search ?? {})
 
   useEffect(() => {
+    if (!visible) return
     let live = true
     const searches: Record<string, unknown>[] = config ? JSON.parse(searchKey) : [JSON.parse(searchKey)]
     Promise.all(searches.map(fetchSold)).then((pages) => {
@@ -142,11 +163,11 @@ export default function SoldListings({
     return () => {
       live = false
     }
-  }, [searchKey, count, scope, streets, config])
+  }, [searchKey, count, scope, streets, config, visible])
 
   if (view.state === 'loading') {
     return (
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label={`Loading recent sales in ${community}`}>
+      <ul ref={holder} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label={`Loading recent sales in ${community}`}>
         {Array.from({ length: Math.min(count, 3) }, (_, i) => (
           <li key={i} className="h-80 animate-pulse rounded-2xl bg-slate-200/70" />
         ))}

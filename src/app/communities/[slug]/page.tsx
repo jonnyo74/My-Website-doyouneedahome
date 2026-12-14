@@ -1,3 +1,5 @@
+import CitySold from '@/components/city/CitySold'
+import CitySeller from '@/components/city/CitySeller'
 import ExtLink from '@/components/ExtLink'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -6,6 +8,8 @@ import {
   getCommunityBySlug,
   getCommunityPaths,
   getLinkedNeighborhoods,
+  getNeighborhoodGroups,
+  type CommunityItem,
   getParentCity,
   cities,
   communities,
@@ -585,9 +589,10 @@ export default async function CommunityPage({ params }: Props) {
     : null
 
   // A plain way to ask a question without choosing a download. It never sits
-  // above a neighborhood's listings (docs/community-page-standard.md).
+  // above a page's listings (docs/community-page-standard.md); on a city page it
+  // follows the recent sales and the seller section.
   const inquiry = (
-    <section className={`px-6 sm:px-8 ${isCity ? 'pt-10' : 'pt-14'}`} aria-labelledby="community-inquiry-heading">
+    <section id="ask" className={`scroll-mt-24 px-6 sm:px-8 ${isCity ? 'pt-10' : 'pt-14'}`} aria-labelledby="community-inquiry-heading">
       <div className="mx-auto grid max-w-7xl gap-8 rounded-3xl border border-slate-200 bg-white p-7 shadow-card sm:p-9 lg:grid-cols-[1fr_minmax(0,28rem)] lg:items-start">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
@@ -808,9 +813,6 @@ export default async function CommunityPage({ params }: Props) {
         </section>
       )}
 
-      {/* City pages only; neighborhoods get this after their listings. */}
-      {isCity && inquiry}
-
       {/* ── Live Listings ─────────────────────────────────────────── */}
       <section id={isCity ? undefined : 'listings'} className={`scroll-mt-24 px-6 pb-2 sm:px-8 ${isCity ? 'pt-14' : 'pt-10'}`}>
         <div className="mx-auto max-w-7xl">
@@ -905,7 +907,10 @@ export default async function CommunityPage({ params }: Props) {
         </div>
       </section>
 
-      {!isCity && inquiry}
+      {/* City pages: what sold, then the seller path, then the question form. */}
+      {isCity && <CitySold city={community.name} slug={community.slug} />}
+      {isCity && <CitySeller city={community.name} slug={community.slug} />}
+      {inquiry}
 
       {/* ── Main content ───────────────────────────────────────────── */}
       <section className="px-6 py-16 sm:px-8">
@@ -1218,26 +1223,43 @@ export default async function CommunityPage({ params }: Props) {
                     Explore the featured neighborhoods and gated communities within {community.name}.
                     Each community has its own character, amenity set, and price profile.
                   </p>
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                    {linkedNeighborhoods.map((n) => (
-                      <Link
-                        key={n.slug}
-                        href={`/communities/${n.slug}`}
-                        className="group flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-gold-500/40 hover:shadow-card-hover"
-                      >
-                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">
-                          {n.typeLabel ?? n.type}
-                        </p>
-                        <h3 className="text-base font-semibold text-slate-900 group-hover:text-gold-600 transition">
-                          {n.name}
+                  {(() => {
+                    const card = (n: CommunityItem, grouped: boolean) => {
+                      const Name = grouped ? 'h4' : 'h3'
+                      return (
+                        <Link
+                          key={n.slug}
+                          href={`/communities/${n.slug}`}
+                          className="group flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-gold-500/40 hover:shadow-card-hover"
+                        >
+                          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600">
+                            {n.typeLabel ?? n.type}
+                          </p>
+                          <Name className="text-base font-semibold text-slate-900 group-hover:text-gold-600 transition">
+                            {n.name}
+                          </Name>
+                          <p className="text-sm leading-6 text-slate-500">{n.description}</p>
+                          <span className="mt-auto text-sm font-semibold text-gold-600 transition group-hover:text-gold-700">
+                            Explore {n.name} →
+                          </span>
+                        </Link>
+                      )
+                    }
+                    // Cities with many guides list them under headings (communities.ts
+                    // neighborhoodGroups); the rest keep one list.
+                    const groups = getNeighborhoodGroups(community)
+                    if (!groups) {
+                      return <div className="mt-6 grid gap-5 sm:grid-cols-2">{linkedNeighborhoods.map((n) => card(n, false))}</div>
+                    }
+                    return groups.map((g) => (
+                      <div key={g.label} className="mt-8">
+                        <h3 className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">
+                          {g.label} <span className="font-normal text-slate-500">({g.items.length})</span>
                         </h3>
-                        <p className="text-sm leading-6 text-slate-500">{n.description}</p>
-                        <span className="mt-auto text-sm font-semibold text-gold-600 transition group-hover:text-gold-700">
-                          Explore {n.name} →
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
+                        <div className="mt-4 grid gap-5 sm:grid-cols-2">{g.items.map((n) => card(n, true))}</div>
+                      </div>
+                    ))
+                  })()}
                 </div>
               )}
 
@@ -1437,11 +1459,14 @@ export default async function CommunityPage({ params }: Props) {
                   <MarketTrendsBlock
                     city={trends.city}
                     heading="Market Trends"
-                    caption={
+                    // What the widget shows was checked against its own feed (Dec 2026): the
+                    // headline count and median are Altos Research's single-family figures for
+                    // active listings; condos are tracked separately and not shown.
+                    caption={`${
                       trends.substituted
-                        ? `Live market data for ${trends.city}, FL — the closest market with full single-family coverage. ${base} is not reported separately.`
-                        : `Live market data for ${trends.city}, FL.`
-                    }
+                        ? `Data for ${trends.city}, FL, the closest market with full single-family coverage. ${base} is not reported separately. `
+                        : ''
+                    }Single-family homes only, all price ranges: active listings and asking prices by month over the last 12 months, from Altos Research through our search provider. Asking prices are not sale prices${isCity ? '; the recent closings above are from the MLS' : ''}.`}
                     frameClassName="mt-6"
                   />
                 )

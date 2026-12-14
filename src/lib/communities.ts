@@ -91,6 +91,12 @@ export interface CommunityItem {
   faqs?: CommunityFaq[]
   quickFacts: Array<{ label: string; value: string }>
   linkedNeighborhoods?: string[]
+  /**
+   * Optional headings for a city's linked neighborhoods. Each slug sits in one
+   * group; any linked slug left out shows under "More neighborhoods". Groups
+   * are only for cities with enough guides to need them.
+   */
+  neighborhoodGroups?: Array<{ label: string; slugs: string[] }>
   priceRanges?: Array<{ type: string; range: string; minPrice?: number; maxPrice?: number; amenities?: string[]; propertyTypes?: string[] }>
   /** Optional one-line editorial note under the price ranges, with one contextual link. */
   priceNote?: { lead: string; linkText: string; tail: string; href: string }
@@ -256,6 +262,11 @@ export const cities: CommunityItem[] = [
       { destination: 'Miami', time: '70–90 min' },
     ],
     linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'historic-northwest', 'northwood-harbor', 'west-northwood', 'vedado', 'downtown-west-palm'],
+    neighborhoodGroups: [
+      { label: 'Downtown', slugs: ['downtown-west-palm'] },
+      { label: 'Historic districts', slugs: ['historic-west-palm-beach', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'historic-northwest', 'northwood-harbor', 'west-northwood', 'vedado'] },
+      { label: 'Country club', slugs: ['ibis'] },
+    ],
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'West Palm Beach Condos',
@@ -375,6 +386,10 @@ export const cities: CommunityItem[] = [
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
     linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm'],
+    neighborhoodGroups: [
+      { label: 'Planned communities', slugs: ['pga-national', 'avenir', 'alton', 'artistry'] },
+      { label: 'Country clubs and private golf', slugs: ['ballen-isles', 'frenchmans-creek', 'eastpointe', 'mirasol', 'old-palm', 'panther-national'] },
+    ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Non-Gated Single-Family', range: '$650K – $1.2M', minPrice: 650000, maxPrice: 1200000, propertyTypes: ['house'] },
@@ -494,6 +509,12 @@ export const cities: CommunityItem[] = [
       { label: 'Shopping & dining', value: 'Harbourside Place, Riverwalk, Downtown at The Gardens, Legacy Place, Gardens Mall' },
     ],
     linkedNeighborhoods: ['abacoa', 'jupiter-inlet-colony', 'jupiter-country-club', 'admirals-cove', 'loxahatchee-club', 'jonathans-landing', 'jupiter-yacht-club', 'trump-national-jupiter', 'bears-club', 'sonoma-isles', 'prado', 'mallory-creek', 'newhaven', 'antigua', 'windsor-park', 'valencia', 'martinique', 'canterbury-place', 'osceola-woods', 'dakota', 'tuscany', 'charleston-court'],
+    neighborhoodGroups: [
+      { label: 'Abacoa and its villages', slugs: ['abacoa', 'newhaven', 'antigua', 'windsor-park', 'valencia', 'martinique', 'canterbury-place', 'osceola-woods', 'dakota', 'tuscany', 'charleston-court'] },
+      { label: 'Country clubs and private golf', slugs: ['jupiter-country-club', 'admirals-cove', 'loxahatchee-club', 'jonathans-landing', 'trump-national-jupiter', 'bears-club'] },
+      { label: 'On the water', slugs: ['jupiter-inlet-colony', 'jupiter-yacht-club'] },
+      { label: 'Planned communities', slugs: ['sonoma-isles', 'prado', 'mallory-creek'] },
+    ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $900K', minPrice: 450000, maxPrice: 900000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Gated Communities', range: '$700K – $1.5M', minPrice: 700000, maxPrice: 1500000, propertyTypes: ['house'] },
@@ -5135,6 +5156,32 @@ export function getLinkedNeighborhoods(city: CommunityItem): CommunityItem[] {
   return city.linkedNeighborhoods
     .map((slug) => neighborhoods.find((n) => n.slug === slug))
     .filter(Boolean) as CommunityItem[]
+}
+
+/**
+ * A city's linked neighborhoods under its group headings, in group order. Linked
+ * neighborhoods no group names come last under "More neighborhoods". Null when
+ * the city has no groups, so the page keeps its single list.
+ */
+export function getNeighborhoodGroups(city: CommunityItem): Array<{ label: string; items: CommunityItem[] }> | null {
+  if (!city.neighborhoodGroups?.length) return null
+  const linked = getLinkedNeighborhoods(city)
+  const bySlug = new Map(linked.map((n) => [n.slug, n]))
+  const placed = new Set<string>()
+  const groups = city.neighborhoodGroups
+    .map((g) => ({
+      label: g.label,
+      items: g.slugs.flatMap((slug) => {
+        const n = bySlug.get(slug)
+        if (!n || placed.has(slug)) return []
+        placed.add(slug)
+        return [n]
+      }),
+    }))
+    .filter((g) => g.items.length > 0)
+  const rest = linked.filter((n) => !placed.has(n.slug))
+  if (rest.length) groups.push({ label: 'More neighborhoods', items: rest })
+  return groups
 }
 
 export function getParentCity(neighborhoodSlug: string): CommunityItem | undefined {

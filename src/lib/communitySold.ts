@@ -59,6 +59,11 @@ export interface SoldConfig {
   sweep?: { locations: ScopeLocation[]; pages: number }
   /** The full-search page with the same filters, sorted by closing date. */
   fullSearchUrl: string
+  /**
+   * Lowest sale price shown. Sent to the provider and checked again on the sale
+   * price itself, since the provider may filter on the list price.
+   */
+  minPrice?: number
 }
 
 export interface SoldRowLike {
@@ -80,7 +85,7 @@ export const PROVIDER_PAGE = 50
 
 /** The provider searches for a config: one per page, newest sale first. */
 export function soldSearches(cfg: SoldConfig): Record<string, unknown>[] {
-  const page = (locations: ScopeLocation[], n: number) => ({ locations, limit: PROVIDER_PAGE, page: n, soldOnly: true, ...(cfg.propertyTypes.length > 0 && { propertyTypes: cfg.propertyTypes }) })
+  const page = (locations: ScopeLocation[], n: number) => ({ locations, limit: PROVIDER_PAGE, page: n, soldOnly: true, ...(cfg.propertyTypes.length > 0 && { propertyTypes: cfg.propertyTypes }), ...(cfg.minPrice && { minPrice: cfg.minPrice }) })
   return [
     ...Array.from({ length: cfg.pages ?? 1 }, (_, i) => page(cfg.locations, i + 1)),
     ...(cfg.sweep ? Array.from({ length: cfg.sweep.pages }, (_, i) => page(cfg.sweep!.locations, i + 1)) : []),
@@ -120,6 +125,7 @@ export function acceptSold(row: SoldRowLike, cfg: SoldConfig, today: string): bo
   const day = soldDay(row.soldDate)
   if (!day || day > today) return false
   if (!(Number(row.soldPrice) > 0)) return false
+  if (cfg.minPrice && Number(row.soldPrice) < cfg.minPrice) return false
   const type = row.listingPropertyType?.displayPropertyType ?? ''
   if (cfg.propertyTypes[0] !== 'land' && /land|vacant|lot/i.test(type)) return false
   if (cfg.propertyTypes[0] !== 'land' && /rental|lease|commercial/i.test(type)) return false

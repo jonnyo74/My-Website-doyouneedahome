@@ -26,7 +26,8 @@ for (const file of landings) {
 test('the shared template keeps neighborhood listings above the inquiry form and the editorial', () => {
   const source = read('src/app/communities/[slug]/page.tsx')
   const listings = source.indexOf("id={isCity ? undefined : 'listings'}")
-  const inquiry = source.indexOf('{!isCity && inquiry}')
+  // One {inquiry} for every page type; on cities the recent sales and seller section come first.
+  const inquiry = source.indexOf('      {inquiry}\n'.replace(/\n/g, source.includes('\r\n') ? '\r\n' : '\n'))
   const editorial = source.indexOf('{/* ── Main content')
   assert.ok(listings > 0, 'listings anchor missing')
   assert.ok(listings < inquiry && inquiry < editorial, 'order must be listings, inquiry, editorial')
