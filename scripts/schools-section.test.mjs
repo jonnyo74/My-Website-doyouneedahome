@@ -130,3 +130,13 @@ test('no community page carries school lists, ratings, rankings or assignments o
   const comp = read('src/components/SchoolsEducation.tsx') + read('src/lib/schools.ts')
   assert.doesNotMatch(comp.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ''), /\b(rating|ranked|ranking|best|top-rated|zoned)\b/i)
 })
+
+test('clicks on the section are counted, with the same id and no visitor data', () => {
+  const tracker = read('src/components/SchoolsClickTracker.tsx')
+  assert.match(tracker, /SCHOOLS_SECTION_ID = 'schools-education'/)
+  assert.match(tracker, /'school_directory_click'/)
+  assert.match(tracker, /'outbound_school_click'/)
+  assert.doesNotMatch(tracker, /email|phone|name:/i)
+  const layout = read('src/app/layout.tsx')
+  assert.match(layout, /<SchoolsClickTracker \/>/)
+})

@@ -105,9 +105,10 @@ No event carries personal data or search text.
 | `page_view` (automatic) | Any visit to `/private-schools` | GA4 defaults |
 | `private_school_outbound` | School website, admissions and tuition links on each card | `school_id`, `link_type` (`website` / `admissions` / `tuition`), `area` |
 | `private_school_filter` | Each filter change, the first use of the search box per page view, and Clear filters | `filter` (`area` / `grades` / `program` / `affiliation` / `search` / `reset`), `value` (a fixed option id, `all`, or `used` for search) |
-| `schools_resource_click` | The three links in the Schools & Education section on every community, city, neighborhood and club page (`src/components/SchoolsClickTracker.tsx`) | `link` (`greatschools` / `district-locator` / `district-locator-adjacent` / `private-directory`), `community` (page slug), `page_path` |
+| `school_directory_click` | The private school directory link in the Schools & Education section on every community page (`src/components/SchoolsClickTracker.tsx`, mounted once in `src/app/layout.tsx`) | `page_url` (path), `area` (directory anchor, when present) |
+| `outbound_school_click` | The GreatSchools and district locator links in the same section | `resource` (`greatschools` / `district_locator`), `page_url` |
 
-Directory visits from city and neighborhood pages are `schools_resource_click` with `link = private-directory`, broken down by `community` or `page_path`.
+Directory visits from city and neighborhood pages are `school_directory_click`, broken down by `page_url`.
 
 ## Where the directory is linked from
 

@@ -1,5 +1,4 @@
 import ExtLink from '@/components/ExtLink'
-import SchoolsClickTracker from '@/components/SchoolsClickTracker'
 import Link from 'next/link'
 import { DISTRICTS, greatSchoolsUrl, privateDirectoryHref, schoolsPlace, type SchoolsPlace } from '@/lib/schools'
 
@@ -58,7 +57,7 @@ const iconCls = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-ful
 const linkCls =
   'mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
 
-function Body({ place, slug }: { place: SchoolsPlace; slug: string }) {
+function Body({ place }: { place: SchoolsPlace }) {
   const district = DISTRICTS[place.district]
   const also = place.alsoCheck ? DISTRICTS[place.alsoCheck] : undefined
   const gsLabel = place.greatSchools ? `Explore ${place.label} schools on GreatSchools.org` : 'Explore Florida schools on GreatSchools.org'
@@ -86,7 +85,7 @@ function Body({ place, slug }: { place: SchoolsPlace; slug: string }) {
               </p>
             </div>
           </div>
-          <ExtLink href={greatSchoolsUrl(place)} {...ext} className={linkCls} data-schools-link="greatschools" data-schools-slug={slug}>
+          <ExtLink href={greatSchoolsUrl(place)} {...ext} className={linkCls}>
             {gsLabel}
             <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -103,7 +102,7 @@ function Body({ place, slug }: { place: SchoolsPlace; slug: string }) {
               </p>
             </div>
           </div>
-          <ExtLink href={district.locatorUrl} {...ext} className={linkCls} data-schools-link="district-locator" data-schools-slug={slug}>
+          <ExtLink href={district.locatorUrl} {...ext} className={linkCls}>
             Check an address with the {district.name}
             <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -111,7 +110,7 @@ function Body({ place, slug }: { place: SchoolsPlace; slug: string }) {
           {also && (
             <p className="mt-3 text-sm leading-6 text-slate-600">
               Near the county line? The district follows where the property sits, not its mailing address.{' '}
-              <ExtLink href={also.locatorUrl} {...ext} data-schools-link="district-locator-adjacent" data-schools-slug={slug} className="font-semibold text-gold-600 underline underline-offset-4 hover:text-gold-700">
+              <ExtLink href={also.locatorUrl} {...ext} className="font-semibold text-gold-600 underline underline-offset-4 hover:text-gold-700">
                 {also.name} locator<span className="sr-only"> (opens in a new tab)</span>
               </ExtLink>
             </p>
@@ -130,7 +129,7 @@ function Body({ place, slug }: { place: SchoolsPlace; slug: string }) {
               </p>
             </div>
           </div>
-          <Link href={privateDirectoryHref(place)} className={linkCls} data-schools-link="private-directory" data-schools-slug={slug}>
+          <Link href={privateDirectoryHref(place)} className={linkCls}>
             Explore Private Schools
             <span aria-hidden="true">→</span>
           </Link>
@@ -143,7 +142,6 @@ function Body({ place, slug }: { place: SchoolsPlace; slug: string }) {
         assignments by property address with the applicable school district. Private school admission is decided by each school, not by
         property address; verify admissions, tuition and programs directly with each school.
       </p>
-      <SchoolsClickTracker />
     </>
   )
 }
@@ -170,14 +168,14 @@ export default function SchoolsEducation({
   if (variant === 'inline') {
     return (
       <section id={SCHOOLS_SECTION_ID} aria-labelledby={`${SCHOOLS_SECTION_ID}-heading`} className="scroll-mt-24">
-        <Body place={place} slug={slug} />
+        <Body place={place} />
       </section>
     )
   }
   return (
     <section id={SCHOOLS_SECTION_ID} aria-labelledby={`${SCHOOLS_SECTION_ID}-heading`} className="scroll-mt-24 px-6 py-12 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-7xl">
-        <Body place={place} slug={slug} />
+        <Body place={place} />
       </div>
     </section>
   )
