@@ -84,6 +84,12 @@ export interface CommunityItem {
    * widget's locations (lib/neighborhoodSearch).
    */
   listingsSearchUrl?: string
+  /**
+   * City pages only: shown in place of the live listings box when the search
+   * feed cannot isolate the city's listings (e.g. Manalapan, filed under
+   * Lantana with no field that separates the two towns). Plain text.
+   */
+  listingsNote?: string
   overview: string
   /** Direct-answer explainer under the overview — see PlaceNote. */
   placeNotes?: PlaceNote[]
@@ -210,7 +216,7 @@ export const cities: CommunityItem[] = [
     region: 'Palm Beach County',
     description: 'A vibrant waterfront city blending culture, history, nightlife, and coastal living — directly across the water from Palm Beach Island.',
     overview:
-      'West Palm Beach is one of the most dynamic cities in South Florida — known for its Intracoastal waterfront, historic neighborhoods, entertainment districts, cultural venues, restaurants, festivals, and incredible walkability. It sits directly across the water from Palm Beach Island and offers big-city amenities — rail service, an international airport, major cultural venues, and a dense dining and nightlife district — without the Miami density.\n\nWest Palm Beach delivers urban living with coastal energy — a rare combination in Florida. Walkable streets, bike-friendly routes, a striking mix of historic and modern architecture, and a broad range of neighborhoods across nearly every price point. Lively, cultural, scenic, and centrally located.',
+      "West Palm Beach was incorporated in 1894, fifteen years before Palm Beach County existed, and it is the county seat. It sits on the mainland shore of the Lake Worth Lagoon, facing the Town of Palm Beach, which is a separate municipality. Few places in the county have as much prewar housing: the city's residential historic districts run from Northwood south through Flamingo Park, El Cid and Prospect Park, most of them built in the 1920s, alongside the condo towers of downtown and Flagler Drive and Brightline's downtown station.\n\nThe name covers more ground than the city does. Large unincorporated areas to the west carry a West Palm Beach mailing address, and Singer Island, often listed with one, is actually Riviera Beach and Palm Beach Shores. The Property Appraiser's record settles it: municipality code 74 is the city. Downtown condo buildings are covered one by one on our sister site, CondoWPB.com.",
     lifestyle: 'West Palm Beach is one of the easiest major cities to navigate in South Florida. Palm Beach Island is 3–5 minutes away, DJT Airport is 8–10 minutes, and the Brightline station is practically walkable. The waterfront green market draws buyers from across the county every Saturday. Clematis by Night, the Kravis Center, Norton Museum, the Boat Show — there is always something happening. Walkable urban living, a year-round arts and culture calendar, and the widest span of condo and historic-home price points in the county are what set WPB apart.',
     localLoves: [
       'Flagler Drive waterfront — walking, biking, and some of the best sunset views in South Florida',
@@ -308,6 +314,28 @@ export const cities: CommunityItem[] = [
       { label: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', category: 'Healthcare' },
       { label: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', category: 'Healthcare' },
     ],
+    faqs: [
+      {
+        q: "Is Palm Beach the same as West Palm Beach?",
+        a: "No. The Town of Palm Beach is a separate municipality on the barrier island across the Lake Worth Lagoon. West Palm Beach is the city on the mainland side. On the Property Appraiser's site their municipality codes are 50 (Palm Beach) and 74 (West Palm Beach).",
+      },
+      {
+        q: "Does a West Palm Beach address mean the home is in the city?",
+        a: "Not necessarily. Large unincorporated areas west of the city carry a West Palm Beach mailing address. The parcel number settles it: if its first two digits are 74 the home is in the city, and 00 means unincorporated Palm Beach County.",
+      },
+      {
+        q: "Is Singer Island in West Palm Beach?",
+        a: "No. Singer Island is split between the City of Riviera Beach and the Town of Palm Beach Shores. Some MLS listings for island homes show a West Palm Beach mailing city, which is where the confusion comes from.",
+      },
+      {
+        q: "Where can I compare downtown West Palm Beach condo buildings?",
+        a: "Our sister site, CondoWPB.com, covers the downtown and Flagler Drive condo buildings one by one.",
+      },
+      {
+        q: "How do I check a West Palm Beach home's flood zone?",
+        a: "Search the address on FEMA's Flood Map Service Center, which shows the effective flood map, any revisions, and a printable FIRMette. For a home inside city limits, the city handles floodplain questions; for a parcel in unincorporated Palm Beach County, the county's flood services do. Ask the seller for an elevation certificate if one exists.",
+      },
+    ],
     quickFacts: [
       { label: 'Market focus', value: 'Downtown condos, historic homes, waterfront estates, new luxury construction' },
       { label: 'Key advantage', value: 'Brightline 2 min away, DJT Airport 8 min, Palm Beach Island 5 min' },
@@ -351,7 +379,7 @@ export const cities: CommunityItem[] = [
     region: 'Northern Palm Beach County',
     description: 'A master-planned city offering golf, shopping, gated and non-gated neighborhoods, and a range of housing types.',
     overview:
-      'Palm Beach Gardens offers a rare combination of luxury, convenience, and real community. Just north of West Palm Beach and minutes from Juno and Jupiter beaches, it attracts buyers seeking the Palm Beach lifestyle without the chaos. Wide roads, mature landscaping, gated communities, and public amenities define the city.\n\nGolf carts at dinner, fitness before work, farmers market on Sundays, beach within 20 minutes. Palm Beach Gardens is Florida — just more refined. Less tourist, more local. A place built for full-time living. It\'s everything people love about Palm Beach, just easier to live in.',
+      "Palm Beach Gardens has been a city since 1959, and most of its housing sits in planned communities rather than a traditional street grid. The golf and country club communities buyers ask about most, PGA National, BallenIsles, Mirasol, Old Palm and Frenchman's Creek, are all inside the city limits, and so is Avenir, the master-planned community being built out on the city's western edge. PGA Boulevard runs through the middle of it: The Gardens Mall, Downtown at the Gardens, Legacy Place and PGA Commons sit along or just off it, and both I-95 and Florida's Turnpike have exits on it.\n\nOne thing to check early: Palm Beach Gardens is also a mailing name, and thousands of homes with a Palm Beach Gardens address sit in unincorporated Palm Beach County instead of the city. That changes who provides police and fire rescue, which tax rate applies and which planning rules govern the property. The Property Appraiser's record settles it in seconds; municipality code 52 is the city.",
     lifestyle: 'Palm Beach Gardens blends laid-back Florida living with an amenity-rich, active setting. Golf and tennis club communities, gated master-planned neighborhoods, and the county\'s second-largest shopping and dining corridor all sit within a few minutes of one another. PGA Boulevard anchors the shopping and dining corridor — The Gardens Mall, Downtown at the Gardens, Legacy Place, PGA Commons, and Midtown each offer their own vibe from casual to fine dining.',
     localLoves: [
       'Gardens Green Market — farmers market with local produce and vendors',
@@ -405,6 +433,28 @@ export const cities: CommunityItem[] = [
       'PGA Boulevard corridor offers premier dining from casual to fine — Capital Grille to local favorites',
       'Minutes from Juno and Jupiter beaches — coastal access without barrier island pricing',
       '20 minutes to President Donald J. Trump International Airport and the Brightline station',
+    ],
+    faqs: [
+      {
+        q: "Is every Palm Beach Gardens address inside the city limits?",
+        a: "No. Palm Beach Gardens is also a mailing name, and thousands of parcels with a Palm Beach Gardens address sit in unincorporated Palm Beach County. To check a specific home, open its record on the Palm Beach County Property Appraiser's site: the first two digits of the parcel number are the municipality code, 52 for Palm Beach Gardens and 00 for unincorporated county, and the record also shows the municipality by name.",
+      },
+      {
+        q: "Are PGA National, BallenIsles, Mirasol, Avenir, Old Palm and Frenchman's Creek in the City of Palm Beach Gardens?",
+        a: "Yes. Property Appraiser records for the parcels in those communities' plats carry the Palm Beach Gardens municipality code, 52. That matters for which police, fire rescue, planning rules and city tax rate apply.",
+      },
+      {
+        q: "Is North Palm Beach part of Palm Beach Gardens?",
+        a: "No. The Village of North Palm Beach is a separate municipality to the east, with its own government and its own code on the Property Appraiser's site (68). Juno Beach and Jupiter are also separate towns.",
+      },
+      {
+        q: "How do property taxes work for a Palm Beach Gardens home?",
+        a: "Florida's homestead exemption takes $25,000 off the assessed value for all property taxes, and a second exemption of about $25,000 (now adjusted for inflation) applies to non-school taxes on value above $50,000. Once a home is homesteaded, annual increases in its assessed value are capped at 3% or the change in the CPI, whichever is lower. The cap does not transfer with the house: a buyer's assessment resets to market value the January after purchase, so the seller's tax bill is not a guide to yours. The city's own tax rate applies only inside city limits, so check the actual bill on the Palm Beach County Tax Collector's site.",
+      },
+      {
+        q: "How do I check a Palm Beach Gardens home's flood zone?",
+        a: "Search the address on FEMA's Flood Map Service Center, which shows the effective flood map, any revisions, and a printable FIRMette. For a home inside the city limits, the city handles floodplain questions; for a parcel in unincorporated Palm Beach County, the county's flood services do. Ask the seller for an elevation certificate if one exists.",
+      },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Golf estates, gated communities, new construction, country club living' },
@@ -501,6 +551,28 @@ export const cities: CommunityItem[] = [
       'Painted Buntings at local feeders in winter',
       'Golf cart nights in Abacoa town center',
       'Bioluminescent kayaking on the Loxahatchee in summer',
+    ],
+    faqs: [
+      {
+        q: "Does a Jupiter mailing address mean the home is in the Town of Jupiter?",
+        a: "Not always. The Town itself notes that a Jupiter mailing address does not make a property part of incorporated Jupiter. Jupiter Farms and Jonathan's Landing, for example, have Jupiter addresses but are in unincorporated Palm Beach County. On the Property Appraiser's site, the first two digits of a parcel number are the municipality code: 30 for the Town of Jupiter, 00 for unincorporated county.",
+      },
+      {
+        q: "Is Abacoa in the Town of Jupiter?",
+        a: "Yes. Property Appraiser records for Abacoa's parcels carry the Town of Jupiter's code, 30.",
+      },
+      {
+        q: "Is Jupiter Island part of Jupiter?",
+        a: "No. The Town of Jupiter Island is a separate town on the barrier island at the south end of Martin County, so it has a different county government, property appraiser and school district. Jupiter Inlet Colony is also its own town, and Tequesta is a separate village to the north.",
+      },
+      {
+        q: "How do property taxes work for a Jupiter home?",
+        a: "Florida's homestead exemption takes $25,000 off the assessed value for all property taxes, and a second exemption of about $25,000 (now adjusted for inflation) applies to non-school taxes on value above $50,000. Once a home is homesteaded, annual increases in its assessed value are capped at 3% or the change in the CPI, whichever is lower. The cap does not transfer with the house: a buyer's assessment resets to market value the January after purchase, so the seller's tax bill is not a guide to yours. The Town's tax rate applies only inside town limits; a home with a Jupiter address in unincorporated county is taxed differently, so compare actual bills on the Tax Collector's site.",
+      },
+      {
+        q: "How do I check a Jupiter home's flood zone?",
+        a: "Search the address on FEMA's Flood Map Service Center, which shows the effective flood map, any revisions, and a printable FIRMette. For a home inside the Town of Jupiter, the Town handles floodplain questions; for a parcel in unincorporated Palm Beach County, the county's flood services do. Ask the seller for an elevation certificate if one exists.",
+      },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Waterfront estates, gated golf communities, master-planned single-family neighborhoods, new construction' },
@@ -1739,6 +1811,24 @@ export const cities: CommunityItem[] = [
       { label: 'The Benjamin School', url: 'https://www.thebenjaminschool.org', category: 'Education' },
       { label: 'Town of Juno Beach — Official Site', url: 'https://www.jupiter.fl.us', category: 'City Resources' },
     ],
+    faqs: [
+      {
+        q: "Is Juno Beach part of Jupiter or North Palm Beach?",
+        a: "No. The Town of Juno Beach has been a separate municipality since 1953. It shares the 33408 ZIP code with North Palm Beach, which is why addresses get mixed up. On the Palm Beach County Property Appraiser's site its municipality code is 28.",
+      },
+      {
+        q: "Is Juno Isles in Juno Beach?",
+        a: "No, despite the name. Nearly all of Juno Isles' parcels are in unincorporated Palm Beach County with a North Palm Beach mailing address: 343 of 348 Property Appraiser records carry the unincorporated code, 00. Check the parcel record for any specific home.",
+      },
+      {
+        q: "What are Juno Beach's sea turtle lighting rules?",
+        a: "The Town applies Palm Beach County's sea turtle protection rules to properties within 600 feet landward of the mean high-water line, which can reach the west side of Ocean Drive. Installing or replacing exterior lighting there needs a sea turtle lighting permit, and so do windows with a line of sight to the beach. Fixtures must be shielded and full cut-off, with long-wavelength amber, orange or red lighting from March 1 to October 31.",
+      },
+      {
+        q: "How do I check a Juno Beach home's flood zone?",
+        a: "Search the address on FEMA's Flood Map Service Center, which shows the effective flood map, any revisions and a printable FIRMette. Inside town limits, the Town of Juno Beach handles floodplain questions; for unincorporated parcels, Palm Beach County does. Ask the seller for an elevation certificate if one exists.",
+      },
+    ],
     quickFacts: [
       { label: 'Market focus', value: 'Oceanfront condos, single-family beach homes, rare estate properties — all low-density' },
       { label: 'Key advantage', value: 'The quietest, most natural barrier island in northern Palm Beach County — and it can never be overdeveloped' },
@@ -1852,6 +1942,24 @@ export const cities: CommunityItem[] = [
       { label: 'The Benjamin School', url: 'https://www.thebenjaminschool.org', category: 'Education' },
       { label: 'Village of North Palm Beach — Official Site', url: 'https://www.village-npb.org', category: 'City Resources' },
     ],
+    faqs: [
+      {
+        q: "Is North Palm Beach part of Palm Beach Gardens?",
+        a: "No. The Village of North Palm Beach is its own municipality, created in 1956 by a special act of the Florida Legislature, with its own government, police and services. On the Palm Beach County Property Appraiser's site its municipality code is 68; Palm Beach Gardens is 52.",
+      },
+      {
+        q: "Does a North Palm Beach address mean the home is in the Village?",
+        a: "Not always. The 33408 ZIP code is shared with Juno Beach, and some neighborhoods with a North Palm Beach mailing address are in unincorporated Palm Beach County: Property Appraiser records for Lost Tree's platted parcels and for nearly all of Juno Isles carry the unincorporated code, 00, rather than the Village's 68. Check the parcel record for any specific home.",
+      },
+      {
+        q: "Is the North Palm Beach Country Club private?",
+        a: "No. The Village owns the country club and runs it as a public facility open seven days a week. The course was designed by Seth Raynor in 1926, acquired by the Village in 1962, redesigned by Jack Nicklaus in 2006 and upgraded again in 2019.",
+      },
+      {
+        q: "Can I use the Village boat ramp?",
+        a: "The boat ramp at Anchorage Park Marina, 603 Anchorage Drive, is for North Palm Beach residents and business owners and requires a Village decal. That is one practical reason to confirm a home is inside Village limits, not just at a North Palm Beach address. The Village's boat and RV storage has a waiting list.",
+      },
+    ],
     quickFacts: [
       { label: 'Market focus', value: 'Waterfront single-family homes, canal estates, Intracoastal condos, country club neighborhood' },
       { label: 'Key advantage', value: 'Incorporated village with permanent low-density zoning — the character cannot be developed away' },
@@ -1886,7 +1994,7 @@ export const cities: CommunityItem[] = [
     region: 'Northern Palm Beach County',
     description: 'A small coastal village where the Loxahatchee River meets the Intracoastal — peaceful waterfront living with Jupiter as your backyard and Martin County just across the bridge.',
     overview:
-      'Tequesta is one of the most quietly coveted addresses in northern Palm Beach County. This small incorporated village sits at the very top of the county, where the Loxahatchee River flows through a canopy of oaks and palms before meeting the Indian River Lagoon. There are no high-rises, no nightlife corridors, no crowds — just a deeply residential character built on the water, the trees, and the kind of neighborhood calm that buyers drive thirty minutes to find and then never leave.\n\nThe real estate market here reflects exactly what the village is: scarce, steady, and sought after. Riverfront homes with private docks. Canal homes with direct Loxahatchee or Intracoastal access. Single-family streets where neighbors know each other. New construction is rare in Tequesta, which makes The Reserve at Tequesta — a new DiVosta community — notable: its model homes hold their grand opening on October 17, 2026. Tequesta Country Club gives residents a private golf and social option without leaving the village. Jupiter is three minutes south — Harborside Place, Maltz Theatre, downtown Jupiter dining, PGA Boulevard, and the beach at Carlin Park are all within easy reach. But from inside Tequesta, none of that bustle intrudes. It is a rare place: intimate, water-oriented, and genuinely peaceful — in the best possible corner of Palm Beach County.',
+      'Tequesta is one of the most quietly coveted addresses in northern Palm Beach County. This small incorporated village sits at the very top of the county, where the Loxahatchee River flows through a canopy of oaks and palms before meeting the Indian River Lagoon. There are no high-rises, no nightlife corridors, no crowds — just a deeply residential character built on the water, the trees, and the kind of neighborhood calm that buyers drive thirty minutes to find and then never leave.\n\nThe real estate market here reflects exactly what the village is: scarce, steady, and sought after. Riverfront homes with private docks. Canal homes with direct Loxahatchee or Intracoastal access. Single-family streets where neighbors know each other. New construction is rare in Tequesta, which makes The Reserve at Tequesta notable: a DiVosta townhome community inside the village limits. Tequesta Country Club gives residents a private golf and social option without leaving the village. Jupiter is three minutes south — Harborside Place, Maltz Theatre, downtown Jupiter dining, PGA Boulevard, and the beach at Carlin Park are all within easy reach. But from inside Tequesta, none of that bustle intrudes. It is a rare place: intimate, water-oriented, and genuinely peaceful — in the best possible corner of Palm Beach County.',
     lifestyle: 'Tequesta is a compact village of roughly two square miles with far less commercial density than Jupiter to the south. The draw is waterfront: Loxahatchee River and Intracoastal frontage with dockage, manatee and wildlife access from private docks, kayak and paddleboard launches, and beach access minutes away. The lifestyle here runs on the water — morning paddleboard sessions on the river, evening walks on the Intracoastal, weekends on the boat. The social fabric is organic and local. Everything else — dining, shopping, medical, airport — is minutes away in Jupiter. But you come home to quiet.',
     localLoves: [
       'Loxahatchee River — kayaking, paddleboarding, and one of the best manatee habitats in South Florida',
@@ -1960,6 +2068,32 @@ export const cities: CommunityItem[] = [
       { label: 'Maltz Jupiter Theatre', url: 'https://www.jupitertheatre.org', category: 'Arts & Culture' },
       { label: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', category: 'Healthcare' },
       { label: 'Village of Tequesta — Official Site', url: 'https://www.tequesta.org', category: 'City Resources' },
+    ],
+    savedSearches: [
+      { label: 'Homes', sublabel: 'Single-family homes from $400K', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Tequesta&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000' },
+      { label: 'Waterfront Homes', sublabel: 'Single-family on the water', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Tequesta&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_waterfront&s[minPrice]=400000' },
+      { label: 'Ocean-Access Homes', sublabel: 'Water with a route to the ocean', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Tequesta&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_has_waterfront_ocean_access&s[minPrice]=400000' },
+      { label: 'Homes with a Private Dock', sublabel: 'Single-family with dockage', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Tequesta&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_has_private_dock&s[minPrice]=400000' },
+      { label: 'Condos', sublabel: 'All condo listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Tequesta&s[locations][0][state]=FL&s[propertyTypes][0]=condo&s[minPrice]=400000' },
+      { label: 'Price Reductions', sublabel: 'Recently reduced listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=priceReductionDate%2Cdesc&s[page]=1&s[locations][0][city]=Tequesta&s[locations][0][state]=FL&s[minPrice]=400000' },
+    ],
+    faqs: [
+      {
+        q: "Is Tequesta part of Jupiter?",
+        a: "No. The Village of Tequesta has been its own municipality since 1957, with its own government and services. On the Palm Beach County Property Appraiser's site its municipality code is 60; the Town of Jupiter is 30.",
+      },
+      {
+        q: "Is every Tequesta address in Palm Beach County?",
+        a: "No. The Tequesta, FL 33469 mailing address is also used north of the county line in Martin County. Even the Village's own Tequesta Park, on County Line Road, sits in Martin County. For a home on the Martin side, Martin County's property appraiser, tax collector and school district apply, so look the parcel up with the right county.",
+      },
+      {
+        q: "Is The Reserve at Tequesta inside the village?",
+        a: "Yes. Property Appraiser records for The Reserve at Tequesta, a DiVosta townhome community, carry the Village of Tequesta's municipality code, 60.",
+      },
+      {
+        q: "How do I check a Tequesta home's flood zone?",
+        a: "Search the address on FEMA's Flood Map Service Center, which shows the effective flood map, any revisions and a printable FIRMette. Inside village limits, the Village handles floodplain questions; for unincorporated parcels, Palm Beach County does, and for Martin County addresses, Martin County does. Ask the seller for an elevation certificate if one exists.",
+      },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Riverfront homes, Intracoastal waterfront, quiet single-family residential' },
@@ -2061,6 +2195,14 @@ export const cities: CommunityItem[] = [
       { label: 'Cleveland Clinic Tradition Hospital', url: 'https://my.clevelandclinic.org', category: 'Healthcare' },
       { label: 'St. Lucie County Schools', url: 'https://www.stlucie.k12.fl.us', category: 'Education' },
       { label: 'City of Port St. Lucie', url: 'https://www.cityofpsl.com', category: 'City Resources' },
+    ],
+    savedSearches: [
+      { label: 'Homes', sublabel: 'Single-family homes from $400K', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20St.%20Lucie&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000' },
+      { label: 'Waterfront Homes', sublabel: 'Single-family on the water', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20St.%20Lucie&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_waterfront&s[minPrice]=400000' },
+      { label: 'New Construction', sublabel: 'New homes and condos', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20St.%20Lucie&s[locations][0][state]=FL&s[amenities][0]=sa_is_new_construction&s[minPrice]=400000' },
+      { label: 'Golf Community Homes', sublabel: 'Single-family in golf communities', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20St.%20Lucie&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_is_golf_course_community&s[minPrice]=400000' },
+      { label: 'Gated Community Homes', sublabel: 'Single-family behind a gate', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20St.%20Lucie&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_gated_community&s[minPrice]=400000' },
+      { label: 'Price Reductions', sublabel: 'Recently reduced listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=priceReductionDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20St.%20Lucie&s[locations][0][state]=FL&s[minPrice]=400000' },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'New construction, golf communities, active adult, waterfront canal homes, Tradition' },
@@ -2170,6 +2312,14 @@ export const cities: CommunityItem[] = [
       { label: 'Martin County Schools', url: 'https://www.martinschools.org', category: 'Education' },
       { label: 'City of Stuart', url: 'https://www.ci.stuart.fl.us', category: 'City Resources' },
     ],
+    savedSearches: [
+      { label: 'Homes', sublabel: 'Single-family homes from $400K', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Stuart&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000' },
+      { label: 'Ocean-Access Homes', sublabel: 'Water with a route to the ocean', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Stuart&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_has_waterfront_ocean_access&s[minPrice]=400000' },
+      { label: 'Condos', sublabel: 'All condo listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Stuart&s[locations][0][state]=FL&s[propertyTypes][0]=condo&s[minPrice]=400000' },
+      { label: 'New Construction', sublabel: 'New homes and condos', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Stuart&s[locations][0][state]=FL&s[amenities][0]=sa_is_new_construction&s[minPrice]=400000' },
+      { label: 'Golf Community Homes', sublabel: 'Single-family in golf communities', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Stuart&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_is_golf_course_community&s[minPrice]=400000' },
+      { label: 'Price Reductions', sublabel: 'Recently reduced listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=priceReductionDate%2Cdesc&s[page]=1&s[locations][0][city]=Stuart&s[locations][0][state]=FL&s[minPrice]=400000' },
+    ],
     quickFacts: [
       { label: 'Market focus', value: 'Historic downtown homes, waterfront estates, Hutchinson Island oceanfront, Manatee Pocket waterfront' },
       { label: 'Key advantage', value: 'A preserved historic downtown, world-class inshore and offshore fishing, and growth restrictions that protect the low-density character' },
@@ -2266,6 +2416,12 @@ export const cities: CommunityItem[] = [
       { label: 'Lion Country Safari', url: 'https://www.lioncountrysafari.com', category: 'Attractions & Recreation' },
       { label: 'Wellington Regional Medical Center', url: 'https://www.wellingtonregional.com', category: 'Healthcare' },
       { label: 'City of Westlake', url: 'https://www.westlake.fl.gov', category: 'City Resources' },
+    ],
+    savedSearches: [
+      { label: 'Homes', sublabel: 'Single-family homes from $400K', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Westlake&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000' },
+      { label: 'New Construction', sublabel: 'New homes and condos', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Westlake&s[locations][0][state]=FL&s[amenities][0]=sa_is_new_construction&s[minPrice]=400000' },
+      { label: 'Townhomes', sublabel: 'All townhome listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Westlake&s[locations][0][state]=FL&s[propertyTypes][0]=townhouse&s[minPrice]=400000' },
+      { label: 'Price Reductions', sublabel: 'Recently reduced listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=priceReductionDate%2Cdesc&s[page]=1&s[locations][0][city]=Westlake&s[locations][0][state]=FL&s[minPrice]=400000' },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'New construction single-family, master-planned community, resort-style amenities' },
@@ -2481,6 +2637,13 @@ export const cities: CommunityItem[] = [
       { label: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', category: 'Healthcare' },
       { label: 'Martin County Government', url: 'https://www.martin.fl.us', category: 'City Resources' },
     ],
+    savedSearches: [
+      { label: 'Homes', sublabel: 'Single-family homes from $400K', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Hobe%20Sound&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000' },
+      { label: 'Waterfront Homes', sublabel: 'Single-family on the water', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Hobe%20Sound&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_waterfront&s[minPrice]=400000' },
+      { label: 'Gated Community Homes', sublabel: 'Single-family behind a gate', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Hobe%20Sound&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_gated_community&s[minPrice]=400000' },
+      { label: 'Golf Community Homes', sublabel: 'Single-family in golf communities', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Hobe%20Sound&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_is_golf_course_community&s[minPrice]=400000' },
+      { label: 'Price Reductions', sublabel: 'Recently reduced listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=priceReductionDate%2Cdesc&s[page]=1&s[locations][0][city]=Hobe%20Sound&s[locations][0][state]=FL&s[minPrice]=400000' },
+    ],
     quickFacts: [
       { label: 'Market focus', value: 'Barrier island cottages and estates, mainland single-family, equestrian acreage' },
       { label: 'Key advantage', value: 'The most preserved, nature-rich coastal community in South Florida — legally protected low-density character, and extensive state park and refuge land' },
@@ -2582,6 +2745,13 @@ export const cities: CommunityItem[] = [
       { label: 'Cleveland Clinic Martin North', url: 'https://my.clevelandclinic.org', category: 'Healthcare' },
       { label: 'Jonathan Dickinson State Park', url: 'https://www.floridastateparks.org/parks-and-trails/jonathan-dickinson-state-park', category: 'Parks & Nature' },
       { label: 'Martin County Government', url: 'https://www.martin.fl.us', category: 'City Resources' },
+    ],
+    savedSearches: [
+      { label: 'Homes', sublabel: 'Single-family homes from $400K', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Palm%20City&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000' },
+      { label: 'Ocean-Access Homes', sublabel: 'Water with a route to the ocean', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Palm%20City&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_has_waterfront_ocean_access&s[minPrice]=400000' },
+      { label: 'Gated Community Homes', sublabel: 'Single-family behind a gate', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Palm%20City&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_gated_community&s[minPrice]=400000' },
+      { label: 'Golf Community Homes', sublabel: 'Single-family in golf communities', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Palm%20City&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_is_golf_course_community&s[minPrice]=400000' },
+      { label: 'Price Reductions', sublabel: 'Recently reduced listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=priceReductionDate%2Cdesc&s[page]=1&s[locations][0][city]=Palm%20City&s[locations][0][state]=FL&s[minPrice]=400000' },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Gated golf and waterfront communities, river estate homes, and move-up single-family homes' },
@@ -2760,12 +2930,46 @@ export const cities: CommunityItem[] = [
     name: 'Ocean Ridge',
     type: 'City',
     region: 'Barrier Island',
-    description: 'A small, exclusive bayfront town with luxury estates and direct inlet access between Boca and Boynton.',
+    description: "A small barrier-island town between the Boynton Inlet and Briny Breezes: single-family streets, oceanfront condos and ten public beach access points, with no commercial land.",
+    metaTitle: 'Ocean Ridge, FL Homes for Sale & Town Guide',
+    metaDescription: "Ocean Ridge homes and condos for sale, plus a town guide: where the town limits run, beach access points, services, and how a 33435 address differs from Boynton Beach.",
     overview:
-      'Ocean Ridge offers quiet elegance and waterfront living between Palm Beach and Boynton Beach, with direct access to the Intracoastal and Atlantic inlet.',
+      "Ocean Ridge is a town of about 635 acres that sits entirely on the barrier island, with the Atlantic on the east and the Intracoastal on the west. It runs from the county parkland at the Boynton Inlet south to Briny Breezes, and it has no commercial or industrial land: the town's comprehensive plan allows residential and recreational uses only, with single-family density capped at three homes per acre. The 2020 Census counted 1,557 housing units, a mix of single-family homes on streets such as Old Ocean Boulevard, Eleuthera Drive and Tropical Drive and condominiums along North Ocean Boulevard (A1A).\n\nThe town was created in 1931 as the Town of Boynton Beach and later took the name Ocean Ridge. Its addresses read Ocean Ridge, FL 33435, but that ZIP mostly covers the City of Boynton Beach on the mainland, so the ZIP alone does not tell you which town a home is in; the Property Appraiser's parcel record does. Ocean Ridge has its own police department and contracts fire rescue with Boynton Beach. Groceries, dining and I-95 are a short drive west over the Ocean Avenue bridge.",
+    lifestyle: "The beach is the center of daily life. The town counts ten public beach access points: three parks and seven street ends at Sailfish Lane, Beachway Drive and Porter, Thompson, Corrine, Anna and Edith streets. Ocean Inlet Park at the north end and Ocean Ridge Hammock Park are Palm Beach County parks, and Boynton Beach Oceanfront Park, inside the town, is owned by the City of Boynton Beach. The town and county also share two natural areas, including a mangrove preserve on the Intracoastal side. Sea turtles nest on this beach, and the town code includes a sea turtle lighting ordinance for beachfront properties.",
+    faqs: [
+      {
+        q: "Is Ocean Ridge part of Boynton Beach?",
+        a: "No. Ocean Ridge is a separate town on the barrier island with its own government and police department. It shares the 33435 ZIP code with the City of Boynton Beach on the mainland, which is why the two get confused. On the Palm Beach County Property Appraiser's site, the first two digits of a parcel number give the municipality: 46 is Ocean Ridge.",
+      },
+      {
+        q: "Where does Ocean Ridge begin and end along A1A?",
+        a: "The north end is the county parkland at the Boynton Inlet, which is not inside the town. To the south the town meets Briny Breezes at about 5000 North Ocean Boulevard; county address records place roughly 5001 to 6970 North Ocean Boulevard in Ocean Ridge. South of Briny Breezes the road continues into Gulf Stream. Check the parcel record for any address near a boundary.",
+      },
+      {
+        q: "Is there any commercial development in Ocean Ridge?",
+        a: "No. The town's comprehensive plan has no commercial or industrial land use designations, only residential and recreational ones. Single-family areas are capped at three units per acre and multifamily at ten.",
+      },
+      {
+        q: "Where are the public beach accesses in Ocean Ridge?",
+        a: "The town's comprehensive plan lists ten: Ocean Inlet Park, Ocean Ridge Hammock Park and Boynton Beach Oceanfront Park, plus street-end accesses at Sailfish Lane, Beachway Drive and Porter, Thompson, Corrine, Anna and Edith streets. Parking rules differ by access, so check the posted signs.",
+      },
+      {
+        q: "Who provides police and fire service in Ocean Ridge?",
+        a: "The town has its own police department. Fire rescue is provided by Boynton Beach Fire Rescue under contract with the town.",
+      },
+    ],
     quickFacts: [
-      { label: 'Homes', value: 'Bayfront estates and luxury homes' },
-      { label: 'Amenities', value: 'Marina access, private beaches' },
+      { label: "Incorporated", value: "1931, as the Town of Boynton Beach" },
+      { label: "Land", value: "About 635 acres, all on the barrier island" },
+      { label: "Housing", value: "1,557 housing units (2020 Census)" },
+      { label: "Mailing address", value: "Ocean Ridge, FL 33435 (a ZIP shared with Boynton Beach)" },
+      { label: "Beach access", value: "10 public access points, including 3 parks" },
+      { label: "Services", value: "Town police; fire rescue by contract with Boynton Beach" },
+    ],
+    savedSearches: [
+      { label: 'Homes', sublabel: 'Single-family homes from $400K', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Ocean%20Ridge&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000' },
+      { label: 'Condos', sublabel: 'All condo listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Ocean%20Ridge&s[locations][0][state]=FL&s[propertyTypes][0]=condo&s[minPrice]=400000' },
+      { label: 'Price Reductions', sublabel: 'Recently reduced listings', url: 'https://search.doyouneedahome.com/search?s[orderBy]=priceReductionDate%2Cdesc&s[page]=1&s[locations][0][city]=Ocean%20Ridge&s[locations][0][state]=FL&s[minPrice]=400000' },
     ],
   },
   {
@@ -2773,12 +2977,41 @@ export const cities: CommunityItem[] = [
     name: 'Manalapan',
     type: 'City',
     region: 'Barrier Island',
-    description: 'A small incorporated beachfront town of oceanfront estates.',
+    description: "A barrier-island town of about 300 homes in two parts: a strip of South Ocean Boulevard between Lantana and the Boynton Inlet, and the southern third of Hypoluxo Island.",
+    metaTitle: 'Manalapan, FL Homes & Town Guide',
+    metaDescription: "Manalapan, FL town guide: which streets are inside the town limits, how it differs from Lantana, services, recent sales, and what oceanfront buyers check.",
     overview:
-      'Manalapan delivers the highest level of privacy and luxury on the barrier island, with magnificent oceanfront and lakefront estates on expansive lots.',
+      "Manalapan is a town of less than half a square mile of land, with 306 housing units in the 2020 Census. It was incorporated in 1931 and comes in two pieces that connect only by water. The first is a strip of South Ocean Boulevard (A1A) between the Lantana public beach and the South Lake Worth (Boynton) Inlet, with the ocean on one side and the Lake Worth Lagoon on the other; most of the town's oceanfront estates sit here, between roughly 100 and 4020 South Ocean Boulevard. The second is the southern third of Hypoluxo Island, which the town shares with Lantana: Lands End Road, Audubon Causeway, Spoonbill and Curlew roads and the Point Manalapan plats.\n\nThe town runs its own police department and water utility, and Palm Beach County Fire Rescue serves it from Station 38. Its zoning is almost entirely single-family residential, with one commercial district for the resort at 100 South Ocean Boulevard. Addresses read Manalapan, FL 33462, a ZIP shared with Lantana, Hypoluxo, Atlantis and unincorporated county land. The Manalapan-Lantana line runs through the middle of Lands End Road, so check the parcel record on any Hypoluxo Island home.",
+    listingsNote: "Our MLS search feed currently files Manalapan's listings under Lantana, the neighboring town that shares its 33462 ZIP and Hypoluxo Island, and it has no field that separates the two towns. A search box here would either come up empty or mix in Lantana homes, so we leave it out. Ask us for the current Manalapan listings and we will send them, checked against the town limits.",
+    faqs: [
+      {
+        q: "Is Manalapan part of Lantana?",
+        a: "No. Manalapan is a separate town incorporated in 1931. It shares the 33462 ZIP code and Hypoluxo Island with the Town of Lantana, and the line between them runs through the middle of Lands End Road, where neighboring houses can sit in different towns. Atlantic Drive and Marbella Lane on the island are in Lantana. On the Property Appraiser's site the first two digits of a parcel number give the municipality: 42 is Manalapan, 40 is Lantana.",
+      },
+      {
+        q: "Which streets are in the Town of Manalapan?",
+        a: "On the ocean strip, South Ocean Boulevard from about 100 to 4020, plus Ocean Lane and Evans Lane. On Hypoluxo Island, the southern part of Lands End Road, Paslay Place, Little Pond Road, Loggerhead Lane, Churchill Way, Audubon Causeway, Curlew Road and Spoonbill Road. These come from county address records and the town's zoning map; confirm any single address with its parcel record.",
+      },
+      {
+        q: "Why is there no live listings search for Manalapan?",
+        a: "Our MLS search feed files current Manalapan listings under Lantana and gives no field that tells the two towns apart. A search would either show nothing or mix in Lantana homes. We would rather tell you that than show a wrong list, so ask us and we will send the current Manalapan listings.",
+      },
+      {
+        q: "What should an oceanfront buyer in Manalapan check?",
+        a: "The parcel record (to confirm the town), the FEMA flood zone, where the property sits relative to Florida's Coastal Construction Control Line, any dune, seawall or dock permits on file, and the town's beach alerts, which it posts on its website after storms. A current survey ties these together.",
+      },
+      {
+        q: "Who provides police and fire service in Manalapan?",
+        a: "The town has its own police department, based at Town Hall at 600 South Ocean Boulevard. Palm Beach County Fire Rescue provides fire rescue from Station 38.",
+      },
+    ],
     quickFacts: [
-      { label: 'Homes', value: 'Oceanfront mega estates' },
-      { label: 'Amenities', value: 'Private beaches, gated access' },
+      { label: "Incorporated", value: "1931" },
+      { label: "Land", value: "About 0.45 square miles, in two parts (2020 Census)" },
+      { label: "Housing", value: "306 housing units (2020 Census)" },
+      { label: "Mailing address", value: "Manalapan, FL 33462 (a ZIP shared with Lantana and others)" },
+      { label: "Police", value: "Town police department" },
+      { label: "Fire rescue", value: "Palm Beach County Fire Rescue, Station 38" },
     ],
     photos: [
       '/public/Mega Mansion Manalapan walk through/IMG_5344.JPEG',
