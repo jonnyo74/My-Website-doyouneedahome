@@ -8,10 +8,25 @@ import CommunityCard from '@/components/CommunityCard'
 import ListingCard from '@/components/ListingCard'
 import RecentlySold from '@/components/RecentlySold'
 import LeadMagnetCTA from '@/components/leadMagnet/LeadMagnetCTA'
+import HeroSearch from '@/components/HeroSearch'
+import HomeClickTracker from '@/components/HomeClickTracker'
+import { getRecentArticles } from '@/lib/articles'
+import { CITY_REGIONS, FEATURED_COMMUNITIES, LIFESTYLE } from '@/lib/homeSections'
 import { OFFICE_ADDRESS, SAME_AS, SISTER_SITE_URL, SITE_URL } from '@/lib/site'
 
+// Next replaces the layout's openGraph and twitter objects wholesale, so a page that
+// sets its own title there has to carry the default share image itself.
+const OG_IMAGE = { url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'DO Homes Group — Palm Beach County Real Estate' }
+const TITLE = 'Palm Beach County Homes & Neighborhood Research | DO Homes Group'
+const DESCRIPTION =
+  'Search Palm Beach County and Treasure Coast homes, compare neighborhoods and country clubs, and research them with REALTORS® Christine Dekant and John Oliver.'
+
 export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: '/' },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: '/', siteName: 'DO Homes Group', type: 'website', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE.url] },
 }
 
 // No location filter — a bare state=FL param breaks Ylopo's search (returns
@@ -26,14 +41,6 @@ const testimonials = [
   { quote: 'John made the entire process remarkably smooth and stress-free.', author: 'Nancy M.', role: 'Out-of-State Buyer — South Palm Beach', agent: 'John Oliver' },
   { quote: 'John is fair, honest & has your best interest.', author: 'Michelle P.', role: 'Seller & Buyer', agent: 'John Oliver' },
   { quote: "We didn't just buy a condo, we have a new friend.", author: 'William W.', role: 'Buyer', agent: 'John Oliver' },
-]
-
-const stripPhotos = [
-  { src: '/images/ibis/ibis-photos-001.png', label: 'Ibis G&CC', slug: 'ibis' },
-  { src: '/images/jupiter/jupiter-003.jpg', label: 'Jupiter', slug: 'jupiter' },
-  { src: '/images/west-palm-beach/waterfront-024.jpg', label: 'West Palm Beach', slug: 'west-palm-beach' },
-  { src: '/images/singer-island/singer-island-0035.jpeg', label: 'Singer Island', slug: 'singer-island' },
-  { src: '/images/juno-beach/juno-beach-025.jpg', label: 'Juno Beach', slug: 'juno-beach' },
 ]
 
 // "Research Palm Beach County Like a Local": existing guides and tools only.
@@ -81,6 +88,16 @@ const RESEARCH: { title: string; href: string; text: string; more?: { label: str
     text: 'Condo reserves, milestone inspections, assessments and insurance: the questions to ask before an offer.',
     more: [{ label: 'Relocation decision guide', href: '/palm-beach-county-treasure-coast-relocation-guide' }],
   },
+  {
+    title: 'Private school directory',
+    href: '/private-schools',
+    text: 'Private K–12 schools across Palm Beach and Martin counties, with grades, campus addresses and links to each school’s own admissions pages.',
+  },
+  {
+    title: 'Jupiter beach access',
+    href: '/blog/jupiter-beach-access-guide',
+    text: 'Free parking, the numbered dune crossovers, ADA-accessible crossovers, lifeguarded areas and the dog beach along Jupiter’s shore.',
+  },
 ]
 
 // Same business facts the lead-magnet landing pages already publish, and the
@@ -106,9 +123,16 @@ const agencySchema = {
 export default function Home() {
   const activeListings = getActiveListings()
   const recentlySold = getRecentlySoldListings()
+  // Newest article from each of three different cities: many share an update
+  // date, so a plain top three is often one city three times.
+  const latest = getRecentArticles(60)
+    .filter((a, i, all) => all.findIndex((b) => b.citySlug === a.citySlug) === i)
+    .slice(0, 3)
+  const cityBySlug = new Map(cities.map((c) => [c.slug, c]))
 
   return (
     <>
+      <HomeClickTracker />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(agencySchema) }}
@@ -130,8 +154,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
         <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-20 sm:px-8 sm:pt-36 sm:pb-28">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div className="space-y-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
+            <div className="min-w-0 space-y-8">
               {/* gold-200 not gold-400: measured against the hero photo under
                   its overlay, gold-400 drops below 4.5:1 across ~40% of the
                   area this line covers. gold-200 clears it everywhere. */}
@@ -145,7 +169,9 @@ export default function Home() {
                 Christine Dekant &amp; John Oliver — local REALTORS® helping buyers and sellers
                 across Palm Beach County and the Treasure Coast.
               </p>
-              <div className="YLOPO_searchWidget" />
+              {/* The search box. Until December 2026 this was a bare widget div
+                  with no script behind it, so the hero showed no search at all. */}
+              <HeroSearch fallbackHref={SEARCH_URL} />
               <div className="flex flex-col gap-4 sm:flex-row">
                 <Link
                   href="/contact"
@@ -217,7 +243,7 @@ export default function Home() {
             <CtaCard
               eyebrow="Selling"
               title="List Your Home With Us"
-              body="Our proven marketing strategy gets you maximum exposure and top dollar."
+              body="See what comparable homes near yours actually sold for, then talk through pricing, timing and preparation with Christine or John."
               href="/sell"
               cta="Learn More"
               accent="green"
@@ -258,77 +284,73 @@ export default function Home() {
       {/* ── Recently Sold ─────────────────────────────────────────── */}
       <RecentlySold listings={recentlySold} />
 
-      {/* ── Photo Strip ───────────────────────────────────────────── */}
-      <section className="px-6 sm:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-3 flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
-              Palm Beach County
-            </p>
-            <Link href="/communities" className="text-xs font-semibold text-slate-500 transition hover:text-gold-600">
-              Explore communities →
+      {/* ── Featured master communities: the completed hubs, each linking
+          to its own research page. Photos are the ones those pages publish. ── */}
+      <section className="bg-slate-50 px-6 py-20 sm:px-8" aria-labelledby="featured-heading">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-3">
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-600">Community Guides</p>
+              <h2 id="featured-heading" className="font-serif text-3xl font-semibold text-slate-900 sm:text-4xl">
+                Featured Master Communities
+              </h2>
+              <p className="max-w-2xl leading-7 text-slate-600">
+                Maps, neighborhoods, club details, live listings and recent sales for each community.
+              </p>
+            </div>
+            <Link href="/communities" className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
+              All neighborhood guides →
             </Link>
           </div>
-          {/* Desktop bento — every tile links to its community page: the labels
-              and hover-zoom read as clickable, so they have to be. */}
-          <div className="hidden h-[400px] grid-cols-3 grid-rows-2 gap-1.5 overflow-hidden rounded-2xl md:grid">
-            <Link
-              href={`/communities/${stripPhotos[0].slug}`}
-              className="group relative col-span-1 row-span-2 overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600"
-            >
-              {/* next/image, not <img>: the Ibis source is a 13.9 MB PNG. */}
-              <Image src={stripPhotos[0].src} alt={stripPhotos[0].label} fill sizes="(min-width: 1280px) 420px, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
-              <span className="absolute bottom-3 left-4 text-xs font-semibold text-white drop-shadow">{stripPhotos[0].label}</span>
-            </Link>
-            {stripPhotos.slice(1).map((p) => (
-              <Link
-                key={p.src}
-                href={`/communities/${p.slug}`}
-                className="group relative overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600"
-              >
-                <Image src={p.src} alt={p.label} fill sizes="(min-width: 1280px) 420px, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                <span className="absolute bottom-2 left-3 text-xs font-semibold text-white drop-shadow">{p.label}</span>
-              </Link>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURED_COMMUNITIES.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/communities/${c.slug}`}
+                  data-home-section="featured"
+                  data-home-item={c.slug}
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card transition hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                    <Image
+                      src={c.photo}
+                      alt={c.photoAlt}
+                      fill
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-600">{c.city}</p>
+                    <h3 className="mt-2 font-serif text-2xl font-semibold text-slate-900 transition group-hover:text-gold-600">{c.name}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{c.text}</p>
+                    <span className="mt-5 text-sm font-semibold text-gold-600">Explore {c.name} →</span>
+                  </div>
+                </Link>
+              </li>
             ))}
-          </div>
-          {/* Mobile 2-col */}
-          <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-2xl md:hidden">
-            {stripPhotos.slice(0, 4).map((p) => (
-              <Link
-                key={p.src}
-                href={`/communities/${p.slug}`}
-                className="relative aspect-[4/3] overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600"
-              >
-                <Image src={p.src} alt={p.label} fill sizes="50vw" className="object-cover" />
-                <span className="absolute bottom-2 left-3 text-xs font-semibold text-white drop-shadow">{p.label}</span>
-              </Link>
-            ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* ── Market Reports ────────────────────────────────────────── */}
-      <section className="bg-white px-6 py-20 sm:px-8">
-        <div className="mx-auto max-w-5xl">
-          <LeadMagnetCTA
-            selection="palm-beach-county-market-report"
-            variant="end-of-article"
-            pageCategory="home"
-          />
-        </div>
-
-        {/* ── Research tools: plain links into the guides and tools that
-            show the depth of the site, so visitors reach them from the front
-            page. Text only, existing card styles. ── */}
-        <div className="mx-auto mt-16 max-w-7xl">
+      {/* ── Research tools: plain links into the guides and tools that
+          show the depth of the site, so visitors reach them from the front
+          page. Text only, existing card styles. ── */}
+      <section className="bg-white px-6 py-20 sm:px-8" aria-labelledby="research-heading">
+        <div className="mx-auto max-w-7xl">
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-600">Research</p>
           <h2 id="research-heading" className="mt-3 font-serif text-3xl font-semibold text-slate-900 sm:text-4xl">
             Research Palm Beach County Like a Local
           </h2>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {RESEARCH.map((r) => (
               <li key={r.href} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-gold-500">
-                <Link href={r.href} className="font-serif text-xl font-semibold text-slate-900 transition hover:text-gold-600">
+                <Link
+                  href={r.href}
+                  data-home-section="research"
+                  data-home-item={r.href}
+                  className="font-serif text-xl font-semibold text-slate-900 transition hover:text-gold-600"
+                >
                   {r.title} →
                 </Link>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{r.text}</p>
@@ -337,7 +359,12 @@ export default function Home() {
                     {r.more.map((m, i) => (
                       <span key={m.href}>
                         {i > 0 && <span className="text-slate-400"> · </span>}
-                        <Link href={m.href} className="font-semibold text-gold-600 transition hover:text-gold-700">
+                        <Link
+                          href={m.href}
+                          data-home-section="research"
+                          data-home-item={m.href}
+                          className="font-semibold text-gold-600 transition hover:text-gold-700"
+                        >
                           {m.label}
                         </Link>
                       </span>
@@ -350,25 +377,96 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Featured Communities ──────────────────────────────────── */}
-      <section className="bg-slate-50 px-6 py-20 sm:px-8">
+      {/* ── Explore by lifestyle: county-wide Ylopo searches on filters
+          checked in src/lib/homeSections.ts, plus the historic districts page. ── */}
+      <section className="bg-slate-50 px-6 py-20 sm:px-8" aria-labelledby="lifestyle-heading">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-600">Search by Lifestyle</p>
+          <h2 id="lifestyle-heading" className="mt-3 font-serif text-3xl font-semibold text-slate-900 sm:text-4xl">
+            Explore Homes by Lifestyle
+          </h2>
+          <p className="mt-3 max-w-2xl leading-7 text-slate-600">
+            Live searches across Palm Beach County from $400,000, newest listings first.
+          </p>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {LIFESTYLE.map((l) => (
+              <li key={l.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-gold-500">
+                {l.external ? (
+                  <ExtLink
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-home-section="lifestyle"
+                    data-home-item={l.id}
+                    className="font-serif text-xl font-semibold text-slate-900 transition hover:text-gold-600"
+                  >
+                    {l.title} ↗<span className="sr-only"> (search opens in a new tab)</span>
+                  </ExtLink>
+                ) : (
+                  <Link
+                    href={l.href}
+                    data-home-section="lifestyle"
+                    data-home-item={l.id}
+                    className="font-serif text-xl font-semibold text-slate-900 transition hover:text-gold-600"
+                  >
+                    {l.title} →
+                  </Link>
+                )}
+                <p className="mt-2 text-sm leading-7 text-slate-600">{l.text}</p>
+                {l.more && (
+                  <p className="mt-auto pt-3 text-sm">
+                    <Link
+                      href={l.more.href}
+                      data-home-section="lifestyle"
+                      data-home-item={`${l.id}:more`}
+                      className="font-semibold text-gold-600 transition hover:text-gold-700"
+                    >
+                      {l.more.label}
+                    </Link>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── Market Reports ────────────────────────────────────────── */}
+      <section className="bg-white px-6 py-20 sm:px-8">
+        <div className="mx-auto max-w-5xl">
+          <LeadMagnetCTA
+            selection="palm-beach-county-market-report"
+            variant="end-of-article"
+            pageCategory="home"
+          />
+        </div>
+      </section>
+
+      {/* ── Cities and towns, grouped by region (src/lib/homeSections.ts) ── */}
+      <section className="bg-slate-50 px-6 py-20 sm:px-8" aria-labelledby="cities-heading">
         <div className="mx-auto max-w-7xl space-y-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-3">
-              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-600">Communities</p>
-              <h2 className="font-serif text-3xl font-semibold text-slate-900 sm:text-4xl">
-                Explore Palm Beach County
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-600">Cities &amp; Towns</p>
+              <h2 id="cities-heading" className="font-serif text-3xl font-semibold text-slate-900 sm:text-4xl">
+                Explore Palm Beach County &amp; the Treasure Coast
               </h2>
             </div>
             <Link href="/communities" className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
               All communities →
             </Link>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {cities.map((city) => (
-              <CommunityCard key={city.slug} community={city} />
-            ))}
-          </div>
+          {CITY_REGIONS.map((r) => (
+            <div key={r.id} className="space-y-5">
+              <h3 className="border-b border-slate-200 pb-3 font-serif text-2xl font-semibold text-slate-900">{r.label}</h3>
+              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                {r.slugs.map((slug) => {
+                  const city = cityBySlug.get(slug)
+                  return city ? <CommunityCard key={slug} community={city} headingLevel={4} /> : null
+                })}
+              </div>
+            </div>
+          ))}
           <p className="text-sm leading-7 text-slate-600">
             Looking at condos in West Palm Beach or on Singer Island? We cover those building by
             building on our sister site,{' '}
@@ -449,7 +547,7 @@ export default function Home() {
                     </svg>
                   ))}
                 </div>
-                <p className="flex-1 text-sm leading-7 text-slate-600">"{t.quote}"</p>
+                <p className="flex-1 text-sm leading-7 text-slate-600">&ldquo;{t.quote}&rdquo;</p>
                 <div className="flex items-center justify-between border-t border-slate-100 pt-4">
                   <div>
                     <p className="text-sm font-semibold text-slate-900">{t.author}</p>
@@ -462,6 +560,43 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Latest local insights: recently updated published articles,
+          one per city, so this never needs hand-editing. ── */}
+      {latest.length > 0 && (
+        <section className="bg-white px-6 pt-20 sm:px-8" aria-labelledby="insights-heading">
+          <div className="mx-auto max-w-7xl space-y-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="space-y-3">
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-600">Local Insights</p>
+                <h2 id="insights-heading" className="font-serif text-3xl font-semibold text-slate-900 sm:text-4xl">
+                  Latest from the Blog
+                </h2>
+              </div>
+              <Link href="/blog" className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
+                All articles →
+              </Link>
+            </div>
+            <ul className="grid gap-6 md:grid-cols-3">
+              {latest.map((a) => (
+                <li key={a.slug} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-gold-500">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-600">{a.cityName}</p>
+                  <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-slate-900">
+                    <Link href={`/blog/${a.slug}`} className="transition hover:text-gold-600">{a.h1}</Link>
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{a.metaDescription}</p>
+                  <p className="mt-4 text-xs text-slate-500">
+                    Updated{' '}
+                    <time dateTime={a.updated}>
+                      {new Date(`${a.updated}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+                    </time>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ── Bottom CTA ───────────────────────────────────────────── */}
       <section className="bg-white px-6 py-20 sm:px-8">

@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import type { CommunityItem } from '@/lib/communities'
 
-export default function CommunityCard({ community }: { community: CommunityItem }) {
+export default function CommunityCard({ community, headingLevel = 2 }: { community: CommunityItem; headingLevel?: 2 | 3 | 4 }) {
+  const Heading = (['h2', 'h3', 'h4'] as const)[headingLevel - 2]
   return (
     <Link
       href={`/communities/${community.slug}`}
@@ -30,9 +31,9 @@ export default function CommunityCard({ community }: { community: CommunityItem 
       {/* Content */}
       <div className="flex flex-1 flex-col p-6">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-600">{community.typeLabel ?? community.type}</p>
-        <h2 className="mt-2 text-xl font-semibold text-slate-900 transition group-hover:text-gold-600">
+        <Heading className="mt-2 text-xl font-semibold text-slate-900 transition group-hover:text-gold-600">
           {community.name}
-        </h2>
+        </Heading>
         <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{community.description}</p>
         <span className="mt-5 inline-flex text-sm font-semibold text-gold-600 transition group-hover:text-gold-700">
           Explore {community.name} →

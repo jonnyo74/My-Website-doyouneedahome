@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { bedsLabel, cardRotationMs, priceDisplay, showsOpenHouse, showsPriceReduced, soldDateDisplay, statusBadgeClasses, type Listing } from '@/lib/listings'
 
 export default function ListingCard({ listing }: { listing: Listing; index?: number }) {
@@ -72,14 +73,19 @@ export default function ListingCard({ listing }: { listing: Listing; index?: num
       <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
         {photos.length > 0 ? (
           photos.map((photo, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            // next/image, not <img>: the source JPEGs run 300–500 KB each and
+            // every card carries three, so a page of cards was megabytes of
+            // full-size photos. Lazy because cards always sit below the fold.
+            <Image
               key={photo.src}
+              fill
+              sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
               // All three frames sit in the DOM at once, so three alt strings
               // would land in this link's accessible name. Only the lead photo
               // describes the card; the rotation is presentational.
               alt={i === 0 ? photo.alt : ''}
               src={photo.src}
+              loading="lazy"
               // Crossfade plus a slow settle out of a 4% overscan, so the
               // incoming photo drifts in rather than snapping into place.
               className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[1400ms] ease-out motion-reduce:transition-none ${

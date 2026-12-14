@@ -237,3 +237,14 @@ html[data-cta-hide] iframe[name="widgetCta"] {
 .YLOPO_resultsWidget .summary-info .label {
   color: #64748b !important;
 }
+
+/* Ylopo's hero search box sizes itself to a fixed 357px, which is wider than
+   the hero column on a 375px phone (327px), so it ran off the screen edge. Keep
+   it inside its column at every width; the vendor markup is untouched. */
+.YLOPO_searchWidget,
+.YLOPO_searchWidget .YLOPO-widget,
+.YLOPO_searchWidget .widget-search-container,
+.YLOPO_searchWidget .multi-location-autocomplete,
+.YLOPO_searchWidget .grouped-location-autocomplete {
+  max-width: 100% !important;
+}
