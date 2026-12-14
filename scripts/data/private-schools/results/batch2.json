@@ -1,0 +1,626 @@
+[
+ {
+  "key": "S027",
+  "doeId": "5941",
+  "status": "verified",
+  "name": "Cheder Chabad",
+  "website": "https://www.chederchabadfl.com",
+  "admissionsUrl": "https://www.chederchabadfl.com/our-admissions",
+  "tuitionUrl": "https://www.chederchabadfl.com/our-admissions",
+  "grades": "Gan (Nursery–PK), K–8, 9–12",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Jewish (Chabad)",
+  "programs": [
+   {
+    "label": "Torah and Chassidus studies",
+    "sourceUrl": "https://www.chederchabadfl.com"
+   },
+   {
+    "label": "High school (grades 9-12)",
+    "sourceUrl": "https://www.chederchabadfl.com/our-admissions"
+   }
+  ],
+  "campusAddress": "9085 Hagen Ranch Rd, Boynton Beach, FL 33472",
+  "notes": "Official site lists 9085 Hagen Ranch Rd, not the DOE address 3300 S Seacrest Blvd; a news item says the school moved campuses. Site gives no formal affiliation statement beyond Chabad name and Torah/Chassidus focus; footer copyright reads 2019.",
+  "sourceUrls": [
+   "https://www.chederchabadfl.com",
+   "https://www.chederchabadfl.com/our-admissions"
+  ]
+ },
+ {
+  "key": "S028",
+  "doeId": "1085",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Directories conflict on whether it is public or private.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S029",
+  "doeId": "5100",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Some directories spell the name 'Coats Learning Center'.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S030",
+  "doeId": "9638",
+  "status": "verified",
+  "name": "Cocoplum Nature School",
+  "website": "https://www.cocoplumnatureschool.org",
+  "admissionsUrl": "https://www.cocoplumnatureschool.org/admissions",
+  "tuitionUrl": "https://www.cocoplumnatureschool.org/programs-tuition",
+  "grades": "K–5 (plus Cocoplum Nature Tots, 18 months to age 4)",
+  "gradeMin": 0,
+  "gradeMax": 5,
+  "model": [],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Nature-based, place-based, play-based curriculum for K-5",
+    "sourceUrl": "https://www.cocoplumnatureschool.org"
+   },
+   {
+    "label": "Cocoplum Nature Tots (18 months to age 4)",
+    "sourceUrl": "https://www.cocoplumnatureschool.org/admissions"
+   },
+   {
+    "label": "Afternoon Nature Play",
+    "sourceUrl": "https://www.cocoplumnatureschool.org/afternoon"
+   }
+  ],
+  "campusAddress": "342 N. Swinton Ave, Delray Beach, FL 33444",
+  "notes": "Tuition page text was not rendered in fetch; URL taken from the site's own 'Tuition & Fees' menu link. Founded 2020.",
+  "sourceUrls": [
+   "https://www.cocoplumnatureschool.org",
+   "https://www.cocoplumnatureschool.org/admissions",
+   "https://www.cocoplumnatureschool.org/programs-tuition"
+  ]
+ },
+ {
+  "key": "S031",
+  "doeId": "8885",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Address matches 'Connections Education Center of the Palm Beaches', which directories describe as a public charter school; not confirmed as the DOE private entry.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S032",
+  "doeId": "0995",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). A similarly named 'Conscious Kids Academics' site is an Irvine, CA program and was not treated as this school; a directory describes the Loxahatchee group as members-only homeschool families.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S033",
+  "doeId": "3360",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). No results for this name.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S034",
+  "doeId": "2492",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Directories list it as Seventh-day Adventist at 250 NW 3rd Ave, Delray Beach.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S035",
+  "doeId": "2573",
+  "status": "unclear",
+  "name": "Divine Savior Academy",
+  "website": "https://divinesavioracademy.com/delraybeach",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Official site (divinesavioracademy.com/delraybeach, Delray Beach campus at delraybeach.divinesavioracademy.com) returned HTTP 403 to automated fetch, so no facts were read from it; directory snippets say Wisconsin Evangelical Lutheran Synod (WELS) affiliation and PK-8 but these are unverified. Needs manual check.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S036",
+  "doeId": "2264",
+  "status": "verified",
+  "name": "Donna Klein Jewish Academy",
+  "website": "https://www.dkja.net",
+  "admissionsUrl": "https://www.dkja.net/admissions",
+  "tuitionUrl": "https://www.dkja.net/admissions/tuition--fees",
+  "grades": "K–12",
+  "gradeMin": 0,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Jewish",
+  "programs": [
+   {
+    "label": "Advanced Placement courses",
+    "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+   },
+   {
+    "label": "Signature programs: Legal Studies, Engineering & Technology, Medical Studies, Business & Entrepreneurship",
+    "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+   },
+   {
+    "label": "Honors courses",
+    "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+   },
+   {
+    "label": "Hebrew, Israel Education and Judaic Studies",
+    "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+   }
+  ],
+  "campusAddress": "9701 Donna Klein Boulevard, Boca Raton, FL 33428",
+  "notes": "Address taken from official admissions pages as shown in search results. Also has financial-aid page https://www.dkja.net/admissions/affording-dkja.",
+  "sourceUrls": [
+   "https://www.dkja.net/about-us/dkja-facts",
+   "https://www.dkja.net/admissions/affording-dkja"
+  ]
+ },
+ {
+  "key": "S037",
+  "doeId": "3646",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Only a news article mentioning 'DOTT Academy' as a competency-based charter school was found.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S038",
+  "doeId": "6745",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Only the public 'Riviera Beach Preparatory & Achievement Academy' (7071 Garden Rd) surfaced, which is a different school.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S039",
+  "doeId": "2457",
+  "status": "no-website",
+  "name": "Edna W. Runner Education Center",
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Search found news (WPTV, CBS12) on the center's elementary school for K-1 and later grades, operated by West Jupiter Community Group at 7187 Edna Runner Way; no official domain surfaced. Worth a manual check.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S040",
+  "doeId": "2813",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Directories give 12794 Forest Hill Blvd Ste 23, Wellington; conflicting grade ranges.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S041",
+  "doeId": "1216",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Directories describe 'Embrace ABA and Social Center' (ABA therapy center) at 501 Federal Hwy, Lake Park; no school website found.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S042",
+  "doeId": "2924",
+  "status": "verified",
+  "name": "Ephesus Adventist Academy",
+  "website": "https://ephesus.adventistschoolconnect.org",
+  "admissionsUrl": "https://ephesus.adventistschoolconnect.org/admissions/",
+  "tuitionUrl": "https://ephesus.adventistschoolconnect.org/admissions/tuition/",
+  "grades": "K–8 (plus VPK)",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Seventh-day Adventist",
+  "programs": [
+   {
+    "label": "Voluntary Pre-Kindergarten (VPK) program",
+    "sourceUrl": "https://ephesus.adventistschoolconnect.org"
+   },
+   {
+    "label": "Curriculum pages for grades K-8",
+    "sourceUrl": "https://ephesus.adventistschoolconnect.org/classes/curriculum/"
+   }
+  ],
+  "campusAddress": "4011 N Shore Dr, West Palm Beach, FL 33407",
+  "notes": "Hosted on the Adventist school-connect platform; matches DOE address. Site tuition page lists McKay and Step Up scholarships.",
+  "sourceUrls": [
+   "https://ephesus.adventistschoolconnect.org",
+   "https://ephesus.adventistschoolconnect.org/admissions/tuition/",
+   "https://ephesus.adventistschoolconnect.org/classes/curriculum/"
+  ]
+ },
+ {
+  "key": "S043",
+  "doeId": "1106",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Not searched: web-search budget was exhausted before this school; needs a follow-up search.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S044",
+  "doeId": "9754",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). The organization is documented in news (WPTV, CityPlace) as an arts education nonprofit; sources place it on Australian Ave, and the DOE Parke Ave address could not be confirmed.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S045",
+  "doeId": "8248",
+  "status": "verified",
+  "name": "Fuller Academy (Fuller Center)",
+  "website": "https://academy.fullercenterfl.org/",
+  "admissionsUrl": "https://academy.fullercenterfl.org/admissions",
+  "tuitionUrl": "https://academy.fullercenterfl.org/admissions",
+  "grades": "K–4",
+  "gradeMin": 0,
+  "gradeMax": 4,
+  "model": [],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Accepts Step Up For Students scholarships",
+    "sourceUrl": "https://academy.fullercenterfl.org/admissions"
+   }
+  ],
+  "campusAddress": null,
+  "notes": "DOE entry 'Florence Fuller CDC Inc. West' corresponds to the Fuller Center West campus (10130 185th St S per directory listings; address not read on official site) and its Fuller Academy elementary school. Parent organization site: https://www.fullercenterfl.org.",
+  "sourceUrls": [
+   "https://academy.fullercenterfl.org/",
+   "https://academy.fullercenterfl.org/admissions",
+   "https://www.fullercenterfl.org"
+  ]
+ },
+ {
+  "key": "S046",
+  "doeId": "7796",
+  "status": "verified",
+  "name": "French American International School of Boca Raton",
+  "website": "https://faisbr.org/",
+  "admissionsUrl": "https://faisbr.org/admissions/",
+  "tuitionUrl": "https://faisbr.org/admissions/",
+  "grades": null,
+  "gradeMin": 0,
+  "gradeMax": 8,
+  "model": [
+   "bilingual / international",
+   "International Baccalaureate"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "IB Primary Years Programme (IB World School)",
+    "sourceUrl": "https://faisbr.org/ib/"
+   },
+   {
+    "label": "French/English dual curriculum, full immersion",
+    "sourceUrl": "https://faisbr.org/"
+   },
+   {
+    "label": "French as a foreign language (F.L.E.) program for non-Francophones",
+    "sourceUrl": "https://faisbr.org/"
+   },
+   {
+    "label": "ESL program for English-language learners",
+    "sourceUrl": "https://faisbr.org/"
+   }
+  ],
+  "campusAddress": "2500 NW 5th Ave, Boca Raton, FL 33431",
+  "notes": "Site describes a primary and middle school but states no explicit grade span; gradeMin/gradeMax fall back to DOE (KG-08). Elementary page says curriculum runs through middle school. Address from search results (site pages read did not display it).",
+  "sourceUrls": [
+   "https://faisbr.org/",
+   "https://faisbr.org/admissions/",
+   "https://faisbr.org/ib/",
+   "https://faisbr.org/elementary-school/",
+   "https://faisbr.org/welcome/",
+   "https://faisbr.org/middle-school/"
+  ]
+ },
+ {
+  "key": "S047",
+  "doeId": "8278",
+  "status": "verified",
+  "name": "The French International School of Boca Raton Le Petit Prince",
+  "website": "https://www.frenchschoolbocaraton.com",
+  "admissionsUrl": "https://www.frenchschoolbocaraton.com/applying.html",
+  "tuitionUrl": "https://www.frenchschoolbocaraton.com/tuition-assistance.html",
+  "grades": "Pre-K1–Grade 5",
+  "gradeMin": -1,
+  "gradeMax": 5,
+  "model": [
+   "bilingual / international",
+   "arts-focused"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "French national curriculum with a focus on the arts",
+    "sourceUrl": "https://www.frenchschoolbocaraton.com"
+   },
+   {
+    "label": "Music program",
+    "sourceUrl": "https://www.frenchschoolbocaraton.com"
+   },
+   {
+    "label": "Summer camp",
+    "sourceUrl": "https://www.frenchschoolbocaraton.com"
+   }
+  ],
+  "campusAddress": "258-264 NW 15th Street, Boca Raton, FL 33432",
+  "notes": "Sister preschool, The Learning Center Preschool (Pre-K2 to Pre-K4), is at 1540 NW 15th Vista. Admissions and tuition-assistance URLs were seen as links on the homepage but not opened.",
+  "sourceUrls": [
+   "https://www.frenchschoolbocaraton.com"
+  ]
+ },
+ {
+  "key": "S048",
+  "doeId": "9491",
+  "status": "verified",
+  "name": "Fusion Academy Boca Raton",
+  "website": "https://www.fusionacademy.com/campuses/boca-raton/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": "4–12",
+  "gradeMin": 4,
+  "gradeMax": 12,
+  "model": [
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "One-to-one classes (one student, one teacher)",
+    "sourceUrl": "https://www.fusionacademy.com/campuses/boca-raton/"
+   },
+   {
+    "label": "AP courses",
+    "sourceUrl": "https://www.fusionacademy.com/academic-programs/ap-courses/"
+   },
+   {
+    "label": "Accredited by Cognia",
+    "sourceUrl": "https://www.fusionacademy.com/accreditation/"
+   }
+  ],
+  "campusAddress": "5050 Conference Way N, Suite 110, Boca Raton, FL 33431",
+  "notes": "Campus page is live; MapQuest listed it as closed but the official site shows it operating. Site describes 1-to-1 and small-group format; pricing page URL not captured.",
+  "sourceUrls": [
+   "https://www.fusionacademy.com/campuses/boca-raton/"
+  ]
+ },
+ {
+  "key": "S049",
+  "doeId": "7800",
+  "status": "verified",
+  "name": "Fusion Academy Palm Beach Gardens",
+  "website": "https://www.fusionacademy.com/campuses/palm-beach-gardens/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": "4–12",
+  "gradeMin": 4,
+  "gradeMax": 12,
+  "model": [
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "One-to-one classes (one student, one teacher)",
+    "sourceUrl": "https://www.fusionacademy.com/campuses/palm-beach-gardens/"
+   },
+   {
+    "label": "AP courses",
+    "sourceUrl": "https://www.fusionacademy.com/academic-programs/ap-courses/"
+   },
+   {
+    "label": "Accredited by Cognia",
+    "sourceUrl": "https://www.fusionacademy.com/accreditation/"
+   }
+  ],
+  "campusAddress": "11300 Legacy Avenue, Suite 220, Palm Beach Gardens, FL 33410",
+  "notes": "Site describes 1-to-1 and small-group format; pricing page URL not captured.",
+  "sourceUrls": [
+   "https://www.fusionacademy.com/campuses/palm-beach-gardens/"
+  ]
+ },
+ {
+  "key": "S050",
+  "doeId": "8954",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Not searched: web-search budget was exhausted before this school; needs a follow-up search.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S051",
+  "doeId": "5810",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Directories list it as non-denominational Christian, ACSI-affiliated, at 183 S Lake Ave, Pahokee.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S052",
+  "doeId": "4648",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search found no official school website (directory listings only). Directories list it as Islamic at 3100 NW 5th Ave, Boca Raton.",
+  "sourceUrls": []
+ }
+]

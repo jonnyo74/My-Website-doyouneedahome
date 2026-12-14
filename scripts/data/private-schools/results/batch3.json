@@ -1,0 +1,647 @@
+[
+ {
+  "key": "S053",
+  "doeId": "8822",
+  "status": "online-only",
+  "name": "Genuine School (Genuine Digital School)",
+  "website": "https://studyatgenuine.com/",
+  "admissionsUrl": "https://studyatgenuine.com/proceso-de-admision-genuine/",
+  "tuitionUrl": null,
+  "grades": "2–12",
+  "gradeMin": 2,
+  "gradeMax": 12,
+  "model": [
+   "bilingual / international"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "US High School Diploma, live online classes",
+    "sourceUrl": "https://studyatgenuine.com/"
+   },
+   {
+    "label": "Cognia accreditation listed",
+    "sourceUrl": "https://studyatgenuine.com/"
+   }
+  ],
+  "campusAddress": "980 North Federal Highway, Suite 110, Boca Raton, FL 33432 (registered address)",
+  "notes": "Site describes a fully online school; no physical campus. DOE lists KG-12, site lists grades 2-12.",
+  "sourceUrls": [
+   "https://studyatgenuine.com/"
+  ]
+ },
+ {
+  "key": "S054",
+  "doeId": "1428",
+  "status": "verified",
+  "name": "Glades Day School",
+  "website": "https://www.gladesdayschool.com/",
+  "admissionsUrl": "https://www.gladesdayschool.com/admissions/",
+  "tuitionUrl": "https://www.gladesdayschool.com/admissions/tuition.cfm",
+  "grades": "PK3–12",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Advanced Placement courses",
+    "sourceUrl": "https://www.gladesdayschool.com/academics/"
+   },
+   {
+    "label": "Dual-enrollment courses (high school)",
+    "sourceUrl": "https://www.gladesdayschool.com/academics/"
+   },
+   {
+    "label": "STEAM Lab",
+    "sourceUrl": "https://www.gladesdayschool.com/academics/"
+   }
+  ],
+  "campusAddress": "400 Gator Boulevard, Belle Glade, FL 33430",
+  "notes": "Site describes itself as an independent school; grade span assembled from division pages (PK3-PK4, K-5, 6-8, 9-12).",
+  "sourceUrls": [
+   "https://www.gladesdayschool.com/",
+   "https://www.gladesdayschool.com/academics/"
+  ]
+ },
+ {
+  "key": "S055",
+  "doeId": "4083",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No official school website found; only directory listings.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S056",
+  "doeId": "2977",
+  "status": "verified",
+  "name": "Good Shepherd Episcopal School",
+  "website": "https://www.goodshepschool.com/",
+  "admissionsUrl": "https://www.goodshepschool.com/admissions/",
+  "tuitionUrl": null,
+  "grades": "Early Learning (age 2)–5",
+  "gradeMin": -1,
+  "gradeMax": 5,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Episcopal",
+  "programs": [
+   {
+    "label": "Early Learning for ages 2 and 3",
+    "sourceUrl": "https://www.goodshepschool.com/"
+   },
+   {
+    "label": "Pre-Kindergarten through 5th grade",
+    "sourceUrl": "https://www.goodshepschool.com/academics/"
+   },
+   {
+    "label": "Resource classes",
+    "sourceUrl": "https://www.goodshepschool.com/"
+   }
+  ],
+  "campusAddress": "402 Seabrook Road, Tequesta, FL 33469",
+  "notes": "DOE lists PK-06; site states preschool through 5th grade. Shares campus with the Church of the Good Shepherd.",
+  "sourceUrls": [
+   "https://www.goodshepschool.com/",
+   "https://www.goodshepschool.com/about-us/the-episcopal-identity/"
+  ]
+ },
+ {
+  "key": "S057",
+  "doeId": "2484",
+  "status": "verified",
+  "name": "Grandview Preparatory School",
+  "website": "https://www.grandviewprep.net/",
+  "admissionsUrl": "https://www.grandviewprep.net/admissions/",
+  "tuitionUrl": "https://www.grandviewprep.net/admissions/affordability.cfm",
+  "grades": "Early Childhood–Grade 12",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Early Childhood, Lower, Middle and Upper School divisions",
+    "sourceUrl": "https://www.grandviewprep.net/"
+   },
+   {
+    "label": "College Counseling",
+    "sourceUrl": "https://www.grandviewprep.net/"
+   },
+   {
+    "label": "Experiential Learning",
+    "sourceUrl": "https://www.grandviewprep.net/"
+   }
+  ],
+  "campusAddress": "336 Spanish River Boulevard NW, Boca Raton, FL 33431",
+  "notes": "Site does not state numeric grades; PK-12 taken from division names and DOE. Site lists an 'Evert Campus' page that may correspond to DOE entry 6987 (not verified).",
+  "sourceUrls": [
+   "https://www.grandviewprep.net/",
+   "https://grandviewprep.net/"
+  ]
+ },
+ {
+  "key": "S058",
+  "doeId": "6987",
+  "status": "unclear",
+  "name": "Grandview Preparatory School",
+  "website": "https://www.grandviewprep.net/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": 6,
+  "gradeMax": 12,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Second DOE entry for Grandview Preparatory; official site lists an 'Evert Campus' but its page could not be fetched (404) so the Diego Drive address and 6-12 grades are unconfirmed. Grade range is from DOE only.",
+  "sourceUrls": [
+   "https://www.grandviewprep.net/"
+  ]
+ },
+ {
+  "key": "S059",
+  "doeId": "2815",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Only directory and city business-listing pages found for 4982 Cambridge St; no school-owned site.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S060",
+  "doeId": "2597",
+  "status": "verified",
+  "name": "Gulf Stream School",
+  "website": "https://www.gulfstreamschool.org/",
+  "admissionsUrl": "https://www.gulfstreamschool.org/admission",
+  "tuitionUrl": "https://www.gulfstreamschool.org/admission/tuition-and-assistance",
+  "grades": "PK1–8",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Pre-Primary, Lower School and Middle School",
+    "sourceUrl": "https://www.gulfstreamschool.org/"
+   },
+   {
+    "label": "JAIC/Makerspace",
+    "sourceUrl": "https://www.gulfstreamschool.org/academics/jaicmakerspace"
+   },
+   {
+    "label": "The Arts Program (fine arts, performing arts, music)",
+    "sourceUrl": "https://www.gulfstreamschool.org/arts/the-arts-program"
+   },
+   {
+    "label": "Student Support",
+    "sourceUrl": "https://www.gulfstreamschool.org/academics/student-support"
+   }
+  ],
+  "campusAddress": "3600 Gulf Stream Road, Gulf Stream, FL 33483",
+  "notes": "Independent day school; accredited by the Florida Council of Independent Schools and NAIS member per site.",
+  "sourceUrls": [
+   "https://www.gulfstreamschool.org/"
+  ],
+  "campuses": [
+   {
+    "label": "Main Campus (PK4-Grade 8)",
+    "address": "3600 Gulf Stream Road, Gulf Stream, FL 33483"
+   },
+   {
+    "label": "Delray Beach Campus (PK1-PK3)",
+    "address": "2515 North Swinton Avenue, Delray Beach, FL 33444"
+   }
+  ]
+ },
+ {
+  "key": "S061",
+  "doeId": "8665",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Search found only directory listings for Hadar South Florida High School for Girls; no official site located.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S062",
+  "doeId": "1932",
+  "status": "verified",
+  "name": "The HARID Conservatory",
+  "website": "http://harid.edu/",
+  "admissionsUrl": "http://harid.edu/admissions-criteria/",
+  "tuitionUrl": "http://harid.edu/fees/",
+  "grades": null,
+  "gradeMin": 9,
+  "gradeMax": 12,
+  "model": [
+   "arts-focused",
+   "boarding"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Academic Year professional ballet training program",
+    "sourceUrl": "http://harid.edu/academic-year/"
+   },
+   {
+    "label": "Academics through Florida Virtual School on campus, with honors and AP options",
+    "sourceUrl": "http://harid.edu/academic-year/"
+   },
+   {
+    "label": "Summer Intensive",
+    "sourceUrl": "http://harid.edu/"
+   }
+  ],
+  "campusAddress": "2285 Potomac Road, Boca Raton, FL 33431",
+  "notes": "Site states auditions are open to academic grades 8-11 and graduates receive a high school diploma; gradeMin/Max 9-12 from DOE. Site has a Residence & Student Life section with room and board fees.",
+  "sourceUrls": [
+   "http://harid.edu/",
+   "http://harid.edu/academic-year/",
+   "http://harid.edu/contact-us/"
+  ]
+ },
+ {
+  "key": "S063",
+  "doeId": "7669",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No official site found; listings are directories only.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S064",
+  "doeId": "9684",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Only a similarly named ABA provider (Hope Center for Behavior Change) at this address surfaced; no school website found.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S065",
+  "doeId": "7923",
+  "status": "unclear",
+  "name": "Impact Achievement Learning Center",
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "An Impact Achievement Learning Center site exists on a Squarespace domain per search results, but pages could not be fetched (404) so address, grades and operation are unconfirmed.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S066",
+  "doeId": "4225",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No results found for Javier Polytechnic School.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S067",
+  "doeId": "6743",
+  "status": "unclear",
+  "name": "Jupiter Christian School",
+  "website": "https://www.jupiterchristian.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": "PK2–1",
+  "gradeMin": -1,
+  "gradeMax": 1,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": "South Pennock Lane, Jupiter, FL (East Campus; street number not confirmed)",
+  "notes": "Official domain found in search results but the site returned HTTP 403 to fetches, so details are unverified; search snippet of its history page says the East Campus opened Aug 2018 for PK2-1st on South Pennock Lane. Grade range from DOE and snippet.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S068",
+  "doeId": "3439",
+  "status": "unclear",
+  "name": "Jupiter Christian School",
+  "website": "https://www.jupiterchristian.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": 2,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": "700 S. Delaware Blvd., Jupiter, FL 33458 (per directory listing)",
+  "notes": "Official domain found in search results but the site returned HTTP 403 to fetches, so details are unverified; search snippet of its history page says the East Campus opened Aug 2018 for PK2-1st on South Pennock Lane. Grade range from DOE only.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S069",
+  "doeId": "2983",
+  "status": "verified",
+  "name": "Katz Hillel Day School of Boca Raton",
+  "website": "https://www.hilleldayschool.org/",
+  "admissionsUrl": "https://www.hilleldayschool.org/admissions/",
+  "tuitionUrl": "https://www.hilleldayschool.org/admissions/tuition/",
+  "grades": "PK (age 2)–8",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Jewish (Modern Orthodox)",
+  "programs": [
+   {
+    "label": "Student Support Services",
+    "sourceUrl": "https://www.hilleldayschool.org/academics/student-support-services/"
+   },
+   {
+    "label": "ETGAR Program",
+    "sourceUrl": "https://www.hilleldayschool.org/academics/etgar-program/"
+   },
+   {
+    "label": "Mechina Program",
+    "sourceUrl": "https://www.hilleldayschool.org/academics/mechina-program/"
+   },
+   {
+    "label": "Science/Math Enrichment",
+    "sourceUrl": "https://www.hilleldayschool.org/hillel-experience/sciencemath-enrichment/"
+   }
+  ],
+  "campusAddress": "21011 95th Ave. S., Boca Raton, FL 33428",
+  "notes": "Tuition assistance page: https://www.hilleldayschool.org/admissions/tuition-assistance/",
+  "sourceUrls": [
+   "https://www.hilleldayschool.org/"
+  ]
+ },
+ {
+  "key": "S070",
+  "doeId": "3213",
+  "status": "verified",
+  "name": "Katz Yeshiva High School of South Florida",
+  "website": "https://www.yeshivahs.org/",
+  "admissionsUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364296&type=d&pREC_ID=825959",
+  "tuitionUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364296&type=d&pREC_ID=819228",
+  "grades": null,
+  "gradeMin": 9,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Jewish (Orthodox)",
+  "programs": [
+   {
+    "label": "Dual Judaic Studies and General Studies curriculum",
+    "sourceUrl": "https://www.yeshivahs.org/"
+   },
+   {
+    "label": "College Guidance",
+    "sourceUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364297&type=d&pREC_ID=817525"
+   },
+   {
+    "label": "STEM",
+    "sourceUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364297&type=d&pREC_ID=1615392"
+   }
+  ],
+  "campusAddress": "20900 Ruth and Baron Coleman Blvd, Boca Raton, FL 33428",
+  "notes": "Site does not state grade span explicitly (9th-12th implied); grades from DOE.",
+  "sourceUrls": [
+   "https://www.yeshivahs.org/"
+  ]
+ },
+ {
+  "key": "S071",
+  "doeId": "3309",
+  "status": "unclear",
+  "name": "Kentwood Preparatory School",
+  "website": "http://www.kentwoodprepcommunity.com",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": 1,
+  "gradeMax": 12,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Third-party listings point to kentwoodprepcommunity.com but the fetch returned no readable content, so the school and address could not be confirmed. Grade range from DOE only.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S072",
+  "doeId": "8786",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Only child-care/preschool directory listings (and a conflicting address) found; no official site.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S073",
+  "doeId": "5034",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No results found for Knight Scholaris.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S074",
+  "doeId": "1705",
+  "status": "verified",
+  "name": "Lake Worth Christian School of Boynton Beach",
+  "website": "https://www.lwcs.org/",
+  "admissionsUrl": "http://www.lwcs.org/apps/pages/index.jsp?uREC_ID=571485&type=d",
+  "tuitionUrl": "http://www.lwcs.org/apps/pages/index.jsp?uREC_ID=571486&type=d",
+  "grades": "Preschool (VPK)–12",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Christian (covenant school)",
+  "programs": [
+   {
+    "label": "AP exams",
+    "sourceUrl": "https://www.lwcs.org/"
+   },
+   {
+    "label": "Dual enrollment",
+    "sourceUrl": "https://www.lwcs.org/"
+   },
+   {
+    "label": "Discovery Program",
+    "sourceUrl": "https://www.lwcs.org/"
+   },
+   {
+    "label": "International Student Program",
+    "sourceUrl": "https://www.lwcs.org/"
+   }
+  ],
+  "campusAddress": "7592 High Ridge Road, Boynton Beach, FL 33426",
+  "notes": "Financial aid page serves as tuition page; tuition schedules are linked as PDFs.",
+  "sourceUrls": [
+   "https://www.lwcs.org/"
+  ]
+ },
+ {
+  "key": "S075",
+  "doeId": "9714",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Only a MapQuest-style listing (distance-learning high school, Palm Springs) found; no official site.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S076",
+  "doeId": "9260",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Only child-care directory listings found (licensed child care center); no official site.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S077",
+  "doeId": "5752",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No official site found for this name.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S078",
+  "doeId": "8178",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Only directory listings and a corporate registry entry found; no official site.",
+  "sourceUrls": []
+ }
+]

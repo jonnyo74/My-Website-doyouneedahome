@@ -1,0 +1,372 @@
+[
+ {
+  "key": "S082",
+  "doeId": "7376",
+  "status": "no-website",
+  "name": "Mountaineer's School of Autism Inc.",
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "campuses": null,
+  "notes": "No official website found; only directory listings and a local news report that the school was in danger of closing because its building was being sold.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S086",
+  "doeId": "1143",
+  "status": "no-website",
+  "name": "New Horizons Christian Academy",
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "campuses": null,
+  "notes": "No official website found; only directory listings, and the county directory lists no website.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S128",
+  "doeId": "8208",
+  "status": "verified",
+  "name": "The Foundations School",
+  "website": "https://cceflorida.org/",
+  "admissionsUrl": "https://cceflorida.org/admissions/",
+  "tuitionUrl": "https://cceflorida.org/tuition-and-financial-aid/",
+  "grades": "Kindergarten through Grade 5",
+  "gradeMin": 0,
+  "gradeMax": 5,
+  "model": [
+   "small-group / individualized",
+   "arts-focused"
+  ],
+  "affiliation": "Operated by the Center for Creative Education",
+  "programs": [
+   {
+    "label": "Arts-integrated learning",
+    "sourceUrl": "https://cceflorida.org/private-school-in-west-palm-beach-fl/"
+   },
+   {
+    "label": "Science of Reading literacy instruction",
+    "sourceUrl": "https://cceflorida.org/private-school-in-west-palm-beach-fl/"
+   },
+   {
+    "label": "Small-group and differentiated instruction",
+    "sourceUrl": "https://cceflorida.org/private-school-in-west-palm-beach-fl/"
+   },
+   {
+    "label": "Blue Planet Global Collaborations",
+    "sourceUrl": "https://cceflorida.org/tfs-faqs/"
+   }
+  ],
+  "campusAddress": "2400 Metrocentre Blvd., West Palm Beach, FL 33407",
+  "campuses": null,
+  "notes": "K-5 school operated by the Center for Creative Education; its own thefoundationsschool.com domain timed out, but cceflorida.org hosts the school's pages.",
+  "sourceUrls": [
+   "https://cceflorida.org/private-school-in-west-palm-beach-fl/",
+   "https://cceflorida.org/tfs-faqs/"
+  ]
+ },
+ {
+  "key": "S150",
+  "doeId": "6198",
+  "status": "unclear",
+  "name": "Wellington Preparatory School",
+  "website": "https://wellingtonprep.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "campuses": null,
+  "notes": "Official domain wellingtonprep.org (listed by the county directory) returned HTTP 403 on the home page and sub-pages, so address, grades and operating status could not be confirmed from the site.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S153",
+  "doeId": "7458",
+  "status": "verified",
+  "name": "High School & Beis Medrash Yeshiva Tiferes Torah of Boca Raton",
+  "website": "https://www.ttboca.org",
+  "admissionsUrl": "https://ttb-fl.client.renweb.com/oa/inquiry.cfm?memberid=16052",
+  "tuitionUrl": "https://www.ttboca.org/tuition-and-fees",
+  "grades": "High School (plus post-high-school Bais Medrash)",
+  "gradeMin": 9,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Affiliate of the Rabbinical Seminary of America and Yeshivas Chofetz Chaim of Queens",
+  "programs": [
+   {
+    "label": "Limudei Kodesh (Gemara, Chumash, Halacha, Mussar)",
+    "sourceUrl": "https://www.ttboca.org/info"
+   },
+   {
+    "label": "General studies including a biotechnology-oriented science program",
+    "sourceUrl": "https://www.ttboca.org/info"
+   },
+   {
+    "label": "Bais Medrash",
+    "sourceUrl": "https://www.ttboca.org/baismedrash"
+   },
+   {
+    "label": "Accredited by Cognia",
+    "sourceUrl": "https://www.ttboca.org/info"
+   }
+  ],
+  "campusAddress": "7210 Palmetto Circle North, Boca Raton, FL 33433",
+  "campuses": null,
+  "notes": "Jewish high school with a post-high-school Bais Medrash; the site does not state grade numbers, so 9-12 is inferred from 'high school'.",
+  "sourceUrls": [
+   "https://www.ttboca.org",
+   "https://www.ttboca.org/info",
+   "https://www.ttboca.org/facts"
+  ]
+ },
+ {
+  "key": "S034",
+  "doeId": "2492",
+  "status": "verified",
+  "name": "Daughter of Zion Junior Academy",
+  "website": "https://www.dozja.org/",
+  "admissionsUrl": "https://dozja.org/enrollment/",
+  "tuitionUrl": "https://dozja.org/enrollment/",
+  "grades": "Early Childhood, Kindergarten through 8th grade",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Seventh-day Adventist (North American Division)",
+  "programs": [
+   {
+    "label": "Early Childhood program",
+    "sourceUrl": "https://www.dozja.org/enrollment/students/"
+   },
+   {
+    "label": "BRIDGE curriculum (Stepping Stones and Pathways)",
+    "sourceUrl": "https://www.dozja.org/enrollment/students/"
+   },
+   {
+    "label": "Student life",
+    "sourceUrl": "https://dozja.org/student-life/"
+   }
+  ],
+  "campusAddress": "250 NW 3rd Ave, Delray Beach, FL 33444-2712",
+  "campuses": null,
+  "notes": "Seventh-day Adventist school; the tuition schedule is a linked PDF on the enrollment page.",
+  "sourceUrls": [
+   "https://www.dozja.org/",
+   "https://dozja.org/enrollment/",
+   "https://www.dozja.org/enrollment/students/"
+  ]
+ },
+ {
+  "key": "S051",
+  "doeId": "5810",
+  "status": "no-website",
+  "name": "GAP Christian Academy",
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "campuses": null,
+  "notes": "No official website found; only directory listings (including a Lighthouse Christian Schools member directory entry) at 183 S Lake Ave, Pahokee.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S055",
+  "doeId": "4083",
+  "status": "verified",
+  "name": "Goliath Academy",
+  "website": "https://www.goliathacademyfl.com/",
+  "admissionsUrl": "https://www.goliathacademyfl.com/day-school",
+  "tuitionUrl": "https://www.goliathacademyfl.com/day-school",
+  "grades": "Day school grades 9-12 in person; online programs grades 3-8 and 9-12",
+  "gradeMin": 9,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Day School/Minor Program (in-person grades 9-12)",
+    "sourceUrl": "https://www.goliathacademyfl.com/day-school"
+   },
+   {
+    "label": "Online High School",
+    "sourceUrl": "https://www.goliathacademyfl.com/"
+   },
+   {
+    "label": "Adult Education Program",
+    "sourceUrl": "https://www.goliathacademyfl.com/"
+   },
+   {
+    "label": "CTE courses",
+    "sourceUrl": "https://www.goliathacademyfl.com/"
+   }
+  ],
+  "campusAddress": "6432 Lake Worth Road, Greenacres, FL 33463",
+  "campuses": null,
+  "notes": "In-person program is high school (9-12) only; grades 3-8 are offered online, narrower than the DOE 03-12 listing.",
+  "sourceUrls": [
+   "https://www.goliathacademyfl.com/",
+   "https://www.goliathacademyfl.com/day-school"
+  ]
+ },
+ {
+  "key": "S059",
+  "doeId": "2815",
+  "status": "verified",
+  "name": "Greenacres Christian Academy",
+  "website": "https://www.my-greenacres.org/",
+  "admissionsUrl": "https://www.my-greenacres.org/new-families.html",
+  "tuitionUrl": "https://www.my-greenacres.org/new-families.html",
+  "grades": "Kindergarten through 12th grade",
+  "gradeMin": 0,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Before and After School Program",
+    "sourceUrl": "https://www.my-greenacres.org/"
+   },
+   {
+    "label": "Sports: basketball, bowling, volleyball",
+    "sourceUrl": "https://www.my-greenacres.org/"
+   },
+   {
+    "label": "Lunch Program",
+    "sourceUrl": "https://www.my-greenacres.org/"
+   }
+  ],
+  "campusAddress": "4982 Cambridge Street, Greenacres, FL 33463",
+  "campuses": null,
+  "notes": "Christian K-12 school founded in 1980; the admissions page states all grades were at capacity for 2025-2026.",
+  "sourceUrls": [
+   "https://www.my-greenacres.org/",
+   "https://www.my-greenacres.org/new-families.html"
+  ]
+ },
+ {
+  "key": "S063",
+  "doeId": "7669",
+  "status": "no-website",
+  "name": "High Point Academy",
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "campuses": null,
+  "notes": "No official website found for the Boca Raton school at Sandalfoot Plaza; a website listed in one directory (primarylearningplace.com) does not resolve.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S077",
+  "doeId": "5752",
+  "status": "unclear",
+  "name": "Lighthouse Academy Junior Minds In Motion",
+  "website": "https://lighthouseacademyjmm.com/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": "Kindergarten through 6th grade",
+  "gradeMin": 0,
+  "gradeMax": 6,
+  "model": [
+   "faith-based",
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Tutoring (one-on-one, pair, small group)",
+    "sourceUrl": "https://lighthouseacademyjmm.com/"
+   },
+   {
+    "label": "Home Education Instructional Services (K-6)",
+    "sourceUrl": "https://lighthouseacademyjmm.com/"
+   },
+   {
+    "label": "Aftercare",
+    "sourceUrl": "https://lighthouseacademyjmm.com/"
+   }
+  ],
+  "campusAddress": "1896 Palm Beach Lakes Blvd, Suite 100, West Palm Beach, FL 33409",
+  "campuses": null,
+  "notes": "Same-named K-6 faith-based program, but the site's address differs from the DOE address (2785 Old Military Trail) and it is mainly tutoring, homeschool services and aftercare, so it is not confirmed as the same school.",
+  "sourceUrls": [
+   "https://lighthouseacademyjmm.com/"
+  ]
+ },
+ {
+  "key": "S078",
+  "doeId": "8178",
+  "status": "no-website",
+  "name": "Lighthouse Academy Palm Beach",
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "campuses": null,
+  "notes": "No official website found; only directory listings and a Facebook page. Distinct from Lighthouse Academy Junior Minds In Motion.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S155",
+  "doeId": "9673",
+  "status": "no-website",
+  "name": "Zeenete Christian Preparatory School",
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "campuses": null,
+  "notes": "No official website found; the school appears only as a name in the county private school directory.",
+  "sourceUrls": []
+ }
+]
