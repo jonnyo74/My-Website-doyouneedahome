@@ -106,7 +106,7 @@ export const NORTHWOOD_HILLS: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Old house, careful inspection',
       paragraphs: [
-        'All 566 single-family parcels map in FEMA Zone X, outside the high-risk flood zone. Houses here range from about a century old to post-war, so the inspection matters more than the flood map: framing, roofs, wiring, plumbing and earlier repairs.',
+        'All 566 single-family parcels map in FEMA Zone X, outside the mapped high-risk flood zone. That is not the same as no flood risk: Zone X homes can flood, so check drainage and elevation and get flood and wind quotes. Separately, inspect the house itself. Houses here range from about a century old to post-war: framing, roofs, wiring, plumbing and earlier repairs.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -142,7 +142,7 @@ export const NORTHWOOD_HILLS: LocalGuide = {
     { q: 'Is Northwood Hills part of Old Northwood?', a: 'No. It is a separate City historic district west of Old Northwood, built by the same developer, which is why listings often call both “Northwood.”' },
     { q: 'Is a 1950s house in Northwood Hills historic?', a: 'It can be. The City’s survey counts 666 contributing buildings here, many of them post-war. Check the status of the specific address before you plan work.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Northwood Hills in a flood zone?', a: 'All 566 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
+    { q: 'Is Northwood Hills in a flood zone?', a: 'All 566 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Northwood Hills?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

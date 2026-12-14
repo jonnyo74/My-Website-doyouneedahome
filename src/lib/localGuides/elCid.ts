@@ -1,48 +1,11 @@
 // El Cid, West Palm Beach. Facts checked 2026-12-12 against the National Register
 // nomination, City of West Palm Beach historic preservation pages and GIS, and
-// parcel records. Listing names checked against live rows the same day. The district takes in
-// parts of differently named plats, so the search names several and both the
-// active cards and the sold rows are filtered to the city's district line.
+// parcel records. Listings and sales are matched to the City boundary by map
+// position (HD-13), like the other district guides: the MLS names used here also
+// cover homes outside the district, and a name search cannot apply a boundary.
 
-import type { AbacoaScope, ScopeLocation } from '../abacoaScopes.ts'
-import { EL_CID_BOUNDARY } from './elCidBoundary.ts'
-import { guideSearchUrl } from './search.ts'
+import { districtRings } from './historicWpbShared.ts'
 import type { LocalGuide } from './types.ts'
-
-const place = (key: 'neighborhood' | 'subdivision', name: string): ScopeLocation => ({ [key]: name, city: 'West Palm Beach', state: 'FL' })
-
-export const EL_CID_LOCATIONS: ScopeLocation[] = [
-  place('neighborhood', 'El Cid'),
-  place('subdivision', 'El Cid'),
-  place('subdivision', 'El Cid Park Add'),
-  place('subdivision', 'El Cid West Palm Beach'),
-  place('subdivision', 'El Cid Second Add'),
-  place('subdivision', 'El Cid North Add'),
-  // Other plats that sit partly inside the district line. Rows outside it are hidden.
-  place('subdivision', 'Lafayette Park'),
-  place('subdivision', 'Pershing Park Lake Add'),
-  place('subdivision', 'Aravale'),
-  place('subdivision', 'Almeria'),
-  place('subdivision', 'Sunshine Park'),
-  // The MLS files a few in-district homes under this census label.
-  place('subdivision', 'Census County Division'),
-]
-
-export const EL_CID_SCOPE: AbacoaScope = {
-  slug: 'el-cid',
-  name: 'El Cid',
-  kind: 'hub',
-  status: 'verified',
-  cities: ['WEST PALM BEACH'],
-  area: 'West Palm Beach',
-  locations: EL_CID_LOCATIONS,
-  propertyTypes: ['house'],
-  within: EL_CID_BOUNDARY,
-  evidence: [
-    '2026-12-12: compared with every single-family listing in ZIPs 33401 and 33405 falling inside the district line.',
-    'Sunshine Park and "Census County Division" rows are searched too; the district line removes the ones outside it. 230 Pershing Way is filed under the census label.',
-  ],
-}
 
 export const EL_CID: LocalGuide = {
   slug: 'el-cid',
@@ -77,22 +40,11 @@ export const EL_CID: LocalGuide = {
     { label: 'Designation', value: 'Local historic district; National Register listing 1995' },
     { label: 'Home age', value: 'Median single-family year built: 1940' },
   ],
+  historicDistrict: 'HD-13',
   listings: {
-    scope: EL_CID_SCOPE,
     noun: 'homes',
-    areaNote: 'These are single-family listings inside the El Cid historic district line, found under El Cid and the other plat names used there. The MLS does not file every home consistently, so a few may be missing, and the full search link can include homes just outside the line.',
-    intro: 'Current single-family listings in El Cid, straight from the MLS. Inventory in a neighborhood this small changes quickly and can be very thin.',
-  },
-  searches: [
-    { label: 'Search every El Cid property type', href: guideSearchUrl('West Palm Beach', EL_CID_LOCATIONS), note: 'Includes duplexes and other small multifamily when listed' },
-  ],
-  sold: {
-    id: 'el-cid',
-    name: 'El Cid',
-    locations: EL_CID_LOCATIONS,
-    propertyTypes: ['house'],
-    within: EL_CID_BOUNDARY,
-    fullSearchUrl: guideSearchUrl('West Palm Beach', EL_CID_LOCATIONS, { propertyTypes: ['house'], sold: true }),
+    areaNote: 'These are single-family listings whose map position falls inside the City’s El Cid district boundary, whatever subdivision name the MLS uses. A listing with a missing or wrong map position can be left out.',
+    intro: 'Current single-family listings inside the El Cid historic district line, from the MLS. Inventory in a neighborhood this small changes quickly and can be very thin.',
   },
   soldNoun: 'single-family homes',
   soldNote: 'A sale price alone says little here. Lot size, position, year built, designation status and renovation quality move values from one block to the next.',
@@ -120,15 +72,15 @@ export const EL_CID: LocalGuide = {
       ],
       table: {
         label: 'Documented architecture in the El Cid district',
-        head: ['Address', 'Built', 'Style', 'Architect'],
+        head: ['Street', 'Built', 'Style', 'Architect'],
         rows: [
-          ['253 Barcelona Road (Norton house)', '1920s, remade 1935', 'Monterey', 'Marion Sims Wyeth (remodel)'],
-          ['259 Barcelona Road', '1925', 'Mediterranean Revival', 'Harvey and Clarke'],
-          ['315 Almeria Road (El Cid Apartments)', '1926', 'Apartment building', 'William Manly King'],
-          ['204 Valencia Road', '1936', 'Monterey', 'Maurice Fatio'],
-          ['2421 South Flagler Drive', '1936', 'Colonial Revival', 'Maurice Fatio'],
-          ['2111 South Flagler Drive', '1938', 'Moderne', 'Maurice Fatio'],
-          ['2631 South Flagler Drive', '1937', 'Moderne', 'Belford Shoumate'],
+          ['Barcelona Road (Norton house, now the Ann Norton Sculpture Gardens)', '1920s, remade 1935', 'Monterey', 'Marion Sims Wyeth (remodel)'],
+          ['Barcelona Road', '1925', 'Mediterranean Revival', 'Harvey and Clarke'],
+          ['Almeria Road (El Cid Apartments)', '1926', 'Apartment building', 'William Manly King'],
+          ['Valencia Road', '1936', 'Monterey', 'Maurice Fatio'],
+          ['South Flagler Drive (Colonial Revival, 1936)', '1936', 'Colonial Revival', 'Maurice Fatio'],
+          ['South Flagler Drive (Moderne, 1938)', '1938', 'Moderne', 'Maurice Fatio'],
+          ['South Flagler Drive (Moderne, 1937)', '1937', 'Moderne', 'Belford Shoumate'],
         ],
       },
       note: 'As recorded in the 1995 National Register nomination. These are largely private properties: view them from the street, and check what has changed since.',
@@ -193,7 +145,7 @@ export const EL_CID: LocalGuide = {
         head: ['Type', 'What you get', 'What to check'],
         rows: [
           ['On Flagler Drive', 'Open views across the road to the Intracoastal', 'Flood zone, road noise, window exposure, and that dockage does not come with the lot'],
-          ['Interior streets', 'Quieter blocks and the most consistent historic streetscape', 'Lot size, off-street parking, designation status'],
+          ['Interior streets', 'The most consistent historic streetscape', 'Lot size, off-street parking, designation status'],
           ['Renovated historic house', 'Period character with newer systems', 'Permits and city approvals for the work, roof age, impact openings'],
           ['Newer construction', 'Modern layouts and ceiling heights', 'Elevation certificate, how it was approved, and resale fit on the street'],
         ],
@@ -226,7 +178,7 @@ export const EL_CID: LocalGuide = {
       eyebrow: 'Living here',
       title: 'Close to the waterfront and downtown',
       paragraphs: [
-        'The Ann Norton Sculpture Gardens are inside the district on Barcelona Road, with seasonal opening days. The Norton Museum of Art is about half a mile north, CityPlace and the Kravis Center a little over a mile, the Brightline station under two miles, and Palm Beach International Airport a little over two miles. Distances are straight line.',
+        'The Ann Norton Sculpture Gardens are inside the district on Barcelona Road, with seasonal opening days. The Norton Museum of Art is about half a mile north, CityPlace and the Kravis Center a little over a mile, the Brightline station under two miles, and President Donald J. Trump International Airport (formerly Palm Beach International) a little over two miles. Distances are straight line.',
         'Flagler Drive gives you a long waterfront route on foot or by bike, and the bridges to Palm Beach are a short ride north.',
       ],
       links: [
@@ -292,7 +244,7 @@ export const EL_CID: LocalGuide = {
     description: 'Map of the El Cid historic district boundary in West Palm Beach, with the Ann Norton Sculpture Gardens and Norton Museum of Art marked',
     caption: 'City of West Palm Beach local historic district boundary.',
     attribution: 'Boundary: City of West Palm Beach GIS',
-    boundary: [EL_CID_BOUNDARY],
+    boundary: districtRings('HD-13'),
     points: [
       { label: 'Ann Norton Sculpture Gardens', detail: '253 Barcelona Road', position: [-80.0513, 26.69524], showLabel: true },
       { label: 'Norton Museum of Art', detail: '1450 S Dixie Highway', position: [-80.05387, 26.7008], showLabel: true },

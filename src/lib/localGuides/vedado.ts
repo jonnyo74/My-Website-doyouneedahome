@@ -87,7 +87,7 @@ export const VEDADO: LocalGuide = {
       eyebrow: 'District map',
       title: 'Where Vedado-Hillcrest starts and stops',
       paragraphs: [
-        'The line on the map is the City’s local historic district, about 40 acres, north of Southern Boulevard and west of Parker Avenue. Palm Beach International Airport lies to the west, across Interstate 95. Check the address on the map rather than relying on a listing’s neighborhood name.',
+        'The line on the map is the City’s local historic district, about 40 acres, north of Southern Boulevard and west of Parker Avenue. President Donald J. Trump International Airport (DJT, formerly Palm Beach International) lies to the west, across Interstate 95. Check the address on the map rather than relying on a listing’s neighborhood name.',
       ],
       map: true,
     },
@@ -113,10 +113,10 @@ export const VEDADO: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Airport neighbor, older house',
       paragraphs: [
-        'All 137 single-family parcels map in FEMA Zone X, outside the high-risk flood zone. The airport is next door. On its 2024 noise contour map, about 100 of the 137 single-family parcels fall inside the 60-decibel average-noise line, and none inside the 65-decibel line the FAA uses as its threshold for residential compatibility. Spend time in the house at different hours. Most houses are about 70 years old: check the roof, wiring, plumbing and earlier repairs.',
+        'All 137 single-family parcels map in FEMA Zone X, outside the high-risk flood zone. The airport is next door. On our tracing of the airport’s map of modeled 2024 noise, the center of about 100 of the 137 single-family parcels falls inside the DNL 60 contour, and none inside DNL 65; parcels near the line could fall either side of it. DNL is the FAA’s yearly day-night average sound level: a year of modeled aircraft noise, with flights from 10 p.m. to 7 a.m. counted 10 decibels louder. It is not how loud any one plane is, and aircraft can be heard outside the lines. The FAA treats homes below DNL 65 as compatible, which is a land-use standard and not a promise of quiet. Spend time in the house at different hours. Most houses are about 70 years old: check the roof, wiring, plumbing and earlier repairs.',
       ],
       points: OLD_HOUSE_POINTS,
-      links: [...DUE_DILIGENCE_LINKS, { label: 'PBI noise abatement office: flight tracks and noise questions', href: 'https://www.pbia.org/noise/' }],
+      links: [...DUE_DILIGENCE_LINKS, { label: 'Airport noise office: flight tracks and noise questions', href: 'https://www.pbia.org/noise/' }],
     },
     {
       id: 'compare',
@@ -149,8 +149,8 @@ export const VEDADO: LocalGuide = {
     { q: 'Can a 1950s house be historic?', a: 'Yes. In Vedado the post-war houses are the main reason the district is listed: the nomination’s second period of significance runs from 1946 to 1956. Check the specific address in the City’s survey.' },
     { q: 'What happened to Hillcrest?', a: 'Nearly all of the houses in the adjoining Hillcrest neighborhood were removed because of airport noise, the state historic preservation office noted in correspondence filed with the 2010 nomination. The City district keeps the Hillcrest name.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'How loud is the airport in Vedado?', a: 'On the airport’s 2024 noise contour map, about 100 of 137 single-family parcels fall inside the 60-decibel average-noise line and none inside the 65-decibel line. Visit at different times of day; the airport’s noise office publishes flight tracks.' },
-    { q: 'Is Vedado in a flood zone?', a: 'All 137 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
+    { q: 'How loud is the airport in Vedado?', a: 'No map says how loud it is at one house. On our tracing of the airport’s modeled 2024 contours, about 100 of 137 single-family parcels have their center inside DNL 60 and none inside DNL 65. Visit at different times of day.' },
+    { q: 'Is Vedado in a flood zone?', a: 'All 137 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Vedado?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

@@ -16,6 +16,8 @@ export default function ReviewedBy({
   quotes,
   /** Off on the comparison page itself. */
   compareLink = true,
+  /** The club and association disclaimer. Off where there is no club to disclaim. */
+  clubNote = true,
 }: {
   community: string
   /** Leave out to drop the "last reviewed" sentence. */
@@ -23,6 +25,7 @@ export default function ReviewedBy({
   /** Each agent's own words about the community, shown on their card. */
   quotes?: AgentQuotes
   compareLink?: boolean
+  clubNote?: boolean
 }) {
   const quoteFor: Record<string, string | undefined> = { john: quotes?.johnQuote, christine: quotes?.christineQuote }
   return (
@@ -30,8 +33,9 @@ export default function ReviewedBy({
       <p className="max-w-3xl leading-8 text-slate-600">
         This guide to {community} {reviewed ? 'was researched and is kept by' : 'is written and kept up to date by'} John Oliver and Christine Dekant of DO Homes
         Group, licensed Florida real estate agents with Premier Brokers International. We work as buyer’s and
-        seller’s agents across northern Palm Beach County. We are not affiliated with the club or the
-        associations, and nothing here speaks for them.{reviewed ? ` Last reviewed ${reviewed}.` : ''}
+        seller’s agents across northern Palm Beach County.
+        {clubNote ? ' We are not affiliated with the club or the associations, and nothing here speaks for them.' : ''}
+        {reviewed ? ` Last reviewed ${reviewed}.` : ''}
       </p>
       {compareLink && (
         <p className="mt-4 text-sm">
@@ -52,7 +56,7 @@ export default function ReviewedBy({
                 <p className="text-sm text-slate-600">
                   {a.title} · {a.credentials.join(' · ')}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">Florida license #{a.license}</p>
+                <p className="mt-1 text-xs text-slate-500">Florida license #{a.license} · Premier Brokers International</p>
                 <p className="mt-2 text-sm">
                   <ExtLink href={a.phoneHref} className="font-semibold text-slate-900 hover:underline">{a.phone}</ExtLink>
                   <span className="text-slate-400"> · </span>

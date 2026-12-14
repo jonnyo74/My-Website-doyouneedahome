@@ -120,11 +120,11 @@ export const CENTRAL_PARK: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Check the flood zone first',
       paragraphs: [
-        'Of 91 single-family houses with a county year built, 41 predate 1930 and only one dates from 1990 or later. Flood zones vary across this small district: 46 single-family parcels map in FEMA Zone X, 41 in the shaded Zone X (the 0.2% annual chance area) and 4 in Zone AE, the high-risk zone, where lenders require flood insurance. Look up the specific address before you make an offer.',
-        'Aircraft on the line of the airport’s main runway pass just north of the district. On the airport’s 2024 noise contour map, the 60-decibel average-noise line reaches only Central Park’s northern edge.',
+        'Of 91 single-family houses with a county year built, 41 predate 1930 and only one dates from 1990 or later. Flood zones vary across this small district: 46 single-family parcels map in FEMA Zone X, 41 in the shaded Zone X (the 0.2% annual chance area) and 4 in Zone AE, a high-risk zone, where flood insurance is generally required with a federally backed or regulated loan. Look up the specific address before you make an offer.',
+        'Aircraft on the line of the airport’s main runway pass just north of the district. On our tracing of the airport’s map of modeled 2024 noise, the DNL 60 contour reaches only Central Park’s northern edge. DNL is the FAA’s yearly day-night average sound level: a year of modeled aircraft noise, with flights from 10 p.m. to 7 a.m. counted 10 decibels louder. It is not how loud any one plane is, and aircraft can be heard outside the lines. The FAA treats homes below DNL 65 as compatible, which is a land-use standard and not a promise of quiet.',
       ],
       points: OLD_HOUSE_POINTS,
-      links: [...DUE_DILIGENCE_LINKS, { label: 'PBI noise abatement office: flight tracks and noise questions', href: 'https://www.pbia.org/noise/' }],
+      links: [...DUE_DILIGENCE_LINKS, { label: 'Airport noise office: flight tracks and noise questions', href: 'https://www.pbia.org/noise/' }],
     },
     {
       id: 'compare',
@@ -157,7 +157,7 @@ export const CENTRAL_PARK: LocalGuide = {
     { q: 'Is Central Park the same as the Estates of South Palm Beach?', a: 'The district grew out of it. The Estates of South Palm Beach was a 125-acre development begun in 1918; Central Park was the name given to one section of it in 1922, and the City’s historic district covers only part of the original estates.' },
     { q: 'Is every house in Central Park historic?', a: 'No. The nomination counted 155 contributing buildings, and the City’s survey records each building’s status. Check the specific address before you plan work.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Central Park in a flood zone?', a: 'Part of it. Of 91 single-family parcels, 4 map in the high-risk Zone AE and 41 in the shaded 0.2% annual chance zone. Check the FEMA map for the address.' },
+    { q: 'Is Central Park in a flood zone?', a: 'Part of it. Of 91 single-family parcels, 4 map in the high-risk Zone AE and 41 in the shaded 0.2% annual chance zone. Zone X homes can still flood; check the FEMA map for the address.' },
     { q: 'Can I rent out a garage apartment?', a: 'It depends on how the unit was permitted and on current zoning. Check City permit and zoning records for the address before you count on rental income.' },
     { q: 'Which schools serve Central Park?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
