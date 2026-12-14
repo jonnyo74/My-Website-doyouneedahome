@@ -81,6 +81,8 @@ export default function JupiterBeachAccessMap({ visible }: Props) {
       center: [MAP_CENTRE.lat, MAP_CENTRE.lng],
       zoom: MAP_ZOOM,
       scrollWheelZoom: false,
+      // One finger scrolls the page on touch screens; pinch still zooms.
+      dragging: !(L.Browser.mobile || L.Browser.touch),
     })
     mapRef.current = map
 

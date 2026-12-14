@@ -261,7 +261,7 @@ export const SEVEN_BRIDGES: LocalGuide = {
       ],
       links: [
         { label: 'Check sun and shade for a Seven Bridges address', href: '/sun-shade?address=Seven+Bridges%2C+Delray+Beach&lat=26.4281&lng=-80.1998' },
-        { label: 'New construction communities we follow', href: '/new-communities' },
+        { label: 'Every community guide we publish', href: '/communities' },
       ],
     },
   ],

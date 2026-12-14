@@ -70,13 +70,26 @@ export default function PgaListings({
   const filtered = useMemo(() => (rows ? (band === null ? rows : rows.filter((l) => inBand(l.price, bands[band]))) : []), [rows, band, bands])
   const shown = all ? filtered : filtered.slice(0, pageSize)
 
+  // The search-site link is in the server HTML (loading state) and in the
+  // failed state, so a visitor can always reach listings when our feed is down
+  // or JavaScript never runs. It is left out of the empty state on purpose: the
+  // search site matches on MLS names, which leak across neighborhoods here.
+  const fallback = (
+    <ExtLink href={fullSearchUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
+      {fullSearchLabel} →
+    </ExtLink>
+  )
+
   if (view.state === 'loading') {
     return (
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label={`Loading homes for sale in ${name}`}>
-        {Array.from({ length: 3 }, (_, i) => (
-          <li key={i} className="h-80 animate-pulse rounded-2xl bg-slate-200/70" />
-        ))}
-      </ul>
+      <div>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label={`Loading homes for sale in ${name}`}>
+          {Array.from({ length: 3 }, (_, i) => (
+            <li key={i} className="h-80 animate-pulse rounded-2xl bg-slate-200/70" />
+          ))}
+        </ul>
+        <p className="mt-4">{fallback}</p>
+      </div>
     )
   }
 
@@ -92,6 +105,7 @@ export default function PgaListings({
             ? `We could not read the MLS feed, so we are not showing ${name} listings rather than risk showing the wrong ones. Try again in a few minutes, or ask us and we will send what is on the market today.`
             : `That is normal for a neighborhood this size. We checked the MLS feed ${retrievedLabel(view.retrieved)} and matched it against every ${name} address in the county record. We do not fill this space with homes from other neighborhoods.`}
         </p>
+        {failed && <p className="mt-4">{fallback}</p>}
         {empty}
       </div>
     )

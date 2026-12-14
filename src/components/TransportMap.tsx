@@ -44,7 +44,10 @@ export default function TransportMap({ lat, lng, cityName }: TransportMapProps) 
       if (!mapRef.current || mapInstanceRef.current) return
       const L = window.L
 
-      const map = L.map(mapRef.current).setView([lat, lng], 10)
+      // Same rule as the site's other maps: the mouse wheel and a one-finger
+      // swipe scroll the page, not the map. Pinch still zooms on touch screens.
+      const touch = L.Browser.mobile || L.Browser.touch
+      const map = L.map(mapRef.current, { scrollWheelZoom: false, dragging: !touch }).setView([lat, lng], 10)
       mapInstanceRef.current = map
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

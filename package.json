@@ -9,6 +9,7 @@
     "lint": "eslint",
     "audit:listings": "node scripts/audit-listing-placement.mjs",
     "audit:links": "node scripts/audit-internal-links.mjs",
+    "audit:site": "node scripts/audit-site.mjs",
     "audit:images": "node scripts/audit-city-images.mjs",
     "audit:discover": "node scripts/check-discover-credits.mjs",
     "audit:pbg-images": "node scripts/audit-city-images.mjs",

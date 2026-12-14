@@ -23,6 +23,16 @@ function formatDate(iso: string) {
 /** Newest items shown up front; the rest fold away so the section stays short on phones. */
 const VISIBLE = 3
 
+/**
+ * The heading promises recent news, so an item older than this is not shown
+ * (it stays in lib/communities as a record). When nothing is left the section
+ * disappears rather than presenting year-old news as new. Evaluated when the
+ * page is built, which happens on every deploy.
+ */
+const MAX_AGE_DAYS = 365
+const isCurrent = (item: WhatsNewItem, now = Date.now()) =>
+  now - new Date(`${item.date.length === 7 ? `${item.date}-01` : item.date}T12:00:00Z`).getTime() <= MAX_AGE_DAYS * 864e5
+
 function NewsItem({ item }: { item: WhatsNewItem }) {
   return (
     <li className="rounded-2xl border border-slate-200 bg-white p-6">
@@ -67,8 +77,9 @@ export default function WhatsNew({
   /** ISO date the section was last reviewed — shown to readers. */
   updated?: string
 }) {
-  if (items.length === 0) return null
-  const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date))
+  const current = items.filter((item) => isCurrent(item))
+  if (current.length === 0) return null
+  const sorted = [...current].sort((a, b) => b.date.localeCompare(a.date))
   const shown = sorted.slice(0, VISIBLE)
   const older = sorted.slice(VISIBLE)
 

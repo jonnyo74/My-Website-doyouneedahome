@@ -36,6 +36,53 @@ const stripPhotos = [
   { src: '/images/juno-beach/juno-beach-025.jpg', label: 'Juno Beach', slug: 'juno-beach' },
 ]
 
+// "Research Palm Beach County Like a Local": existing guides and tools only.
+// Descriptions follow each page's own meta description; no counts that go stale.
+const RESEARCH: { title: string; href: string; text: string; more?: { label: string; href: string }[] }[] = [
+  {
+    title: 'Neighborhood guides',
+    href: '/communities',
+    text: 'Maps from recorded plats, county sales and listings matched to each neighborhood, not just the city.',
+    more: [
+      { label: 'PGA National', href: '/communities/pga-national' },
+      { label: 'Avenir', href: '/communities/avenir' },
+      { label: 'Abacoa', href: '/communities/abacoa' },
+      { label: 'Historic WPB', href: '/communities/historic-west-palm-beach' },
+    ],
+  },
+  {
+    title: 'Country clubs compared',
+    href: '/palm-beach-county-country-clubs',
+    text: 'Which club communities require membership, what golf and boating come with them, home types and what to ask.',
+  },
+  {
+    title: 'Sun & Shade Analyzer',
+    href: '/sun-shade',
+    text: 'See how sun and shadow move across a property through the day and the seasons before you buy.',
+  },
+  {
+    title: 'Kayak and water access',
+    href: '/communities-with-kayak-launches',
+    text: 'Which communities give residents real water access, and which call a retention pond waterfront.',
+    more: [{ label: 'Public launches in Jupiter & Tequesta', href: '/kayak-launches-jupiter-tequesta' }],
+  },
+  {
+    title: 'County market reports',
+    href: '/palm-beach-county-market-report',
+    text: 'Palm Beach County single-family and condo medians and months of supply, with year-over-year tables in a free PDF.',
+    more: [
+      { label: 'Martin County', href: '/martin-county-market-report' },
+      { label: 'St. Lucie County', href: '/st-lucie-county-market-report' },
+    ],
+  },
+  {
+    title: 'Buyer checklists',
+    href: '/florida-condo-buyers-due-diligence-checklist',
+    text: 'Condo reserves, milestone inspections, assessments and insurance: the questions to ask before an offer.',
+    more: [{ label: 'Relocation decision guide', href: '/palm-beach-county-treasure-coast-relocation-guide' }],
+  },
+]
+
 // Same business facts the lead-magnet landing pages already publish, and the
 // same office number the footer shows. Emitted once, on the home page.
 // Typed as both: RealEstateAgent is already a kind of Organization, and naming
@@ -153,8 +200,10 @@ export default function Home() {
       </section>
 
       {/* ── Three CTA Cards ───────────────────────────────────────── */}
-      <section className="bg-white px-6 py-20 sm:px-8">
+      <section className="bg-white px-6 py-20 sm:px-8" aria-labelledby="services-heading">
         <div className="mx-auto max-w-7xl">
+          {/* Screen-reader heading so the card h3s sit under an h2 (WCAG 1.3.1 heading order). */}
+          <h2 id="services-heading" className="sr-only">How we can help</h2>
           <div className="grid gap-6 sm:grid-cols-3">
             <CtaCard
               eyebrow="Buying"
@@ -266,6 +315,38 @@ export default function Home() {
             variant="end-of-article"
             pageCategory="home"
           />
+        </div>
+
+        {/* ── Research tools: plain links into the guides and tools that
+            show the depth of the site, so visitors reach them from the front
+            page. Text only, existing card styles. ── */}
+        <div className="mx-auto mt-16 max-w-7xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-600">Research</p>
+          <h2 id="research-heading" className="mt-3 font-serif text-3xl font-semibold text-slate-900 sm:text-4xl">
+            Research Palm Beach County Like a Local
+          </h2>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {RESEARCH.map((r) => (
+              <li key={r.href} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-gold-500">
+                <Link href={r.href} className="font-serif text-xl font-semibold text-slate-900 transition hover:text-gold-600">
+                  {r.title} →
+                </Link>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{r.text}</p>
+                {r.more && (
+                  <p className="mt-auto pt-3 text-sm">
+                    {r.more.map((m, i) => (
+                      <span key={m.href}>
+                        {i > 0 && <span className="text-slate-400"> · </span>}
+                        <Link href={m.href} className="font-semibold text-gold-600 transition hover:text-gold-700">
+                          {m.label}
+                        </Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

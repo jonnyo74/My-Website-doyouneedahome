@@ -484,7 +484,7 @@ export default function SonomaIslesLanding() {
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="sonoma-authors" className={h2}>Local guidance from DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={NAME} compareLink={false} /></div>
+          <div className="mt-5"><ReviewedBy community={NAME} reviewed={new Date(`${DATE_MODIFIED}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })} compareLink={false} /></div>
         </div>
       </section>
 
