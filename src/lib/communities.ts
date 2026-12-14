@@ -4167,6 +4167,18 @@ export const neighborhoods: CommunityItem[] = [
     description: 'The walkable core of West Palm Beach: condo towers and mid-rises around Clematis Street, CityPlace and the Flagler Drive waterfront, with Brightline and Tri-Rail stations.',
     metaTitle: 'Downtown West Palm Beach Homes for Sale | Area Overview',
     metaDescription: 'Downtown West Palm Beach overview with live MLS listings, what you can buy, rail links and nearby house districts, plus building-by-building condo guides on CondoWPB.',
+    // John Oliver's own photos; sources and location checks in
+    // public/images/downtown-west-palm/SOURCES.md. photos[0] is the hero and share image.
+    photos: [
+      '/images/downtown-west-palm/downtown-waterfront-from-tower.webp',
+      '/images/downtown-west-palm/downtown-skyline-from-lagoon.webp',
+      '/images/downtown-west-palm/flagler-drive-marina-from-tower.webp',
+      '/images/downtown-west-palm/flagler-drive-waterfront-promenade.webp',
+      '/images/downtown-west-palm/downtown-plaza-palms.webp',
+      '/images/downtown-west-palm/sunglasses-mural.webp',
+    ],
+    photoCredits: ['Photo by John Oliver'],
+    photoNote: 'Photos by John Oliver. The far shore in the views from the towers is the Town of Palm Beach. The sunglasses mural is by Anthony Hernandez.',
     // Overview and live listings only. Condo detail belongs to condowpb.com
     // (memory: condowpb-cannibalization), so this page hands it off rather than
     // explaining buildings, dues or reserves.
