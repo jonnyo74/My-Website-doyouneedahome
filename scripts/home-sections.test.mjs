@@ -96,3 +96,23 @@ test('the click event sends labels only', () => {
   assert.match(tracker, /trackEvent\('home_research_click', \{\s*section:[^}]*item:[^}]*\}\)/s)
   assert.doesNotMatch(tracker, /href|location|pathname/)
 })
+
+// Ylopo ignores these two filter names and returns every listing, so a
+// "waterfront" or "new construction" link built on them shows all homes.
+// Only the list that records them, and comments, may mention them.
+test('no search on the site uses a filter name Ylopo ignores', () => {
+  const bad = /sa_has_waterfront(?![a-z_])|(?<![a-z_])sa_new_construction/
+  const files = []
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(new URL(`../${dir}`, import.meta.url), { withFileTypes: true })) {
+      const p = `${dir}/${e.name}`
+      if (e.isDirectory()) walk(p)
+      else if (/\.(ts|tsx)$/.test(e.name) && p !== 'src/lib/homeSections.ts') files.push(p)
+    }
+  }
+  walk('src')
+  const hits = files.flatMap((f) =>
+    read(f).split('\n').filter((l) => bad.test(l) && !/^\s*(\/\/|\*|\/\*)/.test(l)).map((l) => `${f}: ${l.trim().slice(0, 90)}`),
+  )
+  assert.deepEqual(hits, [])
+})
