@@ -86,3 +86,34 @@ CondoWPB publishes its own directory with its own introduction, ordering and emp
 - Then the rest of the county.
 
 Martin County is not published there. Its data file is a copy of the records it publishes, made by its own sync script, so both sites carry the same verified facts and verification dates. When this file changes, run the CondoWPB sync and open a PR there too.
+
+## Hero photograph
+
+| File | What it is | Source |
+|---|---|---|
+| `public/images/private-schools/private-school-classroom.webp` | 2000x1333 WebP hero, served through `next/image` (`fill`, `sizes="100vw"`, `priority`) | Photo by 2y.kang, Unsplash: <https://unsplash.com/photos/an-empty-classroom-with-wooden-desks-and-windows-dFohf_GUZJ0>. Free to use under the Unsplash License (checked December 14, 2026). Taken in Japan, so it cannot be mistaken for a school in the directory. No people, no school name or logo. |
+| `public/images/private-schools/private-school-classroom-og.jpg` | 1200x630 crop of the same photo, used as the Open Graph and Twitter image | Same |
+
+The hero carries a visible credit that says the photo is illustrative and not a school in the directory. CondoWPB uses the same two files at the same paths.
+
+## Analytics (GA4, through `trackEvent` in `src/lib/analytics.ts`)
+
+No event carries personal data or search text.
+
+| Event | Fired by | Parameters |
+|---|---|---|
+| `page_view` (automatic) | Any visit to `/private-schools` | GA4 defaults |
+| `private_school_outbound` | School website, admissions and tuition links on each card | `school_id`, `link_type` (`website` / `admissions` / `tuition`), `area` |
+| `private_school_filter` | Each filter change, the first use of the search box per page view, and Clear filters | `filter` (`area` / `grades` / `program` / `affiliation` / `search` / `reset`), `value` (a fixed option id, `all`, or `used` for search) |
+| `schools_resource_click` | The three links in the Schools & Education section on every community, city, neighborhood and club page (`src/components/SchoolsClickTracker.tsx`) | `link` (`greatschools` / `district-locator` / `district-locator-adjacent` / `private-directory`), `community` (page slug), `page_path` |
+
+Directory visits from city and neighborhood pages are `schools_resource_click` with `link = private-directory`, broken down by `community` or `page_path`.
+
+## Where the directory is linked from
+
+- The Schools & Education section on every community page (`npm run audit:schools -- <base url>` confirms each renders it once; 139 of 139 on December 14, 2026).
+- The home page research tiles and the footer.
+- Blog articles that discuss schools (three or more mentions of "school", not counting Old School Square) get one neutral "Researching schools?" note above the disclaimer, in `src/app/blog/[slug]/page.tsx`. It names no school and pairs no school with a place.
+
+
+Last full link audit: December 14, 2026. 260 links, 245 OK, 15 refused the audit user agent (Cardinal Newman, Oxbridge, Palm Beach Day, Saint Andrew's, King's Academy) and all 15 load in a browser. None broken.
