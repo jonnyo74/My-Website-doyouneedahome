@@ -7,6 +7,13 @@ function singerIslandHomesUrl(minPrice = 400000) {
   return `https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1${ylopoLocationParams(search.locations)}&s[propertyTypes][0]=house&s[minPrice]=${minPrice}`
 }
 
+// Port Salerno's house search (see YLOPO_CITY_SEARCHES). Ylopo has no Port
+// Salerno city, so a city=Port Salerno link finds nothing.
+function portSalernoHomesUrl(params: string) {
+  const search = getYlopoCitySearch('Port Salerno')!
+  return `https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1${ylopoLocationParams(search.locations)}&s[propertyTypes][0]=house${params}`
+}
+
 export type CommunityType = 'City' | 'Neighborhood'
 
 export type CommunityVideoData = {
@@ -2715,9 +2722,9 @@ export const cities: CommunityItem[] = [
       '/images/port-salerno/local-manatees-inline.jpg',
     ],
     savedSearches: [
-      { label: 'Inland Homes', sublabel: '$400K – $550K', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20Salerno&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[minPrice]=400000&s[maxPrice]=550000' },
-      { label: 'Canal Homes with Docks', sublabel: 'Private dock access', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20Salerno&s[locations][0][state]=FL&s[propertyTypes][0]=house&s[amenities][0]=sa_waterfront&s[minPrice]=500000' },
-      { label: 'Manatee Pocket Waterfront', sublabel: 'Direct Pocket & Intracoastal access', url: 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=Port%20Salerno&s[locations][0][state]=FL&s[amenities][0]=sa_waterfront&s[minPrice]=800000' },
+      { label: 'Inland Homes', sublabel: '$400K – $550K', url: portSalernoHomesUrl('&s[minPrice]=400000&s[maxPrice]=550000') },
+      { label: 'Canal Homes with Docks', sublabel: 'Private dock access', url: portSalernoHomesUrl('&s[amenities][0]=sa_waterfront&s[minPrice]=500000') },
+      { label: 'Manatee Pocket Waterfront', sublabel: 'Direct Pocket & Intracoastal access', url: portSalernoHomesUrl('&s[amenities][0]=sa_waterfront&s[minPrice]=800000') },
     ],
     lat: 27.1494, lng: -80.1944,
   },
