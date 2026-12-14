@@ -46,6 +46,7 @@ const search = (propertyTypes: string[]) => guideSearchUrl('Boca Raton', BROKEN_
 
 export const BROKEN_SOUND: LocalGuide = {
   slug: 'broken-sound',
+  factsBelowListings: true,
   name: 'Broken Sound',
   club: true,
   citySlug: 'boca-raton',
@@ -132,7 +133,7 @@ export const BROKEN_SOUND: LocalGuide = {
         note: 'Who may play which course, and when, depends on your membership category and the season. The club’s current rules control.',
       },
       points: [
-        { title: 'PGA TOUR Champions', text: 'The Old Course has hosted PGA TOUR Champions events since 2007. Check the Tour for the current schedule.' },
+        { title: 'PGA TOUR Champions', text: 'The Old Course has hosted PGA TOUR Champions golf since 2007, including the James Hardie Pro Football Hall of Fame Invitational. Check the Tour for the current schedule.' },
         { title: 'Practice', text: 'The Old Course has a double-sided range and short-game area; the club also runs a golf academy with indoor hitting bays.' },
         { title: 'Waiting lists', text: 'Golf categories have had waiting lists. Ask where each list stands before you assume you can play right after closing.' },
       ],
@@ -161,14 +162,14 @@ export const BROKEN_SOUND: LocalGuide = {
       eyebrow: 'Required with your home',
       title: 'How membership works',
       paragraphs: [
-        'Under the club’s General Rules, anyone who buys a Broken Sound residence must become a member, apply, and pay a capital contribution. You then choose a category. A Florida appeals court described the same requirement in Share v. Broken Sound Club (2021).',
+        'Under the club’s General Rules, anyone who buys a Broken Sound residence must become a member, apply, and pay a capital contribution. You then choose a category. Ask the club for its current Bylaws and Rules before you contract.',
       ],
       points: [
-        { title: 'Categories', text: 'Sports is the minimum for new buyers. New (Club) Course and Old Course add golf access. An older Social category is closed to new members.' },
+        { title: 'Categories', text: 'Sports is the minimum for new buyers and includes racquets and limited play on the Club Course. New (Club) Course adds priority golf there plus summer play on the Old Course; Old Course covers both courses. An older Social category is closed to new members.' },
         { title: 'One per home', text: 'You apply after the contract is signed, and membership does not issue before closing.' },
-        { title: 'When you sell', text: 'Membership ends with the sale. It is not sold privately to your buyer; the buyer applies on their own.' },
+        { title: 'When you sell', text: 'You cannot resign while you own the home. When you sell, the membership goes back to the club and your buyer applies separately. If you are moving to another home, ask about carrying it with you.' },
         { title: 'Refunds', text: 'Terms differ by when a membership was bought. Ask the club what applies to a new member today, and ask a seller what applies to theirs.' },
-        { title: 'Renting', text: 'A tenant may use the membership with club approval, within limits, and the owner keeps paying dues.' },
+        { title: 'Renting', text: 'With club approval a tenant may use your membership, for no more than 12 months and only once for that tenant. You keep paying dues and give up your own use during the lease.' },
         { title: 'Ask for in writing', text: 'Current contribution, dues, assessments, service charges, any food and beverage minimum, and cart fees.' },
       ],
       membershipCta: true,
@@ -270,7 +271,7 @@ export const BROKEN_SOUND: LocalGuide = {
   ],
   faqs: [
     { q: 'Is club membership required to buy in Broken Sound?', a: 'Yes. The club’s General Rules require a purchaser of a Broken Sound residence to become a member and pay a capital contribution. Sports is the minimum category for new buyers.' },
-    { q: 'Do I have to buy a golf membership?', a: 'No. The Sports category meets the requirement. Golf categories add course access and have had waiting lists.' },
+    { q: 'Do I have to buy a golf membership?', a: 'No. The Sports category meets the requirement and allows limited rounds on the Club Course. Golf categories add more access and have had waiting lists.' },
     { q: 'How many villages are there?', a: 'Twenty-eight, from golf villa condominiums to custom estate homes.' },
     { q: 'Is Broken Sound in the City of Boca Raton?', a: 'Yes. The residential villages are inside city limits.' },
     { q: 'Can I rent out my home?', a: 'Leasing is governed by the club, master and village rules together, and a tenant’s club use is limited. Read the documents for the address before you buy to lease.' },
@@ -278,7 +279,6 @@ export const BROKEN_SOUND: LocalGuide = {
   ],
   sources: [
     { label: 'Broken Sound Club General Rules and Regulations (amended through January 2024)', url: 'https://www.brokensoundclub.org/files/01%2017%202024%20BSC%20Rules%20and%20Regs.pdf' },
-    { label: 'Share v. Broken Sound Club, Fla. 4th DCA, March 2021', url: 'https://flcourts-media.flcourts.gov/content/download/724183/opinion/201244_DC05_03102021_100225_i.pdf' },
     { label: 'Club real estate page: villages', url: 'https://www.brokensoundclub.org/realestate' },
     { label: 'Club community map', url: 'https://www.brokensoundclub.org/files/BSC%20Community%20Map%206-8-26.1.pdf' },
     { label: 'Club: The Old Course', url: 'https://www.brokensoundclub.org/ochistory' },

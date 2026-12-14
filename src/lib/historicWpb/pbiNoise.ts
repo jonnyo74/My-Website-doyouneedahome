@@ -15,6 +15,6 @@ const DNL65: LngLat[] = [[-80.13054, 26.68391], [-80.12659, 26.68485], [-80.1216
 
 /** The two contours as map zones, quieter band first so the louder one draws on top. */
 export const PBI_NOISE_ZONES: GuideMapZone[] = [
-  { label: 'PBI 2024 average noise 60 dB or more (approximate)', rings: [DNL60], tone: 'light' },
-  { label: 'PBI 2024 average noise 65 dB or more, the FAA compatibility threshold (approximate)', rings: [DNL65], tone: 'strong' },
+  { label: 'DNL 60 contour, airport’s modeled 2024 noise (our tracing, approximate)', rings: [DNL60], tone: 'light' },
+  { label: 'DNL 65 contour, the FAA compatibility threshold (our tracing, approximate)', rings: [DNL65], tone: 'strong' },
 ]

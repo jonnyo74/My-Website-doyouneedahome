@@ -42,6 +42,7 @@ const search = (propertyTypes: string[]) => guideSearchUrl('Boca Raton', BOCA_WE
 
 export const BOCA_WEST: LocalGuide = {
   slug: 'boca-west',
+  factsBelowListings: true,
   name: 'Boca West',
   club: true,
   citySlug: 'boca-raton',
@@ -100,12 +101,12 @@ export const BOCA_WEST: LocalGuide = {
       eyebrow: 'Village directory',
       title: 'The villages of Boca West',
       paragraphs: [
-        'Boca West has 38 named villages and 56 residential associations, because several villages are split into more than one. Start by deciding between a condo, a townhome or villa, and a single-family house, then search within the villages that fit.',
+        'The master association’s directory names 38 villages. Several are run by more than one association, so its representative list counts 56 residential associations, and the club’s own material refers to 55 villages. Start by deciding between a condo, a townhome or villa, and a single-family house, then search within the villages that fit.',
       ],
       directory: {
         noun: 'village',
         entries: villageEntries('Boca Raton', BOCA_WEST_VILLAGES),
-        note: 'Home counts, years and ownership form are from county parcel records. Styles and settings come from the on-site brokerage’s village pages; views vary by unit and lot. Some “townhome” villages are legally condominiums. Where no village search is linked, use the full Boca West search and check the address.',
+        note: 'Home counts are from county parcel records, using the master association’s unit count where two units are combined; years and ownership form are from county records. Styles and settings come from the on-site brokerage’s village pages; views vary by unit and lot. Some “townhome” villages are legally condominiums. Where no village search is linked, use the full Boca West search and check the address.',
       },
     },
     {
@@ -114,15 +115,15 @@ export const BOCA_WEST: LocalGuide = {
       eyebrow: 'The courses',
       title: 'Four courses, redesigned over time',
       paragraphs: [
-        'The courses carry the names of Arnold Palmer, Fazio and Pete Dye for their later redesigns. Golf on this land goes back to the late 1960s, when Arvida built it for guests of the Boca Raton hotel.',
+        'The club credits its four courses to Arnold Palmer, Jim Fazio and Pete Dye. Golf on this land goes back to the late 1960s, when Arvida built it for guests of the Boca Raton hotel.',
       ],
       table: {
         label: 'Boca West golf courses',
-        head: ['Course', 'Redesign', 'Note'],
+        head: ['Course', 'Design', 'Note'],
         rows: [
-          ['Palmer I', 'Arnold Palmer with Ed Seay, 1997', 'Fry/Straka rebuild started in 2026. Ask whether it has reopened.'],
-          ['Fazio II', 'Tom Fazio, 1997; Jim Fazio, 2005', 'Southeast side of the community'],
-          ['Palmer III', 'Arnold Palmer with Ed Seay, 1999', 'Central and northeast villages'],
+          ['Palmer I', 'Arnold Palmer, 1997', 'Fry/Straka rebuild started in 2026. Ask whether it has reopened.'],
+          ['Fazio II', 'Jim Fazio, 2005', 'Southeast side of the community'],
+          ['Palmer III', 'Arnold Palmer, 1999', 'Central and northeast villages'],
           ['Dye IV', 'Pete Dye, 2006', 'Northwest villages'],
         ],
         note: 'Tee access and booking rules depend on membership category. The club also has a driving range and short-game area.',
@@ -152,14 +153,13 @@ export const BOCA_WEST: LocalGuide = {
       eyebrow: 'Required with your home',
       title: 'How membership works',
       paragraphs: [
-        'Anyone who takes title in Boca West must become at least a Social member and stay in good standing while they own. Admission needs a sponsor, an application and approval by the club’s Board of Governors.',
+        'Membership is required to own in Boca West, with a sponsor, an application and approval by the club’s Board of Governors. Club membership materials describe Social as the required base, with Racquet and Golf added to it; confirm the current categories with the club.',
       ],
       points: [
-        { title: 'Categories', text: 'Social is the required base. Racquet and Golf are add-ons, and Golf includes racquets.' },
-        { title: 'Timing', text: 'Approval is required before closing, so build it into your contract dates.' },
-        { title: 'Distance rules', text: 'Older club material limits golf and tennis for owners who also live within 75 miles. Ask the club whether that applies to you.' },
-        { title: 'Leasing', text: 'Lessees on longer leases may apply for privileges, and the owner gives them up for that term.' },
-        { title: 'When you sell', text: 'Membership is returned through the club with the sale of the home. Ask what, if anything, is refunded.' },
+        { title: 'Three separate obligations', text: 'The club, the master association and your village association each set their own terms. Read all three.' },
+        { title: 'Timing', text: 'Ask whether club approval is needed before closing, and allow time for it in your contract dates.' },
+        { title: 'Other homes and tenants', text: 'Ask how golf and racquet access applies if you keep another home nearby, and what a tenant may use.' },
+        { title: 'When you sell', text: 'Ask what happens to your membership when you sell, and what, if anything, is refunded.' },
         { title: 'Ask for in writing', text: 'Current joining fee, dues, add-ons, cart or trail fees, any food and beverage minimum and any assessment.' },
       ],
       membershipCta: true,

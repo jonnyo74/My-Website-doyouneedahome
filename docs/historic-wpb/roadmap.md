@@ -1,6 +1,6 @@
 # Historic West Palm Beach: neighborhood and blog roadmap
 
-Batches 1 to 3 are live (2026-12-12, PRs #252, #254, #260). With it, all 15 residential City districts have a guide; the 4 commercial and institutional districts get none. Each neighborhood page follows `docs/historic-neighborhood-playbook.md` and reuses the El Cid guide layout from the Batch 1 refurbishment once it is merged. These pages are tracked in the "Historic West Palm Beach" section of `COMMUNITY-AUDIT-TRACKER.md`, separately from the 27-page refurbishment backlog.
+Batches 1 to 3 are live (2026-12-12, PRs #252, #254, #260). With it, all 15 residential City districts have a guide; the 4 commercial and institutional districts get none. Each neighborhood page follows `docs/historic-community-development-playbook.md` and reuses the El Cid guide layout from the Batch 1 refurbishment once it is merged. These pages are tracked in the "Historic West Palm Beach" section of `COMMUNITY-AUDIT-TRACKER.md`, separately from the 27-page refurbishment backlog.
 
 When a page is built, add its `guide` link to its district in `src/lib/historicWpb/content.ts`. The hub card and comparison row then link to it, and the guide-link test in `src/lib/historicWpb.test.ts` must list it in the same PR.
 

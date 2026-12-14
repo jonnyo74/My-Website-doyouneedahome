@@ -1,7 +1,7 @@
 # Historic West Palm Beach hub: master brief
 
 John's brief, 2026-12-12, condensed. It works together with
-`docs/historic-neighborhood-playbook.md` (the historical research expansion).
+`docs/historic-community-development-playbook.md` (the historical research expansion).
 Neither replaces the other.
 
 ## Hub

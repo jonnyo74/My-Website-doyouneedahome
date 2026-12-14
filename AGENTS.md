@@ -21,7 +21,7 @@ Read `docs/community-page-standard.md` before building or editing any community 
 - Verify a community exists as a distinct residential community before building or rebuilding its page. A retired, invalid community is not rebuilt, renamed or redirected to an unrelated page.
 - Photography: original photos first. Licensed, accurately labeled Unsplash is an acceptable temporary fallback. Heroes favor lifestyle images; overhead county aerials are for maps and geographic analysis.
 - Listing scopes (active and sold) are specific to the community. A citywide search is never presented as community inventory.
-- Historical and architectural claims need reliable sources. Historic neighborhoods get their own researched history, styles and residents; follow `docs/historic-neighborhood-playbook.md`.
+- Historical and architectural claims need reliable sources. Historic neighborhoods get their own researched history, styles and residents; follow `docs/historic-community-development-playbook.md`.
 - Dade County pine is South Florida slash pine (*Pinus elliottii* var. *densa*), never longleaf pine, and is never called termite-proof or rot-proof.
 - Keep each page's individuality and preserve existing galleries, maps, videos and tools. Prefer evergreen copy.
 - Factual accuracy and working lead capture come before deadlines.

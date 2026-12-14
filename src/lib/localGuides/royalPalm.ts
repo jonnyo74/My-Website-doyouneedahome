@@ -39,6 +39,7 @@ export const ROYAL_PALM_SCOPE: AbacoaScope = {
 
 export const ROYAL_PALM: LocalGuide = {
   slug: 'royal-palm-yacht-cc',
+  factsBelowListings: true,
   name: 'Royal Palm Yacht & Country Club',
   club: true,
   citySlug: 'boca-raton',
@@ -48,7 +49,7 @@ export const ROYAL_PALM: LocalGuide = {
   eyebrow: 'Waterfront and golf community · City of Boca Raton',
   h1: 'Royal Palm Yacht & Country Club Homes for Sale',
   intro:
-    'Royal Palm Yacht & Country Club is a gated neighborhood of single-family homes beside The Boca Raton resort, with lots on the Intracoastal Waterway, on interior canals, on the golf course and on interior streets. The private club of the same name is by invitation, and buying a home does not make you a member.',
+    'Royal Palm Yacht & Country Club is a limited-access neighborhood of single-family homes beside The Boca Raton resort, with staffed entry gates and the association’s own security patrol, with lots on the Intracoastal Waterway, on interior canals, on the golf course and on interior streets. The private club of the same name is by invitation, and buying a home does not make you a member.',
   meta: {
     title: 'Royal Palm Yacht & Country Club Homes for Sale, Boca Raton',
     description:
@@ -74,11 +75,12 @@ export const ROYAL_PALM: LocalGuide = {
     scope: ROYAL_PALM_SCOPE,
     noun: 'homes',
     areaNote: 'Listings the MLS files under the Royal Palm Yacht & Country Club subdivision with a Boca Raton address. Royal Palm Polo, Royal Palm Place and Royal Palm Beach are different places and are left out.',
-    intro: 'Homes and homesites currently listed inside Royal Palm, newest first. Water and golf position vary lot by lot, so check each address. There is no minimum price on this search.',
+    intro: 'Homes currently listed inside Royal Palm, newest first. Vacant homesites are not in this list; use the vacant-homesite search below. Water and golf position vary lot by lot, so check each address. There is no minimum price on this search.',
   },
   searches: [
     { label: 'All Royal Palm homes for sale', href: guideSearchUrl('Boca Raton', ROYAL_PALM_LOCATIONS, {}) },
     { label: 'Single-family homes', href: guideSearchUrl('Boca Raton', ROYAL_PALM_LOCATIONS, { propertyTypes: ['house'] }) },
+    { label: 'Vacant homesites', href: guideSearchUrl('Boca Raton', ROYAL_PALM_LOCATIONS, { propertyTypes: ['land'] }) },
   ],
   sold: {
     id: 'royal-palm-yacht-cc',
@@ -88,7 +90,7 @@ export const ROYAL_PALM: LocalGuide = {
     fullSearchUrl: guideSearchUrl('Boca Raton', ROYAL_PALM_LOCATIONS, { sold: true }),
   },
   soldNoun: 'homes',
-  soldNote: 'Intracoastal, canal, golf and interior lots sell in very different ranges, and a recent sale may be priced for the land. Compare like with like.',
+  soldNote: 'Intracoastal, canal, golf and interior lots sell in very different ranges, and a recent sale may be priced for the land. Vacant-lot sales are not in this list. Compare like with like.',
   sections: [
     {
       id: 'positions',
@@ -160,11 +162,11 @@ export const ROYAL_PALM: LocalGuide = {
       eyebrow: 'Buyer approval and rules',
       title: 'The Royal Palm Improvement Association',
       paragraphs: [
-        'The association is a not-for-profit formed in 1959, separate from the club. It provides security and architectural review and is funded by assessments on each property. Its recorded rules, in the reprint it publishes (revised 2005), matter to your timeline:',
+        'The association is a not-for-profit formed in 1959, separate from the club. It provides security and architectural review and is funded by assessments on each property. Its current applications and its published rules (by-laws revised 2005, with later recorded amendments to check) matter to your timeline:',
       ],
       points: [
-        { title: 'Apply before you close', text: 'Buyers and tenants apply to the association first. Ask how long approval takes before you set a closing date.' },
-        { title: 'Right of first refusal', text: 'The restrictions include one with a 15-day window. Ask how it is applied today.' },
+        { title: 'Apply before you close', text: 'Buyers and tenants apply with the signed contract, and residents attend a mandatory orientation. The association does not issue the estoppel, or approve a lease, until that is done. Ask how long it takes before you set a closing date.' },
+        { title: 'Right of first refusal', text: 'The restrictions include one with a 15-day window, and the current application still refers to that article. Ask who holds it and how it is applied today.' },
         { title: 'Leasing', text: 'One lease term per year, at least six months.' },
         { title: 'Docks and seawalls', text: 'Seawalls, docks, slips and mooring posts need association approval, in addition to permits.' },
         { title: 'Signs and vehicles', text: 'No For Sale or For Rent signs, and no routine driveway parking of boats or trailers.' },
@@ -182,14 +184,14 @@ export const ROYAL_PALM: LocalGuide = {
       title: 'Check the water at the address, not the neighborhood',
       paragraphs: [
         'Waterfront does not mean every boat fits. Date Palm Road crosses the Buccaneer, Butterfly and Fishtail canals on fixed bridges, so the route from a given dock matters. No official canal depths are published.',
-        'Once on the Intracoastal, the routes to the ocean pass drawbridges: north through Camino Real (9 feet closed) to Boca Raton Inlet, or south through Hillsboro Boulevard (21 feet closed) to Hillsboro Inlet (A1A bridge, 13 feet closed). NOAA’s Coast Pilot warns that Boca Raton Inlet is narrow and shoals.',
+        'From the Intracoastal, each route to the ocean passes two drawbridges. North: East Camino Real (9 feet closed), then the A1A bridge at Boca Raton Inlet (23 feet closed). South: Hillsboro Boulevard (21 feet closed), then the A1A bridge at Hillsboro Inlet (13 feet closed), where NOAA also lists a 64-foot power cable. Clearances are NOAA figures above mean high water and change with the tide. NOAA’s Coast Pilot warns about shoaling at Boca Raton Inlet. Have a marine professional confirm the route for your boat.',
       ],
       points: [
         { title: 'Your boat', text: 'Write down length, beam, draft and air draft with the tower or antennas up, then test them against the route.' },
         { title: 'Dock and canal', text: 'Measure depth at low tide, canal width at the lot, dock length and any neighbor’s lift or boat.' },
         { title: 'Seawall', text: 'Get a seawall inspection and ask about cap elevation, repairs and city requirements.' },
         { title: 'Rights and permits', text: 'Confirm dockage rights, lift permits and what the city and association would approve.' },
-        { title: 'Flood and insurance', text: 'FEMA maps effective December 2024 show most lots in zone X and some in AE. Get an elevation certificate and quotes for the address.' },
+        { title: 'Flood and insurance', text: 'On FEMA maps effective December 2024, most lot area is in zone X, but many lots have some AE on the parcel. Check where the house sits, and get an elevation certificate and insurance quotes for the address.' },
         { title: 'Marine survey', text: 'Have a captain or marine surveyor confirm the route before the inspection period ends.' },
       ],
       links: [
@@ -281,6 +283,7 @@ export const ROYAL_PALM: LocalGuide = {
     { label: 'Association declaration of restrictions and by-laws', url: 'https://rpia.net/wp-content/uploads/2022/08/RPIA-Declaration-of-Restrictions-and-ByLaws.pdf' },
     { label: 'Boca Raton Historical Society, The Spanish River Papers', url: 'https://bocahistory.org/wp-content/uploads/2026/05/052-Vol.-XXVII-October-2025.pdf' },
     { label: 'Nicklaus Design: Royal Palm', url: 'https://nicklausdesign.com/course/royalpalm/' },
+    { label: 'NOAA Coast Pilot 4, chapter 10', url: 'https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C10_WEB.pdf' },
     { label: 'NOAA Coast Pilot 4, chapter 12', url: 'https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C12_WEB.pdf' },
     { label: 'FEMA National Flood Hazard Layer', url: 'https://msc.fema.gov/portal/search' },
     { label: 'Palm Beach County property and parcel records', url: 'https://www.pbcpao.gov/' },
@@ -289,11 +292,17 @@ export const ROYAL_PALM: LocalGuide = {
     'DO Homes Group is not the Royal Palm Yacht & Country Club or the Royal Palm Improvement Association and does not sell memberships. Facts were retrieved December 2026. Rules, approvals, membership terms, bridge operations and flood maps change; confirm everything for the address before you sign.',
   map: {
     description: 'Map of the Royal Palm Yacht & Country Club subdivision in Boca Raton',
-    caption: 'Approximate outline drawn around the plat parcels. The golf course point is approximate.',
-    attribution: 'Palm Beach County parcel records',
+    caption: 'Approximate outline drawn around the plat parcels. The golf course point is approximate. Bridge points are the drawbridges on the ocean routes and the fixed Date Palm Road canal crossings. Not for navigation.',
+    attribution: 'County parcels; National Bridge Inventory',
     boundary: ROYAL_PALM_BOUNDARY,
     points: [
       { label: 'Club golf course', detail: 'Club address: 2425 W Maya Palm Drive', position: [-80.0868, 26.336], showLabel: true },
+      { label: 'Camino Real drawbridge', detail: '9 feet closed, north route', position: [-80.07734, 26.33946], showLabel: true },
+      { label: 'Boca Raton Inlet drawbridge', detail: 'A1A, 23 feet closed', position: [-80.07218, 26.33943] },
+      { label: 'Hillsboro Blvd drawbridge', detail: '21 feet closed, south route', position: [-80.08145, 26.3143], showLabel: true },
+      { label: 'Date Palm Road fixed bridge', detail: 'Buccaneer canal', position: [-80.08343, 26.32215] },
+      { label: 'Date Palm Road fixed bridge', detail: 'Butterfly canal', position: [-80.08375, 26.32335] },
+      { label: 'Date Palm Road fixed bridge', detail: 'Fishtail canal', position: [-80.08489, 26.32515] },
     ],
   },
 }

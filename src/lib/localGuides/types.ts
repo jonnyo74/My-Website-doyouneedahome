@@ -119,6 +119,8 @@ export interface LocalGuide {
   }
   /** Extra full-search links that keep the community filter. */
   searches?: GuideLink[]
+  /** Quick facts and jump links follow the listings, keeping the hero compact. */
+  factsBelowListings?: boolean
   /** Required unless `historicDistrict` is set. */
   sold?: SoldConfig
   soldNoun: string

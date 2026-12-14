@@ -5,7 +5,7 @@
 // (branch docs/historic-wpb-research), which give the page number of each
 // source. Claims those files list under "Not verified - do not publish" are
 // left out on purpose. Before adding a fact, follow
-// docs/historic-neighborhood-playbook.md.
+// docs/historic-community-development-playbook.md.
 
 import survey from './surveyStats.json' with { type: 'json' }
 import type { SourceKey } from './sources'
@@ -472,7 +472,7 @@ export interface Person {
 
 export const PEOPLE: Person[] = [
   { name: 'Ralph and Ann Norton', role: 'Resident', district: 'El Cid', text: 'Ralph Norton, a Chicago steel executive and art collector, bought his Barcelona Road house in 1935 and founded the Norton Gallery and School of Art in 1941. Sculptor Ann Weaver Norton married him in 1948; the house and her gardens are now the Ann Norton Sculpture Gardens.', cite: ['nrNorton', 'ansg'] },
-  { name: 'Dr. Alice Frederick Mickens', role: 'Resident', district: 'Historic Northwest', text: 'Civic leader and educator who lived at 801 Fourth Street from about 1917. Her house is on the National Register. She was a friend of Mary McLeod Bethune.', cite: ['nrNorthwest', 'nrMickens'] },
+  { name: 'Dr. Alice Frederick Mickens', role: 'Resident', district: 'Historic Northwest', text: 'Civic leader and educator who lived on Fourth Street from about 1917. Her house is on the National Register. She was a friend of Mary McLeod Bethune.', cite: ['nrNorthwest', 'nrMickens'] },
   { name: 'Clifton Rice', role: 'Resident', district: 'Flamingo Park', text: 'Engineer, contractor and tile importer who lived on Claremore Drive from 1927. His house is individually listed on the National Register for him and for its tile work.', cite: ['nrRice'] },
   { name: 'Charles Chillingworth and Marshall Rinker', role: 'Resident', district: 'El Cid', text: 'The El Cid nomination names El Cid as home to the town’s first attorney, Charles Chillingworth, and to Rinker Materials founder Marshall Rinker, whose house Maurice Fatio designed.', cite: ['nrElCid'] },
   { name: 'Hubert F. Krantz', role: 'Developer or builder', district: 'Prospect Park / Southland Park', text: 'German-born developer of Prospect Park, who built his own Mediterranean Revival house on Argyle Road.', cite: ['nrProspect'] },
@@ -497,7 +497,7 @@ export const HOMES_OF_DISTINCTION: DistinctHome[] = [
   { name: 'Norton House', district: 'El Cid', location: '253 Barcelona Road (Ann Norton Sculpture Gardens, open to the public)', year: '1925; remodeled 1935', style: 'Mediterranean Revival remade as Monterey', designer: 'Remodel by Marion Sims Wyeth; built by E. B. Walton', why: 'Individually listed on the National Register in 1990.', cite: ['nrNorton', 'nrElCid'] },
   { name: 'Clifton Rice House', district: 'Flamingo Park', location: 'Claremore Drive', year: '1927', style: 'Mediterranean Revival', designer: 'Architect recorded as unknown', why: 'Listed in 1996 for Rice and for its tile, cast stone and pecky cypress.', cite: ['nrRice'] },
   { name: 'Alfred J. Comeau House', district: 'Flamingo Park', location: 'Flamingo Drive', year: 'About 1924', style: 'Mediterranean Revival', designer: 'Harvey and Clarke; built by E. B. Walton', why: 'Listed in 2000; the nomination calls it the only known architect-designed private house in Flamingo Park.', cite: ['nrComeauHouse'] },
-  { name: 'Mickens House', district: 'Historic Northwest', location: '801 Fourth Street', year: '1917', style: 'Two-story house', designer: 'Built for Haley Mickens', why: 'Listed in 1985 for Dr. Alice Frederick Mickens.', cite: ['nrMickens', 'nrNorthwest'] },
+  { name: 'Mickens House', district: 'Historic Northwest', location: 'Fourth Street', year: '1917', style: 'Two-story house', designer: 'Built for Haley Mickens', why: 'Listed in 1985 for Dr. Alice Frederick Mickens.', cite: ['nrMickens', 'nrNorthwest'] },
   { name: 'Rinker House', district: 'El Cid', location: 'South Flagler Drive', year: '1938', style: 'Moderne', designer: 'Maurice Fatio', why: 'A rare modern design by a leading Palm Beach architect.', cite: ['nrElCid'] },
   { name: 'Dibble House', district: 'El Cid', location: 'Barcelona Road', year: '1925', style: 'Mediterranean Revival', designer: 'Harvey and Clarke', why: 'One of at least fifteen El Cid houses by the firm.', cite: ['nrElCid'] },
   { name: 'The 32nd Street houses', district: 'Old Northwood', location: '32nd Street', year: '1925', style: 'Mediterranean Revival', designer: 'Craig-Stevens-Volk Company', why: 'Five houses the nomination calls probably John Volk’s earliest Florida work.', cite: ['nrOldNorthwood'] },

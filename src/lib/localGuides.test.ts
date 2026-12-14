@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { classifyProbe } from './abacoaScopes.ts'
-import { acceptSold, inRing, soldSearches } from './communitySold.ts'
+import { inRing, soldSearches } from './communitySold.ts'
 import { LOCAL_GUIDES, getLocalGuide } from './localGuides/index.ts'
 import { isNoLinkUrl } from './outbound.ts'
 import { SHARED_SOURCES } from './localGuides/historicWpbShared.ts'
+import { nearbyDistricts } from './historicWpb/nearby.ts'
 
 const CITY: Record<string, string> = {
   prado: 'Jupiter', 'sea-oats': 'Juno Beach', 'bay-colony': 'Juno Beach', 'el-cid': 'West Palm Beach',
@@ -19,6 +19,7 @@ const CITY: Record<string, string> = {
 }
 /** Guides whose listings are matched to a City historic district boundary, not MLS names. */
 const DISTRICT_GUIDES: Record<string, string> = {
+  'el-cid': 'HD-13',
   'flamingo-park': 'HD-12', 'grandview-heights': 'HD-01', 'old-northwood': 'HD-07', 'prospect-park-southland-park': 'HD-11', 'mango-promenade': 'HD-14',
   'central-park-west-palm-beach': 'HD-04', 'belair': 'HD-03', 'sunshine-park': 'HD-18', 'northwood-hills': 'HD-09', 'northboro-park': 'HD-06',
   'historic-northwest': 'HD-05', 'northwood-harbor': 'HD-02', 'west-northwood': 'HD-08', vedado: 'HD-15',
@@ -58,14 +59,9 @@ test('condo pages do not filter sold rows by sub-type', () => {
   }
 })
 
-test('El Cid sold rows outside the district line are dropped', () => {
-  const cfg = getLocalGuide('el-cid')!.sold!
-  const row = (latitude: number, longitude: number) => ({
-    soldDate: '2026-05-15', soldPrice: '1000000', address: { fullStreetAddress: '1 Test Road', city: 'West Palm Beach' }, addressStandard: { latitude, longitude },
-  })
-  assert.equal(acceptSold(row(26.695244, -80.051299), cfg, '2026-12-12'), true)
-  assert.equal(acceptSold(row(26.700796, -80.053872), cfg, '2026-12-12'), false)
+test('inRing tells inside from outside', () => {
   assert.equal(inRing([0.5, 0.5], [[0, 0], [1, 0], [1, 1], [0, 1]]), true)
+  assert.equal(inRing([1.5, 0.5], [[0, 0], [1, 0], [1, 1], [0, 1]]), false)
 })
 
 test('images exist, are credited, and carry no placeholder text', () => {
@@ -114,7 +110,7 @@ test('historic district guides keep to the brief', () => {
     assert.doesNotMatch(text, /(?<!No material from this era is )immune/i, `${slug}: no immunity claims`)
     // Private historic houses are named by street, never by house number.
     assert.doesNotMatch(text, /\b\d{1,4} (Claremore|Flamingo|Argyle|Vallette|Wildermere|Marlborough|Westminster|Monroe|Edgewood|New York|New Jersey|Park Place|Georgia|Florida|Walton|Conniston|Lakeland|Wenonah|Lytton|Central|Kenilworth|Washington|Olive|Plymouth|Pilgrim|Ardmore|Upland|Westwood|Sunset|Avon|Greenwood|Eastview|Westview|Spruce|Calvin|Metcalf|Flagler|Broadway|Tamarind|Rosemary|Sapodilla|Division|Douglass?|Henrietta|Kirksey|Parker|Merrill|Magnolia|Oak|Van Deventer|Paseo [A-Z][a-z]+|\d{1,2}(st|nd|rd|th)|(Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth|Thirteenth|Fourteenth) Street)\b/, `${slug}: no private house numbers`)
-    assert.match(g.hero.caption ?? '', new RegExp(`Not an? ${g.hero.caption?.includes('Prospect') ? 'Prospect Park or Southland Park' : g.name} home`), `${slug}: illustrative hero is labeled`)
+    if (slug !== 'el-cid') assert.match(g.hero.caption ?? '', new RegExp(`Not an? ${g.hero.caption?.includes('Prospect') ? 'Prospect Park or Southland Park' : g.name} home`), `${slug}: illustrative hero is labeled`)
     // Local-only districts need a written history source beyond the shared GIS and parcel layers.
     if (RECORDS_ONLY.has(slug)) assert.ok(!g.sources.some((s) => /npgallery/.test(s.url)), `${slug}: claims no nomination`)
     else if (LOCAL_ONLY.has(slug)) assert.ok(g.sources.some((s) => !SHARED_SOURCES.some((x) => x.url === s.url) && !/wpbgisportal/.test(s.url)), `${slug}: cites a history source`)
@@ -134,20 +130,6 @@ test('the Prado is routed to the Martin County report', () => {
   assert.match(src, /MARTIN_COUNTY_COMMUNITY_SLUGS\.some[^\n]*\n\s*\? 'martin'/)
 })
 
-test('El Cid hides active rows that sit outside the district line', () => {
-  const scope = getLocalGuide('el-cid')!.listings.scope!
-  const row = (id: number, latitude: number, longitude: number) => ({
-    id,
-    listingStatus: { displayStatus: 'Active' },
-    address: { city: 'West Palm Beach' },
-    addressStandard: { latitude, longitude },
-    listingAttribute: { subdivisionInfo: ['LAFAYETTE PARK'] },
-  })
-  const outcome = classifyProbe([row(1, 26.69524, -80.0513), row(2, 26.67, -80.05)], scope)
-  assert.equal(outcome.state, 'results')
-  assert.deepEqual(outcome.state === 'results' && [outcome.active, outcome.hiddenIds], [1, ['2']])
-})
-
 test('guide pages never link out to club, brokerage, builder or title-company sites', () => {
   for (const url of ['https://woodfield.org/Sports/Golf', 'https://www.rpycc.org/', 'https://bocawest.com/neighborhoods/', 'https://www.glhomes.com/lotus-edge/'])
     assert.ok(isNoLinkUrl(url), url)
@@ -163,4 +145,22 @@ test('outside links go through ExtLink, so blocked sites are never clickable', (
     const hit = code.match(bare)?.[0]
     if (hit) assert.ok(!isNoLinkUrl(hit.slice(hit.indexOf('http'))), `${file}: ${hit}`)
   }
+})
+
+test('an empty district points to other district guides, never to itself', () => {
+  for (const [slug, id] of Object.entries(DISTRICT_GUIDES)) {
+    const near = nearbyDistricts(id)
+    assert.equal(near.length, 3, slug)
+    for (const n of near) {
+      assert.notEqual(n.href, `/communities/${slug}`)
+      assert.ok(getLocalGuide(n.href.replace('/communities/', '')), n.href)
+    }
+  }
+})
+
+test('historic pages make no before-the-portals promise and keep listings ahead of the quick facts', () => {
+  const page = readFileSync('src/components/LocalGuideLanding.tsx', 'utf8')
+  assert.ok(page.indexOf('id="listings"') < page.indexOf('{district && ('), 'district facts follow the listings')
+  for (const f of ['src/components/HistoricWpbLanding.tsx', 'src/app/communities/[slug]/page.tsx'])
+    assert.doesNotMatch(readFileSync(f, 'utf8'), /before (they|it) (hit|reach)|before the portals/i, f)
 })

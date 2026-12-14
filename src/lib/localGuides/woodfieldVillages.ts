@@ -69,7 +69,7 @@ export const WOODFIELD_VILLAGES: VillageRecord[] = [
     name: 'Devon Place',
     type: 'Single-family',
     homes: 49,
-    built: '1988 to 2018',
+    built: '1988 to 2026',
     note: 'Golf (holes 14, 15).',
     plats: ["DEVON PLACE"],
     mls: ["Devon Place", "Devon Place At Woodfield Country Club"],
