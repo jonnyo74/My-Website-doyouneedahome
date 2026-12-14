@@ -39,8 +39,9 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: PATH },
-  openGraph: { title, description, url: PATH },
-  twitter: { card: 'summary_large_image', title, description },
+  // Next replaces the layout's openGraph and twitter objects, so the default share image is repeated here.
+  openGraph: { title, description, url: PATH, siteName: 'DO Homes Group', type: 'website', images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'DO Homes Group — Palm Beach County Real Estate' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/images/og-image.jpg'] },
 }
 
 // City pages on this site, by directory area. Navigation only: these are the
