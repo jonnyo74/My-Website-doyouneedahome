@@ -1,6 +1,6 @@
 // Crawl a running site and check the Schools & Education section on every
-// community page: exactly one per page, both links present, and each page points
-// at the district and GreatSchools city its slug maps to.
+// community page: exactly one per page, all three links present, and each page
+// points at the district, GreatSchools city and directory area its slug maps to.
 //
 //   npm run audit:schools -- http://localhost:3000          # structure on every page
 //   npm run audit:schools -- http://localhost:3000 --live   # also fetch every outbound URL
@@ -8,7 +8,7 @@
 // Exits non-zero on any failure, so it can gate a deploy.
 import fs from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { CITY_PLACES, DISTRICTS, allSchoolsUrls, greatSchoolsUrl, schoolsPlace } from '../src/lib/schools.ts'
+import { CITY_PLACES, DISTRICTS, allSchoolsUrls, greatSchoolsUrl, privateDirectoryHref, schoolsPlace } from '../src/lib/schools.ts'
 
 const args = process.argv.slice(2)
 const base = (args.find((a) => a.startsWith('http')) ?? 'http://localhost:3000').replace(/\/$/, '')
@@ -42,6 +42,7 @@ for (const slug of slugs) {
   const wantDistrict = DISTRICTS[place.district].locatorUrl
   if (!hrefs.includes(wantGs)) problems.push(`${slug}: missing GreatSchools link ${wantGs}`)
   else if (!hrefs.includes(wantDistrict)) problems.push(`${slug}: missing district link ${wantDistrict}`)
+  else if (!hrefs.includes(privateDirectoryHref(place))) problems.push(`${slug}: missing private directory link ${privateDirectoryHref(place)}`)
   else if (!/target="_blank"[^>]*rel="noopener noreferrer"|rel="noopener noreferrer"[^>]*target="_blank"/.test(section)) problems.push(`${slug}: links lack target/rel`)
   else { ok++; rows.push([slug, place.district, wantGs]) }
 }

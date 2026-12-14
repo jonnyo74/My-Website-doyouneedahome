@@ -5,7 +5,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {
-  CITY_PLACES, DISTRICTS, PLACE_OVERRIDES, allSchoolsUrls, greatSchoolsUrl, schoolsPlace, GREATSCHOOLS_FLORIDA,
+  CITY_PLACES, DISTRICTS, PLACE_OVERRIDES, allSchoolsUrls, greatSchoolsUrl, privateDirectoryHref, schoolsPlace, GREATSCHOOLS_FLORIDA,
 } from '../src/lib/schools.ts'
 
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
@@ -90,6 +90,37 @@ test('the component has one fixed id, opens links in a new tab safely and carrie
   assert.match(src, /target: '_blank', rel: 'noopener noreferrer'/)
   assert.match(src, /School attendance boundaries and enrollment eligibility are subject to change/)
   assert.match(src, /independently verify school\s+assignments by property address/)
+  assert.match(src, /Private school admission is decided by each school, not by\s+property address/)
+})
+
+test('the private directory card opens the area the page is in, by county, not mailing city', () => {
+  const href = (slug, parent) => privateDirectoryHref(schoolsPlace(slug, parent))
+  assert.equal(href('jupiter'), '/private-schools#area-north-county')
+  assert.equal(href('abacoa', 'jupiter'), '/private-schools#area-north-county')
+  assert.equal(href('preston-estates-pga-national'), '/private-schools#area-north-county')
+  assert.equal(href('singer-island'), '/private-schools#area-central')
+  assert.equal(href('wellington'), '/private-schools#area-western')
+  assert.equal(href('ocean-ridge'), '/private-schools#area-south-county')
+  // Martin County places open the Martin County area, whatever the mailing city.
+  assert.equal(href('jupiter-island', 'jupiter'), '/private-schools#area-martin')
+  assert.equal(href('prado'), '/private-schools#area-martin')
+  for (const slug of ['hobe-sound', 'stuart', 'palm-city', 'port-salerno']) assert.equal(href(slug), '/private-schools#area-martin', slug)
+  // The directory covers Palm Beach and Martin only, so St. Lucie gets the top of the page.
+  assert.equal(href('port-st-lucie'), '/private-schools')
+  // Every Palm Beach County place lands on an area, so no page falls back by accident.
+  for (const [k, p] of [...Object.entries(CITY_PLACES), ...Object.entries(PLACE_OVERRIDES)])
+    if (p.district === 'palm-beach') assert.match(privateDirectoryHref(p), /#area-/, `${k} has no directory area`)
+})
+
+test('the component renders three cards with the directory link', () => {
+  const src = read('src/components/SchoolsEducation.tsx')
+  assert.equal(src.match(/className=\{(cardCls|`\$\{cardCls\}[^`]*`)\}/g)?.length, 3)
+  assert.match(src, /Explore Our Private School Directory/)
+  assert.match(src, /href=\{privateDirectoryHref\(place\)\}/)
+  // The card must not pull the school records into client bundles: schools.ts may
+  // only import the data-free areas module.
+  assert.doesNotMatch(read('src/lib/schools.ts'), /from '\.\/privateSchools(\.ts)?'/)
+  assert.doesNotMatch(read('src/lib/privateSchoolAreas.ts'), /from '[^']*privateSchools(\.json|\.ts)?'/)
 })
 
 test('no community page carries school lists, ratings, rankings or assignments of its own', () => {

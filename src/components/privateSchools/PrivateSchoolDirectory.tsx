@@ -2,6 +2,7 @@
 
 import ExtLink from '@/components/ExtLink'
 import { trackEvent } from '@/lib/analytics'
+import { areaAnchor, type AreaKey } from '@/lib/privateSchoolAreas'
 import Link from 'next/link'
 import { useState } from 'react'
 
@@ -175,7 +176,7 @@ export default function PrivateSchoolDirectory({
         const inArea = schools.filter((s) => s.area === a.key)
         const visibleHere = inArea.filter(visible).length
         return (
-          <section key={a.key} id={`area-${a.key}`} aria-labelledby={`area-${a.key}-heading`} hidden={visibleHere === 0} className="mt-12 scroll-mt-24">
+          <section key={a.key} id={areaAnchor(a.key as AreaKey)} aria-labelledby={`area-${a.key}-heading`} hidden={visibleHere === 0} className="mt-12 scroll-mt-24">
             <div className="flex flex-col gap-1 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h3 id={`area-${a.key}-heading`} className="font-serif text-2xl font-semibold text-slate-900">
