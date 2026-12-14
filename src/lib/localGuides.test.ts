@@ -15,7 +15,7 @@ const CITY: Record<string, string> = {
   'central-park-west-palm-beach': 'West Palm Beach', 'belair': 'West Palm Beach', 'sunshine-park': 'West Palm Beach',
   'northwood-hills': 'West Palm Beach', 'northboro-park': 'West Palm Beach',
   'historic-northwest': 'West Palm Beach', 'northwood-harbor': 'West Palm Beach', 'west-northwood': 'West Palm Beach', vedado: 'West Palm Beach',
-  'harbour-isles': 'West Palm Beach',
+  'harbour-isles': 'West Palm Beach', 'boynton-gardens': 'Boynton Beach',
 }
 /** Guides whose listings are matched to a City historic district boundary, not MLS names. */
 const DISTRICT_GUIDES: Record<string, string> = {

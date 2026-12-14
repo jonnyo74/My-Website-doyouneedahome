@@ -11,8 +11,8 @@ import { neighborhoodLocations } from './ylopoAliases.ts'
  * was asked of the Ylopo feed once on 2026-12-12. Their links go to the parent
  * city and say so. Take a slug out once its search returns homes.
  */
-export const CITYWIDE_ONLY = new Set([
-  'boynton-beach-gardens',
+export const CITYWIDE_ONLY = new Set<string>([
+  // Empty since 2026-12-14: boynton-beach-gardens became the boynton-gardens guide.
 ])
 
 export function neighborhoodSearch({ slug, name, city, neighborhood }: {

@@ -1,5 +1,6 @@
 import { BAY_COLONY } from './bayColony.ts'
 import { BOCA_WEST } from './bocaWest.ts'
+import { BOYNTON_GARDENS } from './boyntonGardens.ts'
 import { BROKEN_SOUND } from './brokenSound.ts'
 import { BELAIR } from './belair.ts'
 import { CENTRAL_PARK } from './centralPark.ts'
@@ -36,6 +37,8 @@ export const LOCAL_GUIDES: LocalGuide[] = [
   HISTORIC_NORTHWEST, NORTHWOOD_HARBOR, WEST_NORTHWOOD, VEDADO,
   // North Palm Beach (2026-12-12): name scope kept to the recorded plat line.
   HARBOUR_ISLES,
+  // Boynton Beach (2026-12-14): renamed from boynton-beach-gardens, plat-line scope.
+  BOYNTON_GARDENS,
 ]
 
 export function getLocalGuide(slug: string): LocalGuide | undefined {

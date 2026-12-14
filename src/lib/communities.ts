@@ -997,7 +997,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Fort Lauderdale Airport (FLL)', time: '40 min' },
       { destination: 'Brightline (Boca Station)', time: '15 min' },
     ],
-    linkedNeighborhoods: ['boynton-beach-gardens'],
+    linkedNeighborhoods: ['boynton-gardens'],
     priceRanges: [
       { type: 'Condos & Villas', range: '$400K – $550K', minPrice: 400000, maxPrice: 550000, propertyTypes: ['condo'] },
       { type: 'Single-Family Homes', range: '$400K – $900K', minPrice: 400000, propertyTypes: ['house'] },
@@ -4398,16 +4398,19 @@ export const neighborhoods: CommunityItem[] = [
 
   // ── BOYNTON BEACH ────────────────────────────────────────────
   {
-    slug: 'boynton-beach-gardens',
-    name: 'Boynton Beach Gardens',
+    // Rendered by LocalGuideLanding from lib/localGuides/boyntonGardens.ts. Renamed
+    // 2026-12-14 from boynton-beach-gardens (301 in next.config.ts): the recorded
+    // community is Boynton Gardens, unincorporated, with a Boynton Beach address.
+    slug: 'boynton-gardens',
+    name: 'Boynton Gardens',
     type: 'Neighborhood',
     region: 'Boynton Beach',
-    description: 'An established residential neighborhood with low-traffic interior streets and convenient access to shopping.',
+    description: 'A community of 38 townhouses and 7 single-family homes on the north side of West Boynton Beach Boulevard, in unincorporated Palm Beach County.',
     overview:
-      'Boynton Beach Gardens offers established single-family homes on interior streets, close to local retail, dining, and I-95 access.',
+      'Boynton Gardens is a recorded community of 38 townhouses and 7 single-family homes built from 1998 to 2002, in unincorporated Palm Beach County with a Boynton Beach mailing address.',
     quickFacts: [
-      { label: 'Homes', value: 'Single-family homes' },
-      { label: 'Amenities', value: 'Shops, parks' },
+      { label: 'Homes', value: '38 townhouses, 7 single-family' },
+      { label: 'Jurisdiction', value: 'Unincorporated Palm Beach County' },
     ],
   },
 
