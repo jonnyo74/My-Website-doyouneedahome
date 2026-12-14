@@ -23,6 +23,8 @@ import type { GuidePhoto, GuideSection, LocalGuide } from '@/lib/localGuides/typ
 import { SITE_URL } from '@/lib/site'
 import { DISTRICTS } from '@/lib/historicWpb/content'
 import { nearbyDistricts } from '@/lib/historicWpb/nearby'
+import GuideTracker from '@/components/localGuide/GuideTracker'
+import type { ClubInquiryType } from '@/lib/clubInquiry'
 
 /** Hub district names by City id, for the district-matched listing blocks. */
 const DISTRICT_NAMES = Object.fromEntries(DISTRICTS.map((d) => [d.id, d.name]))
@@ -62,6 +64,14 @@ export default function LocalGuideLanding({
   const fullSearch = listings.scope ? scopeFullSearchUrl(listings.scope) : null
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
   const jumpId = `${slug}-jump-links`
+  const parent = guide.breadcrumbParent === undefined ? { label: guide.cityName, href: `/communities/${guide.citySlug}` } : guide.breadcrumbParent
+  const inquiryTypes = [...new Set<ClubInquiryType>([
+    ...(guide.club ? (['membership-fees', 'membership-check'] as const) : []),
+    ...(guide.inquiryTypes ?? []),
+    ...(guide.heroInquiry ? [guide.heroInquiry.type] : []),
+    ...guide.sections.flatMap((s) => (s.inquiry ? [s.inquiry.type] : [])),
+    'private-showing', 'listing-alerts', 'ownership-costs', 'recent-sales', 'home-valuation',
+  ])]
   // Historic district guides keep the hero short so the listings start high; the
   // rest of the introduction, the facts and the section links follow the listings.
   const [firstSentence, ...more] = guide.intro.split(/(?<=[.!?]) (?=[A-Z“])/)
@@ -83,7 +93,7 @@ export default function LocalGuideLanding({
     itemListElement: [
       ['Home', `${SITE_URL}/`],
       ['Communities', `${SITE_URL}/communities`],
-      [guide.cityName, `${SITE_URL}/communities/${guide.citySlug}`],
+      ...(parent ? [[parent.label, `${SITE_URL}${parent.href}`]] : []),
       [name, page],
     ].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })),
   }
@@ -116,6 +126,7 @@ export default function LocalGuideLanding({
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqSchema)} />
 
       <DeferredContactCta untilPast={jumpId} />
+      <GuideTracker community={slug} />
 
       <section className="border-b border-slate-200 bg-gradient-to-b from-sky-50 via-amber-50/50 to-white">
         <div className={`relative w-full sm:aspect-[21/9] ${district ? 'aspect-[2/1] sm:max-h-[420px]' : 'aspect-[4/3] sm:max-h-[560px]'}`}>
@@ -131,8 +142,12 @@ export default function LocalGuideLanding({
               <li aria-hidden="true">/</li>
               <li><Link href="/communities" className="hover:text-slate-900">Communities</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href={`/communities/${guide.citySlug}`} className="hover:text-slate-900">{guide.cityName}</Link></li>
-              <li aria-hidden="true">/</li>
+              {parent && (
+                <>
+                  <li><Link href={parent.href} className="hover:text-slate-900">{parent.label}</Link></li>
+                  <li aria-hidden="true">/</li>
+                </>
+              )}
               <li aria-current="page" className="text-slate-900">{name}</li>
             </ol>
           </nav>
@@ -152,7 +167,9 @@ export default function LocalGuideLanding({
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
                 <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
-                <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>
+                {guide.heroInquiry
+                  ? <InquiryLink type={guide.heroInquiry.type} className={btnOutline}>{guide.heroInquiry.label}</InquiryLink>
+                  : <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>}
               </div>
               {!guide.factsBelowListings && <Overview guide={guide} jump={jump} jumpId={jumpId} />}
             </>
@@ -170,7 +187,7 @@ export default function LocalGuideLanding({
               </h2>
             </div>
             {fullSearch ? (
-              <ExtLink href={fullSearch} {...ext} className={`text-sm ${textLink}`}>View All Listings →</ExtLink>
+              <ExtLink href={fullSearch} {...ext} data-track="view-all" className={`text-sm ${textLink}`}>View All Listings →</ExtLink>
             ) : (
               <Link href={`${HUB}#listings`} className={`text-sm ${textLink}`}>All historic district listings →</Link>
             )}
@@ -328,7 +345,7 @@ export default function LocalGuideLanding({
             <ClubInquiry
               community={name}
               defaultType="private-showing"
-              types={[...(guide.club ? (['membership-fees', 'membership-check'] as const) : []), 'private-showing', 'listing-alerts', 'ownership-costs', 'recent-sales', 'home-valuation']}
+              types={inquiryTypes}
               labels={{ 'private-showing': 'Request a showing' }}
             />
           </div>
@@ -441,6 +458,7 @@ function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; sha
         )}
         {s.directory && <div className="mt-8"><GuideDirectory directory={s.directory} /></div>}
         {s.membershipCta && <div className="mt-8"><ClubMembershipCta community={guide.name} slug={guide.slug} secondary="membership-check" /></div>}
+        {s.inquiry && <div className="mt-8"><InquiryLink type={s.inquiry.type} className={btnPrimary}>{s.inquiry.label}</InquiryLink></div>}
         {links.length > 0 && (
           <ul className="mt-6 flex flex-col gap-2 text-sm">
             {links.map((l) => (

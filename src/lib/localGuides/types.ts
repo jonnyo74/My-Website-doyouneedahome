@@ -5,6 +5,7 @@
 
 import type { AbacoaScope } from '../abacoaScopes.ts'
 import type { SoldConfig } from '../communitySold.ts'
+import type { ClubInquiryType } from '../clubInquiry.ts'
 
 export interface GuidePhoto {
   src: string
@@ -30,6 +31,10 @@ export interface GuideDirectoryEntry {
   details: string
   /** A full search kept to this village, only where its MLS names were checked. */
   searchUrl?: string
+  /** Short labelled facts shown as a list on the card (a building directory). */
+  facts?: { label: string; value: string }[]
+  /** One photo of this entry, only where the subject was identified. */
+  photo?: GuidePhoto
 }
 
 export interface GuideDirectory {
@@ -37,6 +42,8 @@ export interface GuideDirectory {
   noun: string
   entries: GuideDirectoryEntry[]
   note?: string
+  /** Label for the type filter, default "home type". */
+  typeLabel?: string
 }
 
 export interface GuideSection {
@@ -53,6 +60,8 @@ export interface GuideSection {
   /** Renders the shared membership-fee request block under this section (club pages). */
   membershipCta?: boolean
   links?: GuideLink[]
+  /** A call to action that opens the page's inquiry form with this topic chosen. */
+  inquiry?: { type: ClubInquiryType; label: string }
   /** Short line printed under the section in small type. */
   note?: string
   /** The section that carries the community map, when the page has one. */
@@ -89,6 +98,16 @@ export interface LocalGuide {
   /** The /communities/{citySlug} page this one belongs to. */
   citySlug: string
   cityName: string
+  /**
+   * The breadcrumb between Communities and this page. Defaults to the city page.
+   * `null` leaves it out, for a place that is its own municipality and belongs to
+   * no city page on the site (Jupiter Island).
+   */
+  breadcrumbParent?: GuideLink | null
+  /** Inquiry topics added to the page's form, ahead of the standard ones. */
+  inquiryTypes?: ClubInquiryType[]
+  /** Replaces the hero's valuation button, for pages where another request leads. */
+  heroInquiry?: { type: ClubInquiryType; label: string }
   /** Mailing address parts for structured data. */
   locality: string
   postalCode: string

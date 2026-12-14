@@ -487,7 +487,7 @@ export const cities: CommunityItem[] = [
       { label: 'Hospitals nearby', value: 'Jupiter Medical Center (top-rated), Palm Beach Gardens Medical Center' },
       { label: 'Shopping & dining', value: 'Harbourside Place, Riverwalk, Downtown at The Gardens, Legacy Place, Gardens Mall' },
     ],
-    linkedNeighborhoods: ['abacoa', 'jupiter-inlet-colony', 'jupiter-country-club', 'admirals-cove', 'loxahatchee-club', 'jonathans-landing', 'jupiter-yacht-club', 'trump-national-jupiter', 'bears-club', 'sonoma-isles', 'prado', 'jupiter-island', 'mallory-creek', 'newhaven', 'antigua', 'windsor-park', 'valencia', 'martinique', 'canterbury-place', 'osceola-woods', 'dakota', 'tuscany', 'charleston-court'],
+    linkedNeighborhoods: ['abacoa', 'jupiter-inlet-colony', 'jupiter-country-club', 'admirals-cove', 'loxahatchee-club', 'jonathans-landing', 'jupiter-yacht-club', 'trump-national-jupiter', 'bears-club', 'sonoma-isles', 'prado', 'mallory-creek', 'newhaven', 'antigua', 'windsor-park', 'valencia', 'martinique', 'canterbury-place', 'osceola-woods', 'dakota', 'tuscany', 'charleston-court'],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $900K', minPrice: 450000, maxPrice: 900000, propertyTypes: ['condo', 'townhouse'] },
       { type: 'Gated Communities', range: '$700K – $1.5M', minPrice: 700000, maxPrice: 1500000, propertyTypes: ['house'] },
@@ -2097,7 +2097,7 @@ export const cities: CommunityItem[] = [
       'Bathtub Beach (Hutchinson Island) — a reef-protected tidal pool beach with calm, shallow water at low tide',
       'Jonathan Dickinson State Park — 11,500 acres of wilderness 20 min south in Hobe Sound',
       'Martin County Equestrian Trails — preserved green space and equestrian corridors throughout the county',
-      'Peck Lake and Hobe Sound National Wildlife Refuge — 735 acres of pristine barrier island and Intracoastal habitat',
+      'Peck Lake and Hobe Sound National Wildlife Refuge — 1,091 acres of pristine barrier island and Intracoastal habitat',
     ],
     hospitals: [
       { name: 'Cleveland Clinic Martin North Hospital', url: 'https://my.clevelandclinic.org', note: 'Full-service Cleveland Clinic facility — Stuart' },
@@ -2388,7 +2388,7 @@ export const cities: CommunityItem[] = [
     localLoves: [
       'Jonathan Dickinson State Park — 11,500 acres of Florida wilderness with kayak eco-tours, camping, fishing, and some of the most pristine river scenery in the state',
       'Blowing Rocks Preserve (Jupiter Island) — a Nature Conservancy preserve protecting the state\'s largest Anastasia limestone rock formation, extraordinary beach and snorkeling access',
-      'Hobe Sound National Wildlife Refuge — 735 acres of protected barrier island and Intracoastal habitat with rare sea turtle nesting beaches',
+      'Hobe Sound National Wildlife Refuge — 1,091 acres of protected barrier island and Intracoastal habitat with rare sea turtle nesting beaches',
       'Hobe Sound Beach — a quiet, natural barrier island beach with sea turtle nesting in season',
       'Bridge Road shops and restaurants — the community\'s small independent downtown strip with a genuine local character',
       'Florida East Coast Railway history — Hobe Sound\'s original character was shaped by Flagler\'s railroad era and the wealthy families who wintered here',
@@ -2431,7 +2431,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Port St. Lucie', time: '35 min' },
       { destination: 'West Palm Beach', time: '45 min' },
     ],
-    linkedNeighborhoods: [],
+    linkedNeighborhoods: ['jupiter-island'],
     priceRanges: [
       { type: 'Mainland Single-Family', range: '$400K – $900K', minPrice: 400000, maxPrice: 900000, propertyTypes: ['house'] },
       { type: 'Barrier Island Cottages & Homes', range: '$700K – $3M+', minPrice: 700000, propertyTypes: ['house'] },
@@ -2923,16 +2923,13 @@ export const neighborhoods: CommunityItem[] = [
   {
     slug: 'jupiter-island',
     name: 'Jupiter Island',
-    // Scoped in lib/ylopoAliases: the island is filed under Hobe Sound.
     type: 'Neighborhood',
-    region: 'Jupiter',
-    // Tested as type: 'City' — Ylopo has a Jupiter Island city record but it
-    // returns no listings AND no trends, so the page ends up worse off than it
-    // is here, where it at least borrows Jupiter's trends and article cluster.
-    // Leave it as a Jupiter neighborhood until Ylopo's island data improves.
-    description: 'An ultra-exclusive barrier island community with oceanfront estates and exceptional privacy.',
+    // The Town of Jupiter Island, Martin County. The page is the local guide in
+    // lib/localGuides/jupiterIsland.ts, listed under Hobe Sound (its mailing city).
+    region: 'Treasure Coast',
+    description: 'The Town of Jupiter Island, a Martin County municipality of about 500 single-family homes on the barrier island between the Atlantic and the Intracoastal. No condominiums.',
     overview:
-      'Jupiter Island is one of the most exclusive coastal addresses in Martin County, ideal for luxury buyers seeking oceanfront living with the highest level of privacy.',
+      'The Town of Jupiter Island runs about nine miles north from the Palm Beach County line. It is separate from the Town of Jupiter, Jupiter Inlet Colony and mainland Hobe Sound, and has its own building department and beach district.',
     photos: [
       '/images/jupiter-island/jupiter-island-estate-palms-beach.jpg',
       '/images/jupiter-island/jupiter-island-lawn-catamaran.jpg',
@@ -2944,9 +2941,10 @@ export const neighborhoods: CommunityItem[] = [
     photoCredits: ['Photo: John Oliver'],
     photoNote: 'Photographed from the water by John Oliver. Homes pictured are not necessarily for sale.',
     quickFacts: [
-      { label: 'Homes', value: 'Oceanfront estate homes' },
-      { label: 'Amenities', value: 'Private beaches, luxury privacy' },
+      { label: 'Homes', value: 'About 500 single-family homes; no condominiums' },
+      { label: 'County', value: 'Martin County' },
     ],
+    dateModified: '2026-12-12',
   },
   {
     slug: 'sea-oats',
@@ -4207,13 +4205,14 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Seven Bridges',
     type: 'Neighborhood',
     region: 'Delray Beach',
-    description: 'A modern gated community with lakefront homes and resort-style clubhouse amenities.',
+    description: 'A gated GL Homes community of 701 single-family homes built 2015 to 2020 in the Agricultural Reserve west of Delray Beach, with a clubhouse and no golf.',
     overview:
-      'Seven Bridges is known for elegant estates and a resort-style clubhouse with pools, dining, a fitness center and tennis. There is no golf course.',
+      'Seven Bridges is a GL Homes community of 701 single-family homes in unincorporated Palm Beach County with Delray Beach mailing addresses, between Lyons Road and State Road 7 about a mile south of Atlantic Avenue. It has a clubhouse with pools, fitness and tennis, and no golf course. It is a different community from The Bridges and Boca Bridges.',
     quickFacts: [
-      { label: 'Homes', value: 'Luxury estates and executive homes' },
+      { label: 'Homes', value: '701 single-family homes by GL Homes, built 2015 to 2020' },
       { label: 'Amenities', value: 'Clubhouse, resort pool, fitness center, tennis (no golf)' },
     ],
+    dateModified: '2026-12-12',
   },
   // ── WELLINGTON ───────────────────────────────────────────────
   // No 'wellington-country-club' entry: there is no such club. The record that
@@ -4372,13 +4371,14 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Delaire Country Club',
     type: 'Neighborhood',
     region: 'Delray Beach',
-    description: 'A luxury private golf community with refined estate living and an intimate club atmosphere.',
+    description: 'A private, membership-required country club community of about 320 single-family homes on 27 holes of golf in the City of Delray Beach, east of Military Trail.',
     overview:
-      'Delaire Country Club features lush grounds, elegant homes, and upscale club amenities in one of Boca Raton\'s most intimate private settings.',
+      'Delaire Country Club is a private club community in the City of Delray Beach: 326 lots on three plats around 27 holes of golf, with tennis and a clubhouse. Membership is required of homeowners.',
     quickFacts: [
-      { label: 'Homes', value: 'Resort-style luxury residences' },
-      { label: 'Amenities', value: 'Golf, dining, social club, tennis' },
+      { label: 'Homes', value: '326 single-family lots on three plats' },
+      { label: 'Amenities', value: '27 holes of golf, Har-Tru tennis, clubhouse dining' },
     ],
+    dateModified: '2026-12-12',
   },
 
   // ── DELRAY BEACH ─────────────────────────────────────────────
@@ -4387,13 +4387,14 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Seagate',
     type: 'Neighborhood',
     region: 'Delray Beach',
-    description: 'A private waterfront community with canal homes, private docks, and direct Intracoastal access.',
+    description: 'A 1950s-platted neighborhood of single-family homes on the Delray Beach barrier island between the Intracoastal and A1A, about a third of them on the water.',
     overview:
-      'Seagate is ideal for boaters seeking access to the Intracoastal and Atlantic Ocean from a private, established Delray Beach neighborhood.',
+      'Seagate is a neighborhood of about 150 homes on three plats in the City of Delray Beach, east of the Intracoastal off South Ocean Boulevard. 47 lots face the Intracoastal or a canal. It shares its name with a hotel, a beach club and a golf club whose memberships do not come with a home.',
     quickFacts: [
-      { label: 'Homes', value: 'Waterfront estate homes' },
-      { label: 'Amenities', value: 'Private boat docks, canal access' },
+      { label: 'Homes', value: 'About 150 single-family homes and townhouses' },
+      { label: 'Waterfront', value: '33 Intracoastal and 14 canal lots' },
     ],
+    dateModified: '2026-12-12',
   },
 
   // ── BOYNTON BEACH ────────────────────────────────────────────
@@ -4497,113 +4498,30 @@ export const neighborhoods: CommunityItem[] = [
     name: 'Jupiter Yacht Club',
     type: 'Neighborhood',
     region: 'Jupiter',
-    description: 'Five mid-rise condominium buildings and a separately owned marina of about 80 slips on the Intracoastal in Jupiter, with the public Riverwalk running along the water and Harbourside Place a short walk north.',
-    metaTitle: 'Jupiter Yacht Club Condos & Boat Slips | Jupiter, FL',
-    metaDescription: 'Jupiter Yacht Club: five Intracoastal condo buildings on US-1, a marina of about 80 slips bought separately, drawbridge-only access to the inlet, and Harbourside Place on foot. What to check before you buy.',
-    heroHeading: 'Jupiter Yacht Club Condos & Boat Slips',
+    // The page is the local guide in lib/localGuides/jupiterYachtClub.ts; these
+    // fields feed directory cards and must agree with it.
+    description: 'Five six-story condominium buildings with 150 homes around a 79-slip marina on the Intracoastal in Jupiter, just west of US-1 and south of Indiantown Road. Slips are sold separately.',
+    metaTitle: 'Jupiter Yacht Club Condos for Sale | Jupiter, FL',
+    metaDescription: 'Jupiter Yacht Club condos for sale: live listings, recent sales, the five buildings compared, the 79-slip marina, bridges, condo inspections and a buyer checklist.',
     overview:
-      'Jupiter Yacht Club is a gated waterfront condominium community on the Intracoastal Waterway, on the east side of US-1 just south of the Indiantown Road bridge. It is five mid-rise buildings, the Pointe, the Admiral, the Mariner, the Commodore and the Anchorage, built between about 2002 and 2006 and standing six to seven stories. Residences are large for a condo: mostly two to four bedrooms, from roughly 2,000 to more than 3,500 square feet under air, many with wide Intracoastal views. The buildings are not interchangeable. The Pointe, the original building, has two-story penthouses on top and ground-floor residences with a private staircase from the patio down to the marina.\n\nTwo things set it apart from every other condo in Jupiter. The first is the marina: about 80 boat slips on the property, sold as their own condominium units, so a slip is a separate purchase from a residence. The second is location. The Town of Jupiter\'s public Riverwalk runs along the marina, and Harbourside Place, with its restaurants, hotel and amphitheater, is a short walk north under the bridge. Café des Artistes, a French bakery and bistro, and Dive Bar Restaurant sit right on the marina, and the ocean beaches are a few minutes away by car. Very few addresses in northern Palm Beach County let you keep a boat below your building and walk to dinner.',
-    placeNotes: [
-      {
-        heading: 'The Pointe: penthouses upstairs, stairs to the marina downstairs',
-        body: 'The Pointe, at 340 S US-1, is the original Jupiter Yacht Club building, finished around 2002, and it has two layouts you will not find in the other four. At the top are two-story penthouses. At the bottom, the ground-floor residences have a private staircase from the patio straight down to the marina, so if you also own or rent a slip nearby, your boat can be a few steps from your back door. That combination is rare in a Jupiter condo and it prices accordingly. Because slips are sold separately, a ground-floor unit does not come with the slip below it: ask which slips are closest, whether any are for sale or rent, and what they would cost before you pay for the stairs.',
-      },
-      {
-        heading: 'A slip is a separate purchase from a condo',
-        body: 'The Jupiter Yacht Club marina is its own condominium, and its slips are individually owned units. Published counts differ: Waterway Guide lists 79 slips, while the Town of Jupiter\'s Riverwalk page says 89, so ask the marina association for the current number. Buying a residence does not come with a slip, and owning a slip does not require owning a residence. Slips change hands on the MLS like any other property, and some owners rent theirs out. If a boat is the reason you are looking here, price the slip and the residence as two transactions, and check the slip\'s length, beam, depth and dock position against your boat before you commit to either. Waterway Guide lists the largest vessel at 65 feet and about 5 feet of depth at mean low water.',
-        links: [{ label: 'Communities with kayak launches and slips', href: '/communities-with-kayak-launches' }],
-      },
-      {
-        heading: 'Getting to the ocean: two drawbridges, no fixed bridge',
-        body: 'By boat, the Jupiter Inlet is about two miles north. The route passes under two bridges, and both open: the Indiantown Road bascule bridge (about 35 feet of clearance closed, opening on the hour and half hour) and the rebuilt US-1 bridge, which FDOT reopened in 2025 with up to 42 feet of clearance and opens on demand. There is no fixed bridge between the marina and the inlet, which is why sportfishing boats and taller vessels can keep a slip here. Bridge schedules can change, so check the current rules before you plan around them.',
-      },
-      {
-        heading: 'The kayak launch is the Town\'s, not the condo\'s',
-        body: 'The public Riverwalk passes through the property along the marina, and the Town of Jupiter lists the Jupiter Yacht Club stretch as a Riverwalk point of interest with public parking and public day slips. That makes the waterfront feel like part of the community, but the path, the day docks and any paddle launching along it are public, open to everyone, and not an amenity of the condominium. Buyers sometimes hear otherwise, so it is worth knowing going in.',
-        links: [{ label: 'The Jupiter Riverwalk guide', href: '/blog/jupiter-riverwalk-florida' }],
-      },
-      {
-        heading: 'Several associations, not one',
-        body: 'Each building sits under a condominium association (the Commodore and the Anchorage share one), a master property owners\' association covers the shared grounds, and the marina has its own condominium association. A buyer who owns a residence and a slip pays into more than one of them. Ask for every budget, the most recent milestone inspection and structural integrity reserve study that Florida law now requires for condo buildings of three stories or more, and any special assessments, adopted or under discussion, for each association you will belong to.',
-      },
-    ],
+      'Jupiter Yacht Club is five condominium buildings, built 2002 to 2005, around a marina basin on the east shore of the Intracoastal, between US-1 and the water just south of Indiantown Road. The marina is its own condominium of 79 slips, each bought separately.',
     quickFacts: [
-      { label: 'Homes', value: 'Five condo buildings: the Pointe, Admiral, Mariner, Commodore and Anchorage' },
-      { label: 'Built', value: 'About 2002 to 2006, six and seven stories' },
-      { label: 'Residences', value: 'Mostly 2 to 4 bedrooms, roughly 2,000 to 3,500+ sq ft' },
-      { label: 'Marina', value: 'About 80 individually owned slips, up to 65 ft' },
-      { label: 'Ocean access', value: 'About 2 miles to the Jupiter Inlet through two drawbridges; no fixed bridge' },
-      { label: 'Walk to', value: 'Harbourside Place, the Riverwalk, the Plaza Down Under, Café des Artistes and Dive Bar' },
-      { label: 'Beach', value: 'A few minutes by car to the ocean beaches' },
-      { label: 'Security', value: 'Gated' },
-    ],
-    priceRanges: [
-      { type: 'Condo Residences', range: '$1.2M – $2.6M', propertyTypes: ['condo'] },
-      { type: 'Boat Slips (marina condo)', range: '$250K – $325K asking' },
-    ],
-    highlights: [
-      'Intracoastal frontage with a marina of about 80 slips on the property',
-      'No fixed bridge between the marina and the Jupiter Inlet',
-      'Large condo floor plans, mostly two to four bedrooms and 2,000+ sq ft',
-      'The Pointe: two-story penthouses and ground-floor residences with private stairs down to the marina',
-      'Parking under the buildings, pools, fitness rooms and social rooms',
-      'The public Riverwalk runs along the marina, with Café des Artistes and Dive Bar Restaurant on the water',
-      'A few minutes by car to the ocean beaches',
-      'Harbourside Place restaurants, hotel and amphitheater a short walk north',
-      'Burt Reynolds Park boat ramps and the Jupiter Inlet a short drive or ride north',
-    ],
-    lifestyle:
-      'Daily life here runs along the water. The Riverwalk gives you a morning walk that starts at your building, coffee and a pastry at Café des Artistes are a short stroll along the marina, and dinner or an event at Harbourside Place is a walk under the Indiantown Road bridge rather than a drive. On Sundays the Green & Artisan Market sets up at the Plaza Down Under under the same bridge. The trade-off for that convenience is activity: the Riverwalk is public, Harbourside draws crowds on weekends and during events, and US-1 is a busy road. Before you buy, visit on a Friday night and a Sunday morning, not only a quiet weekday, and pick a building and a side of the building with that in mind.',
-    localLoves: [
-      'Walking to dinner or an event at Harbourside Place along the Riverwalk',
-      'Breakfast at Café des Artistes and a drink at Dive Bar, both on the marina',
-      'A few minutes to the beach',
-      'Morning walks on the Riverwalk from the front door',
-      'Sunday Green & Artisan Market under the Indiantown Road bridge',
-      'Watching the December holiday boat parade from the water',
-    ],
-    dining: [
-      'Harbourside Place — The Woods Jupiter, Ruth\'s Chris, Tommy Bahama Restaurant, Calaveras Cantina and more, a short walk north',
-      'Café des Artistes — French bakery and bistro on the Jupiter Yacht Club marina, breakfast through dinner',
-      'Dive Bar Restaurant — on the water at the Jupiter Yacht Club marina, on the Riverwalk',
-    ],
-    outdoorActivities: [
-      'The Jupiter Riverwalk, running along the marina',
-      'Boating to the Jupiter Inlet and offshore, about two miles north by water',
-      'Burt Reynolds Park boat ramps and non-motorized launch beach',
-    ],
-    commuteTimes: [
-      { destination: 'Harbourside Place', time: 'Walk, about 5–10 min' },
-      { destination: 'Jupiter Inlet (by boat)', time: 'About 2 miles' },
-      { destination: 'I-95 at Indiantown Road', time: '10–15 min' },
-    ],
-    faqs: [
-      { q: 'Does buying a condo at Jupiter Yacht Club come with a boat slip?', a: 'No. The marina is a separate condominium and its slips, about 80 of them, are individually owned, so a slip is its own purchase. You also do not need to own a residence to own a slip. Slips come up for sale on the MLS, and some owners rent theirs.' },
-      { q: 'Are there fixed bridges between Jupiter Yacht Club and the ocean?', a: 'No. The route to the Jupiter Inlet, about two miles north, passes under the Indiantown Road and US-1 bridges, and both are drawbridges. The Indiantown Road bridge opens on the hour and half hour; the rebuilt US-1 bridge opens on demand. Confirm current bridge schedules before relying on them.' },
-      { q: 'How big a boat fits at Jupiter Yacht Club?', a: 'Waterway Guide lists the largest vessel at 65 feet, with about 5 feet of depth at mean low water. Slips vary in length and beam, so check the specific slip against your boat before you buy or rent it.' },
-      { q: 'Is Jupiter Yacht Club a 55+ community?', a: 'None of the listings or public sources we reviewed describe it as age-restricted. Confirm with the association documents for the specific building before you buy.' },
-      { q: 'Does Jupiter Yacht Club have a kayak launch?', a: 'Not as a condo amenity. The Town of Jupiter\'s public Riverwalk runs along the marina, with public day slips and public parking. It is open to everyone and is not a private feature of the community.' },
-      { q: 'Which Jupiter Yacht Club building has penthouses and marina access from the unit?', a: 'The Pointe, the original building at 340 S US-1. It has two-story penthouses on top, and its ground-floor residences have a private staircase from the patio down to the marina. Slips are sold separately, so confirm which slip you could buy or rent near a given unit.' },
-      { q: 'What restaurants are at Jupiter Yacht Club?', a: 'Two sit right on the marina along the Riverwalk: Café des Artistes, a French bakery and bistro, and Dive Bar Restaurant. Harbourside Place and its restaurants are a short walk north under the Indiantown Road bridge.' },
-      { q: 'Can you walk to Harbourside Place from Jupiter Yacht Club?', a: 'Yes. Harbourside Place is just north of the Indiantown Road bridge, a short walk along the Riverwalk and under the bridge, past the Plaza Down Under.' },
-      { q: 'What should I ask for before buying at Jupiter Yacht Club?', a: 'The budgets for every association you will belong to (your building\'s, the master association\'s and the marina\'s if you buy a slip), the building\'s milestone inspection and structural integrity reserve study, any current or proposed special assessments, pet and leasing rules, and the flood zone and insurance for the specific unit.' },
-    ],
-    keyLinks: [
-      { label: 'Town of Jupiter — Riverwalk map and points of interest', url: 'https://www.jupiter.fl.us/234/Riverwalk-Map-Points-of-Interest', category: 'Riverwalk' },
-      { label: 'Jupiter Yacht Club Marina', url: 'https://jycmarina.com/', category: 'Marina' },
-      { label: 'Harbourside Place', url: 'https://harboursideplace.com/', category: 'Dining & Entertainment' },
+      { label: 'Homes', value: '150 condominiums in five buildings' },
+      { label: 'Built', value: '2002 to 2005, six floors' },
+      { label: 'Marina', value: '79 slips, each its own condominium unit' },
+      { label: 'Ocean access', value: 'About 2 miles to Jupiter Inlet through two drawbridges' },
     ],
     photos: [
       '/images/jupiter/IMG_6972.webp',
+      '/images/jupiter-yacht-club/pointe/jyc-pointe-2018-205.webp',
+      '/images/jupiter-yacht-club/mariner/jyc-mariner-2018-204.webp',
+      '/images/jupiter-yacht-club/marina/jyc-marina-2018-218.webp',
+      '/images/jupiter-yacht-club/marina/jyc-marina-2018-220.webp',
       '/images/jupiter/IMG_6963.webp',
-      '/images/jupiter/IMG_6967.webp',
-      '/images/jupiter/IMG_6962.webp',
-      '/images/jupiter/IMG_6965.webp',
-      '/images/jupiter/IMG_6970.webp',
     ],
     photoCredits: ['Photo by John Oliver', 'Photo by John Oliver', 'Photo by John Oliver', 'Photo by John Oliver', 'Photo by John Oliver', 'Photo by John Oliver'],
-    lat: 26.931, lng: -80.073,
-    dateModified: '2026-09-30',
+    lat: 26.9293, lng: -80.0794,
+    dateModified: '2026-12-12',
   },
   {
     slug: 'trump-national-jupiter',
@@ -5141,7 +5059,7 @@ export const neighborhoods: CommunityItem[] = [
 // metadata see the pages; none of the generic fields below is rendered for them.
 export const avenirHoods: CommunityItem[] = HOODS.map((h) => ({
   slug: h.slug,
-  name: `${h.name} at Avenir`,
+  name: h.fullName,
   type: 'Neighborhood',
   region: 'Palm Beach Gardens',
   description: h.lede,

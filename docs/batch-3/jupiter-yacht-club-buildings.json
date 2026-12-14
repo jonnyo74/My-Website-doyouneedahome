@@ -1,0 +1,3515 @@
+{
+ "community": "Jupiter Yacht Club (Town of Jupiter, Palm Beach County, FL)",
+ "accessed": "2026-12-12",
+ "tagsKey": "[V] official/primary, [S] secondary, [U] unverified, [GIS] computed, [CONFLICT] sources disagree",
+ "totals": {
+  "residentialUnits": 150,
+  "commercialUnits": 5,
+  "slipUnits": 79,
+  "tag": "[V]",
+  "sources": [
+   "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)",
+   "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+  ]
+ },
+ "buildings": [
+  {
+   "building": "The Pointe",
+   "marketedNameToAddressMapping": {
+    "value": "The Pointe = 340 S US Highway 1",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) (name is in the recorded condo name)"
+    ]
+   },
+   "officialCondoName": {
+    "value": "POINTE AT JUPITER YACHT CLUB COND (LEGAL1 truncated; Sunbiz association: THE POINTE AT JUPITER YACHT CLUB CONDOMINIUM ASSOCIATION, INC.)",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) field LEGAL1/SUBDIV_NAME"
+    ]
+   },
+   "associationName": {
+    "value": "THE POINTE AT JUPITER YACHT CLUB CONDOMINIUM ASSOCIATION, INC.",
+    "documentNumber": "N02000001795",
+    "dateFiled": "2002-03-12",
+    "status": "ACTIVE",
+    "tag": "[V]",
+    "sources": [
+     "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName (FL Division of Corporations detail page; accessed 2026-12-12)"
+    ]
+   },
+   "addresses": {
+    "value": [
+     "340 S US Highway 1, Jupiter, FL 33477"
+    ],
+    "unitNumbers": [
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "401",
+     "402",
+     "403",
+     "404",
+     "405",
+     "406",
+     "407",
+     "408",
+     "501",
+     "502",
+     "503",
+     "504",
+     "505",
+     "506",
+     "507",
+     "508",
+     "601",
+     "602",
+     "603",
+     "604",
+     "605",
+     "606",
+     "607",
+     "608"
+    ],
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)",
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "residentialUnits": {
+    "value": 48,
+    "tag": "[V]",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) DOR_UC 004 count at this address",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "commercialUnits": null,
+   "unitsByFloorDigit": {
+    "value": {
+     "1": 8,
+     "2": 8,
+     "3": 8,
+     "4": 8,
+     "5": 8,
+     "6": 8
+    },
+    "tag": "[GIS]",
+    "note": "Leading digit of the unit number; a proxy for floor, not a verified floor count.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "yearBuilt": {
+    "value": 2002,
+    "tag": "[V]",
+    "note": "Tax-roll actual year built; not the certificate-of-occupancy date that s. 553.899 uses.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) ACT_YR_BLT",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) YRBLT"
+    ]
+   },
+   "floors": {
+    "value": 6,
+    "tag": "[S]+[GIS]",
+    "note": "Unit numbers run 1xx to 6xx [GIS]; Compass lists 6 stories for 340, 400 and 700 [S]. No official story count found. Parking level, if any, not established.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)",
+     "https://www.compass.com/building/jupiter-yacht-club-jupiter-fl/756848855294458357/"
+    ]
+   },
+   "livingAreaSqFt": {
+    "min": 1990,
+    "max": 3969,
+    "median": 2506,
+    "tag": "[V]",
+    "note": "Tax-roll total living area per unit; brokerage copy says 2,400-4,500 sq ft [S][CONFLICT].",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) TOT_LVG_AR"
+    ]
+   },
+   "parcelPcnPrefix": {
+    "value": "304341064300",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "centroidLngLat": {
+    "value": [
+     -80.080851,
+     26.929888
+    ],
+    "tag": "[GIS]",
+    "note": "Centroid of the FEMA USA Structures footprint matched to this address.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "footprintPolygon": {
+    "value": [
+     [
+      -80.081004,
+      26.9296319
+     ],
+     [
+      -80.0809822,
+      26.9296721
+     ],
+     [
+      -80.080915,
+      26.9296428
+     ],
+     [
+      -80.0808877,
+      26.929693
+     ],
+     [
+      -80.0810783,
+      26.929776
+     ],
+     [
+      -80.0808551,
+      26.930188
+     ],
+     [
+      -80.0808775,
+      26.9301978
+     ],
+     [
+      -80.0808666,
+      26.9302179
+     ],
+     [
+      -80.080676,
+      26.9301349
+     ],
+     [
+      -80.080725,
+      26.9300445
+     ],
+     [
+      -80.080669,
+      26.9300201
+     ],
+     [
+      -80.0807234,
+      26.9299196
+     ],
+     [
+      -80.0806674,
+      26.9298952
+     ],
+     [
+      -80.0808471,
+      26.9295636
+     ],
+     [
+      -80.081004,
+      26.9296319
+     ]
+    ],
+    "tag": "[GIS]",
+    "note": "FEMA/ORNL footprint from 2017 imagery, WGS84 [lng,lat]; build_id 25675527, 1529 sq m. Not a survey.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "floodZoneAtCentroid": {
+    "value": "AE, BFE 6 ft NAVD88",
+    "tag": "[GIS]",
+    "sources": [
+     "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28 (panel 12099C0187G, eff. 2024-12-20; accessed 2026-12-12)"
+    ]
+   },
+   "notes": [
+    "Units 603-606 are the four largest in the community (3,582-3,969 sq ft) [V]; whether they are two-story is not shown in any record read [U].",
+    "Northernmost residential building [GIS].",
+    "Association status: Active; last event Reinstatement 2008-12-09 [V]."
+   ],
+   "condoParcelPolygon": {
+    "value": [
+     [
+      -80.0805238,
+      26.9306887
+     ],
+     [
+      -80.0806263,
+      26.9304179
+     ],
+     [
+      -80.0804827,
+      26.9303744
+     ],
+     [
+      -80.0804399,
+      26.9302937
+     ],
+     [
+      -80.0805953,
+      26.9299909
+     ],
+     [
+      -80.0806147,
+      26.9299989
+     ],
+     [
+      -80.0806464,
+      26.9299372
+     ],
+     [
+      -80.0806269,
+      26.9299292
+     ],
+     [
+      -80.080845,
+      26.9295043
+     ],
+     [
+      -80.0808644,
+      26.9295123
+     ],
+     [
+      -80.0808961,
+      26.9294506
+     ],
+     [
+      -80.0808767,
+      26.9294426
+     ],
+     [
+      -80.0809283,
+      26.929342
+     ],
+     [
+      -80.0809323,
+      26.9292245
+     ],
+     [
+      -80.0809753,
+      26.9292256
+     ],
+     [
+      -80.080977,
+      26.9291759
+     ],
+     [
+      -80.0810995,
+      26.929179
+     ],
+     [
+      -80.0811098,
+      26.9292264
+     ],
+     [
+      -80.0810797,
+      26.9292317
+     ],
+     [
+      -80.0811061,
+      26.9293526
+     ],
+     [
+      -80.0813086,
+      26.9296396
+     ],
+     [
+      -80.0813344,
+      26.9296762
+     ],
+     [
+      -80.0813365,
+      26.9296792
+     ],
+     [
+      -80.0813475,
+      26.9296948
+     ],
+     [
+      -80.0813799,
+      26.9297407
+     ],
+     [
+      -80.0814792,
+      26.9298482
+     ],
+     [
+      -80.0812481,
+      26.930016
+     ],
+     [
+      -80.0809485,
+      26.9304105
+     ],
+     [
+      -80.0807925,
+      26.9307821
+     ],
+     [
+      -80.0807773,
+      26.9308183
+     ],
+     [
+      -80.0807665,
+      26.930844
+     ],
+     [
+      -80.0807584,
+      26.9308635
+     ],
+     [
+      -80.0807577,
+      26.930863
+     ],
+     [
+      -80.0805238,
+      26.9306887
+     ]
+    ],
+    "centroidLngLat": [
+     -80.080906,
+     26.930003
+    ],
+    "tag": "[V]/[GIS]",
+    "note": "Condominium parcel polygon from the county layer (shared by every unit record of this condo); covers land, not just the building. Commodore and Anchorage share one polygon.",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   }
+  },
+  {
+   "building": "The Mariner",
+   "marketedNameToAddressMapping": {
+    "value": "The Mariner = 400 S US Highway 1",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "officialCondoName": {
+    "value": "MARINER AT JUPITER YACHT CLUB CONDOMINIUM",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) field LEGAL1/SUBDIV_NAME"
+    ]
+   },
+   "associationName": {
+    "value": "THE MARINER AT JUPITER YACHT CLUB CONDOMINIUM ASSOCIATION, INC.",
+    "documentNumber": "N03000002726",
+    "dateFiled": "2003-03-31",
+    "status": "ACTIVE",
+    "tag": "[V]",
+    "sources": [
+     "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName (FL Division of Corporations detail page; accessed 2026-12-12)"
+    ]
+   },
+   "addresses": {
+    "value": [
+     "400 S US Highway 1, Jupiter, FL 33477"
+    ],
+    "unitNumbers": [
+     "101",
+     "102",
+     "103",
+     "104",
+     "201",
+     "202",
+     "203",
+     "204",
+     "301",
+     "302",
+     "303",
+     "304",
+     "401",
+     "402",
+     "403",
+     "404",
+     "501",
+     "502",
+     "503",
+     "504",
+     "601",
+     "602",
+     "603"
+    ],
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)",
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "residentialUnits": {
+    "value": 23,
+    "tag": "[V]",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) DOR_UC 004 count at this address",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "commercialUnits": {
+    "value": 5,
+    "unitNumbers": [
+     "C-1",
+     "C-2",
+     "C-3",
+     "C-4",
+     "C-5"
+    ],
+    "tag": "[V]",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) DOR_UC 017"
+    ]
+   },
+   "unitsByFloorDigit": {
+    "value": {
+     "1": 4,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 3
+    },
+    "tag": "[GIS]",
+    "note": "Leading digit of the unit number; a proxy for floor, not a verified floor count.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "yearBuilt": {
+    "value": 2003,
+    "tag": "[V]",
+    "note": "Tax-roll actual year built; not the certificate-of-occupancy date that s. 553.899 uses.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) ACT_YR_BLT",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) YRBLT"
+    ]
+   },
+   "floors": {
+    "value": 6,
+    "tag": "[S]+[GIS]",
+    "note": "Unit numbers run 1xx to 6xx [GIS]; Compass lists 6 stories for 340, 400 and 700 [S]. No official story count found. Parking level, if any, not established.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)",
+     "https://www.compass.com/building/jupiter-yacht-club-jupiter-fl/756552932894934237/"
+    ]
+   },
+   "livingAreaSqFt": {
+    "min": 2564,
+    "max": 3183,
+    "median": 2694,
+    "tag": "[V]",
+    "note": "Tax-roll total living area per unit; brokerage copy says 2,400-4,500 sq ft [S][CONFLICT].",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) TOT_LVG_AR"
+    ]
+   },
+   "parcelPcnPrefix": {
+    "value": "304341064500",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "centroidLngLat": {
+    "value": [
+     -80.079487,
+     26.929948
+    ],
+    "tag": "[GIS]",
+    "note": "Centroid of the FEMA USA Structures footprint matched to this address.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "footprintPolygon": {
+    "value": [
+     [
+      -80.079616,
+      26.9297134
+     ],
+     [
+      -80.0797624,
+      26.9298507
+     ],
+     [
+      -80.0796453,
+      26.929951
+     ],
+     [
+      -80.0796969,
+      26.9299995
+     ],
+     [
+      -80.0794537,
+      26.9302079
+     ],
+     [
+      -80.0792039,
+      26.9299737
+     ],
+     [
+      -80.0794202,
+      26.9297885
+     ],
+     [
+      -80.0793857,
+      26.9297561
+     ],
+     [
+      -80.0794488,
+      26.9297021
+     ],
+     [
+      -80.0795349,
+      26.9297829
+     ],
+     [
+      -80.079616,
+      26.9297134
+     ]
+    ],
+    "tag": "[GIS]",
+    "note": "FEMA/ORNL footprint from 2017 imagery, WGS84 [lng,lat]; build_id 25675515, 1615 sq m. Not a survey.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "floodZoneAtCentroid": {
+    "value": "AE, BFE 6 ft NAVD88",
+    "tag": "[GIS]",
+    "sources": [
+     "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28 (panel 12099C0187G, eff. 2024-12-20; accessed 2026-12-12)"
+    ]
+   },
+   "notes": [
+    "Condo also contains 5 commercial units C-1 to C-5 (office use code) [V]; C-5 is owned by the marina condominium association (dockmaster office, 400 S US Hwy 1 Ste 5) [V].",
+    "No unit 604 on the roll; floor 6 has 3 residential units [V]."
+   ],
+   "condoParcelPolygon": {
+    "value": [
+     [
+      -80.0793173,
+      26.9296127
+     ],
+     [
+      -80.0793944,
+      26.9295785
+     ],
+     [
+      -80.0794089,
+      26.9295503
+     ],
+     [
+      -80.0794203,
+      26.9295465
+     ],
+     [
+      -80.0794984,
+      26.9293945
+     ],
+     [
+      -80.0795479,
+      26.9294149
+     ],
+     [
+      -80.0795892,
+      26.9294897
+     ],
+     [
+      -80.0795936,
+      26.9294877
+     ],
+     [
+      -80.0796535,
+      26.9295962
+     ],
+     [
+      -80.079663,
+      26.929592
+     ],
+     [
+      -80.0797061,
+      26.9296701
+     ],
+     [
+      -80.0798382,
+      26.9297246
+     ],
+     [
+      -80.0798659,
+      26.9297919
+     ],
+     [
+      -80.0796598,
+      26.9301935
+     ],
+     [
+      -80.07964,
+      26.9302321
+     ],
+     [
+      -80.0796229,
+      26.9302332
+     ],
+     [
+      -80.079606,
+      26.9302354
+     ],
+     [
+      -80.0795893,
+      26.9302387
+     ],
+     [
+      -80.0795729,
+      26.930243
+     ],
+     [
+      -80.0795568,
+      26.9302482
+     ],
+     [
+      -80.0795412,
+      26.9302545
+     ],
+     [
+      -80.0792693,
+      26.9301423
+     ],
+     [
+      -80.0792404,
+      26.9300868
+     ],
+     [
+      -80.0793305,
+      26.9299113
+     ],
+     [
+      -80.0792216,
+      26.9298663
+     ],
+     [
+      -80.0792547,
+      26.9298018
+     ],
+     [
+      -80.0793636,
+      26.9298468
+     ],
+     [
+      -80.0794035,
+      26.929769
+     ],
+     [
+      -80.0793251,
+      26.9296269
+     ],
+     [
+      -80.0793173,
+      26.9296127
+     ]
+    ],
+    "centroidLngLat": [
+     -80.079521,
+     26.929865
+    ],
+    "tag": "[V]/[GIS]",
+    "note": "Condominium parcel polygon from the county layer (shared by every unit record of this condo); covers land, not just the building. Commodore and Anchorage share one polygon.",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   }
+  },
+  {
+   "building": "The Admiral",
+   "marketedNameToAddressMapping": {
+    "value": "The Admiral = 500 S US Highway 1",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "officialCondoName": {
+    "value": "ADMIRAL AT JUPITER YACHT CLUB CONDOMINIUM",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) field LEGAL1/SUBDIV_NAME"
+    ]
+   },
+   "associationName": {
+    "value": "THE ADMIRAL AT JUPITER YACHT CLUB CONDOMINIUM ASSOCIATION, INC.",
+    "documentNumber": "N03000009844",
+    "dateFiled": "2003-11-12",
+    "status": "ACTIVE",
+    "tag": "[V]",
+    "sources": [
+     "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName (FL Division of Corporations detail page; accessed 2026-12-12)"
+    ]
+   },
+   "addresses": {
+    "value": [
+     "500 S US Highway 1, Jupiter, FL 33477"
+    ],
+    "unitNumbers": [
+     "101",
+     "102",
+     "103",
+     "104",
+     "201",
+     "202",
+     "203",
+     "204",
+     "301",
+     "302",
+     "303",
+     "304",
+     "401",
+     "402",
+     "403",
+     "404",
+     "501",
+     "502",
+     "503",
+     "504",
+     "602",
+     "603",
+     "604"
+    ],
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)",
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "residentialUnits": {
+    "value": 23,
+    "tag": "[V]",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) DOR_UC 004 count at this address",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "commercialUnits": null,
+   "unitsByFloorDigit": {
+    "value": {
+     "1": 4,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 3
+    },
+    "tag": "[GIS]",
+    "note": "Leading digit of the unit number; a proxy for floor, not a verified floor count.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "yearBuilt": {
+    "value": 2003,
+    "tag": "[V]",
+    "note": "Tax-roll actual year built; not the certificate-of-occupancy date that s. 553.899 uses.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) ACT_YR_BLT",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) YRBLT"
+    ]
+   },
+   "floors": {
+    "value": 6,
+    "tag": "[S]+[GIS]",
+    "note": "Unit numbers run 1xx to 6xx [GIS]; Compass lists 6 stories for 340, 400 and 700 [S]. No official story count found. Parking level, if any, not established.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "livingAreaSqFt": {
+    "min": 2596,
+    "max": 3057,
+    "median": 2596,
+    "tag": "[V]",
+    "note": "Tax-roll total living area per unit; brokerage copy says 2,400-4,500 sq ft [S][CONFLICT].",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) TOT_LVG_AR"
+    ]
+   },
+   "parcelPcnPrefix": {
+    "value": "304341064600",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "centroidLngLat": {
+    "value": [
+     -80.079209,
+     26.929452
+    ],
+    "tag": "[GIS]",
+    "note": "Centroid of the FEMA USA Structures footprint matched to this address.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "footprintPolygon": {
+    "value": [
+     [
+      -80.0791518,
+      26.929551
+     ],
+     [
+      -80.0790949,
+      26.9296504
+     ],
+     [
+      -80.0790173,
+      26.9296147
+     ],
+     [
+      -80.0790741,
+      26.9295153
+     ],
+     [
+      -80.078941,
+      26.9294541
+     ],
+     [
+      -80.0790547,
+      26.9292553
+     ],
+     [
+      -80.0792322,
+      26.9293368
+     ],
+     [
+      -80.0792549,
+      26.9292971
+     ],
+     [
+      -80.0794657,
+      26.9293939
+     ],
+     [
+      -80.0793292,
+      26.9296325
+     ],
+     [
+      -80.0791518,
+      26.929551
+     ]
+    ],
+    "tag": "[GIS]",
+    "note": "FEMA/ORNL footprint from 2017 imagery, WGS84 [lng,lat]; build_id 25675417, 1248 sq m. Not a survey.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "floodZoneAtCentroid": {
+    "value": "AE, BFE 6 ft NAVD88",
+    "tag": "[GIS]",
+    "sources": [
+     "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28 (panel 12099C0187G, eff. 2024-12-20; accessed 2026-12-12)"
+    ]
+   },
+   "notes": [
+    "No unit 601 on the roll; floor 6 has 3 units [V]. 23 units is below the 25-unit threshold of s. 718.111(12)(g) (association website)."
+   ],
+   "condoParcelPolygon": {
+    "value": [
+     [
+      -80.0794984,
+      26.9293945
+     ],
+     [
+      -80.0794203,
+      26.9295465
+     ],
+     [
+      -80.0794089,
+      26.9295503
+     ],
+     [
+      -80.0793944,
+      26.9295785
+     ],
+     [
+      -80.0793173,
+      26.9296127
+     ],
+     [
+      -80.0793128,
+      26.9296147
+     ],
+     [
+      -80.0792514,
+      26.9295893
+     ],
+     [
+      -80.0792396,
+      26.9296125
+     ],
+     [
+      -80.0791383,
+      26.9295706
+     ],
+     [
+      -80.0790945,
+      26.9296558
+     ],
+     [
+      -80.0790221,
+      26.9296259
+     ],
+     [
+      -80.0790658,
+      26.9295407
+     ],
+     [
+      -80.0789646,
+      26.9294989
+     ],
+     [
+      -80.0789765,
+      26.9294758
+     ],
+     [
+      -80.0788475,
+      26.9294226
+     ],
+     [
+      -80.0789772,
+      26.9291703
+     ],
+     [
+      -80.0790369,
+      26.9291949
+     ],
+     [
+      -80.0790562,
+      26.9291574
+     ],
+     [
+      -80.0794696,
+      26.9293281
+     ],
+     [
+      -80.0794503,
+      26.9293656
+     ],
+     [
+      -80.0795023,
+      26.9293871
+     ],
+     [
+      -80.0794984,
+      26.9293945
+     ]
+    ],
+    "centroidLngLat": [
+     -80.079256,
+     26.929429
+    ],
+    "tag": "[V]/[GIS]",
+    "note": "Condominium parcel polygon from the county layer (shared by every unit record of this condo); covers land, not just the building. Commodore and Anchorage share one polygon.",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   }
+  },
+  {
+   "building": "The Commodore",
+   "marketedNameToAddressMapping": {
+    "value": "The Commodore = 600 S US Highway 1",
+    "tag": "[S]",
+    "sources": [
+     "https://www.echofineproperties.com/jupiter-yacht-club/ (brokerage; accessed 2026-12-12)",
+     "https://realestateofflorida.com/neighborhood/jupiter-yacht-club (same wording; accessed 2026-12-12)"
+    ]
+   },
+   "officialCondoName": {
+    "value": "COMMODORE-ANCHORAGE AT JUPITER YACHT CLUB CONDOMINIUM (one condominium for two buildings)",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) field LEGAL1/SUBDIV_NAME"
+    ]
+   },
+   "associationName": {
+    "value": "THE COMMODORE/ANCHORAGE AT JUPITER YACHT CLUB CONDOMINIUM ASSOCIATION, INC.",
+    "documentNumber": "N05000002271",
+    "dateFiled": "2005-03-04",
+    "status": "ACTIVE",
+    "tag": "[V]",
+    "sources": [
+     "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName (FL Division of Corporations detail page; accessed 2026-12-12)"
+    ]
+   },
+   "addresses": {
+    "value": [
+     "600 S US Highway 1, Jupiter, FL 33477"
+    ],
+    "unitNumbers": [
+     "107",
+     "108",
+     "109",
+     "110",
+     "207",
+     "208",
+     "209",
+     "210",
+     "307",
+     "308",
+     "309",
+     "310",
+     "407",
+     "408",
+     "409",
+     "410",
+     "507",
+     "508",
+     "509",
+     "510",
+     "608",
+     "609"
+    ],
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)",
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "residentialUnits": {
+    "value": 22,
+    "tag": "[V]",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) DOR_UC 004 count at this address",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "commercialUnits": null,
+   "unitsByFloorDigit": {
+    "value": {
+     "1": 4,
+     "2": 4,
+     "3": 4,
+     "4": 4,
+     "5": 4,
+     "6": 2
+    },
+    "tag": "[GIS]",
+    "note": "Leading digit of the unit number; a proxy for floor, not a verified floor count.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "yearBuilt": {
+    "value": 2005,
+    "tag": "[V]",
+    "note": "Tax-roll actual year built; not the certificate-of-occupancy date that s. 553.899 uses.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) ACT_YR_BLT",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) YRBLT"
+    ]
+   },
+   "floors": {
+    "value": 6,
+    "tag": "[S]+[GIS]",
+    "note": "Unit numbers run 1xx to 6xx [GIS]; Compass lists 6 stories for 340, 400 and 700 [S]. No official story count found. Parking level, if any, not established.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "livingAreaSqFt": {
+    "min": 2419,
+    "max": 2825,
+    "median": 2419,
+    "tag": "[V]",
+    "note": "Tax-roll total living area per unit; brokerage copy says 2,400-4,500 sq ft [S][CONFLICT].",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) TOT_LVG_AR"
+    ]
+   },
+   "parcelPcnPrefix": {
+    "value": "304341065000",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "centroidLngLat": {
+    "value": [
+     -80.0784,
+     26.928208
+    ],
+    "tag": "[GIS]",
+    "note": "Centroid of the FEMA USA Structures footprint matched to this address.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "footprintPolygon": {
+    "value": [
+     [
+      -80.0784151,
+      26.9284437
+     ],
+     [
+      -80.0783441,
+      26.9283519
+     ],
+     [
+      -80.078385,
+      26.9283264
+     ],
+     [
+      -80.0783424,
+      26.9282713
+     ],
+     [
+      -80.0782912,
+      26.9283032
+     ],
+     [
+      -80.0781989,
+      26.9281838
+     ],
+     [
+      -80.0782501,
+      26.928152
+     ],
+     [
+      -80.0782359,
+      26.9281336
+     ],
+     [
+      -80.0781642,
+      26.9281782
+     ],
+     [
+      -80.0781145,
+      26.9281139
+     ],
+     [
+      -80.0783705,
+      26.9279548
+     ],
+     [
+      -80.0785339,
+      26.9281659
+     ],
+     [
+      -80.0784212,
+      26.928236
+     ],
+     [
+      -80.0784496,
+      26.9282727
+     ],
+     [
+      -80.0785725,
+      26.9281963
+     ],
+     [
+      -80.078679,
+      26.928334
+     ],
+     [
+      -80.0784947,
+      26.9284486
+     ],
+     [
+      -80.0784663,
+      26.9284119
+     ],
+     [
+      -80.0784151,
+      26.9284437
+     ]
+    ],
+    "tag": "[GIS]",
+    "note": "FEMA/ORNL footprint from 2017 imagery, WGS84 [lng,lat]; build_id 25675246, 1376 sq m. Not a survey.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "floodZoneAtCentroid": {
+    "value": "AE, BFE 6 ft NAVD88",
+    "tag": "[GIS]",
+    "sources": [
+     "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28 (panel 12099C0187G, eff. 2024-12-20; accessed 2026-12-12)"
+    ]
+   },
+   "notes": [
+    "Which building is \"Commodore\" and which \"Anchorage\" comes only from brokerage copy [S]; the recorded condo and association names combine both.",
+    "Unit numbers here run x07-x10 (continuing the 700 building's x01-x06) [V]; 22 units, not the 33 that brokerage copy claims [CONFLICT].",
+    "Footprint centroid falls in AE 6; footprint touches only AE [GIS]."
+   ],
+   "condoParcelPolygon": {
+    "value": [
+     [
+      -80.0786555,
+      26.928547
+     ],
+     [
+      -80.0784244,
+      26.9286495
+     ],
+     [
+      -80.0784187,
+      26.9286392
+     ],
+     [
+      -80.0783027,
+      26.928429
+     ],
+     [
+      -80.0783608,
+      26.9284032
+     ],
+     [
+      -80.0783187,
+      26.9283268
+     ],
+     [
+      -80.0783283,
+      26.9283225
+     ],
+     [
+      -80.0783088,
+      26.9282871
+     ],
+     [
+      -80.078329,
+      26.9282782
+     ],
+     [
+      -80.0783216,
+      26.9282648
+     ],
+     [
+      -80.0782926,
+      26.9282777
+     ],
+     [
+      -80.0783045,
+      26.9282993
+     ],
+     [
+      -80.078225,
+      26.9283345
+     ],
+     [
+      -80.0781805,
+      26.928254
+     ],
+     [
+      -80.0782601,
+      26.9282187
+     ],
+     [
+      -80.078272,
+      26.9282403
+     ],
+     [
+      -80.078301,
+      26.9282274
+     ],
+     [
+      -80.0782936,
+      26.9282141
+     ],
+     [
+      -80.0782735,
+      26.928223
+     ],
+     [
+      -80.078254,
+      26.9281877
+     ],
+     [
+      -80.0782443,
+      26.928192
+     ],
+     [
+      -80.0782021,
+      26.9281155
+     ],
+     [
+      -80.0781952,
+      26.9281186
+     ],
+     [
+      -80.0781524,
+      26.9280411
+     ],
+     [
+      -80.0781218,
+      26.9280547
+     ],
+     [
+      -80.0780541,
+      26.927932
+     ],
+     [
+      -80.0780442,
+      26.9279364
+     ],
+     [
+      -80.0780161,
+      26.9278855
+     ],
+     [
+      -80.0780071,
+      26.9278895
+     ],
+     [
+      -80.077958,
+      26.9278005
+     ],
+     [
+      -80.0780022,
+      26.9276835
+     ],
+     [
+      -80.0779956,
+      26.9276815
+     ],
+     [
+      -80.0780152,
+      26.9276294
+     ],
+     [
+      -80.0780649,
+      26.9276444
+     ],
+     [
+      -80.0780923,
+      26.9275719
+     ],
+     [
+      -80.0781204,
+      26.9275804
+     ],
+     [
+      -80.0781268,
+      26.9275632
+     ],
+     [
+      -80.0780653,
+      26.9275446
+     ],
+     [
+      -80.0780567,
+      26.9275673
+     ],
+     [
+      -80.0778667,
+      26.9275097
+     ],
+     [
+      -80.0778598,
+      26.9275071
+     ],
+     [
+      -80.0778534,
+      26.9275036
+     ],
+     [
+      -80.0778476,
+      26.9274993
+     ],
+     [
+      -80.0778426,
+      26.9274943
+     ],
+     [
+      -80.0778386,
+      26.9274886
+     ],
+     [
+      -80.0778355,
+      26.9274825
+     ],
+     [
+      -80.0778334,
+      26.927476
+     ],
+     [
+      -80.0778325,
+      26.9274693
+     ],
+     [
+      -80.0778327,
+      26.9274626
+     ],
+     [
+      -80.077834,
+      26.927456
+     ],
+     [
+      -80.0778364,
+      26.9274496
+     ],
+     [
+      -80.0778399,
+      26.9274436
+     ],
+     [
+      -80.0778443,
+      26.9274382
+     ],
+     [
+      -80.0778495,
+      26.9274333
+     ],
+     [
+      -80.0778555,
+      26.9274293
+     ],
+     [
+      -80.0778622,
+      26.9274261
+     ],
+     [
+      -80.0778692,
+      26.9274238
+     ],
+     [
+      -80.0778766,
+      26.9274225
+     ],
+     [
+      -80.0778841,
+      26.9274222
+     ],
+     [
+      -80.0778916,
+      26.9274229
+     ],
+     [
+      -80.0778988,
+      26.9274246
+     ],
+     [
+      -80.0780888,
+      26.9274822
+     ],
+     [
+      -80.0780802,
+      26.9275051
+     ],
+     [
+      -80.0781417,
+      26.9275237
+     ],
+     [
+      -80.0781634,
+      26.9274662
+     ],
+     [
+      -80.078144,
+      26.9274603
+     ],
+     [
+      -80.0781637,
+      26.9274082
+     ],
+     [
+      -80.0781831,
+      26.9274141
+     ],
+     [
+      -80.0781909,
+      26.9273934
+     ],
+     [
+      -80.078155,
+      26.9273826
+     ],
+     [
+      -80.0781492,
+      26.927398
+     ],
+     [
+      -80.0780499,
+      26.9273679
+     ],
+     [
+      -80.0780454,
+      26.9273723
+     ],
+     [
+      -80.0780416,
+      26.9273772
+     ],
+     [
+      -80.0780387,
+      26.9273826
+     ],
+     [
+      -80.0780368,
+      26.9273883
+     ],
+     [
+      -80.0780358,
+      26.9273943
+     ],
+     [
+      -80.0780358,
+      26.9274003
+     ],
+     [
+      -80.0780368,
+      26.9274062
+     ],
+     [
+      -80.0780388,
+      26.9274119
+     ],
+     [
+      -80.0780329,
+      26.9274002
+     ],
+     [
+      -80.078026,
+      26.9273889
+     ],
+     [
+      -80.0780181,
+      26.9273783
+     ],
+     [
+      -80.0780091,
+      26.9273683
+     ],
+     [
+      -80.0779992,
+      26.927359
+     ],
+     [
+      -80.0779885,
+      26.9273505
+     ],
+     [
+      -80.0779771,
+      26.9273428
+     ],
+     [
+      -80.0779649,
+      26.9273361
+     ],
+     [
+      -80.0779741,
+      26.9273322
+     ],
+     [
+      -80.0779828,
+      26.9273274
+     ],
+     [
+      -80.0779908,
+      26.9273218
+     ],
+     [
+      -80.0779982,
+      26.9273155
+     ],
+     [
+      -80.0780047,
+      26.9273086
+     ],
+     [
+      -80.0780104,
+      26.927301
+     ],
+     [
+      -80.0780152,
+      26.927293
+     ],
+     [
+      -80.0780189,
+      26.9272845
+     ],
+     [
+      -80.0780568,
+      26.9271841
+     ],
+     [
+      -80.0780612,
+      26.9271854
+     ],
+     [
+      -80.0780659,
+      26.9271858
+     ],
+     [
+      -80.0780705,
+      26.9271854
+     ],
+     [
+      -80.0780749,
+      26.9271841
+     ],
+     [
+      -80.078079,
+      26.9271821
+     ],
+     [
+      -80.0780825,
+      26.9271793
+     ],
+     [
+      -80.0780853,
+      26.9271759
+     ],
+     [
+      -80.0780872,
+      26.9271721
+     ],
+     [
+      -80.0780991,
+      26.9271406
+     ],
+     [
+      -80.0781034,
+      26.927131
+     ],
+     [
+      -80.0781087,
+      26.9271218
+     ],
+     [
+      -80.0781151,
+      26.9271131
+     ],
+     [
+      -80.0781224,
+      26.9271051
+     ],
+     [
+      -80.0781306,
+      26.9270978
+     ],
+     [
+      -80.0781396,
+      26.9270913
+     ],
+     [
+      -80.0781492,
+      26.9270857
+     ],
+     [
+      -80.0781595,
+      26.9270809
+     ],
+     [
+      -80.0781703,
+      26.9270772
+     ],
+     [
+      -80.0781814,
+      26.9270744
+     ],
+     [
+      -80.0781928,
+      26.9270727
+     ],
+     [
+      -80.0782043,
+      26.927072
+     ],
+     [
+      -80.0782159,
+      26.9270724
+     ],
+     [
+      -80.0782273,
+      26.9270739
+     ],
+     [
+      -80.0782385,
+      26.9270764
+     ],
+     [
+      -80.0782467,
+      26.9270551
+     ],
+     [
+      -80.0784017,
+      26.9270539
+     ],
+     [
+      -80.0785977,
+      26.9271133
+     ],
+     [
+      -80.0784788,
+      26.9274285
+     ],
+     [
+      -80.0785721,
+      26.9274568
+     ],
+     [
+      -80.0785348,
+      26.9275557
+     ],
+     [
+      -80.0785468,
+      26.9275697
+     ],
+     [
+      -80.0785579,
+      26.9275843
+     ],
+     [
+      -80.0785679,
+      26.9275994
+     ],
+     [
+      -80.078577,
+      26.927615
+     ],
+     [
+      -80.0785849,
+      26.9276311
+     ],
+     [
+      -80.0785918,
+      26.9276476
+     ],
+     [
+      -80.0785975,
+      26.9276645
+     ],
+     [
+      -80.0786021,
+      26.9276816
+     ],
+     [
+      -80.0786056,
+      26.927699
+     ],
+     [
+      -80.0786079,
+      26.9277164
+     ],
+     [
+      -80.078609,
+      26.927734
+     ],
+     [
+      -80.0786089,
+      26.9277516
+     ],
+     [
+      -80.0786076,
+      26.9277692
+     ],
+     [
+      -80.0786052,
+      26.9277867
+     ],
+     [
+      -80.0786016,
+      26.927804
+     ],
+     [
+      -80.0785968,
+      26.9278211
+     ],
+     [
+      -80.0785909,
+      26.9278379
+     ],
+     [
+      -80.0785839,
+      26.9278544
+     ],
+     [
+      -80.0785758,
+      26.9278704
+     ],
+     [
+      -80.0785667,
+      26.927886
+     ],
+     [
+      -80.0785565,
+      26.9279011
+     ],
+     [
+      -80.0785453,
+      26.9279155
+     ],
+     [
+      -80.0785552,
+      26.9279219
+     ],
+     [
+      -80.0785644,
+      26.9279291
+     ],
+     [
+      -80.0785729,
+      26.927937
+     ],
+     [
+      -80.0785805,
+      26.9279456
+     ],
+     [
+      -80.0785872,
+      26.9279547
+     ],
+     [
+      -80.0785929,
+      26.9279644
+     ],
+     [
+      -80.0785977,
+      26.9279745
+     ],
+     [
+      -80.0786013,
+      26.9279849
+     ],
+     [
+      -80.0786039,
+      26.9279956
+     ],
+     [
+      -80.0786054,
+      26.9280065
+     ],
+     [
+      -80.0786058,
+      26.9280174
+     ],
+     [
+      -80.078605,
+      26.9280283
+     ],
+     [
+      -80.0786031,
+      26.9280392
+     ],
+     [
+      -80.0786002,
+      26.9280498
+     ],
+     [
+      -80.0785961,
+      26.9280601
+     ],
+     [
+      -80.0785911,
+      26.9280701
+     ],
+     [
+      -80.078585,
+      26.9280796
+     ],
+     [
+      -80.078578,
+      26.9280885
+     ],
+     [
+      -80.07857,
+      26.9280969
+     ],
+     [
+      -80.0785867,
+      26.9281271
+     ],
+     [
+      -80.0785592,
+      26.9281392
+     ],
+     [
+      -80.0786481,
+      26.9283004
+     ],
+     [
+      -80.0786275,
+      26.9283095
+     ],
+     [
+      -80.0786388,
+      26.92833
+     ],
+     [
+      -80.0786203,
+      26.9283789
+     ],
+     [
+      -80.0786231,
+      26.9284882
+     ],
+     [
+      -80.0786499,
+      26.9285368
+     ],
+     [
+      -80.0786555,
+      26.928547
+     ]
+    ],
+    "centroidLngLat": [
+     -80.078337,
+     26.927768
+    ],
+    "tag": "[V]/[GIS]",
+    "note": "Condominium parcel polygon from the county layer (shared by every unit record of this condo); covers land, not just the building. Commodore and Anchorage share one polygon.",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   }
+  },
+  {
+   "building": "The Anchorage",
+   "marketedNameToAddressMapping": {
+    "value": "The Anchorage = 700 S US Highway 1",
+    "tag": "[S]",
+    "sources": [
+     "https://www.echofineproperties.com/jupiter-yacht-club/ (brokerage; accessed 2026-12-12)",
+     "https://realestateofflorida.com/neighborhood/jupiter-yacht-club (same wording; accessed 2026-12-12)"
+    ]
+   },
+   "officialCondoName": {
+    "value": "COMMODORE-ANCHORAGE AT JUPITER YACHT CLUB CONDOMINIUM (one condominium for two buildings)",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) field LEGAL1/SUBDIV_NAME"
+    ]
+   },
+   "associationName": {
+    "value": "THE COMMODORE/ANCHORAGE AT JUPITER YACHT CLUB CONDOMINIUM ASSOCIATION, INC.",
+    "documentNumber": "N05000002271",
+    "dateFiled": "2005-03-04",
+    "status": "ACTIVE",
+    "tag": "[V]",
+    "sources": [
+     "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName (FL Division of Corporations detail page; accessed 2026-12-12)"
+    ]
+   },
+   "addresses": {
+    "value": [
+     "700 S US Highway 1, Jupiter, FL 33477"
+    ],
+    "unitNumbers": [
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "401",
+     "402",
+     "403",
+     "404",
+     "405",
+     "406",
+     "501",
+     "502",
+     "503",
+     "504",
+     "505",
+     "506",
+     "601",
+     "602",
+     "605",
+     "606"
+    ],
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)",
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "residentialUnits": {
+    "value": 34,
+    "tag": "[V]",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) DOR_UC 004 count at this address",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "commercialUnits": null,
+   "unitsByFloorDigit": {
+    "value": {
+     "1": 6,
+     "2": 6,
+     "3": 6,
+     "4": 6,
+     "5": 6,
+     "6": 4
+    },
+    "tag": "[GIS]",
+    "note": "Leading digit of the unit number; a proxy for floor, not a verified floor count.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)"
+    ]
+   },
+   "yearBuilt": {
+    "value": 2005,
+    "tag": "[V]",
+    "note": "Tax-roll actual year built; not the certificate-of-occupancy date that s. 553.899 uses.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) ACT_YR_BLT",
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) YRBLT"
+    ]
+   },
+   "floors": {
+    "value": 6,
+    "tag": "[S]+[GIS]",
+    "note": "Unit numbers run 1xx to 6xx [GIS]; Compass lists 6 stories for 340, 400 and 700 [S]. No official story count found. Parking level, if any, not established.",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12)",
+     "https://www.compass.com/building/jupiter-yacht-club-jupiter-fl/757480157613998941/"
+    ]
+   },
+   "livingAreaSqFt": {
+    "min": 2259,
+    "max": 3135,
+    "median": 2638,
+    "tag": "[V]",
+    "note": "Tax-roll total living area per unit; brokerage copy says 2,400-4,500 sq ft [S][CONFLICT].",
+    "sources": [
+     "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) TOT_LVG_AR"
+    ]
+   },
+   "parcelPcnPrefix": {
+    "value": "304341065000",
+    "tag": "[V]",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   },
+   "centroidLngLat": {
+    "value": [
+     -80.078314,
+     26.927415
+    ],
+    "tag": "[GIS]",
+    "note": "Centroid of the FEMA USA Structures footprint matched to this address.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "footprintPolygon": {
+    "value": [
+     [
+      -80.0780139,
+      26.9278003
+     ],
+     [
+      -80.0780502,
+      26.9276934
+     ],
+     [
+      -80.0781098,
+      26.9277097
+     ],
+     [
+      -80.0781171,
+      26.9276883
+     ],
+     [
+      -80.0780575,
+      26.9276721
+     ],
+     [
+      -80.0780757,
+      26.9276186
+     ],
+     [
+      -80.078016,
+      26.9276024
+     ],
+     [
+      -80.0779979,
+      26.9276558
+     ],
+     [
+      -80.077974,
+      26.9276493
+     ],
+     [
+      -80.0780031,
+      26.9275638
+     ],
+     [
+      -80.0781462,
+      26.9276029
+     ],
+     [
+      -80.078168,
+      26.9275387
+     ],
+     [
+      -80.0780845,
+      26.9275159
+     ],
+     [
+      -80.0781898,
+      26.927206
+     ],
+     [
+      -80.078166,
+      26.9271995
+     ],
+     [
+      -80.0782241,
+      26.9270285
+     ],
+     [
+      -80.0786413,
+      26.9271425
+     ],
+     [
+      -80.0785397,
+      26.9274417
+     ],
+     [
+      -80.0786112,
+      26.9274612
+     ],
+     [
+      -80.0785821,
+      26.9275467
+     ],
+     [
+      -80.0785106,
+      26.9275272
+     ],
+     [
+      -80.0785179,
+      26.9275058
+     ],
+     [
+      -80.0784821,
+      26.927496
+     ],
+     [
+      -80.0784531,
+      26.9275815
+     ],
+     [
+      -80.0784054,
+      26.9275685
+     ],
+     [
+      -80.0783763,
+      26.927654
+     ],
+     [
+      -80.0783048,
+      26.9276345
+     ],
+     [
+      -80.0782285,
+      26.9278589
+     ],
+     [
+      -80.0780139,
+      26.9278003
+     ]
+    ],
+    "tag": "[GIS]",
+    "note": "FEMA/ORNL footprint from 2017 imagery, WGS84 [lng,lat]; build_id 25675154, 3096 sq m. Not a survey.",
+    "sources": [
+     "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0 (FEMA/ORNL USA Structures, imagery 2017-04-07; accessed 2026-12-12)"
+    ]
+   },
+   "floodZoneAtCentroid": {
+    "value": "AE, BFE 6 ft NAVD88",
+    "tag": "[GIS]",
+    "sources": [
+     "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28 (panel 12099C0187G, eff. 2024-12-20; accessed 2026-12-12)"
+    ]
+   },
+   "notes": [
+    "34 units on the roll, not 33 [CONFLICT with brokerage]. Floor 6 has 601, 602, 605, 606 only [V].",
+    "FEMA footprint (3,096 sq m) is about twice the others and may include an attached garage or amenity wing [U].",
+    "Master POA common tract D2 also carries the 700 address [V]."
+   ],
+   "condoParcelPolygon": {
+    "value": [
+     [
+      -80.0786555,
+      26.928547
+     ],
+     [
+      -80.0784244,
+      26.9286495
+     ],
+     [
+      -80.0784187,
+      26.9286392
+     ],
+     [
+      -80.0783027,
+      26.928429
+     ],
+     [
+      -80.0783608,
+      26.9284032
+     ],
+     [
+      -80.0783187,
+      26.9283268
+     ],
+     [
+      -80.0783283,
+      26.9283225
+     ],
+     [
+      -80.0783088,
+      26.9282871
+     ],
+     [
+      -80.078329,
+      26.9282782
+     ],
+     [
+      -80.0783216,
+      26.9282648
+     ],
+     [
+      -80.0782926,
+      26.9282777
+     ],
+     [
+      -80.0783045,
+      26.9282993
+     ],
+     [
+      -80.078225,
+      26.9283345
+     ],
+     [
+      -80.0781805,
+      26.928254
+     ],
+     [
+      -80.0782601,
+      26.9282187
+     ],
+     [
+      -80.078272,
+      26.9282403
+     ],
+     [
+      -80.078301,
+      26.9282274
+     ],
+     [
+      -80.0782936,
+      26.9282141
+     ],
+     [
+      -80.0782735,
+      26.928223
+     ],
+     [
+      -80.078254,
+      26.9281877
+     ],
+     [
+      -80.0782443,
+      26.928192
+     ],
+     [
+      -80.0782021,
+      26.9281155
+     ],
+     [
+      -80.0781952,
+      26.9281186
+     ],
+     [
+      -80.0781524,
+      26.9280411
+     ],
+     [
+      -80.0781218,
+      26.9280547
+     ],
+     [
+      -80.0780541,
+      26.927932
+     ],
+     [
+      -80.0780442,
+      26.9279364
+     ],
+     [
+      -80.0780161,
+      26.9278855
+     ],
+     [
+      -80.0780071,
+      26.9278895
+     ],
+     [
+      -80.077958,
+      26.9278005
+     ],
+     [
+      -80.0780022,
+      26.9276835
+     ],
+     [
+      -80.0779956,
+      26.9276815
+     ],
+     [
+      -80.0780152,
+      26.9276294
+     ],
+     [
+      -80.0780649,
+      26.9276444
+     ],
+     [
+      -80.0780923,
+      26.9275719
+     ],
+     [
+      -80.0781204,
+      26.9275804
+     ],
+     [
+      -80.0781268,
+      26.9275632
+     ],
+     [
+      -80.0780653,
+      26.9275446
+     ],
+     [
+      -80.0780567,
+      26.9275673
+     ],
+     [
+      -80.0778667,
+      26.9275097
+     ],
+     [
+      -80.0778598,
+      26.9275071
+     ],
+     [
+      -80.0778534,
+      26.9275036
+     ],
+     [
+      -80.0778476,
+      26.9274993
+     ],
+     [
+      -80.0778426,
+      26.9274943
+     ],
+     [
+      -80.0778386,
+      26.9274886
+     ],
+     [
+      -80.0778355,
+      26.9274825
+     ],
+     [
+      -80.0778334,
+      26.927476
+     ],
+     [
+      -80.0778325,
+      26.9274693
+     ],
+     [
+      -80.0778327,
+      26.9274626
+     ],
+     [
+      -80.077834,
+      26.927456
+     ],
+     [
+      -80.0778364,
+      26.9274496
+     ],
+     [
+      -80.0778399,
+      26.9274436
+     ],
+     [
+      -80.0778443,
+      26.9274382
+     ],
+     [
+      -80.0778495,
+      26.9274333
+     ],
+     [
+      -80.0778555,
+      26.9274293
+     ],
+     [
+      -80.0778622,
+      26.9274261
+     ],
+     [
+      -80.0778692,
+      26.9274238
+     ],
+     [
+      -80.0778766,
+      26.9274225
+     ],
+     [
+      -80.0778841,
+      26.9274222
+     ],
+     [
+      -80.0778916,
+      26.9274229
+     ],
+     [
+      -80.0778988,
+      26.9274246
+     ],
+     [
+      -80.0780888,
+      26.9274822
+     ],
+     [
+      -80.0780802,
+      26.9275051
+     ],
+     [
+      -80.0781417,
+      26.9275237
+     ],
+     [
+      -80.0781634,
+      26.9274662
+     ],
+     [
+      -80.078144,
+      26.9274603
+     ],
+     [
+      -80.0781637,
+      26.9274082
+     ],
+     [
+      -80.0781831,
+      26.9274141
+     ],
+     [
+      -80.0781909,
+      26.9273934
+     ],
+     [
+      -80.078155,
+      26.9273826
+     ],
+     [
+      -80.0781492,
+      26.927398
+     ],
+     [
+      -80.0780499,
+      26.9273679
+     ],
+     [
+      -80.0780454,
+      26.9273723
+     ],
+     [
+      -80.0780416,
+      26.9273772
+     ],
+     [
+      -80.0780387,
+      26.9273826
+     ],
+     [
+      -80.0780368,
+      26.9273883
+     ],
+     [
+      -80.0780358,
+      26.9273943
+     ],
+     [
+      -80.0780358,
+      26.9274003
+     ],
+     [
+      -80.0780368,
+      26.9274062
+     ],
+     [
+      -80.0780388,
+      26.9274119
+     ],
+     [
+      -80.0780329,
+      26.9274002
+     ],
+     [
+      -80.078026,
+      26.9273889
+     ],
+     [
+      -80.0780181,
+      26.9273783
+     ],
+     [
+      -80.0780091,
+      26.9273683
+     ],
+     [
+      -80.0779992,
+      26.927359
+     ],
+     [
+      -80.0779885,
+      26.9273505
+     ],
+     [
+      -80.0779771,
+      26.9273428
+     ],
+     [
+      -80.0779649,
+      26.9273361
+     ],
+     [
+      -80.0779741,
+      26.9273322
+     ],
+     [
+      -80.0779828,
+      26.9273274
+     ],
+     [
+      -80.0779908,
+      26.9273218
+     ],
+     [
+      -80.0779982,
+      26.9273155
+     ],
+     [
+      -80.0780047,
+      26.9273086
+     ],
+     [
+      -80.0780104,
+      26.927301
+     ],
+     [
+      -80.0780152,
+      26.927293
+     ],
+     [
+      -80.0780189,
+      26.9272845
+     ],
+     [
+      -80.0780568,
+      26.9271841
+     ],
+     [
+      -80.0780612,
+      26.9271854
+     ],
+     [
+      -80.0780659,
+      26.9271858
+     ],
+     [
+      -80.0780705,
+      26.9271854
+     ],
+     [
+      -80.0780749,
+      26.9271841
+     ],
+     [
+      -80.078079,
+      26.9271821
+     ],
+     [
+      -80.0780825,
+      26.9271793
+     ],
+     [
+      -80.0780853,
+      26.9271759
+     ],
+     [
+      -80.0780872,
+      26.9271721
+     ],
+     [
+      -80.0780991,
+      26.9271406
+     ],
+     [
+      -80.0781034,
+      26.927131
+     ],
+     [
+      -80.0781087,
+      26.9271218
+     ],
+     [
+      -80.0781151,
+      26.9271131
+     ],
+     [
+      -80.0781224,
+      26.9271051
+     ],
+     [
+      -80.0781306,
+      26.9270978
+     ],
+     [
+      -80.0781396,
+      26.9270913
+     ],
+     [
+      -80.0781492,
+      26.9270857
+     ],
+     [
+      -80.0781595,
+      26.9270809
+     ],
+     [
+      -80.0781703,
+      26.9270772
+     ],
+     [
+      -80.0781814,
+      26.9270744
+     ],
+     [
+      -80.0781928,
+      26.9270727
+     ],
+     [
+      -80.0782043,
+      26.927072
+     ],
+     [
+      -80.0782159,
+      26.9270724
+     ],
+     [
+      -80.0782273,
+      26.9270739
+     ],
+     [
+      -80.0782385,
+      26.9270764
+     ],
+     [
+      -80.0782467,
+      26.9270551
+     ],
+     [
+      -80.0784017,
+      26.9270539
+     ],
+     [
+      -80.0785977,
+      26.9271133
+     ],
+     [
+      -80.0784788,
+      26.9274285
+     ],
+     [
+      -80.0785721,
+      26.9274568
+     ],
+     [
+      -80.0785348,
+      26.9275557
+     ],
+     [
+      -80.0785468,
+      26.9275697
+     ],
+     [
+      -80.0785579,
+      26.9275843
+     ],
+     [
+      -80.0785679,
+      26.9275994
+     ],
+     [
+      -80.078577,
+      26.927615
+     ],
+     [
+      -80.0785849,
+      26.9276311
+     ],
+     [
+      -80.0785918,
+      26.9276476
+     ],
+     [
+      -80.0785975,
+      26.9276645
+     ],
+     [
+      -80.0786021,
+      26.9276816
+     ],
+     [
+      -80.0786056,
+      26.927699
+     ],
+     [
+      -80.0786079,
+      26.9277164
+     ],
+     [
+      -80.078609,
+      26.927734
+     ],
+     [
+      -80.0786089,
+      26.9277516
+     ],
+     [
+      -80.0786076,
+      26.9277692
+     ],
+     [
+      -80.0786052,
+      26.9277867
+     ],
+     [
+      -80.0786016,
+      26.927804
+     ],
+     [
+      -80.0785968,
+      26.9278211
+     ],
+     [
+      -80.0785909,
+      26.9278379
+     ],
+     [
+      -80.0785839,
+      26.9278544
+     ],
+     [
+      -80.0785758,
+      26.9278704
+     ],
+     [
+      -80.0785667,
+      26.927886
+     ],
+     [
+      -80.0785565,
+      26.9279011
+     ],
+     [
+      -80.0785453,
+      26.9279155
+     ],
+     [
+      -80.0785552,
+      26.9279219
+     ],
+     [
+      -80.0785644,
+      26.9279291
+     ],
+     [
+      -80.0785729,
+      26.927937
+     ],
+     [
+      -80.0785805,
+      26.9279456
+     ],
+     [
+      -80.0785872,
+      26.9279547
+     ],
+     [
+      -80.0785929,
+      26.9279644
+     ],
+     [
+      -80.0785977,
+      26.9279745
+     ],
+     [
+      -80.0786013,
+      26.9279849
+     ],
+     [
+      -80.0786039,
+      26.9279956
+     ],
+     [
+      -80.0786054,
+      26.9280065
+     ],
+     [
+      -80.0786058,
+      26.9280174
+     ],
+     [
+      -80.078605,
+      26.9280283
+     ],
+     [
+      -80.0786031,
+      26.9280392
+     ],
+     [
+      -80.0786002,
+      26.9280498
+     ],
+     [
+      -80.0785961,
+      26.9280601
+     ],
+     [
+      -80.0785911,
+      26.9280701
+     ],
+     [
+      -80.078585,
+      26.9280796
+     ],
+     [
+      -80.078578,
+      26.9280885
+     ],
+     [
+      -80.07857,
+      26.9280969
+     ],
+     [
+      -80.0785867,
+      26.9281271
+     ],
+     [
+      -80.0785592,
+      26.9281392
+     ],
+     [
+      -80.0786481,
+      26.9283004
+     ],
+     [
+      -80.0786275,
+      26.9283095
+     ],
+     [
+      -80.0786388,
+      26.92833
+     ],
+     [
+      -80.0786203,
+      26.9283789
+     ],
+     [
+      -80.0786231,
+      26.9284882
+     ],
+     [
+      -80.0786499,
+      26.9285368
+     ],
+     [
+      -80.0786555,
+      26.928547
+     ]
+    ],
+    "centroidLngLat": [
+     -80.078337,
+     26.927768
+    ],
+    "tag": "[V]/[GIS]",
+    "note": "Condominium parcel polygon from the county layer (shared by every unit record of this condo); covers land, not just the building. Commodore and Anchorage share one polygon.",
+    "sources": [
+     "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+    ]
+   }
+  }
+ ],
+ "marina": {
+  "building": "Jupiter Yacht Club Marina (slip condominium; not a residential building)",
+  "officialCondoName": {
+   "value": "JUPITER YACHT CLUB MARINA CONDOMINIUM",
+   "tag": "[V]",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+   ]
+  },
+  "associationName": {
+   "value": "JUPITER YACHT CLUB MARINA CONDOMINIUM ASSOCIATION, INC.",
+   "documentNumber": "N02000008898",
+   "dateFiled": "2002-11-18",
+   "status": "ACTIVE",
+   "tag": "[V]",
+   "sources": [
+    "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName (FL Division of Corporations detail page; accessed 2026-12-12)"
+   ]
+  },
+  "addresses": {
+   "value": [
+    "348 S US Highway 1, Jupiter, FL 33477 (slip parcels)",
+    "400 S US Highway 1 Ste 5 (association/dockmaster office, Mariner unit C-5)"
+   ],
+   "tag": "[V]",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)",
+    "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName (FL Division of Corporations detail page; accessed 2026-12-12)"
+   ]
+  },
+  "slipUnits": {
+   "value": 79,
+   "tag": "[V]",
+   "note": "79 parcels, PROPERTY_USE \"AIRPORT/MARINA CONDO\", legal \"SLIP No 1\" to \"SLIP No 79\".",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)",
+    "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) DOR_UC 020"
+   ]
+  },
+  "slipCountOtherSources": {
+   "value": {
+    "jycmarina.com": 79,
+    "marinas.com": 79,
+    "Town of Jupiter Riverwalk page": 89,
+    "brokerage copy (realestateofflorida.com)": 89
+   },
+   "tag": "[CONFLICT]",
+   "sources": [
+    "https://jycmarina.com/",
+    "https://marinas.com/view/marina/16c3vd_Jupiter_Yacht_Club_Jupiter_FL_United_States",
+    "https://jupiter.fl.us/index.aspx?NID=234",
+    "https://realestateofflorida.com/neighborhood/jupiter-yacht-club"
+   ]
+  },
+  "slipDimensions": {
+   "lengthMin": 38.59,
+   "lengthMax": 75.0,
+   "lengthMedian": 44.59,
+   "widthMin": 13.81,
+   "widthMax": 34.71,
+   "countByLength": {
+    "<40": 26,
+    "40-49.99": 38,
+    "50-59.99": 8,
+    "60+": 7
+   },
+   "tag": "[S]",
+   "note": "Parsed from the marina site table (units not stated, presumably feet). The same site says slips range \"up to 65 ft\"; slip 42 is listed at 75.00 [CONFLICT].",
+   "sources": [
+    "https://jycmarina.com/#measure (accessed 2026-12-12)"
+   ]
+  },
+  "yearBuilt": {
+   "value": 2002,
+   "tag": "[V]",
+   "sources": [
+    "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0 (FL DOR statewide cadastral, ASMNT_YR 2026, fields ACT_YR_BLT/TOT_LVG_AR; accessed 2026-12-12) ACT_YR_BLT"
+   ]
+  },
+  "parcelPcnPrefix": {
+   "value": "304341064400",
+   "tag": "[V]",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+   ]
+  },
+  "condoParcelPolygon": {
+   "value": [
+    [
+     -80.080977,
+     26.9291759
+    ],
+    [
+     -80.0809753,
+     26.9292256
+    ],
+    [
+     -80.0809323,
+     26.9292245
+    ],
+    [
+     -80.0809283,
+     26.929342
+    ],
+    [
+     -80.0808767,
+     26.9294426
+    ],
+    [
+     -80.0808961,
+     26.9294506
+    ],
+    [
+     -80.0808644,
+     26.9295123
+    ],
+    [
+     -80.080845,
+     26.9295043
+    ],
+    [
+     -80.0806269,
+     26.9299292
+    ],
+    [
+     -80.0806464,
+     26.9299372
+    ],
+    [
+     -80.0806147,
+     26.9299989
+    ],
+    [
+     -80.0805953,
+     26.9299909
+    ],
+    [
+     -80.0804399,
+     26.9302937
+    ],
+    [
+     -80.0804827,
+     26.9303744
+    ],
+    [
+     -80.0806263,
+     26.9304179
+    ],
+    [
+     -80.0805238,
+     26.9306887
+    ],
+    [
+     -80.0804799,
+     26.9308045
+    ],
+    [
+     -80.080395,
+     26.9308228
+    ],
+    [
+     -80.0803898,
+     26.9307961
+    ],
+    [
+     -80.080366,
+     26.9307983
+    ],
+    [
+     -80.0803422,
+     26.9307995
+    ],
+    [
+     -80.0803183,
+     26.9307997
+    ],
+    [
+     -80.0802944,
+     26.9307989
+    ],
+    [
+     -80.0802705,
+     26.9307971
+    ],
+    [
+     -80.0802468,
+     26.9307944
+    ],
+    [
+     -80.0802232,
+     26.9307907
+    ],
+    [
+     -80.0801999,
+     26.930786
+    ],
+    [
+     -80.0801976,
+     26.9307942
+    ],
+    [
+     -80.0801797,
+     26.9307893
+    ],
+    [
+     -80.0801619,
+     26.9307837
+    ],
+    [
+     -80.0801444,
+     26.9307776
+    ],
+    [
+     -80.0801272,
+     26.9307708
+    ],
+    [
+     -80.080131,
+     26.9307625
+    ],
+    [
+     -80.0801084,
+     26.9307527
+    ],
+    [
+     -80.0800863,
+     26.930742
+    ],
+    [
+     -80.0800647,
+     26.9307304
+    ],
+    [
+     -80.0800437,
+     26.9307181
+    ],
+    [
+     -80.0800233,
+     26.9307049
+    ],
+    [
+     -80.0800036,
+     26.930691
+    ],
+    [
+     -80.0799845,
+     26.9306763
+    ],
+    [
+     -80.0799662,
+     26.9306608
+    ],
+    [
+     -80.0799486,
+     26.9306447
+    ],
+    [
+     -80.0799319,
+     26.9306279
+    ],
+    [
+     -80.0799181,
+     26.930613
+    ],
+    [
+     -80.079905,
+     26.9305977
+    ],
+    [
+     -80.0799726,
+     26.9304191
+    ],
+    [
+     -80.0798747,
+     26.9302415
+    ],
+    [
+     -80.0797555,
+     26.9301914
+    ],
+    [
+     -80.0799876,
+     26.9297391
+    ],
+    [
+     -80.0799609,
+     26.9297278
+    ],
+    [
+     -80.079978,
+     26.9296945
+    ],
+    [
+     -80.0800047,
+     26.9297059
+    ],
+    [
+     -80.0800228,
+     26.9296706
+    ],
+    [
+     -80.0801591,
+     26.9297219
+    ],
+    [
+     -80.0801958,
+     26.929636
+    ],
+    [
+     -80.0802119,
+     26.9296245
+    ],
+    [
+     -80.0802077,
+     26.9296082
+    ],
+    [
+     -80.0802258,
+     26.9295657
+    ],
+    [
+     -80.0802536,
+     26.9295121
+    ],
+    [
+     -80.0802981,
+     26.9294523
+    ],
+    [
+     -80.0803008,
+     26.9289226
+    ],
+    [
+     -80.0803031,
+     26.9288572
+    ],
+    [
+     -80.0803149,
+     26.9287875
+    ],
+    [
+     -80.0803667,
+     26.9286658
+    ],
+    [
+     -80.0804251,
+     26.9285641
+    ],
+    [
+     -80.0804255,
+     26.9285274
+    ],
+    [
+     -80.0804867,
+     26.9283837
+    ],
+    [
+     -80.0804788,
+     26.928367
+    ],
+    [
+     -80.0804116,
+     26.9283429
+    ],
+    [
+     -80.0803646,
+     26.928303
+    ],
+    [
+     -80.0804555,
+     26.9281129
+    ],
+    [
+     -80.0804326,
+     26.9281048
+    ],
+    [
+     -80.0804812,
+     26.9279949
+    ],
+    [
+     -80.0804823,
+     26.9279923
+    ],
+    [
+     -80.080585,
+     26.928029
+    ],
+    [
+     -80.0806607,
+     26.928056
+    ],
+    [
+     -80.0806965,
+     26.928096
+    ],
+    [
+     -80.0807205,
+     26.9280788
+    ],
+    [
+     -80.0807003,
+     26.9280562
+    ],
+    [
+     -80.0809453,
+     26.9281437
+    ],
+    [
+     -80.0810136,
+     26.9282948
+    ],
+    [
+     -80.0810179,
+     26.9283499
+    ],
+    [
+     -80.0810233,
+     26.9284269
+    ],
+    [
+     -80.0810409,
+     26.9284416
+    ],
+    [
+     -80.0811079,
+     26.9284787
+    ],
+    [
+     -80.0810789,
+     26.9284864
+    ],
+    [
+     -80.0809422,
+     26.9287945
+    ],
+    [
+     -80.0809294,
+     26.9291544
+    ],
+    [
+     -80.0809777,
+     26.9291554
+    ],
+    [
+     -80.080977,
+     26.9291759
+    ]
+   ],
+   "centroidLngLat": [
+    -80.080456,
+    26.929436
+   ],
+   "tag": "[V]/[GIS]",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+   ]
+  },
+  "floodZoneAtCentroid": {
+   "value": "AE, BFE 6 ft NAVD88",
+   "tag": "[GIS]",
+   "sources": [
+    "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28 (panel 12099C0187G, eff. 2024-12-20; accessed 2026-12-12)"
+   ]
+  },
+  "notes": [
+   "Slips are separate condominium units with their own parcel numbers [V]; marina site says all are individually owned and sold or rented by their owners, no liveaboards [S].",
+   "Depth: no official figure; third-party figures conflict (about 5 ft MLW vs 2-3 m) [S][CONFLICT]."
+  ]
+ },
+ "masterAssociation": {
+  "building": "Master association common areas (no residences)",
+  "associationName": {
+   "value": "JUPITER YACHT CLUB MASTER PROPERTY OWNERS' ASSOCIATION, INC. (formerly JUPITER YACHT CLUB MASTER ASSOCIATION, INC.)",
+   "documentNumber": "N98000002718",
+   "dateFiled": "1998-05-13",
+   "status": "ACTIVE",
+   "tag": "[V]",
+   "sources": [
+    "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName (FL Division of Corporations detail page; accessed 2026-12-12)"
+   ]
+  },
+  "ownerOnRoll": {
+   "value": "JUPITER YACHT CLUB MASTER POA INC",
+   "tag": "[V]",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+   ]
+  },
+  "parcels": {
+   "value": "PCNs 30434106420030010, ...40010, ...40020, ...50000, ...60010, ...60040, ...70000, ...90000, ...90010 (plat JUPITER YACHT CLUB) and 30434106510010020, ...30000, ...60000, ...70000, ...90000 (plat JUPITER YACHT CLUB PL NO 1). Tracts include commercial & residential (C1, D1, D2), public access & common area (E), submerged lands (F1-F3, F5), submerged land & conservation (F4), buffer & sidewalk access (G1), recreational (I, K, N), conservation (I1-I6), parking (F), landscape buffer (I).",
+   "tag": "[V]",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12) LEGAL2"
+   ]
+  },
+  "townOwnedTracts": {
+   "value": "Town of Jupiter owns Tract M \"recreational\" (0.34 ac, plat JUPITER YACHT CLUB), Tract B \"pedestrian access\" and Tract D \"rec\" (plat PL NO 1).",
+   "tag": "[V]",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Parcels_and_Property_Details_WebMercator/FeatureServer/0 (PBC Property Appraiser parcel layer, county open data; accessed 2026-12-12)"
+   ]
+  },
+  "plats": {
+   "value": [
+    {
+     "name": "JUPITER YACHT CLUB",
+     "plat": "PB 94 PG 49"
+    },
+    {
+     "name": "JUPITER YACHT CLUB PL NO 1",
+     "plat": "PB 106 PG 161"
+    }
+   ],
+   "sectionTownshipRange": "Sec 6, T41S, R43E",
+   "tag": "[V]",
+   "note": "Recording dates not read.",
+   "sources": [
+    "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Plats/FeatureServer/0 (accessed 2026-12-12)",
+    "https://erec.mypalmbeachclerk.com/Search/DocumentAndInfoByBookPage?Key=Assessor&booktype=P&booknumber=94&pagenumber=49"
+   ]
+  }
+ }
+}
