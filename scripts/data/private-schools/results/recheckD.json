@@ -1,0 +1,149 @@
+[
+ {
+  "key": "S165", "doeId": "0638", "status": "verified",
+  "name": "First Baptist Christian School",
+  "website": "https://www.fbcs-stuart.org/",
+  "admissionsUrl": "https://www.fbcs-stuart.org/admissions",
+  "tuitionUrl": "https://www.fbcs-stuart.org/_files/ugd/b7ac0c_56a48d1a23d2469d833064ce7dda28fd.pdf",
+  "grades": "Preschool (infants to age 4, including VPK) and Kindergarten-8th grade",
+  "gradeMin": -1, "gradeMax": 8,
+  "model": ["faith-based"],
+  "affiliation": "Ministry of First Baptist Stuart (per fbcstuart.org)",
+  "programs": [
+   {"label": "Early Childhood Education with Voluntary Pre-Kindergarten", "sourceUrl": "https://www.fbcs-stuart.org/early-childhood-education"},
+   {"label": "Exceptional Student Education Programs", "sourceUrl": "https://www.fbcs-stuart.org/exceptional-student-education-progr-1"},
+   {"label": "Athletics", "sourceUrl": "https://www.fbcs-stuart.org/athletics"}
+  ],
+  "campusAddress": "201 SW Ocean Blvd, Stuart, FL 34994",
+  "notes": "Official site is fbcs-stuart.org; the admissions page states Step Up For Students scholarships are accepted and links a tuition information PDF.",
+  "sourceUrls": ["https://www.fbcstuart.org/christian-school-and-preschool", "https://www.fbcs-stuart.org/early-childhood-education", "https://www.fbcs-stuart.org/admissions"]
+ },
+ {
+  "key": "S169", "doeId": "1225", "status": "verified",
+  "name": "Hope Rural School",
+  "website": "https://www.hoperuralschool.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": "https://www.hoperuralschool.org/policies/tuition-fees-2026-2027",
+  "grades": "PreK3-Grade 5",
+  "gradeMin": -1, "gradeMax": 5,
+  "model": ["faith-based"],
+  "affiliation": "Catholic; 501(c)(3) nonprofit",
+  "programs": [
+   {"label": "Programs page (Catholic elementary education)", "sourceUrl": "https://www.hoperuralschool.org/about/programs"}
+  ],
+  "campusAddress": "15929 SW 150th Street, Indiantown, FL 34956",
+  "notes": "Site has no dedicated admissions page (tuition page references admission criteria); address taken from DOE record and Diocese of Palm Beach listing, not the site body; the Diocese of Palm Beach schools directory links to this domain.",
+  "sourceUrls": ["https://www.hoperuralschool.org/", "https://www.hoperuralschool.org/policies/tuition-fees-2026-2027", "https://www.diocesepbschools.org/schools/find-a-school.html"]
+ },
+ {
+  "key": "S171", "doeId": "1325", "status": "verified",
+  "name": "Redeemer Lutheran Church and School",
+  "website": "https://www.redeemerstuart.com/",
+  "admissionsUrl": "https://rl-fl.client.renweb.com/oa/register.cfm?memberid=325",
+  "tuitionUrl": "https://www.redeemerstuart.com/school/tuition-financial-aid/",
+  "grades": "Preschool and Kindergarten-8th grade",
+  "gradeMin": -1, "gradeMax": 8,
+  "model": ["faith-based"],
+  "affiliation": "Lutheran; connected to Redeemer Lutheran Church",
+  "programs": [
+   {"label": "Science and Technology with Makerspace and Environmental Studies Center partnership", "sourceUrl": "https://www.redeemerstuart.com/academics-student-life/curriculum/"},
+   {"label": "Need-based financial assistance and Step Up For Students scholarships accepted", "sourceUrl": "https://www.redeemerstuart.com/school/tuition-financial-aid/"}
+  ],
+  "campusAddress": "2450 SE Ocean Blvd, Stuart, FL 34996",
+  "notes": "Admissions link is a FACTS (renweb) online application portal; the site's curriculum page describes grades K-8 plus a separate preschool.",
+  "sourceUrls": ["https://www.redeemerstuart.com/academics-student-life/curriculum/", "https://www.redeemerstuart.com/school/tuition-financial-aid/"]
+ },
+ {
+  "key": "S172", "doeId": "1079", "status": "verified",
+  "name": "St. Joseph Catholic School",
+  "website": "https://www.sjcschargers.com/",
+  "admissionsUrl": "https://sjcschargers.com/admissions/",
+  "tuitionUrl": "https://sjcschargers.com/admissions/tuition-and-fees.html",
+  "grades": "Little Disciples Academy (ages 3-4, PreK3, PreK4/VPK) through 8th grade",
+  "gradeMin": -1, "gradeMax": 8,
+  "model": ["faith-based", "STEM-focused"],
+  "affiliation": "Catholic; associated with St. Joseph Catholic Church",
+  "programs": [
+   {"label": "Little Disciples Academy (PreK3, PreK4/VPK)", "sourceUrl": "https://www.sjcschargers.com/"},
+   {"label": "Bongino Family Innovation and Robotics Lab", "sourceUrl": "https://www.sjcschargers.com/"},
+   {"label": "Resource Program", "sourceUrl": "https://www.sjcschargers.com/"},
+   {"label": "Scholarships and aid", "sourceUrl": "https://sjcschargers.com/admissions/scholarships-aid.html"}
+  ],
+  "campusAddress": "1200 SE 10th Street, Stuart, FL 34996",
+  "notes": "Homepage also lists three high school credit classes offered; the Diocese of Palm Beach directory links to sjcschargers.com as the school's site (stjosephschool.org is an unrelated Georgia school).",
+  "sourceUrls": ["https://www.sjcschargers.com/", "https://sjcschargers.com/admissions/", "https://www.diocesepbschools.org/schools/find-a-school.html"]
+ },
+ {
+  "key": "S173", "doeId": "9550", "status": "verified",
+  "name": "The Oaks Classical Christian Academy",
+  "website": "https://theoaksflorida.com/",
+  "admissionsUrl": "https://theoaksflorida.com/admissions",
+  "tuitionUrl": "https://theoaksflorida.com/admissions",
+  "grades": "Kindergarten-12th grade (admissions page); homepage lists K-11",
+  "gradeMin": 0, "gradeMax": 12,
+  "model": ["classical", "faith-based", "small-group / individualized"],
+  "affiliation": "Christian, classical, Christ-centered (non-denominational per DOE)",
+  "programs": [
+   {"label": "University-Model (K-6), 2 or 3 days per week", "sourceUrl": "https://theoaksflorida.com/"},
+   {"label": "Academy (K-11), 5 days per week", "sourceUrl": "https://theoaksflorida.com/"}
+  ],
+  "campusAddress": "1555 SW Kanner Hwy, Stuart, FL 34997",
+  "notes": "Admissions page links 2026-2027 and 2027-2028 tuition and fees PDFs; theoakscca.org is an unrelated Washington State school.",
+  "sourceUrls": ["https://theoaksflorida.com/", "https://theoaksflorida.com/admissions"]
+ },
+ {
+  "key": "S174", "doeId": "1039", "status": "verified",
+  "name": "The Pine School",
+  "website": "https://www.thepineschool.org/",
+  "admissionsUrl": "https://www.thepineschool.org/admission/admissions-process",
+  "tuitionUrl": "https://www.thepineschool.org/admission/tuition-and-faq",
+  "grades": "Kindergarten-12th grade",
+  "gradeMin": 0, "gradeMax": 12,
+  "model": ["independent college-prep", "arts-focused", "athletics-focused"],
+  "affiliation": null,
+  "programs": [
+   {"label": "College Counseling", "sourceUrl": "https://www.thepineschool.org/about/our-mission-and-history"},
+   {"label": "Fine Arts (Lower School Art and Music, Middle and Upper School Arts)", "sourceUrl": "https://www.thepineschool.org/admission/admissions-process"},
+   {"label": "Learning Through Service", "sourceUrl": "https://www.thepineschool.org/about/our-mission-and-history"},
+   {"label": "Need-based financial aid", "sourceUrl": "https://www.thepineschool.org/admission/tuition-and-faq"}
+  ],
+  "campuses": [{"label": "Hobe Sound (only campus)", "address": "12350 SE Federal Hwy, Hobe Sound, FL 33455"}],
+  "notes": "Site describes an independent school that was affiliated with the Episcopal Diocese 1975-1994; the former Stuart campus relocated to Hobe Sound in 2015, so there is one campus.",
+  "sourceUrls": ["https://www.thepineschool.org/about/our-mission-and-history", "https://www.thepineschool.org/admission/tuition-and-faq", "https://www.thepineschool.org/admission/admissions-process"]
+ },
+ {
+  "key": "S175", "doeId": "7183", "status": "unclear",
+  "name": "The Well Treasure Coast",
+  "website": "https://thewelltreasurecoast.com/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null, "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "The school's domain shows only a Coming Soon placeholder with Facebook and Instagram links, so no grades, admissions, tuition or address could be confirmed from an official page; DOE lists 5150 SE Railway Ave, Stuart.",
+  "sourceUrls": ["https://thewelltreasurecoast.com/"]
+ },
+ {
+  "key": "S176", "doeId": "", "status": "verified",
+  "name": "Saint Andrew's School",
+  "website": "https://www.saintandrews.net/",
+  "admissionsUrl": "https://www.saintandrews.net/admission/visit-us",
+  "tuitionUrl": "https://www.saintandrews.net/admission/financial-aid",
+  "grades": "Pre-K through Grade 12, day and boarding",
+  "gradeMin": -1, "gradeMax": 12,
+  "model": ["independent college-prep", "boarding", "faith-based"],
+  "affiliation": "Episcopal tradition",
+  "programs": [
+   {"label": "Upper School boarding admission", "sourceUrl": "https://www.saintandrews.net/admission/application-process/upper-school-boarding-admission-process"},
+   {"label": "Need-based financial aid", "sourceUrl": "https://www.saintandrews.net/admission/financial-aid"},
+   {"label": "Merit scholarships (Boarding Scholar, Distinguished Scholar)", "sourceUrl": "https://www.saintandrews.net/admission/merit-scholarships"},
+   {"label": "Tuition and affordability", "sourceUrl": "https://www.saintandrews.net/admission/tuition-affordability"}
+  ],
+  "campusAddress": "3900 Jog Road, Boca Raton, FL 33434",
+  "notes": "search-snippets: the school's pages returned 403 to automated fetches, so details come from search-result snippets of its own saintandrews.net pages (About, Visit Us, Tuition, Financial Aid, Merit Scholarships).",
+  "sourceUrls": ["https://www.saintandrews.net/About", "https://www.saintandrews.net/admission/visit-us", "https://www.saintandrews.net/admission/tuition-affordability", "https://www.saintandrews.net/admission/financial-aid", "https://www.saintandrews.net/admission/merit-scholarships"]
+ }
+]

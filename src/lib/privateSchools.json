@@ -1,0 +1,4077 @@
+{
+  "verifiedOn": "2026-12-14",
+  "schools": [
+    {
+      "id": "acceptance-academy-community-school",
+      "name": "Acceptance Academy Community School",
+      "doeIds": [
+        "1494"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2481 NW 2ND AVE.",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": 6,
+      "gradeMax": 8,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [],
+      "website": "https://acceptanceschool.org",
+      "admissionsUrl": "https://acceptanceschool.org/apply/",
+      "tuitionUrl": "https://acceptanceschool.org/tuition-financial-assist/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://acceptanceschool.org",
+        "https://acceptanceschool.org/apply/"
+      ],
+      "gradeLabel": "6–8"
+    },
+    {
+      "id": "advent-school-boca-raton",
+      "name": "Advent School Boca Raton",
+      "doeIds": [
+        "2917"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "300 E. Yamato Rd.",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Lutheran",
+      "programs": [
+        {
+          "label": "Prekindergarten (ABeka curriculum)",
+          "sourceUrl": "https://adventschoolboca.org/about/"
+        },
+        {
+          "label": "Accredited by National Lutheran School Accreditation Agency (Florida-Georgia District)",
+          "sourceUrl": "https://adventschoolboca.org/about/"
+        }
+      ],
+      "website": "https://adventschoolboca.org",
+      "admissionsUrl": "https://adventschoolboca.org/admissions/",
+      "tuitionUrl": "https://adventschoolboca.org/admissions/scholarships/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://adventschoolboca.org/about/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "all-saints-catholic-school",
+      "name": "All Saints Catholic School",
+      "doeIds": [
+        "4263"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "1759 Indian Creek Parkway",
+          "city": "Jupiter",
+          "zip": "33458"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic (Diocese of Palm Beach)",
+      "programs": [
+        {
+          "label": "Pre-Kindergarten program",
+          "sourceUrl": "https://www.allsaintsjupiter.org"
+        },
+        {
+          "label": "STREAM certification",
+          "sourceUrl": "https://www.allsaintsjupiter.org"
+        },
+        {
+          "label": "1:1 device program",
+          "sourceUrl": "https://www.allsaintsjupiter.org"
+        }
+      ],
+      "website": "https://www.allsaintsjupiter.org",
+      "admissionsUrl": "https://www.allsaintsjupiter.org/apps/pages/index.jsp?uREC_ID=597954&type=d",
+      "tuitionUrl": "https://www.allsaintsjupiter.org/apps/pages/index.jsp?uREC_ID=597954&type=d&termREC_ID=&pREC_ID=1154171",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.allsaintsjupiter.org",
+        "https://www.allsaintsjupiter.org/apps/pages/index.jsp?uREC_ID=597954&type=d"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "arthur-i-meyer-jewish-preparatory-school",
+      "name": "Arthur I. Meyer Jewish Preparatory School",
+      "doeIds": [
+        "2513"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "5225 Hood Rd.",
+          "city": "Palm Beach Gardens",
+          "zip": "33418"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based",
+        "bilingual / international"
+      ],
+      "affiliation": "Jewish (community day school)",
+      "programs": [
+        {
+          "label": "IB Middle School (authorized IB World School)",
+          "sourceUrl": "https://www.meyerprep.org/"
+        },
+        {
+          "label": "Dual language curriculum",
+          "sourceUrl": "https://www.meyerprep.org/"
+        },
+        {
+          "label": "Judaic Studies and Hebrew",
+          "sourceUrl": "https://www.meyerprep.org/"
+        },
+        {
+          "label": "Innovation lab",
+          "sourceUrl": "https://www.meyerprep.org/"
+        }
+      ],
+      "website": "https://www.meyerprep.org/",
+      "admissionsUrl": "https://www.meyerprep.org/policy-and-process/",
+      "tuitionUrl": "https://www.meyerprep.org/tuition-fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.meyerprep.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "atlantic-christian-academy",
+      "name": "Atlantic Christian Academy",
+      "doeIds": [
+        "2279"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4900 Summit Boulevard",
+          "city": "West Palm Beach",
+          "zip": "33415"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "faith-based",
+        "arts-focused"
+      ],
+      "affiliation": "Christian",
+      "programs": [
+        {
+          "label": "Visual arts, vocal music, instrumental music, theatre arts and dance",
+          "sourceUrl": "https://www.atlanticca.com/"
+        },
+        {
+          "label": "Preschool, elementary, middle and high school divisions",
+          "sourceUrl": "https://www.atlanticca.com/"
+        }
+      ],
+      "website": "https://www.atlanticca.com/",
+      "admissionsUrl": "https://www.atlanticca.com/howtoapply",
+      "tuitionUrl": "https://www.atlanticca.com/tuition-assistance",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.atlanticca.com/"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "b-ready-academy",
+      "name": "B-Ready Academy",
+      "doeIds": [
+        "0985"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "1880 North Dixie Highway",
+          "city": "Boca Raton",
+          "zip": "33432"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 7,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Private micro-school, students grouped by skill rather than grade level",
+          "sourceUrl": "https://www.breadylearning.com/microschooloptions"
+        },
+        {
+          "label": "B-Ready Virtual option",
+          "sourceUrl": "https://www.breadylearning.com/microschooloptions"
+        }
+      ],
+      "website": "https://www.breadylearning.com",
+      "admissionsUrl": "https://www.breadylearning.com/admissionsprocess",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.breadylearning.com/microschooloptions"
+      ],
+      "gradeLabel": "K–7"
+    },
+    {
+      "id": "baldwin-prep-school",
+      "name": "Baldwin Prep School",
+      "doeIds": [
+        "4195"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "200 CASTLEWOOD DR.",
+          "city": "North Palm Beach",
+          "zip": "33408"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [],
+      "affiliation": null,
+      "programs": [],
+      "website": "https://www.baldwinprepschool.com",
+      "admissionsUrl": "https://www.baldwinprepschool.com/admission/",
+      "tuitionUrl": "https://www.baldwinprepschool.com/admission/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.baldwinprepschool.com/admission/"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "banner-lake-academy",
+      "name": "Banner Lake Academy",
+      "doeIds": [
+        "5806"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "12212 SE Lantana Ave",
+          "city": "Hobe Sound",
+          "zip": "33455"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 5,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Fishtank English Language Arts curriculum",
+          "sourceUrl": "https://www.bannerlakeclub.org/banner-lake-academy-curriculum"
+        },
+        {
+          "label": "STEAM computer lab and robotics (basic coding with robots)",
+          "sourceUrl": "https://www.bannerlakeclub.org/banner-lake-academy-programs"
+        },
+        {
+          "label": "Daily specials: Art, STEAM, Soccer, PE",
+          "sourceUrl": "https://www.bannerlakeclub.org/bannerlakeacademy"
+        }
+      ],
+      "website": "https://www.bannerlakeclub.org/",
+      "admissionsUrl": null,
+      "tuitionUrl": "https://www.bannerlakeclub.org/banner-lake-academy-scholarships",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.bannerlakeclub.org/",
+        "https://www.bannerlakeclub.org/bannerlakeacademy",
+        "https://www.bannerlakeclub.org/banner-lake-academy-programs",
+        "https://www.bannerlakeclub.org/banner-lake-academy-scholarships",
+        "https://www.bannerlakeclub.org/banner-lake-academy-curriculum",
+        "https://www.bannerlakeclub.org/about-us"
+      ],
+      "gradeLabel": "K–5"
+    },
+    {
+      "id": "berean-christian-school",
+      "name": "Berean Christian School",
+      "doeIds": [
+        "1867"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "8350 Okeechobee Blvd.",
+          "city": "West Palm Beach",
+          "zip": "33411"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Christian",
+      "programs": [
+        {
+          "label": "Academic Support Program",
+          "sourceUrl": "https://www.bereanchristianschool.org/"
+        },
+        {
+          "label": "Fine arts",
+          "sourceUrl": "https://www.bereanchristianschool.org/"
+        },
+        {
+          "label": "Cognia and ACSI accreditation",
+          "sourceUrl": "https://www.bereanchristianschool.org/"
+        }
+      ],
+      "website": "https://www.bereanchristianschool.org/",
+      "admissionsUrl": "https://www.bereanchristianschool.org/admissions/",
+      "tuitionUrl": "https://www.bereanchristianschool.org/admissions/tuitionandfees.cfm",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.bereanchristianschool.org/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "bethel-junior-academy",
+      "name": "Bethel Junior Academy",
+      "doeIds": [
+        "3857"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2850 Avenue F",
+          "city": "Riviera Beach",
+          "zip": "33404"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Seventh-day Adventist",
+      "programs": [],
+      "website": "https://rivierabeachfl.adventistschoolconnect.org/",
+      "admissionsUrl": "https://rivierabeachfl.adventistschoolconnect.org/admissions/",
+      "tuitionUrl": "https://rivierabeachfl.adventistschoolconnect.org/admissions/tuition-fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://rivierabeachfl.adventistschoolconnect.org/about/"
+      ],
+      "gradeLabel": "K–8"
+    },
+    {
+      "id": "boca-prep-international-school",
+      "name": "Boca Prep International School",
+      "doeIds": [
+        "3211"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "10333 Diego Drive South",
+          "city": "Boca Raton",
+          "zip": "33428"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "International Baccalaureate",
+        "bilingual / international"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "IB Primary Years Programme",
+          "sourceUrl": "https://bocaprep.com/education/"
+        },
+        {
+          "label": "IB Middle Years Programme (grades 6-10)",
+          "sourceUrl": "https://bocaprep.com/education/"
+        },
+        {
+          "label": "IB Diploma Programme (grades 11-12)",
+          "sourceUrl": "https://bocaprep.com/education/"
+        }
+      ],
+      "website": "https://bocaprep.com/",
+      "admissionsUrl": "https://bocaprep.com/admissions/",
+      "tuitionUrl": "https://bocaprep.com/wp-content/uploads/sites/2/2026/04/School-Tuition-2026-2027.pdf",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://bocaprep.com/",
+        "https://bocaprep.com/education/",
+        "https://bocaprep.com/admissions/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "boca-raton-christian-school",
+      "name": "Boca Raton Christian School",
+      "doeIds": [
+        "3314"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "470 NW 4th Ave",
+          "city": "Boca Raton",
+          "zip": "33432"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "faith-based",
+        "arts-focused"
+      ],
+      "affiliation": "Christian (ministry of Boca Community Church)",
+      "programs": [
+        {
+          "label": "High School Academies",
+          "sourceUrl": "https://www.bocachristian.org/"
+        },
+        {
+          "label": "STEAM program",
+          "sourceUrl": "https://www.bocachristian.org/"
+        },
+        {
+          "label": "Fine arts (band, drama, music, visual arts, musical theatre)",
+          "sourceUrl": "https://www.bocachristian.org/"
+        }
+      ],
+      "website": "https://www.bocachristian.org/",
+      "admissionsUrl": "https://www.bocachristian.org/admissions/admissions-overview",
+      "tuitionUrl": "https://www.bocachristian.org/admissions/tuition-fees-financial-assistance",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.bocachristian.org/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "boca-school-for-autism",
+      "name": "Boca School for Autism",
+      "doeIds": [
+        "6298"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "3848 FAU Boulevard Suite 100",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "learning differences / special education",
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Individualized academics leading to a high school diploma or certificate of completion",
+          "sourceUrl": "https://bocaschoolforautism.org/"
+        },
+        {
+          "label": "On-campus integrated therapies (ABA, speech, occupational therapy, mental health) via outside licensed providers",
+          "sourceUrl": "https://bocaschoolforautism.org/"
+        },
+        {
+          "label": "Transition program",
+          "sourceUrl": "https://bocaschoolforautism.org/"
+        }
+      ],
+      "website": "https://bocaschoolforautism.org/",
+      "admissionsUrl": "https://bocaschoolforautism.org/admissions/",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://bocaschoolforautism.org/"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "bridges-montessori",
+      "name": "Bridges Montessori",
+      "doeIds": [
+        "0469"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "51 SE Central Parkway",
+          "city": "Stuart",
+          "zip": "34996"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 9,
+      "models": [
+        "Montessori"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Montessori Primary program",
+          "sourceUrl": "https://www.bridgesmontessori.net/curriculum/primary-program"
+        },
+        {
+          "label": "Montessori Elementary program",
+          "sourceUrl": "https://www.bridgesmontessori.net/curriculum/elementary-school"
+        },
+        {
+          "label": "Montessori Middle School program",
+          "sourceUrl": "https://www.bridgesmontessori.net/curriculum/middle-school"
+        }
+      ],
+      "website": "https://www.bridgesmontessori.net/",
+      "admissionsUrl": "https://www.bridgesmontessori.net/admissions",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.bridgesmontessori.net/",
+        "https://www.bridgesmontessori.net/admissions",
+        "https://www.bridgesmontessori.net/curriculum/middle-school",
+        "https://www.bridgesmontessori.net/curriculum/primary-program",
+        "https://www.bridgesmontessori.net/about"
+      ],
+      "gradeLabel": "PK–9"
+    },
+    {
+      "id": "brightnest-academy",
+      "name": "BrightNest Academy",
+      "doeIds": [
+        "3993"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2200 Lake Ida Rd",
+          "city": "Delray Beach",
+          "zip": "33445"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 2,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Kindergarten through 2nd grade (Delray Beach campus)",
+          "sourceUrl": "https://www.brightnestacademy.org/delray-beach/kindergarten-through-second-grade-in-delray/"
+        },
+        {
+          "label": "VPK and preschool programs",
+          "sourceUrl": "https://www.brightnestacademy.org/"
+        }
+      ],
+      "website": "https://www.brightnestacademy.org/",
+      "admissionsUrl": null,
+      "tuitionUrl": "https://www.brightnestacademy.org/financial-aid/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.brightnestacademy.org/",
+        "https://www.brightnestacademy.org/delray-beach/kindergarten-through-second-grade-in-delray/"
+      ],
+      "gradeLabel": "PK–2"
+    },
+    {
+      "id": "cardinal-newman-high-school",
+      "name": "Cardinal Newman High School",
+      "doeIds": [
+        "0915"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "512 SPENCER DRIVE",
+          "city": "West Palm Beach",
+          "zip": "33409"
+        }
+      ],
+      "gradeMin": 9,
+      "gradeMax": 12,
+      "models": [
+        "faith-based",
+        "independent college-prep"
+      ],
+      "affiliation": "Catholic",
+      "programs": [
+        {
+          "label": "Advanced Placement",
+          "sourceUrl": "https://cardinalnewman.com/admissions/"
+        },
+        {
+          "label": "Dual enrollment",
+          "sourceUrl": "https://cardinalnewman.com/admissions/"
+        },
+        {
+          "label": "Oxford Scholars Program",
+          "sourceUrl": "https://cardinalnewman.com/admissions/"
+        }
+      ],
+      "website": "https://cardinalnewman.com/",
+      "admissionsUrl": "https://cardinalnewman.com/admissions/",
+      "tuitionUrl": "https://cardinalnewman.com/admissions/tuition-financial-aid/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://cardinalnewman.com/",
+        "https://cardinalnewman.com/admissions/",
+        "https://cardinalnewman.com/admissions/tuition-financial-aid/"
+      ],
+      "gradeLabel": "9–12"
+    },
+    {
+      "id": "carver-christian-academy",
+      "name": "Carver Christian Academy",
+      "doeIds": [
+        "7760"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2823 N Australian Ave",
+          "city": "West Palm Beach",
+          "zip": "33407"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 6,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Christian",
+      "programs": [],
+      "website": "https://urbanyouthimpact.com/cca",
+      "admissionsUrl": "https://urbanyouthimpact.com/cca",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://urbanyouthimpact.com/cca"
+      ],
+      "gradeLabel": "K–6"
+    },
+    {
+      "id": "central-baptist-academy",
+      "name": "Central Baptist Academy",
+      "doeIds": [
+        "9140"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4422 Gun Club Road, Building C",
+          "city": "West Palm Beach",
+          "zip": "33406"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Baptist (ministry of Central Baptist Church)",
+      "programs": [
+        {
+          "label": "Accelerated Academics for advanced students",
+          "sourceUrl": "https://www.centralbaptistacademy.co/"
+        },
+        {
+          "label": "Preschool, elementary, junior high and high school divisions",
+          "sourceUrl": "https://www.centralbaptistacademy.co/"
+        }
+      ],
+      "website": "https://centralbaptistacademy.co/",
+      "admissionsUrl": "https://centralbaptistacademy.co/admissions/",
+      "tuitionUrl": "https://centralbaptistacademy.co/admissions/tuition-fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.centralbaptistacademy.co/",
+        "https://www.centralbaptistacademy.co/beliefs"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "cheder-chabad",
+      "name": "Cheder Chabad",
+      "doeIds": [
+        "5941"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "9085 Hagen Ranch Rd",
+          "city": "Boynton Beach",
+          "zip": "33472"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Jewish (Chabad)",
+      "programs": [
+        {
+          "label": "Torah and Chassidus studies",
+          "sourceUrl": "https://www.chederchabadfl.com"
+        },
+        {
+          "label": "High school (grades 9-12)",
+          "sourceUrl": "https://www.chederchabadfl.com/our-admissions"
+        }
+      ],
+      "website": "https://www.chederchabadfl.com",
+      "admissionsUrl": "https://www.chederchabadfl.com/our-admissions",
+      "tuitionUrl": "https://www.chederchabadfl.com/our-admissions",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.chederchabadfl.com",
+        "https://www.chederchabadfl.com/our-admissions"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "cocoplum-nature-school",
+      "name": "Cocoplum Nature School",
+      "doeIds": [
+        "9638"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "342 N. Swinton Ave",
+          "city": "Delray Beach",
+          "zip": "33444"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 5,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Nature-based, place-based, play-based curriculum for K-5",
+          "sourceUrl": "https://www.cocoplumnatureschool.org"
+        },
+        {
+          "label": "Cocoplum Nature Tots (18 months to age 4)",
+          "sourceUrl": "https://www.cocoplumnatureschool.org/admissions"
+        },
+        {
+          "label": "Afternoon Nature Play",
+          "sourceUrl": "https://www.cocoplumnatureschool.org/afternoon"
+        }
+      ],
+      "website": "https://www.cocoplumnatureschool.org",
+      "admissionsUrl": "https://www.cocoplumnatureschool.org/admissions",
+      "tuitionUrl": "https://www.cocoplumnatureschool.org/programs-tuition",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.cocoplumnatureschool.org",
+        "https://www.cocoplumnatureschool.org/admissions",
+        "https://www.cocoplumnatureschool.org/programs-tuition"
+      ],
+      "gradeLabel": "K–5"
+    },
+    {
+      "id": "community-christian-academy",
+      "name": "Community Christian Academy",
+      "doeIds": [
+        "1357"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "777 SE Salerno Rd",
+          "city": "Stuart",
+          "zip": "34997"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "faith-based",
+        "learning differences / special education"
+      ],
+      "affiliation": "Baptist (ministry of Community Baptist Church)",
+      "programs": [
+        {
+          "label": "Community Christian Autism Program (CCAP), classes beginning at 1st grade",
+          "sourceUrl": "https://www.ccacougars.net/who-we-are"
+        }
+      ],
+      "website": "https://www.ccacougars.net/",
+      "admissionsUrl": "https://www.ccacougars.net/admissions-process",
+      "tuitionUrl": "https://www.ccacougars.net/tuition-fees",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.ccacougars.net/",
+        "https://www.ccacougars.net/who-we-are",
+        "https://www.ccacougars.net/admissions-process"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "daughter-of-zion-junior-academy",
+      "name": "Daughter of Zion Junior Academy",
+      "doeIds": [
+        "2492"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "250 NW 3rd Ave",
+          "city": "Delray Beach",
+          "zip": "33444"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Seventh-day Adventist (North American Division)",
+      "programs": [
+        {
+          "label": "Early Childhood program",
+          "sourceUrl": "https://www.dozja.org/enrollment/students/"
+        },
+        {
+          "label": "BRIDGE curriculum (Stepping Stones and Pathways)",
+          "sourceUrl": "https://www.dozja.org/enrollment/students/"
+        },
+        {
+          "label": "Student life",
+          "sourceUrl": "https://dozja.org/student-life/"
+        }
+      ],
+      "website": "https://www.dozja.org/",
+      "admissionsUrl": "https://dozja.org/enrollment/",
+      "tuitionUrl": "https://dozja.org/enrollment/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.dozja.org/",
+        "https://dozja.org/enrollment/",
+        "https://www.dozja.org/enrollment/students/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "donna-klein-jewish-academy",
+      "name": "Donna Klein Jewish Academy",
+      "doeIds": [
+        "2264"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "9701 Donna Klein Boulevard",
+          "city": "Boca Raton",
+          "zip": "33428"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Jewish",
+      "programs": [
+        {
+          "label": "Advanced Placement courses",
+          "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+        },
+        {
+          "label": "Signature programs: Legal Studies, Engineering & Technology, Medical Studies, Business & Entrepreneurship",
+          "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+        },
+        {
+          "label": "Honors courses",
+          "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+        },
+        {
+          "label": "Hebrew, Israel Education and Judaic Studies",
+          "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+        }
+      ],
+      "website": "https://www.dkja.net",
+      "admissionsUrl": "https://www.dkja.net/admissions",
+      "tuitionUrl": "https://www.dkja.net/admissions/tuition--fees",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.dkja.net/about-us/dkja-facts",
+        "https://www.dkja.net/admissions/affording-dkja"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "edna-w-runner-education-center",
+      "name": "Edna W. Runner Education Center",
+      "doeIds": [
+        "2457"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "7187 Edna Runner Way",
+          "city": "Jupiter",
+          "zip": "33458"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 1,
+      "models": [
+        "small-group / individualized",
+        "STEM-focused"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "New elementary school (K-1 opening August 2026, growing to K-5)",
+          "sourceUrl": "https://ewrunnerctr.org/school/"
+        },
+        {
+          "label": "Aftercare and tutoring (K-8)",
+          "sourceUrl": "https://ewrunnerctr.org"
+        },
+        {
+          "label": "STEAM enrichment",
+          "sourceUrl": "https://ewrunnerctr.org"
+        },
+        {
+          "label": "Summer camp and spring break",
+          "sourceUrl": "https://ewrunnerctr.org"
+        }
+      ],
+      "website": "https://ewrunnerctr.org",
+      "admissionsUrl": "https://ewrunnerctr.org/school/",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://ewrunnerctr.org",
+        "https://ewrunnerctr.org/school/"
+      ],
+      "gradeLabel": "K–1"
+    },
+    {
+      "id": "ephesus-adventist-academy",
+      "name": "Ephesus Adventist Academy",
+      "doeIds": [
+        "2924"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4011 N Shore Dr",
+          "city": "West Palm Beach",
+          "zip": "33407"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Seventh-day Adventist",
+      "programs": [
+        {
+          "label": "Voluntary Pre-Kindergarten (VPK) program",
+          "sourceUrl": "https://ephesus.adventistschoolconnect.org"
+        },
+        {
+          "label": "Curriculum pages for grades K-8",
+          "sourceUrl": "https://ephesus.adventistschoolconnect.org/classes/curriculum/"
+        }
+      ],
+      "website": "https://ephesus.adventistschoolconnect.org",
+      "admissionsUrl": "https://ephesus.adventistschoolconnect.org/admissions/",
+      "tuitionUrl": "https://ephesus.adventistschoolconnect.org/admissions/tuition/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://ephesus.adventistschoolconnect.org",
+        "https://ephesus.adventistschoolconnect.org/admissions/tuition/",
+        "https://ephesus.adventistschoolconnect.org/classes/curriculum/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "first-baptist-christian-school",
+      "name": "First Baptist Christian School",
+      "doeIds": [
+        "0638"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "201 SW Ocean Blvd",
+          "city": "Stuart",
+          "zip": "34994"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Ministry of First Baptist Stuart (per fbcstuart.org)",
+      "programs": [
+        {
+          "label": "Early Childhood Education with Voluntary Pre-Kindergarten",
+          "sourceUrl": "https://www.fbcs-stuart.org/early-childhood-education"
+        },
+        {
+          "label": "Exceptional Student Education Programs",
+          "sourceUrl": "https://www.fbcs-stuart.org/exceptional-student-education-progr-1"
+        },
+        {
+          "label": "Athletics",
+          "sourceUrl": "https://www.fbcs-stuart.org/athletics"
+        }
+      ],
+      "website": "https://www.fbcs-stuart.org/",
+      "admissionsUrl": "https://www.fbcs-stuart.org/admissions",
+      "tuitionUrl": "https://www.fbcs-stuart.org/_files/ugd/b7ac0c_56a48d1a23d2469d833064ce7dda28fd.pdf",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.fbcstuart.org/christian-school-and-preschool",
+        "https://www.fbcs-stuart.org/early-childhood-education",
+        "https://www.fbcs-stuart.org/admissions"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "french-american-international-school-of-boca-raton",
+      "name": "French American International School of Boca Raton",
+      "doeIds": [
+        "7796"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2500 NW 5th Ave",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 8,
+      "models": [
+        "bilingual / international",
+        "International Baccalaureate"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "IB Primary Years Programme (IB World School)",
+          "sourceUrl": "https://faisbr.org/ib/"
+        },
+        {
+          "label": "French/English dual curriculum, full immersion",
+          "sourceUrl": "https://faisbr.org/"
+        },
+        {
+          "label": "French as a foreign language (F.L.E.) program for non-Francophones",
+          "sourceUrl": "https://faisbr.org/"
+        },
+        {
+          "label": "ESL program for English-language learners",
+          "sourceUrl": "https://faisbr.org/"
+        }
+      ],
+      "website": "https://faisbr.org/",
+      "admissionsUrl": "https://faisbr.org/admissions/",
+      "tuitionUrl": "https://faisbr.org/admissions/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://faisbr.org/",
+        "https://faisbr.org/admissions/",
+        "https://faisbr.org/ib/",
+        "https://faisbr.org/elementary-school/",
+        "https://faisbr.org/welcome/",
+        "https://faisbr.org/middle-school/"
+      ],
+      "gradeLabel": "K–8"
+    },
+    {
+      "id": "fuller-academy-fuller-center",
+      "name": "Fuller Academy (Fuller Center)",
+      "doeIds": [
+        "8248"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "10130 185TH ST. S",
+          "city": "Boca Raton",
+          "zip": "33498"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 4,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Accepts Step Up For Students scholarships",
+          "sourceUrl": "https://academy.fullercenterfl.org/admissions"
+        }
+      ],
+      "website": "https://academy.fullercenterfl.org/",
+      "admissionsUrl": "https://academy.fullercenterfl.org/admissions",
+      "tuitionUrl": "https://academy.fullercenterfl.org/admissions",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://academy.fullercenterfl.org/",
+        "https://academy.fullercenterfl.org/admissions",
+        "https://www.fullercenterfl.org"
+      ],
+      "gradeLabel": "K–4"
+    },
+    {
+      "id": "fusion-academy-boca-raton",
+      "name": "Fusion Academy Boca Raton",
+      "doeIds": [
+        "9491"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "5050 Conference Way N, Suite 110",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": 4,
+      "gradeMax": 12,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "One-to-one classes (one student, one teacher)",
+          "sourceUrl": "https://www.fusionacademy.com/campuses/boca-raton/"
+        },
+        {
+          "label": "AP courses",
+          "sourceUrl": "https://www.fusionacademy.com/academic-programs/ap-courses/"
+        },
+        {
+          "label": "Accredited by Cognia",
+          "sourceUrl": "https://www.fusionacademy.com/accreditation/"
+        }
+      ],
+      "website": "https://www.fusionacademy.com/campuses/boca-raton/",
+      "admissionsUrl": null,
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.fusionacademy.com/campuses/boca-raton/"
+      ],
+      "gradeLabel": "4–12"
+    },
+    {
+      "id": "fusion-academy-palm-beach-gardens",
+      "name": "Fusion Academy Palm Beach Gardens",
+      "doeIds": [
+        "7800"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "11300 Legacy Avenue, Suite 220",
+          "city": "Palm Beach Gardens",
+          "zip": "33410"
+        }
+      ],
+      "gradeMin": 4,
+      "gradeMax": 12,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "One-to-one classes (one student, one teacher)",
+          "sourceUrl": "https://www.fusionacademy.com/campuses/palm-beach-gardens/"
+        },
+        {
+          "label": "AP courses",
+          "sourceUrl": "https://www.fusionacademy.com/academic-programs/ap-courses/"
+        },
+        {
+          "label": "Accredited by Cognia",
+          "sourceUrl": "https://www.fusionacademy.com/accreditation/"
+        }
+      ],
+      "website": "https://www.fusionacademy.com/campuses/palm-beach-gardens/",
+      "admissionsUrl": null,
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.fusionacademy.com/campuses/palm-beach-gardens/"
+      ],
+      "gradeLabel": "4–12"
+    },
+    {
+      "id": "glades-day-school",
+      "name": "Glades Day School",
+      "doeIds": [
+        "1428"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "400 Gator Boulevard",
+          "city": "Belle Glade",
+          "zip": "33430"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Advanced Placement courses",
+          "sourceUrl": "https://www.gladesdayschool.com/academics/"
+        },
+        {
+          "label": "Dual-enrollment courses (high school)",
+          "sourceUrl": "https://www.gladesdayschool.com/academics/"
+        },
+        {
+          "label": "STEAM Lab",
+          "sourceUrl": "https://www.gladesdayschool.com/academics/"
+        }
+      ],
+      "website": "https://www.gladesdayschool.com/",
+      "admissionsUrl": "https://www.gladesdayschool.com/admissions/",
+      "tuitionUrl": "https://www.gladesdayschool.com/admissions/tuition.cfm",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.gladesdayschool.com/",
+        "https://www.gladesdayschool.com/academics/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "goliath-academy",
+      "name": "Goliath Academy",
+      "doeIds": [
+        "4083"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "6432 Lake Worth Road",
+          "city": "Greenacres",
+          "zip": "33463"
+        }
+      ],
+      "gradeMin": 9,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Day School/Minor Program (in-person grades 9-12)",
+          "sourceUrl": "https://www.goliathacademyfl.com/day-school"
+        },
+        {
+          "label": "Online High School",
+          "sourceUrl": "https://www.goliathacademyfl.com/"
+        },
+        {
+          "label": "Adult Education Program",
+          "sourceUrl": "https://www.goliathacademyfl.com/"
+        },
+        {
+          "label": "CTE courses",
+          "sourceUrl": "https://www.goliathacademyfl.com/"
+        }
+      ],
+      "website": "https://www.goliathacademyfl.com/",
+      "admissionsUrl": "https://www.goliathacademyfl.com/day-school",
+      "tuitionUrl": "https://www.goliathacademyfl.com/day-school",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.goliathacademyfl.com/",
+        "https://www.goliathacademyfl.com/day-school"
+      ],
+      "gradeLabel": "9–12"
+    },
+    {
+      "id": "good-shepherd-episcopal-school",
+      "name": "Good Shepherd Episcopal School",
+      "doeIds": [
+        "2977"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "402 Seabrook Road",
+          "city": "Tequesta",
+          "zip": "33469"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 5,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Episcopal",
+      "programs": [
+        {
+          "label": "Early Learning for ages 2 and 3",
+          "sourceUrl": "https://www.goodshepschool.com/"
+        },
+        {
+          "label": "Pre-Kindergarten through 5th grade",
+          "sourceUrl": "https://www.goodshepschool.com/academics/"
+        },
+        {
+          "label": "Resource classes",
+          "sourceUrl": "https://www.goodshepschool.com/"
+        }
+      ],
+      "website": "https://www.goodshepschool.com/",
+      "admissionsUrl": "https://www.goodshepschool.com/admissions/",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.goodshepschool.com/",
+        "https://www.goodshepschool.com/about-us/the-episcopal-identity/"
+      ],
+      "gradeLabel": "PK–5"
+    },
+    {
+      "id": "grandview-preparatory-school",
+      "name": "Grandview Preparatory School",
+      "doeIds": [
+        "2484"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "336 Spanish River Boulevard NW",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Early Childhood, Lower, Middle and Upper School divisions",
+          "sourceUrl": "https://www.grandviewprep.net/"
+        },
+        {
+          "label": "College Counseling",
+          "sourceUrl": "https://www.grandviewprep.net/"
+        },
+        {
+          "label": "Experiential Learning",
+          "sourceUrl": "https://www.grandviewprep.net/"
+        }
+      ],
+      "website": "https://www.grandviewprep.net/",
+      "admissionsUrl": "https://www.grandviewprep.net/admissions/",
+      "tuitionUrl": "https://www.grandviewprep.net/admissions/affordability.cfm",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.grandviewprep.net/",
+        "https://grandviewprep.net/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "greenacres-christian-academy",
+      "name": "Greenacres Christian Academy",
+      "doeIds": [
+        "2815"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4982 Cambridge Street",
+          "city": "Greenacres",
+          "zip": "33463"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Before and After School Program",
+          "sourceUrl": "https://www.my-greenacres.org/"
+        },
+        {
+          "label": "Sports: basketball, bowling, volleyball",
+          "sourceUrl": "https://www.my-greenacres.org/"
+        },
+        {
+          "label": "Lunch Program",
+          "sourceUrl": "https://www.my-greenacres.org/"
+        }
+      ],
+      "website": "https://www.my-greenacres.org/",
+      "admissionsUrl": "https://www.my-greenacres.org/new-families.html",
+      "tuitionUrl": "https://www.my-greenacres.org/new-families.html",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.my-greenacres.org/",
+        "https://www.my-greenacres.org/new-families.html"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "gulf-stream-school",
+      "name": "Gulf Stream School",
+      "doeIds": [
+        "2597"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "label": "Main Campus (PK4-Grade 8)",
+          "street": "3600 Gulf Stream Road",
+          "city": "Gulf Stream",
+          "zip": "33483"
+        },
+        {
+          "label": "Delray Beach Campus (PK1-PK3)",
+          "street": "2515 North Swinton Avenue",
+          "city": "Delray Beach",
+          "zip": "33444"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Pre-Primary, Lower School and Middle School",
+          "sourceUrl": "https://www.gulfstreamschool.org/"
+        },
+        {
+          "label": "JAIC/Makerspace",
+          "sourceUrl": "https://www.gulfstreamschool.org/academics/jaicmakerspace"
+        },
+        {
+          "label": "The Arts Program (fine arts, performing arts, music)",
+          "sourceUrl": "https://www.gulfstreamschool.org/arts/the-arts-program"
+        },
+        {
+          "label": "Student Support",
+          "sourceUrl": "https://www.gulfstreamschool.org/academics/student-support"
+        }
+      ],
+      "website": "https://www.gulfstreamschool.org/",
+      "admissionsUrl": "https://www.gulfstreamschool.org/admission",
+      "tuitionUrl": "https://www.gulfstreamschool.org/admission/tuition-and-assistance",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.gulfstreamschool.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "high-school-and-beis-medrash-yeshiva-tiferes-torah-of-boca-raton",
+      "name": "High School & Beis Medrash Yeshiva Tiferes Torah of Boca Raton",
+      "doeIds": [
+        "7458"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "7210 Palmetto Circle North",
+          "city": "Boca Raton",
+          "zip": "33433"
+        }
+      ],
+      "gradeMin": 9,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Jewish (affiliate of the Rabbinical Seminary of America)",
+      "programs": [
+        {
+          "label": "Limudei Kodesh (Gemara, Chumash, Halacha, Mussar)",
+          "sourceUrl": "https://www.ttboca.org/info"
+        },
+        {
+          "label": "General studies including a biotechnology-oriented science program",
+          "sourceUrl": "https://www.ttboca.org/info"
+        },
+        {
+          "label": "Bais Medrash",
+          "sourceUrl": "https://www.ttboca.org/baismedrash"
+        },
+        {
+          "label": "Accredited by Cognia",
+          "sourceUrl": "https://www.ttboca.org/info"
+        }
+      ],
+      "website": "https://www.ttboca.org",
+      "admissionsUrl": "https://ttb-fl.client.renweb.com/oa/inquiry.cfm?memberid=16052",
+      "tuitionUrl": "https://www.ttboca.org/tuition-and-fees",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.ttboca.org",
+        "https://www.ttboca.org/info",
+        "https://www.ttboca.org/facts"
+      ],
+      "gradeLabel": "9–12"
+    },
+    {
+      "id": "hobe-sound-christian-academy",
+      "name": "Hobe Sound Christian Academy",
+      "doeIds": [
+        "0735"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "11460 SE Gomez Ave",
+          "city": "Hobe Sound",
+          "zip": "33455"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Christian",
+      "programs": [
+        {
+          "label": "Dual enrollment for college credit at Hobe Sound Bible College (high school)",
+          "sourceUrl": "https://hscaonline.com/about/who-we-are/"
+        }
+      ],
+      "website": "https://hscaonline.com/",
+      "admissionsUrl": "https://hscaonline.com/admissions/",
+      "tuitionUrl": "https://hscaonline.com/admissions/tuition-fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://hscaonline.com/",
+        "https://hscaonline.com/about/who-we-are/",
+        "https://hscaonline.com/about/fast-facts/",
+        "https://hscaonline.com/academics/jr-high-high-school/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "hope-rural-school",
+      "name": "Hope Rural School",
+      "doeIds": [
+        "1225"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "15929 SW 150th Street",
+          "city": "Indiantown",
+          "zip": "34956"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 5,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic; 501(c)(3) nonprofit",
+      "programs": [
+        {
+          "label": "Programs page (Catholic elementary education)",
+          "sourceUrl": "https://www.hoperuralschool.org/about/programs"
+        }
+      ],
+      "website": "https://www.hoperuralschool.org/",
+      "admissionsUrl": null,
+      "tuitionUrl": "https://www.hoperuralschool.org/policies/tuition-fees-2026-2027",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.hoperuralschool.org/",
+        "https://www.hoperuralschool.org/policies/tuition-fees-2026-2027",
+        "https://www.diocesepbschools.org/schools/find-a-school.html"
+      ],
+      "gradeLabel": "PK–5"
+    },
+    {
+      "id": "katz-hillel-day-school-of-boca-raton",
+      "name": "Katz Hillel Day School of Boca Raton",
+      "doeIds": [
+        "2983"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "21011 95th Ave. S.",
+          "city": "Boca Raton",
+          "zip": "33428"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Jewish (Modern Orthodox)",
+      "programs": [
+        {
+          "label": "Student Support Services",
+          "sourceUrl": "https://www.hilleldayschool.org/academics/student-support-services/"
+        },
+        {
+          "label": "ETGAR Program",
+          "sourceUrl": "https://www.hilleldayschool.org/academics/etgar-program/"
+        },
+        {
+          "label": "Mechina Program",
+          "sourceUrl": "https://www.hilleldayschool.org/academics/mechina-program/"
+        },
+        {
+          "label": "Science/Math Enrichment",
+          "sourceUrl": "https://www.hilleldayschool.org/hillel-experience/sciencemath-enrichment/"
+        }
+      ],
+      "website": "https://www.hilleldayschool.org/",
+      "admissionsUrl": "https://www.hilleldayschool.org/admissions/",
+      "tuitionUrl": "https://www.hilleldayschool.org/admissions/tuition/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.hilleldayschool.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "katz-yeshiva-high-school-of-south-florida",
+      "name": "Katz Yeshiva High School of South Florida",
+      "doeIds": [
+        "3213"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "20900 Ruth and Baron Coleman Blvd",
+          "city": "Boca Raton",
+          "zip": "33428"
+        }
+      ],
+      "gradeMin": 9,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Jewish (Orthodox)",
+      "programs": [
+        {
+          "label": "Dual Judaic Studies and General Studies curriculum",
+          "sourceUrl": "https://www.yeshivahs.org/"
+        },
+        {
+          "label": "College Guidance",
+          "sourceUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364297&type=d&pREC_ID=817525"
+        },
+        {
+          "label": "STEM",
+          "sourceUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364297&type=d&pREC_ID=1615392"
+        }
+      ],
+      "website": "https://www.yeshivahs.org/",
+      "admissionsUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364296&type=d&pREC_ID=825959",
+      "tuitionUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364296&type=d&pREC_ID=819228",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.yeshivahs.org/"
+      ],
+      "gradeLabel": "9–12"
+    },
+    {
+      "id": "lake-worth-christian-school-of-boynton-beach",
+      "name": "Lake Worth Christian School of Boynton Beach",
+      "doeIds": [
+        "1705"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "7592 High Ridge Road",
+          "city": "Boynton Beach",
+          "zip": "33426"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Christian (covenant school)",
+      "programs": [
+        {
+          "label": "AP exams",
+          "sourceUrl": "https://www.lwcs.org/"
+        },
+        {
+          "label": "Dual enrollment",
+          "sourceUrl": "https://www.lwcs.org/"
+        },
+        {
+          "label": "Discovery Program",
+          "sourceUrl": "https://www.lwcs.org/"
+        },
+        {
+          "label": "International Student Program",
+          "sourceUrl": "https://www.lwcs.org/"
+        }
+      ],
+      "website": "https://www.lwcs.org/",
+      "admissionsUrl": "https://www.lwcs.org/apps/pages/index.jsp?uREC_ID=571485&type=d",
+      "tuitionUrl": "https://www.lwcs.org/apps/pages/index.jsp?uREC_ID=571486&type=d",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.lwcs.org/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "oakstone-academy-palm-beach",
+      "name": "Oakstone Academy Palm Beach",
+      "doeIds": [
+        "5920"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "345 South Military Trail",
+          "city": "West Palm Beach",
+          "zip": "33415"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "learning differences / special education",
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Full-inclusion model serving students with autism spectrum disorders alongside neurotypical peers",
+          "sourceUrl": "https://www.oakstonepbc.org/"
+        },
+        {
+          "label": "Elementary, Middle School and High School programs (high school serves grades 9–12)",
+          "sourceUrl": "https://www.oakstonepbc.org/programs/high-school"
+        }
+      ],
+      "website": "https://www.oakstonepbc.org/",
+      "admissionsUrl": "https://www.oakstonepbc.org/admissions-1",
+      "tuitionUrl": "https://www.oakstonepbc.org/admissions-1-1",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.oakstonepbc.org/",
+        "https://www.oakstonepbc.org/programs/high-school",
+        "https://www.oakstonepbc.org/admissions-1-1"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "our-sacred-academy-inc",
+      "name": "Our Sacred Academy, Inc.",
+      "doeIds": [
+        "5582"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "5841 Corporate Way, Suite 101",
+          "city": "West Palm Beach",
+          "zip": "33407"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "learning differences / special education"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Academics and life skills programs",
+          "sourceUrl": "https://www.oursacredacademy.org"
+        },
+        {
+          "label": "Applied Behavior Analysis (ABA)",
+          "sourceUrl": "https://www.oursacredacademy.org"
+        },
+        {
+          "label": "Speech, occupational and physical therapies",
+          "sourceUrl": "https://www.oursacredacademy.org"
+        }
+      ],
+      "website": "https://www.oursacredacademy.org",
+      "admissionsUrl": null,
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.oursacredacademy.org"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "oxbridge-academy",
+      "name": "Oxbridge Academy",
+      "doeIds": [
+        "5959"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "3151 N. MILITARY TRAIL",
+          "city": "West Palm Beach",
+          "zip": "33409"
+        }
+      ],
+      "gradeMin": 6,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep"
+      ],
+      "affiliation": null,
+      "programs": [],
+      "website": "https://www.oapb.org",
+      "admissionsUrl": "https://www.oapb.org/admission",
+      "tuitionUrl": "https://www.oapb.org/admission/tuition-affordability",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.oapb.org/admission",
+        "https://www.oapb.org/admission/tuition-affordability",
+        "https://www.oapb.org/fs/pages/263"
+      ],
+      "verifiedVia": "search-snippets",
+      "gradeLabel": "6–12"
+    },
+    {
+      "id": "palm-beach-christian-academy",
+      "name": "Palm Beach Christian Academy",
+      "doeIds": [
+        "7083",
+        "1679"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "1101 South Flagler Dr",
+          "city": "West Palm Beach",
+          "zip": "33401"
+        },
+        {
+          "street": "625 Park Ave",
+          "city": "Lake Park",
+          "zip": "33403"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based",
+        "classical"
+      ],
+      "affiliation": "Christian (ministry of Family Church)",
+      "programs": [
+        {
+          "label": "Classical, Christ-centered education based on the Trivium (Grammar School K–5, Logic School 6–8)",
+          "sourceUrl": "https://www.pbchristianacademy.org/academics"
+        },
+        {
+          "label": "VPK program",
+          "sourceUrl": "https://www.pbchristianacademy.org/vpk"
+        },
+        {
+          "label": "Arts: music, art, foreign language, conservatory",
+          "sourceUrl": "https://www.pbchristianacademy.org/about"
+        }
+      ],
+      "website": "https://www.pbchristianacademy.org/",
+      "admissionsUrl": "https://www.pbchristianacademy.org/admissions",
+      "tuitionUrl": "https://www.pbchristianacademy.org/admissions",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.pbchristianacademy.org/about",
+        "https://www.pbchristianacademy.org/academics",
+        "https://www.pbchristianacademy.org/contact",
+        "https://www.pbchristianacademy.org/lake-park"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "palm-beach-christian-preparatory-school",
+      "name": "Palm Beach Christian Preparatory School",
+      "doeIds": [
+        "0414"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "3812 Jog Road",
+          "city": "Greenacres",
+          "zip": "33467"
+        }
+      ],
+      "gradeMin": 6,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep",
+        "faith-based",
+        "single-sex"
+      ],
+      "affiliation": "Christian",
+      "programs": [],
+      "website": "https://sites.google.com/sneadfinancial.com/pbcprep/home",
+      "admissionsUrl": "https://sites.google.com/sneadfinancial.com/pbcprep/admissions",
+      "tuitionUrl": "https://sites.google.com/sneadfinancial.com/pbcprep/admissions",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://sites.google.com/sneadfinancial.com/pbcprep/admissions"
+      ],
+      "gradeLabel": "6–12"
+    },
+    {
+      "id": "palm-beach-day-academy",
+      "name": "Palm Beach Day Academy",
+      "doeIds": [
+        "1900"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "label": "Grades 4–8 (Palm Beach campus)",
+          "street": "241 Seaview Avenue",
+          "city": "Palm Beach",
+          "zip": "33480"
+        },
+        {
+          "label": "PK2–Grade 3 (West Palm Beach campus)",
+          "street": "1901 South Flagler Drive",
+          "city": "West Palm Beach",
+          "zip": "33401"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [],
+      "affiliation": null,
+      "programs": [],
+      "website": "https://www.pbday.org",
+      "admissionsUrl": "https://www.pbday.org/admission",
+      "tuitionUrl": "https://www.pbday.org/admission/tuition-and-fees",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.pbday.org/admission",
+        "https://www.pbday.org/admission/tuition-and-fees",
+        "https://www.pbday.org/admission/financial-assistance"
+      ],
+      "verifiedVia": "search-snippets",
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "palm-beach-international-academy",
+      "name": "Palm Beach International Academy",
+      "doeIds": [
+        "1836"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4960 Conference Way North&#xA;Suite 150",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": 6,
+      "gradeMax": 12,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Honors, AP and dual enrollment courses",
+          "sourceUrl": "https://pbiacademy.org/"
+        },
+        {
+          "label": "Hybrid model: students choose time on campus, at home or traveling",
+          "sourceUrl": "https://pbiacademy.org/"
+        }
+      ],
+      "website": "https://pbiacademy.org/",
+      "admissionsUrl": "https://pbiacademy.org/admissions/",
+      "tuitionUrl": "https://pbiacademy.org/admissions/tuition/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://pbiacademy.org/"
+      ],
+      "gradeLabel": "6–12"
+    },
+    {
+      "id": "pine-crest-school",
+      "name": "Pine Crest School",
+      "doeIds": [],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "label": "Boca Raton Campus",
+          "street": "2700 St Andrews Blvd",
+          "city": "Boca Raton",
+          "zip": "33434"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Advanced Placement courses (more than 30 offered, upper school)",
+          "sourceUrl": "https://www.pinecrest.edu/academics/upper-school"
+        }
+      ],
+      "website": "https://www.pinecrest.edu/",
+      "admissionsUrl": "https://www.pinecrest.edu/admissions",
+      "tuitionUrl": "https://www.pinecrest.edu/admissions/tuition-fees-and-aid",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.pinecrest.edu/",
+        "https://www.pinecrest.edu/academics/upper-school",
+        "https://www.pinecrest.edu/academics/lower-school"
+      ],
+      "gradeLabel": "PK–12",
+      "note": "Pine Crest files one DOE survey entry, under its Fort Lauderdale campus. Its PK–12 span covers both campuses; the school's site does not say which grades the Boca Raton campus serves, so confirm that with the school."
+    },
+    {
+      "id": "potentia-academy",
+      "name": "Potentia Academy",
+      "doeIds": [
+        "2677"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4784 Melaleuca Lane",
+          "city": "Greenacres",
+          "zip": "33463"
+        }
+      ],
+      "gradeMin": 5,
+      "gradeMax": 12,
+      "models": [
+        "learning differences / special education",
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Dual enrollment with Palm Beach State College",
+          "sourceUrl": "https://www.potentiaacademy.org/academics"
+        },
+        {
+          "label": "CCREST (College and Career Readiness Education for Students in Transition)",
+          "sourceUrl": "https://www.potentiaacademy.org/academics"
+        }
+      ],
+      "website": "https://www.potentiaacademy.org",
+      "admissionsUrl": "https://www.potentiaacademy.org/admissions",
+      "tuitionUrl": "https://www.potentiaacademy.org/admissions",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.potentiaacademy.org",
+        "https://www.potentiaacademy.org/academics"
+      ],
+      "gradeLabel": "5–12"
+    },
+    {
+      "id": "rj-hendley-christian-community-school",
+      "name": "R.J. Hendley Christian Community School",
+      "doeIds": [
+        "2912"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2800 R.J. Hendley Avenue",
+          "city": "Riviera Beach",
+          "zip": "33404"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Christian",
+      "programs": [
+        {
+          "label": "Preschool/VPK and Extended Pre-K/VPK",
+          "sourceUrl": "https://www.rjhendleyccs.org"
+        },
+        {
+          "label": "Community Sponsors Scholarships",
+          "sourceUrl": "https://www.rjhendleyccs.org"
+        }
+      ],
+      "website": "https://www.rjhendleyccs.org",
+      "admissionsUrl": "https://www.rjhendleyccs.org/copy-of-enroll-now",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.rjhendleyccs.org"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "redeemer-lutheran-church-and-school",
+      "name": "Redeemer Lutheran Church and School",
+      "doeIds": [
+        "1325"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "2450 SE Ocean Blvd",
+          "city": "Stuart",
+          "zip": "34996"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Lutheran; connected to Redeemer Lutheran Church",
+      "programs": [
+        {
+          "label": "Science and Technology with Makerspace and Environmental Studies Center partnership",
+          "sourceUrl": "https://www.redeemerstuart.com/academics-student-life/curriculum/"
+        },
+        {
+          "label": "Need-based financial assistance and Step Up For Students scholarships accepted",
+          "sourceUrl": "https://www.redeemerstuart.com/school/tuition-financial-aid/"
+        }
+      ],
+      "website": "https://www.redeemerstuart.com/",
+      "admissionsUrl": "https://rl-fl.client.renweb.com/oa/register.cfm?memberid=325",
+      "tuitionUrl": "https://www.redeemerstuart.com/school/tuition-financial-aid/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.redeemerstuart.com/academics-student-life/curriculum/",
+        "https://www.redeemerstuart.com/school/tuition-financial-aid/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "rosarian-academy",
+      "name": "Rosarian Academy",
+      "doeIds": [
+        "1979"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "807 North Flagler Drive",
+          "city": "West Palm Beach",
+          "zip": "33401"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based",
+        "Montessori",
+        "small-group / individualized"
+      ],
+      "affiliation": "Catholic (Adrian Dominican Sisters)",
+      "programs": [
+        {
+          "label": "Montessori Early Childhood program",
+          "sourceUrl": "https://rosarian.org/"
+        },
+        {
+          "label": "Fine arts: art, music, theater",
+          "sourceUrl": "https://rosarian.org/rosarian-academy/academics/fine-arts/"
+        },
+        {
+          "label": "Student clubs including robotics",
+          "sourceUrl": "https://rosarian.org/"
+        }
+      ],
+      "website": "https://rosarian.org/",
+      "admissionsUrl": "https://rosarian.org/rosarian-academy/admissions/",
+      "tuitionUrl": "https://rosarian.org/rosarian-academy/admissions/tuition-fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://rosarian.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "sacred-heart-school",
+      "name": "Sacred Heart School",
+      "doeIds": [
+        "1994"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "410 N M Street",
+          "city": "Lake Worth",
+          "zip": "33460"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic",
+      "programs": [
+        {
+          "label": "School-wide STREAM classes",
+          "sourceUrl": "https://www.sacredheartschoollakeworth.com/"
+        },
+        {
+          "label": "Fine arts integration",
+          "sourceUrl": "https://www.sacredheartschoollakeworth.com/"
+        },
+        {
+          "label": "National Junior Honor Society",
+          "sourceUrl": "https://www.sacredheartschoollakeworth.com/"
+        }
+      ],
+      "website": "https://www.sacredheartschoollakeworth.com/",
+      "admissionsUrl": "https://www.sacredheartschoollakeworth.com/apps/pages/index.jsp?uREC_ID=524979&type=d",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.sacredheartschoollakeworth.com/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "saint-andrews-school",
+      "name": "Saint Andrew's School",
+      "doeIds": [],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "3900 Jog Road",
+          "city": "Boca Raton",
+          "zip": "33434"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep",
+        "boarding",
+        "faith-based"
+      ],
+      "affiliation": "Episcopal tradition",
+      "programs": [
+        {
+          "label": "Upper School boarding admission",
+          "sourceUrl": "https://www.saintandrews.net/admission/application-process/upper-school-boarding-admission-process"
+        },
+        {
+          "label": "Need-based financial aid",
+          "sourceUrl": "https://www.saintandrews.net/admission/financial-aid"
+        },
+        {
+          "label": "Merit scholarships (Boarding Scholar, Distinguished Scholar)",
+          "sourceUrl": "https://www.saintandrews.net/admission/merit-scholarships"
+        },
+        {
+          "label": "Tuition and affordability",
+          "sourceUrl": "https://www.saintandrews.net/admission/tuition-affordability"
+        }
+      ],
+      "website": "https://www.saintandrews.net/",
+      "admissionsUrl": "https://www.saintandrews.net/admission/visit-us",
+      "tuitionUrl": "https://www.saintandrews.net/admission/financial-aid",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.saintandrews.net/About",
+        "https://www.saintandrews.net/admission/visit-us",
+        "https://www.saintandrews.net/admission/tuition-affordability",
+        "https://www.saintandrews.net/admission/financial-aid",
+        "https://www.saintandrews.net/admission/merit-scholarships"
+      ],
+      "verifiedVia": "search-snippets",
+      "gradeLabel": "PK–12",
+      "note": "Not in the FL DOE Palm Beach list on 2026-12-14"
+    },
+    {
+      "id": "saint-john-paul-ii-academy",
+      "name": "Saint John Paul II Academy",
+      "doeIds": [
+        "2552"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4001 N. Military Trail",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": 9,
+      "gradeMax": 12,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic (Lasallian)",
+      "programs": [
+        {
+          "label": "Advanced Placement courses",
+          "sourceUrl": "https://www.sjpii.net/academics/"
+        },
+        {
+          "label": "Dual enrollment through Saint Thomas University",
+          "sourceUrl": "https://www.sjpii.net/academics/"
+        },
+        {
+          "label": "De La Salle Scholars Program (AP Seminar and AP Research)",
+          "sourceUrl": "https://www.sjpii.net/academics/"
+        }
+      ],
+      "website": "https://www.sjpii.net/",
+      "admissionsUrl": "https://www.sjpii.net/admissions/",
+      "tuitionUrl": "https://www.sjpii.net/admissions/tuition.cfm",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.sjpii.net/",
+        "https://www.sjpii.net/academics/"
+      ],
+      "gradeLabel": "9–12"
+    },
+    {
+      "id": "saint-jude-catholic-school",
+      "name": "Saint Jude Catholic School",
+      "doeIds": [
+        "2929"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "21689 Toledo Rd.",
+          "city": "Boca Raton",
+          "zip": "33433"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic",
+      "programs": [
+        {
+          "label": "Accelerated Reader",
+          "sourceUrl": "https://www.saintjudeschool.org/"
+        },
+        {
+          "label": "School band",
+          "sourceUrl": "https://www.saintjudeschool.org/"
+        }
+      ],
+      "website": "https://www.saintjudeschool.org/",
+      "admissionsUrl": "https://www.saintjudeschool.org/apps/pages/index.jsp?uREC_ID=496730&type=d&pREC_ID=950521",
+      "tuitionUrl": "https://www.saintjudeschool.org/apps/pages/index.jsp?uREC_ID=496731&type=d&pREC_ID=950524",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.saintjudeschool.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "saint-juliana-catholic-school",
+      "name": "Saint Juliana Catholic School",
+      "doeIds": [
+        "2147"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4355 South Olive Avenue",
+          "city": "West Palm Beach",
+          "zip": "33405"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic",
+      "programs": [
+        {
+          "label": "Honors program",
+          "sourceUrl": "https://www.saintjuliana.org/"
+        },
+        {
+          "label": "Music program",
+          "sourceUrl": "https://www.saintjuliana.org/"
+        },
+        {
+          "label": "Athletics",
+          "sourceUrl": "https://www.saintjuliana.org/"
+        }
+      ],
+      "website": "https://www.saintjuliana.org/",
+      "admissionsUrl": "https://www.saintjuliana.org/apps/pages/?uREC_ID=103964&type=d&pREC_ID=203655",
+      "tuitionUrl": "https://www.saintjuliana.org/apps/pages/?uREC_ID=103964&type=d&pREC_ID=203657",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.saintjuliana.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "saint-vincent-ferrer-catholic-school",
+      "name": "Saint Vincent Ferrer Catholic School",
+      "doeIds": [
+        "2236"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "810 George Bush Blvd.",
+          "city": "Delray Beach",
+          "zip": "33483"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic (Diocese of Palm Beach)",
+      "programs": [
+        {
+          "label": "STREAM education (Florida Catholic Conference STREAM Certified)",
+          "sourceUrl": "https://www.stvfschool.org/"
+        },
+        {
+          "label": "Fine arts",
+          "sourceUrl": "https://www.stvfschool.org/"
+        },
+        {
+          "label": "Counseling and guidance",
+          "sourceUrl": "https://www.stvfschool.org/"
+        }
+      ],
+      "website": "https://www.stvfschool.org/",
+      "admissionsUrl": "https://www.stvfschool.org/apps/pages/index.jsp?uREC_ID=585032&type=d&pREC_ID=page",
+      "tuitionUrl": "https://www.stvfschool.org/apps/pages/index.jsp?uREC_ID=519841&type=d",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.stvfschool.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "salt-academy",
+      "name": "SALT Academy",
+      "doeIds": [
+        "8456"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "7700 W. Camino Real, Suite 100",
+          "city": "Boca Raton",
+          "zip": "33433"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "learning differences / special education"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Dyslexia support program",
+          "sourceUrl": "https://saltacademy.org/"
+        }
+      ],
+      "website": "https://saltacademy.org/",
+      "admissionsUrl": null,
+      "tuitionUrl": "https://saltacademy.org/tuition",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://saltacademy.org/",
+        "https://saltacademy.org/tuition"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "spanish-river-christian-school",
+      "name": "Spanish River Christian School",
+      "doeIds": [
+        "2870"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2400 W Yamato Road",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Christian (ministry of Spanish River Church)",
+      "programs": [
+        {
+          "label": "Fine arts",
+          "sourceUrl": "https://spanishriverchristianschool.com/"
+        },
+        {
+          "label": "Foreign language",
+          "sourceUrl": "https://spanishriverchristianschool.com/"
+        },
+        {
+          "label": "Step Up program information for families",
+          "sourceUrl": "https://spanishriverchristianschool.com/"
+        }
+      ],
+      "website": "https://spanishriverchristianschool.com/",
+      "admissionsUrl": "https://spanishriverchristianschool.com/admissionprocess",
+      "tuitionUrl": "https://spanishriverchristianschool.com/s/Tuition-Fee-Schedule-2027-28-V1docx.pdf",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://spanishriverchristianschool.com/",
+        "https://spanishriverchristianschool.com/scholarships"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "st-ann-catholic-school",
+      "name": "St. Ann Catholic School",
+      "doeIds": [
+        "2047"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "324 N. Olive Avenue",
+          "city": "West Palm Beach",
+          "zip": "33401"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic (Diocese of Palm Beach)",
+      "programs": [
+        {
+          "label": "Duke TIP program",
+          "sourceUrl": "https://www.stannwpb.org/"
+        },
+        {
+          "label": "iPad program (grades 2-8)",
+          "sourceUrl": "https://www.stannwpb.org/"
+        },
+        {
+          "label": "Spanish",
+          "sourceUrl": "https://www.stannwpb.org/"
+        },
+        {
+          "label": "Accelerated Reader program",
+          "sourceUrl": "https://www.stannwpb.org/"
+        }
+      ],
+      "website": "https://www.stannwpb.org/",
+      "admissionsUrl": "https://sacw-fl.client.renweb.com/oa/?memberid=16384",
+      "tuitionUrl": "https://www.stannwpb.org/apps/pages/index.jsp?uREC_ID=377857&type=d&pREC_ID=432292",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.stannwpb.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "st-clare-catholic-school",
+      "name": "St. Clare Catholic School",
+      "doeIds": [
+        "2078"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "821 Prosperity Farms Road",
+          "city": "North Palm Beach",
+          "zip": "33408"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic",
+      "programs": [
+        {
+          "label": "Early Learning program (PK3 to Kindergarten)",
+          "sourceUrl": "https://www.stclareschool.com/"
+        },
+        {
+          "label": "Digital learning",
+          "sourceUrl": "https://www.stclareschool.com/"
+        },
+        {
+          "label": "Music",
+          "sourceUrl": "https://www.stclareschool.com/"
+        }
+      ],
+      "website": "https://www.stclareschool.com/",
+      "admissionsUrl": "https://www.stclareschool.com/admissions/",
+      "tuitionUrl": "https://www.stclareschool.com/admissions/tuition-fees.cfm",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.stclareschool.com/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "st-davids-episcopal-school",
+      "name": "St. David's Episcopal School",
+      "doeIds": [
+        "3898"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "465 Forest Hill Blvd",
+          "city": "Wellington",
+          "zip": "33414"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 2,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Episcopal",
+      "programs": [
+        {
+          "label": "Preschool and VPK",
+          "sourceUrl": "https://stdavidsepiscopalschool.com/"
+        },
+        {
+          "label": "Elementary K-2",
+          "sourceUrl": "https://stdavidsepiscopalschool.com/"
+        },
+        {
+          "label": "Summer camp",
+          "sourceUrl": "https://stdavidsepiscopalschool.com/"
+        }
+      ],
+      "website": "https://stdavidsepiscopalschool.com/",
+      "admissionsUrl": null,
+      "tuitionUrl": "https://stdavidsepiscopalschool.com/tuition/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://stdavidsepiscopalschool.com/"
+      ],
+      "gradeLabel": "PK–2"
+    },
+    {
+      "id": "st-joan-of-arc-school",
+      "name": "St. Joan of Arc School",
+      "doeIds": [
+        "2117"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "501 SW 3rd Avenue",
+          "city": "Boca Raton",
+          "zip": "33432"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic (Diocese of Palm Beach)",
+      "programs": [],
+      "website": "https://stjoan.org/",
+      "admissionsUrl": null,
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://stjoan.org/"
+      ],
+      "verifiedVia": "search-snippets",
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "st-joseph-catholic-school",
+      "name": "St. Joseph Catholic School",
+      "doeIds": [
+        "1079"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "1200 SE 10th Street",
+          "city": "Stuart",
+          "zip": "34996"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based",
+        "STEM-focused"
+      ],
+      "affiliation": "Catholic; associated with St. Joseph Catholic Church",
+      "programs": [
+        {
+          "label": "Little Disciples Academy (PreK3, PreK4/VPK)",
+          "sourceUrl": "https://www.sjcschargers.com/"
+        },
+        {
+          "label": "Bongino Family Innovation and Robotics Lab",
+          "sourceUrl": "https://www.sjcschargers.com/"
+        },
+        {
+          "label": "Resource Program",
+          "sourceUrl": "https://www.sjcschargers.com/"
+        },
+        {
+          "label": "Scholarships and aid",
+          "sourceUrl": "https://sjcschargers.com/admissions/scholarships-aid.html"
+        }
+      ],
+      "website": "https://www.sjcschargers.com/",
+      "admissionsUrl": "https://sjcschargers.com/admissions/",
+      "tuitionUrl": "https://sjcschargers.com/admissions/tuition-and-fees.html",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.sjcschargers.com/",
+        "https://sjcschargers.com/admissions/",
+        "https://www.diocesepbschools.org/schools/find-a-school.html"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "st-luke-catholic-school",
+      "name": "St. Luke Catholic School",
+      "doeIds": [
+        "2162"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2892 S. Congress Ave.",
+          "city": "Palm Springs",
+          "zip": "33461"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Catholic",
+      "programs": [
+        {
+          "label": "Notre Dame ACE Academy",
+          "sourceUrl": "https://www.stlukepalmsprings.org/"
+        }
+      ],
+      "website": "https://www.stlukepalmsprings.org/",
+      "admissionsUrl": "https://www.stlukepalmsprings.org/admissions",
+      "tuitionUrl": "https://www.stlukepalmsprings.org/_files/ugd/b5af42_048a4d76af8f4868b0e0c23d95ac8bbd.pdf",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.stlukepalmsprings.org/",
+        "https://www.stlukepalmsprings.org/admissions"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "st-marks-episcopal-school",
+      "name": "St. Mark's Episcopal School",
+      "doeIds": [
+        "2858"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "3395 Burns Rd.",
+          "city": "Palm Beach Gardens",
+          "zip": "33410"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Episcopal",
+      "programs": [
+        {
+          "label": "STEAM SmartLab",
+          "sourceUrl": "https://www.stmarkslionspbg.org/"
+        },
+        {
+          "label": "Fine and performing arts",
+          "sourceUrl": "https://www.stmarkslionspbg.org/"
+        },
+        {
+          "label": "Technology",
+          "sourceUrl": "https://www.stmarkslionspbg.org/"
+        }
+      ],
+      "website": "https://www.stmarkslionspbg.org/",
+      "admissionsUrl": "https://www.stmarkslionspbg.org/admission/",
+      "tuitionUrl": "https://www.stmarkslionspbg.org/admission/tuition-financial-aid.cfm",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.stmarkslionspbg.org/",
+        "https://www.stmarkspbg.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "st-paul-lutheran-school",
+      "name": "St. Paul Lutheran School",
+      "doeIds": [
+        "2190"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "701 West Palmetto Park Road",
+          "city": "Boca Raton",
+          "zip": "33486"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Lutheran",
+      "programs": [
+        {
+          "label": "Spanish",
+          "sourceUrl": "https://stpaulbocaschool.com/"
+        },
+        {
+          "label": "Science and STEM",
+          "sourceUrl": "https://stpaulbocaschool.com/"
+        },
+        {
+          "label": "Art and music/band",
+          "sourceUrl": "https://stpaulbocaschool.com/"
+        }
+      ],
+      "website": "https://stpaulbocaschool.com/",
+      "admissionsUrl": "https://stpaulbocaschool.com/application-process/",
+      "tuitionUrl": "https://stpaulbocaschool.com/tuition/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://stpaulbocaschool.com/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "suncoast-christian-academy",
+      "name": "Suncoast Christian Academy",
+      "doeIds": [
+        "3284"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "5561 Hypoluxo Road",
+          "city": "Lake Worth",
+          "zip": "33463"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 7,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Christian",
+      "programs": [
+        {
+          "label": "Early Learning",
+          "sourceUrl": "https://suncoastchristianacademy.org/"
+        },
+        {
+          "label": "Arts and enrichment",
+          "sourceUrl": "https://suncoastchristianacademy.org/"
+        }
+      ],
+      "website": "https://suncoastchristianacademy.org/",
+      "admissionsUrl": "https://suncoastchristianacademy.org/admissions/",
+      "tuitionUrl": "https://suncoastchristianacademy.org/admissions/tuition-fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://suncoastchristianacademy.org/"
+      ],
+      "gradeLabel": "PK–7"
+    },
+    {
+      "id": "the-batt-school",
+      "name": "The Batt School",
+      "doeIds": [
+        "3544"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "11981 U.S. HIGHWAY ONE",
+          "city": "Juno Beach",
+          "zip": "33408"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Preschool Foundations (ages 3-5, includes Florida VPK)",
+          "sourceUrl": "https://battschools.org/"
+        },
+        {
+          "label": "K-12 private day school",
+          "sourceUrl": "https://battschools.org/"
+        },
+        {
+          "label": "Hybrid and part-time homeschool options",
+          "sourceUrl": "https://battschools.org/"
+        }
+      ],
+      "website": "https://battschools.org/",
+      "admissionsUrl": "https://battschools.org/contact-2/",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://battschools.org/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "the-benjamin-school",
+      "name": "The Benjamin School",
+      "doeIds": [
+        "2522",
+        "8617"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "label": "Lower and Middle School",
+          "street": "11000 Ellison Wilson Road",
+          "city": "North Palm Beach",
+          "zip": "33408"
+        },
+        {
+          "label": "Upper School",
+          "street": "4875 Grandiflora Road",
+          "city": "Palm Beach Gardens",
+          "zip": "33418"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Merit Scholarship Program",
+          "sourceUrl": "https://www.thebenjaminschool.org/admission"
+        },
+        {
+          "label": "Laptop and tablet program",
+          "sourceUrl": "https://www.thebenjaminschool.org/"
+        },
+        {
+          "label": "Fine arts",
+          "sourceUrl": "https://www.thebenjaminschool.org/"
+        }
+      ],
+      "website": "https://www.thebenjaminschool.org/",
+      "admissionsUrl": "https://www.thebenjaminschool.org/admission",
+      "tuitionUrl": "https://www.thebenjaminschool.org/admission/tuition-and-financial-assistance",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.thebenjaminschool.org/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "the-bilgrav-school",
+      "name": "The Bilgrav School",
+      "doeIds": [
+        "5456"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "307 Evernia St, 2nd Floor",
+          "city": "West Palm Beach",
+          "zip": "33401"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 8,
+      "models": [
+        "learning differences / special education",
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "One-on-one reading instruction",
+          "sourceUrl": "https://bilgravschool.org/"
+        },
+        {
+          "label": "Small class sizes",
+          "sourceUrl": "https://bilgravschool.org/"
+        },
+        {
+          "label": "ASL groups",
+          "sourceUrl": "https://bilgravschool.org/"
+        }
+      ],
+      "website": "https://bilgravschool.org/",
+      "admissionsUrl": "https://bilgravschool.org/admissions/enrollment",
+      "tuitionUrl": "https://bilgravschool.org/tuiton/investment",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://bilgravschool.org/"
+      ],
+      "gradeLabel": "K–8"
+    },
+    {
+      "id": "the-canopy-school",
+      "name": "The Canopy School",
+      "doeIds": [
+        "4633"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "3721 S Dixie Highway",
+          "city": "West Palm Beach",
+          "zip": "33405"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 1,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Private micro school (Canopy Method curriculum)",
+          "sourceUrl": "https://canopyschooling.com/"
+        }
+      ],
+      "website": "https://canopyschooling.com/",
+      "admissionsUrl": "https://canopyschooling.com/micro-school/enrollment/",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://canopyschooling.com/"
+      ],
+      "verifiedVia": "search-snippets",
+      "gradeLabel": "PK–1"
+    },
+    {
+      "id": "the-foundations-school",
+      "name": "The Foundations School",
+      "doeIds": [
+        "8208"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2400 Metrocentre Blvd.",
+          "city": "West Palm Beach",
+          "zip": "33407"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 5,
+      "models": [
+        "small-group / individualized",
+        "arts-focused"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Arts-integrated learning",
+          "sourceUrl": "https://cceflorida.org/private-school-in-west-palm-beach-fl/"
+        },
+        {
+          "label": "Science of Reading literacy instruction",
+          "sourceUrl": "https://cceflorida.org/private-school-in-west-palm-beach-fl/"
+        },
+        {
+          "label": "Small-group and differentiated instruction",
+          "sourceUrl": "https://cceflorida.org/private-school-in-west-palm-beach-fl/"
+        },
+        {
+          "label": "Blue Planet Global Collaborations",
+          "sourceUrl": "https://cceflorida.org/tfs-faqs/"
+        }
+      ],
+      "website": "https://cceflorida.org/",
+      "admissionsUrl": "https://cceflorida.org/admissions/",
+      "tuitionUrl": "https://cceflorida.org/tuition-and-financial-aid/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://cceflorida.org/private-school-in-west-palm-beach-fl/",
+        "https://cceflorida.org/tfs-faqs/"
+      ],
+      "gradeLabel": "K–5"
+    },
+    {
+      "id": "the-french-international-school-of-boca-raton-le-petit-prince",
+      "name": "The French International School of Boca Raton Le Petit Prince",
+      "doeIds": [
+        "8278"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "258-264 NW 15th Street",
+          "city": "Boca Raton",
+          "zip": "33432"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 5,
+      "models": [
+        "bilingual / international",
+        "arts-focused"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "French national curriculum with a focus on the arts",
+          "sourceUrl": "https://www.frenchschoolbocaraton.com"
+        },
+        {
+          "label": "Music program",
+          "sourceUrl": "https://www.frenchschoolbocaraton.com"
+        },
+        {
+          "label": "Summer camp",
+          "sourceUrl": "https://www.frenchschoolbocaraton.com"
+        }
+      ],
+      "website": "https://www.frenchschoolbocaraton.com",
+      "admissionsUrl": "https://www.frenchschoolbocaraton.com/applying.html",
+      "tuitionUrl": "https://www.frenchschoolbocaraton.com/tuition-assistance.html",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.frenchschoolbocaraton.com"
+      ],
+      "gradeLabel": "PK–5"
+    },
+    {
+      "id": "the-greene-school",
+      "name": "The Greene School",
+      "doeIds": [
+        "8938"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2001 S Dixie Hwy",
+          "city": "West Palm Beach",
+          "zip": "33401"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep",
+        "arts-focused",
+        "athletics-focused"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "25+ Advanced Placement courses in high school",
+          "sourceUrl": "https://www.thegreeneschool.com/"
+        },
+        {
+          "label": "Innovation program (aeronautics, AI, computer science, engineering, robotics)",
+          "sourceUrl": "https://www.thegreeneschool.com/"
+        },
+        {
+          "label": "Performing and visual arts",
+          "sourceUrl": "https://www.thegreeneschool.com/"
+        },
+        {
+          "label": "Tennis Academy",
+          "sourceUrl": "https://www.thegreeneschool.com/"
+        }
+      ],
+      "website": "https://www.thegreeneschool.com/",
+      "admissionsUrl": "https://thegreeneschool.com/admissions",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.thegreeneschool.com/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "the-harid-conservatory",
+      "name": "The HARID Conservatory",
+      "doeIds": [
+        "1932"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2285 Potomac Road",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": 9,
+      "gradeMax": 12,
+      "models": [
+        "arts-focused",
+        "boarding"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Academic Year professional ballet training program",
+          "sourceUrl": "http://harid.edu/academic-year/"
+        },
+        {
+          "label": "Academics through Florida Virtual School on campus, with honors and AP options",
+          "sourceUrl": "http://harid.edu/academic-year/"
+        },
+        {
+          "label": "Summer Intensive",
+          "sourceUrl": "http://harid.edu/"
+        }
+      ],
+      "website": "https://harid.edu/",
+      "admissionsUrl": "https://harid.edu/admissions-criteria/",
+      "tuitionUrl": "https://harid.edu/fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://harid.edu/",
+        "https://harid.edu/academic-year/",
+        "https://harid.edu/contact-us/"
+      ],
+      "gradeLabel": "9–12"
+    },
+    {
+      "id": "the-harvey-academy",
+      "name": "The Harvey Academy",
+      "doeIds": [
+        "9390"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "1 Main Street",
+          "city": "Tequesta",
+          "zip": "33469"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Tutoring and small group instruction with a customized learning path",
+          "sourceUrl": "https://www.theharveyacademy.com/"
+        },
+        {
+          "label": "EduCalc learning courses",
+          "sourceUrl": "https://www.theharveyacademy.com/"
+        }
+      ],
+      "website": "https://www.theharveyacademy.com/",
+      "admissionsUrl": null,
+      "tuitionUrl": "https://www.theharveyacademy.com/tuition-fees",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.theharveyacademy.com/"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "the-kings-academy",
+      "name": "The King's Academy",
+      "doeIds": [
+        "1656"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "8401 Belvedere Road",
+          "city": "West Palm Beach",
+          "zip": "33411"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep",
+        "faith-based"
+      ],
+      "affiliation": "Christian",
+      "programs": [],
+      "website": "https://www.tka.net",
+      "admissionsUrl": "https://www.tka.net/admissions",
+      "tuitionUrl": "https://www.tka.net/admissions/tuition-financial-aid",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.tka.net/about-tka",
+        "https://www.tka.net/admissions",
+        "https://www.tka.net/admissions/tuition-financial-aid"
+      ],
+      "verifiedVia": "search-snippets",
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "the-learning-foundation-of-florida",
+      "name": "The Learning Foundation of Florida",
+      "doeIds": [
+        "4463"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "507 Royal Palm Beach Blvd",
+          "city": "Royal Palm Beach",
+          "zip": "33411"
+        }
+      ],
+      "gradeMin": 6,
+      "gradeMax": 12,
+      "models": [
+        "learning differences / special education",
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Dual enrollment in college courses",
+          "sourceUrl": "https://www.tlffinc.com/"
+        },
+        {
+          "label": "Individualized, self-paced curriculum",
+          "sourceUrl": "https://www.tlffinc.com/"
+        }
+      ],
+      "website": "https://www.tlffinc.com/",
+      "admissionsUrl": "https://www.tlffinc.com/apply/",
+      "tuitionUrl": "https://www.tlffinc.com/pricing/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.tlffinc.com/"
+      ],
+      "gradeLabel": "6–12"
+    },
+    {
+      "id": "the-oaks-classical-christian-academy",
+      "name": "The Oaks Classical Christian Academy",
+      "doeIds": [
+        "9550"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "street": "1555 SW Kanner Hwy",
+          "city": "Stuart",
+          "zip": "34997"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "classical",
+        "faith-based",
+        "small-group / individualized"
+      ],
+      "affiliation": "Christian, classical, Christ-centered (non-denominational per DOE)",
+      "programs": [
+        {
+          "label": "University-Model (K-6), 2 or 3 days per week",
+          "sourceUrl": "https://theoaksflorida.com/"
+        },
+        {
+          "label": "Academy (K-11), 5 days per week",
+          "sourceUrl": "https://theoaksflorida.com/"
+        }
+      ],
+      "website": "https://theoaksflorida.com/",
+      "admissionsUrl": "https://theoaksflorida.com/admissions",
+      "tuitionUrl": "https://theoaksflorida.com/admissions",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://theoaksflorida.com/",
+        "https://theoaksflorida.com/admissions"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "the-pine-school",
+      "name": "The Pine School",
+      "doeIds": [
+        "1039"
+      ],
+      "county": "Martin",
+      "campuses": [
+        {
+          "label": "Hobe Sound (only campus)",
+          "street": "12350 SE Federal Hwy",
+          "city": "Hobe Sound",
+          "zip": "33455"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep",
+        "arts-focused",
+        "athletics-focused"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "College Counseling",
+          "sourceUrl": "https://www.thepineschool.org/about/our-mission-and-history"
+        },
+        {
+          "label": "Fine Arts (Lower School Art and Music, Middle and Upper School Arts)",
+          "sourceUrl": "https://www.thepineschool.org/admission/admissions-process"
+        },
+        {
+          "label": "Learning Through Service",
+          "sourceUrl": "https://www.thepineschool.org/about/our-mission-and-history"
+        },
+        {
+          "label": "Need-based financial aid",
+          "sourceUrl": "https://www.thepineschool.org/admission/tuition-and-faq"
+        }
+      ],
+      "website": "https://www.thepineschool.org/",
+      "admissionsUrl": "https://www.thepineschool.org/admission/admissions-process",
+      "tuitionUrl": "https://www.thepineschool.org/admission/tuition-and-faq",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.thepineschool.org/about/our-mission-and-history",
+        "https://www.thepineschool.org/admission/tuition-and-faq",
+        "https://www.thepineschool.org/admission/admissions-process"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "the-shepherds-school",
+      "name": "The Shepherd's School",
+      "doeIds": [
+        "3322"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "1800 BACOM POINT ROAD",
+          "city": "Pahokee",
+          "zip": "33476"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [],
+      "affiliation": null,
+      "programs": [],
+      "website": "https://www.shepherdsschool.org/",
+      "admissionsUrl": "https://www.shepherdsschool.org/admissions/",
+      "tuitionUrl": "https://www.shepherdsschool.org/tuition-and-fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.shepherdsschool.org/"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "the-weiss-school",
+      "name": "The Weiss School",
+      "doeIds": [
+        "0485"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "4176 Burns Road",
+          "city": "Palm Beach Gardens",
+          "zip": "33410"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 9,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Grade-based and content-based acceleration tracks",
+          "sourceUrl": "https://www.weissschool.org/academics/weiss-school-academic-overview"
+        },
+        {
+          "label": "NWEA MAP Growth and MAP Reading assessments",
+          "sourceUrl": "https://www.weissschool.org/academics/weiss-school-academic-overview"
+        }
+      ],
+      "website": "https://www.weissschool.org",
+      "admissionsUrl": "https://www.weissschool.org/admissions/why-weiss",
+      "tuitionUrl": "https://www.weissschool.org/admissions/affording",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.weissschool.org",
+        "https://www.weissschool.org/academics/weiss-school-academic-overview"
+      ],
+      "gradeLabel": "PK–9"
+    },
+    {
+      "id": "time-2-win-academy",
+      "name": "Time 2 Win Academy",
+      "doeIds": [
+        "7278"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "2600 Avenue H W",
+          "city": "West Palm Beach",
+          "zip": "33404"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 2,
+      "models": [],
+      "affiliation": null,
+      "programs": [],
+      "website": "https://www.time2winacademy.org/",
+      "admissionsUrl": null,
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.time2winacademy.org/"
+      ],
+      "gradeLabel": "PK–2"
+    },
+    {
+      "id": "torah-academy-of-boca-raton",
+      "name": "Torah Academy of Boca Raton",
+      "doeIds": [
+        "4007"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "label": "Southern Campus, Early Childhood",
+          "street": "3881 NW 3rd Avenue",
+          "city": "Boca Raton",
+          "zip": "33431"
+        },
+        {
+          "label": "Northern Campus, Elementary Division",
+          "street": "447 NW Spanish River Blvd",
+          "city": "Boca Raton",
+          "zip": "33431"
+        },
+        {
+          "label": "Girls Middle School Campus",
+          "street": "4010 Oak Circle",
+          "city": "Boca Raton",
+          "zip": "33431"
+        },
+        {
+          "label": "Yeshiva Boys Campus",
+          "street": "269 NE 14th Street",
+          "city": "Boca Raton",
+          "zip": "33432"
+        },
+        {
+          "label": "Administration Offices",
+          "street": "2100 N Dixie Hwy",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Jewish",
+      "programs": [],
+      "website": "https://torahacademybr.org",
+      "admissionsUrl": null,
+      "tuitionUrl": "https://torahacademybr.org/tuition/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://torahacademybr.org"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "tree-top-academy",
+      "name": "Tree Top Academy",
+      "doeIds": [
+        "8966"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "6769 Church Street",
+          "city": "Jupiter",
+          "zip": "33458"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 2,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Kindergarten Program",
+          "sourceUrl": "https://www.treetopacademy.com/kindergarten-program"
+        },
+        {
+          "label": "First and Second Grade Programs",
+          "sourceUrl": "https://www.treetopacademy.com/first-grade"
+        }
+      ],
+      "website": "https://www.treetopacademy.com/",
+      "admissionsUrl": "https://www.treetopacademy.com/admissions",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.treetopacademy.com/",
+        "https://www.treetopacademy.com/admissions"
+      ],
+      "gradeLabel": "PK–2"
+    },
+    {
+      "id": "trinity-christian-school",
+      "name": "Trinity Christian School",
+      "doeIds": [
+        "2338"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "9625 North Military Trail",
+          "city": "Palm Beach Gardens",
+          "zip": "33410"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Christian",
+      "programs": [],
+      "website": "https://www.tcspbg.org/",
+      "admissionsUrl": "https://www.tcspbg.org/admissions/",
+      "tuitionUrl": "https://www.tcspbg.org/admissions/tuition-and-financial-aid.cfm",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.tcspbg.org/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "turtle-river-montessori",
+      "name": "Turtle River Montessori",
+      "doeIds": [
+        "4645"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "label": "East Campus",
+          "street": "740 W Indiantown Road",
+          "city": "Jupiter",
+          "zip": "33458"
+        },
+        {
+          "label": "West Campus",
+          "street": "926 Maplewood Drive",
+          "city": "Jupiter",
+          "zip": "33458"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "Montessori"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Montessori Primary (ages 3-6) through Middle School (6th-8th)",
+          "sourceUrl": "https://turtlerivermontessori.com/"
+        }
+      ],
+      "website": "https://turtlerivermontessori.com/",
+      "admissionsUrl": "https://turtlerivermontessori.com/admissions/",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://turtlerivermontessori.com/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "unity-school",
+      "name": "Unity School",
+      "doeIds": [
+        "3852"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "101 NW 22nd Street",
+          "city": "Delray Beach",
+          "zip": "33444"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "Montessori"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Montessori Preschool, Elementary, and Middle School",
+          "sourceUrl": "https://unityschool.com/"
+        }
+      ],
+      "website": "https://unityschool.com/",
+      "admissionsUrl": "https://unityschool.com/admissions-2/",
+      "tuitionUrl": "https://unityschool.com/admissions-2/tuition-fees/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://unityschool.com/"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "upper-echelon-academy",
+      "name": "Upper Echelon Academy",
+      "doeIds": [
+        "9827"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "label": "Upper Campus (6-12)",
+          "street": "13860 Wellington Trace, Suite 6",
+          "city": "Wellington",
+          "zip": "33414"
+        },
+        {
+          "label": "Lower Campus (K-5)",
+          "street": "12008 South Shore Blvd., #105",
+          "city": "Wellington",
+          "zip": "33414"
+        }
+      ],
+      "gradeMin": 0,
+      "gradeMax": 12,
+      "models": [
+        "small-group / individualized"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Full-time in-person K-5, 6-8, 9-12",
+          "sourceUrl": "https://upperechelonacademy.com"
+        },
+        {
+          "label": "College guidance and consulting",
+          "sourceUrl": "https://upperechelonacademy.com"
+        }
+      ],
+      "website": "https://upperechelonacademy.com",
+      "admissionsUrl": "https://upperechelonacademy.geniussis.com/PublicApplication.aspx",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://upperechelonacademy.com"
+      ],
+      "gradeLabel": "K–12"
+    },
+    {
+      "id": "waldorf-school-of-palm-beach",
+      "name": "Waldorf School of Palm Beach",
+      "doeIds": [
+        "6525"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "label": "Lower Campus (EC-Grade 4)",
+          "street": "2450 NW 5th Avenue",
+          "city": "Boca Raton",
+          "zip": "33431"
+        },
+        {
+          "label": "Upper Campus (Grades 5-11)",
+          "street": "414 NW 35th Street",
+          "city": "Boca Raton",
+          "zip": "33431"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 11,
+      "models": [
+        "Waldorf",
+        "arts-focused"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Waldorf education from early childhood through Grade 11",
+          "sourceUrl": "https://www.waldorfschoolpalmbeach.org/admissions"
+        }
+      ],
+      "website": "https://www.waldorfschoolpalmbeach.org/",
+      "admissionsUrl": "https://www.waldorfschoolpalmbeach.org/admissions",
+      "tuitionUrl": "https://www.waldorfschoolpalmbeach.org/grades-tuition",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.waldorfschoolpalmbeach.org/",
+        "https://www.waldorfschoolpalmbeach.org/admissions"
+      ],
+      "gradeLabel": "PK–11"
+    },
+    {
+      "id": "wellington-collegiate-academy",
+      "name": "Wellington Collegiate Academy",
+      "doeIds": [
+        "7660"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "12794 Forest Hill Blvd. #14B",
+          "city": "Wellington",
+          "zip": "33414"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 12,
+      "models": [],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "STEM Program",
+          "sourceUrl": "https://www.gowca.org"
+        }
+      ],
+      "website": "https://www.gowca.org",
+      "admissionsUrl": "https://www.gowca.org/admissions/",
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://gowca.org"
+      ],
+      "gradeLabel": "PK–12"
+    },
+    {
+      "id": "west-palm-beach-junior-academy",
+      "name": "West Palm Beach Junior Academy",
+      "doeIds": [
+        "3690"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "6300 Summit Blvd",
+          "city": "West Palm Beach",
+          "zip": "33415"
+        }
+      ],
+      "gradeMin": -1,
+      "gradeMax": 8,
+      "models": [
+        "faith-based"
+      ],
+      "affiliation": "Seventh-day Adventist",
+      "programs": [
+        {
+          "label": "Academic curriculum",
+          "sourceUrl": "https://wpbja.org/seventh-day-adventist-school-academics/academic-curriculum"
+        }
+      ],
+      "website": "https://wpbja.org",
+      "admissionsUrl": "https://wpbja.org/application-process",
+      "tuitionUrl": "https://wpbja.org/seventh-day-adventist-school-about-us/financial-information",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://wpbja.org"
+      ],
+      "gradeLabel": "PK–8"
+    },
+    {
+      "id": "xceed-prep-boca-raton",
+      "name": "Xceed Prep Boca Raton",
+      "doeIds": [
+        "7533"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "6405 Congress Avenue, Suite 160",
+          "city": "Boca Raton",
+          "zip": "33487"
+        }
+      ],
+      "gradeMin": 6,
+      "gradeMax": 12,
+      "models": [
+        "independent college-prep"
+      ],
+      "affiliation": null,
+      "programs": [
+        {
+          "label": "Advanced Placement courses",
+          "sourceUrl": "https://www.xceedprep.org/locations/boca-raton/"
+        },
+        {
+          "label": "Dual enrollment",
+          "sourceUrl": "https://www.xceedprep.org/locations/boca-raton/"
+        }
+      ],
+      "website": "https://www.xceedprep.org/locations/boca-raton/",
+      "admissionsUrl": "https://www.xceedprep.org/admissions-overview/",
+      "tuitionUrl": "https://www.xceedprep.org/tuition/",
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://xceedprep.org/",
+        "https://www.xceedprep.org/locations/boca-raton/"
+      ],
+      "gradeLabel": "6–12"
+    },
+    {
+      "id": "yeshivas-lev-simcha",
+      "name": "Yeshivas Lev Simcha",
+      "doeIds": [
+        "2307"
+      ],
+      "county": "Palm Beach",
+      "campuses": [
+        {
+          "street": "21065 Powerline Road",
+          "city": "Boca Raton"
+        }
+      ],
+      "gradeMin": 9,
+      "gradeMax": 12,
+      "models": [
+        "single-sex"
+      ],
+      "affiliation": null,
+      "programs": [],
+      "website": "https://www.yeshivaslevsimcha.org/",
+      "admissionsUrl": null,
+      "tuitionUrl": null,
+      "verifiedOn": "2026-12-14",
+      "sourceUrls": [
+        "https://www.yeshivaslevsimcha.org/"
+      ],
+      "gradeLabel": "9–12"
+    }
+  ]
+}

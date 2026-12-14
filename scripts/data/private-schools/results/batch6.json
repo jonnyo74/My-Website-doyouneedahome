@@ -1,0 +1,668 @@
+[
+ {
+  "key": "S131",
+  "doeId": "1656",
+  "status": "verified",
+  "name": "The King's Academy",
+  "website": "https://www.tka.net",
+  "admissionsUrl": "https://www.tka.net/admissions",
+  "tuitionUrl": "https://www.tka.net/admissions/tuition-financial-aid",
+  "grades": "Early childhood\u201312",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [
+   "independent college-prep",
+   "faith-based"
+  ],
+  "affiliation": "Christian",
+  "programs": [],
+  "campusAddress": "8401 Belvedere Road, West Palm Beach, FL 33411",
+  "notes": "Site blocked direct fetch (403); facts taken from search-result snippets of tka.net pages; address from DOE/snippet; grade bounds PK-12 per DOE and site's 'early childhood through 12th'.",
+  "sourceUrls": [
+   "https://www.tka.net/about-tka",
+   "https://www.tka.net/admissions",
+   "https://www.tka.net/admissions/tuition-financial-aid"
+  ]
+ },
+ {
+  "key": "S132",
+  "doeId": "4463",
+  "status": "verified",
+  "name": "The Learning Foundation of Florida",
+  "website": "https://www.tlffinc.com/",
+  "admissionsUrl": "https://www.tlffinc.com/apply/",
+  "tuitionUrl": "https://www.tlffinc.com/pricing/",
+  "grades": null,
+  "gradeMin": 6,
+  "gradeMax": 12,
+  "model": [
+   "learning differences / special education",
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Dual enrollment in college courses",
+    "sourceUrl": "https://www.tlffinc.com/"
+   },
+   {
+    "label": "Individualized, self-paced curriculum",
+    "sourceUrl": "https://www.tlffinc.com/"
+   }
+  ],
+  "campusAddress": "507 Royal Palm Beach Blvd, Royal Palm Beach, FL 33411",
+  "notes": "Site does not state a grade span; grade bounds from DOE (06-12).",
+  "sourceUrls": [
+   "https://www.tlffinc.com/"
+  ]
+ },
+ {
+  "key": "S133",
+  "doeId": "5146",
+  "status": "unclear",
+  "name": "The Open Doorway School",
+  "website": "https://theopendoorway.com/",
+  "admissionsUrl": "https://theopendoorway.com/special-needs-programs/enrollment/",
+  "tuitionUrl": null,
+  "grades": "K\u201312",
+  "gradeMin": 0,
+  "gradeMax": 12,
+  "model": [
+   "learning differences / special education",
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Site states K-12 special needs programs but shows no street address or current-year operating info on the page read; address match to DOE not confirmed.",
+  "sourceUrls": [
+   "https://theopendoorway.com/"
+  ]
+ },
+ {
+  "key": "S134",
+  "doeId": "3322",
+  "status": "verified",
+  "name": "The Shepherd's School",
+  "website": "https://www.shepherdsschool.org/",
+  "admissionsUrl": "https://www.shepherdsschool.org/admissions/",
+  "tuitionUrl": "https://www.shepherdsschool.org/tuition-and-fees/",
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Site does not state grades, address, or affiliation on the page read; grade bounds from DOE (PK-12); phone on site matches third-party listings for the Pahokee school.",
+  "sourceUrls": [
+   "https://www.shepherdsschool.org/"
+  ]
+ },
+ {
+  "key": "S135",
+  "doeId": "1465",
+  "status": "unclear",
+  "name": "Wellington Sports Academy",
+  "website": "https://wellingtonsportsacademy.com",
+  "admissionsUrl": "https://sportsacademyofwellington.myschoolapp.com/app?svcid=edu#login/apply",
+  "tuitionUrl": null,
+  "grades": "6\u201312 plus postgrad",
+  "gradeMin": 6,
+  "gradeMax": 12,
+  "model": [
+   "athletics-focused"
+  ],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": "3400 120th Ave., Wellington, FL 33414",
+  "notes": "Site address (3400 120th Ave) differs from DOE address (11700 Pierson Rd); 2026-27 enrollment not stated on page.",
+  "sourceUrls": [
+   "https://www.wellingtonsportsacademy.com"
+  ]
+ },
+ {
+  "key": "S136",
+  "doeId": "0485",
+  "status": "verified",
+  "name": "The Weiss School",
+  "website": "https://www.weissschool.org",
+  "admissionsUrl": "https://www.weissschool.org/admissions/why-weiss",
+  "tuitionUrl": "https://www.weissschool.org/admissions/affording",
+  "grades": "PreK-3\u20139",
+  "gradeMin": -1,
+  "gradeMax": 9,
+  "model": [],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Grade-based and content-based acceleration tracks",
+    "sourceUrl": "https://www.weissschool.org/academics/weiss-school-academic-overview"
+   },
+   {
+    "label": "NWEA MAP Growth and MAP Reading assessments",
+    "sourceUrl": "https://www.weissschool.org/academics/weiss-school-academic-overview"
+   }
+  ],
+  "campusAddress": "4176 Burns Road, Palm Beach Gardens, FL 33410",
+  "notes": "Site describes a gifted-education school (IQ 130+ admission); DOE lists PK-10 but site states through 9th grade.",
+  "sourceUrls": [
+   "https://www.weissschool.org",
+   "https://www.weissschool.org/academics/weiss-school-academic-overview"
+  ]
+ },
+ {
+  "key": "S137",
+  "doeId": "7278",
+  "status": "verified",
+  "name": "Time 2 Win Academy",
+  "website": "http://www.time2winacademy.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 2,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": "2600 Avenue H W, West Palm Beach, FL 33404",
+  "notes": "Site does not state grades; mentions accredited VPK program; grade bounds from DOE (PK-02); tuition paid via homepage button, no tuition page.",
+  "sourceUrls": [
+   "http://www.time2winacademy.org/"
+  ]
+ },
+ {
+  "key": "S138",
+  "doeId": "4007",
+  "status": "verified",
+  "name": "Torah Academy of Boca Raton",
+  "website": "https://torahacademybr.org",
+  "admissionsUrl": null,
+  "tuitionUrl": "https://torahacademybr.org/tuition/",
+  "grades": "Early Childhood\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Jewish",
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Admissions info at https://torahacademybr.org/admissions-checklist/ . DOE address is the Northern Campus (Elementary Division).",
+  "sourceUrls": [
+   "https://torahacademybr.org"
+  ],
+  "campuses": [
+   {
+    "label": "Southern Campus, Early Childhood",
+    "address": "3881 NW 3rd Avenue, Boca Raton, FL 33431"
+   },
+   {
+    "label": "Northern Campus, Elementary Division",
+    "address": "447 NW Spanish River Blvd, Boca Raton, FL 33431"
+   },
+   {
+    "label": "Girls Middle School Campus",
+    "address": "4010 Oak Circle, Boca Raton, FL 33431"
+   },
+   {
+    "label": "Yeshiva Boys Campus",
+    "address": "269 NE 14th Street, Boca Raton, FL 33432"
+   },
+   {
+    "label": "Administration Offices",
+    "address": "2100 N Dixie Hwy, Boca Raton, FL 33431"
+   }
+  ]
+ },
+ {
+  "key": "S139",
+  "doeId": "9685",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No official website or listing for a Torah Learning Center at 6654 Conch Ct found in search.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S140",
+  "doeId": "8096",
+  "status": "verified",
+  "name": "The Maurice A. Halperin Torah Tots Early Childhood Center",
+  "website": "https://halperintorahtots.com",
+  "admissionsUrl": "https://w2.chabad.org/templates/articlecco_cdo/aid/3903650/jewish/Admissions.htm",
+  "tuitionUrl": "https://w2.chabad.org/templates/articlecco_cdo/aid/3900693/jewish/Tuition-Assistance.htm",
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": -1,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Chabad",
+  "programs": [],
+  "campusAddress": "17950 Military Trail, Boca Raton, FL 33496",
+  "notes": "Early childhood center (also Camp Gan Israel), not a K-8 school; DOE lists PK-08. Chabad tuition-assistance page used; fees PDF also published on site.",
+  "sourceUrls": [
+   "https://halperintorahtots.com"
+  ]
+ },
+ {
+  "key": "S141",
+  "doeId": "8966",
+  "status": "verified",
+  "name": "Tree Top Academy",
+  "website": "https://www.treetopacademy.com/",
+  "admissionsUrl": "https://www.treetopacademy.com/admissions",
+  "tuitionUrl": null,
+  "grades": "Ages 2\u2013Grade 2",
+  "gradeMin": -1,
+  "gradeMax": 2,
+  "model": [],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Kindergarten Program",
+    "sourceUrl": "https://www.treetopacademy.com/kindergarten-program"
+   },
+   {
+    "label": "First and Second Grade Programs",
+    "sourceUrl": "https://www.treetopacademy.com/first-grade"
+   }
+  ],
+  "campusAddress": "6769 Church Street, Jupiter, FL 33458",
+  "notes": "Site describes Reggio Emilia inspired approach; tuition by phone only (no tuition page). DOE lists PK-04; site says through Grade 2.",
+  "sourceUrls": [
+   "https://www.treetopacademy.com/",
+   "https://www.treetopacademy.com/admissions"
+  ]
+ },
+ {
+  "key": "S142",
+  "doeId": "2587",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No school named Trikele US found in search; DOE address is a residential street.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S143",
+  "doeId": "2338",
+  "status": "verified",
+  "name": "Trinity Christian School",
+  "website": "http://www.tcspbg.org/",
+  "admissionsUrl": "https://www.tcspbg.org/admissions/",
+  "tuitionUrl": "https://www.tcspbg.org/admissions/tuition-and-financial-aid.cfm",
+  "grades": "Preschool\u2013Middle School",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Christian",
+  "programs": [],
+  "campusAddress": "9625 North Military Trail, Palm Beach Gardens, FL 33410",
+  "notes": "Site names Preschool, Elementary, Middle School divisions; grade bounds from DOE (PK-08). ACSI accredited.",
+  "sourceUrls": [
+   "http://www.tcspbg.org/"
+  ]
+ },
+ {
+  "key": "S144",
+  "doeId": "2326",
+  "status": "unclear",
+  "name": "Trinity Lutheran School",
+  "website": "http://www.trinitydelray.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Official site could not be fetched (expired SSL certificate); URL taken from county private school directory; facts unverified from site.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S145",
+  "doeId": "4645",
+  "status": "verified",
+  "name": "Turtle River Montessori",
+  "website": "https://turtlerivermontessori.com/",
+  "admissionsUrl": "https://turtlerivermontessori.com/admissions/",
+  "tuitionUrl": null,
+  "grades": "18 months\u20138th grade",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "Montessori"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Montessori Primary (ages 3-6) through Middle School (6th-8th)",
+    "sourceUrl": "https://turtlerivermontessori.com/"
+   }
+  ],
+  "campusAddress": null,
+  "notes": "DOE address is the West Campus. Part of Endeavor Schools.",
+  "sourceUrls": [
+   "https://turtlerivermontessori.com/"
+  ],
+  "campuses": [
+   {
+    "label": "East Campus",
+    "address": "740 W Indiantown Road, Jupiter, FL 33458"
+   },
+   {
+    "label": "West Campus",
+    "address": "926 Maplewood Drive, Jupiter, FL 33458"
+   }
+  ]
+ },
+ {
+  "key": "S146",
+  "doeId": "3852",
+  "status": "verified",
+  "name": "Unity School",
+  "website": "https://unityschool.com/",
+  "admissionsUrl": "https://unityschool.com/admissions-2/",
+  "tuitionUrl": "https://unityschool.com/admissions-2/tuition-fees/",
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "Montessori"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Montessori Preschool, Elementary, and Middle School",
+    "sourceUrl": "https://unityschool.com/"
+   }
+  ],
+  "campusAddress": "101 NW 22nd Street, Delray Beach, FL 33444",
+  "notes": "Site names Montessori Preschool, Elementary and Middle School but no explicit grade span; bounds from DOE (PK-08). Financial aid page: https://unityschool.com/admissions-2/financial-aid/",
+  "sourceUrls": [
+   "https://unityschool.com/"
+  ]
+ },
+ {
+  "key": "S147",
+  "doeId": "9827",
+  "status": "verified",
+  "name": "Upper Echelon Academy",
+  "website": "https://upperechelonacademy.com",
+  "admissionsUrl": "https://upperechelonacademy.geniussis.com/PublicApplication.aspx",
+  "tuitionUrl": null,
+  "grades": "K\u201312",
+  "gradeMin": 0,
+  "gradeMax": 12,
+  "model": [
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Full-time in-person K-5, 6-8, 9-12",
+    "sourceUrl": "https://upperechelonacademy.com"
+   },
+   {
+    "label": "College guidance and consulting",
+    "sourceUrl": "https://upperechelonacademy.com"
+   }
+  ],
+  "campusAddress": null,
+  "notes": "DOE address is the Upper Campus. Site also lists an Ocala location (out of area).",
+  "sourceUrls": [
+   "https://upperechelonacademy.com"
+  ],
+  "campuses": [
+   {
+    "label": "Upper Campus (6-12)",
+    "address": "13860 Wellington Trace, Suite 6, Wellington, FL 33414"
+   },
+   {
+    "label": "Lower Campus (K-5)",
+    "address": "12008 South Shore Blvd., #105, Wellington, FL 33414"
+   }
+  ]
+ },
+ {
+  "key": "S148",
+  "doeId": "6525",
+  "status": "verified",
+  "name": "Waldorf School of Palm Beach",
+  "website": "https://www.waldorfschoolpalmbeach.org/",
+  "admissionsUrl": "https://www.waldorfschoolpalmbeach.org/admissions",
+  "tuitionUrl": "https://www.waldorfschoolpalmbeach.org/grades-tuition",
+  "grades": "Nursery\u2013Grade 11",
+  "gradeMin": -1,
+  "gradeMax": 11,
+  "model": [
+   "Waldorf",
+   "arts-focused"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Waldorf education from early childhood through Grade 11",
+    "sourceUrl": "https://www.waldorfschoolpalmbeach.org/admissions"
+   }
+  ],
+  "campusAddress": null,
+  "notes": "Legal name Sea Star Waldorf School Initiative, Inc.; DOE lists PK-12, site lists through Grade 11.",
+  "sourceUrls": [
+   "https://www.waldorfschoolpalmbeach.org/",
+   "https://www.waldorfschoolpalmbeach.org/admissions"
+  ],
+  "campuses": [
+   {
+    "label": "Lower Campus (EC-Grade 4)",
+    "address": "2450 NW 5th Avenue, Boca Raton, FL 33431"
+   },
+   {
+    "label": "Upper Campus (Grades 5-11)",
+    "address": "414 NW 35th Street, Boca Raton, FL 33431"
+   }
+  ]
+ },
+ {
+  "key": "S149",
+  "doeId": "7660",
+  "status": "verified",
+  "name": "Wellington Collegiate Academy",
+  "website": "https://www.gowca.org",
+  "admissionsUrl": "https://www.gowca.org/admissions/",
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "STEM Program",
+    "sourceUrl": "https://www.gowca.org"
+   }
+  ],
+  "campusAddress": "12794 Forest Hill Blvd. #14B, Wellington, FL 33414",
+  "notes": "Site lists Lower Elementary, Upper Elementary and Middle School divisions only; DOE PK-12 likely overstated; bounds from DOE. Scholarship page: https://www.gowca.org/scholarship/",
+  "sourceUrls": [
+   "https://gowca.org"
+  ]
+ },
+ {
+  "key": "S150",
+  "doeId": "6198",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No official website found in search; fetch of wellingtonprep.com failed (certificate mismatch) so not recorded; search budget exhausted before further checks.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S151",
+  "doeId": "3690",
+  "status": "verified",
+  "name": "West Palm Beach Junior Academy",
+  "website": "https://wpbja.org",
+  "admissionsUrl": "https://wpbja.org/application-process",
+  "tuitionUrl": "https://wpbja.org/seventh-day-adventist-school-about-us/financial-information",
+  "grades": "PreK\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Seventh-day Adventist",
+  "programs": [
+   {
+    "label": "Academic curriculum",
+    "sourceUrl": "https://wpbja.org/seventh-day-adventist-school-academics/academic-curriculum"
+   }
+  ],
+  "campusAddress": "6300 Summit Blvd, West Palm Beach, FL 33415",
+  "notes": "DOE lists PK-10; site states PreK through 8th.",
+  "sourceUrls": [
+   "https://wpbja.org"
+  ]
+ },
+ {
+  "key": "S152",
+  "doeId": "7533",
+  "status": "verified",
+  "name": "Xceed Prep Boca Raton",
+  "website": "https://www.xceedprep.org/locations/boca-raton/",
+  "admissionsUrl": "https://www.xceedprep.org/admissions-overview/",
+  "tuitionUrl": "https://www.xceedprep.org/tuition/",
+  "grades": "6\u201312",
+  "gradeMin": 6,
+  "gradeMax": 12,
+  "model": [
+   "independent college-prep"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Advanced Placement courses",
+    "sourceUrl": "https://www.xceedprep.org/locations/boca-raton/"
+   },
+   {
+    "label": "Dual enrollment",
+    "sourceUrl": "https://www.xceedprep.org/locations/boca-raton/"
+   }
+  ],
+  "campusAddress": "6405 Congress Avenue, Suite 160, Boca Raton, FL 33487",
+  "notes": "",
+  "sourceUrls": [
+   "http://xceedprep.org/",
+   "https://www.xceedprep.org/locations/boca-raton/"
+  ]
+ },
+ {
+  "key": "S153",
+  "doeId": "7458",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Search found only third-party listings; no official site located before search budget ran out.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S154",
+  "doeId": "2307",
+  "status": "verified",
+  "name": "Yeshivas Lev Simcha",
+  "website": "https://www.yeshivaslevsimcha.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": 9,
+  "gradeMax": 12,
+  "model": [
+   "single-sex"
+  ],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": "21065 Powerline Road, Boca Raton, FL",
+  "notes": "Site calls itself a yeshiva high school for boys; no grade span stated; bounds from DOE (09-12). Inquiry form only, no admissions or tuition page.",
+  "sourceUrls": [
+   "https://www.yeshivaslevsimcha.org/"
+  ]
+ },
+ {
+  "key": "S155",
+  "doeId": "9673",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Listed in county directory with no website; no official site found.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S156",
+  "doeId": "8659",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No school named Zucker Jewish Academy found at 8411 W Palmetto Park Rd; address appears associated with a different school in search results.",
+  "sourceUrls": []
+ }
+]

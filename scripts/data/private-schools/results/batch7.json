@@ -1,0 +1,470 @@
+[
+ {
+  "key": "S157",
+  "doeId": "2487",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Searches found only third-party directory listings; no official school website found.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S158",
+  "doeId": "9585",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Searches found only third-party directory listings; no official school website found. Listed at the same suite as several other DOE entries (729 SW Federal Hwy).",
+  "sourceUrls": []
+ },
+ {
+  "key": "S159",
+  "doeId": "5806",
+  "status": "verified",
+  "name": "Banner Lake Academy",
+  "website": "https://www.bannerlakeclub.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": "https://www.bannerlakeclub.org/banner-lake-academy-scholarships",
+  "grades": "K–5",
+  "gradeMin": 0,
+  "gradeMax": 5,
+  "model": [
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Fishtank English Language Arts curriculum",
+    "sourceUrl": "https://www.bannerlakeclub.org/banner-lake-academy-curriculum"
+   },
+   {
+    "label": "STEAM computer lab and robotics (basic coding with robots)",
+    "sourceUrl": "https://www.bannerlakeclub.org/banner-lake-academy-programs"
+   },
+   {
+    "label": "Daily specials: Art, STEAM, Soccer, PE",
+    "sourceUrl": "https://www.bannerlakeclub.org/bannerlakeacademy"
+   }
+  ],
+  "campusAddress": "12212 SE Lantana Ave, Hobe Sound, FL 33455",
+  "notes": "School is a program of the nonprofit Banner Lake Club (site domain bannerlakeclub.org); site states FCIS accreditation and NAIS membership. No standalone admissions page found; site has a 'Step Up Kids Application Form' nav item.",
+  "sourceUrls": [
+   "https://www.bannerlakeclub.org/",
+   "https://www.bannerlakeclub.org/bannerlakeacademy",
+   "https://www.bannerlakeclub.org/banner-lake-academy-programs",
+   "https://www.bannerlakeclub.org/banner-lake-academy-scholarships",
+   "https://www.bannerlakeclub.org/banner-lake-academy-curriculum",
+   "https://www.bannerlakeclub.org/about-us"
+  ]
+ },
+ {
+  "key": "S160",
+  "doeId": "1953",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "DOE lists Beyond The Label Inc. (PK-12). A site at beyondthelabelinc.org describes a nonprofit for adults with intellectual and developmental disabilities (vocational programs), not a K-12 school; the domain listed in a directory (beyondthelabelinc.com) did not resolve. Not confirmed as a school.",
+  "sourceUrls": [
+   "https://www.beyondthelabelinc.org/",
+   "https://www.beyondthelabelinc.org/about/"
+  ]
+ },
+ {
+  "key": "S161",
+  "doeId": "0469",
+  "status": "verified",
+  "name": "Bridges Montessori",
+  "website": "https://www.bridgesmontessori.net/",
+  "admissionsUrl": "https://www.bridgesmontessori.net/admissions",
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 9,
+  "model": [
+   "Montessori"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Montessori Primary program",
+    "sourceUrl": "https://www.bridgesmontessori.net/curriculum/primary-program"
+   },
+   {
+    "label": "Montessori Elementary program",
+    "sourceUrl": "https://www.bridgesmontessori.net/curriculum/elementary-school"
+   },
+   {
+    "label": "Montessori Middle School program",
+    "sourceUrl": "https://www.bridgesmontessori.net/curriculum/middle-school"
+   }
+  ],
+  "campusAddress": "51 SE Central Parkway, Stuart, FL 34996",
+  "notes": "Site lists programs by age (infant through middle school) and gives no grade numbers, so gradeMin/gradeMax fall back to DOE (PK-09). Operated as a Bright Horizons Montessori school; site states American Montessori Society affiliation. No tuition page published on the site; admissions page uses a FACTS application.",
+  "sourceUrls": [
+   "https://www.bridgesmontessori.net/",
+   "https://www.bridgesmontessori.net/admissions",
+   "https://www.bridgesmontessori.net/curriculum/middle-school",
+   "https://www.bridgesmontessori.net/curriculum/primary-program",
+   "https://www.bridgesmontessori.net/about"
+  ]
+ },
+ {
+  "key": "S162",
+  "doeId": "8613",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Searches found only third-party directory listings; no official school website found. Same suite as other online-school DOE entries (729 SW Federal Hwy).",
+  "sourceUrls": []
+ },
+ {
+  "key": "S163",
+  "doeId": "7613",
+  "status": "online-only",
+  "name": "Columbia School",
+  "website": "https://columbiaschool.org/",
+  "admissionsUrl": "https://columbiaschool.org/admissions",
+  "tuitionUrl": "https://columbiaschool.org/admissions#tuition",
+  "grades": "K–12",
+  "gradeMin": 0,
+  "gradeMax": 12,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Site describes an accredited K-12 online school with no campus address shown (U.S. site columbiaschool.org; international site columbiaschool.com). DOE address (729 SW Federal Hwy #200, Stuart) not shown on site.",
+  "sourceUrls": [
+   "https://columbiaschool.com/",
+   "https://columbiaschool.org/"
+  ]
+ },
+ {
+  "key": "S164",
+  "doeId": "1357",
+  "status": "verified",
+  "name": "Community Christian Academy",
+  "website": "https://www.ccacougars.net/",
+  "admissionsUrl": "https://www.ccacougars.net/admissions-process",
+  "tuitionUrl": "https://www.ccacougars.net/tuition-fees",
+  "grades": "K–12",
+  "gradeMin": 0,
+  "gradeMax": 12,
+  "model": [
+   "faith-based",
+   "learning differences / special education"
+  ],
+  "affiliation": "Baptist (ministry of Community Baptist Church)",
+  "programs": [
+   {
+    "label": "Community Christian Autism Program (CCAP), classes beginning at 1st grade",
+    "sourceUrl": "https://www.ccacougars.net/who-we-are"
+   }
+  ],
+  "campusAddress": "777 SE Salerno Rd, Stuart, FL 34997",
+  "notes": "",
+  "sourceUrls": [
+   "https://www.ccacougars.net/",
+   "https://www.ccacougars.net/who-we-are",
+   "https://www.ccacougars.net/admissions-process"
+  ]
+ },
+ {
+  "key": "S165",
+  "doeId": "0638",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Searches found only third-party listings (201 SW Ocean Blvd, ministry of First Baptist Church of Stuart); no school-specific official page was read. Church site fbcstuart.org was reached but no school page was verified.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S166",
+  "doeId": "8604",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Search found no school by this name at this address; no official website located.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S167",
+  "doeId": "5466",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Searches found only third-party directory listings; no official school website found. Same suite as other DOE entries (729 SW Federal Hwy).",
+  "sourceUrls": []
+ },
+ {
+  "key": "S168",
+  "doeId": "0735",
+  "status": "verified",
+  "name": "Hobe Sound Christian Academy",
+  "website": "https://hscaonline.com/",
+  "admissionsUrl": "https://hscaonline.com/admissions/",
+  "tuitionUrl": "https://hscaonline.com/admissions/tuition-fees/",
+  "grades": "K2–12",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Christian",
+  "programs": [
+   {
+    "label": "Dual enrollment for college credit at Hobe Sound Bible College (high school)",
+    "sourceUrl": "https://hscaonline.com/about/who-we-are/"
+   }
+  ],
+  "campusAddress": "11460 SE Gomez Ave, Hobe Sound, FL 33455",
+  "notes": "Site's Fast Facts page gives 'Grades Taught: K2-12' (K2 mapped to PK=-1). Shares a campus with Hobe Sound Bible College and Hobe Sound Bible Church; no denomination stated. Site states FACCS, Middle States and Cognia accreditation.",
+  "sourceUrls": [
+   "https://hscaonline.com/",
+   "https://hscaonline.com/about/who-we-are/",
+   "https://hscaonline.com/about/fast-facts/",
+   "https://hscaonline.com/academics/jr-high-high-school/"
+  ]
+ },
+ {
+  "key": "S169",
+  "doeId": "1225",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Third-party listings identify a Catholic school (Diocese of Palm Beach) at 15929 SW 150th St; the diocese page was not retrievable and no official school site was verified.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S170",
+  "doeId": "9118",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Searches found only third-party directory listings; no official school website found. Same suite as other DOE entries (729 SW Federal Hwy).",
+  "sourceUrls": []
+ },
+ {
+  "key": "S171",
+  "doeId": "1325",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search budget ran out before this school could be searched/verified; official site not located.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S172",
+  "doeId": "1079",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search budget ran out before this school could be searched/verified; official site not located.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S173",
+  "doeId": "9550",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search budget ran out before this school could be searched/verified; official site not located. A domain guess (theoaksclassical.com) was an Alabama school and was discarded.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S174",
+  "doeId": "1039",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search budget ran out before this school could be searched/verified; official site not located.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S175",
+  "doeId": "7183",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search budget ran out before this school could be searched/verified; official site not located.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S176",
+  "doeId": "",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Web search budget ran out before this school could be searched/verified; official site not located.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S177",
+  "doeId": "",
+  "status": "verified",
+  "name": "Pine Crest School",
+  "website": "https://www.pinecrest.edu/",
+  "admissionsUrl": "https://www.pinecrest.edu/admissions",
+  "tuitionUrl": "https://www.pinecrest.edu/admissions/tuition-fees-and-aid",
+  "grades": "PK–12",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [
+   "independent college-prep"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Advanced Placement courses (more than 30 offered, upper school)",
+    "sourceUrl": "https://www.pinecrest.edu/academics/upper-school"
+   }
+  ],
+  "campusAddress": null,
+  "notes": "One school with two campuses; site lists Boca Raton Campus at 2700 St Andrews Blvd, Boca Raton, FL 33434 and Fort Lauderdale Campus at 1501 NE 62nd St (Broward, outside scope). Grade span is for the whole school; the site pages read did not state which grades are taught at the Boca campus (input says PK-08).",
+  "sourceUrls": [
+   "https://www.pinecrest.edu/",
+   "https://www.pinecrest.edu/academics/upper-school",
+   "https://www.pinecrest.edu/academics/lower-school"
+  ],
+  "campuses": [
+   {
+    "label": "Boca Raton Campus",
+    "address": "2700 St Andrews Blvd, Boca Raton, FL 33434"
+   }
+  ]
+ }
+]

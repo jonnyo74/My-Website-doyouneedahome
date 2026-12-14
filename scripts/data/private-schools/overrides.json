@@ -1,0 +1,19 @@
+{
+  "pine-crest-school": {
+    "note": "Pine Crest files one DOE survey entry, under its Fort Lauderdale campus. Its PK–12 span covers both campuses; the school's site does not say which grades the Boca Raton campus serves, so confirm that with the school.",
+    "admissionsUrl": "https://www.pinecrest.edu/admissions",
+    "tuitionUrl": "https://www.pinecrest.edu/admissions/tuition-fees-and-aid"
+  },
+  "the-foundations-school": {
+    "affiliation": null
+  },
+  "rosarian-academy": {
+    "affiliation": "Catholic (Adrian Dominican Sisters)"
+  },
+  "high-school-and-beis-medrash-yeshiva-tiferes-torah-of-boca-raton": {
+    "affiliation": "Jewish (affiliate of the Rabbinical Seminary of America)"
+  },
+  "bethel-junior-academy": {
+    "website": "https://rivierabeachfl.adventistschoolconnect.org/"
+  }
+}

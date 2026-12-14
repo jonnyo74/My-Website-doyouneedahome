@@ -1,0 +1,835 @@
+[
+ {
+  "key": "S105",
+  "doeId": "1994",
+  "status": "verified",
+  "name": "Sacred Heart School",
+  "website": "https://www.sacredheartschoollakeworth.com/",
+  "admissionsUrl": "https://www.sacredheartschoollakeworth.com/apps/pages/index.jsp?uREC_ID=524979&type=d",
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Catholic",
+  "programs": [
+   {
+    "label": "School-wide STREAM classes",
+    "sourceUrl": "https://www.sacredheartschoollakeworth.com/"
+   },
+   {
+    "label": "Fine arts integration",
+    "sourceUrl": "https://www.sacredheartschoollakeworth.com/"
+   },
+   {
+    "label": "National Junior Honor Society",
+    "sourceUrl": "https://www.sacredheartschoollakeworth.com/"
+   }
+  ],
+  "campusAddress": "410 N M Street, Lake Worth, FL 33460",
+  "notes": "Site does not state grade span; gradeMin/Max from DOE (PK-08). No tuition or financial-aid page linked from homepage.",
+  "sourceUrls": [
+   "https://www.sacredheartschoollakeworth.com/"
+  ]
+ },
+ {
+  "key": "S106",
+  "doeId": "2047",
+  "status": "verified",
+  "name": "St. Ann Catholic School",
+  "website": "https://www.stannwpb.org/",
+  "admissionsUrl": "https://sacw-fl.client.renweb.com/oa/?memberid=16384",
+  "tuitionUrl": "https://www.stannwpb.org/apps/pages/index.jsp?uREC_ID=377857&type=d&pREC_ID=432292",
+  "grades": "PK3\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Catholic (Diocese of Palm Beach)",
+  "programs": [
+   {
+    "label": "Duke TIP program",
+    "sourceUrl": "https://www.stannwpb.org/"
+   },
+   {
+    "label": "iPad program (grades 2-8)",
+    "sourceUrl": "https://www.stannwpb.org/"
+   },
+   {
+    "label": "Spanish",
+    "sourceUrl": "https://www.stannwpb.org/"
+   },
+   {
+    "label": "Accelerated Reader program",
+    "sourceUrl": "https://www.stannwpb.org/"
+   }
+  ],
+  "campusAddress": "324 N. Olive Avenue, West Palm Beach, FL 33401",
+  "notes": "Scholarships page linked at https://www.stannwpb.org/apps/pages/index.jsp?uREC_ID=377857&type=d&termREC_ID=&pREC_ID=725025. Search results show a parish page calling the school an IB World School, but the school homepage did not state it, so not recorded.",
+  "sourceUrls": [
+   "https://www.stannwpb.org/"
+  ]
+ },
+ {
+  "key": "S107",
+  "doeId": "2117",
+  "status": "verified",
+  "name": "St. Joan of Arc School",
+  "website": "https://stjoan.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": "PK\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Catholic (Diocese of Palm Beach)",
+  "programs": [],
+  "campusAddress": "501 SW 3rd Avenue, Boca Raton, FL 33432",
+  "notes": "Parish and school share the stjoan.org site; homepage fetched lists the parish at 370 SW 3rd Street and no school admissions or tuition page was found. Grade span and school address are from official-site search snippets (stjoan.org school pages) not fetched directly. A page links Funds that Support a Catholic Education at https://stjoan.org/wp/development-stewardship/educational-assistance/.",
+  "sourceUrls": [
+   "https://stjoan.org/"
+  ]
+ },
+ {
+  "key": "S108",
+  "doeId": "2929",
+  "status": "verified",
+  "name": "Saint Jude Catholic School",
+  "website": "https://www.saintjudeschool.org/",
+  "admissionsUrl": "https://www.saintjudeschool.org/apps/pages/index.jsp?uREC_ID=496730&type=d&pREC_ID=950521",
+  "tuitionUrl": "https://www.saintjudeschool.org/apps/pages/index.jsp?uREC_ID=496731&type=d&pREC_ID=950524",
+  "grades": "PreK\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Catholic",
+  "programs": [
+   {
+    "label": "Accelerated Reader",
+    "sourceUrl": "https://www.saintjudeschool.org/"
+   },
+   {
+    "label": "School band",
+    "sourceUrl": "https://www.saintjudeschool.org/"
+   }
+  ],
+  "campusAddress": "21689 Toledo Rd., Boca Raton, FL 33433",
+  "notes": "Tuition assistance page: https://www.saintjudeschool.org/apps/pages/index.jsp?uREC_ID=496738&type=d&pREC_ID=950529",
+  "sourceUrls": [
+   "https://www.saintjudeschool.org/"
+  ]
+ },
+ {
+  "key": "S109",
+  "doeId": "2147",
+  "status": "verified",
+  "name": "Saint Juliana Catholic School",
+  "website": "https://www.saintjuliana.org/",
+  "admissionsUrl": "https://www.saintjuliana.org/apps/pages/?uREC_ID=103964&type=d&pREC_ID=203655",
+  "tuitionUrl": "https://www.saintjuliana.org/apps/pages/?uREC_ID=103964&type=d&pREC_ID=203657",
+  "grades": "PK3\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Catholic",
+  "programs": [
+   {
+    "label": "Honors program",
+    "sourceUrl": "https://www.saintjuliana.org/"
+   },
+   {
+    "label": "Music program",
+    "sourceUrl": "https://www.saintjuliana.org/"
+   },
+   {
+    "label": "Athletics",
+    "sourceUrl": "https://www.saintjuliana.org/"
+   }
+  ],
+  "campusAddress": "4355 South Olive Avenue, West Palm Beach, FL 33405",
+  "notes": "Homepage states open enrollment for PK3 through 8th grade. No dedicated financial-aid page found.",
+  "sourceUrls": [
+   "https://www.saintjuliana.org/"
+  ]
+ },
+ {
+  "key": "S110",
+  "doeId": "2162",
+  "status": "verified",
+  "name": "St. Luke Catholic School",
+  "website": "https://www.stlukepalmsprings.org/",
+  "admissionsUrl": "https://www.stlukepalmsprings.org/admissions",
+  "tuitionUrl": "https://www.stlukepalmsprings.org/_files/ugd/b5af42_048a4d76af8f4868b0e0c23d95ac8bbd.pdf",
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Catholic",
+  "programs": [
+   {
+    "label": "Notre Dame ACE Academy",
+    "sourceUrl": "https://www.stlukepalmsprings.org/"
+   }
+  ],
+  "campusAddress": "2892 S. Congress Ave., Palm Springs, FL 33461",
+  "notes": "Site does not state grades; gradeMin/Max from DOE (PK-08). Tuition link is the 2026-2027 Tuition and Fees PDF on the admissions page.",
+  "sourceUrls": [
+   "https://www.stlukepalmsprings.org/",
+   "https://www.stlukepalmsprings.org/admissions"
+  ]
+ },
+ {
+  "key": "S111",
+  "doeId": "2190",
+  "status": "verified",
+  "name": "St. Paul Lutheran School",
+  "website": "https://stpaulbocaschool.com/",
+  "admissionsUrl": "https://stpaulbocaschool.com/application-process/",
+  "tuitionUrl": "https://stpaulbocaschool.com/tuition/",
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Lutheran",
+  "programs": [
+   {
+    "label": "Spanish",
+    "sourceUrl": "https://stpaulbocaschool.com/"
+   },
+   {
+    "label": "Science and STEM",
+    "sourceUrl": "https://stpaulbocaschool.com/"
+   },
+   {
+    "label": "Art and music/band",
+    "sourceUrl": "https://stpaulbocaschool.com/"
+   }
+  ],
+  "campusAddress": "701 West Palmetto Park Road, Boca Raton, FL 33486",
+  "notes": "Site lists Pre-School 3, Pre-K 4 and Kindergarten and references grades 5-8 but states no full span; gradeMin/Max from DOE (PK-08). Tuition page says to contact the office. Step Up program page: https://stpaulbocaschool.com/5039-2/",
+  "sourceUrls": [
+   "https://stpaulbocaschool.com/"
+  ]
+ },
+ {
+  "key": "S112",
+  "doeId": "2236",
+  "status": "verified",
+  "name": "Saint Vincent Ferrer Catholic School",
+  "website": "https://www.stvfschool.org/",
+  "admissionsUrl": "https://www.stvfschool.org/apps/pages/index.jsp?uREC_ID=585032&type=d&pREC_ID=page",
+  "tuitionUrl": "https://www.stvfschool.org/apps/pages/index.jsp?uREC_ID=519841&type=d",
+  "grades": "PK3\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Catholic (Diocese of Palm Beach)",
+  "programs": [
+   {
+    "label": "STREAM education (Florida Catholic Conference STREAM Certified)",
+    "sourceUrl": "https://www.stvfschool.org/"
+   },
+   {
+    "label": "Fine arts",
+    "sourceUrl": "https://www.stvfschool.org/"
+   },
+   {
+    "label": "Counseling and guidance",
+    "sourceUrl": "https://www.stvfschool.org/"
+   }
+  ],
+  "campusAddress": "810 George Bush Blvd., Delray Beach, FL 33483",
+  "notes": "Tuition page is titled Tuition Information & Assistance.",
+  "sourceUrls": [
+   "https://www.stvfschool.org/"
+  ]
+ },
+ {
+  "key": "S113",
+  "doeId": "8456",
+  "status": "verified",
+  "name": "SALT Academy",
+  "website": "https://saltacademy.org/",
+  "admissionsUrl": null,
+  "tuitionUrl": "https://saltacademy.org/tuition",
+  "grades": "K\u20138 and High School",
+  "gradeMin": 0,
+  "gradeMax": 12,
+  "model": [
+   "learning differences / special education"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Dyslexia support program",
+    "sourceUrl": "https://saltacademy.org/"
+   }
+  ],
+  "campusAddress": "7700 W. Camino Real, Suite 100, Boca Raton, FL 33433",
+  "notes": "Homepage states K-8 and High School; accreditations listed: Cognia, NCA CASI, SACS CASI. No dedicated admissions page found (contact page only).",
+  "sourceUrls": [
+   "https://saltacademy.org/",
+   "https://saltacademy.org/tuition"
+  ]
+ },
+ {
+  "key": "S114",
+  "doeId": "4777",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No official school site found. Search results describe Somerset Academy Avenir (12950 Avenir Dr) as a public charter school, with a separate PreK program handbook mentioning a private early childhood program; could not confirm a private K-12 school.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S115",
+  "doeId": "2870",
+  "status": "verified",
+  "name": "Spanish River Christian School",
+  "website": "https://spanishriverchristianschool.com/",
+  "admissionsUrl": "https://spanishriverchristianschool.com/admissionprocess",
+  "tuitionUrl": "https://spanishriverchristianschool.com/s/Tuition-Fee-Schedule-2027-28-V1docx.pdf",
+  "grades": "Pre-K\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Christian (ministry of Spanish River Church)",
+  "programs": [
+   {
+    "label": "Fine arts",
+    "sourceUrl": "https://spanishriverchristianschool.com/"
+   },
+   {
+    "label": "Foreign language",
+    "sourceUrl": "https://spanishriverchristianschool.com/"
+   },
+   {
+    "label": "Step Up program information for families",
+    "sourceUrl": "https://spanishriverchristianschool.com/"
+   }
+  ],
+  "campusAddress": "2400 W Yamato Road, Boca Raton, FL 33431",
+  "notes": "DOE lists Presbyterian; site only states ministry of Spanish River Church. Scholarships page: https://spanishriverchristianschool.com/scholarships",
+  "sourceUrls": [
+   "https://spanishriverchristianschool.com/",
+   "https://spanishriverchristianschool.com/scholarships"
+  ]
+ },
+ {
+  "key": "S116",
+  "doeId": "2078",
+  "status": "verified",
+  "name": "St. Clare Catholic School",
+  "website": "https://www.stclareschool.com/",
+  "admissionsUrl": "https://www.stclareschool.com/admissions/",
+  "tuitionUrl": "https://www.stclareschool.com/admissions/tuition-fees.cfm",
+  "grades": "PK3\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Catholic",
+  "programs": [
+   {
+    "label": "Early Learning program (PK3 to Kindergarten)",
+    "sourceUrl": "https://www.stclareschool.com/"
+   },
+   {
+    "label": "Digital learning",
+    "sourceUrl": "https://www.stclareschool.com/"
+   },
+   {
+    "label": "Music",
+    "sourceUrl": "https://www.stclareschool.com/"
+   }
+  ],
+  "campusAddress": "821 Prosperity Farms Road, North Palm Beach, FL 33408",
+  "notes": "Site header also says Palm Beach Gardens. Financial aid page: https://www.stclareschool.com/admissions/financial-aid.cfm",
+  "sourceUrls": [
+   "https://www.stclareschool.com/"
+  ]
+ },
+ {
+  "key": "S117",
+  "doeId": "3898",
+  "status": "verified",
+  "name": "St. David's Episcopal School",
+  "website": "https://stdavidsepiscopalschool.com/",
+  "admissionsUrl": null,
+  "tuitionUrl": "https://stdavidsepiscopalschool.com/tuition/",
+  "grades": "Preschool, VPK, K\u20132",
+  "gradeMin": -1,
+  "gradeMax": 2,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Episcopal",
+  "programs": [
+   {
+    "label": "Preschool and VPK",
+    "sourceUrl": "https://stdavidsepiscopalschool.com/"
+   },
+   {
+    "label": "Elementary K-2",
+    "sourceUrl": "https://stdavidsepiscopalschool.com/"
+   },
+   {
+    "label": "Summer camp",
+    "sourceUrl": "https://stdavidsepiscopalschool.com/"
+   }
+  ],
+  "campusAddress": "465 Forest Hill Blvd, Wellington, FL 33414",
+  "notes": "DOE name is St. David's-in-the-Pines Episcopal School; site uses St. David's Episcopal School. Registration is online; no admissions page URL listed. Site found via Palm Beach County school directory.",
+  "sourceUrls": [
+   "https://stdavidsepiscopalschool.com/"
+  ]
+ },
+ {
+  "key": "S118",
+  "doeId": "2858",
+  "status": "verified",
+  "name": "St. Mark's Episcopal School",
+  "website": "https://www.stmarkslionspbg.org/",
+  "admissionsUrl": "https://www.stmarkslionspbg.org/admission/",
+  "tuitionUrl": "https://www.stmarkslionspbg.org/admission/tuition-financial-aid.cfm",
+  "grades": "PK2\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Episcopal",
+  "programs": [
+   {
+    "label": "STEAM SmartLab",
+    "sourceUrl": "https://www.stmarkslionspbg.org/"
+   },
+   {
+    "label": "Fine and performing arts",
+    "sourceUrl": "https://www.stmarkslionspbg.org/"
+   },
+   {
+    "label": "Technology",
+    "sourceUrl": "https://www.stmarkslionspbg.org/"
+   }
+  ],
+  "campusAddress": "3395 Burns Rd., Palm Beach Gardens, FL 33410",
+  "notes": "Also referenced as stmarkspbg.org (church and school).",
+  "sourceUrls": [
+   "https://www.stmarkslionspbg.org/",
+   "https://www.stmarkspbg.org/"
+  ]
+ },
+ {
+  "key": "S119",
+  "doeId": "3284",
+  "status": "verified",
+  "name": "Suncoast Christian Academy",
+  "website": "https://suncoastchristianacademy.org/",
+  "admissionsUrl": "https://suncoastchristianacademy.org/admissions/",
+  "tuitionUrl": "https://suncoastchristianacademy.org/admissions/tuition-fees/",
+  "grades": null,
+  "gradeMin": -1,
+  "gradeMax": 7,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Christian",
+  "programs": [
+   {
+    "label": "Early Learning",
+    "sourceUrl": "https://suncoastchristianacademy.org/"
+   },
+   {
+    "label": "Arts and enrichment",
+    "sourceUrl": "https://suncoastchristianacademy.org/"
+   }
+  ],
+  "campusAddress": "5561 Hypoluxo Road, Lake Worth, FL 33463",
+  "notes": "Site does not state grade span (mentions Early Learning, PK and Middle School); gradeMin/Max from DOE (PK-07). Site found via Palm Beach County school directory.",
+  "sourceUrls": [
+   "https://suncoastchristianacademy.org/"
+  ]
+ },
+ {
+  "key": "S120",
+  "doeId": "5274",
+  "status": "verified",
+  "name": "Sunflower Christian Academy",
+  "website": "https://scawpb.com/",
+  "admissionsUrl": null,
+  "tuitionUrl": "https://scawpb.com/tuition-and-fees/",
+  "grades": "Infant\u2013VPK",
+  "gradeMin": -1,
+  "gradeMax": -1,
+  "model": [
+   "faith-based",
+   "learning differences / special education"
+  ],
+  "affiliation": "Christian",
+  "programs": [
+   {
+    "label": "Infant, toddler, PreK 2, PreK 3 and VPK programs",
+    "sourceUrl": "https://scawpb.com/"
+   },
+   {
+    "label": "Special Needs Program",
+    "sourceUrl": "https://scawpb.com/"
+   },
+   {
+    "label": "Afterschool and summer camp",
+    "sourceUrl": "https://scawpb.com/"
+   }
+  ],
+  "campusAddress": "2727 Georgia Ave, West Palm Beach, FL 33405",
+  "notes": "DOE lists PK-12 but site describes early learning only (infant through VPK) plus afterschool and a special needs program; gradeMin/Max reflect site. Site does not explicitly say currently operating; one directory marks the address closed.",
+  "sourceUrls": [
+   "https://scawpb.com/"
+  ]
+ },
+ {
+  "key": "S121",
+  "doeId": "3544",
+  "status": "verified",
+  "name": "The Batt School",
+  "website": "https://battschools.org/",
+  "admissionsUrl": "https://battschools.org/contact-2/",
+  "tuitionUrl": null,
+  "grades": "PreK\u201312",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Preschool Foundations (ages 3-5, includes Florida VPK)",
+    "sourceUrl": "https://battschools.org/"
+   },
+   {
+    "label": "K-12 private day school",
+    "sourceUrl": "https://battschools.org/"
+   },
+   {
+    "label": "Hybrid and part-time homeschool options",
+    "sourceUrl": "https://battschools.org/"
+   }
+  ],
+  "campusAddress": null,
+  "notes": "Site lists only Juno Beach with no street address; DOE address 11981 US Highway One. No tuition page; accepts Step Up For Students scholarships per site.",
+  "sourceUrls": [
+   "https://battschools.org/"
+  ]
+ },
+ {
+  "key": "S122",
+  "doeId": "2522",
+  "status": "verified",
+  "name": "The Benjamin School",
+  "website": "https://www.thebenjaminschool.org/",
+  "admissionsUrl": "https://www.thebenjaminschool.org/admission",
+  "tuitionUrl": "https://www.thebenjaminschool.org/admission/tuition-and-financial-assistance",
+  "grades": "PK3\u20138",
+  "gradeMin": -1,
+  "gradeMax": 8,
+  "model": [
+   "independent college-prep"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Merit Scholarship Program",
+    "sourceUrl": "https://www.thebenjaminschool.org/admission"
+   },
+   {
+    "label": "Laptop and tablet program",
+    "sourceUrl": "https://www.thebenjaminschool.org/"
+   },
+   {
+    "label": "Fine arts",
+    "sourceUrl": "https://www.thebenjaminschool.org/"
+   }
+  ],
+  "campusAddress": "11000 Ellison Wilson Road, North Palm Beach, FL 33408",
+  "notes": "Same school as S123; site states PK3-12 across Lower/Middle (this campus) and Upper School campuses. Financial assistance page: https://www.thebenjaminschool.org/admission/tuition-and-financial-assistance/financial-assistance",
+  "sourceUrls": [
+   "https://www.thebenjaminschool.org/"
+  ],
+  "campuses": [
+   {
+    "label": "Lower and Middle School",
+    "address": "11000 Ellison Wilson Road, North Palm Beach, FL 33408"
+   },
+   {
+    "label": "Upper School",
+    "address": "4875 Grandiflora Road, Palm Beach Gardens, FL 33418"
+   }
+  ]
+ },
+ {
+  "key": "S123",
+  "doeId": "8617",
+  "status": "verified",
+  "name": "The Benjamin School",
+  "website": "https://www.thebenjaminschool.org/",
+  "admissionsUrl": "https://www.thebenjaminschool.org/admission",
+  "tuitionUrl": "https://www.thebenjaminschool.org/admission/tuition-and-financial-assistance",
+  "grades": "9\u201312",
+  "gradeMin": 9,
+  "gradeMax": 12,
+  "model": [
+   "independent college-prep"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "College counseling",
+    "sourceUrl": "https://www.thebenjaminschool.org/"
+   },
+   {
+    "label": "Internship program",
+    "sourceUrl": "https://www.thebenjaminschool.org/"
+   },
+   {
+    "label": "Merit Scholarship Program",
+    "sourceUrl": "https://www.thebenjaminschool.org/admission"
+   }
+  ],
+  "campusAddress": "4875 Grandiflora Road, Palm Beach Gardens, FL 33418",
+  "notes": "Upper School campus of The Benjamin School (see S122). Homepage did not mention IB or AP.",
+  "sourceUrls": [
+   "https://www.thebenjaminschool.org/"
+  ],
+  "campuses": [
+   {
+    "label": "Lower and Middle School",
+    "address": "11000 Ellison Wilson Road, North Palm Beach, FL 33408"
+   },
+   {
+    "label": "Upper School",
+    "address": "4875 Grandiflora Road, Palm Beach Gardens, FL 33418"
+   }
+  ]
+ },
+ {
+  "key": "S124",
+  "doeId": "5456",
+  "status": "verified",
+  "name": "The Bilgrav School",
+  "website": "https://bilgravschool.org/",
+  "admissionsUrl": "https://bilgravschool.org/admissions/enrollment",
+  "tuitionUrl": "https://bilgravschool.org/tuiton/investment",
+  "grades": "K\u20138",
+  "gradeMin": 0,
+  "gradeMax": 8,
+  "model": [
+   "learning differences / special education",
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "One-on-one reading instruction",
+    "sourceUrl": "https://bilgravschool.org/"
+   },
+   {
+    "label": "Small class sizes",
+    "sourceUrl": "https://bilgravschool.org/"
+   },
+   {
+    "label": "ASL groups",
+    "sourceUrl": "https://bilgravschool.org/"
+   }
+  ],
+  "campusAddress": "307 Evernia St, 2nd Floor, West Palm Beach, FL 33401",
+  "notes": "Serves students with diagnosed dyslexia. Fetched via www.bilgravschool.org; URLs use bilgravschool.org as shown on site. Tuition page also lists scholarship options.",
+  "sourceUrls": [
+   "https://bilgravschool.org/"
+  ]
+ },
+ {
+  "key": "S125",
+  "doeId": "9663",
+  "status": "unclear",
+  "name": "The Chosen Academy",
+  "website": "https://tcaps.org/",
+  "admissionsUrl": "https://tcaps.org/registration-form/",
+  "tuitionUrl": "https://tcaps.org/tuition/",
+  "grades": "K\u20135",
+  "gradeMin": 0,
+  "gradeMax": 5,
+  "model": [
+   "faith-based"
+  ],
+  "affiliation": "Christian",
+  "programs": [
+   {
+    "label": "Small class sizes with Christ-centered education",
+    "sourceUrl": "https://tcaps.org/"
+   },
+   {
+    "label": "Summer camp",
+    "sourceUrl": "https://tcaps.org/"
+   }
+  ],
+  "campusAddress": null,
+  "notes": "Site is operating (enrolling 2027-28) but lists no address, so location at DOE address 671 Haverhill Rd could not be confirmed. Scholarships page: https://tcaps.org/students-scholarship/. Site found via Palm Beach County school directory (http://www.tcaps.org/).",
+  "sourceUrls": [
+   "https://tcaps.org/"
+  ]
+ },
+ {
+  "key": "S126",
+  "doeId": "2736",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "Only a Facebook page (facebook.com/theduocenter) found via a county directory; listings suggest a licensed child care center at 1233 45th St.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S127",
+  "doeId": "1897",
+  "status": "no-website",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "No official site or listing found for this school after searching.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S128",
+  "doeId": "8208",
+  "status": "unclear",
+  "name": null,
+  "website": null,
+  "admissionsUrl": null,
+  "tuitionUrl": null,
+  "grades": null,
+  "gradeMin": null,
+  "gradeMax": null,
+  "model": [],
+  "affiliation": null,
+  "programs": [],
+  "campusAddress": null,
+  "notes": "County directory lists thefoundationsschool.com but the site timed out on both fetch attempts, so it could not be verified. Third-party sources describe a K-5 school run by Center for Creative Education at 2400 Metrocentre Blvd.",
+  "sourceUrls": []
+ },
+ {
+  "key": "S129",
+  "doeId": "8938",
+  "status": "verified",
+  "name": "The Greene School",
+  "website": "https://www.thegreeneschool.com/",
+  "admissionsUrl": "https://thegreeneschool.com/admissions",
+  "tuitionUrl": null,
+  "grades": "PreK\u201312",
+  "gradeMin": -1,
+  "gradeMax": 12,
+  "model": [
+   "independent college-prep",
+   "arts-focused",
+   "athletics-focused"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "25+ Advanced Placement courses in high school",
+    "sourceUrl": "https://www.thegreeneschool.com/"
+   },
+   {
+    "label": "Innovation program (aeronautics, AI, computer science, engineering, robotics)",
+    "sourceUrl": "https://www.thegreeneschool.com/"
+   },
+   {
+    "label": "Performing and visual arts",
+    "sourceUrl": "https://www.thegreeneschool.com/"
+   },
+   {
+    "label": "Tennis Academy",
+    "sourceUrl": "https://www.thegreeneschool.com/"
+   }
+  ],
+  "campusAddress": "2001 S Dixie Hwy, West Palm Beach, FL 33401",
+  "notes": "Accredited by Florida Council of Independent Schools per site. No tuition or financial-aid page found on homepage. Admissions URL resolved from relative links on the page.",
+  "sourceUrls": [
+   "https://www.thegreeneschool.com/"
+  ]
+ },
+ {
+  "key": "S130",
+  "doeId": "9390",
+  "status": "verified",
+  "name": "The Harvey Academy",
+  "website": "https://www.theharveyacademy.com/",
+  "admissionsUrl": null,
+  "tuitionUrl": "https://www.theharveyacademy.com/tuition-fees",
+  "grades": "K\u201312",
+  "gradeMin": 0,
+  "gradeMax": 12,
+  "model": [
+   "small-group / individualized"
+  ],
+  "affiliation": null,
+  "programs": [
+   {
+    "label": "Tutoring and small group instruction with a customized learning path",
+    "sourceUrl": "https://www.theharveyacademy.com/"
+   },
+   {
+    "label": "EduCalc learning courses",
+    "sourceUrl": "https://www.theharveyacademy.com/"
+   }
+  ],
+  "campusAddress": "1 Main Street, Tequesta, FL 33469",
+  "notes": "Site footer shows 2018 copyright, so currency is uncertain; no admissions page (inquiry form only). Site found via Palm Beach County school directory.",
+  "sourceUrls": [
+   "https://www.theharveyacademy.com/"
+  ]
+ }
+]
