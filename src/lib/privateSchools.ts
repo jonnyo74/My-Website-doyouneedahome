@@ -81,68 +81,11 @@ export const DATA = raw as PrivateSchoolsData
 export const SCHOOLS: PrivateSchool[] = DATA.schools
 
 // ── Geography ────────────────────────────────────────────────────────────────
-// Areas group cities the way buyers search, not by school quality or anything
-// about who lives there. County comes from the record, never from the area.
+// Areas and the city map live in ./privateSchoolAreas.ts, which carries no
+// school data, so client components can use them without bundling the dataset.
 
-export type AreaKey = 'north-county' | 'central' | 'western' | 'south-county' | 'glades' | 'martin'
-
-export const AREAS: Record<AreaKey, { label: string; blurb: string }> = {
-  'north-county': {
-    label: 'North Palm Beach County',
-    blurb: 'Jupiter, Tequesta, Juno Beach, North Palm Beach, Palm Beach Gardens and Lake Park.',
-  },
-  central: {
-    label: 'West Palm Beach & the Palm Beaches',
-    blurb: 'West Palm Beach, Palm Beach, Riviera Beach, Lake Worth Beach, Lantana and Palm Springs.',
-  },
-  western: {
-    label: 'Western Communities',
-    blurb: 'Wellington, Royal Palm Beach, Loxahatchee, Westlake and Greenacres.',
-  },
-  'south-county': {
-    label: 'South Palm Beach County',
-    blurb: 'Boynton Beach, Delray Beach, Gulf Stream and Boca Raton.',
-  },
-  glades: {
-    label: 'The Glades',
-    blurb: 'Belle Glade and Pahokee, on the southeastern shore of Lake Okeechobee.',
-  },
-  martin: {
-    label: 'Martin County',
-    blurb: 'Hobe Sound, Stuart, Palm City, Jensen Beach and Indiantown. Martin County is a separate county with its own school district.',
-  },
-}
-
-export const AREA_ORDER: AreaKey[] = ['north-county', 'central', 'western', 'south-county', 'glades', 'martin']
-
-/** City (as written on the campus address) → area. Martin County is decided by the record's county field. */
-const PBC_AREA_BY_CITY: Record<string, AreaKey> = {
-  Jupiter: 'north-county',
-  Tequesta: 'north-county',
-  'Juno Beach': 'north-county',
-  'North Palm Beach': 'north-county',
-  'Palm Beach Gardens': 'north-county',
-  'Lake Park': 'north-county',
-  'West Palm Beach': 'central',
-  'Palm Beach': 'central',
-  'Riviera Beach': 'central',
-  'Lake Worth Beach': 'central',
-  'Lake Worth': 'central',
-  Lantana: 'central',
-  'Palm Springs': 'central',
-  Haverhill: 'central',
-  Wellington: 'western',
-  'Royal Palm Beach': 'western',
-  Loxahatchee: 'western',
-  Westlake: 'western',
-  Greenacres: 'western',
-  'Boynton Beach': 'south-county',
-  'Delray Beach': 'south-county',
-  'Gulf Stream': 'south-county',
-  'Boca Raton': 'south-county',
-  'Belle Glade': 'glades',
-  Pahokee: 'glades',
-}
+import { PBC_AREA_BY_CITY, type AreaKey } from './privateSchoolAreas.ts'
+export { AREAS, AREA_ORDER, PRIVATE_SCHOOLS_PATH, areaAnchor, areaForCity, type AreaKey } from './privateSchoolAreas.ts'
 
 export function primaryCity(s: PrivateSchool): string {
   return s.campuses[0]?.city ?? ''

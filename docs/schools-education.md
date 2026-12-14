@@ -1,8 +1,8 @@
 # Schools & Education section
 
 Every community page carries one Schools & Education section. It is two ordinary
-outbound links and a disclaimer. It is the only place a community page talks about
-schools.
+outbound links, a link to this site's private school directory, and a disclaimer. It
+is the only place a community page talks about schools.
 
 Component: `src/components/SchoolsEducation.tsx`. Routing table: `src/lib/schools.ts`.
 Guard: `scripts/schools-section.test.mjs` (in `npm test`). Live check:
@@ -14,8 +14,24 @@ Guard: `scripts/schools-section.test.mjs` (in `npm test`). Live check:
   sits in ("Explore Palm Beach Gardens schools on GreatSchools.org").
 - **Official School District Locator** card: links to the school district's own
   address lookup ("Check an address with the School District of Palm Beach County").
+- **Private School Directory** card: links to `/private-schools`, opened at the
+  directory area the page is in ("Explore Our Private School Directory").
+  `privateDirectoryHref()` in `schools.ts` picks the area from the place's district
+  and city: Martin County places (Hobe Sound, Stuart, Jupiter Island, Pennock
+  Preserve...) open the Martin County area whatever their mailing city; Palm Beach
+  County places open the area their city is grouped under; St. Lucie and Broward
+  places open the top of the directory, which does not cover those counties. The
+  directory's own scope and data: `docs/private-schools-directory.md`.
 - The fixed disclaimer: attendance boundaries and enrollment eligibility change;
-  buyers verify by property address with the applicable district.
+  buyers verify by property address with the applicable district. A second sentence
+  says private school admission is decided by each school, not by property address.
+
+The cards respond to the width of the section, not the window (a container
+query), because the inline variant sits in a narrower column: three across from
+42rem, two with the directory card full width underneath from 32rem, stacked
+below that. `schools.ts` imports only `privateSchoolAreas.ts`, never the school records:
+some page templates are client components, and the dataset must stay out of the
+browser bundle.
 
 ## What never goes on a community page
 

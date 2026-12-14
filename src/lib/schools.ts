@@ -1,10 +1,12 @@
 // Where the Schools & Education section sends a reader.
 //
-// The section is a pair of ordinary outbound links and a disclaimer. It carries
+// The section is two ordinary outbound links, one link to this site's private
+// school directory, and a disclaimer. It carries
 // no school names, no assignments, no ratings and no rankings, because every one
-// of those goes stale or reads as steering. This file only answers two questions
-// for a community page: which GreatSchools city page covers the area, and which
-// school district's own locator governs the property.
+// of those goes stale or reads as steering. This file only answers three questions
+// for a community page: which GreatSchools city page covers the area, which
+// school district's own locator governs the property, and which area of the
+// private school directory to open.
 //
 // County is stated per place, never inferred from a mailing address. A Jupiter
 // mailing address can sit in Martin County, and the Town of Jupiter Island is in
@@ -13,6 +15,8 @@
 // Every URL below was fetched on 2026-12-11. GreatSchools 301s an unknown city
 // to its generic Florida page rather than 404ing, so a wrong slug fails quietly:
 // run `npm run audit:schools -- --live` after changing the map.
+
+import { PRIVATE_SCHOOLS_PATH, areaAnchor, areaForCity } from './privateSchoolAreas.ts'
 
 export type DistrictKey = 'palm-beach' | 'martin' | 'st-lucie' | 'broward'
 
@@ -129,6 +133,18 @@ export function schoolsPlace(slug: string, parentCitySlug?: string): SchoolsPlac
 
 export function greatSchoolsUrl(place: SchoolsPlace): string {
   return place.greatSchools ? `${GREATSCHOOLS_FLORIDA}${place.greatSchools}/` : GREATSCHOOLS_FLORIDA
+}
+
+/**
+ * The private school directory, opened at the area the place is in. Martin County
+ * places open the Martin County area whatever their mailing city; Palm Beach County
+ * places open the area their city is grouped under; anything else (St. Lucie,
+ * Broward) opens the top of the directory, which covers neither county.
+ */
+export function privateDirectoryHref(place: SchoolsPlace): string {
+  if (place.district === 'martin') return `${PRIVATE_SCHOOLS_PATH}#${areaAnchor('martin')}`
+  const area = place.district === 'palm-beach' ? areaForCity(place.label) : undefined
+  return area ? `${PRIVATE_SCHOOLS_PATH}#${areaAnchor(area)}` : PRIVATE_SCHOOLS_PATH
 }
 
 /** Every outbound URL this section can produce, for the link audit. */
