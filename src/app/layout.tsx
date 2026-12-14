@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import SiteChrome from '@/components/SiteChrome'
 import SiteLeadMagnets from '@/components/leadMagnet/SiteLeadMagnets'
 import ContactClickTracker from '@/components/ContactClickTracker'
+import SchoolsClickTracker from '@/components/SchoolsClickTracker'
 import ThirdPartyFrameTitles from '@/components/ThirdPartyFrameTitles'
 import MetaPixel from '@/components/MetaPixel'
 import AttributionCapture from '@/components/AttributionCapture'
@@ -81,6 +82,7 @@ export default function RootLayout({
         </SiteChrome>
         <SiteLeadMagnets />
         <ContactClickTracker />
+        <SchoolsClickTracker />
         <ThirdPartyFrameTitles />
         <MetaPixel />
         <AttributionCapture />
