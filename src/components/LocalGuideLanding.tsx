@@ -22,6 +22,7 @@ import { isNoLinkUrl } from '@/lib/outbound'
 import type { GuidePhoto, GuideSection, LocalGuide } from '@/lib/localGuides/types'
 import { SITE_URL } from '@/lib/site'
 import { DISTRICTS } from '@/lib/historicWpb/content'
+import { nearbyDistricts } from '@/lib/historicWpb/nearby'
 
 /** Hub district names by City id, for the district-matched listing blocks. */
 const DISTRICT_NAMES = Object.fromEntries(DISTRICTS.map((d) => [d.id, d.name]))
@@ -61,6 +62,11 @@ export default function LocalGuideLanding({
   const fullSearch = listings.scope ? scopeFullSearchUrl(listings.scope) : null
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
   const jumpId = `${slug}-jump-links`
+  // Historic district guides keep the hero short so the listings start high; the
+  // rest of the introduction, the facts and the section links follow the listings.
+  const [firstSentence, ...more] = guide.intro.split(/(?<=[.!?]) (?=[A-Z“])/)
+  const restOfIntro = more.join(' ')
+  const nearby = district ? nearbyDistricts(district) : []
 
   const jump: [string, string][] = [
     ['#listings', `${listings.noun === 'condos' ? 'Condos' : 'Homes'} for sale`],
@@ -103,26 +109,6 @@ export default function LocalGuideLanding({
     publisher: { '@type': 'RealEstateAgent', name: 'DO Homes Group', url: SITE_URL },
   }
 
-  const overview = (
-    <>
-          <dl className="mt-8 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-            {guide.quickFacts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
-                <dd className="mt-1 text-sm leading-6 text-slate-800">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <nav id={jumpId} aria-label="On this page" className="mt-6 border-t border-slate-200 pt-5">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
-              {jump.map(([href, label]) => (
-                <li key={href}><ExtLink href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</ExtLink></li>
-              ))}
-            </ul>
-          </nav>
-    </>
-  )
-
   return (
     <div className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(breadcrumbSchema)} />
@@ -132,13 +118,13 @@ export default function LocalGuideLanding({
       <DeferredContactCta untilPast={jumpId} />
 
       <section className="border-b border-slate-200 bg-gradient-to-b from-sky-50 via-amber-50/50 to-white">
-        <div className="relative aspect-[4/3] w-full sm:aspect-[21/9] sm:max-h-[560px]">
+        <div className={`relative w-full sm:aspect-[21/9] ${district ? 'aspect-[2/1] sm:max-h-[420px]' : 'aspect-[4/3] sm:max-h-[560px]'}`}>
           <Image src={guide.hero.src} alt={guide.hero.alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" />
           <p className="absolute bottom-2 right-3 max-w-[92%] rounded bg-white/85 px-2 py-0.5 text-[11px] text-slate-700">
             {guide.hero.caption ? `${guide.hero.caption} ` : ''}{guide.hero.credit}
           </p>
         </div>
-        <div className={`${wrap} px-6 pb-10 pt-8 sm:px-8 sm:pt-12`}>
+        <div className={`${wrap} px-6 sm:px-8 ${district ? 'pb-6 pt-5 sm:pt-8' : 'pb-10 pt-8 sm:pt-12'}`}>
           <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
               <li><Link href="/" className="hover:text-slate-900">Home</Link></li>
@@ -152,13 +138,25 @@ export default function LocalGuideLanding({
           </nav>
           <p className={eyebrow}>{guide.eyebrow}</p>
           <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-slate-900 sm:text-5xl">{guide.h1}</h1>
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-700">{guide.intro}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
-            <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
-            <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>
-          </div>
-          {!guide.factsBelowListings && overview}
+          {district ? (
+            <>
+              <p className="mt-3 max-w-3xl leading-7 text-slate-700">{firstSentence}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
+                <InquiryLink type="listing-alerts" className={`text-sm ${textLink}`}>Get new listing alerts</InquiryLink>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-700">{guide.intro}</p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
+                <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
+                <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>
+              </div>
+              {!guide.factsBelowListings && <Overview guide={guide} jump={jump} jumpId={jumpId} />}
+            </>
+          )}
         </div>
       </section>
 
@@ -184,10 +182,21 @@ export default function LocalGuideLanding({
                 names={DISTRICT_NAMES}
                 only={district}
                 empty={
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                    <InquiryLink type="listing-alerts" className={btnPrimary}>Email me new {name} listings</InquiryLink>
-                    <Link href={`${HUB}#listings`} className={btnOutline}>See homes in the other historic districts</Link>
-                  </div>
+                  <>
+                    <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                      <InquiryLink type="listing-alerts" className={btnPrimary}>Email me new {name} listings</InquiryLink>
+                      <Link href={`${HUB}#listings`} className={btnOutline}>See homes in the other historic districts</Link>
+                    </div>
+                    <p className="mt-5 text-sm leading-7 text-slate-600">
+                      Nearby historic districts:{' '}
+                      {nearby.map((n, i) => (
+                        <span key={n.href}>
+                          <Link href={n.href} className={textLink}>{n.name}</Link>
+                          {i < nearby.length - 1 ? ', ' : ''}
+                        </span>
+                      ))}
+                    </p>
+                  </>
                 }
               />
             ) : listings.scope && (
@@ -212,7 +221,23 @@ export default function LocalGuideLanding({
         </div>
       </section>
 
-      {guide.factsBelowListings && <div className={`border-t border-slate-200 pb-8 ${wrap}`}>{overview}</div>}
+      {guide.factsBelowListings && !district && (
+        <div className={`border-t border-slate-200 pb-8 ${wrap}`}>
+          <Overview guide={guide} jump={jump} jumpId={jumpId} />
+        </div>
+      )}
+      {district && (
+        <div className={`${wrap} px-6 pt-10 sm:px-8`}>
+          {restOfIntro && <p className="max-w-3xl text-lg leading-8 text-slate-700">{restOfIntro}</p>}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
+            <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>
+          </div>
+          <div className="pb-10">
+            <Overview guide={guide} jump={jump} jumpId={jumpId} />
+          </div>
+        </div>
+      )}
 
       {guide.sections.map((s, i) => <Section key={s.id} s={s} guide={guide} shaded={i % 2 === 0} />)}
 
@@ -296,9 +321,8 @@ export default function LocalGuideLanding({
             </p>
             <p className="mt-6 text-sm text-white/85">
               Would you rather talk? Call{' '}
-              <a href="tel:+15617837733" className="font-semibold text-white underline underline-offset-4">(561) 783-7733</a>.
+              <a href="tel:+15617837733" className="font-semibold text-white underline underline-offset-4">(561) 783-7733</a>. DO Homes Group, Premier Brokers International.
             </p>
-            <p className="mt-2 text-sm text-white/85">DO Homes Group, Premier Brokers International.</p>
           </div>
           <div className="rounded-3xl bg-white p-6 text-slate-900 shadow-card sm:p-8">
             <ClubInquiry
@@ -315,7 +339,7 @@ export default function LocalGuideLanding({
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="authors-heading" className={h2}>Local guidance from DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} compareLink={Boolean(guide.club)} /></div>
+          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} compareLink={Boolean(guide.club)} clubNote={!district} /></div>
         </div>
       </section>
 
@@ -334,10 +358,38 @@ export default function LocalGuideLanding({
               ))}
             </ul>
           </details>
+          {district && (
+            <p className="mt-4 text-sm">
+              <Link href="/historic-research-methodology" className={textLink}>How we research these guides: boundaries, parcel counts, flood and noise mapping, listings →</Link>
+            </p>
+          )}
           <p className="mt-8 text-xs leading-6 text-slate-500">{guide.disclaimer}</p>
         </div>
       </section>
     </div>
+  )
+}
+
+/** Quick facts and the in-page links. */
+function Overview({ guide, jump, jumpId }: { guide: LocalGuide; jump: [string, string][]; jumpId: string }) {
+  return (
+    <>
+      <dl className="mt-8 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        {guide.quickFacts.map((f) => (
+          <div key={f.label}>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
+            <dd className="mt-1 text-sm leading-6 text-slate-800">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <nav id={jumpId} aria-label="On this page" className="mt-6 border-t border-slate-200 pt-5">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
+          {jump.map(([href, label]) => (
+            <li key={href}><a href={href} className="underline-offset-4 hover:text-slate-900 hover:underline">{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </>
   )
 }
 

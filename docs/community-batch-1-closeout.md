@@ -67,7 +67,7 @@ Shot lists updated in `docs/community-batch-1-photo-shot-list.md` and the DYNAH 
 
 ## Standards
 
-`AGENTS.md` now records the community content standards and the pine rule; `docs/historic-neighborhood-playbook.md` records the pine rule.
+`AGENTS.md` now records the community content standards and the pine rule; `docs/historic-community-development-playbook.md` records the pine rule.
 
 ## Inventory
 

@@ -33,7 +33,7 @@ export function illustrativeHero(district: string): GuidePhoto {
     width: 1600,
     height: 900,
     alt: 'White 1920s-style stucco house with a shaped parapet behind palms and a garden',
-    caption: `Illustrative photo of a 1920s-style Florida stucco house in St. Petersburg. Not a ${district} home.`,
+    caption: `Illustrative photo of a 1920s-style Florida stucco house in St. Petersburg. Not ${/^[AEIOU]/.test(district) ? 'an' : 'a'} ${district} home.`,
     credit: 'Photo by Zach Miller / Unsplash',
   }
 }
@@ -73,6 +73,7 @@ export const OLD_HOUSE_POINTS: { title: string; text: string }[] = [
   { title: 'Plumbing and electrical', text: 'Ask what has been replaced and when. Cast iron drains, galvanized supply lines and old wiring affect both safety and insurability.' },
   { title: 'Wood, termites and moisture', text: 'Order a wood-destroying organism inspection. Have the inspector look at floor framing, porch posts and ledgers, sills and drainage. No material from this era is immune to rot or termites.' },
   { title: 'Insurance', text: 'Get quotes during your inspection period. Roof age, wiring, plumbing and window protection drive both the price and whether a carrier will write the policy.' },
+  { title: 'Flooding', text: 'A Zone X mapping is not a promise that a house stays dry. Check the address on FEMA’s map and ask the City’s floodplain staff. Flood insurance is generally required with a federally backed or regulated loan in a high-risk (A or V) zone, a lender may require it elsewhere, and Citizens is phasing in a flood insurance requirement for policies with wind coverage.' },
   { title: 'Permits and approvals', text: 'Search City permit history for additions, windows and roofs, and ask whether a Certificate of Appropriateness was issued for the work.' },
   { title: 'Year built', text: 'County year-built figures can be wrong for houses this old. Check them against permits and the City’s survey records.' },
 ]
@@ -80,6 +81,7 @@ export const OLD_HOUSE_POINTS: { title: string; text: string }[] = [
 export const DUE_DILIGENCE_LINKS: GuideLink[] = [
   { label: 'Check sun and shade for an address', href: '/sun-shade' },
   { label: 'FEMA flood map lookup', href: 'https://msc.fema.gov/portal/search' },
+  { label: 'Citizens flood insurance requirement', href: 'https://www.citizensfla.com/flood' },
 ]
 
 /** Seller points shared by the district guides. */
@@ -106,4 +108,4 @@ export const READING: GuideLink[] = [
 ]
 
 export const DISCLAIMER =
-  'Parcel counts, ages and flood mapping come from public records retrieved December 2026 and describe the district, not any one property. Historical facts come from the National Register nomination named in the sources. Verify designation, permitted work, flood zone, insurance and school assignment for the address you are considering.'
+  'Parcel counts, ages and flood mapping come from public records retrieved December 2026 and describe the district, not any one property. Historical facts come from the documents named in the sources. Verify designation, permitted work, flood zone, insurance and school assignment for the address you are considering.'

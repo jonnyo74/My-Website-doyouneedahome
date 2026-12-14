@@ -152,7 +152,7 @@ export const OLD_NORTHWOOD: LocalGuide = {
     { q: 'Is every house in Old Northwood historic?', a: 'No. The 1994 nomination counted 320 contributing and 115 noncontributing buildings. The City’s records show the status of a given address.' },
     { q: 'Can I rent out the garage apartment?', a: 'It depends on how the unit was permitted and on current zoning. Check City permit and zoning records for the address before you count on rental income.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City, and that includes alley garages. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Old Northwood in a flood zone?', a: 'All 314 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
+    { q: 'Is Old Northwood in a flood zone?', a: 'All 314 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Old Northwood?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [
