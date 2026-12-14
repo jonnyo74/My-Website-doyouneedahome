@@ -153,7 +153,7 @@ export const FLAMINGO_PARK: LocalGuide = {
     { q: 'Is every house in Flamingo Park historic?', a: 'No. The district has contributing buildings, noncontributing buildings and newer homes. The City’s records show which is which for a given address.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
     { q: 'Did Addison Mizner design houses in Flamingo Park?', a: 'No source we found says so. The Clifton Rice House on Claremore Drive has Mizner-type details and its owner counted Mizner among his business associates, but its architect is not recorded.' },
-    { q: 'Is Flamingo Park in a flood zone?', a: 'Mostly not. Of 294 single-family parcels, 286 map in FEMA Zone X and 8 in Zone AE. Check the specific address.' },
+    { q: 'Is Flamingo Park in a flood zone?', a: 'Mostly not. Of 294 single-family parcels, 286 map in FEMA Zone X and 8 in Zone AE. Zone X homes can still flood; check the specific address.' },
     { q: 'Where does Flamingo Park end?', a: 'Roughly Parker Avenue on the west, Georgia Avenue, Florida Avenue and the FEC tracks on the east, Park Place on the north, and Avon Road and Claremore Drive on the south. The map on this page shows the City’s exact line.' },
     { q: 'Which schools serve Flamingo Park?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],

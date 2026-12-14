@@ -308,7 +308,7 @@ New pages, not refurbishments. They do not change the backlog count.
 
 ### Historic West Palm Beach
 
-Brief: `docs/historic-wpb/hub-brief.md`. Standard: `docs/historic-neighborhood-playbook.md`.
+Brief: `docs/historic-wpb/hub-brief.md`. Standard: `docs/historic-community-development-playbook.md`.
 Research: `docs/historic-wpb/`.
 
 | Page | URL | Status | Notes |
@@ -329,6 +329,14 @@ Research: `docs/historic-wpb/`.
 | Northwood Harbor | /communities/northwood-harbor | Live (2026-12-12, PR #260) | Batch 3, HD-02. Local-only: history from the City's 2007 draft district document |
 | West Northwood | /communities/west-northwood | Live (2026-12-12, PR #260) | Batch 3, HD-08. 18 houses on 36th Street; no written history online, so the page keeps to City and county records. Listings usually empty |
 | Vedado-Hillcrest | /communities/vedado | Live (2026-12-12, PR #260) | Batch 3, HD-15. Nomination, including the state letter on the Hillcrest removals. Post-war district; interim hero is a 1920s stucco house |
+
+### Historic collection quality pass (2026-12-12, branch feat/historic-final-upgrade, live after merge)
+
+All 16 pages: El Cid now lists only homes inside its City line (this replaces the search limitation in the Batch 1 row below);
+district guides show listings directly under a compact hero; empty districts offer alerts, recent sales and nearby guides;
+flood, airport noise, advertising and history wording corrected; methodology page at /historic-research-methodology.
+Open: district photos (docs/historic-wpb/photo-list.md), final City designation report for Northwood Harbor,
+broker review of brokerage identification, live Follow Up Boss routing test, GA4 custom dimensions, Lighthouse.
 
 ## Batch 1 closeout (2026-12-12)
 

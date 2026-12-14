@@ -159,7 +159,7 @@ export const GRANDVIEW_HEIGHTS: LocalGuide = {
     { q: 'Is every house in Grandview Heights historic?', a: 'No. The 1999 nomination counted 268 contributing and 95 noncontributing buildings, and newer houses have been built since. The City’s records show the status of a given address.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
     { q: 'Can I rent out a garage apartment?', a: 'It depends on how the unit was permitted and on current zoning. Check City permit and zoning records for the address before you count on rental income.' },
-    { q: 'Is Grandview Heights in a flood zone?', a: 'All 141 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
+    { q: 'Is Grandview Heights in a flood zone?', a: 'All 141 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Is the Armory Art Center in Grandview Heights?', a: 'It is next to it, at the south end of Howard Park on South Lake Avenue, not inside the district line.' },
     { q: 'Which schools serve Grandview Heights?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],

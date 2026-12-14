@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // and every property view lives on a query string that must not be indexed.
     // Only the bare entry point belongs here.
     { url: `${BASE}/sun-shade`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/historic-research-methodology`, lastModified: '2026-12-12', changeFrequency: 'yearly', priority: 0.4 },
     { url: `${BASE}/blog`, changeFrequency: 'weekly', priority: 0.6 },
     // Paired paddle-access guides. The launch map answers an informational
     // query and the communities table a transactional one, which is why they

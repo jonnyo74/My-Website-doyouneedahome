@@ -34,3 +34,28 @@ The northern districts lie far outside both lines. The 65 dB line ends just east
 - The pages link to the airport's noise office for flight tracks; they do not describe flight paths in more detail.
 - The traced lines are drawn on the three district maps (src/lib/historicWpb/pbiNoise.ts), captioned as approximate. Regenerate that file if the contours are redone.
 - Redo this check when the airport publishes new contours.
+
+## Recount and geometry record (2026-12-12, quality pass)
+
+Stored geometry: `src/lib/historicWpb/pbiNoise.ts` (WGS 84 longitude/latitude). Model: the
+county's 2024 DNL contours as published April 23, 2026; the deck does not state the model
+version. Airport name: President Donald J. Trump International Airport (DJT) since
+July 9, 2026; source titles keep "PBI".
+
+Recount against the stored lines:
+
+| District | SF parcels | Centre inside DNL 60 | Any vertex inside | Centre within 40 m of the line | Inside DNL 65 |
+|---|---|---|---|---|---|
+| Prospect / Southland Park | 324 | 197 | 206 | 47 | 0 |
+| Vedado-Hillcrest | 137 | 102 | 115 | 33 | 0 |
+| Central Park | 91 | 1 | 6 | 7 | 0 |
+
+323 and 324 are both correct: 324 single-family parcels, one with no year built.
+
+## For a future PBI Aircraft Noise Analyzer (not built)
+
+Keep contours as data (year, level, source, publication date, method, accuracy), separate
+from page copy. An analyzer would geocode an address, test it against each contour, report
+the distance to the nearest line, refuse to answer "inside or outside" within the tracing
+error, and never present the result as a measurement. Ask the county for the model's GIS
+files before building it.

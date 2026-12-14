@@ -1519,7 +1519,7 @@ export default async function CommunityPage({ params }: Props) {
                   </p>
                   <p className="mt-3 text-sm leading-7 text-slate-600">
                     Our team knows {community.name} inside and out. Tell us what you're looking for
-                    and we'll send you homes that match before they hit Zillow.
+                    and we'll send you matching homes as they come on the market.
                   </p>
                   <div className="mt-5 space-y-3">
                     <ExtLink

@@ -150,7 +150,7 @@ export const NORTHBORO_PARK: LocalGuide = {
     { q: 'Is Northboro Park part of Old Northwood?', a: 'It is a separate City historic district with its own boundary, just north of Old Northwood. It was built on Northwood plats by the same developer, which is why listings often call both “Northwood.”' },
     { q: 'Is every house in Northboro Park historic?', a: 'Most are. The 2007 nomination counted 174 of 185 buildings as contributing. The City’s survey records the status of each building; check the specific address.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Northboro Park in a flood zone?', a: 'All 94 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
+    { q: 'Is Northboro Park in a flood zone?', a: 'All 94 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Northboro Park?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [
