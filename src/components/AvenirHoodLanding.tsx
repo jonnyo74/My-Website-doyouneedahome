@@ -72,7 +72,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
     isPartOf: { '@type': 'WebPage', '@id': `${SITE_URL}${HUB}`, url: `${SITE_URL}${HUB}`, name: 'Avenir homes for sale' },
     about: {
       '@type': 'Place',
-      name: `${page.name} at Avenir`,
+      name: page.fullName,
       containedInPlace: { '@type': 'Place', name: 'Avenir, Palm Beach Gardens, Florida' },
       address: { '@type': 'PostalAddress', addressLocality: 'Palm Beach Gardens', addressRegion: 'FL', postalCode: '33412', addressCountry: 'US' },
     },
@@ -192,7 +192,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
                 <li><ExtLink href={avenirSearchUrl({ sold: true, seniorOnly: page.listings.seniorOnly }, scope.locations)} {...ext} className="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-report-gold-dark">Recently sold →</ExtLink></li>
               </ul>
               <div className="mt-6">
-                <AbacoaListings slug={scope.slug} scope={scope} noun="homes" areaNote={`${page.name} at Avenir, Palm Beach Gardens`} inquiryType="current-inventory" submitLabel={`Request Current ${page.name} Homes`}>
+                <AbacoaListings slug={scope.slug} scope={scope} noun="homes" areaNote={`${page.fullName}, Palm Beach Gardens`} inquiryType="current-inventory" submitLabel={`Request Current ${page.name} Homes`}>
                   <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(scope))} />
                 </AbacoaListings>
               </div>
@@ -532,7 +532,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           </div>
           <div className="rounded-3xl bg-white p-6 text-slate-900 shadow-card sm:p-8">
             <ClubInquiry
-              community={`${page.name} at Avenir`}
+              community={page.fullName}
               defaultType="neighborhood-match"
               types={['neighborhood-match', 'private-consultation', 'current-inventory', 'home-costs', 'recent-sales', 'home-valuation']}
               labels={{ 'private-consultation': 'Request a Consultation' }}
@@ -546,7 +546,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="ah-authors" className={h2}>Local guidance from DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={`${page.name} at Avenir`} compareLink={false} /></div>
+          <div className="mt-5"><ReviewedBy community={page.fullName} compareLink={false} /></div>
         </div>
       </section>
 
