@@ -701,7 +701,7 @@ export default function PantherNationalLanding() {
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="pn-authors" className={h2}>Local guidance from DO Homes Group</h2>
           <div className="mt-5">
-            <ReviewedBy community={NAME} quotes={getAgentQuotes(PANTHER_SLUG)} />
+            <ReviewedBy community={NAME} reviewed={REVIEWED.facts} quotes={getAgentQuotes(PANTHER_SLUG)} />
           </div>
         </div>
       </section>

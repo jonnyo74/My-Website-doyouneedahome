@@ -681,7 +681,7 @@ export default function AvenirLanding() {
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="av-authors" className={h2}>Local guidance from DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={NAME} compareLink={false} /></div>
+          <div className="mt-5"><ReviewedBy community={NAME} reviewed={REVIEWED.facts} compareLink={false} /></div>
         </div>
       </section>
 
