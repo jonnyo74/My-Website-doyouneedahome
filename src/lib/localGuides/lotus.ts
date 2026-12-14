@@ -120,7 +120,7 @@ export const LOTUS: LocalGuide = {
       },
       links: [
         { label: 'GL Homes: Lotus Edge', href: 'https://www.glhomes.com/lotus-edge/' },
-        { label: 'New construction communities we follow', href: '/new-communities' },
+        { label: 'Every community guide we publish', href: '/communities' },
       ],
     },
     {
