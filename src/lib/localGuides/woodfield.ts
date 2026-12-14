@@ -1,5 +1,5 @@
-// Woodfield Country Club ("Woodfield Boca Raton"), unincorporated Palm Beach
-// County. Facts checked 2026-12-12; the record of every source is
+// Woodfield Country Club ("Woodfield Boca Raton"), inside the City of Boca
+// Raton. Facts checked 2026-12-12; the record of every source is
 // docs/batch-2/woodfield-research.md. Woodfield Hunt Club and its Carriage
 // Homes are separate communities south of Yamato Road: never add them here.
 //
@@ -43,6 +43,7 @@ const search = (propertyTypes: string[]) => guideSearchUrl('Boca Raton', WOODFIE
 
 export const WOODFIELD: LocalGuide = {
   slug: 'woodfield-country-club',
+  factsBelowListings: true,
   name: 'Woodfield Country Club',
   club: true,
   citySlug: 'boca-raton',
@@ -119,7 +120,7 @@ export const WOODFIELD: LocalGuide = {
       points: [
         { title: 'Practice', text: 'Driving range with Toptracer, instruction, clinics and junior golf.' },
         { title: 'Access by category', text: 'How often and when you can play depends on your membership category and the season.' },
-        { title: 'Waiting lists', text: 'The club has run a waiting list for full golf. Ask where it stands for the date you plan to close.' },
+        { title: 'Full golf was listed as sold out', text: 'In December 2026 the club’s membership page said Full Equity (golf) membership was sold out. Ask where the golf waiting list stands for the date you plan to close.' },
       ],
       links: [{ label: 'Woodfield golf (club site)', href: 'https://woodfield.org/Sports/Golf' }],
     },
@@ -149,9 +150,9 @@ export const WOODFIELD: LocalGuide = {
       points: [
         { title: 'Full Equity', text: 'Golf, tennis and social privileges. The number is capped.' },
         { title: 'Standard Equity', text: 'Tennis, social and limited golf. Both categories include dining, fitness, pickleball and the pools.' },
-        { title: 'Transferability', text: 'Some sellers hold a transferable golf membership that can let a buyer skip the golf waiting list. Ask whether this home has it.' },
+        { title: 'Transferability', text: 'The club says a buyer can bypass the golf waiting list by buying a home whose seller has Transferability. Ask whether this seller has it, and confirm the terms with the Membership Office.' },
         { title: 'At closing', text: 'Plan for the equity contribution, initiation and prorated dues.' },
-        { title: 'When you sell', text: 'Only part of the equity contribution comes back, and a golf member can wait to resign. Read the current terms.' },
+        { title: 'When you sell', text: 'The club’s 2024-25 member FAQ described only a partial return of equity on a sale, and a Full member whose buyer does not take golf could wait on a list while dues continued. Ask for the current terms in writing.' },
         { title: 'Ask for in writing', text: 'Open categories, waiting list position, contribution, initiation, dues, assessments, food and beverage minimum and cart fees.' },
       ],
       membershipCta: true,
@@ -171,7 +172,7 @@ export const WOODFIELD: LocalGuide = {
         rows: [
           ['Where', 'North of Yamato Road, west of Jog', 'South of Yamato Road, west of Jog', 'Beside Hunt Club on Jog'],
           ['ZIP', '33496', '33434', '33434'],
-          ['Homes', 'About 1,300', 'About 320', 'About 27'],
+          ['Homes', 'About 1,300', 'About 325', 'About 27'],
           ['Club membership', 'Required', 'One-year trial offered', 'One-year trial offered'],
         ],
         note: 'The listings and sales on this page are Woodfield Boca Raton only. Associations, rules and amenities differ.',
@@ -217,12 +218,13 @@ export const WOODFIELD: LocalGuide = {
       points: [
         { title: 'Age of systems', text: 'Ask for roof, air conditioning, water heater, electrical panel and plumbing ages.' },
         { title: 'Openings and insurance', text: 'Impact windows and roof age move the premium. Get a quote and a wind-mitigation report early.' },
-        { title: 'Permits', text: 'Confirm permits for additions, kitchens, pools and enclosures with Palm Beach County.' },
+        { title: 'Permits', text: 'Woodfield is inside the City of Boca Raton. Check permits for additions, kitchens, pools and enclosures with the City for the specific address, and ask whether older work was permitted before annexation.' },
         { title: 'Outlook', text: 'Golf, lake and interior lots differ. Stand in the back yard before you price the view.' },
         { title: 'Estoppels', text: 'Get the club statement and both association estoppels before closing.' },
         { title: 'Sun and shade', text: 'Lanai and pool exposure depend on which way the home faces.' },
       ],
       links: [
+        { label: 'City of Boca Raton permit history', href: 'https://www.myboca.us/2269/Permit-History' },
         { label: 'Check sun and shade for an address', href: '/sun-shade?address=Woodfield+Country+Club%2C+Boca+Raton&lat=26.4005&lng=-80.1598' },
       ],
     },
@@ -232,7 +234,7 @@ export const WOODFIELD: LocalGuide = {
       eyebrow: 'Also consider',
       title: 'Woodfield and the other Boca Raton clubs',
       paragraphs: [
-        'Woodfield is mostly single-family homes with a required equity membership. Broken Sound, inside city limits, offers more home types and a non-golf category that meets its requirement. Boca West is larger, with four courses and condo villages. Royal Palm is near the water, with a separate invitation-only club.',
+        'Woodfield is mostly single-family homes with a required equity membership. Broken Sound offers more home types and a non-golf category that meets its requirement. Boca West is larger, with four courses and condo villages. Royal Palm is near the water, with a separate invitation-only club.',
       ],
       links: [
         { label: 'Broken Sound homes for sale', href: '/communities/broken-sound' },
@@ -264,10 +266,10 @@ export const WOODFIELD: LocalGuide = {
   ],
   faqs: [
     { q: 'Is membership required at Woodfield Country Club?', a: 'Yes, for Woodfield Boca Raton. The club says every buyer becomes a member. Hunt Club and Carriage Homes owners are offered a one-year trial.' },
-    { q: 'Do I have to join as a golf member?', a: 'No. Standard Equity covers tennis, social and limited golf. Full Equity adds full golf, subject to availability.' },
+    { q: 'Do I have to join as a golf member?', a: 'No. Standard Equity covers tennis, social and a limited number of golf uses. Full Equity adds full golf, and the club listed it as sold out in December 2026.' },
     { q: 'How many neighborhoods are there?', a: 'Twenty, from townhomes at Cambridge Park to estate homes.' },
     { q: 'Is Woodfield Hunt Club the same community?', a: 'No. Hunt Club and its Carriage Homes are south of Yamato Road with their own associations and membership terms.' },
-    { q: 'Is Woodfield in the City of Boca Raton?', a: 'No. It has a Boca Raton mailing address in unincorporated Palm Beach County.' },
+    { q: 'Is Woodfield in the City of Boca Raton?', a: 'Yes. The county property appraiser lists Woodfield parcels in the City of Boca Raton. Confirm any specific address on the appraiser’s property search.' },
   ],
   sources: [
     { label: 'Woodfield Country Club: Membership', url: 'https://woodfield.org/Membership' },
@@ -277,6 +279,8 @@ export const WOODFIELD: LocalGuide = {
     { label: 'Bay It Title: Woodfield neighborhoods and recorded documents', url: 'https://bayittitle.com/communities/woodfield-country-club' },
     { label: 'Florida statewide tax roll (cadastral)', url: 'https://floridarevenue.com/property/Pages/DataPortal.aspx' },
     { label: 'Palm Beach County property and parcel records', url: 'https://www.pbcpao.gov/' },
+    { label: 'City of Boca Raton: permit history', url: 'https://www.myboca.us/2269/Permit-History' },
+    { label: 'City of Boca Raton: building permit and code violation search', url: 'https://www.myboca.us/1570/Building-Permit-Code-Violation-Search-In' },
   ],
   disclaimer:
     'DO Homes Group is not Woodfield Country Club and does not sell memberships. Facts were retrieved December 2026. Membership categories, waiting lists, fees and rules change; confirm everything with the club and both associations before you sign.',

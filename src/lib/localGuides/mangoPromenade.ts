@@ -141,7 +141,7 @@ export const MANGO_PROMENADE: LocalGuide = {
     { q: 'What is the Mango Promenade itself?', a: 'A pedestrian walkway laid out in the Delavan Lodge Addition, one of the district’s early plats, with houses facing it and garages at the rear. A second, narrower walkway, Orange Court, came with a 1924 plat.' },
     { q: 'Is every house in Mango Promenade historic?', a: 'No. The 1999 nomination counted 125 contributing and 15 noncontributing buildings. The City’s records show the status of a given address.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City, including siding, porches and windows. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Mango Promenade in a flood zone?', a: 'All 46 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
+    { q: 'Is Mango Promenade in a flood zone?', a: 'All 46 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Why are there so few listings?', a: 'The district has only 46 single-family houses. Ask us to watch it for you, along with El Cid and Flamingo Park next door.' },
     { q: 'Which schools serve Mango Promenade?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],

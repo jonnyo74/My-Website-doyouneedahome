@@ -210,7 +210,7 @@ export const cities: CommunityItem[] = [
       'Brightline station 2–4 minutes away — direct rail to Boca, Fort Lauderdale, Miami',
     ],
     subNeighborhoods: [
-      { name: 'El Cid', description: 'Historic waterfront neighborhood with Spanish Mediterranean homes, Intracoastal proximity, and one of the most charming streetscapes in WPB.' },
+      { name: 'El Cid', description: 'City historic district of 1920s Mediterranean Revival homes between South Dixie Highway and Flagler Drive, across the road from the Intracoastal.' },
       { name: 'SoSo (South of Southern)', description: 'A renovation-heavy area of WPB — modern updates on historic homes, close to downtown and walkable.' },
       { name: 'Flamingo Park', description: 'Historic district of 1920s Mission Revival houses on a ridge southwest of downtown.' },
       { name: 'Northwood Village', description: 'Artsy and revitalized district with galleries, independent cafés, piano bars, and a creative community identity.' },
@@ -264,8 +264,8 @@ export const cities: CommunityItem[] = [
     priceRanges: [
       { type: 'Downtown Condos & High-Rise', range: '$400K – $1.5M+', minPrice: 400000, propertyTypes: ['condo'] },
       { type: 'Luxury Waterfront Condos', range: '$1M – $5M+', minPrice: 1000000, propertyTypes: ['condo'], amenities: ['sa_has_waterfront'] },
-      { type: 'Historic Homes (El Cid, Flamingo Park, SoSo)', range: '$900K – $4M+', minPrice: 900000, propertyTypes: ['house'] },
-      { type: 'Northwood & Urban Single-Family', range: '$600K – $2M+', minPrice: 600000, propertyTypes: ['house'] },
+      { type: 'Single-Family Homes, $900K and Up (Citywide)', range: '$900K – $4M+', minPrice: 900000, propertyTypes: ['house'] },
+      { type: 'Single-Family Homes, $600K and Up (Citywide)', range: '$600K – $2M+', minPrice: 600000, propertyTypes: ['house'] },
       { type: 'Country Club (Ibis, Breakers West)', range: '$500K – $3M+', minPrice: 500000, amenities: ['sa_rapb_membership_required'] },
       { type: 'Waterfront Estates', range: '$3M – $25M+', minPrice: 3000000, propertyTypes: ['house'], amenities: ['sa_has_waterfront'] },
     ],

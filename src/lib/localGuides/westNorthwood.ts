@@ -124,7 +124,7 @@ export const WEST_NORTHWOOD: LocalGuide = {
     { q: 'Is West Northwood part of Old Northwood?', a: 'No. It is a separate City historic district on 36th Street, west of Broadway. Old Northwood lies across Broadway to the east.' },
     { q: 'Why are there so few listings?', a: 'The district has only 18 single-family houses, so a sale is rare. The page shows only homes inside the City’s line; nearby Northwood districts usually have more for sale.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is West Northwood in a flood zone?', a: 'All 18 single-family parcels map in FEMA Zone X, outside the high-risk zone. Check the specific address all the same.' },
+    { q: 'Is West Northwood in a flood zone?', a: 'All 18 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve West Northwood?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

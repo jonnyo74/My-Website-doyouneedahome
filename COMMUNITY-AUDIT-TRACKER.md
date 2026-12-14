@@ -85,7 +85,7 @@ Ordered by priority. P1 means the page is linked from a high-intent hub (the cou
 | 26 | [Downtown West Palm Beach](https://www.doyouneedahome.com/communities/downtown-west-palm) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity confirmed. Keep as a short gateway to CondoWPB. |
 | 27 | [Palm Beach Lakes](https://www.doyouneedahome.com/communities/palm-beach-lakes) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity: recommend Palm Beach Lakes South (City of WPB). Rename at rebuild. |
 
-## Minor Improvements (17 pages)
+## Minor Improvements (18 pages)
 
 | Community | Gap | Priority |
 |---|---|---|
@@ -103,10 +103,10 @@ Ordered by priority. P1 means the page is linked from a high-intent hub (the cou
 | [Eagleton Cove](https://www.doyouneedahome.com/communities/eagleton-cove-pga-national) | Gap: 1 hand-written FAQ; the framework calls for 4 to 5 | P3 (write 3 to 4 more FAQs) |
 | [General Pointe](https://www.doyouneedahome.com/communities/general-pointe-pga-national) | Gap: 1 hand-written FAQ; the framework calls for 4 to 5 | P3 (write 3 to 4 more FAQs) |
 | [Regency at Avenir](https://www.doyouneedahome.com/communities/regency-avenir) | Gap: directory name renders as "Regency at Avenir at Avenir" | P2 (one-line name fix) |
-| [Lotus](https://www.doyouneedahome.com/communities/lotus) | Gap: Floor-plan drawings, builder total area per model and the recorded declaration | P3 |
+| [Lotus](https://www.doyouneedahome.com/communities/lotus) | Gap: Original floor-plan drawings and builder total area per model; own entrance, model and lakefront photos | P3 |
 | [Boca West](https://www.doyouneedahome.com/communities/boca-west) | Gap: 6 villages lack their own search; village styles rest on a brokerage source | P3 |
 | [Jupiter Yacht Club](https://www.doyouneedahome.com/communities/jupiter-yacht-club) | Gap: the 600 and 700 building names (Commodore, Anchorage) rest on broker copy, the county records one condominium for both; no association documents read; no owned photos of the Admiral, 600 or 700 buildings | P3 (confirm names with the association; shoot the three buildings) |
-| [Woodfield Country Club](https://www.doyouneedahome.com/communities/woodfield-country-club) | Gap: 7 neighborhoods lack their own search; confirm rules against recorded documents | P3 |
+| [Woodfield Country Club](https://www.doyouneedahome.com/communities/woodfield-country-club) | Gap: Own photos (hero is labelled stock); 7 neighborhoods lack their own search; current written equity-refund terms | P3 |
 
 ## Master table
 
@@ -304,7 +304,7 @@ New pages, not refurbishments. They do not change the backlog count.
 
 ### Historic West Palm Beach
 
-Brief: `docs/historic-wpb/hub-brief.md`. Standard: `docs/historic-neighborhood-playbook.md`.
+Brief: `docs/historic-wpb/hub-brief.md`. Standard: `docs/historic-community-development-playbook.md`.
 Research: `docs/historic-wpb/`.
 
 | Page | URL | Status | Notes |
@@ -325,6 +325,14 @@ Research: `docs/historic-wpb/`.
 | Northwood Harbor | /communities/northwood-harbor | Live (2026-12-12, PR #260) | Batch 3, HD-02. Local-only: history from the City's 2007 draft district document |
 | West Northwood | /communities/west-northwood | Live (2026-12-12, PR #260) | Batch 3, HD-08. 18 houses on 36th Street; no written history online, so the page keeps to City and county records. Listings usually empty |
 | Vedado-Hillcrest | /communities/vedado | Live (2026-12-12, PR #260) | Batch 3, HD-15. Nomination, including the state letter on the Hillcrest removals. Post-war district; interim hero is a 1920s stucco house |
+
+### Historic collection quality pass (2026-12-12, branch feat/historic-final-upgrade, live after merge)
+
+All 16 pages: El Cid now lists only homes inside its City line (this replaces the search limitation in the Batch 1 row below);
+district guides show listings directly under a compact hero; empty districts offer alerts, recent sales and nearby guides;
+flood, airport noise, advertising and history wording corrected; methodology page at /historic-research-methodology.
+Open: district photos (docs/historic-wpb/photo-list.md), final City designation report for Northwood Harbor,
+broker review of brokerage identification, live Follow Up Boss routing test, GA4 custom dimensions, Lighthouse.
 
 ## Batch 1 closeout (2026-12-12)
 
@@ -375,3 +383,4 @@ See `docs/community-identity-verification.md` for the decision table. Harbour Is
 | 2026-12-12 | Batch 1 closeout (`fix/batch1-closeout`, live after merge): River Road redirect removed (404); Dade County pine corrected to South Florida slash pine; Bay Colony statute wording made conditional; two more MLS labels added to the El Cid search. Report: `docs/community-batch-1-closeout.md` | Claude |
 | 2026-12-12 | Batch 2 (`feat/community-batch-2`, live after merge): Lotus, Boca West, Broken Sound, Royal Palm Yacht & CC and Woodfield rebuilt as source-backed guides with verified listing and sold scopes. Backlog 22 to 17. Grades, scopes, provenance and limits: `docs/community-batch-2-report.md` | Claude |
 | 2026-12-12 | Batch 3 (`feat/community-batch-3`, live after merge): Jupiter Island, Jupiter Yacht Club, Delaire Country Club, Seven Bridges and Seagate rebuilt as source-backed guides with verified listing and sold scopes. Backlog 9 to 4. Report: `docs/community-batch-3-report.md` | Claude |
+| 2026-12-12 | Batch 2 corrective sweep (`fix/boca-batch2-sweep`, live after merge): Woodfield jurisdiction corrected to City of Boca Raton, listings checked home by home against county parcels, quick facts moved below listings. Report: `docs/community-batch-2-sweep.md` | Claude |
