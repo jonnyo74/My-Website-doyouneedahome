@@ -202,6 +202,23 @@ export function affiliationGroup(s: Pick<PrivateSchool, 'affiliation'>): Affilia
   return 'Other'
 }
 
+// ── Addresses ──────────────────────────────────────────────────────────────────
+
+const KEEP_UPPER = /^(N|S|E|W|NE|NW|SE|SW|US|SR|CR|PGA|FL|II|III|IV)$/i
+
+/** DOE addresses come in capitals ("2481 NW 2ND AVE."); print them the way an envelope would. Mixed-case input is left alone. */
+export function formatStreet(street: string): string {
+  if (/[a-z]/.test(street)) return street
+  return street
+    .split(' ')
+    .map((w) => {
+      if (KEEP_UPPER.test(w.replace(/[.,#]/g, ''))) return w.toUpperCase()
+      if (/^\d+(ST|ND|RD|TH)\.?$/i.test(w)) return w.toLowerCase()
+      return w.toLowerCase().replace(/(^|[-'/])([a-z])/g, (_, p: string, c: string) => p + c.toUpperCase())
+    })
+    .join(' ')
+}
+
 // ── Description ──────────────────────────────────────────────────────────────
 
 const GRADE_WORD = (g: number) => (g === -1 ? 'pre-K' : g === 0 ? 'kindergarten' : `grade ${g}`)

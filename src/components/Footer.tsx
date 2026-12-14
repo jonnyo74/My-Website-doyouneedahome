@@ -15,6 +15,7 @@ const pageLinks = [
   { href: '/sell', label: 'Sell' },
   { href: '/communities', label: 'Communities' },
   { href: '/palm-beach-county-country-clubs', label: 'Country Club Comparison' },
+  { href: '/private-schools', label: 'Private School Directory' },
   { href: '/team', label: 'Team' },
   { href: '/testimonials', label: 'Testimonials' },
   { href: '/blog', label: 'Blog' },
@@ -139,7 +140,7 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-slate-400">
-            © {new Date().getFullYear()} Christine Dekant &amp; John Oliver at Premier Brokers International. All rights reserved.
+            © {new Date().getFullYear()}{' '}Christine Dekant &amp; John Oliver at Premier Brokers International. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
             {/* Hidden until the press kit has real copy — see src/lib/press/pressKit.ts. */}
