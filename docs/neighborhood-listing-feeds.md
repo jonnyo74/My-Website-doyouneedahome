@@ -13,7 +13,7 @@ instead of an empty box. If the request fails, the widget is left as it is.
 | --- | --- | --- |
 | `jupiter-island` | Searched in Jupiter; filed under Hobe Sound and Jupiter Island | `YLOPO_NEIGHBORHOOD_SEARCHES` in `lib/ylopoAliases.ts` |
 | `downtown-west-palm` | Ylopo calls it "Downtown" | `ylopoLocation` |
-| `palm-beach-lakes` | Homes only under the $600K widget default | $400K floor (John, 2026-12-12) |
+| `downtown-west-palm` | Condos from $400K were hidden by the $600K widget default | $400K floor (2026-12-14) |
 | `sea-oats` | Homes only under the $600K widget default | Own guide page with no price floor (`lib/localGuides/seaOats.ts`) |
 | `prado` | "The Prado" returns nothing; homes are filed as "Prado" and "Pennock Preserve (Aka Prado)" in Jupiter | Own guide page (`lib/localGuides/prado.ts`) |
 

@@ -215,7 +215,6 @@ export const cities: CommunityItem[] = [
       { name: 'Flamingo Park', description: 'Historic district of 1920s Mission Revival houses on a ridge southwest of downtown.' },
       { name: 'Northwood Village', description: 'Artsy and revitalized district with galleries, independent cafés, piano bars, and a creative community identity.' },
       { name: 'Downtown / CityPlace', description: 'Urban condo living steps from Clematis Street, the Brightline, waterfront parks, and every convenience.' },
-      { name: 'Palm Beach Lakes', description: 'Larger single-family homes west of downtown with easy airport and I-95 access at more accessible price points.' },
     ],
     dining: [
       'E.R. Bradley\'s Saloon — iconic waterfront bar on Clematis',
@@ -249,7 +248,7 @@ export const cities: CommunityItem[] = [
       { destination: 'Boca Raton', time: '25 min' },
       { destination: 'Miami', time: '70–90 min' },
     ],
-    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'historic-northwest', 'northwood-harbor', 'west-northwood', 'vedado', 'downtown-west-palm', 'palm-beach-lakes'],
+    linkedNeighborhoods: ['historic-west-palm-beach', 'ibis', 'el-cid', 'flamingo-park', 'grandview-heights', 'old-northwood', 'prospect-park-southland-park', 'mango-promenade', 'central-park-west-palm-beach', 'belair', 'sunshine-park', 'northwood-hills', 'northboro-park', 'historic-northwest', 'northwood-harbor', 'west-northwood', 'vedado', 'downtown-west-palm'],
     sisterSite: {
       eyebrow: 'Condo Living',
       heading: 'West Palm Beach Condos',
@@ -298,7 +297,7 @@ export const cities: CommunityItem[] = [
       { label: 'Standout feature', value: '41+ condo buildings — from $200K downtown studios to $35M+ South Flagler penthouses' },
     ],
     hasMembershipCommunities: true,
-    popularNeighborhoods: ['El Cid', 'SoSo', 'Flamingo Park', 'Northwood Village', 'Downtown / CityPlace', 'Palm Beach Lakes'],
+    popularNeighborhoods: ['El Cid', 'SoSo', 'Flamingo Park', 'Northwood Village', 'Downtown / CityPlace'],
     photos: [
       '/images/west-palm-beach/waterfront-024.jpg',
       '/images/west-palm-beach/waterfront-025.jpg',
@@ -4165,35 +4164,62 @@ export const neighborhoods: CommunityItem[] = [
     ylopoLocation: 'Downtown', // Ylopo's neighborhood name
     type: 'Neighborhood',
     region: 'West Palm Beach',
-    description: 'A vibrant urban district with condos, Clematis Street dining, cultural venues, and Intracoastal waterfront access.',
+    description: 'The walkable core of West Palm Beach: condo towers and mid-rises around Clematis Street, CityPlace and the Flagler Drive waterfront, with Brightline and Tri-Rail stations.',
+    metaTitle: 'Downtown West Palm Beach Homes for Sale | Area Overview',
+    metaDescription: 'Downtown West Palm Beach overview with live MLS listings, what you can buy, rail links and nearby house districts, plus building-by-building condo guides on CondoWPB.',
+    // Overview and live listings only. Condo detail belongs to condowpb.com
+    // (memory: condowpb-cannibalization), so this page hands it off rather than
+    // explaining buildings, dues or reserves.
     overview:
-      'Downtown West Palm Beach is ideal for buyers seeking active city living in a waterfront setting, with the Brightline station, Kravis Center, and Palm Beach Island ferry steps away.',
+      'Downtown West Palm Beach is the city’s walkable core. It runs inland from the Flagler Drive waterfront, with Clematis Street at its center and CityPlace’s shops and restaurants toward Okeechobee Boulevard. Most homes for sale here are condos, from older mid-rises around Clematis and Evernia Street to newer towers along Flagler Drive and Narcissus Avenue, and single-family houses are rare inside downtown itself. Brightline’s station on Evernia Street runs trains south to Fort Lauderdale and Miami and north to Orlando, and the Tri-Rail and Amtrak station on Tamarind Avenue is about half a mile west.',
+    placeNotes: [
+      {
+        heading: 'Want a house near downtown instead?',
+        body: 'Downtown itself is condo territory, but three of the city’s historic house districts sit just outside it. El Cid runs along Flagler Drive south of downtown, Grandview Heights is just south of downtown, and Flamingo Park sits on the ridge to the southwest. Each is a locally designated historic district, so exterior changes generally need City approval.',
+        links: [
+          { label: 'El Cid', href: '/communities/el-cid' },
+          { label: 'Grandview Heights', href: '/communities/grandview-heights' },
+          { label: 'Flamingo Park', href: '/communities/flamingo-park' },
+          { label: 'All historic districts', href: '/communities/historic-west-palm-beach' },
+        ],
+      },
+    ],
     sisterSite: {
-      eyebrow: 'Condo Living',
-      heading: 'Downtown Condo Towers',
-      intro: 'Downtown is West Palm\'s condo heartland. Our sister site CondoWPB.com profiles every tower from Clematis to the waterfront — views, amenities, and what daily life looks like in each building.',
+      eyebrow: 'Condo Buyers',
+      heading: 'Downtown Condos, Building by Building',
+      intro: 'This page is an overview with live listings. For tower-by-tower detail (floor plans, amenities and what daily life is like in each building), use our sister site CondoWPB.com.',
       links: [
         { label: 'Downtown West Palm Beach Condos', sublabel: 'Every tower in the core, compared', url: 'https://www.condowpb.com/downtown-west-palm-beach-condos' },
-        { label: 'All Building Guides', sublabel: 'Floor plans, amenities & current listings', url: 'https://www.condowpb.com/buildings' },
+        { label: 'All Building Guides', sublabel: 'Floor plans, amenities and current listings', url: 'https://www.condowpb.com/buildings' },
+        { label: 'New Construction Towers', sublabel: 'Downtown and South Flagler projects', url: 'https://www.condowpb.com/new-construction' },
+        { label: 'Waterfront Condos', sublabel: 'Along Flagler Drive and the Intracoastal', url: 'https://www.condowpb.com/waterfront-condos-west-palm-beach' },
       ],
     },
     quickFacts: [
-      { label: 'Homes', value: 'High-rise condos and luxury apartments' },
-      { label: 'Amenities', value: 'Dining, arts, Brightline rail, waterfront parks' },
+      { label: 'Homes', value: 'Mostly condos, from older mid-rises to new waterfront towers' },
+      { label: 'Centered on', value: 'Clematis Street, CityPlace and the Flagler Drive waterfront' },
+      { label: 'Rail', value: 'Brightline on Evernia Street; Tri-Rail and Amtrak on Tamarind Avenue' },
+      { label: 'Houses nearby', value: 'El Cid, Grandview Heights and Flamingo Park historic districts' },
     ],
-  },
-  {
-    slug: 'palm-beach-lakes',
-    name: 'Palm Beach Lakes',
-    type: 'Neighborhood',
-    region: 'West Palm Beach',
-    description: 'A convenient residential community with easy access to shopping, the airport, and city amenities.',
-    overview:
-      'Palm Beach Lakes offers straightforward access to DJT Airport, I-95, and downtown West Palm Beach.',
-    quickFacts: [
-      { label: 'Homes', value: 'Single-family homes and townhomes' },
-      { label: 'Amenities', value: 'Shopping, dining, airport proximity' },
+    faqs: [
+      {
+        q: 'Are there single-family homes in downtown West Palm Beach?',
+        a: 'Very few. Downtown housing is mostly condos and rental apartments. For a house close to downtown, look at the El Cid, Grandview Heights and Flamingo Park historic districts just south and southwest of it.',
+      },
+      {
+        q: 'Where can I compare downtown condo buildings?',
+        a: 'Our sister site CondoWPB.com profiles downtown towers one building at a time, with floor plans, amenities and current listings. This page keeps to an overview and live MLS listings.',
+      },
+      {
+        q: 'Can you get from downtown West Palm Beach to Miami without driving?',
+        a: 'Yes. Brightline leaves from its station on Evernia Street for Fort Lauderdale and Miami, and Tri-Rail runs from the West Palm Beach station on Tamarind Avenue, about half a mile west.',
+      },
+      {
+        q: 'Is there still a free downtown trolley?',
+        a: 'No. The free downtown shuttle ended on May 31, 2026, and in September 2026 the City launched West Palm Move, a fixed-route and on-demand service. Check wpb.org for current routes and fares.',
+      },
     ],
+    dateModified: '2026-12-14',
   },
 
   // ── DELRAY BEACH ─────────────────────────────────────────────

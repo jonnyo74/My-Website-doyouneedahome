@@ -133,7 +133,8 @@ const ABACOA_VILLAGES = new Set([
 ])
 
 // Neighborhoods whose homes sit under the widget's $600K default (John, 2026-12-12).
-const LOW_FLOOR_NEIGHBORHOODS = new Set(['sea-oats', 'palm-beach-lakes'])
+// Downtown WPB: condos from $400K are a large share of its market.
+const LOW_FLOOR_NEIGHBORHOODS = new Set(['sea-oats', 'downtown-west-palm'])
 
 function searchUrl(city: string, opts: {
   minPrice?: number
@@ -514,6 +515,35 @@ export default async function CommunityPage({ params }: Props) {
   const heroSearchLabel = scope?.citywide
     ? `Search all ${widgetCity} listings`
     : community.heroSearchLabel ?? `Search ${community.name} Listings`
+  const sisterSiteBlock = community.sisterSite ? (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
+        {community.sisterSite.eyebrow}
+      </p>
+      <h2 className="mt-1 font-serif text-2xl font-semibold text-slate-900">
+        {community.sisterSite.heading}
+      </h2>
+      <p className="mt-2 text-sm leading-7 text-slate-500">{community.sisterSite.intro}</p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {community.sisterSite.links.map((link) => (
+          <ExtLink
+            key={link.url}
+            href={link.url}
+            className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:border-gold-500/40 hover:shadow-card-hover"
+          >
+            <p className="text-sm font-semibold leading-6 text-slate-900 transition group-hover:text-gold-600">
+              {link.label}
+            </p>
+            {link.sublabel && (
+              <p className="mt-1 text-xs leading-5 text-slate-500">{link.sublabel}</p>
+            )}
+            <span className="mt-2 inline-block text-xs font-semibold text-gold-600">Explore →</span>
+          </ExtLink>
+        ))}
+      </div>
+    </div>
+  ) : null
+
   const heroSecondary = community.heroSecondaryCta ?? { label: 'Talk to an Agent', href: '/contact' }
 
   // Mirrors the rendered FAQ block above. Emitted only when the community
@@ -928,6 +958,8 @@ export default async function CommunityPage({ params }: Props) {
                 </div>
               )}
 
+              {!isCity && sisterSiteBlock}
+
               {/* Dated local news with a buyer's read on each item */}
               {community.whatsNew && community.whatsNew.length > 0 && (
                 <WhatsNew cityName={community.name} items={community.whatsNew} updated={community.dateModified} />
@@ -1209,35 +1241,9 @@ export default async function CommunityPage({ params }: Props) {
                 </div>
               )}
 
-              {/* Sister-site hand-off (e.g. WPB → CondoWPB.com) */}
-              {community.sisterSite && (
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
-                    {community.sisterSite.eyebrow}
-                  </p>
-                  <h2 className="mt-1 font-serif text-2xl font-semibold text-slate-900">
-                    {community.sisterSite.heading}
-                  </h2>
-                  <p className="mt-2 text-sm leading-7 text-slate-500">{community.sisterSite.intro}</p>
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {community.sisterSite.links.map((link) => (
-                      <ExtLink
-                        key={link.url}
-                        href={link.url}
-                        className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:border-gold-500/40 hover:shadow-card-hover"
-                      >
-                        <p className="text-sm font-semibold leading-6 text-slate-900 transition group-hover:text-gold-600">
-                          {link.label}
-                        </p>
-                        {link.sublabel && (
-                          <p className="mt-1 text-xs leading-5 text-slate-500">{link.sublabel}</p>
-                        )}
-                        <span className="mt-2 inline-block text-xs font-semibold text-gold-600">Explore →</span>
-                      </ExtLink>
-                    ))}
-                  </div>
-                </div>
-              )}
+              {/* Sister-site hand-off (e.g. WPB → CondoWPB.com). Cities show it here;
+                  neighborhoods show it straight after the overview. */}
+              {isCity && sisterSiteBlock}
 
               {/* Schools & Education: links only, see docs/schools-education.md */}
               <SchoolsEducation slug={community.slug} parentCitySlug={parentCity?.slug} variant="inline" />
