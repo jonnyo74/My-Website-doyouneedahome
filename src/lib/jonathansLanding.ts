@@ -43,7 +43,7 @@ export const DATA = raw as unknown as {
   retrieved: string
   rollYear: number
   totals: { countyHomes: number; types: { house: number; townhouse: number; condo: number } }
-  docks: { name: string; parcels: number }[]
+  docks: { name: string; units: number }[]
   facilities: { key: string; label: string; approx: boolean }[]
   villages: VillageRecord[]
   market: {
@@ -292,7 +292,7 @@ export const WATER_TYPES: { title: string; body: string }[] = [
   { title: 'Freshwater frontage', body: 'Lakes and freshwater canals. Master rules limit these to small craft: canoes, sail, row and electric boats up to 25 feet. They do not connect you to the ocean.' },
   { title: 'A private dock with the home', body: 'The association owns the submerged land. A dock needs a pier easement and design approval, with setbacks, and its permit and condition should be checked for any home.' },
   { title: 'A village dock', body: 'The Anchorage leases docks through its association. Baytowne’s water side has deeded docks. Terms, availability and size limits differ.' },
-  { title: 'A separately owned slip', body: `County records show separate dock condominiums, including ${DATA.docks.map((d) => `${d.name} (${d.parcels} parcels)`).join(' and ')}. A slip there is its own purchase with its own fees, and is not part of a home unless the deed says so.` },
+  { title: 'A separately owned slip', body: `County records show separate dock condominiums, including ${DATA.docks.map((d) => `${d.name} (${d.units} parcels)`).join(' and ')}. A slip there is its own purchase with its own fees, and is not part of a home unless the deed says so.` },
   { title: 'Marina storage', body: 'The commercial marina on Casseekey Island Road stores boats in a dry stack. A home here does not reserve you a space.' },
 ]
 
