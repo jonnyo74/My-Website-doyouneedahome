@@ -33,7 +33,9 @@ test('a neighborhood filed under another city keeps its hand-built locations', (
 })
 
 test('a neighborhood the feed cannot resolve links to the city and says it is citywide', () => {
-  const s = neighborhoodSearch({ slug: 'boynton-beach-gardens', name: 'Boynton Beach Gardens', city: 'Boynton Beach', neighborhood: 'Boynton Beach Gardens' })
+  CITYWIDE_ONLY.add('test-unresolved')
+  const s = neighborhoodSearch({ slug: 'test-unresolved', name: 'Test Unresolved', city: 'Boynton Beach', neighborhood: 'Test Unresolved' })
+  CITYWIDE_ONLY.delete('test-unresolved')
   assert.equal(s.citywide, true)
   assert.deepEqual(locationsIn(s.url()), ['s[locations][0][city]=Boynton Beach', 's[locations][0][state]=FL'])
   assert.ok(!s.url().includes('minPrice'))

@@ -24,7 +24,7 @@ below are assessed in `community-identity-verification.md`. Eight unverified pag
 
 | Page | What was found |
 | --- | --- |
-| `boynton-beach-gardens` | No such name. Ylopo has "Boynton Gardens" (no actives); not confirmed to be the same place |
+| `boynton-beach-gardens` | Renamed 2026-12-14: now `boynton-gardens`, a LocalGuide scoped to the Boynton Gardens plat (see docs/boynton-gardens-research.md) |
 
 `antigua` and `trump-national-jupiter` have their own pages and already show a
 verified empty state.

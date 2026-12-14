@@ -200,6 +200,8 @@ const nextConfig: NextConfig = {
 
       // Renamed 2026-12-12: the recorded subdivision is Harbour Isles.
       { source: '/communities/harbour-islands', destination: '/communities/harbour-isles', permanent: true },
+      // Renamed 2026-12-14 (John): the recorded community is Boynton Gardens.
+      { source: '/communities/boynton-beach-gardens', destination: '/communities/boynton-gardens', permanent: true },
 
       // Retired 2026-12-12: no such community could be verified
       // (docs/community-identity-verification.md). Only the two with a relevant
