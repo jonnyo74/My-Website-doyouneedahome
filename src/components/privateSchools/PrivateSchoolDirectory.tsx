@@ -4,7 +4,7 @@ import ExtLink from '@/components/ExtLink'
 import { trackEvent } from '@/lib/analytics'
 import { areaAnchor, type AreaKey } from '@/lib/privateSchoolAreas'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 /**
  * The filterable private school list. Every school is rendered on the server and
@@ -92,6 +92,7 @@ export default function PrivateSchoolDirectory({
   const shown = schools.filter(visible).length
   const filtered = Boolean(area || band || model || aff || q)
   const reset = () => {
+    trackEvent('private_school_filter', { filter: 'reset', value: 'all' })
     setArea('')
     setBand('')
     setModel('')
@@ -101,6 +102,19 @@ export default function PrivateSchoolDirectory({
 
   const onOutbound = (s: SchoolEntry, linkType: 'website' | 'admissions' | 'tuition') =>
     trackEvent('private_school_outbound', { school_id: s.id, link_type: linkType, area: s.area })
+
+  // Filter engagement. Select values are fixed option ids, never free text; the
+  // search box reports only that it was used, once per page view, not what was typed.
+  const searched = useRef(false)
+  const onFilter = (filter: 'area' | 'grades' | 'program' | 'affiliation', value: string) =>
+    trackEvent('private_school_filter', { filter, value: value || 'all' })
+  const onSearch = (value: string) => {
+    setQuery(value)
+    if (!searched.current && value.trim()) {
+      searched.current = true
+      trackEvent('private_school_filter', { filter: 'search', value: 'used' })
+    }
+  }
 
   return (
     <div>
@@ -112,28 +126,28 @@ export default function PrivateSchoolDirectory({
       >
         <label className={labelCls}>
           Area
-          <select className={selectCls} value={area} onChange={(e) => setArea(e.target.value)}>
+          <select className={selectCls} value={area} onChange={(e) => { setArea(e.target.value); onFilter('area', e.target.value) }}>
             <option value="">All areas</option>
             {areas.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
           </select>
         </label>
         <label className={labelCls}>
           Grades served
-          <select className={selectCls} value={band} onChange={(e) => setBand(e.target.value as Band | '')}>
+          <select className={selectCls} value={band} onChange={(e) => { setBand(e.target.value as Band | ''); onFilter('grades', e.target.value) }}>
             <option value="">Any grade</option>
             {BAND_OPTIONS.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
           </select>
         </label>
         <label className={labelCls}>
           Program type
-          <select className={selectCls} value={model} onChange={(e) => setModel(e.target.value)}>
+          <select className={selectCls} value={model} onChange={(e) => { setModel(e.target.value); onFilter('program', e.target.value) }}>
             <option value="">Any program type</option>
             {models.map((m) => <option key={m} value={m}>{m[0].toUpperCase() + m.slice(1)}</option>)}
           </select>
         </label>
         <label className={labelCls}>
           Religious affiliation
-          <select className={selectCls} value={aff} onChange={(e) => setAff(e.target.value)}>
+          <select className={selectCls} value={aff} onChange={(e) => { setAff(e.target.value); onFilter('affiliation', e.target.value) }}>
             <option value="">Any</option>
             {affiliationGroups.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
           </select>
@@ -144,7 +158,7 @@ export default function PrivateSchoolDirectory({
             type="search"
             className={selectCls}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => onSearch(e.target.value)}
             placeholder="e.g. Stuart"
             autoComplete="off"
           />

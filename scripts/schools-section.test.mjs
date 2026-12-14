@@ -115,7 +115,7 @@ test('the private directory card opens the area the page is in, by county, not m
 test('the component renders three cards with the directory link', () => {
   const src = read('src/components/SchoolsEducation.tsx')
   assert.equal(src.match(/className=\{(cardCls|`\$\{cardCls\}[^`]*`)\}/g)?.length, 3)
-  assert.match(src, /Explore Our Private School Directory/)
+  assert.match(src, /Explore Private Schools/)
   assert.match(src, /href=\{privateDirectoryHref\(place\)\}/)
   // The card must not pull the school records into client bundles: schools.ts may
   // only import the data-free areas module.

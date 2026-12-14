@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import ExtLink from '@/components/ExtLink'
@@ -29,7 +30,16 @@ import { SITE_URL } from '@/lib/site'
 
 const PATH = '/private-schools'
 const PAGE = `${SITE_URL}${PATH}`
-const TITLE = 'Private School Directory: Palm Beach & Martin Counties'
+const TITLE = 'Private Schools in Palm Beach & Martin Counties'
+
+// Generic stock classroom, not a local school. Provenance: docs/private-schools-directory.md.
+const HERO = {
+  src: '/images/private-schools/private-school-classroom.webp',
+  alt: 'Sunlit, empty classroom with rows of wooden desks and chairs beside tall windows',
+  credit: 'Illustrative stock photo by 2y.kang on Unsplash, not a school in this directory',
+  creditUrl: 'https://unsplash.com/photos/an-empty-classroom-with-wooden-desks-and-windows-dFohf_GUZJ0',
+}
+const OG_IMAGE = { url: '/images/private-schools/private-school-classroom-og.jpg', width: 1200, height: 630, alt: 'Empty classroom with wooden desks: private school directory for Palm Beach and Martin counties' }
 
 const title = 'Private Schools in Palm Beach & Martin County | K–12 Directory'
 const description =
@@ -40,8 +50,8 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: PATH },
   // Next replaces the layout's openGraph and twitter objects, so the default share image is repeated here.
-  openGraph: { title, description, url: PATH, siteName: 'DO Homes Group', type: 'website', images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'DO Homes Group — Palm Beach County Real Estate' }] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/images/og-image.jpg'] },
+  openGraph: { title, description, url: PATH, siteName: 'DO Homes Group', type: 'website', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE.url] },
 }
 
 // City pages on this site, by directory area. Navigation only: these are the
@@ -169,8 +179,11 @@ export default function Page() {
 
       <DeferredContactCta untilPast="ps-jump-links" />
 
-      <section className="bg-gradient-to-br from-navy-950 via-navy-950 to-navy-800">
-        <div className={`${wrap} w-full px-6 pb-12 pt-12 sm:px-8 sm:pt-16`}>
+      <section className="relative isolate overflow-hidden bg-navy-950">
+        <Image src={HERO.src} alt={HERO.alt} fill priority fetchPriority="high" sizes="100vw" className="-z-10 object-cover object-[65%_50%]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/75 to-navy-950/45" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/85 via-navy-950/40 to-transparent" />
+        <div className={`${wrap} w-full px-6 pb-12 pt-12 sm:px-8 sm:pt-16 lg:pt-24`}>
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-white/85">
               <li><Link href="/" className="hover:text-white">Home</Link></li>
@@ -181,12 +194,15 @@ export default function Page() {
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-report-gold-light">Palm Beach County · Martin County</p>
           <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-white sm:text-6xl">{TITLE}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">
-            {`${SCHOOLS.length} private schools serving kindergarten through grade 12, `}each with its grades, campus address, program
-            type and links to the school&apos;s own admissions and tuition pages. A starting point for your own research: every
-            school sets its own admissions, tuition and calendar.
+            Explore private and independent schools throughout Palm Beach and Martin counties. Research grade levels, educational
+            programs, campus locations, admissions and tuition directly through official school resources.
+          </p>
+          <p className="mt-3 hidden max-w-3xl leading-7 text-white/85 sm:block">
+            {`${SCHOOLS.length} schools serving kindergarten through grade 12, `}each listed with its grades, campus address and links to
+            the school&apos;s own website, admissions and tuition pages. Every school sets its own admissions, tuition and calendar.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <a href="#directory" className={btnPrimary}>Browse the Directory</a>
+            <a href="#directory" className={btnPrimary}>Explore Private Schools</a>
             <a href="#public-or-private" className={btnGhostDark}>Private Admissions vs. Public Zoning</a>
           </div>
           <nav id="ps-jump-links" aria-label="On this page" className="mt-10 border-t border-white/15 pt-5">
@@ -201,6 +217,11 @@ export default function Page() {
               ))}
             </ul>
           </nav>
+          <p className="mt-6 text-xs text-white/70">
+            <a href={HERO.creditUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-white hover:underline">
+              {HERO.credit}<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </section>
 

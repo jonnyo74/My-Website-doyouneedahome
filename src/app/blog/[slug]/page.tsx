@@ -717,6 +717,21 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         )}
 
+        {/* School research resources: articles that discuss schools point readers to
+            the neutral directory and the district, never to a school for a place. */}
+        {(JSON.stringify(article).replace(/old school square/gi, "").match(/\bschools?\b/gi)?.length ?? 0) >= 3 && (
+          <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <p className="text-sm leading-relaxed text-slate-600">
+              Researching schools? Our{' '}
+              <Link href="/private-schools" className="font-semibold text-gold-600 underline underline-offset-4 hover:text-gold-700">
+                private school directory
+              </Link>{' '}
+              lists private K–12 schools across Palm Beach and Martin counties with links to each school&apos;s own admissions and
+              tuition pages. Public school assignment follows the property address, so confirm it with the county school district.
+            </p>
+          </div>
+        )}
+
         {/* Disclaimer — every article */}
         <div className="mt-12 border-t border-slate-100 pt-6">
           <p className="text-xs italic leading-relaxed text-slate-500">

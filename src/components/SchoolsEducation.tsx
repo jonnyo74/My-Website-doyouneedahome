@@ -1,4 +1,5 @@
 import ExtLink from '@/components/ExtLink'
+import SchoolsClickTracker from '@/components/SchoolsClickTracker'
 import Link from 'next/link'
 import { DISTRICTS, greatSchoolsUrl, privateDirectoryHref, schoolsPlace, type SchoolsPlace } from '@/lib/schools'
 
@@ -57,7 +58,7 @@ const iconCls = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-ful
 const linkCls =
   'mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
 
-function Body({ place }: { place: SchoolsPlace }) {
+function Body({ place, slug }: { place: SchoolsPlace; slug: string }) {
   const district = DISTRICTS[place.district]
   const also = place.alsoCheck ? DISTRICTS[place.alsoCheck] : undefined
   const gsLabel = place.greatSchools ? `Explore ${place.label} schools on GreatSchools.org` : 'Explore Florida schools on GreatSchools.org'
@@ -81,11 +82,11 @@ function Body({ place }: { place: SchoolsPlace }) {
             <div>
               <h3 className="font-serif text-lg font-semibold text-slate-900">GreatSchools.org</h3>
               <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                Explore schools serving the surrounding area, educational information and parent reviews.
+                Independent school research, parent reviews and educational information for the surrounding area.
               </p>
             </div>
           </div>
-          <ExtLink href={greatSchoolsUrl(place)} {...ext} className={linkCls}>
+          <ExtLink href={greatSchoolsUrl(place)} {...ext} className={linkCls} data-schools-link="greatschools" data-schools-slug={slug}>
             {gsLabel}
             <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -98,11 +99,11 @@ function Body({ place }: { place: SchoolsPlace }) {
             <div>
               <h3 className="font-serif text-lg font-semibold text-slate-900">Official School District Locator</h3>
               <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                Verify current public school assignments and attendance boundaries directly with the appropriate school district.
+                Official, address-specific verification of public school attendance boundaries, directly from the school district.
               </p>
             </div>
           </div>
-          <ExtLink href={district.locatorUrl} {...ext} className={linkCls}>
+          <ExtLink href={district.locatorUrl} {...ext} className={linkCls} data-schools-link="district-locator" data-schools-slug={slug}>
             Check an address with the {district.name}
             <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -110,7 +111,7 @@ function Body({ place }: { place: SchoolsPlace }) {
           {also && (
             <p className="mt-3 text-sm leading-6 text-slate-600">
               Near the county line? The district follows where the property sits, not its mailing address.{' '}
-              <ExtLink href={also.locatorUrl} {...ext} className="font-semibold text-gold-600 underline underline-offset-4 hover:text-gold-700">
+              <ExtLink href={also.locatorUrl} {...ext} data-schools-link="district-locator-adjacent" data-schools-slug={slug} className="font-semibold text-gold-600 underline underline-offset-4 hover:text-gold-700">
                 {also.name} locator<span className="sr-only"> (opens in a new tab)</span>
               </ExtLink>
             </p>
@@ -124,13 +125,13 @@ function Body({ place }: { place: SchoolsPlace }) {
             <div>
               <h3 className="font-serif text-lg font-semibold text-slate-900">Private School Directory</h3>
               <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                Explore private and independent educational institutions throughout the area, including grade levels, educational programs
-                and direct links to official school and admissions websites.
+                Explore private and independent educational institutions, including grade levels, educational programs and direct links to
+                official school websites.
               </p>
             </div>
           </div>
-          <Link href={privateDirectoryHref(place)} className={linkCls}>
-            Explore Our Private School Directory
+          <Link href={privateDirectoryHref(place)} className={linkCls} data-schools-link="private-directory" data-schools-slug={slug}>
+            Explore Private Schools
             <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -142,6 +143,7 @@ function Body({ place }: { place: SchoolsPlace }) {
         assignments by property address with the applicable school district. Private school admission is decided by each school, not by
         property address; verify admissions, tuition and programs directly with each school.
       </p>
+      <SchoolsClickTracker />
     </>
   )
 }
@@ -168,14 +170,14 @@ export default function SchoolsEducation({
   if (variant === 'inline') {
     return (
       <section id={SCHOOLS_SECTION_ID} aria-labelledby={`${SCHOOLS_SECTION_ID}-heading`} className="scroll-mt-24">
-        <Body place={place} />
+        <Body place={place} slug={slug} />
       </section>
     )
   }
   return (
     <section id={SCHOOLS_SECTION_ID} aria-labelledby={`${SCHOOLS_SECTION_ID}-heading`} className="scroll-mt-24 px-6 py-12 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-7xl">
-        <Body place={place} />
+        <Body place={place} slug={slug} />
       </div>
     </section>
   )
