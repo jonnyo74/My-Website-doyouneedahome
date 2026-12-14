@@ -11,12 +11,12 @@ Inventory of every community, neighborhood, subdivision and master-planned commu
 
 | Measure | Count |
 |---|---|
-| Community pages in scope | 102 |
-| Complete | 84 |
+| Community pages in scope | 101 |
+| Complete | 85 |
 | Minor Improvements | 16 |
 | Major Upgrade Required | 0 |
-| Unaudited | 2 |
-| **Remaining audit backlog (Unaudited + Major Upgrade Required)** | **2** |
+| Unaudited | 0 |
+| **Remaining audit backlog (Unaudited + Major Upgrade Required)** | **0** |
 | City hub pages (listed in the appendix, not counted above) | 23 |
 
 Pages by template:
@@ -57,14 +57,14 @@ These are site-wide or template-wide jobs. A page waiting on one of them is **no
 
 IDX track **shipped** (PR #242, live 2026-12-12). `npm run audit:listings -- https://www.doyouneedahome.com` on 2026-12-12 checked 117 community and neighborhood pages: all compliant, no feed only on the documented exceptions `dakota` and `orchid-isles-avenir`. The IDX tag is removed from every row.
 
-## Remaining audit backlog (2 pages)
+## Remaining audit backlog (0 pages)
+
+Empty since 2026-12-14. Downtown West Palm Beach was rebuilt as an overview with live listings and a CondoWPB hand-off, and Palm Beach Lakes was retired with a 301 to the West Palm Beach city page (both John, 2026-12-14).
 
 Ordered by priority. P1 means the page is linked from a high-intent hub (the country club hub) or is tied to your own business (the Lotus farm). P3 means the first step is deciding whether the page should exist at all, or fold into its city page with a 301, before any money goes into it.
 
 | # | Community | City | Status | Priority | Notes |
 |---|---|---|---|---|---|
-| 26 | [Downtown West Palm Beach](https://www.doyouneedahome.com/communities/downtown-west-palm) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity confirmed. Keep as a short gateway to CondoWPB. |
-| 27 | [Palm Beach Lakes](https://www.doyouneedahome.com/communities/palm-beach-lakes) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity: recommend Palm Beach Lakes South (City of WPB). Rename at rebuild. |
 
 ## Minor Improvements (16 pages)
 
@@ -219,8 +219,7 @@ Columns: Hero = quality and source of the image at the top of the page. Own phot
 | 97 | Seven Bridges | Delray Beach (unincorporated Palm Beach County) | [/communities/seven-bridges](https://www.doyouneedahome.com/communities/seven-bridges) | Complete | 2023 Palm Beach County aerial, labelled. Placeholder | None in repo | Yes, verified scope, no price floor. Directly under the hero (Hyder AGR-PUD plats; The Bridges, Boca Bridges and Lotus excluded) | Yes (shared sold standard) | Outline, gates, clubhouse | No | Strong (Lotus and Delray cross-links) | Complete | Complete | HERO, VIDEO |
 | 100 | Seagate | Delray Beach | [/communities/seagate](https://www.doyouneedahome.com/communities/seagate) | Complete | 2023 Palm Beach County aerial, labelled. Placeholder | None in repo | Yes, verified scope, no price floor. Directly under the hero (Seagate Sec A, Sec B and Extension plats; hotel, club and condos excluded) | Yes (shared sold standard) | Outline from the City neighborhood layer | No | Strong | Complete | Complete | HERO, VIDEO |
 | 103 | Sea Oats | Juno Beach | [/communities/sea-oats](https://www.doyouneedahome.com/communities/sea-oats) | Complete | John Oliver's Juno Beach dune crossover, labelled as not Sea Oats | None of the community in repo | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, address blocks) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None (community photo) | HERO, VIDEO |
-| 104 | Downtown West Palm Beach | West Palm Beach | [/communities/downtown-west-palm](https://www.doyouneedahome.com/communities/downtown-west-palm) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
-| 105 | Palm Beach Lakes | West Palm Beach | [/communities/palm-beach-lakes](https://www.doyouneedahome.com/communities/palm-beach-lakes) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
+| 104 | Downtown West Palm Beach | West Palm Beach | [/communities/downtown-west-palm](https://www.doyouneedahome.com/communities/downtown-west-palm) | Complete | No hero image (text-only gradient header); optional, photography is not a blocker | None in repo | Yes, Ylopo "Downtown" neighborhood, $400K floor; feed checked 2026-12-14 (downtown condos only, $425K to $6.95M). Directly under hero (top) | No (overview page by design) | None (overview page by design) | No | Links to El Cid, Grandview Heights, Flamingo Park and the historic hub; CondoWPB hand-off directly after the overview | Custom title and description, 4 FAQs (FAQPage data), dateModified 2026-12-14 | Done: overview gateway to CondoWPB (John, 2026-12-14) | - |
 | 111 | Boynton Gardens (renamed from Boynton Beach Gardens) | Boynton Beach (unincorporated county) | [/communities/boynton-gardens](https://www.doyouneedahome.com/communities/boynton-gardens) | Complete | Palm Beach County 2026 aerial of the plat, 2000×1140. Interim (no owned photo within about 1 km) | None in repo | Yes, verified name scope (community + subdivision) kept to the plat line; 0 active at build. Directly under hero (top) | Yes (shared sold standard, plat line) | Plat boundary map | No | Weak: city page and Boynton Beach articles; no sibling community pages | Strong: custom title and description, 6 FAQs, reviewed 2026-12-14; old URL 301s here | - | HERO, VIDEO |
 
 ## Other findings
@@ -366,3 +365,4 @@ See `docs/community-identity-verification.md` for the decision table. Harbour Is
 | 2026-12-12 | Harbour Isles rebuilt as a source-backed guide (`feat/harbour-isles`, LIVE 2026-12-14, PR #271): plat-line listing and sold scope, county aerial hero, boating and flood sections. Unaudited 4 to 3, backlog 4 to 3 (counted after Batch 3 and P2). Research and owner-dependent items: `docs/harbour-isles-research.md` | Claude |
 | 2026-12-14 | Boynton Beach Gardens renamed Boynton Gardens (John, 2026-12-14) and rebuilt as a source-backed guide (`feat/boynton-gardens`, LIVE 2026-12-14, PR #272): 301 from the old URL, plat-line listing and sold scope, county aerial hero, unincorporated-county, association and flood sections. Unaudited 3 to 2, backlog 3 to 2 (counted after Batch 3, P2 and Harbour Isles). Research and owner-dependent items: `docs/boynton-gardens-research.md` | Claude |
 | 2026-12-14 | Production check after PRs #269, #271 and #272: both new guides return 200 with their own title, canonical, share image and BreadcrumbList/WebPage/FAQPage data; `/communities/harbour-islands` and `/communities/boynton-beach-gardens` 308 to the new URLs; sitemap and Boynton Beach city page updated; live feeds return 6 active Harbour Isles homes and 0 active / 6 sold in Boynton Gardens. `npm run audit:listings` on production: 117 pages, all compliant. Not checked: Lighthouse, a Follow Up Boss lead submission | Claude |
+| 2026-12-14 | Downtown West Palm Beach rebuilt as an overview with live listings, nearby house districts and a CondoWPB hand-off directly after the overview (John). Palm Beach Lakes retired (John): record and links removed, `/communities/palm-beach-lakes` 301s to `/communities/west-palm-beach`. Pages in scope 102 to 101, Complete 84 to 85, Unaudited 2 to 0, backlog 2 to 0 | Claude |

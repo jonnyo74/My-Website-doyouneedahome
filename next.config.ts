@@ -209,6 +209,10 @@ const nextConfig: NextConfig = {
       { source: '/communities/wellington-estates', destination: '/communities/wellington', permanent: true },
       { source: '/communities/delray-beach-harbor', destination: '/communities/delray-beach', permanent: true },
 
+      // Retired 2026-12-14 (John): Palm Beach Lakes was a generic placeholder
+      // page, not a verified community. Its old address goes to the city page.
+      { source: '/communities/palm-beach-lakes', destination: '/communities/west-palm-beach', permanent: true },
+
     ]
   },
 };
