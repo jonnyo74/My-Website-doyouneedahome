@@ -84,6 +84,8 @@ export default function LaunchMap({
       center: [centre.lat, centre.lng],
       zoom,
       scrollWheelZoom: false,
+      // One finger scrolls the page on touch screens; pinch still zooms.
+      dragging: !(L.Browser.mobile || L.Browser.touch),
     })
     mapRef.current = map
 
