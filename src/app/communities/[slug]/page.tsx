@@ -516,9 +516,17 @@ export default async function CommunityPage({ params }: Props) {
   // The place a search button names: the city when that is all it can search.
   const searchPlace = scope?.citywide ? widgetCity : community.name
   const heroHeading = community.heroHeading ?? `${community.name} Real Estate`
-  const heroSearchLabel = scope?.citywide
-    ? `Search all ${widgetCity} listings`
-    : community.heroSearchLabel ?? `Search ${community.name} Listings`
+  // A city whose listings the feed cannot isolate (listingsNote) sends every
+  // search button to the question form instead of an empty or mixed search.
+  const noFeed = isCity && !!community.listingsNote
+  const searchLinkProps = noFeed
+    ? { href: '#ask' }
+    : { href: listingsHref, target: '_blank', rel: 'noopener noreferrer' }
+  const heroSearchLabel = noFeed
+    ? `Ask for ${community.name} Listings`
+    : scope?.citywide
+      ? `Search all ${widgetCity} listings`
+      : community.heroSearchLabel ?? `Search ${community.name} Listings`
   const sisterSiteBlock = community.sisterSite ? (
     <div>
       <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
@@ -691,9 +699,7 @@ export default async function CommunityPage({ params }: Props) {
               </p>
               <div className="mt-7 flex flex-wrap gap-4">
                 <ExtLink
-                  href={listingsHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...searchLinkProps}
                   className="inline-flex items-center rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-600"
                 >
                   {heroSearchLabel} →
@@ -746,9 +752,7 @@ export default async function CommunityPage({ params }: Props) {
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
                   <ExtLink
-                    href={listingsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...searchLinkProps}
                     className="inline-flex items-center rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-600"
                   >
                     {heroSearchLabel} →
@@ -778,12 +782,10 @@ export default async function CommunityPage({ params }: Props) {
                   </p>
                   <div className="mt-5 space-y-3">
                     <ExtLink
-                      href={listingsHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...searchLinkProps}
                       className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
-                      {scope?.citywide ? `Search ${searchPlace} Listings` : 'Search Listings'}
+                      {noFeed ? `Ask for ${searchPlace} Listings` : scope?.citywide ? `Search ${searchPlace} Listings` : 'Search Listings'}
                     </ExtLink>
                     <Link
                       href="/contact"
@@ -825,17 +827,28 @@ export default async function CommunityPage({ params }: Props) {
                   : `Homes for Sale in ${community.name}`}
               </h2>
             </div>
-            <ExtLink
-              href={viewAllHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
-            >
-              {scope?.citywide ? `View all ${widgetCity} listings →` : 'View all listings →'}
-            </ExtLink>
+            {!noFeed && (
+              <ExtLink
+                href={viewAllHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-gold-600 transition hover:text-gold-700"
+              >
+                {scope?.citywide ? `View all ${widgetCity} listings →` : 'View all listings →'}
+              </ExtLink>
+            )}
           </div>
           <YlopoInit city={isCity ? community.name : widgetCity} />
-          {isCity ? (
+          {noFeed ? (
+            // The feed cannot separate this city's listings, so say so instead of
+            // showing an empty or mixed search (communities.ts listingsNote).
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+              <p className="max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">{community.listingsNote}</p>
+              <a href="#ask" className="mt-4 inline-block text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">
+                Ask us for the current {community.name} listings →
+              </a>
+            </div>
+          ) : isCity ? (
             <YlopoResultsWidget city={community.name} />
           ) : (
             <NeighborhoodListings
@@ -1203,12 +1216,10 @@ export default async function CommunityPage({ params }: Props) {
                     </p>
                   )}
                   <ExtLink
-                    href={listingsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...searchLinkProps}
                     className="mt-4 inline-flex text-sm font-semibold text-gold-600 transition hover:text-gold-700"
                   >
-                    Browse active listings →
+                    {noFeed ? 'Ask for current listings →' : 'Browse active listings →'}
                   </ExtLink>
                 </div>
               )}
@@ -1559,12 +1570,10 @@ export default async function CommunityPage({ params }: Props) {
                   </p>
                   <div className="mt-5 space-y-3">
                     <ExtLink
-                      href={listingsHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...searchLinkProps}
                       className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
                     >
-                      {scope?.citywide ? `Search ${searchPlace} Listings` : 'Search Listings'}
+                      {noFeed ? `Ask for ${searchPlace} Listings` : scope?.citywide ? `Search ${searchPlace} Listings` : 'Search Listings'}
                     </ExtLink>
                     <Link
                       href="/contact"
@@ -1646,12 +1655,10 @@ export default async function CommunityPage({ params }: Props) {
         <div className="mx-auto max-w-7xl rounded-3xl border border-slate-200 bg-white p-7 shadow-card">
           <div className="space-y-3">
             <ExtLink
-              href={listingsHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...searchLinkProps}
               className="flex w-full items-center justify-center rounded-full bg-gold-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
-              Search {searchPlace} Listings →
+              {noFeed ? `Ask for ${searchPlace} Listings →` : `Search ${searchPlace} Listings →`}
             </ExtLink>
             <Link
               href="/contact"
@@ -1673,17 +1680,16 @@ export default async function CommunityPage({ params }: Props) {
             Ready to Find Your Home?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-white">
-            Browse all active MLS listings in {searchPlace} — updated daily. Or call us and
-            we'll hand-pick homes that match your criteria.
+            {noFeed
+              ? `Ask us for the current ${searchPlace} listings, checked against the town limits. Or call us and we'll hand-pick homes that match your criteria.`
+              : `Browse all active MLS listings in ${searchPlace} — updated daily. Or call us and we'll hand-pick homes that match your criteria.`}
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <ExtLink
-              href={listingsHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...searchLinkProps}
               className="inline-flex items-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-gold-700 shadow transition hover:bg-blue-50"
             >
-              Search {searchPlace} Listings
+              {noFeed ? `Ask for ${searchPlace} Listings` : `Search ${searchPlace} Listings`}
             </ExtLink>
             <a
               href="tel:+15617837733"

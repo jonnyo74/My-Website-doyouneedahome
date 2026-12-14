@@ -135,6 +135,28 @@ Same rubric. Two rows move for every city: IDX +2 (the recent-sales list is the 
 
 **Average: 73.1** (was 67.1). Mobile stays at 6: Lighthouse on Palm Beach Gardens swung too much between runs on one machine (branch 0.60–0.67, live 0.53–0.70) to claim a change. The sold list does not load until it nears the screen, so it adds no requests at page load.
 
+### After Batch 7 (priority-city content)
+
+Same rubric. Cities not listed are unchanged. Linking is unchanged: no city outside the three grouped in Batch 6 links more than five neighborhoods, so no new groups were added.
+
+| City | After Batch 6 | After Batch 7 | What moved |
+|---|---|---|---|
+| West Palm Beach | 83 | 91 | FAQs, overview past 900 characters, FAQPage schema |
+| Palm Beach Gardens | 82 | 90 | Same |
+| Jupiter | 84 | 88 | FAQs and FAQPage schema |
+| North Palm Beach | 79 | 83 | FAQs and schema |
+| Juno Beach | 79 | 83 | FAQs and schema |
+| Tequesta | 67 | 77 | FAQs, schema, 6 quick searches |
+| Stuart | 69 | 75 | 6 quick searches |
+| Port St. Lucie | 70 | 76 | 6 quick searches |
+| Palm City | 67 | 71 | 5 quick searches |
+| Hobe Sound | 69 | 73 | 5 quick searches |
+| Westlake | 68 | 72 | 4 quick searches |
+| Ocean Ridge | 47 | 69 | Full page: 900+ overview, FAQs, custom title, 3 quick searches |
+| Manalapan | 47 | 56 | Full page and FAQs; IDX drops from 12 to 2 because the old widget, which only ever showed an empty search, is replaced by a note |
+
+**Average: 77.1** (was 73.1 after Batch 6, 67.1 at baseline).
+
 ### DYNAH homepage: 73 / 100
 
 | Criterion | Score | Basis |

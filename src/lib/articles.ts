@@ -36321,6 +36321,7 @@ const YLOPO_CITY_ALIAS: Record<string, string> = {
 const YLOPO_CITY_FALLBACK: Record<string, string | null> = {
   'Port Salerno': 'Stuart', // multi-family only; Stuart is five miles north
   Westlake: null, // no coverage at all — too new
+  'Ocean Ridge': null, // no coverage at all (checked 2026-12-14); Boynton Beach is a different market
 }
 
 export function marketTrendsCity(

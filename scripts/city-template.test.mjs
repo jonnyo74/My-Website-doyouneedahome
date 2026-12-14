@@ -48,3 +48,32 @@ test('the seller section uses existing pages only, and makes no fee claims', () 
   const shown = seller.replace(/^\s*\/\/.*$/gm, '')
   assert.doesNotMatch(shown, /commission|fee|free|no cost|top dollar/i)
 })
+
+// ── Batch 7 ──────────────────────────────────────────────────────────────
+const cityBlocks = () => {
+  const start = data.indexOf('export const cities')
+  const end = data.indexOf('export const neighborhoods')
+  const out = []
+  for (const m of data.slice(start, end).matchAll(/\n  \{\n    slug: '([a-z-]+)',[\s\S]*?\n  \},/g)) out.push({ slug: m[1], body: m[0] })
+  // Tequesta and a few cities live in the neighborhoods array with type 'City'.
+  for (const m of data.slice(end).matchAll(/\n  \{\n    slug: '([a-z-]+)',\n    name: '[^']+',\n    type: 'City',[\s\S]*?\n  \},/g)) out.push({ slug: m[1], body: m[0] })
+  return out
+}
+
+test('every city page offers quick searches, unless it explains why the feed cannot', () => {
+  const blocks = cityBlocks()
+  assert.ok(blocks.length >= 20, `found ${blocks.length} city entries`)
+  for (const { slug, body } of blocks) {
+    if (/\n    listingsNote:/.test(body)) continue
+    assert.match(body, /\n    savedSearches: \[/, `${slug} has no quick searches`)
+  }
+})
+
+test('FAQ answers are plain text with no rankings, superlatives about schools, or resident labels', () => {
+  for (const { slug, body } of cityBlocks()) {
+    const faq = body.match(/\n    faqs: \[([\s\S]*?)\n    \],/)
+    if (!faq) continue
+    assert.doesNotMatch(faq[1], /\]\(|https?:\/\//, `${slug} FAQ has a link (answers render as plain text)`)
+    assert.doesNotMatch(faq[1], /\b(best|top-rated|elite|exclusive|safest|superior|desirable)\b/i, `${slug} FAQ uses a ranking word`)
+  }
+})
