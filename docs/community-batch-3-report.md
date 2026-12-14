@@ -1,6 +1,6 @@
 # Community batch 3: premium community rebuilds (2026-12-12)
 
-Branch `feat/community-batch-3`, cut from `main` at `e545b46`. Nothing is live until the branch is merged and Vercel deploys it.
+Branch `feat/community-batch-3`, cut from `main` at `e545b46`. **Live 2026-12-14: PR #268, merge commit `cc63f2b`.**
 
 All five pages moved from the generic template to `LocalGuideLanding` (`src/lib/localGuides/`). URLs are unchanged.
 Research notes, with a source and tag for every figure, are in `docs/batch-3/`.
@@ -131,7 +131,7 @@ All five had inventory on 2026-12-12, so the empty state was not seen live on th
 | CRM delivery into Follow Up Boss | **NOT TESTED** (no production submission; no FUB key in the test server) |
 | GA4 events | `inquiry_cta_click`, `contact_form_submit`, `contact_form_success`, `generate_lead`, `lead_magnet_view`. Parameters are page, topic and placement only; no name, email or phone (phone is a yes/no flag) |
 | Vercel preview | All five pages 200 with the new titles (commit `a642c73`) |
-| Production URLs | NOT TESTED until merge |
+| Production URLs (2026-12-14) | All five return 200 with the new titles; at 390 px each has one H1, live listings load directly under the hero (state `results`), no horizontal overflow; canonical correct; sitemap lastmod 2026-12-12 |
 
 ## E. Screenshots
 
@@ -166,9 +166,9 @@ No CRM contact was created, so there is nothing to delete in Follow Up Boss.
 | Item | Value |
 |---|---|
 | Branch | `feat/community-batch-3` |
-| PR | Opened by John from the compare link (pushes to `main` are blocked) |
+| PR | #268 (merged 2026-12-14; `main` was merged into the branch first, commit `378715b`, to resolve conflicts with PRs #265 and #266) |
 | Vercel preview | `dpl_EJUiLC7XYWkYSpDw7WGHCRkZMEhg` (commit `a642c73`), READY; all five URLs 200 with the new titles, no club or builder links |
-| Merge commit / deployment | Recorded after merge |
+| Merge commit / deployment | `cc63f2b`; Vercel production deployment `dpl_AupTp9MafaUDGfWwTrFaWrgJCm5U`, READY, aliased to www.doyouneedahome.com |
 | Inventory at build time (active / sold) | Jupiter Island 19 / 49; Jupiter Yacht Club 3 / 15; Delaire 3 / 52; Seven Bridges 11 / 100; Seagate 6 / 15 |
 
 ## Files
