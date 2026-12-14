@@ -12,11 +12,11 @@ Inventory of every community, neighborhood, subdivision and master-planned commu
 | Measure | Count |
 |---|---|
 | Community pages in scope | 102 |
-| Complete | 83 |
+| Complete | 84 |
 | Minor Improvements | 16 |
 | Major Upgrade Required | 0 |
-| Unaudited | 3 |
-| **Remaining audit backlog (Unaudited + Major Upgrade Required)** | **3** |
+| Unaudited | 2 |
+| **Remaining audit backlog (Unaudited + Major Upgrade Required)** | **2** |
 | City hub pages (listed in the appendix, not counted above) | 23 |
 
 Pages by template:
@@ -57,13 +57,12 @@ These are site-wide or template-wide jobs. A page waiting on one of them is **no
 
 IDX track **shipped** (PR #242, live 2026-12-12). `npm run audit:listings -- https://www.doyouneedahome.com` on 2026-12-12 checked 117 community and neighborhood pages: all compliant, no feed only on the documented exceptions `dakota` and `orchid-isles-avenir`. The IDX tag is removed from every row.
 
-## Remaining audit backlog (3 pages)
+## Remaining audit backlog (2 pages)
 
 Ordered by priority. P1 means the page is linked from a high-intent hub (the country club hub) or is tied to your own business (the Lotus farm). P3 means the first step is deciding whether the page should exist at all, or fold into its city page with a 301, before any money goes into it.
 
 | # | Community | City | Status | Priority | Notes |
 |---|---|---|---|---|---|
-| 20 | [Boynton Beach Gardens](https://www.doyouneedahome.com/communities/boynton-beach-gardens) | Boynton Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity: only "Boynton Gardens" exists (unincorporated, townhouses). John to confirm rename or retire. |
 | 26 | [Downtown West Palm Beach](https://www.doyouneedahome.com/communities/downtown-west-palm) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity confirmed. Keep as a short gateway to CondoWPB. |
 | 27 | [Palm Beach Lakes](https://www.doyouneedahome.com/communities/palm-beach-lakes) | West Palm Beach | Unaudited | P3 (decide upgrade or fold into the city page) | Identity: recommend Palm Beach Lakes South (City of WPB). Rename at rebuild. |
 
@@ -201,7 +200,7 @@ Columns: Hero = quality and source of the image at the top of the page. Own phot
 | 83 | Windgate at Avenir | Palm Beach Gardens | [/communities/windgate-avenir](https://www.doyouneedahome.com/communities/windgate-avenir) | Complete | Shared Avenir entrance photo (John Oliver), the same on all 11 pages | No per-neighborhood photos in repo | Yes, verified scope. Directly under hero (top; PR #242) | Yes (shared sold standard) | Interactive (Leaflet, neighborhood focus) | No | Strong (hub plus similar neighborhoods) | Complete | None (IDX reposition, hero) | HERO, VIDEO |
 | 84 | La Terre at Avenir | Palm Beach Gardens | [/communities/la-terre-avenir](https://www.doyouneedahome.com/communities/la-terre-avenir) | Complete | Shared Avenir entrance photo (John Oliver), the same on all 11 pages | No per-neighborhood photos in repo | Yes, verified scope. Directly under hero (top; PR #242) | Yes (shared sold standard) | Interactive (Leaflet, neighborhood focus) | No | Strong (hub plus similar neighborhoods) | Complete | None (IDX reposition, hero) | HERO, VIDEO |
 
-### Generic-template neighborhoods and Batch 1 guides (18 rows, 3 in backlog)
+### Generic-template neighborhoods and Batch 1 guides (18 rows, 2 in backlog)
 
 | # | Community | City | URL | Audit status | Hero (quality, source) | Own photos | Active listings IDX (presence, placement) | Recently sold | Interactive map | Video | Internal linking | SEO completeness | Priority | Tracks |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -222,7 +221,7 @@ Columns: Hero = quality and source of the image at the top of the page. Own phot
 | 103 | Sea Oats | Juno Beach | [/communities/sea-oats](https://www.doyouneedahome.com/communities/sea-oats) | Complete | John Oliver's Juno Beach dune crossover, labelled as not Sea Oats | None of the community in repo | Yes, verified scope, no price floor. Section 2 (top) | Yes (live sold cards) | Interactive (Leaflet, address blocks) | No | Adequate | Complete (custom title/desc, FAQ, sources, reviewed date, own OG) | None (community photo) | HERO, VIDEO |
 | 104 | Downtown West Palm Beach | West Palm Beach | [/communities/downtown-west-palm](https://www.doyouneedahome.com/communities/downtown-west-palm) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
 | 105 | Palm Beach Lakes | West Palm Beach | [/communities/palm-beach-lakes](https://www.doyouneedahome.com/communities/palm-beach-lakes) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
-| 111 | Boynton Beach Gardens | Boynton Beach | [/communities/boynton-beach-gardens](https://www.doyouneedahome.com/communities/boynton-beach-gardens) | Unaudited | No hero image (text-only gradient header) | None in repo | Yes, Ylopo widget matched by name (scope not verified, can come back empty). Directly under hero and Ask Us form (top) | No | None | No | Weak: parent-city list and auto sibling links only | Weak: default title and description, no FAQ, no reviewed date | P3 (decide upgrade or fold into the city page) | - |
+| 111 | Boynton Gardens (renamed from Boynton Beach Gardens) | Boynton Beach (unincorporated county) | [/communities/boynton-gardens](https://www.doyouneedahome.com/communities/boynton-gardens) | Complete | Palm Beach County 2026 aerial of the plat, 2000×1140. Interim (no owned photo within about 1 km) | None in repo | Yes, verified name scope (community + subdivision) kept to the plat line; 0 active at build. Directly under hero (top) | Yes (shared sold standard, plat line) | Plat boundary map | No | Weak: city page and Boynton Beach articles; no sibling community pages | Strong: custom title and description, 6 FAQs, reviewed 2026-12-14; old URL 301s here | - | HERO, VIDEO |
 
 ## Other findings
 
@@ -365,3 +364,4 @@ See `docs/community-identity-verification.md` for the decision table. Harbour Is
 | 2026-12-12 | Batch 2 corrective sweep (`fix/boca-batch2-sweep`, live after merge): Woodfield jurisdiction corrected to City of Boca Raton, listings checked home by home against county parcels, quick facts moved below listings. Report: `docs/community-batch-2-sweep.md` | Claude |
 | 2026-12-12 | P2 minor fixes (`fix/p2-minor-artistry-regency`, live after merge): Artistry share image (cherry-picked), Regency name no longer doubled. Both move to Complete: Complete 80 to 82, Minor Improvements 18 to 16 (counted after Batch 3). IDX track marked shipped (PR #242) after a live audit of 117 pages; IDX tags and stale listing positions updated on 14 rows | Claude |
 | 2026-12-12 | Harbour Isles rebuilt as a source-backed guide (`feat/harbour-isles`, live after merge): plat-line listing and sold scope, county aerial hero, boating and flood sections. Unaudited 4 to 3, backlog 4 to 3 (counted after Batch 3 and P2). Research and owner-dependent items: `docs/harbour-isles-research.md` | Claude |
+| 2026-12-14 | Boynton Beach Gardens renamed Boynton Gardens (John, 2026-12-14) and rebuilt as a source-backed guide (`feat/boynton-gardens`, live after merge): 301 from the old URL, plat-line listing and sold scope, county aerial hero, unincorporated-county, association and flood sections. Unaudited 3 to 2, backlog 3 to 2 (counted after Batch 3, P2 and Harbour Isles). Research and owner-dependent items: `docs/boynton-gardens-research.md` | Claude |
