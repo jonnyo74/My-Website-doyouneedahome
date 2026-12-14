@@ -202,5 +202,12 @@ export const PRICE_BANDS: PriceBand[] = [
 
 const SEARCH = 'https://search.doyouneedahome.com'
 
+/**
+ * Fallback when our district-matched feed fails: the whole City on the search
+ * site. Always labelled as a citywide search, because the MLS names for the
+ * districts also cover homes outside them.
+ */
+export const CITYWIDE_SEARCH_URL = `${SEARCH}/search?area=West%20Palm%20Beach&hvl=3&s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=West%20Palm%20Beach&s[locations][0][state]=FL`
+
 /** A listing's page on the search site. */
 export const listingUrl = (id: number | string): string => `${SEARCH}/search/detail/${id}`

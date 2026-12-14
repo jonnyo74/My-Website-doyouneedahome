@@ -203,7 +203,10 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
                 <h3 className="font-serif text-xl font-semibold text-slate-900">No {page.name} homes in the MLS yet</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-700">There are no homes in the MLS for this neighborhood yet. Tell us what you are looking for and we will ask the builders what is coming and when.</p>
               </div>
-              <div className="mt-5 flex-shrink-0 lg:mt-0"><InquiryLink type="current-inventory" className={btnPrimary}>Ask what is coming</InquiryLink></div>
+              <div className="mt-5 flex flex-shrink-0 flex-col items-start gap-3 lg:mt-0">
+                <InquiryLink type="current-inventory" className={btnPrimary}>Ask what is coming</InquiryLink>
+                <ExtLink href={avenirSearchUrl()} {...ext} className="text-sm font-semibold text-gold-600 underline-offset-4 hover:underline">Browse all Avenir homes for sale →</ExtLink>
+              </div>
             </div>
           )}
           <p className="mt-6 text-sm text-slate-700">
@@ -546,7 +549,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="ah-authors" className={h2}>Local guidance from DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={page.fullName} compareLink={false} /></div>
+          <div className="mt-5"><ReviewedBy community={page.fullName} reviewed={page.reviewed} compareLink={false} /></div>
         </div>
       </section>
 

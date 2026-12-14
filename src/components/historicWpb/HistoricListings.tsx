@@ -3,7 +3,7 @@
 import ExtLink from '@/components/ExtLink'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { trackEvent } from '@/lib/analytics'
-import { PRICE_BANDS, inBand, listingUrl, type HistoricListing, type HistoricPayload, type HistoricSale } from '@/lib/historicWpb/listings'
+import { CITYWIDE_SEARCH_URL, PRICE_BANDS, inBand, listingUrl, type HistoricListing, type HistoricPayload, type HistoricSale } from '@/lib/historicWpb/listings'
 
 // Active and recently sold homes inside West Palm Beach's City historic
 // districts, from /api/historic-wpb-listings. That route matches each MLS
@@ -83,6 +83,18 @@ function Skeleton({ label }: { label: string }) {
   )
 }
 
+/** Reachable in the server HTML and when the feed fails, so listings are never a dead end. */
+function CitywideSearchLink() {
+  return (
+    <p className="mt-4 text-sm text-slate-600">
+      <ExtLink href={CITYWIDE_SEARCH_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
+        Search all West Palm Beach homes on our search site →
+      </ExtLink>{' '}
+      (citywide, not limited to the historic districts)
+    </p>
+  )
+}
+
 function facts(l: { bedrooms: number | null; bathrooms: number | null; sqft: number | null }) {
   return [l.bedrooms ? `${l.bedrooms} bd` : null, l.bathrooms ? `${l.bathrooms} ba` : null, l.sqft ? `${l.sqft.toLocaleString('en-US')} sq ft` : null].filter(Boolean).join(' · ')
 }
@@ -118,7 +130,13 @@ export function HistoricListings({ names, pageSize = 6, empty, only }: { names: 
     view.state === 'loading' ? null : { district: shownDistrict, listing_count: total },
   )
   const hasSales = view.state === 'ready' && Boolean(only) && view.payload.sold.some((s) => s.district === only)
-  if (view.state === 'loading') return <Skeleton label={`Loading homes for sale in ${where}`} />
+  if (view.state === 'loading')
+    return (
+      <div>
+        <Skeleton label={`Loading homes for sale in ${where}`} />
+        <CitywideSearchLink />
+      </div>
+    )
 
   if (view.state === 'failed' || total === 0) {
     const failed = view.state === 'failed'
@@ -135,6 +153,7 @@ export function HistoricListings({ names, pageSize = 6, empty, only }: { names: 
             <a href="#sold" className="font-semibold underline underline-offset-4">See recent sales in {where}</a>, or ask to be told when a home comes up.
           </p>
         )}
+        {failed && <CitywideSearchLink />}
         {empty}
       </div>
     )
