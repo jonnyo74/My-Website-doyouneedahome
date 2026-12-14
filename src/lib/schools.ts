@@ -96,7 +96,11 @@ export const CITY_PLACES: Record<string, SchoolsPlace> = {
  * we do not claim is the same area), so it uses the Florida page.
  */
 export const PLACE_OVERRIDES: Record<string, SchoolsPlace> = {
-  'jupiter-island': { label: 'Jupiter Island', district: 'martin', alsoCheck: 'palm-beach' },
+  // The Town's southern limit is the county line, so no Palm Beach County address is inside it.
+  'jupiter-island': { label: 'Jupiter Island', district: 'martin' },
+  // Jupiter Yacht Club is on US-1 in south Jupiter, about nine miles from the
+  // Martin County line, so the city's Martin County pointer does not apply.
+  'jupiter-yacht-club': { greatSchools: 'jupiter', label: 'Jupiter', district: 'palm-beach' },
   // Pennock Preserve has Jupiter mailing addresses but sits in Martin County.
   prado: { label: 'Pennock Preserve', district: 'martin' },
 }

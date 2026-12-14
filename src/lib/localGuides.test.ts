@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
+import { classifyProbe } from './abacoaScopes.ts'
 import { inRing, soldSearches } from './communitySold.ts'
 import { LOCAL_GUIDES, getLocalGuide } from './localGuides/index.ts'
 import { isNoLinkUrl } from './outbound.ts'
@@ -15,7 +16,14 @@ const CITY: Record<string, string> = {
   'central-park-west-palm-beach': 'West Palm Beach', 'belair': 'West Palm Beach', 'sunshine-park': 'West Palm Beach',
   'northwood-hills': 'West Palm Beach', 'northboro-park': 'West Palm Beach',
   'historic-northwest': 'West Palm Beach', 'northwood-harbor': 'West Palm Beach', 'west-northwood': 'West Palm Beach', vedado: 'West Palm Beach',
+  'jupiter-yacht-club': 'Jupiter', 'delaire-country-club': 'Delray Beach', 'seven-bridges': 'Delray Beach', seagate: 'Delray Beach',
+  'jupiter-island': 'Jupiter Island|Hobe Sound',
 }
+/**
+ * A guide for a municipality may search its own name as a bare mailing city, and
+ * only with a boundary line that hides rows outside the town (Jupiter Island).
+ */
+const MUNICIPALITY: Record<string, string> = { 'jupiter-island': 'Jupiter Island' }
 /** Guides whose listings are matched to a City historic district boundary, not MLS names. */
 const DISTRICT_GUIDES: Record<string, string> = {
   'el-cid': 'HD-13',
@@ -40,8 +48,10 @@ test('active, sold and View All searches stay inside the community, with no pric
     for (const scope of [g.listings.scope, g.sold]) {
       assert.ok(scope.locations.length > 0)
       for (const l of scope.locations) {
-        assert.equal(l.city, CITY[g.slug], `${g.slug} city pin`)
-        assert.ok(l.community || l.neighborhood || l.subdivision, `${g.slug} must never search a bare city`)
+        assert.ok(CITY[g.slug].split('|').includes(l.city), `${g.slug} city pin`)
+        if (l.community || l.neighborhood || l.subdivision) continue
+        assert.equal(l.city, MUNICIPALITY[g.slug], `${g.slug} must never search a bare city`)
+        assert.ok(scope.within && scope.within.length > 3, `${g.slug} searches its town by name only with the town line`)
       }
     }
     assert.deepEqual(g.sold.locations, g.listings.scope.locations)
@@ -134,6 +144,11 @@ test('guide pages never link out to club, brokerage, builder or title-company si
     assert.ok(isNoLinkUrl(url), url)
   for (const url of ['https://www.pbcpao.gov/', 'https://www.woodfieldhoa.com/', 'https://bocawestmaster.com/governance/', '/communities/lotus'])
     assert.ok(!isNoLinkUrl(url), url)
+  // Archived builder pages and club or builder press releases are named, not linked.
+  for (const url of ['https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic', 'https://www.prweb.com/releases/2014/02/prweb11549038.htm', 'https://prnewswire.com/news-releases/delaire-country-club-unveils-15-million-clubhouse-renovation-in-grand-style-302022971.html'])
+    assert.ok(isNoLinkUrl(url), url)
+  for (const url of ['https://web.archive.org/web/2020/https://www.pbcgov.org/', 'https://www.prweb.com/releases/2019/avenir-news.htm'])
+    assert.ok(!isNoLinkUrl(url), url)
 })
 
 test('outside links go through ExtLink, so blocked sites are never clickable', () => {
@@ -143,6 +158,40 @@ test('outside links go through ExtLink, so blocked sites are never clickable', (
     const code = readFileSync(`src/${file}`, 'utf8')
     const hit = code.match(bare)?.[0]
     if (hit) assert.ok(!isNoLinkUrl(hit.slice(hit.indexOf('http'))), `${file}: ${hit}`)
+  }
+})
+
+test('Jupiter Island hides mainland Hobe Sound rows and keeps island homes', () => {
+  const scope = getLocalGuide('jupiter-island')!.listings.scope!
+  const row = (id: number, city: string, sub: string, latitude: number, longitude: number) => ({
+    id,
+    listingStatus: { displayStatus: 'Active' },
+    address: { city },
+    addressStandard: { latitude, longitude },
+    listingAttribute: { subdivisionInfo: [sub] },
+  })
+  // 302 S Beach Road (plat Parrish) is in the Town; a Hobe Sound row filed as
+  // "Jupiter Island" at a mainland position is not.
+  const outcome = classifyProbe([
+    row(1, 'Jupiter Island', 'PARRISH', 27.022344, -80.097365),
+    row(2, 'Hobe Sound', 'BON AIR BEACH', 27.068953, -80.11652),
+    row(3, 'Hobe Sound', 'JUPITER ISLAND', 27.04498, -80.122616),
+  ], scope)
+  assert.deepEqual(outcome.state === 'results' && [outcome.active, outcome.hiddenIds], [2, ['3']])
+  // A Beach Road condominium south of the county line is outside the Town.
+  assert.equal(inRing([-80.0806, 26.9665], scope.within!), false)
+})
+
+test('Jupiter Yacht Club lists 150 homes in five buildings, every photo on disk', async () => {
+  const { JYC_BUILDINGS, JYC_TOTALS } = await import('./localGuides/jupiterYachtClubBuildings.ts')
+  assert.equal(JYC_TOTALS.homes, 150)
+  assert.deepEqual(JYC_BUILDINGS.map((b) => b.address.split(' ')[0]), ['340', '400', '500', '600', '700'])
+  const guide = getLocalGuide('jupiter-yacht-club')!
+  const photos = guide.sections.flatMap((s) => [...(s.photos ?? []), ...(s.directory?.entries ?? []).flatMap((e) => (e.photo ? [e.photo] : []))])
+  assert.ok(photos.length >= 6)
+  for (const p of photos) {
+    assert.ok(existsSync(`public${p.src}`), p.src)
+    assert.ok(p.alt.length > 20 && p.credit, p.src)
   }
 })
 

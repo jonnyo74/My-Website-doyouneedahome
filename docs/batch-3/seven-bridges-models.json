@@ -1,0 +1,813 @@
+[
+  {
+    "name": "Summit",
+    "planNumber": 501,
+    "collection": "Atlantic",
+    "beds": 3,
+    "baths": "3",
+    "livingSqft": 2450,
+    "totalSqft": 3275,
+    "garage": 2,
+    "stories": 1,
+    "spaces": [],
+    "options": [
+      "Library or optional 4th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016",
+      "2019"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "Still listed as an early move-in home on the archived GL page of 2019-07-18."
+  },
+  {
+    "name": "Coronado",
+    "planNumber": 502,
+    "collection": "Atlantic",
+    "beds": 3,
+    "baths": "3",
+    "livingSqft": 2605,
+    "totalSqft": 3303,
+    "garage": 2,
+    "stories": 1,
+    "spaces": [],
+    "options": [
+      "Library or optional 4th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Summit Grande",
+    "planNumber": 506,
+    "collection": "Atlantic",
+    "beds": 3,
+    "baths": "3.5",
+    "livingSqft": 3184,
+    "totalSqft": 4009,
+    "garage": 2,
+    "stories": 2,
+    "spaces": [
+      "Bonus room"
+    ],
+    "options": [
+      "Library or optional 4th bedroom"
+    ],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Coronado Grande",
+    "planNumber": 507,
+    "collection": "Atlantic",
+    "beds": 3,
+    "baths": "3.5",
+    "livingSqft": 3306,
+    "totalSqft": 4081,
+    "garage": 2,
+    "stories": 2,
+    "spaces": [
+      "Bonus room"
+    ],
+    "options": [
+      "Library or optional 4th bedroom"
+    ],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Somerset",
+    "planNumber": 503,
+    "collection": "Atlantic",
+    "beds": 4,
+    "baths": "4",
+    "livingSqft": 3481,
+    "totalSqft": 4242,
+    "garage": 2,
+    "stories": 2,
+    "spaces": [],
+    "options": [
+      "Loft or optional 5th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Manchester",
+    "planNumber": 504,
+    "collection": "Atlantic",
+    "beds": 5,
+    "baths": "5",
+    "livingSqft": 3953,
+    "totalSqft": 4713,
+    "garage": 2,
+    "stories": 2,
+    "spaces": [
+      "Loft"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Newport",
+    "planNumber": 505,
+    "collection": "Atlantic",
+    "beds": 4,
+    "baths": "5",
+    "livingSqft": 4265,
+    "totalSqft": 5204,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Loft",
+      "Media room"
+    ],
+    "options": [
+      "Library or optional 5th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Anabelle",
+    "planNumber": 508,
+    "collection": "Atlantic",
+    "beds": 5,
+    "baths": "6",
+    "livingSqft": 4735,
+    "totalSqft": 5716,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Club room",
+      "Loft"
+    ],
+    "options": [],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Rialto",
+    "planNumber": 551,
+    "collection": "Pacific",
+    "beds": 3,
+    "baths": "3.5",
+    "livingSqft": 3043,
+    "totalSqft": 3917,
+    "garage": 2,
+    "stories": 1,
+    "spaces": [],
+    "options": [
+      "Library or optional 4th bedroom"
+    ],
+    "offered": [
+      "2014"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20140512061744/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2014-05-12",
+    "accessed": "2026-12-12",
+    "notes": "A 'Rialto I' page also existed in 2016 (URL only, not read); whether it is plan 551 renamed is not verified."
+  },
+  {
+    "name": "Rialto II",
+    "planNumber": 556,
+    "collection": "Pacific",
+    "beds": 3,
+    "baths": "3.5",
+    "livingSqft": 3042,
+    "totalSqft": 4038,
+    "garage": 3,
+    "stories": 1,
+    "spaces": [],
+    "options": [
+      "Library or optional 4th bedroom"
+    ],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Paseo",
+    "planNumber": 552,
+    "collection": "Pacific",
+    "beds": 3,
+    "baths": "3.5",
+    "livingSqft": 3258,
+    "totalSqft": 4031,
+    "garage": 2,
+    "stories": 1,
+    "spaces": [],
+    "options": [
+      "Library or optional 4th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Sydney",
+    "planNumber": 553,
+    "collection": "Pacific",
+    "beds": 4,
+    "baths": "5",
+    "livingSqft": 3839,
+    "totalSqft": 4699,
+    "garage": 2,
+    "stories": 2,
+    "spaces": [
+      "Library",
+      "Retreat"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Rialto Grande",
+    "planNumber": 557,
+    "collection": "Pacific",
+    "beds": 4,
+    "baths": "4.5",
+    "livingSqft": 3891,
+    "totalSqft": 4969,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Bonus room"
+    ],
+    "options": [
+      "Library or optional 5th bedroom"
+    ],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Vizcaya",
+    "planNumber": 554,
+    "collection": "Pacific",
+    "beds": 3,
+    "baths": "4.5",
+    "livingSqft": 4209,
+    "totalSqft": 5316,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Loft"
+    ],
+    "options": [
+      "Library or optional 4th bedroom",
+      "Media room or optional 5th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "Some MLS and broker pages spell it 'Viscaya'."
+  },
+  {
+    "name": "Sanibel (Sanibel I)",
+    "planNumber": 555,
+    "collection": "Pacific",
+    "beds": 5,
+    "baths": "6.5",
+    "livingSqft": 5015,
+    "totalSqft": 6110,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Club room",
+      "Loft"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160306125435/http://www.glhomes.com/seven-bridges/new-homes/pacific/sanibel-i",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-03-06",
+    "accessed": "2026-12-12",
+    "notes": "Listed as 'Sanibel/555' in 2014 and as 'Sanibel I/555' with the same figures in March 2016; not in the May 2016 lineup."
+  },
+  {
+    "name": "Sanibel II",
+    "planNumber": 558,
+    "collection": "Pacific",
+    "beds": 5,
+    "baths": "6.5",
+    "livingSqft": 5171,
+    "totalSqft": 6276,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Club room",
+      "Loft"
+    ],
+    "options": [],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Victoria",
+    "planNumber": 751,
+    "collection": "Coastal",
+    "beds": 3,
+    "baths": "3.5",
+    "livingSqft": 3396,
+    "totalSqft": 4530,
+    "garage": 3,
+    "stories": 1,
+    "spaces": [],
+    "options": [
+      "Club room or optional 4th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Venetian",
+    "planNumber": 752,
+    "collection": "Coastal",
+    "beds": 3,
+    "baths": "3.5",
+    "livingSqft": 3795,
+    "totalSqft": 4739,
+    "garage": 3,
+    "stories": 1,
+    "spaces": [
+      "Club room"
+    ],
+    "options": [
+      "Library or optional 4th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Sebastian",
+    "planNumber": 753,
+    "collection": "Coastal",
+    "beds": 4,
+    "baths": "4.5",
+    "livingSqft": 4435,
+    "totalSqft": 5839,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Library",
+      "In-home fitness room"
+    ],
+    "options": [],
+    "offered": [
+      "2014"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20140512061744/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2014-05-12",
+    "accessed": "2026-12-12",
+    "notes": "Not in the 2016 lineup."
+  },
+  {
+    "name": "Charleston Grande",
+    "planNumber": 757,
+    "collection": "Coastal",
+    "beds": 4,
+    "baths": "5",
+    "livingSqft": 3970,
+    "totalSqft": 4914,
+    "garage": 3,
+    "stories": 1,
+    "spaces": [],
+    "options": [
+      "Club room or optional 5th bedroom"
+    ],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Colonnade",
+    "planNumber": 754,
+    "collection": "Coastal",
+    "beds": 5,
+    "baths": "6.5",
+    "livingSqft": 5075,
+    "totalSqft": 6259,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Library",
+      "Loft",
+      "Study",
+      "Retreat"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "2014 figures were 5,067 a/c and 6,254 total sq ft."
+  },
+  {
+    "name": "Bassano",
+    "planNumber": 755,
+    "collection": "Coastal",
+    "beds": 4,
+    "baths": "7.5",
+    "livingSqft": 5263,
+    "totalSqft": 6519,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Club room",
+      "Study"
+    ],
+    "options": [
+      "Library or 5th bedroom",
+      "Loft or 6th bedroom"
+    ],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "2014 list omits club room and study."
+  },
+  {
+    "name": "Colonnade Grande",
+    "planNumber": 756,
+    "collection": "Coastal",
+    "beds": 5,
+    "baths": "6 full, 2 half",
+    "livingSqft": 5520,
+    "totalSqft": 6705,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Library",
+      "Loft",
+      "Study",
+      "Retreat",
+      "Game room"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "2014 figures were 5,521 a/c and 6,702 total sq ft. Some listings spell it 'Colonade'."
+  },
+  {
+    "name": "Bassano Grande",
+    "planNumber": 758,
+    "collection": "Coastal",
+    "beds": 5,
+    "baths": "8.5",
+    "livingSqft": 5892,
+    "totalSqft": 7214,
+    "garage": 3,
+    "stories": 2,
+    "spaces": [
+      "Loft",
+      "Retreat",
+      "Club room",
+      "Study"
+    ],
+    "options": [
+      "Library or optional 6th bedroom"
+    ],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Palermo",
+    "planNumber": 759,
+    "collection": "Coastal",
+    "beds": 5,
+    "baths": "6.5",
+    "livingSqft": 6176,
+    "totalSqft": 7995,
+    "garage": 4,
+    "stories": 2,
+    "spaces": [
+      "Club room",
+      "Loft",
+      "Media room"
+    ],
+    "options": [],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Versailles",
+    "planNumber": 901,
+    "collection": "Empire",
+    "beds": 3,
+    "baths": "4.5",
+    "livingSqft": 4590,
+    "totalSqft": 6301,
+    "garage": 4,
+    "stories": 1,
+    "spaces": [
+      "Library",
+      "Game room"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Windsor",
+    "planNumber": 910,
+    "collection": "Empire",
+    "beds": 4,
+    "baths": "4 full, 2 half",
+    "livingSqft": 4734,
+    "totalSqft": 6116,
+    "garage": 4,
+    "stories": 1,
+    "spaces": [
+      "Play room"
+    ],
+    "options": [
+      "Library or optional 5th bedroom"
+    ],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Belvedere",
+    "planNumber": 902,
+    "collection": "Empire",
+    "beds": 4,
+    "baths": "5.5",
+    "livingSqft": 4840,
+    "totalSqft": 5980,
+    "garage": 3,
+    "stories": 1,
+    "spaces": [
+      "Club room",
+      "Game room"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016",
+      "2019"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "Still listed as an early move-in home on the archived GL page of 2019-07-18."
+  },
+  {
+    "name": "Juliana",
+    "planNumber": 905,
+    "collection": "Empire",
+    "beds": 5,
+    "baths": "6.5",
+    "livingSqft": 6094,
+    "totalSqft": 8282,
+    "garage": 4,
+    "stories": 2,
+    "spaces": [
+      "Loft",
+      "Library",
+      "Exercise room"
+    ],
+    "options": [],
+    "offered": [
+      "2014"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20140512061744/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2014-05-12",
+    "accessed": "2026-12-12",
+    "notes": "Not in the 2016 lineup."
+  },
+  {
+    "name": "Kensington",
+    "planNumber": 913,
+    "collection": "Empire",
+    "beds": 5,
+    "baths": "6.5",
+    "livingSqft": 5928,
+    "totalSqft": 8425,
+    "garage": 4,
+    "stories": 2,
+    "spaces": [
+      "Club room",
+      "Loft"
+    ],
+    "options": [],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "No county home matches this size; may not have been built."
+  },
+  {
+    "name": "Chantilly",
+    "planNumber": 903,
+    "collection": "Empire",
+    "beds": 5,
+    "baths": "6.5",
+    "livingSqft": 6898,
+    "totalSqft": 8383,
+    "garage": 4,
+    "stories": 2,
+    "spaces": [
+      "Library",
+      "Game room",
+      "Media room"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016",
+      "2019"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "2014 list shows in-home fitness instead of media room."
+  },
+  {
+    "name": "Palazzo",
+    "planNumber": 904,
+    "collection": "Empire",
+    "beds": 6,
+    "baths": "6 full, 2 half",
+    "livingSqft": 7506,
+    "totalSqft": 9484,
+    "garage": 4,
+    "stories": 2,
+    "spaces": [
+      "Media room",
+      "Game room",
+      "Loft"
+    ],
+    "options": [],
+    "offered": [
+      "2014",
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12"
+  },
+  {
+    "name": "Vanderbilt",
+    "planNumber": 912,
+    "collection": "Empire",
+    "beds": 6,
+    "baths": "8.5",
+    "livingSqft": 7879,
+    "totalSqft": 9869,
+    "garage": 4,
+    "stories": 2,
+    "spaces": [
+      "Home office",
+      "Game room",
+      "Loft",
+      "Media room"
+    ],
+    "options": [],
+    "offered": [
+      "2016"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20160523195421/http://www.glhomes.com/seven-bridges/new-homes/atlantic",
+    "sourceType": "GL Homes community website, archived by the Wayback Machine (builder marketing; [S])",
+    "sourceSnapshot": "2016-05-23",
+    "accessed": "2026-12-12",
+    "notes": "A listing at 9578 Labelle Ct (county 7,869 sq ft, 6 beds) calls itself the largest model offered."
+  }
+]

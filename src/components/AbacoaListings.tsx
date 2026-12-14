@@ -244,7 +244,7 @@ export default function AbacoaListings({
   const fullSearch = scopeFullSearchUrl(scope)
 
   return (
-    <div>
+    <div data-listing-state={view}>
       <div
         ref={wrapRef}
         className={view === 'loading' ? 'relative min-h-[420px]' : view === 'results' ? '' : 'h-0 overflow-hidden'}
