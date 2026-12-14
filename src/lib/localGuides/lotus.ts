@@ -49,6 +49,7 @@ const photo = (file: string, alt: string, portrait = false): GuidePhoto => ({
 
 export const LOTUS: LocalGuide = {
   slug: 'lotus',
+  factsBelowListings: true,
   name: 'Lotus',
   citySlug: 'boca-raton',
   cityName: 'Boca Raton',
@@ -112,7 +113,7 @@ export const LOTUS: LocalGuide = {
         rows: [
           ['Homes', '804', '525', 'About 650 planned'],
           ['Built', '2018 to 2024', '2023 to 2025', 'From 2024'],
-          ['Clubhouse', 'Its own, opened by 2022', 'Its own', 'Its own, marketed at 39,000 sq ft'],
+          ['Clubhouse', 'Its own, opened by 2022', 'Its own', 'Its own, opened in 2026; the builder states 39,000 total sq ft'],
           ['How you buy', 'Resale', 'Resale; check GL Homes for any builder homes', 'Check GL Homes for builder availability, or resale'],
         ],
         note: 'Home counts for Lotus and Lotus Palm are county parcel records; the Lotus Edge count and clubhouse size come from published marketing.',
@@ -191,11 +192,11 @@ export const LOTUS: LocalGuide = {
         'Lotus has a mandatory homeowners association. There is no golf or club membership to buy. Assessments are billed quarterly, so compare the whole monthly cost, not the headline figure.',
       ],
       points: [
-        { title: 'Included', text: 'Manned gate, common areas, clubhouse, social programming and lawn maintenance for each home. Ask what landscaping the budget covers.' },
+        { title: 'Included', text: 'Manned gate, common areas, clubhouse, social programming and lawn care for each home: mowing, trimming, weeding, fertilizing, pest spraying and mulching. Replacing dead sod, trees and shrubs is the owner’s cost, as are the roof and driveway.' },
         { title: 'At closing', text: 'The buyer pays a capital contribution of two quarterly assessments.' },
         { title: 'Approval', text: 'Every sale and lease needs an application and a certificate of approval.' },
         { title: 'Exterior changes', text: 'The architectural committee approves them, including pools and screens.' },
-        { title: 'Leasing and pets', text: 'Ask for the current minimum lease term, leases per year and pet restrictions before you plan around them.' },
+        { title: 'Leasing and pets', text: 'The recorded rules set a seven-month minimum lease, one lease in any 12 months, whole home only. Household pets are allowed; pit bull types, Rottweilers, Presa Canarios and dogs classed as dangerous are not. Check for later amendments.' },
         { title: 'Documents', text: 'Read the declaration, rules, budget, reserves and any special assessment during your inspection period.' },
       ],
       links: [{ label: 'Lotus association management page', href: 'https://www.grsmgt.com/association/lotus-hoa/' }],
@@ -281,11 +282,13 @@ export const LOTUS: LocalGuide = {
     { q: 'Is Lotus the same as Lotus Palm or Lotus Edge?', a: 'No. They are three separate GL Homes communities with their own gates, clubhouses and associations.' },
     { q: 'Why does a search for “Lotus” miss some homes?', a: 'Many listings carry the recorded plat name, Bridges Mizner PUD Bridges South, sometimes cut off partway. The search on this page includes the spellings we have found.' },
     { q: 'What does the HOA fee cover?', a: 'The gate, common areas, clubhouse, social programming and lawn maintenance for each home. Buyers also pay a capital contribution at closing. Confirm current amounts with the association.' },
+    { q: 'Can I rent out a Lotus home?', a: 'Yes, with association approval. The recorded rules require a lease of at least seven months and allow one lease in any 12 months.' },
     { q: 'Is Lotus inside the City of Boca Raton?', a: 'No. It is in unincorporated Palm Beach County with a Boca Raton mailing address.' },
   ],
   sources: [
     { label: 'Palm Beach County property and parcel records', url: 'https://www.pbcpao.gov/' },
     { label: 'GRS Community Management: Lotus association', url: 'https://www.grsmgt.com/association/lotus-hoa/' },
+    { label: 'Lotus association documents and rules', url: 'https://www.grsmgt.com/association/lotus-hoa/association-documents/' },
     { label: 'Lotus floor plans, Premier Living', url: 'https://www.premierlivingfl.com/community/lotus' },
     { label: 'GL Homes: Lotus Edge', url: 'https://www.glhomes.com/lotus-edge/' },
   ],

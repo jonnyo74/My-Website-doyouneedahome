@@ -166,3 +166,19 @@ page; there are no village URLs.
 - Bay Head and Jonathan's Island have no village search until the feed shows a
   name for them.
 - Interest answers are sent as keys; the server turns known keys into CRM tags.
+
+## Checks for source-backed guide pages (from the Boca sweep, 2026-12-12)
+
+- **Jurisdiction:** do not rely on the parcel layer's `MUNICIPALITY` field alone; it
+  reads "Boca Raton" for unincorporated Lotus. Use the Property Appraiser's
+  "Municipality" line, the parcel-number prefix or the city boundary.
+- **Listings:** check the returned homes, not the search address. Query each MLS
+  alias alone and match every home to a parcel or the community outline. MLS
+  community labels and coordinates are sometimes wrong.
+- **Vacant lots:** the feed leaves land out unless `propertyTypes: ['land']` is
+  asked for. A page that mentions homesites needs that search.
+- **Village counts:** a club's "village" figure may count associations. Name what
+  each number counts.
+- **Bridges:** use NOAA Coast Pilot or chart clearances, state the datum, and list
+  every bridge between the dock and the ocean, inlet bridges included.
+- **Layout:** set `factsBelowListings` so quick facts and jump links follow the listings.

@@ -154,7 +154,7 @@ export default function LocalGuideLanding({
                 <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
                 <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>
               </div>
-              <Overview guide={guide} jump={jump} jumpId={jumpId} />
+              {!guide.factsBelowListings && <Overview guide={guide} jump={jump} jumpId={jumpId} />}
             </>
           )}
         </div>
@@ -221,6 +221,11 @@ export default function LocalGuideLanding({
         </div>
       </section>
 
+      {guide.factsBelowListings && !district && (
+        <div className={`border-t border-slate-200 pb-8 ${wrap}`}>
+          <Overview guide={guide} jump={jump} jumpId={jumpId} />
+        </div>
+      )}
       {district && (
         <div className={`${wrap} px-6 pt-10 sm:px-8`}>
           {restOfIntro && <p className="max-w-3xl text-lg leading-8 text-slate-700">{restOfIntro}</p>}

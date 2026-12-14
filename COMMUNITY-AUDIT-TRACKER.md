@@ -108,9 +108,9 @@ Ordered by priority. P1 means the page is linked from a high-intent hub (the cou
 | [Eagleton Cove](https://www.doyouneedahome.com/communities/eagleton-cove-pga-national) | Gap: 1 hand-written FAQ; the framework calls for 4 to 5 | P3 (write 3 to 4 more FAQs) |
 | [General Pointe](https://www.doyouneedahome.com/communities/general-pointe-pga-national) | Gap: 1 hand-written FAQ; the framework calls for 4 to 5 | P3 (write 3 to 4 more FAQs) |
 | [Regency at Avenir](https://www.doyouneedahome.com/communities/regency-avenir) | Gap: directory name renders as "Regency at Avenir at Avenir" | P2 (one-line name fix) |
-| [Lotus](https://www.doyouneedahome.com/communities/lotus) | Gap: Floor-plan drawings, builder total area per model and the recorded declaration | P3 |
+| [Lotus](https://www.doyouneedahome.com/communities/lotus) | Gap: Original floor-plan drawings and builder total area per model; own entrance, model and lakefront photos | P3 |
 | [Boca West](https://www.doyouneedahome.com/communities/boca-west) | Gap: 6 villages lack their own search; village styles rest on a brokerage source | P3 |
-| [Woodfield Country Club](https://www.doyouneedahome.com/communities/woodfield-country-club) | Gap: 7 neighborhoods lack their own search; confirm rules against recorded documents | P3 |
+| [Woodfield Country Club](https://www.doyouneedahome.com/communities/woodfield-country-club) | Gap: Own photos (hero is labelled stock); 7 neighborhoods lack their own search; current written equity-refund terms | P3 |
 
 ## Master table
 
@@ -386,3 +386,4 @@ See `docs/community-identity-verification.md` for the decision table. Harbour Is
 | 2026-12-12 | Batch 1 final QA (`fix/batch1-final-qa`, live after merge): Prado now offers the Martin County report; Sea Oats leasing and Bay Colony inspection wording checked against records and statute; El Cid history expanded and five missing in-district listings restored. River Road removal confirmed live. Lighthouse and Search Console not checked. Details: `docs/community-batch-1-report.md` |
 | 2026-12-12 | Batch 1 closeout (`fix/batch1-closeout`, live after merge): River Road redirect removed (404); Dade County pine corrected to South Florida slash pine; Bay Colony statute wording made conditional; two more MLS labels added to the El Cid search. Report: `docs/community-batch-1-closeout.md` | Claude |
 | 2026-12-12 | Batch 2 (`feat/community-batch-2`, live after merge): Lotus, Boca West, Broken Sound, Royal Palm Yacht & CC and Woodfield rebuilt as source-backed guides with verified listing and sold scopes. Backlog 22 to 17. Grades, scopes, provenance and limits: `docs/community-batch-2-report.md` | Claude |
+| 2026-12-12 | Batch 2 corrective sweep (`fix/boca-batch2-sweep`, live after merge): Woodfield jurisdiction corrected to City of Boca Raton, listings checked home by home against county parcels, quick facts moved below listings. Report: `docs/community-batch-2-sweep.md` | Claude |
