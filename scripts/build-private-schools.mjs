@@ -46,7 +46,9 @@ const normUrl = (u) => (u ? u.replace(/^http:\/\//, 'https://').replace(/#.*$/, 
 const siteKey = (u) => normUrl(u).replace(/^https:\/\/(www\.)?/, '').replace(/\/+$/, '').toLowerCase()
 
 /** "123 Main St, Boca Raton, FL 33431" or the DOE pair -> { street, city, zip } */
-function parseAddress(text, fallbackCsz) {
+function parseAddress(raw, fallbackCsz) {
+  // Some DOE rows carry an encoded line break ("Way North&#xA;Suite 150").
+  const text = raw && raw.replace(/&#x?(?:a|10);|\r?\n/gi, ', ').replace(/\s*,\s*,\s*/g, ', ')
   const m = text && text.match(/^(.*?),\s*([A-Za-z .'-]+?),?\s+(?:FL|Florida)\.?\s*(\d{5})?/)
   if (m) return { street: m[1].trim(), city: title(m[2].trim()), zip: m[3] }
   const f = (fallbackCsz || '').match(/^(.*?)\s+FL\.?\s*F?L?\s*(\d{5})/i)

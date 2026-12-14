@@ -3,8 +3,9 @@
 // figures. See docs/private-schools-directory.md.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
-  DATA, SCHOOLS, AREAS, areaOf, knownCity, describe, servesBand, affiliationGroup, allSchoolLinks,
+  DATA, SCHOOLS, AREAS, areaOf, knownCity, describe, servesBand, affiliationGroup, allSchoolLinks, formatStreet,
 } from '../src/lib/privateSchools.ts'
 
 const MODELS = new Set([
@@ -99,4 +100,27 @@ test('every published link is listed for the audit', () => {
   const links = allSchoolLinks()
   assert.ok(links.length >= SCHOOLS.length)
   assert.equal(links.filter((l) => l.kind === 'website').length, SCHOOLS.length)
+})
+
+test('DOE capitals are printed as ordinary addresses', () => {
+  assert.equal(formatStreet('2481 NW 2ND AVE.'), '2481 NW 2nd Ave.')
+  assert.equal(formatStreet('4101 PGA BLVD'), '4101 PGA Blvd')
+  assert.equal(formatStreet("1 O'BRIEN WAY"), "1 O'Brien Way")
+  assert.equal(formatStreet('6100 Hypoluxo Rd'), '6100 Hypoluxo Rd')
+  for (const s of SCHOOLS) for (const c of s.campuses) assert.doesNotMatch(c.street, /&#|\n/, `${s.id}: encoded character in "${c.street}"`)
+})
+
+// The directory page and its filter component carry their own copy. Brand names
+// are the only allowed exception to the loaded-word list.
+test('directory page copy is neutral and the page is linked', () => {
+  for (const f of ['src/app/private-schools/page.tsx', 'src/components/privateSchools/PrivateSchoolDirectory.tsx']) {
+    const copy = readFileSync(f, 'utf8')
+      .replace(/className=(?:"[^"]*"|\{[^}]*\})/g, '')
+      .replace(/Premier\s+Brokers\s+International/g, '')
+    const hit = copy.match(LOADED)
+    assert.equal(hit, null, `${f}: loaded wording "${hit?.[0]}"`)
+    assert.doesNotMatch(copy, /\$\s?\d/, `${f}: dollar figure`)
+  }
+  assert.match(readFileSync('src/app/sitemap.ts', 'utf8'), /\/private-schools`/)
+  assert.match(readFileSync('src/components/Footer.tsx', 'utf8'), /href: '\/private-schools'/)
 })

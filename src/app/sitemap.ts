@@ -8,6 +8,7 @@ import { SITE_URL } from '@/lib/site'
 import { HUB_PATH, REVIEWED as CLUBS_REVIEWED } from '@/lib/countryClubs'
 import { discoverImageUrls } from '@/lib/discoverPhotos'
 import { PRESS_KIT_READY } from '@/lib/press/pressKit'
+import { DATA as PRIVATE_SCHOOLS } from '@/lib/privateSchools'
 
 const BASE = SITE_URL
 
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/communities`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE}/buy`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}${HUB_PATH}`, lastModified: CLUBS_REVIEWED.factsIso, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE}/private-schools`, lastModified: PRIVATE_SCHOOLS.verifiedOn, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/sell`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/team`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/contact`, changeFrequency: 'monthly', priority: 0.7 },
