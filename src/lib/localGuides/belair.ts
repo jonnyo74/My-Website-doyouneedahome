@@ -104,7 +104,7 @@ export const BELAIR: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Check the flood zone first',
       paragraphs: [
-        'Of 70 single-family parcels, 59 map in FEMA Zone X, 10 in the shaded Zone X (the 0.2% annual chance area) and 1 in Zone AE, the high-risk zone, where lenders require flood insurance. Look up the specific address before you make an offer, and have an older house inspected closely.',
+        'Of 70 single-family parcels, 59 map in FEMA Zone X, 10 in the shaded Zone X (the 0.2% annual chance area) and 1 in Zone AE, a high-risk zone. Flood insurance is generally required there when the loan is federally backed or federally regulated, and a lender may require it in other zones too. Look up the specific address before you make an offer, and have an older house inspected closely.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -140,7 +140,7 @@ export const BELAIR: LocalGuide = {
     { q: 'Which streets are in Belair?', a: 'Plymouth Road and Pilgrim Road, between South Dixie Highway and South Flagler Drive, plus a few lots on South Olive Avenue. The map on this page shows the line.' },
     { q: 'Is every house in Belair historic?', a: 'No. The City’s survey counts 88 contributing buildings, and many post-war houses were built on lots left empty in the Depression. Check the status of the specific address before you plan work.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Belair in a flood zone?', a: 'Mostly not. Of 70 single-family parcels, 1 maps in the high-risk Zone AE and 10 in the shaded 0.2% annual chance zone. Check the FEMA map for the address.' },
+    { q: 'Is Belair in a flood zone?', a: 'Mostly not. Of 70 single-family parcels, 1 maps in the high-risk Zone AE and 10 in the shaded 0.2% annual chance zone. Zone X homes can still flood; check the FEMA map for the address.' },
     { q: 'Which schools serve Belair?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

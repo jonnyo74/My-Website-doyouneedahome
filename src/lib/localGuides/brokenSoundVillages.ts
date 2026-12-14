@@ -147,7 +147,7 @@ export const BROKEN_SOUND_VILLAGES: VillageRecord[] = [
   },
   {
     name: 'Laurel Pointe',
-    type: 'Townhome or villa',
+    type: 'Single-family',
     homes: 107,
     built: '1990 to 1992',
     note: 'Patio homes with a small attached section, in the southwest by the lake.',
