@@ -116,3 +116,10 @@ test('no search on the site uses a filter name Ylopo ignores', () => {
   )
   assert.deepEqual(hits, [])
 })
+
+// Ylopo has no Port Salerno city (its homes are Stuart listings), so a
+// city=Port Salerno search shows nothing. Links use YLOPO_CITY_SEARCHES instead.
+test('no search link asks Ylopo for a Port Salerno city', () => {
+  const files = ['src/lib/communities.ts', 'src/lib/articles.ts']
+  for (const f of files) assert.doesNotMatch(read(f), /\[city\]=Port%20Salerno/, f)
+})
