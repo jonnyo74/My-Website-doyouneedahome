@@ -7,6 +7,7 @@ import { DELAIRE } from './delaire.ts'
 import { EL_CID } from './elCid.ts'
 import { FLAMINGO_PARK } from './flamingoPark.ts'
 import { GRANDVIEW_HEIGHTS } from './grandviewHeights.ts'
+import { HARBOUR_ISLES } from './harbourIsles.ts'
 import { HISTORIC_NORTHWEST } from './historicNorthwest.ts'
 import { JUPITER_ISLAND } from './jupiterIsland.ts'
 import { JUPITER_YACHT_CLUB } from './jupiterYachtClub.ts'
@@ -40,6 +41,8 @@ export const LOCAL_GUIDES: LocalGuide[] = [
   HISTORIC_NORTHWEST, NORTHWOOD_HARBOR, WEST_NORTHWOOD, VEDADO,
   // Community batch 3 (2026-12-12): premium rebuilds of five legacy pages.
   JUPITER_ISLAND, JUPITER_YACHT_CLUB, DELAIRE, SEVEN_BRIDGES, SEAGATE,
+  // North Palm Beach (2026-12-12): name scope kept to the recorded plat line.
+  HARBOUR_ISLES,
 ]
 
 export function getLocalGuide(slug: string): LocalGuide | undefined {
