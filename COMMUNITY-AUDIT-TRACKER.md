@@ -330,7 +330,7 @@ Research: `docs/historic-wpb/`.
 | West Northwood | /communities/west-northwood | Live (2026-12-12, PR #260) | Batch 3, HD-08. 18 houses on 36th Street; no written history online, so the page keeps to City and county records. Listings usually empty |
 | Vedado-Hillcrest | /communities/vedado | Live (2026-12-12, PR #260) | Batch 3, HD-15. Nomination, including the state letter on the Hillcrest removals. Post-war district; interim hero is a 1920s stucco house |
 
-### Historic collection quality pass (2026-12-12, branch feat/historic-final-upgrade, live after merge)
+### Historic collection quality pass (2026-12-12, PR #265, live, checked 2026-12-14)
 
 All 16 pages: El Cid now lists only homes inside its City line (this replaces the search limitation in the Batch 1 row below);
 district guides show listings directly under a compact hero; empty districts offer alerts, recent sales and nearby guides;

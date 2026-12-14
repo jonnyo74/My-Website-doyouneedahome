@@ -1,7 +1,7 @@
 # Historic West Palm Beach quality pass: final report
 
-Date: 2026-12-12. Branch: `feat/historic-final-upgrade`. **Not deployed. Nothing below is verified in
-production.** "Tested" means on a local production build (no CRM key) unless stated.
+Date: 2026-12-12. Merged as PR #265 and **checked on the live site 2026-12-14**. Unless a row says
+"live", "Tested" means on a local production build (no CRM key).
 
 I do not claim the 96 to 98 target. The code and copy problems that were confirmed are fixed, but
 14 guides still use illustrative photos, and Lighthouse, live CRM routing and the live pages are untested.
@@ -148,7 +148,10 @@ and the outline of a future analyzer (not built). Not survey-grade, and not a me
 | Lighthouse, field performance | Not tested. One lab reading of layout shift on the hub: 0 |
 | Keyboard, focus, screen reader, touch targets | Not tested. A few links and controls are under 24 px tall |
 | Structured data rich-result validator | Not tested |
-| Live site | Not tested |
+| Live: 16 pages, city page, method page | All return 200 with one H1, canonical and valid JSON-LD; method page in the sitemap and linked from the hub and guides |
+| Live: listings feed | 80 active, 132 sales on 2026-12-14 |
+| Live: widths 360, 390, 768, 1440 (hub, El Cid, Vedado, Prospect) | No horizontal overflow |
+| Live: GA4 events queued in the page | Listings view and empty-inventory view captured; receipt in GA4 not checked |
 
 ## G. Photography
 
@@ -163,6 +166,6 @@ could not be placed. Shot list: `photo-list.md`.
 - Shared pages: community template (portal promise), West Palm Beach entry, sitemap.
 - Docs: playbook renamed to `historic-community-development-playbook.md`; `AGENTS.md` and `CLAUDE.md` references updated; noise record, photo list, audit tracker.
 
-**Your tasks:** merge; then check the live pages; send one test lead with a test contact if you want the CRM
+**Your tasks:** send one test lead with a test contact if you want the CRM
 path verified; register `district` and `page_name` as GA4 custom dimensions; get broker review of brokerage
 identification; ask the City for Northwood Harbor's adopted ordinance; shoot the photo list.
