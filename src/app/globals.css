@@ -229,3 +229,11 @@ html[data-cta-hide] iframe[name="widgetCta"] {
     display: none !important;
   }
 }
+
+/* Ylopo listing cards print the town and the Beds/Baths/Sqft labels in #a0a0a0,
+   2.6:1 on white (WCAG 1.4.3 needs 4.5:1). Slate-500 is 4.8:1 and keeps the
+   same quiet look. Color only; the vendor layout is untouched. */
+.YLOPO_resultsWidget .gallery-card-b-address-block .locality span,
+.YLOPO_resultsWidget .summary-info .label {
+  color: #64748b !important;
+}
