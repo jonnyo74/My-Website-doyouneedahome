@@ -190,8 +190,12 @@ export default function Header() {
             </div>
           </NavDropdown>
 
+          {/* No viewport prefetch on these three: their payloads preload ~10 MB of
+              headshots and article heroes, which every page then paid for on load
+              (measured on /sun-shade). Hover still prefetches. */}
           <Link
             href="/team"
+            prefetch={false}
             aria-current={current('/team')}
             className="text-sm font-medium text-slate-700 transition hover:text-gold-600"
           >
@@ -199,6 +203,7 @@ export default function Header() {
           </Link>
           <Link
             href="/testimonials"
+            prefetch={false}
             aria-current={current('/testimonials')}
             className="text-sm font-medium text-slate-700 transition hover:text-gold-600"
           >
@@ -206,6 +211,7 @@ export default function Header() {
           </Link>
           <Link
             href="/blog"
+            prefetch={false}
             aria-current={current('/blog')}
             className="text-sm font-medium text-slate-700 transition hover:text-gold-600"
           >
