@@ -148,7 +148,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Golf: a course through one, none in the other',
         paragraphs: [
           `The largest difference is the golf course. One runs through Bay Hill Estates: by county parcel lines, ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots border the golf land, taking a lot as bordering when its edge lies within about 5 meters of a golf parcel. PGA National Resort is rebuilding it as Triple Stick Golf Club, a private club. As the operator’s page read on December 15, 2026, the course was due to open in late fall 2026 and the clubhouse was anticipated in 2028, and the county’s 2026 aerial photography shows the course as re-graded ground.`,
-          'A Bay Hill buyer has questions a Steeplechase buyer does not: does this lot border the golf land, where do the rebuilt holes and cart paths fall beside it, how much construction is left, and whether owning a home brings any right, priority or obligation to join. The operator’s page describes a private club and says nothing about homeowners, so put that last question to the club and to the association.',
+          'A Bay Hill buyer has questions a Steeplechase buyer does not: does this lot border the golf land, where do the rebuilt holes and paths fall beside it, how much construction is left, and whether owning a home brings any right, priority or obligation to join. The operator’s page describes a private club and says nothing about homeowners, so put that last question to the club and to the association.',
           'Steeplechase has no golf course inside the community. By the county’s land-use codes, its plat holds houses, empty lots, common land, district land and a single commercial parcel on Bee Line Highway, and no golf or club land. Golf for a Steeplechase owner means a club elsewhere, on that club’s terms; our country club hub sets out who has to join at each.',
         ],
         links: [{ label: 'Palm Beach County country club communities', href: CLUBS_HUB_PATH }],
@@ -256,14 +256,14 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Water and septic',
         paragraphs: [
           `Both are in Seacoast Utility Authority’s service area. Seacoast’s November 2024 service-line inventory covers all ${H.homes} Horseshoe Acres homes and 312 of the ${S.homes} in Steeplechase; the two without are recent builds, from 2021 and 2024, newer than the inventory.`,
-          'Septic is the question in both. Health Department records list septic permits for 88 homes in Steeplechase and 74 in Horseshoe Acres, plus, in Horseshoe Acres, two permits from 2015 for abandoning a septic system. For the remaining homes in each, the inventory holds an estimate rather than a record. Before you buy, ask for the septic permit and service history, and have the system inspected.',
+          'Septic is the question in both. Health Department records list septic permits for 88 homes in Steeplechase and 74 in Horseshoe Acres, plus, in Horseshoe Acres, two permits from 2015 for abandoning a septic system. For the remaining homes in each, the Health Department’s inventory holds an estimate rather than a record. Before you buy, ask for the septic permit and service history, and have the system inspected.',
         ],
       },
       {
         heading: 'Location, and the names on the records',
         paragraphs: [
           `The two share a boundary. Northlake Boulevard runs along Horseshoe Acres’ north edge; Steeplechase is framed by Northlake Boulevard, Bee Line Highway and North Haverhill Road. By free-flow estimate, Horseshoe Acres is about ${H.miles} miles and ${H.minutes} minutes from Palm Beach Gardens City Hall, and Steeplechase about ${S.miles} miles and ${S.minutes} minutes.`,
-          'The names are a trap. Steeplechase is recorded as one plat, Horseshoe Acres West Replat, Plat Book 41, Page 193, and the MLS files some Steeplechase listings under Horseshoe Acres West: those homes are in Steeplechase, not Horseshoe Acres. Horseshoe Acres was never recorded as a plat, apart from its Shenandoah Addition, whose corrective plat sits at Plat Book 56, Page 115. The listings on each community’s page are kept to its own outline, so each shows only its own homes.',
+          'The names are a trap. Steeplechase is recorded as one plat, Horseshoe Acres West Replat, Plat Book 41, Page 193, and the MLS files some Steeplechase listings under Horseshoe Acres West: those homes are in Steeplechase, not Horseshoe Acres. Horseshoe Acres is an unrecorded subdivision, apart from its Shenandoah Addition, whose corrective plat sits at Plat Book 56, Page 115. The listings on each community’s page are kept to its own outline, so each shows only its own homes.',
         ],
       },
       {
@@ -312,7 +312,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Two plats, two associations',
         paragraphs: [
-          'Bay Hill Estates’ four recorded plats carry the name Stonewal Estates, with a single L. The Preserve has a single recorded plat of its own (Plat Book 110, Page 16), filed under the name Bayhill Estates PUD; that plat holds The Preserve and nothing else. No parcel in the county’s records belongs to both.',
+          'Bay Hill Estates’ four recorded plats carry the name Stonewal Estates, with a single L. The Preserve has a single recorded plat of its own (Plat Book 110, Page 16). It is filed as Bayhill Estates PUD, yet none of the original Bay Hill Estates lots is on it: every lot on it is a Preserve lot, though a separately owned golf parcel also lies inside it. No parcel in the county’s records belongs to both.',
           'Each has its own association. Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas; Preserve at Bay Hill Estates HOA, Inc. took title to The Preserve’s common areas on November 25, 2013. The City’s list shows both as professionally managed. Ask a Preserve seller whether owners there also belong to, or pay into, any other association, and read the documents of the one that governs the lot you are considering.',
         ],
       },
@@ -328,15 +328,15 @@ export const COMPARISONS: Comparison[] = [
         heading: 'The golf course, and the golf parcel',
         paragraphs: [
           `A golf course runs through Bay Hill Estates: county parcel lines put ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots against the golf land. PGA National Resort is rebuilding it as Triple Stick Golf Club, a private club; the operator’s page, read on December 15, 2026, gave the course’s opening as late fall 2026 and the clubhouse as anticipated in 2028. Its page is silent on homeowners, so take one question to the club and to the association alike: whether owning a home brings any right, priority or obligation to join.`,
-          'No course runs through The Preserve. In the county’s records, one golf-course parcel of about 12 acres lies inside its plat, owned by a separate party rather than the association, and it borders none of The Preserve’s lots. Ask the association what that parcel is for, and whether a home there carries any golf membership right or obligation.',
+          'No course runs through The Preserve. In the county’s records, one golf-course parcel of about 12 acres lies inside its plat, owned by a separate party rather than the association, and it borders none of The Preserve’s lots. Ask what that parcel is for, and whether a home there carries any golf membership right or obligation.',
           'So for most Bay Hill lots the course, and for now its rebuild, runs beside the lot: check on a current survey where the lot meets the golf land, and ask how the holes and paths will run beside it. In The Preserve, look at what lies behind the lot: water, the wetland tract or another house.',
         ],
       },
       {
         heading: 'Gate and amenities',
         paragraphs: [
-          'Bay Hill Estates’ gate is a guard gate at 9100 Bay Hill Drive, staffed 24 hours a day by the City’s association list (April 2026 entry). For The Preserve, ask how its entrances work: is there a gate, who staffs it, and how are guests and deliveries let in?',
-          'The Preserve’s association holds a natural tract of about 169 acres, plus a 7-acre piece; the county’s 2026 aerial photography shows it as wetland with tree islands, and shows tennis courts by the lake near the homes. Ask either association what it owns and maintains, who may use it, and what its assessment covers. We print no fee figures; ask us and we will request them.',
+          'Bay Hill Estates’ gate is a guard gate at 9100 Bay Hill Drive, staffed 24 hours a day, according to the City’s association list (April 2026 entry). For The Preserve, ask how its entrances work: is there a gate, who staffs it, and how are guests and deliveries let in?',
+          'The Preserve’s association holds a common area of 169 acres, plus a 7-acre piece; the county’s 2026 aerial photography shows it as wetland with tree islands, and shows tennis courts by the lake near the homes. Ask either association what it owns and maintains, who may use it, and what its assessment covers. We print no fee figures; ask us and we will request them.',
         ],
       },
       {

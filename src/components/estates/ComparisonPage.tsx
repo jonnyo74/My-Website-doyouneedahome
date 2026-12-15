@@ -20,8 +20,6 @@ import { SITE_URL } from '@/lib/site'
 const REVIEWED = { text: 'December 15, 2026', iso: '2026-12-15' }
 /** County parcel layer, last edited (facts.ts PARCELS). */
 const RECORDS = 'December 14, 2026'
-/** The form's section, the hub's own id. "Ask us" cells link here and tick their community. */
-
 
 function CellBody({ slug, name, label, cell }: { slug: string; name: string; label: string; cell: Cell }) {
   if (cell.askUs) {
