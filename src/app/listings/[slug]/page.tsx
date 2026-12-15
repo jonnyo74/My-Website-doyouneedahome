@@ -9,6 +9,7 @@ import OpenHouseBanner from './OpenHouseBanner'
 import ListingVideo from './ListingVideo'
 import YlopoInit from '@/components/YlopoInit'
 import ListingSunShade from '@/components/ListingSunShade'
+import SandalwoodMap from '@/components/SandalwoodMap'
 import YlopoResultsWidget from '@/components/YlopoResultsWidget'
 import { SITE_URL } from '@/lib/site'
 
@@ -428,7 +429,7 @@ export default async function ListingPage({ params }: Props) {
               <div>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
-                    Photos{listing.photos.length > 0 ? ` (${listing.photos.length + (heroPhoto ? 1 : 0)})` : ''}
+                    Photos{listing.photos.length > 0 ? ` (${listing.photos.length + (listing.photosLower?.photos.length ?? 0) + (heroPhoto ? 1 : 0)})` : ''}
                   </p>
                   {listing.virtualTourUrl && (
                     <ExtLink
@@ -819,6 +820,38 @@ export default async function ListingPage({ params }: Props) {
                       ))}
                     </div>
                   )}
+                </div>
+              )}
+
+              {/* Neighborhood map — static SVG from county GIS, drawn per community */}
+              {listing.neighborhoodMap === 'sandalwood-estates' && (
+                <div>
+                  <h2 className="font-serif text-2xl font-semibold text-slate-900">The Neighborhood</h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">
+                    Sandalwood Estates is 364 townhomes around Sandalwood Circle, with Burns Road along the north side and
+                    Alternate A1A a short way west. The court and playground sit in the green space at the center of the loop.
+                  </p>
+                  <div className="mt-5">
+                    <SandalwoodMap />
+                  </div>
+                </div>
+              )}
+
+              {/* Second gallery, after the location section */}
+              {listing.photosLower && listing.photosLower.photos.length > 0 && (
+                <div>
+                  <h2 className="font-serif text-2xl font-semibold text-slate-900">{listing.photosLower.heading}</h2>
+                  {listing.photosLower.intro && (
+                    <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">{listing.photosLower.intro}</p>
+                  )}
+                  <div className="mt-5 grid grid-cols-2 gap-1.5 overflow-hidden rounded-2xl sm:grid-cols-3 lg:grid-cols-4">
+                    {listing.photosLower.photos.map((photo) => (
+                      <ExtLink key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-105" />
+                      </ExtLink>
+                    ))}
+                  </div>
                 </div>
               )}
 

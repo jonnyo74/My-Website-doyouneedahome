@@ -175,6 +175,12 @@ export interface Listing {
   // photos aren't shot in the 1.91:1 ratio social platforms expect.
   ogImage?: ListingPhoto
   photos: ListingPhoto[]
+  // A second gallery, shown near the bottom of the page after the location
+  // section, for listings whose photos tell two stories (downstairs up top,
+  // upstairs below). Optional: most listings keep one gallery.
+  photosLower?: { heading: string; intro?: string; photos: ListingPhoto[] }
+  // Which static neighborhood map to draw in the location section.
+  neighborhoodMap?: 'sandalwood-estates'
   communityPhotos?: CaptionedPhoto[]
   // A two-story plan needs a sheet per floor, so this is a list rather than the
   // single image it started as.
@@ -684,24 +690,31 @@ export const listings: Listing[] = [
       { src: '/images/listings/603-6th-court/17-kitchen-4.jpg', alt: 'Kitchen with breakfast counter and stainless steel appliances' },
       { src: '/images/listings/603-6th-court/18-kitchen-5.jpg', alt: 'Kitchen counter looking toward the courtyard sliding doors' },
       { src: '/images/listings/603-6th-court/19-half-bath-laundry.jpg', alt: 'First-floor half bath with stacked washer and dryer' },
-      { src: '/images/listings/603-6th-court/20-stairwell-1.jpg', alt: 'Staircase to the second floor' },
-      { src: '/images/listings/603-6th-court/21-stairwell-2.jpg', alt: 'View down the stairwell from the second floor' },
-      { src: '/images/listings/603-6th-court/22-upstairs-landing.jpg', alt: 'Upstairs landing with doors to the bedrooms' },
-      { src: '/images/listings/603-6th-court/23-primary-bedroom-1.jpg', alt: 'Primary bedroom with mirrored closet doors' },
-      { src: '/images/listings/603-6th-court/24-primary-bedroom-2.jpg', alt: 'Primary bedroom with ceiling fan and mirrored closets' },
-      { src: '/images/listings/603-6th-court/25-primary-bedroom-3.jpg', alt: 'Primary bedroom with sliding glass doors to the balcony' },
-      { src: '/images/listings/603-6th-court/26-primary-bath-1.jpg', alt: 'Primary bathroom with granite vanity and a large mirror' },
-      { src: '/images/listings/603-6th-court/27-primary-bath-2.jpg', alt: 'Primary bathroom shower with glass enclosure' },
-      { src: '/images/listings/603-6th-court/28-primary-balcony-1.jpg', alt: 'Primary bedroom balcony overlooking the community greenery' },
-      { src: '/images/listings/603-6th-court/29-primary-balcony-2.jpg', alt: 'Primary balcony with iron railing and sliding glass doors' },
-      { src: '/images/listings/603-6th-court/30-guest-bedroom-1.jpg', alt: 'Second bedroom with vanity area and mirrored closet' },
-      { src: '/images/listings/603-6th-court/31-guest-bedroom-2.jpg', alt: 'Second bedroom with sitting chair and mirrored closet' },
-      { src: '/images/listings/603-6th-court/32-guest-bedroom-3.jpg', alt: 'Second bedroom with mirrored closet and sliding doors to the balcony' },
-      { src: '/images/listings/603-6th-court/33-guest-bedroom-4.jpg', alt: 'Second bedroom with sliding glass doors to the balcony' },
-      { src: '/images/listings/603-6th-court/34-guest-balcony-1.jpg', alt: 'Second bedroom balcony beside the building’s shingled facade' },
-      { src: '/images/listings/603-6th-court/35-guest-balcony-2.jpg', alt: 'Second bedroom balcony overlooking the courtyard' },
-      { src: '/images/listings/603-6th-court/36-guest-bath.jpg', alt: 'Second full bathroom with granite vanity' },
     ],
+    photosLower: {
+      heading: 'Upstairs: Bedrooms, Balconies & Baths',
+      intro: 'Both bedrooms are on the second floor, and each opens onto its own balcony above the courtyard.',
+      photos: [
+        { src: '/images/listings/603-6th-court/20-stairwell-1.jpg', alt: 'Staircase to the second floor' },
+        { src: '/images/listings/603-6th-court/21-stairwell-2.jpg', alt: 'View down the stairwell from the second floor' },
+        { src: '/images/listings/603-6th-court/22-upstairs-landing.jpg', alt: 'Upstairs landing with doors to the bedrooms' },
+        { src: '/images/listings/603-6th-court/23-primary-bedroom-1.jpg', alt: 'Primary bedroom with mirrored closet doors' },
+        { src: '/images/listings/603-6th-court/24-primary-bedroom-2.jpg', alt: 'Primary bedroom with ceiling fan and mirrored closets' },
+        { src: '/images/listings/603-6th-court/25-primary-bedroom-3.jpg', alt: 'Primary bedroom with sliding glass doors to the balcony' },
+        { src: '/images/listings/603-6th-court/26-primary-bath-1.jpg', alt: 'Primary bathroom with granite vanity and a large mirror' },
+        { src: '/images/listings/603-6th-court/27-primary-bath-2.jpg', alt: 'Primary bathroom shower with glass enclosure' },
+        { src: '/images/listings/603-6th-court/28-primary-balcony-1.jpg', alt: 'Primary bedroom balcony overlooking the community greenery' },
+        { src: '/images/listings/603-6th-court/29-primary-balcony-2.jpg', alt: 'Primary balcony with iron railing and sliding glass doors' },
+        { src: '/images/listings/603-6th-court/30-guest-bedroom-1.jpg', alt: 'Second bedroom with vanity area and mirrored closet' },
+        { src: '/images/listings/603-6th-court/31-guest-bedroom-2.jpg', alt: 'Second bedroom with sitting chair and mirrored closet' },
+        { src: '/images/listings/603-6th-court/32-guest-bedroom-3.jpg', alt: 'Second bedroom with mirrored closet and sliding doors to the balcony' },
+        { src: '/images/listings/603-6th-court/33-guest-bedroom-4.jpg', alt: 'Second bedroom with sliding glass doors to the balcony' },
+        { src: '/images/listings/603-6th-court/34-guest-balcony-1.jpg', alt: 'Second bedroom balcony beside the building’s shingled facade' },
+        { src: '/images/listings/603-6th-court/35-guest-balcony-2.jpg', alt: 'Second bedroom balcony overlooking the courtyard' },
+        { src: '/images/listings/603-6th-court/36-guest-bath.jpg', alt: 'Second full bathroom with granite vanity' },
+      ],
+    },
+    neighborhoodMap: 'sandalwood-estates',
 
     listingAgent: { ...CHRISTINE, role: 'Listing Agent' },
     coListingAgent: { ...JOHN, role: 'Co-Listing Agent' },
