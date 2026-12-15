@@ -6,20 +6,30 @@
 // The authorized live QA pass is scripts/abacoa-live-qa.mjs.
 
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import fixture from '../../scripts/fixtures/abacoa-ylopo-2026-11-18.json' with { type: 'json' }
 import {
   ABACOA_SCOPES,
   CARD_LIMIT,
+  MAX_SCOPE_PAGES,
+  PROVIDER_PAGE_SIZE,
   classifyProbe,
   getAbacoaScope,
   inScope,
+  isEligibleFor,
   isEligibleType,
   isStrictActive,
   scopeFullSearchUrl,
+  readScopePages,
+  scopePageSearch,
+  scopePageUrl,
   scopeProbeUrl,
   scopeSearch,
   selectCards,
+  type AbacoaScope,
+  type PageAnswer,
+  type PagedOutcome,
   type ProviderListing,
 } from './abacoaScopes.ts'
 
@@ -332,5 +342,153 @@ describe('alert scope', () => {
       assert.ok(s.locations.length > 0)
       assert.ok(scopeFullSearchUrl(s).includes(encodeURIComponent(s.locations[0].community ?? s.locations[0].neighborhood ?? s.locations[0].subdivision ?? '')))
     }
+  })
+})
+
+// ── Bounded paging (opt-in, estates batch 1 Task 4) ──────────────────────────
+// A scope whose provider names also return a neighbour's homes (Bay Hill Estates
+// and The Preserve) cannot trust one page: the neighbour's rows can fill it and
+// are then hidden by the line. Paged scopes read provider pages until six cards,
+// the end of the rows or MAX_SCOPE_PAGES. Widget and count are one computation.
+
+describe('bounded paging', () => {
+  const RING: [number, number][] = [[-80.3, 26.7], [-80.2, 26.7], [-80.2, 26.8], [-80.3, 26.8], [-80.3, 26.7]]
+  const paged: AbacoaScope = {
+    slug: 'paged-test',
+    name: 'Test Estates',
+    kind: 'hub',
+    status: 'verified',
+    evidence: [],
+    locations: [{ subdivision: 'Test Estates', city: 'West Palm Beach', state: 'FL' }],
+    cities: ['WEST PALM BEACH'],
+    within: RING,
+    requirePosition: true,
+    paged: true,
+  }
+  const landScope: AbacoaScope = { ...paged, slug: 'paged-test-land', propertyTypes: ['land'] }
+  /** A row filed under the scope's name; `inside` false puts it in the neighbour, outside the line. */
+  const r = (mls: string, o: { inside?: boolean; status?: string; type?: string; sub?: string } = {}): ProviderListing => ({
+    id: mls,
+    mlsNumber: mls,
+    address: { city: 'West Palm Beach' },
+    addressStandard: { latitude: 26.75, longitude: o.inside === false ? -80.1 : -80.25 },
+    listingAttribute: { subdivisionInfo: [o.sub ?? 'TEST ESTATES'] },
+    listingStatus: { displayStatus: o.status ?? 'Active' },
+    listingPropertyType: { displayPropertyType: o.type ?? 'Residential' },
+  })
+  const many = (prefix: string, n: number, o: Parameters<typeof r>[1] = {}) => Array.from({ length: n }, (_, i) => r(`${prefix}${i}`, o))
+  /** A fake provider that answers page n with pages[n - 1] (or nothing) and records every request. */
+  const feed = (pages: (ProviderListing[] | PageAnswer)[]) => {
+    const asked: number[] = []
+    const fetchPage = async (n: number): Promise<PageAnswer> => {
+      asked.push(n)
+      const p = pages[n - 1] ?? []
+      return Array.isArray(p) ? { raw: p } : p
+    }
+    return { asked, fetchPage }
+  }
+  const ids = (o: PagedOutcome) => (o.state === 'results' ? o.cards.map((c) => c.mlsNumber) : [])
+
+  it('caps the pages at five or fewer, ten rows a page', () => {
+    assert.ok(Number.isInteger(MAX_SCOPE_PAGES) && MAX_SCOPE_PAGES >= 2 && MAX_SCOPE_PAGES <= 5, String(MAX_SCOPE_PAGES))
+    assert.deepEqual(scopePageSearch(paged, 2), { ...scopeSearch(paged, PROVIDER_PAGE_SIZE), page: 2 })
+    assert.deepEqual(scopePageSearch(landScope, 1).propertyTypes, ['land'])
+    const url = new URL(scopePageUrl(paged, 3, 'cb'))
+    assert.deepEqual(JSON.parse(url.searchParams.get('s')!), scopePageSearch(paged, 3))
+    assert.equal(url.searchParams.get('callback'), 'cb')
+  })
+
+  it('page 1 all neighbour rows, page 2 the community\'s own: shows its own rows, never the empty state', async () => {
+    const { asked, fetchPage } = feed([many('N', 10, { inside: false }), many('OWN', 3)])
+    const out = await readScopePages(paged, fetchPage)
+    assert.equal(out.state, 'results')
+    assert.deepEqual(ids(out), ['OWN0', 'OWN1', 'OWN2'])
+    // The count the page reports is the cards it shows.
+    assert.ok(out.state === 'results' && out.count === out.cards.length && !out.partial)
+    assert.deepEqual(asked, [1, 2])
+  })
+
+  it('all neighbour rows up to the page cap: the empty state, and no request beyond the cap', async () => {
+    const { asked, fetchPage } = feed(Array.from({ length: MAX_SCOPE_PAGES + 3 }, (_, p) => many(`P${p}N`, 10, { inside: false })))
+    const out = await readScopePages(paged, fetchPage)
+    assert.deepEqual(out, { state: 'empty', comingSoon: 0, pagesRead: MAX_SCOPE_PAGES })
+    assert.deepEqual(ids(out), [])
+    assert.deepEqual(asked, Array.from({ length: MAX_SCOPE_PAGES }, (_, i) => i + 1))
+  })
+
+  it('stops as soon as six cards are found', async () => {
+    const { asked, fetchPage } = feed([many('A', 10), many('B', 10)])
+    const out = await readScopePages(paged, fetchPage)
+    assert.deepEqual(ids(out), ['A0', 'A1', 'A2', 'A3', 'A4', 'A5'])
+    assert.ok(out.state === 'results' && out.count === CARD_LIMIT)
+    assert.deepEqual(asked, [1])
+  })
+
+  it('stops when the provider runs out of rows or repeats a page', async () => {
+    const short = feed([[...many('N', 4, { inside: false }), r('OWN')]])
+    assert.deepEqual(ids(await readScopePages(paged, short.fetchPage)), ['OWN'])
+    assert.deepEqual(short.asked, [1])
+    const same = many('N', 10, { inside: false })
+    const repeat = feed([same, same, same])
+    assert.equal((await readScopePages(paged, repeat.fetchPage)).state, 'empty')
+    assert.deepEqual(repeat.asked, [1, 2])
+  })
+
+  it('never claims empty when a page fails before the read is done', async () => {
+    const t = feed([{ failure: 'timeout' }])
+    assert.deepEqual(await readScopePages(paged, t.fetchPage), { state: 'unavailable', reason: 'timeout', pagesRead: 0 })
+    const neighbourThenError = feed([many('N', 10, { inside: false }), { failure: 'error' }])
+    assert.deepEqual(await readScopePages(paged, neighbourThenError.fetchPage), { state: 'unavailable', reason: 'error', pagesRead: 1 })
+    const malformed = feed([{ raw: { error: 'nope' } }])
+    assert.equal((await readScopePages(paged, malformed.fetchPage)).state, 'unavailable')
+    // Cards already found are still shown, marked partial.
+    const ownThenError = feed([[...many('N', 8, { inside: false }), r('OWN0'), r('OWN1')], { failure: 'error' }])
+    const out = await readScopePages(paged, ownThenError.fetchPage)
+    assert.deepEqual(ids(out), ['OWN0', 'OWN1'])
+    assert.ok(out.state === 'results' && out.partial && out.count === 2)
+  })
+
+  it('refuses to vouch for a page that carries rows outside the scope\'s names', async () => {
+    const { fetchPage } = feed([many('N', 10, { inside: false }), [r('X', { sub: 'SOMEWHERE ELSE' })]])
+    assert.deepEqual(await readScopePages(paged, fetchPage), { state: 'unavailable', reason: 'out-of-scope', pagesRead: 2 })
+  })
+
+  it('counts Coming Soon rows but never shows them, and merges a home entered twice', async () => {
+    const soon = feed([[r('S1', { status: 'Coming Soon' }), r('S2', { status: 'Coming Soon' })]])
+    assert.deepEqual(await readScopePages(paged, soon.fetchPage), { state: 'empty', comingSoon: 2, pagesRead: 1 })
+    const dup = feed([[...many('N', 9, { inside: false }), r('D1')], [r('D1'), r('D2')]])
+    assert.deepEqual(ids(await readScopePages(paged, dup.fetchPage)), ['D1', 'D2'])
+  })
+
+  it('is off unless a scope opts in: only the estate scopes page', () => {
+    for (const s of Object.values(ABACOA_SCOPES)) assert.equal(s.paged, undefined, s.slug)
+    const files = readdirSync('src/lib', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'))
+    const optIn = files.filter((f) => /\bpaged: true\b/.test(readFileSync(`src/lib/${f}`, 'utf8'))).map((f) => f.replace(/\\/g, '/'))
+    assert.deepEqual(optIn, ['estates/scopes.ts'])
+  })
+})
+
+describe('land and homes eligibility (estates batch 1 Task 4)', () => {
+  const base = (): AbacoaScope => ({ ...scope('tuscany') })
+  const land = (): AbacoaScope => ({ ...scope('tuscany'), slug: 'tuscany-land', propertyTypes: ['land'] })
+  const typed = (mls: string, type: string) => listing({ mls, sub: 'Tuscany At Abacoa', type })
+
+  it('a land scope takes land rows only; every other scope never takes land', () => {
+    for (const t of ['Land', 'Land & Docks', 'Vacant Land']) {
+      assert.equal(isEligibleFor(typed('L', t), land()), true, t)
+      assert.equal(isEligibleFor(typed('L', t), base()), false, t)
+    }
+    for (const t of ['Residential', 'Condominium']) {
+      assert.equal(isEligibleFor(typed('H', t), land()), false, t)
+      assert.equal(isEligibleFor(typed('H', t), base()), true, t)
+    }
+    for (const t of ['Commercial Land', 'Residential Rental', 'Business'])
+      assert.equal(isEligibleFor(typed('X', t), land()), false, t)
+  })
+
+  it('selectCards: land rows become cards in a land scope and never in a homes scope', () => {
+    const mixed = [typed('L1', 'Land'), typed('H1', 'Residential'), typed('L2', 'Land & Docks'), typed('H2', 'Residential')]
+    assert.deepEqual(selectCards(mixed, land()).map((x) => x.mlsNumber), ['L1', 'L2'])
+    assert.deepEqual(selectCards(mixed, base()).map((x) => x.mlsNumber), ['H1', 'H2'])
   })
 })

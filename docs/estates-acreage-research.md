@@ -620,14 +620,29 @@ Acreage but whose fallback geocode lands on Rustic Lakes' 86th Road North stays 
 row with a matching name 50 m outside a line is hidden; "Horseshoe Acres West" rows never
 reach Horseshoe Acres.
 
-**Open.** Bay Hill Estates and The Preserve share provider names, so each widget's six
-newest rows include the neighbour's homes, which are hidden: on the probe date the Bay Hill
-widget showed 4 of its 9 homes and The Preserve's 2 of its 4, and either would show the
-empty state if all six rows were the neighbour's. Task 4 closes it with bounded paging:
-read provider pages until six in-scope rows are found or the pages run out, the same in the
-widget and its probe (a larger `limit` alone is not the fix: `abacoaScopes.ts` documents
-the listings API as returning at most ten rows per page). Until then both scopes stay at
-status `provider-evidence`. Every estate scope also fails closed on a row with no map
+**Closed in Task 4 (bounded paging).** Bay Hill Estates and The Preserve share provider
+names, so a widget that reads one page of six rows gets the neighbour's homes too, which
+the line hides: on the probe date the Bay Hill widget showed 4 of its 9 homes and The
+Preserve's 2 of its 4, and either would have shown the empty state if all six rows were the
+neighbour's. Every estate homes and land scope is now `paged`: the page reads provider
+pages of ten until six in-scope cards, a short page or five pages (`MAX_SCOPE_PAGES`), and
+draws those cards itself (`readScopePages`, one read for the cards and the count). Live
+re-run 2026-12-15: Bay Hill drew 6 cards from page 1 (7 of its 10 rows inside); The
+Preserve read 2 pages (10 + 1 rows) and drew all 4 of its homes; both land sections read
+one empty page. Both scopes are `verified`. Their full-search links still open both
+communities, so every link to them names both: "Search Bay Hill Estates and The Preserve at
+Bay Hill Estates together" (listings, land) and "View Recently Sold Homes in ..." (sold), from
+`fullSearchCovers`.
+
+**Row cap, re-tested 2026-12-15.** `abacoaScopes.ts` used to say the listings API returns at
+most ten rows per page whatever `limit` says. It does not: `limit` is honoured up to 100
+(Bay Hill homes limit 50 → 13 rows, the Abacoa hub limit 50 → 36, ZIP 33412 limit 100 →
+100), and any limit above 100 is answered with 10 rows (101, 150 and 200 all gave 10). Page n
+returns rows (n − 1) × limit + 1 onward (limit 10 pages 1 + 2 = the limit-50 answer, in
+order; limit 6 pages 1 and 2 share no row), and a page past the end is empty (no "nearby"
+fallback). Paged reads use ten rows a page.
+
+Every estate scope also fails closed on a row with no map
 position (`requirePosition`), since the shared names alone cannot place it. Also: a listing filed under a name no agent has used yet will be
 missed until the name is added, and the sold sweep reaches back only to 2025-10 (33412) and
 2026-06 (33418), so rarer older names may exist.

@@ -77,7 +77,9 @@ export default function CommunitySoldSection({
               />
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <ExtLink href={config.fullSearchUrl} {...ext} className={btnPrimary}>View All Recently Sold Homes →</ExtLink>
+              <ExtLink href={config.fullSearchUrl} {...ext} className={btnPrimary}>
+                {config.fullSearchCovers ? `View Recently Sold Homes in ${config.fullSearchCovers} →` : 'View All Recently Sold Homes →'}
+              </ExtLink>
               {alsoLink && <ExtLink href={alsoLink.href} {...(alsoLink.href.startsWith('/') ? {} : ext)} className={`text-sm ${textLink}`}>{alsoLink.label} →</ExtLink>}
             </div>
           </>

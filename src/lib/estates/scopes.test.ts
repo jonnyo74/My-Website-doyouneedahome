@@ -15,9 +15,14 @@ import {
   inScope,
   insideLine,
   scopeFullSearchUrl,
+  MAX_SCOPE_PAGES,
+  readScopePages,
+  scopePageUrl,
   scopeProbeUrl,
   scopeSearch,
   type AbacoaScope,
+  type PageAnswer,
+  type PagedOutcome,
   type ProviderListing,
 } from '../abacoaScopes.ts'
 import { acceptSold, soldSearches, type SoldRowLike } from '../communitySold.ts'
@@ -156,17 +161,18 @@ describe('estates listing scopes: shape', () => {
   })
 
   it('is verified only where nothing is open', () => {
-    for (const s of ['steeplechase', 'horseshoe-acres', 'rustic-lakes'] as const) {
-      for (const sc of [homes(s), land(s)]) assert.equal(sc.status, 'verified', sc.slug)
+    // Bay Hill Estates and The Preserve were 'provider-evidence' until Task 4's
+    // bounded paging (their shared names could fill the widget's one page with the
+    // neighbour's hidden homes). Paging closed it; flipped deliberately, here.
+    for (const s of SLUGS) {
+      for (const sc of [homes(s), land(s)]) {
+        assert.equal(sc.status, 'verified', sc.slug)
+        assert.ok(!sc.evidence.some((e) => /^Open: /.test(e)), `${sc.slug} has an open item`)
+      }
     }
-    // Pinned: Bay Hill Estates and The Preserve share provider names, so the
-    // widget's first provider page can be filled by the neighbour's (hidden)
-    // homes. Task 4's bounded paging closes that; flip these to 'verified' then,
-    // deliberately, with this test.
     for (const s of ['bay-hill-estates', 'preserve-at-bay-hill-estates'] as const) {
       for (const sc of [homes(s), land(s)]) {
-        assert.equal(sc.status, 'provider-evidence', sc.slug)
-        assert.ok(sc.evidence.some((e) => /^Open: /.test(e) && /Task 4/.test(e) && /paging/.test(e)), `${sc.slug} names the open item`)
+        assert.ok(sc.evidence.some((e) => /^2026-12-15 \(paged read\): /.test(e)), `${sc.slug} records the paged read`)
       }
     }
   })
@@ -176,6 +182,7 @@ describe('estates listing scopes: shape', () => {
       for (const sc of [homes(s), land(s)]) {
         assert.ok(scopeFullSearchUrl(sc).length < 8000, sc.slug)
         assert.ok(scopeProbeUrl(sc, 'cb').length < 8000, sc.slug)
+        assert.ok(scopePageUrl(sc, MAX_SCOPE_PAGES, '__abacoaPage999').length < 8000, sc.slug)
       }
       assert.ok(sold(s).fullSearchUrl.length < 8000, `${s} sold`)
     }
@@ -390,6 +397,90 @@ describe('estates listing scopes: neighbours stay out', () => {
     for (const r of all) {
       const hits = SLUGS.filter((s) => inEstateScope(r, scopeFor(s, r)))
       assert.ok(hits.length <= 1, `${street(r)}: ${hits.join(', ')}`)
+    }
+  })
+})
+
+// ── Task 4: bounded paging and the shared full search ─────────────────────────
+
+describe('estates listing scopes: bounded paging (Task 4)', () => {
+  const active = (s: Slug) => inside(s).filter((r) => r.mode === 'active')
+  /** n rows of a community, cloned with new MLS numbers where the fixture has fewer: same names, same positions. */
+  const fill = (s: Slug, n: number): Row[] =>
+    Array.from({ length: n }, (_, i) => {
+      const r = active(s)[i % active(s).length]
+      return i < active(s).length ? r : { ...r, id: `${r.id}-${i}`, mlsNumber: `${r.mlsNumber}-${i}` }
+    })
+  const feed = (pages: Row[][]) => {
+    const asked: number[] = []
+    const fetchPage = async (n: number): Promise<PageAnswer> => {
+      asked.push(n)
+      return { raw: pages[n - 1] ?? [] }
+    }
+    return { asked, fetchPage }
+  }
+  const cardIds = (o: PagedOutcome) => (o.state === 'results' ? o.cards.map((c) => c.mlsNumber) : [])
+
+  it('every estate homes and land scope reads its listings in bounded pages', () => {
+    for (const s of SLUGS) for (const sc of [homes(s), land(s)]) assert.equal(sc.paged, true, sc.slug)
+  })
+
+  it('Bay Hill Estates: a first page of ten Preserve homes still shows Bay Hill\'s own, never the empty state', async () => {
+    assert.equal(active('bay-hill-estates').length, 9)
+    const { asked, fetchPage } = feed([fill('preserve-at-bay-hill-estates', 10), active('bay-hill-estates')])
+    const out = await readScopePages(homes('bay-hill-estates'), fetchPage)
+    assert.equal(out.state, 'results')
+    assert.deepEqual(cardIds(out), active('bay-hill-estates').slice(0, 6).map((r) => r.mlsNumber))
+    assert.ok(out.state === 'results' && out.count === out.cards.length)
+    assert.deepEqual(asked, [1, 2])
+  })
+
+  it('The Preserve: a first page of ten Bay Hill homes still shows the Preserve\'s own, never the empty state', async () => {
+    assert.equal(active('preserve-at-bay-hill-estates').length, 4)
+    const { asked, fetchPage } = feed([fill('bay-hill-estates', 10), active('preserve-at-bay-hill-estates')])
+    const out = await readScopePages(homes('preserve-at-bay-hill-estates'), fetchPage)
+    assert.deepEqual(cardIds(out), active('preserve-at-bay-hill-estates').map((r) => r.mlsNumber))
+    assert.ok(out.state === 'results' && out.count === 4)
+    assert.deepEqual(asked, [1, 2])
+  })
+
+  it('a feed of nothing but the neighbour\'s homes up to the page cap shows the empty state on both pages', async () => {
+    for (const [own, other] of [['bay-hill-estates', 'preserve-at-bay-hill-estates'], ['preserve-at-bay-hill-estates', 'bay-hill-estates']] as const) {
+      const pages = Array.from({ length: MAX_SCOPE_PAGES + 2 }, (_, p) => fill(other, 10).map((r) => ({ ...r, mlsNumber: `${r.mlsNumber}-p${p}` })))
+      const { asked, fetchPage } = feed(pages)
+      const out = await readScopePages(homes(own), fetchPage)
+      assert.deepEqual(out, { state: 'empty', comingSoon: 0, pagesRead: MAX_SCOPE_PAGES }, own)
+      assert.equal(asked.length, MAX_SCOPE_PAGES, own)
+    }
+  })
+
+  it('land rows become cards in the land section and never in the homes section', async () => {
+    const steeple = inside('steeplechase').filter((r) => r.mode === 'active' || r.mode === 'active-land')
+    const mixed = feed([steeple])
+    const landOut = await readScopePages(land('steeplechase'), mixed.fetchPage)
+    const homesOut = await readScopePages(homes('steeplechase'), feed([steeple]).fetchPage)
+    const landIds = steeple.filter(isLand).map((r) => r.mlsNumber)
+    assert.ok(landIds.length >= 2)
+    assert.deepEqual(cardIds(landOut).sort(), [...landIds].sort())
+    assert.ok(!cardIds(homesOut).some((id) => landIds.includes(id!)), 'no land row in the homes section')
+    assert.equal(cardIds(homesOut).length, 6)
+  })
+})
+
+describe('estates listing scopes: full-search links say what they open (Task 4, B)', () => {
+  const BOTH = 'Bay Hill Estates and The Preserve at Bay Hill Estates'
+  it('Bay Hill Estates and The Preserve label their full search as covering both communities', () => {
+    for (const s of ['bay-hill-estates', 'preserve-at-bay-hill-estates'] as const) {
+      assert.equal(homes(s).fullSearchCovers, BOTH, `${s} homes`)
+      assert.equal(land(s).fullSearchCovers, BOTH, `${s} land`)
+      assert.equal(sold(s).fullSearchCovers, BOTH, `${s} sold`)
+    }
+    assert.ok(BOTH.includes(homes('bay-hill-estates').name) && BOTH.includes(homes('preserve-at-bay-hill-estates').name))
+  })
+
+  it('the other three keep a community-only full search with no wider label', () => {
+    for (const s of ['steeplechase', 'horseshoe-acres', 'rustic-lakes'] as const) {
+      for (const x of [homes(s), land(s), sold(s)]) assert.equal(x.fullSearchCovers, undefined, s)
     }
   })
 })

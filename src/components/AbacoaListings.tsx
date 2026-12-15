@@ -8,10 +8,16 @@ import { trackEvent } from '@/lib/analytics'
 import {
   classifyProbe,
   getAbacoaScope,
+  isLandScope,
+  readScopePages,
   scopeFullSearchUrl,
+  scopePageUrl,
   scopeProbeUrl,
   type AbacoaScope,
+  type PageAnswer,
+  type PagedOutcome,
   type ProbeOutcome,
+  type ProviderListing,
 } from '@/lib/abacoaScopes'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
 
@@ -31,6 +37,14 @@ import type { ClubInquiryType } from '@/lib/clubInquiry'
 // The widget must stay mounted and full-width in every state (it sizes its
 // charts from its container). It is hidden with opacity and zero height plus
 // `inert`, never display:none.
+//
+// A scope marked `paged` (estates: names shared with a neighbour) takes the
+// other path, PagedListings: no Ylopo widget, no separate probe. It reads
+// provider pages with readScopePages until six in-scope cards, the end of the
+// rows or MAX_SCOPE_PAGES, and draws those cards itself, so the cards and the
+// empty/unavailable decision come from one read and cannot disagree. Both paths
+// share the empty and unavailable states (NoListings). Scopes without `paged`
+// render exactly as before.
 
 const PROBE_TIMEOUT_MS = 8_000
 const WIDGET_WAIT_MS = 12_000
@@ -125,18 +139,10 @@ export function hideInvalidSqft(root: ParentNode) {
   })
 }
 
-export default function AbacoaListings({
-  slug,
-  children,
-  scope: scopeOverride,
-  areaNote = 'Abacoa, Jupiter',
-  submitLabel,
-  noun = 'homes',
-  inquiryType,
-  inquiryAction,
-}: {
+interface ListingsProps {
   slug: string
-  children: React.ReactNode
+  /** The Ylopo results widget div. Not used (and best left out) for a `paged` scope, which draws its own cards. */
+  children?: React.ReactNode
   /** A scope from outside lib/abacoaScopes (e.g. lib/colonyScope). Must be a module-level constant. */
   scope?: AbacoaScope
   /** Parenthetical in the pre-filled alert message that says where the scope is. */
@@ -149,8 +155,19 @@ export default function AbacoaListings({
   inquiryType?: ClubInquiryType
   /** Replaces the inline alert form, for pages that have their own inquiry form. */
   inquiryAction?: React.ReactNode
-}) {
+}
+
+type ResolvedProps = Omit<ListingsProps, 'scope' | 'slug' | 'areaNote' | 'noun'> & { scope: AbacoaScope; areaNote: string; noun: string }
+
+export default function AbacoaListings({ slug, scope: scopeOverride, areaNote = 'Abacoa, Jupiter', noun = 'homes', ...rest }: ListingsProps) {
   const scope = scopeOverride ?? getAbacoaScope(slug)
+  if (!scope) return null
+  const props: ResolvedProps = { ...rest, scope, areaNote, noun }
+  return scope.paged ? <PagedListings {...props} /> : <WidgetListings {...props} />
+}
+
+/** The Ylopo results widget plus its one-page probe: every scope without `paged`. */
+function WidgetListings({ children, scope, areaNote, submitLabel, noun, inquiryType, inquiryAction }: ResolvedProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<View>('loading')
   const [comingSoon, setComingSoon] = useState(0)
@@ -158,7 +175,6 @@ export default function AbacoaListings({
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (!scope) return
     let cancelled = false
     let observer: MutationObserver | undefined
     let widgetTimer: ReturnType<typeof setTimeout> | undefined
@@ -239,9 +255,7 @@ export default function AbacoaListings({
     }
   }, [scope, attempt])
 
-  if (!scope) return null
   const showWidget = view === 'results' || view === 'loading'
-  const fullSearch = scopeFullSearchUrl(scope)
 
   return (
     <div data-listing-state={view}>
@@ -274,6 +288,55 @@ export default function AbacoaListings({
         )}
       </div>
 
+      <NoListings
+        view={view}
+        scope={scope}
+        comingSoon={comingSoon}
+        areaNote={areaNote}
+        submitLabel={submitLabel}
+        noun={noun}
+        inquiryType={inquiryType}
+        inquiryAction={inquiryAction}
+        onRetry={() => {
+          cache.delete(scope.slug)
+          setView('loading')
+          setAttempt((n) => n + 1)
+        }}
+      />
+    </div>
+  )
+}
+
+/** The empty and unavailable states, shared by the widget path and the paged path. */
+function NoListings({
+  view,
+  scope,
+  comingSoon,
+  areaNote,
+  submitLabel,
+  noun,
+  inquiryType,
+  inquiryAction,
+  onRetry,
+}: {
+  view: View
+  scope: AbacoaScope
+  comingSoon: number
+  areaNote: string
+  submitLabel?: string
+  noun: string
+  inquiryType?: ClubInquiryType
+  inquiryAction?: React.ReactNode
+  onRetry: () => void
+}) {
+  const fullSearch = scopeFullSearchUrl(scope)
+  const covers = scope.fullSearchCovers
+  // A paged land section counts lots, not homes. Every other scope keeps its wording.
+  const landNoun = scope.paged && isLandScope(scope)
+  const soonOne = landNoun ? noun.replace(/s$/, '') : 'home'
+  const soonMany = landNoun ? noun : 'homes'
+  return (
+    <>
       {view === 'empty' && (
         <div role="status" className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
           <h3 className="font-serif text-xl font-semibold text-slate-900">
@@ -281,7 +344,7 @@ export default function AbacoaListings({
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
             {comingSoon > 0
-              ? `${comingSoon === 1 ? 'One home is' : `${comingSoon} homes are`} listed as Coming Soon, which is not active yet. `
+              ? `${comingSoon === 1 ? `One ${soonOne} is` : `${comingSoon} ${soonMany} are`} listed as Coming Soon, which is not active yet. `
               : ''}
             We can tell you the day one comes up.
           </p>
@@ -306,8 +369,10 @@ export default function AbacoaListings({
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
             We could not confirm the current {scope.name} listings, so we are not showing a count. This
-            can happen with a content blocker or a slow connection. The {scope.name} search below uses the
-            same area, or we can send you matching homes directly.
+            can happen with a content blocker or a slow connection.{' '}
+            {covers
+              ? `The search below opens ${covers} together, because they share listing names, or we can send you matching ${noun} directly.`
+              : `The ${scope.name} search below uses the same area, or we can send you matching homes directly.`}
           </p>
           <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ExtLink
@@ -316,16 +381,12 @@ export default function AbacoaListings({
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
-              Open the {scope.name} search →
+              {covers ? `Search ${covers} together →` : `Open the ${scope.name} search →`}
             </ExtLink>
           </div>
           <button
             type="button"
-            onClick={() => {
-              cache.delete(scope.slug)
-              setView('loading')
-              setAttempt((n) => n + 1)
-            }}
+            onClick={onRetry}
             className="mt-4 text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline"
           >
             Try loading the listings again
@@ -343,7 +404,184 @@ export default function AbacoaListings({
           )}
         </div>
       )}
+    </>
+  )
+}
+
+// ── Paged path ─────────────────────────────────────────────────────────────
+
+const PAGE_TIMEOUT_MS = 8_000
+// Same rule as the widget path's cache: one route's answer is never shown on
+// another, and only complete answers are kept.
+const pagedCache = new Map<string, { at: number; outcome: PagedOutcome }>()
+let pageSeq = 0
+
+/** One provider page by JSONP (the same feed and parameters as the results widget, plus a page). */
+function fetchScopePage(scope: AbacoaScope, page: number): Promise<PageAnswer> {
+  return new Promise((resolve) => {
+    const name = `__abacoaPage${pageSeq++}`
+    const w = window as unknown as Record<string, unknown>
+    const script = document.createElement('script')
+    let done = false
+    const finish = (answer: PageAnswer) => {
+      if (done) return
+      done = true
+      clearTimeout(timer)
+      delete w[name]
+      script.remove()
+      resolve(answer)
+    }
+    const timer = setTimeout(() => finish({ failure: 'timeout' }), PAGE_TIMEOUT_MS)
+    w[name] = (body: unknown) => finish({ raw: body })
+    script.onerror = () => finish({ failure: 'error' })
+    script.src = scopePageUrl(scope, page, name)
+    script.async = true
+    document.body.appendChild(script)
+  })
+}
+
+function readPaged(scope: AbacoaScope): Promise<PagedOutcome> {
+  const hit = pagedCache.get(scope.slug)
+  if (hit && Date.now() - hit.at < CACHE_MS) return Promise.resolve(hit.outcome)
+  return readScopePages(scope, (page) => fetchScopePage(scope, page)).then((outcome) => {
+    if (outcome.state === 'empty' || (outcome.state === 'results' && !outcome.partial)) {
+      pagedCache.set(scope.slug, { at: Date.now(), outcome })
+    }
+    return outcome
+  })
+}
+
+/** Cards drawn from a paged read. The cards and the empty state come from the same outcome. */
+function PagedListings({ scope, areaNote, submitLabel, noun, inquiryType, inquiryAction }: ResolvedProps) {
+  const [outcome, setOutcome] = useState<PagedOutcome | null>(null)
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let live = true
+    readPaged(scope).then((o) => {
+      if (live) setOutcome(o)
+    })
+    return () => {
+      live = false
+    }
+  }, [scope, attempt])
+
+  const view: View = outcome?.state ?? 'loading'
+  const retry = () => {
+    pagedCache.delete(scope.slug)
+    setOutcome(null)
+    setAttempt((n) => n + 1)
+  }
+  const land = isLandScope(scope)
+
+  return (
+    <div data-listing-state={view}>
+      {view === 'loading' && (
+        <div role="status" aria-live="polite">
+          <span className="sr-only">Loading {scope.name} listings</span>
+          <ul className="grid animate-pulse gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <li key={i} className="h-80 rounded-2xl bg-slate-200/70" />
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {outcome?.state === 'results' && (
+        <>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {outcome.cards.map((l, i) => (
+              <ListingCard key={String(l.mlsNumber ?? l.id ?? i)} listing={l} land={land} scope={scope} />
+            ))}
+          </ul>
+          {outcome.partial && (
+            <p role="status" className="mt-4 text-sm leading-7 text-slate-600">
+              Part of the feed did not load, so more {noun} may be listed.{' '}
+              <button type="button" onClick={retry} className="font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline">
+                Try loading the listings again
+              </button>
+            </p>
+          )}
+          <p className="mt-4 text-xs leading-6 text-slate-500">
+            Active {land ? 'land' : 'home'} listings from the MLS feed, newest listed first
+            {scope.within ? `, shown only where the listing’s map position falls inside ${scope.name}` : ''}. Information is deemed
+            reliable but not guaranteed.
+          </p>
+        </>
+      )}
+
+      <NoListings
+        view={view}
+        scope={scope}
+        comingSoon={outcome && outcome.state !== 'unavailable' ? outcome.comingSoon : 0}
+        areaNote={areaNote}
+        submitLabel={submitLabel}
+        noun={noun}
+        inquiryType={inquiryType}
+        inquiryAction={inquiryAction}
+        onRetry={retry}
+      />
     </div>
+  )
+}
+
+const money = (v: ProviderListing['price']) => {
+  const n = Number(v)
+  return Number.isFinite(n) && n > 0 ? `$${Math.round(n).toLocaleString('en-US')}` : null
+}
+
+function ListingCard({ listing: l, land, scope }: { listing: ProviderListing; land: boolean; scope: AbacoaScope }) {
+  const street = (l.address?.fullStreetAddress ?? 'Address withheld').replace(/\s*\{[^}]*\}\s*/g, ' ').replace(/\s+/g, ' ').trim()
+  const price = money(l.price)
+  const sqft = Number(l.livingAreaSqFt)
+  const acres = Number(l.lotSizeAcres)
+  const facts = [
+    !land && l.bedrooms ? `${l.bedrooms} bd` : null,
+    !land && l.bathrooms ? `${l.bathrooms} ba` : null,
+    // Zero, missing or not a number: left off, as on the sold cards.
+    !land && Number.isFinite(sqft) && sqft > 0 ? `${sqft.toLocaleString('en-US')} sq ft` : null,
+    Number.isFinite(acres) && acres > 0 ? `${acres.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${acres === 1 ? 'acre' : 'acres'}` : null,
+  ].filter(Boolean)
+  const photo = l.mainPhotoLarge ?? l.mainPhoto
+  const place = [l.address?.city, l.address?.postalCode].filter(Boolean).join(', ')
+  const body = (
+    <>
+      <div className="relative aspect-[3/2] bg-slate-100">
+        {photo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        )}
+        <span className="absolute left-3 top-3 rounded-full bg-navy-950/85 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+          {land ? 'Land for sale' : 'For sale'}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="font-serif text-2xl font-semibold text-slate-900">{price ?? 'See the listing for price'}</p>
+        <p className="mt-2 font-medium text-slate-900">{street}</p>
+        {place && <p className="text-sm text-slate-600">{place}</p>}
+        {facts.length > 0 && <p className="mt-2 text-sm text-slate-700">{facts.join(' · ')}</p>}
+        {l.listingOfficeName && <p className="mt-auto pt-4 text-xs text-slate-500">Listing courtesy of {l.listingOfficeName}</p>}
+      </div>
+    </>
+  )
+  const cls = 'group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition hover:border-report-gold-dark'
+  return (
+    <li className="flex flex-col">
+      {l.id != null ? (
+        <ExtLink
+          href={`https://search.doyouneedahome.com/search/detail/${l.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent('abacoa_listing_click', { scope: scope.slug, listing_id: String(l.id) })}
+          className={cls}
+          aria-label={`${street}${price ? `, ${price}` : ''}: view listing`}
+        >
+          {body}
+        </ExtLink>
+      ) : (
+        <div className={cls}>{body}</div>
+      )}
+    </li>
   )
 }
 

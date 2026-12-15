@@ -62,6 +62,12 @@ export interface SoldConfig {
   /** The full-search page with the same filters, sorted by closing date. */
   fullSearchUrl: string
   /**
+   * When the full search opens more than this community (names shared with a
+   * neighbour, which the search site cannot separate), the visitor-facing name of
+   * what it opens. The section's link is labelled with this instead of "View All".
+   */
+  fullSearchCovers?: string
+  /**
    * Lowest sale price shown. Sent to the provider and checked again on the sale
    * price itself, since the provider may filter on the list price.
    */

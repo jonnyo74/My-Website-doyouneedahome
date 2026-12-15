@@ -41,7 +41,13 @@
 //
 // The full-search links (scopeFullSearchUrl, soldFullSearchUrl) cannot apply a
 // line: Bay Hill Estates' and The Preserve's links each open both communities.
-// Label them that way on the page, or leave them off.
+// So both carry `fullSearchCovers` (SHARED_SEARCH), and every link to them is
+// labelled as a search of the two communities together (Task 4).
+//
+// Every homes and land scope here is `paged` (Task 4): the page reads provider
+// pages until six in-scope cards, the end of the rows or MAX_SCOPE_PAGES, and
+// draws the cards itself, so a neighbour's hidden rows can never take the card
+// slots or leave the page empty while homes exist (readScopePages).
 //
 // No scope has a price floor. Homes scopes leave the property type unset (the
 // provider's default residential set, which excludes land); land scopes ask for
@@ -96,6 +102,9 @@ const BAY_HILL_FAMILY = [
   'TGHE PRESERVE AT BAY HILL',
 ]
 
+/** What Bay Hill Estates' and The Preserve's full searches open: both, by their shared names. */
+const SHARED_SEARCH = 'Bay Hill Estates and The Preserve at Bay Hill Estates'
+
 interface Def {
   slug: EstateScopeSlug
   name: string
@@ -107,10 +116,12 @@ interface Def {
   soldPages?: number
   /**
    * 'provider-evidence' while an item in the evidence is open. Bay Hill Estates
-   * and The Preserve stay there until Task 4's bounded paging lands (see their
-   * "Open" evidence); flip them deliberately, with the pinning test.
+   * and The Preserve were there until Task 4's bounded paging landed; they were
+   * flipped with the pinning test.
    */
   status: AbacoaScope['status']
+  /** What the full search opens when it is wider than this community (fullSearchCovers). */
+  sharedSearch?: string
   homesEvidence: string[]
   landEvidence: string[]
 }
@@ -155,8 +166,8 @@ const DEFS: Def[] = [
   },
   {
     slug: 'bay-hill-estates',
-    // Not verified until Task 4's paging fix: see the "Open" evidence.
-    status: 'provider-evidence',
+    status: 'verified',
+    sharedSearch: SHARED_SEARCH,
     name: 'Bay Hill Estates',
     locations: [
       comm('Bay Hill Estates', WPB),
@@ -171,17 +182,17 @@ const DEFS: Def[] = [
     homesEvidence: [
       `${SCOPES_CHECKED}: 9 active homes inside the Stonewal Estates plats, all returned. The same names also return the 4 Preserve homes; the plat line hides them (the widget's six-card probe returned 4 Bay Hill and 2 Preserve rows, the 2 hidden).`,
       `${SCOPES_CHECKED}: 64 sold homes across the shared names split 33 Bay Hill Estates and 31 Preserve by the plat lines, none in both and none outside both.`,
-      'Open: Bay Hill Estates and The Preserve share provider names, so the first rows the widget and its probe read can include the other community\'s homes. Those are hidden, so the widget can show fewer cards than exist, and would show the empty state if every row read belonged to the neighbour. Task 4 closes this with bounded paging (read provider pages until six in-scope rows or the pages run out, the same in widget and probe); a larger limit alone does not, the listings API being documented as returning at most ten rows per page.',
+      `${SCOPES_CHECKED} (paged read): the shared names return both communities' homes, so the page reads provider pages of ten until six Bay Hill cards, the end of the rows or five pages (readScopePages). Live: page 1 held 10 rows, 7 inside the Stonewal Estates plats, so 6 cards were drawn from one page (the old one-page widget showed 4). The same read serves the cards and the count.`,
     ],
     landEvidence: [
       `${SCOPES_CHECKED}: 0 active lots (verified empty; no land row in the ZIP 33412 sweep sat inside the plats).`,
-      'Open: the land widget shares the same names as its neighbour, so the same first-page problem applies to lots. Task 4\'s bounded paging (read provider pages until six in-scope rows or the pages run out, widget and probe alike) closes it.',
+      `${SCOPES_CHECKED} (paged read): the land section reads the same bounded pages (readScopePages), so a neighbour's lots can never fill it. Live: page 1 empty, so the listing-alert empty state.`,
     ],
   },
   {
     slug: 'preserve-at-bay-hill-estates',
-    // Not verified until Task 4's paging fix: see the "Open" evidence.
-    status: 'provider-evidence',
+    status: 'verified',
+    sharedSearch: SHARED_SEARCH,
     name: 'The Preserve at Bay Hill Estates',
     locations: [
       comm('The Preserve At Bay Hill Estates', WPB),
@@ -198,11 +209,11 @@ const DEFS: Def[] = [
     homesEvidence: [
       `${SCOPES_CHECKED}: 4 active homes inside the Bayhill Estates PUD plat, all returned. Their only provider names are shared with Bay Hill Estates, whose 7 active homes come back with them and are hidden by the plat line (the widget's six-card probe returned 2 Preserve and 4 Bay Hill rows).`,
       `${SCOPES_CHECKED}: 31 sold homes inside the plat. 7708 Maywood Crest Drive is filed only as "The Preserve at Bayhill", which is listed for it.`,
-      'Open: Bay Hill Estates and The Preserve share provider names, so the first rows the widget and its probe read can include the other community\'s homes. Those are hidden, so the widget can show fewer cards than exist, and would show the empty state if every row read belonged to the neighbour. Task 4 closes this with bounded paging (read provider pages until six in-scope rows or the pages run out, the same in widget and probe); a larger limit alone does not, the listings API being documented as returning at most ten rows per page.',
+      `${SCOPES_CHECKED} (paged read): the shared names return both communities' homes, so the page reads provider pages of ten until six Preserve cards, the end of the rows or five pages (readScopePages). Live: page 1 held 10 rows (4 inside the plat), page 2 held 1 (Bay Hill), so all 4 Preserve homes were drawn (the old one-page widget showed 2). The same read serves the cards and the count.`,
     ],
     landEvidence: [
       `${SCOPES_CHECKED}: 0 active lots (verified empty; every lot in the plat has a home).`,
-      'Open: the land widget shares the same names as its neighbour, so the same first-page problem applies to lots. Task 4\'s bounded paging (read provider pages until six in-scope rows or the pages run out, widget and probe alike) closes it.',
+      `${SCOPES_CHECKED} (paged read): the land section reads the same bounded pages (readScopePages), so a neighbour's lots can never fill it. Live: page 1 empty, so the listing-alert empty state.`,
     ],
   },
   {
@@ -239,6 +250,9 @@ function build(d: Def): EstateScopes {
     within: d.within,
     // Fail closed: the family names cannot place a row without its position.
     requirePosition: true,
+    // Bounded paging and our own cards (Task 4): see the header.
+    paged: true,
+    ...(d.sharedSearch && { fullSearchCovers: d.sharedSearch }),
   }
   const homes: AbacoaScope = { ...base, slug: d.slug, evidence: d.homesEvidence }
   // Its own slug: the listings wrapper caches its answer by slug.
@@ -253,6 +267,7 @@ function build(d: Def): EstateScopes {
     requirePosition: true,
     ...(d.soldPages && { pages: d.soldPages }),
     fullSearchUrl: soldFullSearchUrl(homes),
+    ...(d.sharedSearch && { fullSearchCovers: d.sharedSearch }),
   }
   return { homes, land, sold }
 }
