@@ -16,8 +16,14 @@ import { ESTATE_SCOPES, type EstateScopeSlug } from './scopes.ts'
 import { lifestyleLabel } from './hub.ts'
 import { SOURCES } from './sources.ts'
 import { zoneStyle } from '../localGuides/zoneStyle.ts'
+import { isNoLinkUrl } from '../outbound.ts'
+import { COURSES, HUB_FACTS } from '../pgaNational.ts'
+import { BAY_HILL_ESTATES_BOUNDARY } from './geometry/bay-hill-estates.ts'
+import { PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY } from './geometry/preserve-at-bay-hill-estates.ts'
 
-const PAGES: EstateScopeSlug[] = ['steeplechase', 'horseshoe-acres']
+const PAGES: EstateScopeSlug[] = ['steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates']
+/** The two pages the City zones RE (Task 5): the stable wording and "no golf course inside" apply to them. */
+const RE_PAGES: EstateScopeSlug[] = ['steeplechase', 'horseshoe-acres']
 
 /** Batch-1 comparison routes (Task 10). Pages link only to these exact paths. */
 const COMPARISONS = [
@@ -62,14 +68,14 @@ describe('estateQuickFacts', () => {
   })
 
   it('says "no golf course inside the community", never "no membership required"', () => {
-    for (const slug of PAGES) {
+    for (const slug of RE_PAGES) {
       const golf = estateQuickFacts(slug).find((r) => r.label === 'Golf')
       assert.equal(golf?.value, 'No golf course inside the community', slug)
     }
   })
 
   it('states the zoning as a listed use, never as a ban', () => {
-    for (const slug of PAGES) {
+    for (const slug of RE_PAGES) {
       const horses = estateQuickFacts(slug).find((r) => r.label === 'Horses')!
       assert.match(horses.value, /not a listed use/)
       assert.doesNotMatch(horses.value, OVERREACH)
@@ -165,7 +171,7 @@ describe('flagship pages', () => {
   })
 
   it('say exactly what the zoning says about stables', () => {
-    for (const slug of PAGES) {
+    for (const slug of RE_PAGES) {
       const text = strings(guide(slug)).join('\n')
       assert.match(text, /private stable is not a listed use in the RE/, slug)
       assert.match(text, /Sec\. 78-159/, slug)
@@ -174,7 +180,7 @@ describe('flagship pages', () => {
   })
 
   it('say there is no golf course inside the community', () => {
-    for (const slug of PAGES) assert.match(strings(guide(slug)).join('\n'), /There is no golf course inside the community/, slug)
+    for (const slug of RE_PAGES) assert.match(strings(guide(slug)).join('\n'), /There is no golf course inside the community/, slug)
   })
 
   it('never describe Horseshoe Acres as gated', () => {
@@ -212,6 +218,8 @@ describe('flagship pages', () => {
 
   it('quote the hub category names mid-sentence', () => {
     for (const slug of PAGES) {
+      // A page whose facts support no hub category (The Preserve) has no category line.
+      if (getEstate(slug)!.lifestyles.length === 0) continue
       const line = strings(guide(slug)).find((s) => s.startsWith('On our estates and acreage hub'))
       assert.ok(line, `${slug} category line`)
       for (const l of getEstate(slug)!.lifestyles) assert.ok(line.includes(`“${lifestyleLabel(l.key)}”`), `${slug}: ${line}`)
@@ -243,6 +251,135 @@ describe('flagship pages', () => {
       assert.ok(linked.includes(`'${slug}'`), `${slug} linked from Palm Beach Gardens`)
       assert.equal(guide(slug).citySlug, 'palm-beach-gardens')
     }
+  })
+})
+
+/** Sentences of a string, split on sentence ends. */
+const sentences = (s: string) => s.split(/(?<=[.!?])\s+/)
+/** Body copy: section paragraphs, panels and FAQ answers (not the buyer-question points). */
+function prose(g: LocalGuide): string[] {
+  return [
+    g.intro,
+    ...g.sections.flatMap((s) => [...(s.paragraphs ?? []), ...(s.panels ?? []).flatMap((p) => p.paragraphs ?? [])]),
+    ...g.faqs.map((f) => f.a),
+  ]
+}
+
+describe('Bay Hill Estates and The Preserve (Task 6)', () => {
+  const bay = () => guide('bay-hill-estates')
+  const pre = () => guide('preserve-at-bay-hill-estates')
+
+  it('Bay Hill and The Preserve have different maps, scopes and association facts', () => {
+    // Maps: each draws only its own outline; the other appears only as neutral context.
+    assert.equal(bay().map?.boundary, BAY_HILL_ESTATES_BOUNDARY)
+    assert.equal(pre().map?.boundary, PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY)
+    assert.notDeepEqual(bay().map?.boundary, pre().map?.boundary)
+    for (const [g, other] of [[bay(), PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY], [pre(), BAY_HILL_ESTATES_BOUNDARY]] as const) {
+      const zone = g.map?.zones?.find((z) => z.rings === other)
+      assert.ok(zone, `${g.slug} shades its neighbour`)
+      assert.equal(zone.tone, 'context')
+    }
+    // Scopes: never the same object, ring or sold config.
+    assert.notEqual(bay().listings.scope, pre().listings.scope)
+    assert.notEqual(bay().land?.scope, pre().land?.scope)
+    assert.notEqual(bay().sold, pre().sold)
+    assert.notDeepEqual(bay().listings.scope?.within, pre().listings.scope?.within)
+    // Associations: different records, and neither page names the other's association.
+    const bayAssoc = getEstate('bay-hill-estates')!.facts.association!.value.legalName!
+    const preAssoc = getEstate('preserve-at-bay-hill-estates')!.facts.association!.value.legalName!
+    assert.notEqual(bayAssoc, preAssoc)
+    assert.equal(bay().quickFacts.find((r) => r.label === 'Association')?.value, bayAssoc)
+    assert.equal(pre().quickFacts.find((r) => r.label === 'Association')?.value, preAssoc)
+    for (const s of strings(bay())) assert.ok(!s.includes(preAssoc.replace(/, Inc\.$/, '')), `Bay Hill names the Preserve association: ${s}`)
+    for (const s of strings(pre())) assert.ok(!/Bay Hill Estates Property (Owners|Associates)/.test(s), `The Preserve names the Bay Hill association: ${s}`)
+  })
+
+  it('never present the City’s PUD label as something the two share', () => {
+    for (const g of [bay(), pre()]) {
+      for (const s of strings(g)) assert.doesNotMatch(s, /Bay Hill Estates PUD|\bPhase (I|II|1|2)\b/i, `${g.slug}: ${s}`)
+    }
+  })
+
+  it('each links to the other and to the Bay Hill vs Preserve comparison', () => {
+    const comparison = `${HUB_PATH}/bay-hill-estates-vs-preserve-at-bay-hill-estates`
+    assert.ok(hrefs(bay()).includes('/communities/preserve-at-bay-hill-estates'))
+    assert.ok(hrefs(pre()).includes('/communities/bay-hill-estates'))
+    for (const g of [bay(), pre()]) assert.ok(hrefs(g).includes(comparison), `${g.slug} links to the comparison`)
+  })
+
+  it('Bay Hill links to /communities/pga-national for the course relationship and does not restate PGA National’s own facts', () => {
+    const src = readFileSync('src/lib/communities.ts', 'utf8')
+    assert.ok(src.includes("slug: 'pga-national'"), 'the PGA National hub exists')
+    const golf = bay().sections.find((s) => (s.links ?? []).some((l) => l.href === '/communities/pga-national'))
+    assert.ok(golf, 'a section links to the PGA National hub')
+    assert.match(`${golf.title} ${(golf.paragraphs ?? []).join(' ')}`, /course|golf/i, 'from the golf section')
+    // Distinctive facts from the PGA National hub file: the old course's opening, its
+    // designer, the resort's acreage and hole count. None belongs on this page.
+    const tripleStick = COURSES.find((c) => c.name.startsWith('Triple Stick'))!
+    const pgaOwn = [
+      tripleStick.opened,
+      tripleStick.designer.split(' originally')[0],
+      tripleStick.note.match(/Part of PGA National since \d{4}/)![0],
+      HUB_FACTS.find((f) => f.label === 'Size')!.value.match(/[\d,]+ acres/)![0],
+      HUB_FACTS.find((f) => f.label === 'Golf')!.value.match(/\d+ holes/)![0],
+    ]
+    assert.deepEqual(pgaOwn, ['1984, as Stonewall', 'Karl Litten', 'Part of PGA National since 1988', '2,340 acres', '79 holes'])
+    for (const s of strings(bay())) for (const p of pgaOwn) assert.ok(!s.includes(p), `restates "${p}": ${s}`)
+  })
+
+  it('Bay Hill never implies the course is playable today, and dates its opening', () => {
+    const text = strings(bay())
+    for (const s of text) assert.doesNotMatch(s, /course is (now )?open|now open|open for play|playable|tee times?|play the course today/i, s)
+    const opening = text.filter((s) => /late fall 2026/i.test(s))
+    assert.ok(opening.length > 0, 'states the operator’s opening date')
+    for (const s of opening) assert.match(s, /December 15, 2026|December 2026/, `dated: ${s}`)
+  })
+
+  it('Bay Hill renders the county lot record as it is, names no owner of the vacant block, and leaves Vintage Oaks out', () => {
+    for (const s of strings(bay())) assert.doesNotMatch(s, /over an acre|more than an acre|\bLLC\b|Vintage Oaks|HP Palm Beach/i, s)
+    assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /^1\.00 acres at the median/)
+  })
+
+  it('Bay Hill dates its septic statement to the City’s 2017 review or asks', () => {
+    for (const p of prose(bay())) {
+      for (const sentence of sentences(p)) {
+        if (/\bseptic\b/i.test(sentence)) assert.match(sentence, /2017|\bask\b|inspect|permit|records?\b/i, sentence)
+      }
+    }
+  })
+
+  it('both make horse-keeping a question for the City under the PUD, never allowed or not allowed', () => {
+    for (const g of [bay(), pre()]) {
+      const text = strings(g).join('\n')
+      assert.match(text, /planned unit development/i, g.slug)
+      assert.match(text, /ask the City/i, g.slug)
+      assert.ok(!g.quickFacts.some((r) => r.label === 'Horses'), `${g.slug}: no horse row`)
+      for (const s of strings(g)) assert.doesNotMatch(s, /not a listed use|(horses|stables?) (are|is) (not )?(allowed|permitted|prohibited)/i, `${g.slug}: ${s}`)
+    }
+  })
+
+  it('never call The Preserve gated, and never state its sewer', () => {
+    for (const s of strings(pre())) {
+      assert.doesNotMatch(s, /\bgated\b|guard[- ]?gate|gatehouse|guard booth|staffed/i, s)
+    }
+    for (const p of prose(pre())) {
+      for (const sentence of sentences(p)) {
+        if (/\b(sewer|septic)\b/i.test(sentence)) assert.match(sentence, /\bask\b|whether/i, sentence)
+      }
+    }
+    assert.ok(!pre().quickFacts.some((r) => r.label === 'Gate' || r.label === 'Sewer'))
+  })
+
+  it('mention Avenir only as a nearby development, through its page here', () => {
+    assert.ok(readFileSync('src/lib/communities.ts', 'utf8').includes("slug: 'avenir'"))
+    assert.ok(hrefs(bay()).includes('/communities/avenir'))
+    for (const h of [...hrefs(bay()), ...hrefs(pre())]) assert.doesNotMatch(h, /^https?:/, `internal links only: ${h}`)
+  })
+
+  it('cite the course operator only as a source the page shows without a link', () => {
+    const op = bay().sources.find((s) => s.url === SOURCES['triple-stick'].url)
+    assert.ok(op, 'Bay Hill cites the operator for the course facts')
+    assert.ok(isNoLinkUrl(op.url), 'the operator domain is on the no-link list')
   })
 })
 

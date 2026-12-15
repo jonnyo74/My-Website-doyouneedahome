@@ -413,11 +413,11 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'steeplechase', 'horseshoe-acres'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates'],
     neighborhoodGroups: [
       { label: 'Planned communities', slugs: ['pga-national', 'avenir', 'alton', 'artistry'] },
       { label: 'Country clubs and private golf', slugs: ['ballen-isles', 'frenchmans-creek', 'eastpointe', 'mirasol', 'old-palm', 'panther-national'] },
-      { label: 'Estates and acreage', slugs: ['steeplechase', 'horseshoe-acres'] },
+      { label: 'Estates and acreage', slugs: ['steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates'] },
     ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
@@ -4435,6 +4435,38 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes, most on lots of more than an acre' },
       { label: 'Municipality', value: 'City of Palm Beach Gardens' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/bayHillEstates.ts; facts in src/lib/estates/facts.ts.
+    // A separate community from The Preserve at Bay Hill Estates.
+    slug: 'bay-hill-estates',
+    name: 'Bay Hill Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A guard-gated community of single-family homes on lots of about an acre in the City of Palm Beach Gardens, with a West Palm Beach mailing address, off Northlake Boulevard.',
+    overview:
+      'Bay Hill Estates is a guard-gated community of single-family homes on lots of about an acre in the City of Palm Beach Gardens, with a West Palm Beach mailing address. A golf course runs through it and is being rebuilt.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes on lots of about an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/preserveAtBayHillEstates.ts; facts in src/lib/estates/facts.ts.
+    // A separate community from Bay Hill Estates.
+    slug: 'preserve-at-bay-hill-estates',
+    name: 'The Preserve at Bay Hill Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A community of single-family homes built from 2008 to 2016 on lots of about half an acre in the City of Palm Beach Gardens, with a West Palm Beach mailing address.',
+    overview:
+      'The Preserve at Bay Hill Estates is a community of single-family homes built from 2008 to 2016 on lots of about half an acre in the City of Palm Beach Gardens, separate from Bay Hill Estates next door.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes on lots of about half an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },
     ],
   },
   {

@@ -22,6 +22,8 @@ const CITY: Record<string, string> = {
   'harbour-isles': 'West Palm Beach', 'boynton-gardens': 'Boynton Beach',
   // Estates & acreage batch 1 (2026-12-15).
   steeplechase: 'Palm Beach Gardens', 'horseshoe-acres': 'Palm Beach Gardens',
+  // Mailing city West Palm Beach (ZIP 33412); the provider files both under either city.
+  'bay-hill-estates': 'West Palm Beach|Palm Beach Gardens', 'preserve-at-bay-hill-estates': 'West Palm Beach|Palm Beach Gardens',
 }
 /**
  * A guide for a municipality may search its own name as a bare mailing city, and
