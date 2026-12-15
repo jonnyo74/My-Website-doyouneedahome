@@ -43,9 +43,10 @@ export interface EstateFacts {
   customBuild?: Sourced<boolean>
   /**
    * County lot statistics. `typicalAcres` is the middle half (25th to 75th percentile).
-   * `vacant` is absent where the county's vacant count includes non-lot tracts.
+   * `vacant` and `minAcres` are absent where the county's parcel set includes non-lot
+   * tracts (The Bear's Club cottage tracts): the count and the smallest parcel may be a tract.
    */
-  lots?: Sourced<{ typicalAcres: [number, number]; medianAcres: number; minAcres: number; maxAcres: number; homes: number; vacant?: number }>
+  lots?: Sourced<{ typicalAcres: [number, number]; medianAcres: number; minAcres?: number; maxAcres: number; homes: number; vacant?: number }>
   /** Recorded year built of the oldest and newest home. */
   yearBuilt?: Sourced<{ min: number; max: number }>
   water?: Sourced<'public' | 'well' | 'mixed'>
@@ -92,16 +93,15 @@ function stats(slug: string) {
   return s
 }
 
-function countyLots(slug: string, opts: { hideVacant?: boolean } = {}): NonNullable<EstateFacts['lots']> {
+function countyLots(slug: string, opts: { hideTracts?: boolean } = {}): NonNullable<EstateFacts['lots']> {
   const s = stats(slug)
   return {
     value: {
       typicalAcres: [s.acres.p25, s.acres.p75],
       medianAcres: s.acres.median,
-      minAcres: s.acres.min,
       maxAcres: s.acres.max,
       homes: s.homes,
-      ...(opts.hideVacant ? {} : { vacant: s.vacant }),
+      ...(opts.hideTracts ? {} : { minAcres: s.acres.min, vacant: s.vacant }),
     },
     source: 'pao-parcels',
     asOf: PARCELS,
@@ -164,8 +164,9 @@ export function clubRow(slug: string, extra: Pick<EstateFacts, 'lots' | 'water' 
 const CLUB_CANDIDATES: Record<string, Pick<EstateFacts, 'lots' | 'water' | 'equestrian'>> = {
   // Median lot 0.44 acre: below the threshold, so no row.
   'old-palm': { lots: countyLots('old-palm') },
-  // The county's vacant count includes cottage-tract parcels, so it is never exposed.
-  'bears-club': { lots: countyLots('bears-club', { hideVacant: true }) },
+  // The county's parcel set includes cottage tracts, so the vacant count and the
+  // minimum acreage (possibly a tract, not a lot) are never exposed.
+  'bears-club': { lots: countyLots('bears-club', { hideTracts: true }) },
 }
 
 const CLUB_ROWS = Object.entries(CLUB_CANDIDATES)

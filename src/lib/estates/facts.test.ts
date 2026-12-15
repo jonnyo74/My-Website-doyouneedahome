@@ -150,11 +150,18 @@ describe('estates fact table', () => {
       const lots = c.facts.lots?.value
       assert.ok(lots, `${c.slug} has no lots fact`)
       assert.equal(lots.homes, d.homes, `${c.slug} homes`)
-      if (c.slug === 'bears-club') assert.equal(lots.vacant, undefined, 'Bear’s Club vacant count includes cottage tracts: never exposed')
-      else assert.equal(lots.vacant, d.vacant, `${c.slug} vacant`)
+      if (c.slug === 'bears-club') {
+        // The county parcel set includes cottage tracts, so the vacant count and the
+        // smallest "lot" may be a tract, not a lot: neither is exposed.
+        assert.equal(lots.vacant, undefined, 'Bear’s Club vacant count includes cottage tracts: never exposed')
+        assert.equal(lots.minAcres, undefined, 'Bear’s Club minimum may be a cottage tract: never exposed')
+        assert.ok(!('minAcres' in lots), 'Bear’s Club lots carries no minAcres key')
+      } else {
+        assert.equal(lots.vacant, d.vacant, `${c.slug} vacant`)
+        assert.equal(lots.minAcres, d.acres.min, `${c.slug} min`)
+      }
       assert.deepEqual(lots.typicalAcres, [d.acres.p25, d.acres.p75], `${c.slug} typical range`)
       assert.equal(lots.medianAcres, d.acres.median, `${c.slug} median`)
-      assert.equal(lots.minAcres, d.acres.min, `${c.slug} min`)
       assert.equal(lots.maxAcres, d.acres.max, `${c.slug} max`)
       if (c.facts.yearBuilt) assert.deepEqual(c.facts.yearBuilt.value, d.yearBuilt, `${c.slug} year built`)
     }
