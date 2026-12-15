@@ -8,7 +8,8 @@
 //  * Every fact carries a source id from sources.ts and an asOf date (YYYY-MM-DD).
 //    County-derived facts are dated by the county layer's last edit, as recorded in
 //    the research file; web sources by the date they were checked.
-//  * A lifestyle category is assigned only when the fact named in `because` is present.
+//  * Lifestyle categories are never hand-assigned: deriveLifestyles() applies the
+//    rules below to the facts present, and the tests hold every row to it.
 //  * Club rows take membership and course from src/lib/countryClubs.ts via clubRow(),
 //    never retyped. Only clubs whose median lot is half an acre or more get a row.
 //  * Unrecorded plats (Horseshoe Acres, Rustic Lakes) are never cited by book and page.
@@ -20,7 +21,8 @@
 // Additions to the plan's interface, each to carry a verified fact or to leave an
 // unverified part out: `mailingCity`/`zip` optional; `association.type` and
 // `golf.requirement` optional; `lots.vacant` optional and `lots.medianAcres` added;
-// new `yearBuilt`, `waterUtility` and `cityHallDrive` facts.
+// new `yearBuilt`, `waterUtility` and `cityHallDrive` facts. Task 2b (ruling R8) adds
+// `golf.status` and `golf.operator`, `lots.approximate`, and the lifestyle rules.
 
 import { CLUBS, REVIEWED, type MembershipGroup } from '../countryClubs.ts'
 import { COUNTY_STATS } from './countyStats.ts'
@@ -37,16 +39,37 @@ export interface EstateFacts {
   gate?: Sourced<'guard' | 'gate' | 'none'>
   /** `type` is absent where the association of record is known but the governing documents were not read. */
   association?: Sourced<{ type?: 'mandatory' | 'voluntary' | 'none'; legalName?: string }>
-  /** `requirement` is absent where a course is in the community but residents' membership terms are not published. */
-  golf?: Sourced<{ requirement?: 'required' | 'optional' | 'none'; course?: string }>
+  /**
+   * `requirement: 'none'` means no golf course lies inside the community's outline
+   * (county parcel land use), and then nothing else is set. `requirement` is absent
+   * where a course is in the community but residents' membership terms are not
+   * published. `status` other than 'open': copy must never imply the course is
+   * playable today.
+   */
+  golf?: Sourced<{
+    requirement?: 'required' | 'optional' | 'none'
+    course?: string
+    operator?: string
+    status?: 'open' | 'under-construction' | 'planned'
+  }>
   equestrian?: Sourced<'allowed' | 'restricted' | 'not-allowed'>
   customBuild?: Sourced<boolean>
   /**
    * County lot statistics. `typicalAcres` is the middle half (25th to 75th percentile).
    * `vacant` and `minAcres` are absent where the county's parcel set includes non-lot
    * tracts (The Bear's Club cottage tracts): the count and the smallest parcel may be a tract.
+   * `approximate` marks a community whose lot set is inferred, not recorded (Rustic
+   * Lakes): copy says "about".
    */
-  lots?: Sourced<{ typicalAcres: [number, number]; medianAcres: number; minAcres?: number; maxAcres: number; homes: number; vacant?: number }>
+  lots?: Sourced<{
+    typicalAcres: [number, number]
+    medianAcres: number
+    minAcres?: number
+    maxAcres: number
+    homes: number
+    vacant?: number
+    approximate?: true
+  }>
   /** Recorded year built of the oldest and newest home. */
   yearBuilt?: Sourced<{ min: number; max: number }>
   water?: Sourced<'public' | 'well' | 'mixed'>
@@ -81,6 +104,8 @@ const PARCELS = '2026-12-14'
 const CITIES = '2026-08-19'
 /** County water service area layer, last edited (`pbc-water-areas`). */
 const WATER_AREAS = '2026-02-03'
+/** Seacoast service line inventory layer, last edited (`sua-lcrr`). */
+const SUA_INVENTORY = '2024-11-12'
 /** Date checked, for web sources and layers with no recorded edit date. */
 const CHECKED = '2026-12-15'
 
@@ -93,7 +118,12 @@ function stats(slug: string) {
   return s
 }
 
-function countyLots(slug: string, opts: { hideTracts?: boolean } = {}): NonNullable<EstateFacts['lots']> {
+/**
+ * `hideTracts` drops the vacant count and the minimum, which may be a tract. The
+ * maximum stays: for The Bear's Club it was checked to be a single-family lot with
+ * a 2013 home (research file). `approximate` marks an inferred lot set.
+ */
+function countyLots(slug: string, opts: { hideTracts?: boolean; approximate?: boolean } = {}): NonNullable<EstateFacts['lots']> {
   const s = stats(slug)
   return {
     value: {
@@ -102,6 +132,7 @@ function countyLots(slug: string, opts: { hideTracts?: boolean } = {}): NonNulla
       maxAcres: s.acres.max,
       homes: s.homes,
       ...(opts.hideTracts ? {} : { minAcres: s.acres.min, vacant: s.vacant }),
+      ...(opts.approximate ? { approximate: true as const } : {}),
     },
     source: 'pao-parcels',
     asOf: PARCELS,
@@ -121,6 +152,53 @@ const drive = (miles: number, minutes: number): NonNullable<EstateFacts['cityHal
 const SEACOAST: NonNullable<EstateFacts['waterUtility']> = { value: 'Seacoast Utility Authority', source: 'sua-area', asOf: CHECKED }
 const COUNTY_WATER: NonNullable<EstateFacts['waterUtility']> = { value: 'Palm Beach County Water Utilities', source: 'pbc-water-areas', asOf: WATER_AREAS }
 
+// ── Lifestyle rules ──────────────────────────────────────────────────────────
+/** land-custom: at least this many vacant lots on the county roll. */
+export const LAND_CUSTOM_MIN_VACANT = 5
+/** rural-acreage: median lot of at least this many acres, and no guard gate. */
+export const RURAL_MIN_MEDIAN_ACRES = 2
+/** established-acreage: the oldest recorded home was built in or before this year. */
+export const ESTABLISHED_MAX_FIRST_BUILT = 1990
+/** large-lot-golf, and the floor for any acreage category: median lot of at least this many acres. */
+export const LARGE_LOT_MIN_MEDIAN_ACRES = 0.5
+
+/**
+ * The lifestyle categories the facts support, in the hub's order. Every row's
+ * `lifestyles` is this function's output; the tests hold them equal.
+ *   rural-acreage        median lot ≥ RURAL_MIN_MEDIAN_ACRES and no guard gate
+ *   gated-estate         a guard or gate fact other than 'none', and an association of record
+ *                        (the category is an association-run entrance, not any gate on a rural road)
+ *   equestrian           equestrian allowed or restricted
+ *   large-lot-golf       a course in the community (requirement not 'none') and median ≥ LARGE_LOT_MIN_MEDIAN_ACRES;
+ *                        a course not yet open qualifies only with its status recorded
+ *   established-acreage  oldest home ≤ ESTABLISHED_MAX_FIRST_BUILT and median ≥ LARGE_LOT_MIN_MEDIAN_ACRES
+ *   land-custom          vacant lots ≥ LAND_CUSTOM_MIN_VACANT, or a custom-build fact
+ */
+export function deriveLifestyles(f: EstateFacts): EstateCommunity['lifestyles'] {
+  const median = f.lots?.value.medianAcres ?? 0
+  const out: EstateCommunity['lifestyles'] = []
+  if (f.lots && median >= RURAL_MIN_MEDIAN_ACRES && f.gate?.value !== 'guard') out.push({ key: 'rural-acreage', because: 'lots' })
+  if (f.gate && f.gate.value !== 'none' && f.association) out.push({ key: 'gated-estate', because: 'gate' })
+  if (f.equestrian && f.equestrian.value !== 'not-allowed') out.push({ key: 'equestrian', because: 'equestrian' })
+  if (f.golf && f.golf.value.requirement !== 'none' && median >= LARGE_LOT_MIN_MEDIAN_ACRES) out.push({ key: 'large-lot-golf', because: 'golf' })
+  if (f.yearBuilt && f.yearBuilt.value.min <= ESTABLISHED_MAX_FIRST_BUILT && median >= LARGE_LOT_MIN_MEDIAN_ACRES) out.push({ key: 'established-acreage', because: 'yearBuilt' })
+  if (f.customBuild?.value === true) out.push({ key: 'land-custom', because: 'customBuild' })
+  else if ((f.lots?.value.vacant ?? 0) >= LAND_CUSTOM_MIN_VACANT) out.push({ key: 'land-custom', because: 'lots' })
+  return out
+}
+
+/** A flagship row: lifestyles derived from its facts. */
+function flagship(row: Omit<EstateCommunity, 'kind' | 'batch' | 'href' | 'jurisdiction' | 'lifestyles'>): EstateCommunity {
+  return {
+    ...row,
+    kind: 'flagship',
+    batch: 1,
+    href: `/communities/${row.slug}`,
+    jurisdiction: countyJurisdiction(row.slug),
+    lifestyles: deriveLifestyles(row.facts),
+  }
+}
+
 // ── Club rows ────────────────────────────────────────────────────────────────
 const GOLF_REQUIREMENT: Record<MembershipGroup, 'required' | 'optional' | undefined> = {
   required: 'required',
@@ -131,23 +209,22 @@ const GOLF_REQUIREMENT: Record<MembershipGroup, 'required' | 'optional' | undefi
 }
 
 /**
- * A club community's row. Name, membership and course come from CLUBS; this file
- * adds only county lot statistics, water and equestrian facts. Lifestyles are
- * derived from the facts present.
+ * A club community's row. Name and membership come from CLUBS; this file adds only
+ * county lot statistics, water and equestrian facts. CLUBS holds a description of
+ * the golf (holes, designer, yardage), not a course name, so `course` is left out.
+ * Lifestyles are derived from the facts present.
  */
 export function clubRow(slug: string, extra: Pick<EstateFacts, 'lots' | 'water' | 'equestrian'>): EstateCommunity {
   const club = CLUBS.find((c) => c.slug === slug)
   if (!club) throw new Error(`estates facts: ${slug} is not in CLUBS`)
   const requirement = GOLF_REQUIREMENT[club.group]
   const facts: EstateFacts = {
-    ...(requirement ? { golf: { value: { requirement, course: club.golf }, source: `club-${slug}`, asOf: REVIEWED.factsIso } } : {}),
+    ...(requirement ? { golf: { value: { requirement }, source: `club-${slug}`, asOf: REVIEWED.factsIso } } : {}),
     ...(extra.lots ? { lots: extra.lots } : {}),
     ...(extra.water ? { water: extra.water } : {}),
     ...(extra.equestrian ? { equestrian: extra.equestrian } : {}),
   }
-  const lifestyles: EstateCommunity['lifestyles'] = []
-  if (facts.golf && facts.lots && facts.lots.value.medianAcres >= 0.5) lifestyles.push({ key: 'large-lot-golf', because: 'golf' })
-  if (facts.equestrian && facts.equestrian.value !== 'not-allowed') lifestyles.push({ key: 'equestrian', because: 'equestrian' })
+  const lifestyles = deriveLifestyles(facts)
   return {
     slug: club.slug,
     name: club.name,
@@ -170,123 +247,125 @@ const CLUB_CANDIDATES: Record<string, Pick<EstateFacts, 'lots' | 'water' | 'eque
 }
 
 const CLUB_ROWS = Object.entries(CLUB_CANDIDATES)
-  .filter(([slug]) => stats(slug).acres.median >= 0.5)
+  .filter(([slug]) => stats(slug).acres.median >= LARGE_LOT_MIN_MEDIAN_ACRES)
   .map(([slug, extra]) => clubRow(slug, extra))
 
 // ── Flagships ────────────────────────────────────────────────────────────────
+/** City annexation town hall presentation (`pbg-annex-2017`), dated October 25, 2017. */
+const ANNEX_2017 = '2017-10-25'
+
+/** No golf-course parcel lies inside the community's outline (`pao-parcels` land use). */
+const NO_COURSE: NonNullable<EstateFacts['golf']> = { value: { requirement: 'none' }, source: 'pao-parcels', asOf: PARCELS }
+
 const FLAGSHIPS: EstateCommunity[] = [
-  {
+  flagship({
     slug: 'steeplechase',
     name: 'Steeplechase',
-    kind: 'flagship',
-    batch: 1,
-    href: '/communities/steeplechase',
-    jurisdiction: countyJurisdiction('steeplechase'),
-    lifestyles: [
-      { key: 'gated-estate', because: 'gate' },
-      { key: 'established-acreage', because: 'yearBuilt' },
-      { key: 'land-custom', because: 'lots' },
-    ],
     facts: {
       // The district privatized the roads so the association could gate them; the
       // association owns the guard booths and pays for security (OPPAGA review).
       gate: { value: 'guard', source: 'oppaga-snid', asOf: CHECKED },
       association: { value: { legalName: 'Steeplechase Property Owners Association, Inc.' }, source: 'pbg-snid', asOf: CHECKED },
+      golf: NO_COURSE,
       lots: countyLots('steeplechase'),
       yearBuilt: countyYearBuilt('steeplechase'),
       waterUtility: SEACOAST,
+      // Seacoast's service line inventory lists a line for 312 of 314 homes; the two
+      // without are 2021 and 2024 builds, newer than the inventory.
+      water: { value: 'public', source: 'sua-lcrr', asOf: SUA_INVENTORY },
       access: { value: 'Bounded by Northlake Boulevard, Bee Line Highway and North Haverhill Road', source: 'pbc-roads', asOf: CHECKED },
       cityHallDrive: drive(3.8, 11),
     },
-  },
-  {
+  }),
+  flagship({
     slug: 'horseshoe-acres',
     name: 'Horseshoe Acres',
-    kind: 'flagship',
-    batch: 1,
-    href: '/communities/horseshoe-acres',
-    jurisdiction: countyJurisdiction('horseshoe-acres'),
-    lifestyles: [{ key: 'established-acreage', because: 'yearBuilt' }],
     facts: {
       association: { value: { legalName: 'Horseshoe Acres Club, Inc.' }, source: 'pbg-hoa-list', asOf: CHECKED },
+      golf: NO_COURSE,
       lots: countyLots('horseshoe-acres'),
       yearBuilt: countyYearBuilt('horseshoe-acres'),
       waterUtility: SEACOAST,
+      // A Seacoast service line for every one of the 150 homes.
+      water: { value: 'public', source: 'sua-lcrr', asOf: SUA_INVENTORY },
       access: { value: 'Northlake Boulevard runs along its north edge', source: 'pbc-roads', asOf: CHECKED },
       cityHallDrive: drive(3.0, 7),
     },
-  },
-  {
+  }),
+  flagship({
     slug: 'bay-hill-estates',
     name: 'Bay Hill Estates',
-    kind: 'flagship',
-    batch: 1,
-    href: '/communities/bay-hill-estates',
-    jurisdiction: countyJurisdiction('bay-hill-estates'),
     mailingCity: 'West Palm Beach',
     zip: '33412',
-    lifestyles: [
-      { key: 'gated-estate', because: 'gate' },
-      { key: 'large-lot-golf', because: 'golf' },
-      { key: 'land-custom', because: 'lots' },
-    ],
     facts: {
       // City list: guard gate at 9100 Bay Hill Drive, staffed 24/7.
       gate: { value: 'guard', source: 'pbg-hoa-list', asOf: CHECKED },
       association: { value: { legalName: 'Bay Hill Estates Property Owners Association, Inc.' }, source: 'pao-parcels', asOf: PARCELS },
-      // The operator presents the course as set within the community. Residents'
+      // The operator presents the course as set within the community, "a new private
+      // club experience at PGA National Resort", opening late fall 2026 on the routing
+      // of the former Estates Course: not open on the date checked. Residents'
       // membership rights or obligations are not published, so no requirement.
-      golf: { value: { course: 'Triple Stick Golf Club' }, source: 'triple-stick', asOf: CHECKED },
+      golf: {
+        value: { course: 'Triple Stick Golf Club', operator: 'PGA National Resort', status: 'under-construction' },
+        source: 'triple-stick',
+        asOf: CHECKED,
+      },
       lots: countyLots('bay-hill-estates'),
       yearBuilt: countyYearBuilt('bay-hill-estates'),
       waterUtility: COUNTY_WATER,
+      // County service lines end within 3 m of 248 of 254 homes (252 within 10 m); the
+      // utility's own records, via the FDOH inventory, list all 254 on county water.
+      water: { value: 'public', source: 'wud-laterals', asOf: CHECKED },
+      // City Engineer's 2017 slide: 'Water and Fire Flow Only with Septic'. The 34 unbuilt
+      // Pod 3 lots have an approved sewer plan (Resolution 46, 2025): planned, not built.
+      sewer: { value: 'septic', source: 'pbg-annex-2017', asOf: ANNEX_2017 },
       access: { value: 'Touches Northlake Boulevard at its north end', source: 'pbc-roads', asOf: CHECKED },
       cityHallDrive: drive(10.6, 24),
     },
-  },
-  {
+  }),
+  flagship({
     slug: 'preserve-at-bay-hill-estates',
     name: 'The Preserve at Bay Hill Estates',
-    kind: 'flagship',
-    batch: 1,
-    href: '/communities/preserve-at-bay-hill-estates',
-    jurisdiction: countyJurisdiction('preserve-at-bay-hill-estates'),
     mailingCity: 'West Palm Beach',
     zip: '33412',
-    // No gate, golf or vacant-lot fact, and homes from 2008 on: no category applies yet.
-    lifestyles: [],
+    // No gate fact, no course tied to it by a primary source, no vacant lots, and homes
+    // from 2008 on: no category applies.
     facts: {
       association: { value: { legalName: 'Preserve at Bay Hill Estates HOA, Inc.' }, source: 'pao-parcels', asOf: PARCELS },
       lots: countyLots('preserve-at-bay-hill-estates'),
       yearBuilt: countyYearBuilt('preserve-at-bay-hill-estates'),
       waterUtility: COUNTY_WATER,
+      // The county utility's own service records (via the FDOH inventory) list all 194
+      // homes on county water; 108 of them on county sewer too.
+      water: { value: 'public', source: 'flwmi', asOf: CHECKED },
       amenities: { value: ['Tennis courts'], source: 'pbc-aerial-2026', asOf: CHECKED },
       access: { value: 'Orange Boulevard is the nearest major road', source: 'pbc-roads', asOf: CHECKED },
       cityHallDrive: drive(10.7, 24),
     },
-  },
-  {
+  }),
+  flagship({
     slug: 'rustic-lakes',
     name: 'Rustic Lakes',
-    kind: 'flagship',
-    batch: 1,
-    href: '/communities/rustic-lakes',
-    jurisdiction: countyJurisdiction('rustic-lakes'),
     mailingCity: 'West Palm Beach',
     zip: '33412',
-    lifestyles: [
-      { key: 'rural-acreage', because: 'lots' },
-      { key: 'land-custom', because: 'lots' },
-    ],
     // No association fact: the association's legal name and status are unsettled.
     facts: {
-      lots: countyLots('rustic-lakes'),
+      // The City's 2017 annexation presentation shows the Rustic Lakes entrance with
+      // swing gates and a call box; no record shows a guard.
+      gate: { value: 'gate', source: 'pbg-annex-2017', asOf: ANNEX_2017 },
+      golf: NO_COURSE,
+      // The lot set is inferred from legal descriptions (no recorded plat): "about".
+      lots: countyLots('rustic-lakes', { approximate: true }),
       yearBuilt: countyYearBuilt('rustic-lakes'),
       waterUtility: COUNTY_WATER,
+      // Health Department records show both private wells and county water (Known grades
+      // only); the City's 2017 slide labels the area 'Water Wells with Septic'.
+      water: { value: 'mixed', source: 'flwmi', asOf: CHECKED },
+      sewer: { value: 'septic', source: 'pbg-annex-2017', asOf: ANNEX_2017 },
       access: { value: 'About 600 feet south of Northlake Boulevard', source: 'pbc-roads', asOf: CHECKED },
       cityHallDrive: drive(9.4, 19),
     },
-  },
+  }),
 ]
 
 export const ESTATES: EstateCommunity[] = [...FLAGSHIPS, ...CLUB_ROWS]

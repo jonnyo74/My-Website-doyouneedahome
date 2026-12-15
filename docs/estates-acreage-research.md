@@ -28,6 +28,12 @@ All checks were made on **2026-12-15** unless a different date is given.
 | `triple-stick` | `http://www.pgamembersclub.com/triplestick` | The course operator's own page for Triple Stick Golf Club (ownership/operation facts only) |
 | `osrm` | `https://router.project-osrm.org/route/v1/driving/...` | Free-flow drive estimate (OpenStreetMap road data, car profile, no traffic) |
 | `pbc-aerial-2026` | `https://gis.pbcgov.org/image/rest/services/Aerialphotgraphy_2026_WebMercator/ImageServer` | County 2026 aerial photography (hero images; also read for visible features) |
+| `pbg-annex-2017` | `https://www.pbgfl.gov/DocumentCenter/View/6266` (dated October 25, 2017) | City of Palm Beach Gardens annexation town hall presentation for Rustic Lakes, Bayhill Estates and The Preserve at Bayhill Estates (70 slides; City Engineer's water/sewer map and roadway photos) |
+| `pbg-zoning-map` (research only) | `https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2` (ArcGIS Pro GeoPDF, created 2026-06-04, "Source: PBG GIS Department") | City zoning map. The PDF carries its own georeference (State Plane Florida East), so each lot centroid was placed on it and the district colour read against the legend |
+| `pbg-res-46-2025` (research only) | City Resolution 46, 2025 (Laserfiche `lf.pbgfl.com`, document 5829516), adopted July 10, 2025 | Bay Hill Estates Pod 3 site plan amendment; recites the annexation and the 2019 zoning ordinances |
+| `flwmi` | `https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer/0` | Florida Department of Health water-management inventory: per parcel, wastewater (septic/sewer) and drinking water (well/public), each graded Known, Likely or Somewhat Likely, with source and year |
+| `sua-lcrr` | `https://services1.arcgis.com/ZkbJeKLwpS1ygJlC/arcgis/rest/services/SUA_LCRR_ServiceLineInventory_View/FeatureServer/0` (last edited 2024-11-12) | Seacoast Utility Authority's lead and copper service line inventory: one record per water service line, keyed by parcel number |
+| `wud-laterals` | `https://gis.pbcgov.org/arcgis/rest/services/WUD/WUD_Water_LateralLine/MapServer/0` and `.../WUD_Water_Main/MapServer/0` | Palm Beach County Water Utilities water service laterals and mains |
 
 Sources tried and refused: Sunbiz (`search.sunbiz.org`) answers automated requests with
 HTTP 403, so no association filing was read there. The Clerk's official records
@@ -35,6 +41,17 @@ HTTP 403, so no association filing was read there. The Clerk's official records
 did not do; no recorded plat image or declaration was opened. The Florida Department of
 Health water-management inventory (`gis.floridahealth.gov`) did not answer. No City of
 Palm Beach Gardens zoning layer was found in public ArcGIS search.
+
+Task 2b (2026-12-15) update: the FDOH inventory now answers at
+`maps.floridahealth.gov` (`flwmi`). The City publishes no zoning feature layer (its
+ArcGIS Online organisation, `services7.arcgis.com/6SeXQWrXePwcXtEx`, holds parks, roads and
+boundaries only), but its zoning map PDF is a georeferenced GeoPDF (`pbg-zoning-map`).
+The City's Code of Ordinances and Land Development Regulations are published only on
+Municode (`library.municode.com`, `api.municode.com`), which answers automated requests
+with HTTP 403 or a Cloudflare challenge; the challenge was not worked around, so no LDR
+section text was read. Zoneomics and similar mirrors are not primary sources and were not
+used. City resolutions were read as text from the City's Laserfiche WebLink
+(`lf.pbgfl.com`), which needs no agreement.
 
 ## The trap this file resolves: names in the county records
 
@@ -101,6 +118,15 @@ Notes on the numbers:
   blank in the JSON. Old Palm has one 28-acre vacant parcel in four pieces, treated as a
   tract and excluded from lots. Bear's Club condominium units are not lots; its "vacant"
   count includes the cottage-tract parcels.
+- **The Bear's Club, checked 2026-12-15 (Task 2b).** The largest "lot", 3.05 acres, is
+  parcel 30434120230000000, 172 Bear's Club Drive, land use single family with a 2013
+  home (Bears Club Repl of Lts 27 & 28 PUD): a residential lot, so `maxAcres` stays. The
+  next largest are also single-family homes (2.98, 2.91, 2.81 acres). The smallest, 0.21
+  acre, is a vacant cottage-tract parcel, which is why the minimum stays hidden. The
+  membership group ("required") rests on John Oliver's confirmation of December 4, 2026,
+  as `src/lib/countryClubs.ts` records; the fact table's citation is the club's own page
+  under a neutral label. The club data's golf entry is a description (holes, designer,
+  yardage), not a course name, so the row carries no `course`.
 - **Geometry.** Each batch-1 community dissolves to a single polygon with no holes, so every
   geometry file exports both `<NAME>_BOUNDARY` and `<NAME>_OUTER`. Rustic Lakes is dissolved
   from its parcels (no plat outline exists for the unrecorded subdivision); the others from
@@ -154,8 +180,11 @@ Not on the page (unverified; drop or ask):
 - Association dues and any district assessment (no figures in copy by rule).
 - How many gates and whether each is staffed around the clock (the review says guard booths
   at the entranceways; the number of manned gates is not stated).
-- Sewer versus septic for a given lot (service area is not the same as a connection).
-- Zoning district (no City zoning layer found).
+- Sewer versus septic for a given lot: 88 homes have Health Department septic records and
+  none a sewer record, but the rest are estimates (see "Water and sewer" below). Ask.
+- What the RE (Residential Estate) district allows for horses, other animals and
+  outbuildings: the zoning is on the City map, the LDR text was not read. Ask the City.
+- Whether any membership in the association is mandatory (no primary source read).
 - Amenities beyond roads, canals and common elements: none found in the records.
 - Teardown and rebuild activity: the 2025 year-built record suggests new construction, but a
   count of replacements was not made.
@@ -184,12 +213,15 @@ Verified:
 Not on the page:
 
 - Gates: no gate tract, guard gate or improvement district appears in the records or the
-  City list for Horseshoe Acres. Whether the entrances are gated is unconfirmed; ask or
-  check on the ground before saying "gated".
-- Equestrian use: no parcel carries an agricultural or equestrian classification; whether
-  horses are permitted is a deed-restriction and zoning question. Ask.
-- Deed restrictions and how the club enforces them (Clerk record not opened).
-- Septic versus sewer per lot.
+  City list for Horseshoe Acres, and no City document shows one. Ask or check on the
+  ground before saying "gated".
+- Equestrian use: no parcel carries an agricultural or equestrian classification. The
+  zoning is RE (City map); what RE allows for horses is LDR text not read, and deed
+  restrictions are Clerk records. Ask.
+- Deed restrictions and how the club enforces them (Clerk record not opened); whether
+  membership in Horseshoe Acres Club, Inc. is mandatory.
+- Septic versus sewer per lot: 74 homes have Health Department septic records and two
+  septic abandonments (2015) are on file; the rest are estimates.
 - History and developer of the original unrecorded subdivision.
 - Listing-site claims of "154 homes" or "382 homes" and "no fees": not used.
 
@@ -225,9 +257,16 @@ Verified:
 Not on the page:
 
 - Whether owning a home carries any golf membership right, requirement or priority. Ask
-  the club and the association.
-- Which lots front the course (can be measured from parcels against the golf parcels in a
-  later task; not done here).
+  the club and the association. (The PGA National relationship itself is now sourced:
+  see "Golf" under "Comparison fields".)
+- Which individual lots front the course: 194 of 298 lots touch a golf parcel (measured,
+  see "Golf"), but no per-lot list is published here.
+- That the course is open or playable: the operator says it opens late fall 2026.
+- Whether Bay Hill Estates and The Preserve share anything beyond the City's zoning: the
+  City treats both as the "Bay Hill Estates PUD" (Phase I and Phase II, Resolution 46,
+  2025), which is a zoning label, not a shared association or scope. The pages keep them
+  separate.
+- What RL-3 under the PUD allows for horses (LDR text not read).
 - Plans and timing for the 34 vacant Plat 3A lots; the owner's name is a developer, so no
   link or name in copy.
 - Vintage Oaks townhouses at the Northlake end sit inside the original plat outline; whether
@@ -235,7 +274,13 @@ Not on the page:
 - Declaration: architectural review, minimum house size, rentals. Ask.
 - Sewer versus septic per lot.
 - Developer and recording dates (Clerk not opened). The 1984 "Stonewall" course opening is in
-  the PGA National research file, from resort material; not re-verified here.
+  the PGA National research file, from resort material; not re-verified here. (Resolution
+  46, 2025 does record that Palm Beach County approved Phase I, "formerly known as
+  Stonewal Estates", in 1983, and that annexation took effect on March 24, 2018 after the
+  March 13, 2018 referendum.)
+- Sewer for the existing homes after 2017: the City's 2017 slide says septic and the
+  Health Department has 65 septic records and no sewer record, but a later connection
+  programme was not looked for. Ask.
 - Listing-site claims ("1-acre lots" is borne out by the county record; anything else is not).
 
 ## The Preserve at Bay Hill Estates
@@ -265,7 +310,14 @@ Not on the page:
 - Whether Preserve owners belong to, or pay into, the Bay Hill Estates association. Ask.
 - Clubhouse, pool or other amenities beyond the courts visible from the air.
 - Builder and original sales history (builder names are not linked anyway).
-- Golf membership rights or obligations.
+- Golf: a 12-acre golf-course parcel lies inside the plat (owner HP Palm Beach Investment
+  LP) but touches no Preserve lot, and no source ties it to the Triple Stick course by
+  name. No golf fact; ask what the parcel is and whether owners have any membership
+  rights or obligations.
+- Sewer for every home: 108 of 194 homes are on county sewer by the utility's own records
+  (FDOH inventory, 2014 and 2017), none is a known septic, the rest are unknown. Not enough
+  for a community value under the rule. Ask, or the next utility data release may settle it.
+- What RL-3 under the PUD allows for animals (LDR not read).
 
 ## Rustic Lakes
 
@@ -315,15 +367,148 @@ Verified:
 
 Not on the page:
 
-- Gated: no gate tract or guard gate appears in the records or the City list. Ask.
+- Gated: now recorded from the City's 2017 presentation photo (swing gates and a call box,
+  no guard). Whether the gates are kept closed today, and who runs them, is not recorded.
+  Ask.
 - The association's legal name and status (Sunbiz refused; the City list's row is truncated
   and an "inactive, administrative dissolution" note sits next to it in the PDF layout, which
   may belong to the neighbouring entry). Confirm before naming the association.
 - Who owns and maintains the roads (no road tract exists; the roads appear to run over the
   lots as easements). Ask.
-- Well and septic versus utility connection per lot.
-- Whether horses are permitted on every lot (zoning and deed restrictions).
+- Well versus county water for a given lot: the community is mixed (see "Water and
+  sewer"); ask per address.
+- Whether horses are permitted on every lot: the zoning is AR (63 lots) with a few AE lots
+  on 81st Court North (City map), and three lots are classified agricultural equestrian;
+  what AR and AE allow is LDR text not read, and deed restrictions are Clerk records. Ask
+  the City and the association. The 2017 annexation town hall took residents' questions
+  on keeping horses and other animals; the answers are not in the slides.
 - Listing-site range "2.5–15 acres": the county range is 2.0–11.35; use the county figures.
+
+## Comparison fields (Task 2b, ruling R8)
+
+The hub compares gate, association type, golf, equestrian use, water and sewer. This
+pass looked for a primary source for each field in each flagship; a field with none stays
+out of `facts.ts` (the hub shows "Ask us"). Scratch scripts and their raw output were kept
+outside the repo; every number below can be re-run from the queries named.
+
+### Golf
+
+Method: every parcel in each community (the build's parcel set), plus every parcel whose
+land use contains GOLF, RECREAT or CLUB inside a box around each outline, with a
+point-in-polygon test of its centroid against the outline (`pao-parcels`, layer edited
+2026-12-14).
+
+| Community | Finding | Fact |
+| --- | --- | --- |
+| Steeplechase | No golf, recreation or club parcel in or near the outline. Land uses: single family 316, vacant 8, common area 3, district 2, vacant commercial 1. | `requirement: 'none'`, `pao-parcels`, 2026-12-14 |
+| Horseshoe Acres | None. Land uses: single family 151, vacant 1, common area 3, district 1. | `requirement: 'none'`, `pao-parcels`, 2026-12-14 |
+| Rustic Lakes | None. All 68 parcels are lots (single family 52, vacant 4, agricultural classifications 12). | `requirement: 'none'`, `pao-parcels`, 2026-12-14 |
+| Bay Hill Estates | One golf-course parcel (52414214070280010, about 105 acres in ten pieces) inside the Stonewal Estates plats; the clubhouse and maintenance plat sits just outside. Owner of record HP Palm Beach Investment LP. **194 of the 298 lots touch a golf parcel** (parcel edges within 5 m): course frontage is the norm, not the exception. | course, operator and status from `triple-stick` (below) |
+| The Preserve | One 12.24-acre golf-course parcel (52414226060040000) lies inside the Bayhill Estates PUD plat, same owner of record; it is 143 m from the nearest Bay Hill course parcel and **no Preserve lot touches it**. No operator or City record ties it to the Triple Stick course by name. | none: golf left out |
+
+**Bay Hill course status and operator.** The operator's page (`triple-stick`, checked
+2026-12-15) is titled "Triple Stick Golf Club | PGA Members Club", calls the club "a new
+private club experience at PGA National Resort", says the course "Opens Late Fall 2026"
+and follows "the routing of the former Estates Course", the clubhouse is "Anticipated in
+2028", and membership includes "the full collection of PGA National courses". The footer
+is PGA National Resort's (Salamander Hotels). PGA National Resort's own release of
+September 16, 2026 (PR Newswire, republished at firstcallgolf.com) says "The fully
+redesigned course will open later this year with the clubhouse to follow", that the resort
+was bought in 2025 by Henderson Park with South Street Partners, and that Salamander
+manages it. Neither says the course is open on the date checked; the 2026 county aerial
+shows re-graded ground. Recorded: `course: 'Triple Stick Golf Club'`, `operator: 'PGA
+National Resort'`, `status: 'under-construction'`, source `triple-stick`, 2026-12-15.
+Copy must not imply the course is playable today.
+
+**PGA National relationship (supported).** Two primary sources: the operator presents
+Triple Stick as a PGA National Resort club whose membership includes the PGA National
+courses (`triple-stick`), and the county records the Bay Hill course parcels under the
+same owner of record as PGA National Resort's courses, cottages and hotel parcels, HP Palm
+Beach Investment LP (`pao-parcels`; "HP" matches the Henderson Park purchase in the
+release). What is **not** supported: any right, priority or obligation for Bay Hill
+Estates homeowners to join (the operator says nothing about residents).
+
+No City permit or site plan approval for the course rebuild was found: the City's Approved
+Projects and Projects Under Construction pages list no Triple Stick or Estates Course item.
+
+### Zoning and equestrian use
+
+Zoning district per lot, from the City's zoning map (`pbg-zoning-map`, created
+2026-06-04): the PDF's own georeference (GPTS corners, State Plane Florida East) places
+each lot centroid on the map, and the colour there is matched to the legend.
+
+| Community | Lots | District on the City map |
+| --- | --- | --- |
+| Steeplechase | 324 | RE, Residential Estate: all 324 |
+| Horseshoe Acres | 152 | RE, Residential Estate: all 152 |
+| Bay Hill Estates | 298 | RL-3, Residential Low Density-3: all 298. Resolution 46, 2025 recites that Ordinances 14 and 15, 2019 gave the annexed area a PUD overlay with underlying RL-3 and Conservation zoning (`pbg-res-46-2025`). |
+| The Preserve | 194 | RL-3: 192; one centroid on the CONS edge and one on a map label. Same PUD overlay (Resolution 46, 2025). |
+| Rustic Lakes | 68 | AR, Agricultural Residential: 63; the other five, all on 81st Court North, fall on the map's AE (Agricultural Estate) hatching or a label |
+
+Equestrian is **left out of `facts.ts` for every community**: the district is known, but
+what each district allows for horses and other animals is in the City's LDR text, which
+could not be read from a primary source (Municode refused). The county's land-use record
+shows three Rustic Lakes lots classified "AG Classification EQUESTRIAN" and nine more in
+other agricultural classes (`pao-parcels`): horses are kept there today, but that is a
+tax classification, not a rule. The City's 2017 annexation presentation lists Rustic Lakes
+residents' questions "Can we keep our animals? goats, horses, pigs, etc." and whether a
+new owner could (`pbg-annex-2017`, slide 13); the answers were given in the room and are
+not in the slides.
+
+### Gate
+
+City or County records only.
+
+| Community | Finding | Fact |
+| --- | --- | --- |
+| Steeplechase | Guard booths at the entranceways, owned by the association, on district-privatized roads (`oppaga-snid`). | `guard` (unchanged) |
+| Bay Hill Estates | City list: "Gatehouse Bay Hill Estates Property Associates, Guard Gate, 9100 Bay Hill Drive", 24/7 (`pbg-hoa-list`, entries updated 4/24/2026). Resolution 46, 2025 also requires an emergency entrance gate at 120th Avenue North for Pod 3. | `guard` (unchanged) |
+| Rustic Lakes | The City's 2017 presentation, slide 22 "Roadway Ownership", photographs the Rustic Lakes entrance: a "RUSTIC LAKES" sign, swing gates on both sides of the road and a call-box pedestal in the median (`pbg-annex-2017`). No guard appears in any record. | `gate`, `pbg-annex-2017`, 2017-10-25 |
+| Horseshoe Acres | No gate in the City list, the parcel records (no gate tract) or any City document found. | left out |
+| The Preserve | No gate row in the City list (the Bay Hill gatehouse row names the Bay Hill association only). | left out |
+
+The `gated-estate` rule needs a gate **and** an association of record (the category is an
+association-run entrance), so Rustic Lakes' gate does not make it a gated estate.
+
+### Association type
+
+No primary source says membership is mandatory or voluntary for any of the five: the City
+list (`pbg-hoa-list`, 60 pages, updated January to April 2026) has no such column; the
+OPPAGA review and the City's district page describe the Steeplechase district and the
+association's gates but not membership; Sunbiz still refuses automated requests and the
+declarations are Clerk records (not opened, ruling R7). `association.type` stays absent
+everywhere.
+
+### Water and sewer
+
+Being inside a service area is not a connection, so three connection records were read:
+
+- `sua-lcrr`: Seacoast's service line inventory, one record per service line, keyed by
+  parcel number (layer edited 2024-11-12).
+- `wud-laterals`: Palm Beach County Water Utilities' service laterals (`LINETYPE` service
+  or domestic, not hydrant) whose end lies within 3 m of a home's lot.
+- `flwmi`: the FDOH inventory, per parcel on the 2016 tax roll (the three western
+  communities were unincorporated then, so their parcel numbers begin `00` there, not
+  `52`), graded Known / Likely / Somewhat Likely. Only **Known** grades were counted:
+  "Known" comes from a utility's service address or a Health Department septic or well
+  permit. "Likely" is an estimate and was not used.
+
+Rule for a community value: a utility record covering (nearly) every home, or a City
+record stating the method for the whole community. A Health Department septic
+*abandonment* permit is graded "Known Sewer" by the inventory but was not counted as a
+sewer connection: an abandonment can accompany a demolition or a replacement.
+
+| Community | Water evidence | Water fact | Sewer evidence | Sewer fact |
+| --- | --- | --- | --- | --- |
+| Steeplechase | Seacoast service line for 312 of 314 homes; the two without are 2021 and 2024 builds, newer than the inventory. FDOH: 109 Known Public, 1 Known Well (a 2004 septic permit). | `public`, `sua-lcrr`, 2024-11-12 | FDOH: 88 Known Septic (Health Department permits), no Known Sewer; the other homes are estimates. Under the rule, 88 of 314 is not the community. | left out |
+| Horseshoe Acres | Seacoast service line for 150 of 150 homes. FDOH: 137 Known Public (122 from Seacoast's own service addresses, 2014). | `public`, `sua-lcrr`, 2024-11-12 | FDOH: 74 Known Septic; 2 "Known Sewer" are 2015 septic abandonments. | left out |
+| Bay Hill Estates | County service lines (`wud-laterals`, 270 active in and around the community) end within 3 m of 248 of 254 homes and within 10 m of 252; the utility's own records (FDOH, 2014 and 2017) list all 254 homes as Known Public (151 "Palm Beach County Utility – potable", 100 "water service by agreement"). | `public`, `wud-laterals`, 2026-12-15 | City 2017 presentation, City Engineer's slide "Water, Sewer and Fire Flow – No Forced Hookups": the Bay Hill Estates area is labelled "Water and Fire Flow Only with Septic" (`pbg-annex-2017`, slide 20). FDOH: 65 Known Septic, no sewer of any grade. Pod 3's 34 unbuilt lots have an approved conceptual water and sewer plan with a lift station and gravity sewer (Resolution 46, 2025), so the new section is planned for sewer. | `septic`, `pbg-annex-2017`, 2017-10-25 |
+| The Preserve | FDOH: all 194 homes Known Public from the county utility's own records (108 "combined" water and sewer accounts, 86 "water service by agreement"). The county lateral layer shows service lines in the area but none ending at a Preserve lot (their mapping does not reach these lots), so the lateral count is not used. | `public`, `flwmi`, 2026-12-15 | FDOH: 108 of 194 homes Known Sewer from Palm Beach County Utilities' own records ("COMBINED" water and sewer service), no Known Septic; 65 unknown; one Likely Septic (a potable-only account, 11157 Rockledge View Drive). | left out: 108 of 194 is not the whole community, and the other 86 are unknown, not septic |
+| Rustic Lakes | FDOH Known grades from Health Department permits: 7 Known Well and 6 Known Public; the rest are estimates (16 Likely Well, 22 unknown). County service lines exist nearby (87 in the bounding box) but none ends at a Rustic Lakes lot. The City's 2017 slide labels the area "Water Wells with Septic". | `mixed`, `flwmi`, 2026-12-15 | City 2017 slide 20: the Rustic Lakes area is labelled "Water Wells with Septic". FDOH: 28 Known Septic; the one "Known Sewer" is a 2016 septic abandonment on a lot whose drinking water is a Known Well. | `septic`, `pbg-annex-2017`, 2017-10-25 |
+
+The City's 2017 slide also shows what connection would have cost under a special
+assessment (dollar figures, not for copy) and states "No Forced Hookups": connection was
+voluntary.
 
 ## Photos
 
@@ -342,5 +527,19 @@ Not on the page:
 - The research list asked for history, developer and declarations; none could be read from a
   primary source today (Clerk agreement not accepted, Sunbiz 403). They are on the "Not on the
   page" lists.
-- Golf frontage by lot, and the Plat 3A developer's plans, were not researched.
+- Golf frontage: 194 of 298 Bay Hill lots touch a golf parcel (Task 2b); a per-lot list was
+  not made. The Plat 3A (Pod 3) plans are now sourced to Resolution 46, 2025: 34 home sites,
+  realigned roads, a preserve, an emergency gate on 120th Avenue North and a planned
+  sewer system. The owner is a developer, so no name in copy.
 - Drive times are a stated free-flow estimate (`osrm`), not a measured drive.
+- Task 2b: equestrian rules need the City's LDR text (Municode refuses automated
+  requests). If John can read the AR, AE, RE and RL-3 animal provisions (or the 2019
+  ordinances that created AR/AE for Rustic Lakes) and send the section numbers, the
+  equestrian facts can be filled.
+- Task 2b: The Preserve's sewer (108 of 194 homes on county sewer by utility record, the
+  rest unknown) and Steeplechase/Horseshoe Acres sewer (septic records for part of each)
+  stay out under the rule; a later FDOH release or the utilities' own sewer GIS would settle
+  them.
+- Task 2b: the 2017 City slide is the newest whole-community statement on sewer for Bay
+  Hill Estates and Rustic Lakes; the facts carry its date (2017-10-25) so copy can say "as of
+  2017" or ask.

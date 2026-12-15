@@ -10,7 +10,18 @@ import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { CLUBS } from '../countryClubs.ts'
 import { COUNTY_STATS } from './countyStats.ts'
-import { ESTATES, getEstate, renderable, type EstateCommunity, type EstateFacts } from './facts.ts'
+import {
+  ESTABLISHED_MAX_FIRST_BUILT,
+  ESTATES,
+  LAND_CUSTOM_MIN_VACANT,
+  LARGE_LOT_MIN_MEDIAN_ACRES,
+  RURAL_MIN_MEDIAN_ACRES,
+  deriveLifestyles,
+  getEstate,
+  renderable,
+  type EstateCommunity,
+  type EstateFacts,
+} from './facts.ts'
 import { HUB_LEAD_NAME, HUB_PATH, LIFESTYLES } from './hub.ts'
 import { SOURCES } from './sources.ts'
 
@@ -115,22 +126,71 @@ describe('estates fact table', () => {
     }
   })
 
-  it('gated-estate requires a guard or gate fact', () => {
+  it('gated-estate requires a guard or gate fact and an association of record', () => {
     for (const c of ESTATES.filter((c) => c.lifestyles.some((l) => l.key === 'gated-estate'))) {
       assert.ok(c.facts.gate && c.facts.gate.value !== 'none', c.slug)
+      assert.ok(c.facts.association, `${c.slug}: gate with no association of record`)
       assert.equal(c.lifestyles.find((l) => l.key === 'gated-estate')!.because, 'gate')
     }
   })
 
-  it('land-custom requires vacant lots or a custom-build fact', () => {
+  it('land-custom requires at least LAND_CUSTOM_MIN_VACANT vacant lots or a custom-build fact', () => {
+    assert.equal(LAND_CUSTOM_MIN_VACANT, 5)
     for (const c of ESTATES.filter((c) => c.lifestyles.some((l) => l.key === 'land-custom'))) {
       const because = c.lifestyles.find((l) => l.key === 'land-custom')!.because
       if (because === 'customBuild') assert.equal(c.facts.customBuild?.value, true, c.slug)
       else {
         assert.equal(because, 'lots', c.slug)
-        assert.ok((c.facts.lots?.value.vacant ?? 0) > 0, `${c.slug}: no vacant lots`)
+        assert.ok((c.facts.lots?.value.vacant ?? 0) >= LAND_CUSTOM_MIN_VACANT, `${c.slug}: fewer than ${LAND_CUSTOM_MIN_VACANT} vacant lots`)
       }
     }
+  })
+
+  it('rural-acreage requires a median lot of RURAL_MIN_MEDIAN_ACRES and no guard gate', () => {
+    assert.equal(RURAL_MIN_MEDIAN_ACRES, 2)
+    for (const c of ESTATES.filter((c) => c.lifestyles.some((l) => l.key === 'rural-acreage'))) {
+      assert.ok(c.facts.lots && c.facts.lots.value.medianAcres >= RURAL_MIN_MEDIAN_ACRES, `${c.slug}: median under ${RURAL_MIN_MEDIAN_ACRES} acres`)
+      assert.notEqual(c.facts.gate?.value, 'guard', `${c.slug}: guard-gated`)
+      assert.equal(c.lifestyles.find((l) => l.key === 'rural-acreage')!.because, 'lots')
+    }
+  })
+
+  it('established-acreage requires a first recorded home built by ESTABLISHED_MAX_FIRST_BUILT', () => {
+    assert.equal(ESTABLISHED_MAX_FIRST_BUILT, 1990)
+    for (const c of ESTATES.filter((c) => c.lifestyles.some((l) => l.key === 'established-acreage'))) {
+      assert.ok(c.facts.yearBuilt && c.facts.yearBuilt.value.min <= ESTABLISHED_MAX_FIRST_BUILT, `${c.slug}: first home after ${ESTABLISHED_MAX_FIRST_BUILT}`)
+    }
+  })
+
+  it('large-lot-golf requires a course in the community and a median lot of LARGE_LOT_MIN_MEDIAN_ACRES', () => {
+    assert.equal(LARGE_LOT_MIN_MEDIAN_ACRES, 0.5)
+    for (const c of ESTATES.filter((c) => c.lifestyles.some((l) => l.key === 'large-lot-golf'))) {
+      assert.ok(c.facts.golf && c.facts.golf.value.requirement !== 'none', `${c.slug}: no course`)
+      assert.ok(c.facts.lots && c.facts.lots.value.medianAcres >= LARGE_LOT_MIN_MEDIAN_ACRES, c.slug)
+    }
+  })
+
+  it('large-lot-golf with a course that is not open is allowed only with the status recorded', () => {
+    for (const c of ESTATES.filter((c) => c.lifestyles.some((l) => l.key === 'large-lot-golf'))) {
+      const status = c.facts.golf?.value.status
+      // Club rows read an operating club from countryClubs; every flagship records its course status.
+      if (c.kind === 'flagship') assert.ok(status, `${c.slug}: large-lot-golf without a course status`)
+      if (status !== undefined) assert.ok(['open', 'under-construction', 'planned'].includes(status), `${c.slug}: bad status ${status}`)
+    }
+  })
+
+  it('every lifestyle assignment equals what the encoded rules derive from the facts', () => {
+    for (const c of ESTATES) assert.deepEqual(c.lifestyles, deriveLifestyles(c.facts), c.slug)
+  })
+
+  it('lifestyle assignments after the encoded rules (ruling R8)', () => {
+    const keys = (slug: string) => getEstate(slug)!.lifestyles.map((l) => l.key).sort()
+    assert.deepEqual(keys('steeplechase'), ['established-acreage', 'gated-estate', 'land-custom'])
+    assert.deepEqual(keys('horseshoe-acres'), ['established-acreage'])
+    assert.deepEqual(keys('bay-hill-estates'), ['established-acreage', 'gated-estate', 'land-custom', 'large-lot-golf'])
+    assert.deepEqual(keys('preserve-at-bay-hill-estates'), [])
+    assert.deepEqual(keys('rustic-lakes'), ['established-acreage', 'land-custom', 'rural-acreage'])
+    assert.deepEqual(keys('bears-club'), ['large-lot-golf'])
   })
 
   it('acreage categories require lots of at least half an acre', () => {
@@ -229,5 +289,92 @@ describe('estates fact table', () => {
 
   it('never names an unrecorded plat with a book and page', () => {
     for (const s of strings([ESTATES, SOURCES])) assert.doesNotMatch(s, /999\s*\/\s*950|book 999/i, s)
+  })
+})
+
+describe('comparison fields from primary sources (ruling R8)', () => {
+  it('Bay Hill Estates records its course, operator and status from the operator', () => {
+    const golf = getEstate('bay-hill-estates')!.facts.golf!
+    assert.equal(golf.source, 'triple-stick')
+    assert.match(golf.asOf, DATE)
+    assert.equal(golf.value.course, 'Triple Stick Golf Club')
+    assert.equal(golf.value.operator, 'PGA National Resort')
+    assert.equal(golf.value.status, 'under-construction')
+    assert.equal(golf.value.requirement, undefined, 'residents’ membership terms are not published')
+  })
+
+  it('records no golf course, from the county parcel layer, where none lies inside the outline', () => {
+    for (const slug of ['steeplechase', 'horseshoe-acres', 'rustic-lakes']) {
+      const golf = getEstate(slug)!.facts.golf
+      assert.ok(golf, `${slug}: golf fact missing`)
+      assert.deepEqual(golf.value, { requirement: 'none' }, slug)
+      assert.equal(golf.source, 'pao-parcels', slug)
+      assert.match(golf.asOf, DATE)
+    }
+    // A golf-course parcel lies inside The Preserve's plat but no primary source ties it to a named course.
+    assert.equal(getEstate('preserve-at-bay-hill-estates')!.facts.golf, undefined)
+  })
+
+  it('a golf fact with requirement none names no course, operator or status', () => {
+    for (const c of ESTATES) {
+      const g = c.facts.golf?.value
+      if (g?.requirement === 'none') assert.deepEqual(Object.keys(g), ['requirement'], c.slug)
+    }
+  })
+
+  it('gate facts come from City or County records only', () => {
+    const allowed = new Set(['oppaga-snid', 'pbg-snid', 'pbg-hoa-list', 'pbg-annex-2017'])
+    for (const c of ESTATES) if (c.facts.gate) assert.ok(allowed.has(c.facts.gate.source), `${c.slug}: gate from ${c.facts.gate.source}`)
+    assert.deepEqual(
+      { value: getEstate('rustic-lakes')!.facts.gate?.value, source: getEstate('rustic-lakes')!.facts.gate?.source, asOf: getEstate('rustic-lakes')!.facts.gate?.asOf },
+      { value: 'gate', source: 'pbg-annex-2017', asOf: '2017-10-25' },
+    )
+    assert.equal(getEstate('horseshoe-acres')!.facts.gate, undefined)
+    assert.equal(getEstate('preserve-at-bay-hill-estates')!.facts.gate, undefined)
+  })
+
+  it('water and sewer facts rest on connection records, never on a service area', () => {
+    const connection = new Set(['sua-lcrr', 'wud-laterals', 'flwmi', 'pbg-annex-2017'])
+    for (const c of ESTATES) {
+      for (const k of ['water', 'sewer'] as const) {
+        const f = c.facts[k]
+        if (f) assert.ok(connection.has(f.source), `${c.slug}: ${k} from ${f.source}`)
+      }
+    }
+    const pick = (slug: string, k: 'water' | 'sewer') => {
+      const f = getEstate(slug)!.facts[k]
+      return f && { value: f.value, source: f.source, asOf: f.asOf }
+    }
+    assert.deepEqual(pick('steeplechase', 'water'), { value: 'public', source: 'sua-lcrr', asOf: '2024-11-12' })
+    assert.deepEqual(pick('horseshoe-acres', 'water'), { value: 'public', source: 'sua-lcrr', asOf: '2024-11-12' })
+    assert.deepEqual(pick('bay-hill-estates', 'water'), { value: 'public', source: 'wud-laterals', asOf: '2026-12-15' })
+    assert.deepEqual(pick('bay-hill-estates', 'sewer'), { value: 'septic', source: 'pbg-annex-2017', asOf: '2017-10-25' })
+    assert.deepEqual(pick('preserve-at-bay-hill-estates', 'water'), { value: 'public', source: 'flwmi', asOf: '2026-12-15' })
+    assert.deepEqual(pick('rustic-lakes', 'water'), { value: 'mixed', source: 'flwmi', asOf: '2026-12-15' })
+    assert.deepEqual(pick('rustic-lakes', 'sewer'), { value: 'septic', source: 'pbg-annex-2017', asOf: '2017-10-25' })
+    // Health Department septic records cover only part of each community: no community value.
+    for (const slug of ['steeplechase', 'horseshoe-acres', 'preserve-at-bay-hill-estates']) assert.equal(pick(slug, 'sewer'), undefined, slug)
+  })
+
+  it('no association type without a primary source saying so', () => {
+    for (const slug of FLAGSHIPS) assert.equal(getEstate(slug)!.facts.association?.value.type, undefined, slug)
+  })
+
+  it('no equestrian fact: the City code text was not reachable from a primary source', () => {
+    for (const c of ESTATES) assert.equal(c.facts.equestrian, undefined, c.slug)
+  })
+
+  it('Rustic Lakes lot facts are marked approximate (inferred boundary); no other community’s are', () => {
+    for (const c of ESTATES) assert.equal(c.facts.lots?.value.approximate, c.slug === 'rustic-lakes' ? true : undefined, c.slug)
+  })
+
+  it('The Bear’s Club: neutral source label, no course description as a name, largest lot kept', () => {
+    const label = SOURCES['club-bears-club'].label
+    assert.doesNotMatch(label, /john|oliver|confirmed by/i)
+    assert.equal(label, 'The Bear’s Club membership information')
+    const bc = getEstate('bears-club')!
+    assert.equal(bc.facts.golf?.value.course, undefined)
+    // The 3.05-acre maximum is a single-family lot with a 2013 home (172 Bear’s Club Drive), not a tract.
+    assert.equal(bc.facts.lots?.value.maxAcres, county['bears-club'].acres.max)
   })
 })

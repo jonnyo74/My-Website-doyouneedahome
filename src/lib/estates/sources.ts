@@ -14,11 +14,15 @@ export type SourceId = string
 
 const ARCGIS = 'https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services'
 
-/** The club row source: the club's first listed page, with the basis of its membership group. */
-function clubSource(slug: string, basis: string): { label: string; url: string } {
+/**
+ * The club row source: the club's first listed page, under a neutral label. Who
+ * confirmed a membership group is an internal note, kept in the research file and
+ * src/lib/countryClubs.ts, never in a citation.
+ */
+function clubSource(slug: string, label: string): { label: string; url: string } {
   const club = CLUBS.find((c) => c.slug === slug)
   if (!club || club.sources.length === 0) throw new Error(`estates sources: no CLUBS sources for ${slug}`)
-  return { label: `${club.sources[0].label}; membership group ${basis}`, url: club.sources[0].url }
+  return { label, url: club.sources[0].url }
 }
 
 export const SOURCES: Record<SourceId, { label: string; url: string }> = {
@@ -70,7 +74,22 @@ export const SOURCES: Record<SourceId, { label: string; url: string }> = {
     label: 'Palm Beach County: 2026 aerial photography',
     url: 'https://gis.pbcgov.org/image/rest/services/Aerialphotgraphy_2026_WebMercator/ImageServer',
   },
-  // Club rows (facts.ts clubRow). The Bear's Club membership group rests on John
-  // Oliver (December 4, 2026), as src/lib/countryClubs.ts records.
-  'club-bears-club': clubSource('bears-club', 'confirmed by John Oliver, December 4, 2026'),
+  'sua-lcrr': {
+    label: 'Seacoast Utility Authority: water service line inventory (by parcel)',
+    url: 'https://services1.arcgis.com/ZkbJeKLwpS1ygJlC/arcgis/rest/services/SUA_LCRR_ServiceLineInventory_View/FeatureServer/0',
+  },
+  'wud-laterals': {
+    label: 'Palm Beach County Water Utilities: water service lines',
+    url: 'https://gis.pbcgov.org/arcgis/rest/services/WUD/WUD_Water_LateralLine/MapServer/0',
+  },
+  flwmi: {
+    label: 'Florida Department of Health: Florida Water Management Inventory (drinking water and wastewater by parcel)',
+    url: 'https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer/0',
+  },
+  'pbg-annex-2017': {
+    label: 'City of Palm Beach Gardens: annexation town hall presentation for Rustic Lakes, Bayhill Estates and The Preserve at Bayhill Estates (October 25, 2017)',
+    url: 'https://www.pbgfl.gov/DocumentCenter/View/6266',
+  },
+  // Club rows (facts.ts clubRow). Basis of the membership group: research file.
+  'club-bears-club': clubSource('bears-club', 'The Bear’s Club membership information'),
 }
