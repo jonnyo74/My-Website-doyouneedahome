@@ -18,6 +18,16 @@ const JOBS = [
   { slug: 'harbour-isles', bbox: '-80.0772,26.8276,-80.0610,26.8358' },
   // The townhouse rows and houses, with West Boynton Beach Boulevard along the south.
   { slug: 'boynton-gardens', bbox: '-80.13548,26.52729,-80.12862,26.53079' },
+  // Estates & acreage batch 1. Each window is the largest of this shape that
+  // sits at least 92% inside the community's own plat outline
+  // (src/lib/estates/geometry/<slug>.ts), so the picture is of that community.
+  // The Preserve's is smaller and wholly inside, clear of its wetland tract, so
+  // the homes show.
+  { slug: 'steeplechase', bbox: '-80.12429,26.78977,-80.11523,26.79438' },
+  { slug: 'horseshoe-acres', bbox: '-80.12288,26.79641,-80.11483,26.80051' },
+  { slug: 'bay-hill-estates', bbox: '-80.22918,26.78673,-80.22013,26.79133' },
+  { slug: 'preserve-at-bay-hill-estates', bbox: '-80.21973,26.78969,-80.21369,26.79276' },
+  { slug: 'rustic-lakes', bbox: '-80.22101,26.80588,-80.21296,26.80998' },
 ]
 
 async function exportAerial(bbox) {
