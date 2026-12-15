@@ -182,6 +182,9 @@ export interface Listing {
   // section, for listings whose photos tell two stories (downstairs up top,
   // upstairs below). Optional: most listings keep one gallery.
   photosLower?: { heading: string; intro?: string; photos: ListingPhoto[] }
+  // 'fade-3' swaps the photo grids for three-across slideshows that slowly
+  // fade between sets (components/FadeGallery). Absent keeps the bento grid.
+  galleryStyle?: 'fade-3'
   // Which static neighborhood map to draw in the location section.
   neighborhoodMap?: 'sandalwood-estates'
   communityPhotos?: CaptionedPhoto[]
@@ -719,6 +722,7 @@ export const listings: Listing[] = [
       ],
     },
     neighborhoodMap: 'sandalwood-estates',
+    galleryStyle: 'fade-3',
 
     listingAgent: { ...CHRISTINE, role: 'Listing Agent' },
     coListingAgent: { ...JOHN, role: 'Co-Listing Agent' },

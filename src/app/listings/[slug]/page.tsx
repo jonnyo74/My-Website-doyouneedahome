@@ -10,6 +10,7 @@ import ListingVideo from './ListingVideo'
 import YlopoInit from '@/components/YlopoInit'
 import ListingSunShade from '@/components/ListingSunShade'
 import SandalwoodMap from '@/components/SandalwoodMap'
+import FadeGallery from '@/components/FadeGallery'
 import YlopoResultsWidget from '@/components/YlopoResultsWidget'
 import { SITE_URL } from '@/lib/site'
 
@@ -453,7 +454,9 @@ export default async function ListingPage({ params }: Props) {
                   )}
                 </div>
 
-                {listing.photos.length > 0 ? (
+                {listing.photos.length > 0 && listing.galleryStyle === 'fade-3' ? (
+                  <FadeGallery photos={listing.photos} label={`${listing.address} photos`} />
+                ) : listing.photos.length > 0 ? (
                   <>
                     {/* Bento grid — first 5 photos */}
                     <div className="hidden overflow-hidden rounded-2xl md:grid md:h-[460px] md:grid-cols-3 md:grid-rows-2 md:gap-1.5">
@@ -854,6 +857,11 @@ export default async function ListingPage({ params }: Props) {
                   {listing.photosLower.intro && (
                     <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">{listing.photosLower.intro}</p>
                   )}
+                  {listing.galleryStyle === 'fade-3' ? (
+                    <div className="mt-5">
+                      <FadeGallery photos={listing.photosLower.photos} label={listing.photosLower.heading} />
+                    </div>
+                  ) : (
                   <div className="mt-5 grid grid-cols-2 gap-1.5 overflow-hidden rounded-2xl sm:grid-cols-3 lg:grid-cols-4">
                     {listing.photosLower.photos.map((photo) => (
                       <ExtLink key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden">
@@ -862,6 +870,7 @@ export default async function ListingPage({ params }: Props) {
                       </ExtLink>
                     ))}
                   </div>
+                  )}
                 </div>
               )}
 
