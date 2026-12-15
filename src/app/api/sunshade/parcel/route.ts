@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache'
 import { NextResponse, type NextRequest } from 'next/server'
 import { ringCentroid } from '@/lib/sunshade/geo'
 import { extractStreetNumber, pickAddressMatch } from '@/lib/sunshade/parcelMatch'
@@ -192,6 +193,60 @@ async function parcelByAddress(
   return features[0]
 }
 
+type ParcelResult = {
+  parcel: ParcelInfo | null
+  ring: LngLat[] | null
+  snapTo: { lat: number; lng: number } | null
+  note: string | null
+}
+
+/**
+ * The county lookup for one point and (optional) typed address. Thrown errors
+ * are not cached, so a slow or failing cadastral service is retried next time.
+ */
+async function loadParcel(lat: number, lng: number, query: string): Promise<ParcelResult> {
+  // Address first. The geocoders interpolate along the street, so the
+  // parcel under the pin is routinely the wrong one — for 2414 24th Lane it
+  // was the community's common-area tract, 61 m from the actual unit.
+  const matched = query ? await parcelByAddress(lat, lng, query) : undefined
+  const feature = matched ?? (await parcelAtPoint(lat, lng))
+  if (!feature) return { parcel: null, ring: null, snapTo: null, note: null }
+
+  const props = feature.properties ?? {}
+  const parcel: ParcelInfo = {
+    parcelId: cleanString(props.PARCEL_ID),
+    address: cleanString(
+      [cleanString(props.PHY_ADDR1), cleanString(props.PHY_CITY)].filter(Boolean).join(', ')
+    ),
+    livingAreaSqFt: cleanNumber(props.TOT_LVG_AR),
+    yearBuilt: cleanNumber(props.ACT_YR_BLT),
+    buildingCount: cleanNumber(props.NO_BULDNG),
+  }
+
+  const outerRing = feature.geometry?.coordinates?.[0]
+  const ring: LngLat[] | null =
+    Array.isArray(outerRing) && outerRing.length >= 3
+      ? outerRing.map((p) => [p[0], p[1]] as LngLat)
+      : null
+
+  // Only offered when the address matched. The centroid of a parcel the pin
+  // merely fell inside is not an improvement on the pin.
+  const snapTo = matched && ring ? ringCentroid(ring) : null
+
+  return { parcel, ring, snapTo, note: null }
+}
+
+/**
+ * Persistent copy of the lookup. The cadastral service is the slowest and least
+ * predictable upstream the analyzer has (0.35s to 55s for the identical query),
+ * and parcel rolls are refreshed annually, so a successful answer is kept in
+ * Next's shared data cache for a week: after anyone has looked up a property,
+ * nobody waits on the county for it again, in any region or after any deploy.
+ */
+const loadParcelPersisted = unstable_cache(loadParcel, ['sunshade-parcel-v1'], {
+  revalidate: 7 * 24 * 60 * 60,
+})
+
 export async function GET(req: NextRequest) {
   const lat = Number(req.nextUrl.searchParams.get('lat'))
   const lng = Number(req.nextUrl.searchParams.get('lng'))
@@ -210,37 +265,9 @@ export async function GET(req: NextRequest) {
   const cacheKey = `${lat.toFixed(5)},${lng.toFixed(5)}|${query.toUpperCase()}`
 
   try {
-    const result = await parcelCache.fetch(cacheKey, async () => {
-      // Address first. The geocoders interpolate along the street, so the
-      // parcel under the pin is routinely the wrong one — for 2414 24th Lane it
-      // was the community's common-area tract, 61 m from the actual unit.
-      const matched = query ? await parcelByAddress(lat, lng, query) : undefined
-      const feature = matched ?? (await parcelAtPoint(lat, lng))
-      if (!feature) return { parcel: null, ring: null, snapTo: null, note: null }
-
-      const props = feature.properties ?? {}
-      const parcel: ParcelInfo = {
-        parcelId: cleanString(props.PARCEL_ID),
-        address: cleanString(
-          [cleanString(props.PHY_ADDR1), cleanString(props.PHY_CITY)].filter(Boolean).join(', ')
-        ),
-        livingAreaSqFt: cleanNumber(props.TOT_LVG_AR),
-        yearBuilt: cleanNumber(props.ACT_YR_BLT),
-        buildingCount: cleanNumber(props.NO_BULDNG),
-      }
-
-      const outerRing = feature.geometry?.coordinates?.[0]
-      const ring: LngLat[] | null =
-        Array.isArray(outerRing) && outerRing.length >= 3
-          ? outerRing.map((p) => [p[0], p[1]] as LngLat)
-          : null
-
-      // Only offered when the address matched. The centroid of a parcel the pin
-      // merely fell inside is not an improvement on the pin.
-      const snapTo = matched && ring ? ringCentroid(ring) : null
-
-      return { parcel, ring, snapTo, note: null }
-    })
+    const result = await parcelCache.fetch(cacheKey, () =>
+      loadParcelPersisted(Number(lat.toFixed(5)), Number(lng.toFixed(5)), query)
+    )
 
     return NextResponse.json(result, {
       // Parcel rolls are refreshed annually. A day of edge cache is

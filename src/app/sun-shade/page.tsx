@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
+import { preload } from 'react-dom'
 import SunShadeApp, { type SunShadeInitialState } from '@/components/sunshade/SunShadeApp'
 import CommunityVideo from '@/components/CommunityVideo'
 import type { CommunityVideoData } from '@/lib/communities'
 import { DISCLAIMER } from '@/lib/sunshade/config'
+import { featuresUrl, parcelUrl } from '@/lib/sunshade/endpoints'
 
 const SUN_SHADE_VIDEO: CommunityVideoData = {
   id: 's_hwnz0lfSg',
@@ -64,6 +66,18 @@ export default async function SunShadePage({
     lng: numeric('lng', -180, 180),
     date: first('date'),
     minutes: numeric('t', 0, 1440),
+  }
+
+  // A shared link already says which property to load, so the two data requests
+  // can start while the HTML and JavaScript are still downloading instead of
+  // waiting for hydration to run the effect that normally issues them. The
+  // client builds its URLs with the same functions, so it picks these up.
+  if (initial.lat !== null && initial.lng !== null) {
+    preload(featuresUrl(initial.lat, initial.lng), { as: 'fetch', crossOrigin: 'anonymous' })
+    preload(parcelUrl(initial.lat, initial.lng, initial.address), {
+      as: 'fetch',
+      crossOrigin: 'anonymous',
+    })
   }
 
   return (
