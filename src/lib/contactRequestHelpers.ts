@@ -7,6 +7,7 @@
 import { formatConsentLine, NO_PHONE_CONSENT_TAG, PHONE_CONSENT_TAG } from '@/lib/consent'
 import { CLUB_INQUIRY_TYPES, inquiryClassification, isClubInquiryType } from '@/lib/clubInquiry'
 import { interestAnswers } from '@/lib/clubInterests'
+import { estateInterestAnswers } from '@/lib/estates/leadTags'
 import { isLeadMagnetKey, leadMagnets } from '@/lib/leadMagnets'
 import { getActiveListings, type Listing } from '@/lib/listings'
 import { isValidEmail, isValidName, splitName } from '@/lib/showingRequestHelpers'
@@ -125,6 +126,8 @@ export function buildContactTags(sub: ContactRequestSubmission): string[] {
     isClubInquiryType(sub.inquiryType) ? CLUB_INQUIRY_TYPES[sub.inquiryType].tag : null,
     isClubInquiryType(sub.inquiryType) ? inquiryClassification(sub.pageName, sub.inquiryType) : null,
     ...interestAnswers(sub.pageName, sub.interests).map((a) => a.tag),
+    // Estates hub: one tag per ticked community and lifestyle (lib/estates/leadTags).
+    ...estateInterestAnswers(sub.pageName, sub.interests).map((a) => a.tag),
     // A plain label, not the magnet's own crmTag: that tag is what FUB
     // automations key on for a fresh download, and this person is past that.
     magnet ? `Came From: ${magnet.shortTitle}` : null,
@@ -149,6 +152,7 @@ export function buildContactNote(sub: ContactRequestSubmission): string {
       : 'Sent a message through the contact form on doyouneedahome.com.',
     isClubInquiryType(sub.inquiryType) ? `Inquiry type: ${inquiryClassification(sub.pageName, sub.inquiryType)}.` : null,
     ...interestAnswers(sub.pageName, sub.interests).map((a) => a.line),
+    ...estateInterestAnswers(sub.pageName, sub.interests).map((a) => a.line),
     // Line breaks removed so the field cannot imitate other lines of the note.
     sub.propertyAddress?.trim() ? `Street or property address: ${sub.propertyAddress.replace(/\s+/g, ' ').trim()}` : null,
     sub.ctaPlacement ? `CTA placement: ${sub.ctaPlacement}.` : null,

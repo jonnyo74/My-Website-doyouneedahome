@@ -87,7 +87,7 @@ function CellBody({ row, column, cell }: { row: HubRow; column: { key: ColumnKey
   }
   if (cell.askUs) {
     return (
-      <a href={`#${HUB_ASK_ID}`} className={textLink} aria-label={`Ask us about ${row.name}: ${column.label.toLowerCase()}`}>
+      <a href={`#${HUB_ASK_ID}`} data-estate={row.slug} className={textLink} aria-label={`Ask us about ${row.name}: ${column.label.toLowerCase()}`}>
         Ask us
       </a>
     )

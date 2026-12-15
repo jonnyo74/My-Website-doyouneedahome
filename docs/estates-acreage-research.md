@@ -712,3 +712,25 @@ missed until the name is added, and the sold sweep reaches back only to 2025-10 
   is `/communities/ballen-isles` (`src/lib/communities.ts`, and the redirect from
   `/new-communities/ballenisles-real-estate` in `next.config.ts`). The pages link there and claim
   no geographic relationship with it: none is in this file.
+
+## CRM tags (Task 9, 2026-12-15)
+
+Fixed before launch (spec ruling 3). The hub form (`EstatesShortlistInquiry` → `ClubInquiry` →
+`ContactForm` → `/api/contact-requests`) sends slugs and keys only; `src/lib/estates/leadTags.ts`
+looks the names up and drops anything else. No new automation.
+
+- One `Community: <name>` per ticked batch-1 flagship: `Community: Steeplechase`,
+  `Community: Horseshoe Acres`, `Community: Bay Hill Estates`,
+  `Community: The Preserve at Bay Hill Estates`, `Community: Rustic Lakes`.
+- One `Lifestyle: <label>` per ticked category: `Lifestyle: Rural and flexible acreage`,
+  `Lifestyle: Luxury gated estate communities`, `Lifestyle: Equestrian properties`,
+  `Lifestyle: Large-lot golf communities`, `Lifestyle: Established residential acreage`,
+  `Lifestyle: Vacant land and custom home opportunities`.
+- Every hub submission also carries what any community form carries: `Website Inquiry`,
+  `Community Inquiry`, the topic's tag (`Listing Alert Request`, `Private Consultation Request`
+  or `Showing Request`), `Palm Beach County Estates & Acreage — <topic>`, the attribution
+  `Community: Palm Beach County Estates & Acreage` and `Channel: …`, and the phone-consent tag.
+- Club rows on the hub (The Bear's Club) can be ticked, but like the country club hub they travel
+  only in the message ("Communities being compared: …"); they make no tag. The country club hub
+  has no per-club tag to map them to.
+- Each tag is also a note line (`Community: Steeplechase.`), as the club interest answers are.

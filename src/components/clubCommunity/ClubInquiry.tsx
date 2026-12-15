@@ -50,6 +50,7 @@ export default function ClubInquiry({
   /** One-tap phrases offered with every topic, such as the community's residential collections. */
   choices,
   messagePrefix,
+  interests: pickedInterests,
 }: {
   community: string
   defaultType?: ClubInquiryType
@@ -62,6 +63,12 @@ export default function ClubInquiry({
   choices?: { label: string; suggestions: string[] }
   /** Passed to the form: a first line for the message, such as the clubs being compared. */
   messagePrefix?: string
+  /**
+   * Interest keys chosen in controls above this form, such as the estates hub's
+   * community and lifestyle checkboxes. Used only on pages with no CLUB_INTERESTS
+   * entry; the server whitelists them (lib/estates/leadTags).
+   */
+  interests?: Record<string, string>
 }) {
   const [type, setType] = useState<ClubInquiryType>(defaultType)
   const [address, setAddress] = useState('')
@@ -129,7 +136,7 @@ export default function ClubInquiry({
         </div>
       )}
       <ContactForm
-        interests={interestFields ? interests : undefined}
+        interests={interestFields ? interests : pickedInterests}
         ctaPlacement="community-inline"
         pageName={community}
         idPrefix="club-inquiry"

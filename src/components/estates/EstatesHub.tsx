@@ -2,9 +2,10 @@ import Link from 'next/link'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import SourceRegister from '@/components/clubCommunity/SourceRegister'
 import { btnGhostDark, btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, textLink, wrap } from '@/components/clubCommunity/ui'
+import EstatesShortlistInquiry from '@/components/estates/EstatesShortlistInquiry'
 import EstatesTable from '@/components/estates/EstatesTable'
 import { HUB_PATH as CLUBS_HUB_PATH } from '@/lib/countryClubs'
-import { HUB_ASK_ID, HUB_PATH, LIFESTYLES } from '@/lib/estates/hub'
+import { HUB_ASK_ID, HUB_LEAD_NAME, HUB_PATH, LIFESTYLES } from '@/lib/estates/hub'
 import { COLUMNS, hubRows, hubSourceGroups, rowsIn } from '@/lib/estates/table'
 import { SITE_URL } from '@/lib/site'
 
@@ -189,7 +190,7 @@ export default function EstatesHub() {
         </div>
       </section>
 
-      {/* The question form: Task 9 fills this slot. Do not post anywhere from here until then. */}
+      {/* The question form. Ticked communities and lifestyles become CRM tags (lib/estates/leadTags). */}
       <section id={HUB_ASK_ID} className={`scroll-mt-24 bg-navy-950 ${section}`} aria-labelledby="ea-ask">
         <div className={`${wrap} text-white`}>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">Ask DO Homes Group</p>
@@ -200,8 +201,11 @@ export default function EstatesHub() {
             Gate, association, horses, wells and septic: ask about the address you are considering and we will answer
             from the records.
           </p>
-          {/* TASK 9 SLOT: the estates inquiry form (community and lifestyle checkboxes) goes here. */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          <div className="mt-8 max-w-3xl rounded-3xl bg-white p-6 text-slate-900 shadow-card sm:p-8">
+            <EstatesShortlistInquiry community={HUB_LEAD_NAME} communities={rows.map((r) => ({ slug: r.slug, name: r.name }))} />
+          </div>
+          <p className="mt-8 text-sm text-white/85">Would you rather talk?</p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="tel:+15617837733" className={btnPrimary}>Call (561) 783-7733</a>
             <Link href="/contact" className={btnGhostDark}>Contact DO Homes Group</Link>
           </div>
