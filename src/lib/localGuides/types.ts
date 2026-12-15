@@ -15,6 +15,8 @@ export interface GuidePhoto {
   caption?: string
   /** Who took it. Printed on the image. */
   credit: string
+  /** CSS object-position for the wide hero crop, e.g. 'center 65%'. Default is centered. */
+  position?: string
 }
 
 export interface GuideLink {
