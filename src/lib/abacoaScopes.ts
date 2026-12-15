@@ -69,6 +69,13 @@ export interface AbacoaScope {
    * hidden on the page. The full-search link cannot apply it.
    */
   within?: [number, number][]
+  /**
+   * With `within`: a row with no usable map position fails the line instead of
+   * passing on its name alone. For scopes whose names cannot place a row by
+   * themselves (estates: Bay Hill Estates and The Preserve share their names).
+   * Unset, the line behaves as before.
+   */
+  requirePosition?: boolean
   status: ScopeStatus
   /** What was checked, and what is still open. Surfaced in the validation matrix. */
   evidence: string[]
@@ -361,12 +368,16 @@ export function inRing(point: [number, number], ring: [number, number][]): boole
   return inside
 }
 
-/** False only when the scope has a line and the row's position is known to be outside it. */
+/**
+ * False when the scope has a line and the row's position is known to be outside
+ * it, or (only with `requirePosition`) when the row has no usable position.
+ */
 export function insideLine(listing: ProviderListing, scope: AbacoaScope): boolean {
   if (!scope.within) return true
   const lng = Number(listing.addressStandard?.longitude || listing.address?.mlsLongitude)
   const lat = Number(listing.addressStandard?.latitude || listing.address?.mlsLatitude)
-  return !lng || !lat || inRing([lng, lat], scope.within)
+  if (!lng || !lat) return !scope.requirePosition
+  return inRing([lng, lat], scope.within)
 }
 
 const INELIGIBLE_TYPE = /rental|lease|land|vacant|commercial|business/i

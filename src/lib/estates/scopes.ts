@@ -105,6 +105,12 @@ interface Def {
   within: [number, number][]
   /** Sold pages of 50 to read. Two where a neighbour's sales share the names. */
   soldPages?: number
+  /**
+   * 'provider-evidence' while an item in the evidence is open. Bay Hill Estates
+   * and The Preserve stay there until Task 4's bounded paging lands (see their
+   * "Open" evidence); flip them deliberately, with the pinning test.
+   */
+  status: AbacoaScope['status']
   homesEvidence: string[]
   landEvidence: string[]
 }
@@ -112,6 +118,7 @@ interface Def {
 const DEFS: Def[] = [
   {
     slug: 'steeplechase',
+    status: 'verified',
     name: 'Steeplechase',
     locations: [
       comm('Steeplechase', PBG),
@@ -133,6 +140,7 @@ const DEFS: Def[] = [
   },
   {
     slug: 'horseshoe-acres',
+    status: 'verified',
     name: 'Horseshoe Acres',
     locations: [comm('Horseshoe Acres', PBG), comm('Horseshoe Acres Club', PBG), sub('Horseshoe Acres', PBG)],
     cities: ['PALM BEACH GARDENS'],
@@ -147,6 +155,8 @@ const DEFS: Def[] = [
   },
   {
     slug: 'bay-hill-estates',
+    // Not verified until Task 4's paging fix: see the "Open" evidence.
+    status: 'provider-evidence',
     name: 'Bay Hill Estates',
     locations: [
       comm('Bay Hill Estates', WPB),
@@ -161,14 +171,17 @@ const DEFS: Def[] = [
     homesEvidence: [
       `${SCOPES_CHECKED}: 9 active homes inside the Stonewal Estates plats, all returned. The same names also return the 4 Preserve homes; the plat line hides them (the widget's six-card probe returned 4 Bay Hill and 2 Preserve rows, the 2 hidden).`,
       `${SCOPES_CHECKED}: 64 sold homes across the shared names split 33 Bay Hill Estates and 31 Preserve by the plat lines, none in both and none outside both.`,
-      'Open: Bay Hill Estates and The Preserve share provider names, so the six newest rows the widget asks for can include the other community\'s homes. Those are hidden, so the widget can show fewer than six cards, and would show the empty state if all six belonged to the neighbour. Fetching more rows per widget (a larger limit shared by widget and probe) would close this.',
+      'Open: Bay Hill Estates and The Preserve share provider names, so the first rows the widget and its probe read can include the other community\'s homes. Those are hidden, so the widget can show fewer cards than exist, and would show the empty state if every row read belonged to the neighbour. Task 4 closes this with bounded paging (read provider pages until six in-scope rows or the pages run out, the same in widget and probe); a larger limit alone does not, the listings API being documented as returning at most ten rows per page.',
     ],
     landEvidence: [
       `${SCOPES_CHECKED}: 0 active lots (verified empty; no land row in the ZIP 33412 sweep sat inside the plats).`,
+      'Open: the land widget shares the same names as its neighbour, so the same first-page problem applies to lots. Task 4\'s bounded paging (read provider pages until six in-scope rows or the pages run out, widget and probe alike) closes it.',
     ],
   },
   {
     slug: 'preserve-at-bay-hill-estates',
+    // Not verified until Task 4's paging fix: see the "Open" evidence.
+    status: 'provider-evidence',
     name: 'The Preserve at Bay Hill Estates',
     locations: [
       comm('The Preserve At Bay Hill Estates', WPB),
@@ -185,14 +198,16 @@ const DEFS: Def[] = [
     homesEvidence: [
       `${SCOPES_CHECKED}: 4 active homes inside the Bayhill Estates PUD plat, all returned. Their only provider names are shared with Bay Hill Estates, whose 7 active homes come back with them and are hidden by the plat line (the widget's six-card probe returned 2 Preserve and 4 Bay Hill rows).`,
       `${SCOPES_CHECKED}: 31 sold homes inside the plat. 7708 Maywood Crest Drive is filed only as "The Preserve at Bayhill", which is listed for it.`,
-      'Open: Bay Hill Estates and The Preserve share provider names, so the six newest rows the widget asks for can include the other community\'s homes. Those are hidden, so the widget can show fewer than six cards, and would show the empty state if all six belonged to the neighbour. Fetching more rows per widget (a larger limit shared by widget and probe) would close this.',
+      'Open: Bay Hill Estates and The Preserve share provider names, so the first rows the widget and its probe read can include the other community\'s homes. Those are hidden, so the widget can show fewer cards than exist, and would show the empty state if every row read belonged to the neighbour. Task 4 closes this with bounded paging (read provider pages until six in-scope rows or the pages run out, the same in widget and probe); a larger limit alone does not, the listings API being documented as returning at most ten rows per page.',
     ],
     landEvidence: [
       `${SCOPES_CHECKED}: 0 active lots (verified empty; every lot in the plat has a home).`,
+      'Open: the land widget shares the same names as its neighbour, so the same first-page problem applies to lots. Task 4\'s bounded paging (read provider pages until six in-scope rows or the pages run out, widget and probe alike) closes it.',
     ],
   },
   {
     slug: 'rustic-lakes',
+    status: 'verified',
     name: 'Rustic Lakes',
     locations: [comm('Rustic Lakes', WPB), sub('Rustic Lakes', WPB), comm('Rustic Lakes', PBG), sub('Rustic Lakes', PBG)],
     cities: ['WEST PALM BEACH', 'PALM BEACH GARDENS'],
@@ -216,12 +231,14 @@ function build(d: Def): EstateScopes {
   const base = {
     name: d.name,
     kind: 'hub' as const,
-    status: 'verified' as const,
+    status: d.status,
     locations: d.locations,
     cities: d.cities,
     area: PBG,
     ...(d.prefixes && { prefixes: d.prefixes }),
     within: d.within,
+    // Fail closed: the family names cannot place a row without its position.
+    requirePosition: true,
   }
   const homes: AbacoaScope = { ...base, slug: d.slug, evidence: d.homesEvidence }
   // Its own slug: the listings wrapper caches its answer by slug.
@@ -233,6 +250,7 @@ function build(d: Def): EstateScopes {
     propertyTypes: [],
     nameScope: homes,
     within: d.within,
+    requirePosition: true,
     ...(d.soldPages && { pages: d.soldPages }),
     fullSearchUrl: soldFullSearchUrl(homes),
   }
@@ -243,11 +261,22 @@ export const ESTATE_SCOPES = Object.fromEntries(DEFS.map((d) => [d.slug, build(d
 
 export const ESTATE_SCOPE_SLUGS = DEFS.map((d) => d.slug)
 
+/** [lng, lat] as insideLine reads it, or null when the feed gives no usable position. */
+function rowPosition(listing: ProviderListing): [number, number] | null {
+  const lng = Number(listing.addressStandard?.longitude || listing.address?.mlsLongitude)
+  const lat = Number(listing.addressStandard?.latitude || listing.address?.mlsLatitude)
+  return lng && lat ? [lng, lat] : null
+}
+
 /**
  * Whether a provider row may be shown for this scope: filed under one of its
- * names, in one of its cities, and placed inside its recorded line. A row with
- * no position passes on its name alone (insideLine), as on every other page.
+ * names, in one of its cities, and placed inside its recorded line. Fails closed:
+ * a row with no usable position is never shown on an estate page, because Bay
+ * Hill Estates and The Preserve accept the same names and only the position can
+ * say which page a row belongs to. (The widget probe and the sold block get the
+ * same rule from `requirePosition` on every estate scope and sold config.)
  */
 export function inEstateScope(listing: ProviderListing, scope: AbacoaScope): boolean {
+  if (scope.within && !rowPosition(listing)) return false
   return inScope(listing, scope) && insideLine(listing, scope)
 }

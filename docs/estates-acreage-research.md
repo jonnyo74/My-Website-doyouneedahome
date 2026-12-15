@@ -623,9 +623,12 @@ reach Horseshoe Acres.
 **Open.** Bay Hill Estates and The Preserve share provider names, so each widget's six
 newest rows include the neighbour's homes, which are hidden: on the probe date the Bay Hill
 widget showed 4 of its 9 homes and The Preserve's 2 of its 4, and either would show the
-empty state if all six rows were the neighbour's. A larger row limit shared by the widget
-and its probe (both sets together were 13 active rows) would close it; that is a widget
-change, not a scope change. Also: a listing filed under a name no agent has used yet will be
+empty state if all six rows were the neighbour's. Task 4 closes it with bounded paging:
+read provider pages until six in-scope rows are found or the pages run out, the same in the
+widget and its probe (a larger `limit` alone is not the fix: `abacoaScopes.ts` documents
+the listings API as returning at most ten rows per page). Until then both scopes stay at
+status `provider-evidence`. Every estate scope also fails closed on a row with no map
+position (`requirePosition`), since the shared names alone cannot place it. Also: a listing filed under a name no agent has used yet will be
 missed until the name is added, and the sold sweep reaches back only to 2025-10 (33412) and
 2026-06 (33418), so rarer older names may exist.
 

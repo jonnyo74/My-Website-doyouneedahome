@@ -50,6 +50,8 @@ export interface SoldConfig {
    * MLS can reach past the line a page describes.
    */
   within?: [number, number][]
+  /** With `within`: drop a row with no usable position instead of passing it. Unset, behaves as before. */
+  requirePosition?: boolean
   /** Pages of 50 provider rows to read for `locations`, newest first. Defaults to 1. */
   pages?: number
   /**
@@ -132,7 +134,9 @@ export function acceptSold(row: SoldRowLike, cfg: SoldConfig, today: string): bo
 
   if (cfg.within) {
     const point = rowPoint(row)
-    if (point && !inRing(point, cfg.within)) return false
+    if (!point) {
+      if (cfg.requirePosition) return false
+    } else if (!inRing(point, cfg.within)) return false
   }
 
   const named = cfg.nameScope ? inScope(row as unknown as ProviderListing, cfg.nameScope) : null

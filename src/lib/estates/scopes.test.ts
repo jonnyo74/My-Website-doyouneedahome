@@ -67,6 +67,18 @@ function movedTo(r: Row, [lng, lat]: [number, number]): Row {
   }
 }
 
+/** The same row with no usable feed position at all. */
+function noPosition(r: Row): Row {
+  return {
+    ...r,
+    address: { ...r.address, mlsLatitude: null, mlsLongitude: null },
+    addressStandard: { ...r.addressStandard, latitude: null, longitude: null },
+  }
+}
+
+/** A row as a recent home sale, so only position and name decide acceptSold. */
+const asSold = (r: Row): Row => ({ ...r, soldDate: '2026-11-01', soldPrice: '1000000', listingPropertyType: { displayPropertyType: 'Residential' } })
+
 /** A point `metres` due west of the ring's westernmost vertex: outside the ring by at least that much. */
 function westOf(ring: [number, number][], metres: number): [number, number] {
   const [lng, lat] = ring.reduce((a, b) => (b[0] < a[0] ? b : a))
@@ -135,11 +147,26 @@ describe('estates listing scopes: shape', () => {
     assert.equal(new Set(ids).size, ids.length)
   })
 
-  it('is verified, with a dated probe count in its evidence', () => {
+  it('carries a dated probe count in its evidence', () => {
     for (const s of SLUGS) {
       for (const sc of [homes(s), land(s)]) {
-        assert.equal(sc.status, 'verified', sc.slug)
         assert.ok(sc.evidence.some((e) => /^2026-12-15: /.test(e) && /\d+ active/.test(e)), `${sc.slug} evidence`)
+      }
+    }
+  })
+
+  it('is verified only where nothing is open', () => {
+    for (const s of ['steeplechase', 'horseshoe-acres', 'rustic-lakes'] as const) {
+      for (const sc of [homes(s), land(s)]) assert.equal(sc.status, 'verified', sc.slug)
+    }
+    // Pinned: Bay Hill Estates and The Preserve share provider names, so the
+    // widget's first provider page can be filled by the neighbour's (hidden)
+    // homes. Task 4's bounded paging closes that; flip these to 'verified' then,
+    // deliberately, with this test.
+    for (const s of ['bay-hill-estates', 'preserve-at-bay-hill-estates'] as const) {
+      for (const sc of [homes(s), land(s)]) {
+        assert.equal(sc.status, 'provider-evidence', sc.slug)
+        assert.ok(sc.evidence.some((e) => /^Open: /.test(e) && /Task 4/.test(e) && /paging/.test(e)), `${sc.slug} names the open item`)
       }
     }
   })
@@ -316,6 +343,47 @@ describe('estates listing scopes: neighbours stay out', () => {
       assert.ok(inEstateScope(r, scopeFor('steeplechase', r)), street(r))
       assert.equal(inScope(r, scopeFor('horseshoe-acres', r)), false, `${street(r)} by name`)
     }
+  })
+
+  it('a position-less Bay Hill-family row is shown on neither Bay Hill nor The Preserve', () => {
+    // Both scopes accept the whole name family, so without a position nothing
+    // could say which page it belongs to: it must fail closed on both.
+    const family = [row('B26077381', 'active'), row('B26099261', 'active'), row('R11111487', 'sold'), row('R10948363', 'sold-land')].map(noPosition)
+    for (const s of ['bay-hill-estates', 'preserve-at-bay-hill-estates'] as const) {
+      for (const r of family) {
+        const sc = scopeFor(s, r)
+        assert.ok(inScope(r, sc), `${street(r)}: the name still matches ${s}`)
+        assert.equal(insideLine(r, sc), false, `${street(r)} ${s} line`)
+        assert.equal(inEstateScope(r, sc), false, `${street(r)} ${s}`)
+        for (const k of [homes(s), land(s)]) assert.equal(inEstateScope(r, k), false, `${street(r)} ${k.slug}`)
+        assert.equal(acceptSold(asSold(r), sold(s), TODAY), false, `${street(r)} ${s} sold`)
+      }
+      const active = { ...family[0], listingStatus: { displayStatus: 'Active' } }
+      const probe = classifyProbe([active], homes(s))
+      assert.deepEqual(probe.state === 'results' && { active: probe.active, total: probe.total, hidden: probe.hiddenIds }, { active: 0, total: 0, hidden: [String(active.id)] })
+    }
+  })
+
+  it('a position-less row is rejected by the other three scopes too', () => {
+    for (const s of ['steeplechase', 'horseshoe-acres', 'rustic-lakes'] as const) {
+      const rows = inside(s).filter((x) => !NOT_IN_COMMUNITY[x.mlsNumber]).map(noPosition)
+      assert.ok(rows.length > 0)
+      for (const r of rows) {
+        assert.ok(inScope(r, scopeFor(s, r)), `${street(r)} name`)
+        assert.equal(inEstateScope(r, homes(s)), false, `${street(r)} homes`)
+        assert.equal(inEstateScope(r, land(s)), false, `${street(r)} land`)
+        assert.equal(acceptSold(asSold(r), sold(s), TODAY), false, `${street(r)} sold`)
+      }
+    }
+  })
+
+  it('leaves position-less rows alone on scopes without a line (other pages unchanged)', () => {
+    const r = noPosition(row('B26099261', 'active'))
+    const noLine: AbacoaScope = { ...homes('bay-hill-estates'), within: undefined, requirePosition: undefined }
+    assert.equal(insideLine(r, noLine), true)
+    const lineOnly: AbacoaScope = { ...homes('bay-hill-estates'), requirePosition: undefined }
+    assert.equal(insideLine(r, lineOnly), true, 'a line without the flag keeps the old behaviour')
+    assert.equal(acceptSold(asSold(r), { ...sold('bay-hill-estates'), requirePosition: undefined }, TODAY), true, 'sold without the flag keeps the old behaviour')
   })
 
   it('no fixture row belongs to two communities', () => {
