@@ -61,6 +61,8 @@ export async function POST(req: NextRequest) {
         emails: [{ value: email!.trim() }],
         phones: phone?.trim() ? [{ value: phone.trim(), type: 'mobile' }] : [],
         tags: buildContactTags(body),
+        // A listing can name the one agent its leads belong to.
+        ...(listing?.fubAssignedTo ? { assignedTo: listing.fubAssignedTo } : {}),
       },
       ...(listing
         ? {

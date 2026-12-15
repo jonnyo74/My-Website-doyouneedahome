@@ -182,6 +182,9 @@ export interface Listing {
 
   listingAgent: ListingAgentInfo
   coListingAgent?: ListingAgentInfo
+  // Follow Up Boss user that showing requests for this listing are assigned to,
+  // matched on name. Absent, FUB's own lead routing decides.
+  fubAssignedTo?: string
   brokerage: string
 
   metaTitle?: string
@@ -708,6 +711,8 @@ export const listings: Listing[] = [
 
     listingAgent: { ...CHRISTINE, role: 'Listing Agent' },
     coListingAgent: { ...JOHN, role: 'Co-Listing Agent' },
+    // Christine's listing: every lead it generates is hers alone.
+    fubAssignedTo: 'Christine Dekant',
     brokerage: 'Premier Brokers International',
 
     metaTitle: '603 6th Court: 2 Bed Courtyard Townhome in Palm Beach Gardens, FL',
