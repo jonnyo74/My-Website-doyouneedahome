@@ -130,7 +130,7 @@ export default function LocalGuideLanding({
 
       <section className="border-b border-slate-200 bg-gradient-to-b from-sky-50 via-amber-50/50 to-white">
         <div className={`relative w-full sm:aspect-[21/9] ${district ? 'aspect-[2/1] sm:max-h-[420px]' : 'aspect-[4/3] sm:max-h-[560px]'}`}>
-          <Image src={guide.hero.src} alt={guide.hero.alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" />
+          <Image src={guide.hero.src} alt={guide.hero.alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" style={guide.hero.position ? { objectPosition: guide.hero.position } : undefined} />
           <p className="absolute bottom-2 right-3 max-w-[92%] rounded bg-white/85 px-2 py-0.5 text-[11px] text-slate-700">
             {guide.hero.caption ? `${guide.hero.caption} ` : ''}{guide.hero.credit}
           </p>
