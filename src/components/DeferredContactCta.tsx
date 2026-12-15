@@ -8,8 +8,9 @@ import { useEffect } from 'react'
  *
  * The FUB pixel (widgetbe.com/agent) injects a fixed 310x186 iframe named
  * `widgetCta` at the bottom-right, which on desktop sits over the first
- * paragraphs of an article. The pixel itself still loads and tracks from the
- * first paint — this only toggles a data attribute that globals.css uses to
+ * paragraphs of an article. The pixel loads once the page has finished loading
+ * (lazyOnload in the root layout) — this only toggles a data attribute that
+ * globals.css uses to
  * hide the card (desktop widths only) until SCROLL_DEPTH is reached. Mobile
  * shows the vendor's slim call/text bar instead, so it is left alone.
  */

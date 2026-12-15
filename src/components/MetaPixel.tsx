@@ -20,6 +20,11 @@ const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID
  * Renders nothing unless NEXT_PUBLIC_META_PIXEL_ID is set, so the site is
  * untouched until the ID is added in Vercel → Settings → Environment Variables.
  * Never pass name/email/phone to fbq here.
+ *
+ * Loads with lazyOnload (after the page has finished loading), not
+ * afterInteractive: the pixel cost 0.3–1.2 s of main-thread time on a phone
+ * and held back the hero image. A visitor who leaves in the first few seconds
+ * is not counted — an accepted trade-off (Dec 2026).
  */
 export default function MetaPixel() {
   const pathname = usePathname()
@@ -38,7 +43,7 @@ export default function MetaPixel() {
 
   return (
     <>
-      <Script id="meta-pixel" strategy="afterInteractive">
+      <Script id="meta-pixel" strategy="lazyOnload">
         {`
           !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
           n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
