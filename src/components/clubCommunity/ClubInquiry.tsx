@@ -22,6 +22,7 @@ const BY_NAME_ONLY: ClubInquiryType[] = [
   'village-comparison',
   'boating-guide',
   'condo-checklist',
+  'hoa-breakdown',
   'home-valuation',
   'market-report',
   'recent-sales',

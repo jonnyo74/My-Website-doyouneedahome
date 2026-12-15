@@ -413,11 +413,11 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'sandalwood-estates'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'sandalwood-estates', 'garden-lakes'],
     neighborhoodGroups: [
       { label: 'Planned communities', slugs: ['pga-national', 'avenir', 'alton', 'artistry'] },
       { label: 'Country clubs and private golf', slugs: ['ballen-isles', 'frenchmans-creek', 'eastpointe', 'mirasol', 'old-palm', 'panther-national'] },
-      { label: 'Townhome communities', slugs: ['sandalwood-estates'] },
+      { label: 'Townhome communities', slugs: ['sandalwood-estates', 'garden-lakes'] },
     ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
@@ -4438,6 +4438,26 @@ export const neighborhoods: CommunityItem[] = [
       { label: 'Townhomes', value: '364, on 15 numbered courts' },
       { label: 'Built', value: '1977' },
       { label: 'Municipality', value: 'City of Palm Beach Gardens' },
+    ],
+  },
+  {
+    slug: 'garden-lakes',
+    name: 'Garden Lakes',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // The page is a source-backed local guide (lib/localGuides/gardenLakes); this
+    // entry feeds the directory, the city page and the sitemap.
+    metaTitle: 'Garden Lakes Palm Beach Gardens Townhomes | HOA Fees & Rules',
+    metaDescription:
+      'Garden Lakes townhomes for sale in Palm Beach Gardens 33418: 584 fee-simple homes, HOA fees, what the master insurance covers, buying approval and leasing rules.',
+    dateModified: '2026-12-15',
+    description: 'A community of 584 fee-simple townhomes in Palm Beach Gardens, in four-unit buildings with private courtyards.',
+    overview:
+      'Garden Lakes is 584 fee-simple townhomes in Palm Beach Gardens, in four-unit buildings with a private courtyard at each home. The association carries the master property insurance on the roof and structure, and every sale needs association approval.',
+    quickFacts: [
+      { label: 'Townhomes', value: '584, in four-unit buildings' },
+      { label: 'HOA fee', value: '$654.45 a quarter (2025–26)' },
+      { label: 'ZIP', value: '33418' },
     ],
   },
   {
