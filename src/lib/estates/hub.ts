@@ -35,7 +35,8 @@ export const LIFESTYLES: { key: Lifestyle; label: string; blurb: string }[] = [
   {
     key: 'established-acreage',
     label: 'Established residential acreage',
-    blurb: 'Neighborhoods first built decades ago on lots of about an acre or more, where homes from different decades stand side by side.',
+    // The rule (facts.ts deriveLifestyles): oldest recorded home built in or before 1990, median lot of half an acre or more.
+    blurb: 'Neighborhoods whose oldest homes were built in 1990 or earlier, with a median lot of half an acre or more, where homes from different decades stand side by side.',
   },
   {
     key: 'land-custom',

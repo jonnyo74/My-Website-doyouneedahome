@@ -8,7 +8,12 @@ import fixture from '../../../scripts/fixtures/estates-ylopo-2026-12-15.json' wi
 import { CARD_LIMIT, MAX_SCOPE_PAGES, readScopePages, type PagedOutcome, type ProviderListing } from '../abacoaScopes.ts'
 import { countText } from './counts.ts'
 import { ESTATES, getEstate, type EstateCommunity } from './facts.ts'
+import { ESTABLISHED_MAX_FIRST_BUILT, GATED_ESTATE_MIN_MEDIAN_ACRES, LARGE_LOT_MIN_MEDIAN_ACRES } from './facts.ts'
 import { LIFESTYLES, type Lifestyle } from './hub.ts'
+import { createReadQueue } from './readQueue.ts'
+import { sortRows, type SortKey } from './sort.ts'
+import { CACHE_MS } from '../pagedScopeRead.ts'
+import { readFileSync } from 'node:fs'
 import { ESTATE_SCOPES } from './scopes.ts'
 import { SOURCES } from './sources.ts'
 import {
@@ -232,6 +237,14 @@ describe('estates hub table: cells', () => {
     assert.equal(cell(est('bears-club'), 'customBuild').askUs, true)
   })
 
+  it('the Vacant lots column is always the county count: a custom-build fact never replaces it', () => {
+    const c = est('steeplechase')
+    const custom: EstateCommunity = { ...c, facts: { ...c.facts, customBuild: { value: true, source: 'pao-parcels', asOf: '2026-12-14' } } }
+    assert.equal(cell(custom, 'customBuild').text, '10 vacant lots on the county roll')
+    assert.equal(cell(custom, 'customBuild').source, 'pao-parcels')
+    assert.equal(COLUMNS.find((col) => col.key === 'customBuild')?.label, 'Vacant lots')
+  })
+
   it('water: the same wording as the pages', () => {
     assert.equal(cell(est('steeplechase'), 'water').text, 'Public water from Seacoast Utility Authority')
     assert.match(cell(est('rustic-lakes'), 'water').text, /^Private wells and public water/)
@@ -246,9 +259,13 @@ describe('estates hub table: cells', () => {
         gate: { value: 'guard', source: 'pbg-annex-2017', asOf: '2017-10-25' },
         equestrian: { value: 'not-allowed', source: 'pbg-annex-2017', asOf: '2017-10-25' },
         water: { value: 'public', source: 'pbg-annex-2017', asOf: '2017-10-25' },
+        association: { value: { legalName: 'Steeplechase Property Owners Association, Inc.' }, source: 'pbg-annex-2017', asOf: '2017-10-25' },
+        amenities: { value: ['Tennis courts'], source: 'pbg-annex-2017', asOf: '2017-10-25' },
       },
     }
     assert.equal(cell(old, 'gate').text, 'Guard-gated entrances (as of 2017)')
+    assert.equal(cell(old, 'association').text, 'Steeplechase Property Owners Association, Inc. (as of 2017)')
+    assert.equal(cell(old, 'amenities').text, 'Tennis courts (as of 2017)')
     assert.match(cell(old, 'equestrian').text, /\(as of 2017\)$/)
     assert.match(cell(old, 'water').text, /\(as of 2017\)$/)
   })
@@ -350,5 +367,107 @@ describe('estates hub: listing count text', () => {
     assert.equal(countText(results(CARD_LIMIT), 'homes'), `${CARD_LIMIT}+ homes`)
     assert.equal(countText(results(3, { pagesRead: MAX_SCOPE_PAGES }), 'homes'), '3+ homes')
     assert.equal(countText(results(1, { partial: true }), 'homes'), '1+ homes')
+  })
+})
+
+describe('estates hub: sorting', () => {
+  const r = (name: string, medianAcres?: number, vacant?: number) => ({ name, sort: { ...(medianAcres !== undefined && { medianAcres }), ...(vacant !== undefined && { vacant }) } })
+  const names = (rows: { name: string }[]) => rows.map((x) => x.name)
+  const rows = [r('Delta', 1.2, 4), r('alpha', undefined, 0), r('Charlie', 0.5), r('Bravo', 4.99, 9), r('Echo', 1.2, 4)]
+
+  it('community name, A to Z and Z to A, ignoring case', () => {
+    assert.deepEqual(names(sortRows(rows, 'name', 'asc')), ['alpha', 'Bravo', 'Charlie', 'Delta', 'Echo'])
+    assert.deepEqual(names(sortRows(rows, 'name', 'desc')), ['Echo', 'Delta', 'Charlie', 'Bravo', 'alpha'])
+  })
+
+  it('median lot: a row with no value sorts last in both directions', () => {
+    assert.deepEqual(names(sortRows(rows, 'medianAcres', 'asc')), ['Charlie', 'Delta', 'Echo', 'Bravo', 'alpha'])
+    assert.deepEqual(names(sortRows(rows, 'medianAcres', 'desc')), ['Bravo', 'Delta', 'Echo', 'Charlie', 'alpha'])
+  })
+
+  it('vacant lots: missing last both ways; zero is a value, not missing', () => {
+    assert.deepEqual(names(sortRows(rows, 'vacant', 'asc')), ['alpha', 'Delta', 'Echo', 'Bravo', 'Charlie'])
+    assert.deepEqual(names(sortRows(rows, 'vacant', 'desc')), ['Bravo', 'Delta', 'Echo', 'alpha', 'Charlie'])
+  })
+
+  it('stable: equal values keep their input order in both directions', () => {
+    const reversed = [...rows].reverse()
+    assert.deepEqual(names(sortRows(reversed, 'medianAcres', 'asc')).slice(1, 3), ['Echo', 'Delta'])
+    assert.deepEqual(names(sortRows(reversed, 'medianAcres', 'desc')).slice(1, 3), ['Echo', 'Delta'])
+  })
+
+  it('does not change its input', () => {
+    const before = names(rows)
+    sortRows(rows, 'name', 'desc')
+    assert.deepEqual(names(rows), before)
+  })
+
+  it('hub rows carry the sort values from renderable facts (Bear’s Club vacant hidden, so last)', () => {
+    const hub = hubRows()
+    const bh = hub.find((x) => x.slug === 'bay-hill-estates')!
+    assert.deepEqual(bh.sort, { medianAcres: 1, vacant: 44 })
+    assert.equal(hub.find((x) => x.slug === 'bears-club')!.sort.vacant, undefined)
+    const keys: SortKey[] = ['name', 'medianAcres', 'vacant']
+    for (const k of keys) for (const d of ['asc', 'desc'] as const) assert.equal(sortRows(hub, k, d).length, hub.length)
+    assert.equal(sortRows(hub, 'vacant', 'desc').at(-1)!.slug, 'bears-club')
+    assert.equal(sortRows(hub, 'vacant', 'asc').at(-1)!.slug, 'bears-club')
+  })
+})
+
+describe('estates hub: listing read queue', () => {
+  it('reads one scope at a time, in order', async () => {
+    const log: string[] = []
+    const q = createReadQueue(async (s: string) => {
+      log.push(`start ${s}`)
+      await new Promise((res) => setTimeout(res, 5))
+      log.push(`end ${s}`)
+      return s.toUpperCase()
+    })
+    const out = await Promise.all([q('a', () => true), q('b', () => true)])
+    assert.deepEqual(out, ['A', 'B'])
+    assert.deepEqual(log, ['start a', 'end a', 'start b', 'end b'])
+  })
+
+  it('skips a queued read whose subscriber is gone (the hub unmounted), and never reads it', async () => {
+    const reads: string[] = []
+    const q = createReadQueue(async (s: string) => {
+      reads.push(s)
+      return s
+    })
+    let live = true
+    const first = q('a', () => true)
+    const second = q('b', () => live)
+    live = false
+    assert.equal(await first, 'a')
+    assert.equal(await second, undefined)
+    assert.deepEqual(reads, ['a'])
+  })
+
+  it('a failed read does not stop the queue', async () => {
+    const q = createReadQueue(async (s: string) => {
+      if (s === 'bad') throw new Error('feed')
+      return s
+    })
+    await assert.rejects(q('bad', () => true))
+    assert.equal(await q('good', () => true), 'good')
+  })
+})
+
+describe('estates hub: shared cache and blurbs', () => {
+  it('one CACHE_MS: pagedScopeRead exports it and AbacoaListings uses it, defining none of its own', () => {
+    assert.equal(CACHE_MS, 60_000)
+    const src = readFileSync(new URL('../../components/AbacoaListings.tsx', import.meta.url), 'utf8')
+    assert.doesNotMatch(src, /const CACHE_MS\b/)
+    assert.match(src, /import \{[^}]*\bCACHE_MS\b[^}]*\} from '@\/lib\/pagedScopeRead'/)
+  })
+
+  it('the category blurbs state their rules exactly', () => {
+    const blurb = (k: Lifestyle) => LIFESTYLES.find((l) => l.key === k)!.blurb
+    assert.equal(LARGE_LOT_MIN_MEDIAN_ACRES, 0.5)
+    assert.equal(GATED_ESTATE_MIN_MEDIAN_ACRES, 1)
+    assert.match(blurb('established-acreage'), new RegExp(`\\b${ESTABLISHED_MAX_FIRST_BUILT} or earlier\\b`))
+    assert.match(blurb('established-acreage'), /median lot of half an acre or more/)
+    assert.doesNotMatch(blurb('established-acreage'), /about an acre/)
+    assert.match(blurb('gated-estate'), /median lot is an acre or more/)
   })
 })

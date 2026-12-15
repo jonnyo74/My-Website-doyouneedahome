@@ -22,12 +22,13 @@ import {
 } from '../abacoaScopes.ts'
 import { ESTATES, renderable, type EstateCommunity, type EstateFacts } from './facts.ts'
 import { availableToggles, matches, NO_MATCH, TOGGLES, type FilterKeys, type Filters } from './filters.ts'
+import { sortRows, type SortDir, type SortKey, type SortValues } from './sort.ts'
 import type { Lifestyle } from './hub.ts'
 import { dated, estateFactRows } from './quickFacts.ts'
 import { ESTATE_SCOPES, type EstateScopeSlug } from './scopes.ts'
 import { SOURCES, type SourceId } from './sources.ts'
 
-export { availableToggles, matches, NO_MATCH, TOGGLES, type FilterKeys, type Filters }
+export { availableToggles, matches, NO_MATCH, sortRows, TOGGLES, type FilterKeys, type Filters, type SortDir, type SortKey, type SortValues }
 
 export type ColumnKey = 'gate' | 'association' | 'golf' | 'equestrian' | 'customBuild' | 'lots' | 'water' | 'amenities' | 'listings' | 'sold'
 
@@ -113,8 +114,8 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
     }
 
     case 'customBuild': {
-      const custom = renderable(c, 'customBuild')
-      if (custom?.value) return { text: `Custom homes${dated(custom.asOf)}`, askUs: false, source: custom.source }
+      // Headed "Vacant lots": always the county roll count (ruling R19). A customBuild
+      // fact never stands in for it, so the heading and the cell cannot disagree.
       const lots = renderable(c, 'lots')
       const n = lots?.value.vacant
       if (!lots || n === undefined) return ASK
@@ -212,6 +213,8 @@ export interface HubRow {
   /** The municipality (county boundary layer). */
   place: string
   keys: FilterKeys
+  /** Sort values, from renderable facts only (absent sorts last). */
+  sort: SortValues
   cells: Record<ColumnKey, Cell>
   /** Every source a rendered cell or the place line draws on, once. */
   sources: SourceId[]
@@ -225,6 +228,7 @@ export function hubRows(rows: EstateCommunity[] = ESTATES): HubRow[] {
     const ids = COLUMNS.flatMap((col) => [cells[col.key].source, ...(cells[col.key].also ?? [])]).filter((s): s is SourceId => Boolean(s))
     ids.push(c.jurisdiction.source)
     const scopes = c.kind === 'flagship' ? ESTATE_SCOPES[c.slug as EstateScopeSlug] : undefined
+    const lots = renderable(c, 'lots')?.value
     return {
       slug: c.slug,
       name: c.name,
@@ -232,6 +236,10 @@ export function hubRows(rows: EstateCommunity[] = ESTATES): HubRow[] {
       kind: c.kind,
       place: c.jurisdiction.value,
       keys: filterKeys(c),
+      sort: {
+        ...(lots && { medianAcres: lots.medianAcres }),
+        ...(lots?.vacant !== undefined && { vacant: lots.vacant }),
+      },
       cells,
       sources: [...new Set(ids)],
       ...(scopes && { scopes: { homes: scopes.homes, land: scopes.land } }),

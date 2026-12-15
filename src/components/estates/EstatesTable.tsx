@@ -7,6 +7,7 @@ import { td, textLink, th } from '@/components/clubCommunity/ui'
 import ListingCounts from '@/components/estates/ListingCounts'
 import { NO_MATCH, availableToggles, matches, type Filters } from '@/lib/estates/filters'
 import { HUB_ASK_ID, LIFESTYLES, lifestyleLabel, type Lifestyle } from '@/lib/estates/hub'
+import { sortRows, type SortDir, type SortKey } from '@/lib/estates/sort'
 import type { Cell, ColumnKey, HubRow } from '@/lib/estates/table'
 
 // The hub's comparison table with its lifestyle chips and toggles. Rows arrive
@@ -15,8 +16,54 @@ import type { Cell, ColumnKey, HubRow } from '@/lib/estates/table'
 // Rows that drop out are hidden rather than removed, so their live counts are
 // not read again when a filter is undone. NO_MATCH (filters.ts, re-exported by
 // table.ts) is the line shown when nothing matches.
+//
+// Sorting (ruling R18): community name, median lot and vacant lots, from the
+// column headers (buttons, aria-sort on the sorted one). Rows keep their React
+// key, so a sort only moves them: nothing unmounts and no count is read again.
+// Sorting and filtering compose: the sorted order, with non-matching rows hidden.
 
 const EMPTY: Filters = { lifestyles: [] }
+
+/** The sortable headers: what each sorts by, said to a screen reader. */
+const SORTABLE: Partial<Record<ColumnKey | 'community', { key: SortKey; by: string }>> = {
+  community: { key: 'name', by: 'community name' },
+  lots: { key: 'medianAcres', by: 'median lot size' },
+  customBuild: { key: 'vacant', by: 'number of vacant lots' },
+}
+
+function SortHeader({
+  label,
+  col,
+  sort,
+  onSort,
+  className,
+}: {
+  label: string
+  col: ColumnKey | 'community'
+  sort: { key: SortKey; dir: SortDir } | null
+  onSort: (key: SortKey) => void
+  className: string
+}) {
+  const s = SORTABLE[col]
+  if (!s) return <th scope="col" className={className}>{label}</th>
+  const on = sort?.key === s.key
+  const mark = on ? (sort!.dir === 'asc' ? '▲' : '▼') : '↕'
+  return (
+    <th scope="col" className={className} aria-sort={on ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
+      {/* relative: the sr-only text is absolutely placed, and without a positioned box inside the
+          scroll region it escapes the region and widens the page on a phone. */}
+      <button
+        type="button"
+        onClick={() => onSort(s.key)}
+        className="relative inline-flex items-center gap-1.5 uppercase tracking-wider underline-offset-4 hover:text-slate-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-report-gold-dark"
+      >
+        {label}
+        <span className="sr-only">, sort by {s.by}{on ? `, sorted ${s.key === 'name' ? (sort!.dir === 'asc' ? 'A to Z' : 'Z to A') : sort!.dir === 'asc' ? 'lowest first' : 'highest first'}` : ''}</span>
+        <span aria-hidden="true" className={on ? 'text-slate-900' : 'text-slate-400'}>{mark}</span>
+      </button>
+    </th>
+  )
+}
 
 const chip = (on: boolean) =>
   `rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${
@@ -50,6 +97,10 @@ function CellBody({ row, column, cell }: { row: HubRow; column: { key: ColumnKey
 
 export default function EstatesTable({ rows, columns }: { rows: HubRow[]; columns: { key: ColumnKey; label: string }[] }) {
   const [filters, setFilters] = useState<Filters>(EMPTY)
+  const [sort, setSort] = useState<{ key: SortKey; dir: SortDir } | null>(null)
+  // A new column sorts ascending; the same column again flips the direction.
+  const onSort = (key: SortKey) => setSort((s) => (s?.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }))
+  const ordered = sort ? sortRows(rows, sort.key, sort.dir) : rows
   const statusId = useId()
   const toggles = availableToggles(rows.map((r) => r.keys))
   const shown = rows.filter((r) => matches(r.keys, filters))
@@ -128,14 +179,14 @@ export default function EstatesTable({ rows, columns }: { rows: HubRow[]; column
         <table className="w-full min-w-[84rem] border-collapse">
           <thead className="border-b border-slate-200 bg-white">
             <tr>
-              <th scope="col" className={`${th} sticky left-0 z-10 bg-white`}>Community</th>
+              <SortHeader label="Community" col="community" sort={sort} onSort={onSort} className={`${th} sticky left-0 z-10 bg-white`} />
               {columns.map((c) => (
-                <th key={c.key} scope="col" className={th}>{c.label}</th>
+                <SortHeader key={c.key} label={c.label} col={c.key} sort={sort} onSort={onSort} className={th} />
               ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {rows.map((r) => (
+            {ordered.map((r) => (
               <tr key={r.slug} hidden={!matches(r.keys, filters)}>
                 <th scope="row" className={`${td} sticky left-0 z-10 w-32 bg-slate-50 text-left sm:w-52`}>
                   <Link href={r.href} className={textLink}>{r.name}</Link>

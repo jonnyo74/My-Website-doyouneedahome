@@ -18,7 +18,7 @@ import {
   type ProviderListing,
 } from '@/lib/abacoaScopes'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
-import { forgetPaged, readPaged } from '@/lib/pagedScopeRead'
+import { CACHE_MS, forgetPaged, readPaged } from '@/lib/pagedScopeRead'
 
 // Wraps the Ylopo results widget for an Abacoa route and decides what the
 // visitor sees. The widget div is rendered by the server (AbacoaScopeWidget)
@@ -51,7 +51,6 @@ const WIDGET_WAIT_MS = 12_000
 const WIDGET_RESCUE_MS = 6_000
 // After giving up, keep watching this long for the widget to appear anyway.
 const LATE_RECOVERY_MS = 45_000
-const CACHE_MS = 60_000
 
 type View = 'loading' | 'results' | 'empty' | 'unavailable'
 

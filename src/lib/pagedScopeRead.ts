@@ -11,7 +11,8 @@
 import { readScopePages, scopePageUrl, type AbacoaScope, type PageAnswer, type PagedOutcome } from './abacoaScopes.ts'
 
 const PAGE_TIMEOUT_MS = 8_000
-const CACHE_MS = 60_000
+/** How long a definite answer is reused: the paged read here and the widget probe in AbacoaListings alike. */
+export const CACHE_MS = 60_000
 // Same rule as the widget path's cache: one route's answer is never shown on
 // another, and only complete answers are kept.
 const pagedCache = new Map<string, { at: number; outcome: PagedOutcome }>()

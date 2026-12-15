@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import type { AbacoaScope, PagedOutcome } from '@/lib/abacoaScopes'
 import { countText } from '@/lib/estates/counts'
+import { createReadQueue } from '@/lib/estates/readQueue'
 import { readPaged } from '@/lib/pagedScopeRead'
 
 // The hub's "N homes · M land" for one community. Each count is the community
@@ -13,22 +14,19 @@ import { readPaged } from '@/lib/pagedScopeRead'
 // fails, only the two links show: never "0".
 //
 // The hub asks for every community at once, and the feed refuses a client that
-// hammers it, so reads go one scope at a time through a module-level queue.
+// hammers it, so reads go one scope at a time through a module-level queue,
+// and a queued read whose row has gone (the visitor left the hub) is skipped.
 
-let queue: Promise<unknown> = Promise.resolve()
-
-function queuedRead(scope: AbacoaScope): Promise<PagedOutcome> {
-  const next = queue.then(() => readPaged(scope))
-  queue = next.catch(() => undefined)
-  return next
-}
+const enqueue = createReadQueue(readPaged)
 
 function useCount(scope: AbacoaScope): PagedOutcome | null {
   const [outcome, setOutcome] = useState<PagedOutcome | null>(null)
   useEffect(() => {
     let live = true
-    queuedRead(scope).then(
-      (o) => live && setOutcome(o),
+    enqueue(scope, () => live).then(
+      (o) => {
+        if (live && o) setOutcome(o)
+      },
       () => undefined,
     )
     return () => {

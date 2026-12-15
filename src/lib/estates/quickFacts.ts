@@ -89,7 +89,7 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
       const f = renderable(c, 'association')
       if (!f || !f.value.legalName) return []
       const type = f.value.type && f.value.type !== 'none' ? ` (${f.value.type} membership)` : ''
-      return [{ label: 'Association', value: `${f.value.legalName}${type}` }]
+      return [{ label: 'Association', value: `${f.value.legalName}${type}${dated(f.asOf)}` }]
     }
     case 'golf': {
       const f = renderable(c, 'golf')
@@ -134,7 +134,7 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
     }
     case 'amenities': {
       const f = renderable(c, 'amenities')
-      return f && f.value.length ? [{ label: 'Amenities', value: f.value.join(', ') }] : []
+      return f && f.value.length ? [{ label: 'Amenities', value: `${f.value.join(', ')}${dated(f.asOf)}` }] : []
     }
     case 'access': {
       const f = renderable(c, 'access')
