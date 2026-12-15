@@ -679,3 +679,16 @@ missed until the name is added, and the sold sweep reaches back only to 2025-10 
 - Task 2b: the 2017 City slide is the newest whole-community statement on sewer for Bay
   Hill Estates and Rustic Lakes; the facts carry its date (2017-10-25) so copy can say "as of
   2017" or ask.
+
+## Task 5 additions (2026-12-15)
+
+- **Postal code for structured data (Steeplechase, Horseshoe Acres).** The parcel layer has no
+  site ZIP, only the owner's mailing ZIP (`ZIP1`). For homesteaded parcels the owner lives at
+  the property, so their mailing ZIP is the site's: Steeplechase (`SUBDIV_NAME = 'HORSESHOE ACRES WEST REPL'`,
+  `HMSTD_FLG = 'Y'`) 259 of 263 in 33418; Horseshoe Acres (the unrecorded subdivision and the
+  Shenandoah Addition) 121 of 125 in 33418 (`pao-parcels`, checked 2026-12-15). Used only as
+  the pages' `postalCode` (structured data), not in visible copy.
+- **BallenIsles link.** The brief names `/communities/ballenisles`; the site's BallenIsles page
+  is `/communities/ballen-isles` (`src/lib/communities.ts`, and the redirect from
+  `/new-communities/ballenisles-real-estate` in `next.config.ts`). The pages link there and claim
+  no geographic relationship with it: none is in this file.

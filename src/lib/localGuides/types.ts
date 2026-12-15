@@ -54,6 +54,8 @@ export interface GuideSection {
   title: string
   paragraphs?: string[]
   points?: { title: string; text: string }[]
+  /** Reference material in tap-to-open panels, after the section's points. Closed by default. */
+  panels?: { title: string; paragraphs?: string[]; points?: { title: string; text: string }[] }[]
   table?: { label: string; head: string[]; rows: string[][]; note?: string }
   photos?: GuidePhoto[]
   directory?: GuideDirectory

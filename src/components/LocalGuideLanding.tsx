@@ -402,6 +402,11 @@ function viewAllLabel(scope: AbacoaScope): string {
   return scope.fullSearchCovers ? `Search ${scope.fullSearchCovers} together →` : 'View All Listings →'
 }
 
+/** The land section's full-search link names what it opens: land, not "all listings". */
+function landViewAllLabel(land: NonNullable<LocalGuide['land']>): string {
+  return land.scope.fullSearchCovers ? viewAllLabel(land.scope) : `See all ${land.noun} for sale →`
+}
+
 /**
  * Active vacant land (guide.land): after the first content section, never ahead of
  * the active homes, always ahead of Recently Sold. Empty, AbacoaListings shows the
@@ -417,7 +422,7 @@ function LandSection({ guide, land }: { guide: LocalGuide; land: NonNullable<Loc
             <p className={eyebrow}>Live MLS feed · Active</p>
             <h2 id="land-heading" className={h2}>{guide.name} Land and Homesites for Sale</h2>
           </div>
-          <ExtLink href={fullSearch} {...ext} data-track="view-all-land" className={`text-sm ${textLink}`}>{viewAllLabel(land.scope)}</ExtLink>
+          <ExtLink href={fullSearch} {...ext} data-track="view-all-land" className={`text-sm ${textLink}`}>{landViewAllLabel(land)}</ExtLink>
         </div>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{land.intro}</p>
         <div className="mt-6">
@@ -493,6 +498,25 @@ function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; sha
               </li>
             ))}
           </ul>
+        )}
+        {s.panels && (
+          <div className="mt-8 space-y-3">
+            {s.panels.map((p) => (
+              <details key={p.title} className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+                <summary className="cursor-pointer list-none font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">{p.title}</summary>
+                {p.paragraphs?.map((t) => <p key={t} className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{t}</p>)}
+                {p.points && (
+                  <ul className="mt-4 space-y-3">
+                    {p.points.map((pt) => (
+                      <li key={pt.title} className="text-sm leading-7 text-slate-700">
+                        <span className="font-semibold text-slate-900">{pt.title}.</span> {pt.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </details>
+            ))}
+          </div>
         )}
         {s.photos && (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

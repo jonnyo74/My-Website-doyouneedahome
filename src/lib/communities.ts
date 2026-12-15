@@ -413,10 +413,11 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'steeplechase', 'horseshoe-acres'],
     neighborhoodGroups: [
       { label: 'Planned communities', slugs: ['pga-national', 'avenir', 'alton', 'artistry'] },
       { label: 'Country clubs and private golf', slugs: ['ballen-isles', 'frenchmans-creek', 'eastpointe', 'mirasol', 'old-palm', 'panther-national'] },
+      { label: 'Estates and acreage', slugs: ['steeplechase', 'horseshoe-acres'] },
     ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
@@ -4404,6 +4405,36 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Homes', value: 'Ranch and Minimal Traditional houses, a few 1920s Mission' },
       { label: 'Built', value: 'Platted 1924; most houses 1946 to 1956' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/steeplechase.ts; facts in src/lib/estates/facts.ts.
+    slug: 'steeplechase',
+    name: 'Steeplechase',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A guard-gated neighborhood of lots of about an acre in the City of Palm Beach Gardens, bounded by Northlake Boulevard, Bee Line Highway and North Haverhill Road.',
+    overview:
+      'Steeplechase is a guard-gated neighborhood of single-family homes on lots of about an acre in the City of Palm Beach Gardens. Its roads belong to a neighborhood improvement district so the property owners association can gate them.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes on lots of about an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/horseshoeAcres.ts; facts in src/lib/estates/facts.ts.
+    slug: 'horseshoe-acres',
+    name: 'Horseshoe Acres',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'An established neighborhood of single-family homes, most on lots of more than an acre, in the City of Palm Beach Gardens, on Northlake Boulevard beside Steeplechase.',
+    overview:
+      'Horseshoe Acres is an established neighborhood of single-family homes, most on lots of more than an acre, in the City of Palm Beach Gardens, with homes recorded from the 1970s to the 2020s.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes, most on lots of more than an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens' },
     ],
   },
   {

@@ -1,0 +1,174 @@
+// Quick-fact rows for the estates & acreage flagship pages, formatted from the fact
+// table. A page's `quickFacts` is this list (plus, at most, its jurisdiction row),
+// so the page, the hub table and the comparisons cannot state a fact differently.
+//
+// Only `renderable` facts become rows: a fact with an unknown source or a bad date
+// is left off, never shown as "unknown". Wording rules carried from earlier rulings:
+//  * golf `requirement: 'none'` means no course inside the outline. It says so, and
+//    never "no membership required".
+//  * equestrian is the City's use table: "a listed use" or "not a listed use", never
+//    "horses are banned".
+//  * a fact dated before DATE_IN_COPY_BEFORE carries its year in the row.
+//  * an `approximate` lot set (Rustic Lakes) reads "About".
+
+import { getEstate, renderable, type EstateCommunity, type EstateFacts } from './facts.ts'
+import { SOURCES, type SourceId } from './sources.ts'
+
+export interface QuickFact {
+  label: string
+  value: string
+}
+
+/** Facts dated before this print their year ("Septic (as of 2017)"). */
+export const DATE_IN_COPY_BEFORE = '2020-01-01'
+
+/** Fact keys in the order the rows appear. */
+const ORDER: (keyof EstateFacts)[] = [
+  'lots',
+  'yearBuilt',
+  'gate',
+  'association',
+  'golf',
+  'equestrian',
+  'customBuild',
+  'water',
+  'sewer',
+  'amenities',
+  'access',
+  'cityHallDrive',
+]
+
+function community(c: string | EstateCommunity): EstateCommunity {
+  if (typeof c !== 'string') return c
+  const found = getEstate(c)
+  if (!found) throw new Error(`estates quick facts: no community ${c}`)
+  return found
+}
+
+const acres = (n: number) => n.toFixed(2)
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+const dated = (asOf: string) => (asOf < DATE_IN_COPY_BEFORE ? ` (as of ${asOf.slice(0, 4)})` : '')
+
+/** The rows one fact produces (the lot record gives two). */
+function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
+  switch (key) {
+    case 'lots': {
+      const f = renderable(c, 'lots')
+      if (!f) return []
+      const v = f.value
+      const about = v.approximate ? 'About ' : ''
+      const homes = `${plural(v.homes, 'home', 'homes')}${v.vacant ? ` and ${plural(v.vacant, 'vacant lot', 'vacant lots')}` : ''}`
+      const span = v.minAcres !== undefined ? `${acres(v.minAcres)} to ${acres(v.maxAcres)} overall` : `up to ${acres(v.maxAcres)}`
+      return [
+        { label: 'Homes', value: `${about}${homes}` },
+        {
+          label: 'Lot sizes',
+          value: `${about}${acres(v.medianAcres)} acres at the median; half of all lots ${acres(v.typicalAcres[0])} to ${acres(v.typicalAcres[1])}; ${span}`,
+        },
+      ]
+    }
+    case 'yearBuilt': {
+      const f = renderable(c, 'yearBuilt')
+      return f ? [{ label: 'Homes built', value: `${f.value.min} to ${f.value.max}` }] : []
+    }
+    case 'gate': {
+      const f = renderable(c, 'gate')
+      if (!f) return []
+      const value = { guard: 'Guard-gated entrances', gate: 'Gated entrances', none: 'No gate' }[f.value]
+      return [{ label: 'Gate', value: `${value}${dated(f.asOf)}` }]
+    }
+    case 'association': {
+      const f = renderable(c, 'association')
+      if (!f || !f.value.legalName) return []
+      const type = f.value.type && f.value.type !== 'none' ? ` (${f.value.type} membership)` : ''
+      return [{ label: 'Association', value: `${f.value.legalName}${type}` }]
+    }
+    case 'golf': {
+      const f = renderable(c, 'golf')
+      if (!f) return []
+      const g = f.value
+      if (g.requirement === 'none') return [{ label: 'Golf', value: 'No golf course inside the community' }]
+      const course = g.course ? `${g.course}${g.operator ? `, run by ${g.operator}` : ''}` : 'A golf course inside the community'
+      const status = g.status === 'under-construction' ? ' (under construction)' : g.status === 'planned' ? ' (planned)' : ''
+      const terms = g.requirement === 'required' ? '; membership required' : g.requirement === 'optional' ? '; membership optional' : ''
+      return [{ label: 'Golf', value: `${course}${status}${terms}` }]
+    }
+    case 'equestrian': {
+      const f = renderable(c, 'equestrian')
+      if (!f) return []
+      const value = {
+        allowed: 'A private stable is a permitted use in its zoning district',
+        restricted: 'Horses allowed with restrictions; ask for the rules',
+        'not-allowed': 'A private stable is not a listed use in its zoning district',
+      }[f.value]
+      return [{ label: 'Horses', value }]
+    }
+    case 'customBuild': {
+      const f = renderable(c, 'customBuild')
+      return f?.value ? [{ label: 'Building', value: 'Custom homes' }] : []
+    }
+    case 'water': {
+      const f = renderable(c, 'water')
+      const utility = renderable(c, 'waterUtility')?.value
+      if (!f) return utility ? [{ label: 'Water', value: `In the ${utility} service area` }] : []
+      const value = {
+        public: `Public water${utility ? ` from ${utility}` : ''}`,
+        well: 'Private wells',
+        mixed: `Private wells and public water${utility ? ` (${utility} service area)` : ''}`,
+      }[f.value]
+      return [{ label: 'Water', value: `${value}${dated(f.asOf)}` }]
+    }
+    case 'sewer': {
+      const f = renderable(c, 'sewer')
+      if (!f) return []
+      const value = { public: 'Public sewer', septic: 'Septic', mixed: 'Septic and public sewer' }[f.value]
+      return [{ label: 'Sewer', value: `${value}${dated(f.asOf)}` }]
+    }
+    case 'amenities': {
+      const f = renderable(c, 'amenities')
+      return f && f.value.length ? [{ label: 'Amenities', value: f.value.join(', ') }] : []
+    }
+    case 'access': {
+      const f = renderable(c, 'access')
+      return f ? [{ label: 'Roads', value: f.value }] : []
+    }
+    case 'cityHallDrive': {
+      const f = renderable(c, 'cityHallDrive')
+      return f ? [{ label: 'To City Hall', value: `About ${f.value.miles.toFixed(1)} miles, ${f.value.minutes} minutes without traffic` }] : []
+    }
+    default:
+      return []
+  }
+}
+
+/** The page's quick facts, from renderable facts only, in a fixed order. */
+export function estateQuickFacts(c: string | EstateCommunity): QuickFact[] {
+  const row = community(c)
+  return ORDER.flatMap((k) => rows(row, k))
+}
+
+/** The jurisdiction row: the municipality, with the mailing city where the research records one. */
+export function estateJurisdictionRow(c: string | EstateCommunity): QuickFact {
+  const row = community(c)
+  const mailing = row.mailingCity && row.mailingCity !== row.jurisdiction.value
+    ? ` (${row.mailingCity} mailing address${row.zip ? `, ZIP ${row.zip}` : ''})`
+    : ''
+  return { label: 'Municipality', value: `City of ${row.jurisdiction.value}${mailing}` }
+}
+
+/**
+ * The sources behind the quick facts and the jurisdiction row, each once, in row
+ * order. A page's `sources` list must include every one of them.
+ */
+export function estateFactSources(c: string | EstateCommunity): { label: string; url: string }[] {
+  const row = community(c)
+  const ids: SourceId[] = []
+  for (const k of ORDER) {
+    if (rows(row, k).length === 0) continue
+    ids.push(row.facts[k]!.source)
+    if (k === 'water' && renderable(row, 'waterUtility')) ids.push(row.facts.waterUtility!.source)
+  }
+  if (!renderable(row, 'water') && renderable(row, 'waterUtility')) ids.push(row.facts.waterUtility!.source)
+  ids.push(row.jurisdiction.source)
+  return [...new Set(ids)].map((id) => SOURCES[id])
+}
