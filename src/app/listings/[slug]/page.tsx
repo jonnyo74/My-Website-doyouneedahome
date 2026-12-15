@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { bedsLabel, bedsUnit, getListingBySlug, getListingPaths, priceDisplay, showsOpenHouse, showsPriceReduced, statusBadgeClasses, type ListingAgentInfo } from '@/lib/listings'
+import { bedsLabel, bedsUnit, getListingBySlug, getListingPaths, priceDisplay, showsNewListing, showsOpenHouse, showsPriceReduced, statusBadgeClasses, type ListingAgentInfo } from '@/lib/listings'
 import { getCommunityBySlug } from '@/lib/communities'
 import OpenHouseBanner from './OpenHouseBanner'
 import ListingVideo from './ListingVideo'
@@ -211,6 +211,11 @@ export default async function ListingPage({ params }: Props) {
                 <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${statusBadgeClasses(listing.status, 'solid')}`}>
                   {listing.status}
                 </span>
+                {showsNewListing(listing) && (
+                  <span className="inline-flex items-center rounded-full bg-red-600/95 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+                    New Listing
+                  </span>
+                )}
                 {showsPriceReduced(listing) && (
                   <span className="inline-flex items-center rounded-full bg-gold-500/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                     Price Reduced
@@ -290,6 +295,11 @@ export default async function ListingPage({ params }: Props) {
                   <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${statusBadgeClasses(listing.status, 'soft')}`}>
                     {listing.status}
                   </span>
+                  {showsNewListing(listing) && (
+                    <span className="inline-flex items-center rounded-full bg-red-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-red-700">
+                      New Listing
+                    </span>
+                  )}
                   {showsPriceReduced(listing) && (
                     <span className="inline-flex items-center rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold-700">
                       Price Reduced

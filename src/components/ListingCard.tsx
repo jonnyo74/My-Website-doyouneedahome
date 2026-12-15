@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { bedsLabel, cardRotationMs, priceDisplay, showsOpenHouse, showsPriceReduced, soldDateDisplay, statusBadgeClasses, type Listing } from '@/lib/listings'
+import { bedsLabel, cardRotationMs, priceDisplay, showsNewListing, showsOpenHouse, showsPriceReduced, soldDateDisplay, statusBadgeClasses, type Listing } from '@/lib/listings'
 
 export default function ListingCard({ listing }: { listing: Listing; index?: number }) {
   const bathsDisplay = listing.bathsHalf > 0
@@ -101,6 +101,11 @@ export default function ListingCard({ listing }: { listing: Listing; index?: num
           <span className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${statusBadgeClasses(listing.status, 'solid')}`}>
             {listing.status}
           </span>
+          {showsNewListing(listing) && (
+            <span className="rounded-full bg-red-600/95 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+              New Listing
+            </span>
+          )}
           {showsPriceReduced(listing) && (
             <span className="rounded-full bg-gold-500/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
               Price Reduced
