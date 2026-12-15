@@ -162,6 +162,9 @@ export interface Listing {
   openHouses?: OpenHouse[]
 
   listingDateDisplay?: string
+  // The MLS list date as plain YYYY-MM-DD. It drives the New Listing badge,
+  // which retires itself NEW_LISTING_WINDOW_DAYS after this date.
+  listedOn?: string
   domCount?: number
   possession?: string
   financingTermsAccepted?: string[]
@@ -179,6 +182,9 @@ export interface Listing {
   // section, for listings whose photos tell two stories (downstairs up top,
   // upstairs below). Optional: most listings keep one gallery.
   photosLower?: { heading: string; intro?: string; photos: ListingPhoto[] }
+  // 'fade-3' swaps the photo grids for three-across slideshows that slowly
+  // fade between sets (components/FadeGallery). Absent keeps the bento grid.
+  galleryStyle?: 'fade-3'
   // Which static neighborhood map to draw in the location section.
   neighborhoodMap?: 'sandalwood-estates'
   communityPhotos?: CaptionedPhoto[]
@@ -659,6 +665,7 @@ export const listings: Listing[] = [
     ],
 
     listingDateDisplay: 'December 14, 2026',
+    listedOn: '2026-12-14',
     domCount: 1,
     possession: 'Close of escrow',
     financingTermsAccepted: ['Cash', 'Conventional', 'FHA', 'VA Loan'],
@@ -715,6 +722,7 @@ export const listings: Listing[] = [
       ],
     },
     neighborhoodMap: 'sandalwood-estates',
+    galleryStyle: 'fade-3',
 
     listingAgent: { ...CHRISTINE, role: 'Listing Agent' },
     coListingAgent: { ...JOHN, role: 'Co-Listing Agent' },
@@ -1242,6 +1250,18 @@ export function statusBadgeClasses(status: ListingStatus, tone: 'solid' | 'soft'
     return isAvailable(status) ? 'bg-emerald-500/90 text-white' : 'bg-slate-700/90 text-white'
   }
   return isAvailable(status) ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'
+}
+
+// How long a listing keeps the New Listing badge after its list date.
+export const NEW_LISTING_WINDOW_DAYS = 14
+
+// New only while it is still available. The listing pages are statically
+// generated, so on a page the badge lasts until the next deploy after the
+// window closes; the cards are client components and retire it on time.
+export function showsNewListing(listing: Listing, now: number = Date.now()) {
+  if (!isAvailable(listing.status) || !listing.listedOn) return false
+  const listed = new Date(`${listing.listedOn}T00:00:00-05:00`).getTime()
+  return now - listed < NEW_LISTING_WINDOW_DAYS * 24 * 60 * 60 * 1000
 }
 
 // A price cut only sells the home while it's still on the market. Once it's under

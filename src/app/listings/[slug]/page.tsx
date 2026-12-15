@@ -3,13 +3,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { bedsLabel, bedsUnit, getListingBySlug, getListingPaths, priceDisplay, showsOpenHouse, showsPriceReduced, statusBadgeClasses, type ListingAgentInfo } from '@/lib/listings'
+import { bedsLabel, bedsUnit, getListingBySlug, getListingPaths, priceDisplay, showsNewListing, showsOpenHouse, showsPriceReduced, statusBadgeClasses, type ListingAgentInfo } from '@/lib/listings'
 import { getCommunityBySlug } from '@/lib/communities'
 import OpenHouseBanner from './OpenHouseBanner'
 import ListingVideo from './ListingVideo'
 import YlopoInit from '@/components/YlopoInit'
 import ListingSunShade from '@/components/ListingSunShade'
 import SandalwoodMap from '@/components/SandalwoodMap'
+import FadeGallery from '@/components/FadeGallery'
 import YlopoResultsWidget from '@/components/YlopoResultsWidget'
 import { SITE_URL } from '@/lib/site'
 
@@ -211,6 +212,11 @@ export default async function ListingPage({ params }: Props) {
                 <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${statusBadgeClasses(listing.status, 'solid')}`}>
                   {listing.status}
                 </span>
+                {showsNewListing(listing) && (
+                  <span className="inline-flex items-center rounded-full bg-red-600/95 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+                    New Listing
+                  </span>
+                )}
                 {showsPriceReduced(listing) && (
                   <span className="inline-flex items-center rounded-full bg-gold-500/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                     Price Reduced
@@ -290,6 +296,11 @@ export default async function ListingPage({ params }: Props) {
                   <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${statusBadgeClasses(listing.status, 'soft')}`}>
                     {listing.status}
                   </span>
+                  {showsNewListing(listing) && (
+                    <span className="inline-flex items-center rounded-full bg-red-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-red-700">
+                      New Listing
+                    </span>
+                  )}
                   {showsPriceReduced(listing) && (
                     <span className="inline-flex items-center rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold-700">
                       Price Reduced
@@ -443,7 +454,9 @@ export default async function ListingPage({ params }: Props) {
                   )}
                 </div>
 
-                {listing.photos.length > 0 ? (
+                {listing.photos.length > 0 && listing.galleryStyle === 'fade-3' ? (
+                  <FadeGallery photos={listing.photos} label={`${listing.address} photos`} />
+                ) : listing.photos.length > 0 ? (
                   <>
                     {/* Bento grid — first 5 photos */}
                     <div className="hidden overflow-hidden rounded-2xl md:grid md:h-[460px] md:grid-cols-3 md:grid-rows-2 md:gap-1.5">
@@ -844,6 +857,11 @@ export default async function ListingPage({ params }: Props) {
                   {listing.photosLower.intro && (
                     <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">{listing.photosLower.intro}</p>
                   )}
+                  {listing.galleryStyle === 'fade-3' ? (
+                    <div className="mt-5">
+                      <FadeGallery photos={listing.photosLower.photos} label={listing.photosLower.heading} />
+                    </div>
+                  ) : (
                   <div className="mt-5 grid grid-cols-2 gap-1.5 overflow-hidden rounded-2xl sm:grid-cols-3 lg:grid-cols-4">
                     {listing.photosLower.photos.map((photo) => (
                       <ExtLink key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden">
@@ -852,6 +870,7 @@ export default async function ListingPage({ params }: Props) {
                       </ExtLink>
                     ))}
                   </div>
+                  )}
                 </div>
               )}
 
