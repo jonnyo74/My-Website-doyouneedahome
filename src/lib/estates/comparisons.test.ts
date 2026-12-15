@@ -1,0 +1,311 @@
+// Estates & acreage comparisons (Task 10): three head-to-heads and theme 9, under
+// /palm-beach-county-estates-and-acreage/<slug>. Every comparison reads the fact
+// table; the side-by-side table is cell() output; the copy keeps the house rules
+// and never pastes either community page's intro.
+
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { describe, it } from 'node:test'
+import { HUB_PATH as CLUBS_HUB_PATH } from '../countryClubs.ts'
+import { getLocalGuide } from '../localGuides/index.ts'
+import type { LocalGuide } from '../localGuides/types.ts'
+import {
+  COMPARISONS,
+  comparedSlugs,
+  comparisonParams,
+  comparisonPath,
+  comparisonTable,
+  getComparison,
+  publishedComparisons,
+  type Comparison,
+} from './comparisons.ts'
+import { ESTATES, getEstate, renderable } from './facts.ts'
+import { HUB_PATH } from './hub.ts'
+import { SOURCES } from './sources.ts'
+import { cell } from './table.ts'
+
+const SLUGS = [
+  'steeplechase-vs-bay-hill-estates',
+  'steeplechase-vs-horseshoe-acres',
+  'bay-hill-estates-vs-preserve-at-bay-hill-estates',
+  'estates-without-mandatory-golf-membership',
+]
+const THEME = 'estates-without-mandatory-golf-membership'
+
+const BANNED = /unconfirm|could not (verify|confirm)|we found no|zoned to|good schools|a-rated|buyers (usually|often|tend|typically)/i
+/** Never say the zoning bans horses, call a community "not a PUD", or say "no membership required". */
+const OVERREACH = /horses? (are|is) (banned|not allowed|prohibited|forbidden)|\bno horses\b|not a PUD|no (golf )?membership (is )?required/i
+/** The course is under construction: copy never says it is open or playable. */
+const PLAYABLE = /\b(now open|is open|open for play|playable|tee times?)\b/i
+
+function strings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') out.push(value)
+  else if (Array.isArray(value)) value.forEach((v) => strings(v, out))
+  else if (value && typeof value === 'object') Object.values(value).forEach((v) => strings(v, out))
+  return out
+}
+
+/** Lower-case words; a decimal point stays inside a number ("1.07"), a full stop does not. */
+const words = (s: string) =>
+  s.toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9.]+/).map((w) => w.replace(/^\.+|\.+$/g, '')).filter(Boolean)
+const wordCount = (c: Comparison) => c.sections.flatMap((s) => s.paragraphs).reduce((n, p) => n + p.split(/\s+/).filter(Boolean).length, 0)
+
+/** Every run of `n` consecutive words in `a`, joined. */
+function runs(text: string, n: number): Set<string> {
+  const w = words(text)
+  const out = new Set<string>()
+  for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(' '))
+  return out
+}
+
+/** The comparison's own prose: intro, takeaways and sections. */
+const prose = (c: Comparison) => [c.intro, ...c.takeaways.flatMap((t) => [t.title, t.text]), ...c.sections.flatMap((s) => [s.heading, ...s.paragraphs])].join(' ')
+
+const guide = (slug: string): LocalGuide => {
+  const g = getLocalGuide(slug)
+  assert.ok(g, `${slug} has a guide`)
+  return g
+}
+
+const headToHeads = () => publishedComparisons().filter((c) => c.b)
+const theme = () => getComparison(THEME)!
+
+describe('the comparison list', () => {
+  it('batch 1 publishes exactly the four planned slugs', () => {
+    assert.deepEqual(publishedComparisons().map((c) => c.slug), SLUGS)
+    for (const c of publishedComparisons()) assert.equal(c.batch, 1)
+  })
+
+  it('slugs are unique', () => {
+    assert.equal(new Set(COMPARISONS.map((c) => c.slug)).size, COMPARISONS.length)
+  })
+
+  it('every a, b and member resolves to a row of the fact table', () => {
+    for (const c of COMPARISONS) {
+      for (const s of [c.a, ...(c.b ? [c.b] : []), ...(c.members ?? [])]) assert.ok(getEstate(s), `${c.slug}: ${s}`)
+    }
+  })
+
+  it('a head-to-head names a and b and no theme; theme 9 names its members', () => {
+    for (const c of headToHeads()) {
+      assert.ok(c.b && c.b !== c.a, c.slug)
+      assert.equal(c.theme, undefined, c.slug)
+      assert.equal(c.slug, `${c.a}-vs-${c.b}`)
+      assert.deepEqual(comparedSlugs(c), [c.a, c.b])
+    }
+    const t = theme()
+    assert.equal(t.theme, 'no-mandatory-golf')
+    assert.equal(t.b, undefined)
+    assert.ok(t.members && t.members.length >= 2)
+    assert.equal(t.a, t.members[0])
+    assert.deepEqual(comparedSlugs(t), t.members)
+  })
+
+  it('every source id it cites is in the register', () => {
+    for (const c of COMPARISONS) for (const id of c.sources) assert.ok(Object.prototype.hasOwnProperty.call(SOURCES, id), `${c.slug}: ${id}`)
+  })
+
+  it('titles, h1s and meta stay within search lengths', () => {
+    for (const c of publishedComparisons()) {
+      assert.ok(c.meta.title.length <= 65, `${c.slug} title ${c.meta.title.length}`)
+      assert.ok(c.meta.description.length >= 110 && c.meta.description.length <= 165, `${c.slug} description ${c.meta.description.length}`)
+      assert.ok(c.h1.length > 10)
+    }
+  })
+})
+
+describe('head-to-heads', () => {
+  it('carry at least three takeaways and 600 words of sections', () => {
+    assert.equal(headToHeads().length, 3)
+    for (const c of headToHeads()) {
+      assert.ok(c.takeaways.length >= 3, `${c.slug}: ${c.takeaways.length} takeaways`)
+      assert.ok(wordCount(c) >= 600, `${c.slug}: ${wordCount(c)} words`)
+    }
+  })
+
+  it('never repeat either community page’s intro (no 12-word run in common)', () => {
+    for (const c of headToHeads()) {
+      const mine = runs(prose(c), 12)
+      for (const s of comparedSlugs(c)) {
+        for (const r of runs(guide(s).intro, 12)) assert.ok(!mine.has(r), `${c.slug} repeats ${s}: "${r}"`)
+      }
+    }
+  })
+
+  it('link both community pages and the hub', () => {
+    for (const c of publishedComparisons()) {
+      const links = c.sections.flatMap((s) => s.links ?? []).map((l) => l.href)
+      for (const s of comparedSlugs(c)) assert.ok(links.includes(getEstate(s)!.href), `${c.slug} links ${s}`)
+      assert.ok(links.includes(HUB_PATH), `${c.slug} links the hub`)
+    }
+  })
+})
+
+describe('theme 9: estates without mandatory golf membership (ruling R22)', () => {
+  it('every member has a sourced golf requirement of none or optional', () => {
+    for (const s of theme().members!) {
+      const golf = renderable(getEstate(s)!, 'golf')
+      assert.ok(golf, `${s} has a renderable golf fact`)
+      assert.ok(golf.value.requirement === 'none' || golf.value.requirement === 'optional', `${s}: ${golf.value.requirement}`)
+    }
+  })
+
+  it('lists every row that qualifies, and no other', () => {
+    const qualifying = ESTATES.filter((c) => {
+      const r = renderable(c, 'golf')?.value.requirement
+      return r === 'none' || r === 'optional'
+    }).map((c) => c.slug)
+    assert.deepEqual([...theme().members!].sort(), qualifying.sort())
+  })
+
+  it('Bay Hill Estates, The Preserve and required-membership clubs are not members', () => {
+    const members = theme().members!
+    for (const s of ['bay-hill-estates', 'preserve-at-bay-hill-estates', 'bears-club']) assert.ok(!members.includes(s), s)
+    for (const c of ESTATES) {
+      const r = renderable(c, 'golf')?.value.requirement
+      if (r === 'required') assert.ok(!members.includes(c.slug), c.slug)
+    }
+  })
+
+  it('mentions Bay Hill only as a course being rebuilt, with the join question asked', () => {
+    const text = theme().sections.flatMap((s) => s.paragraphs).filter((p) => /Bay Hill Estates/.test(p)).join(' ')
+    assert.match(text, /being rebuilt/)
+    assert.match(text, /must, may or may not join/)
+  })
+
+  it('links to the country club hub', () => {
+    assert.ok(theme().sections.flatMap((s) => s.links ?? []).some((l) => l.href === CLUBS_HUB_PATH))
+  })
+
+  it('says "no golf course inside the community" for each member, never that no membership is required', () => {
+    const text = prose(theme())
+    assert.match(text, /no golf course inside/i)
+    assert.doesNotMatch(text, OVERREACH)
+  })
+})
+
+describe('copy rules (house rules and flagship wording)', () => {
+  it('no dollar sign, banned phrase or overreach in any string', () => {
+    for (const s of strings(COMPARISONS)) {
+      assert.doesNotMatch(s, /\$/, s)
+      assert.doesNotMatch(s, BANNED, s)
+      assert.doesNotMatch(s, OVERREACH, s)
+    }
+  })
+
+  it('never implies the Bay Hill course is open, and dates the operator’s opening', () => {
+    for (const c of COMPARISONS) {
+      for (const s of strings(c)) assert.doesNotMatch(s, PLAYABLE, `${c.slug}: ${s}`)
+      const golf = prose(c).split(/(?<=\.)\s+/).filter((x) => /Triple Stick|late fall 2026/.test(x))
+      for (const x of golf.filter((x) => /late fall 2026/.test(x))) assert.match(x, /December 15, 2026|December 2026|operator/, x)
+    }
+  })
+
+  it('keeps the City’s "Bay Hill Estates PUD" label out, and never calls The Preserve, Horseshoe Acres or Rustic Lakes gated', () => {
+    for (const c of COMPARISONS) {
+      for (const s of strings(c)) {
+        assert.doesNotMatch(s, /Bay Hill Estates PUD/, s)
+        for (const sentence of s.split(/(?<=[.;:])\s+/)) {
+          if (!/\bgated\b/i.test(sentence)) continue
+          assert.doesNotMatch(sentence, /\b(The Preserve|Horseshoe Acres|Rustic Lakes) (is|are) (guard-)?gated/i, sentence)
+        }
+      }
+    }
+  })
+
+  it('sewer statements from the 2017 slide carry their year', () => {
+    for (const c of COMPARISONS) {
+      for (const sentence of prose(c).split(/(?<=\.)\s+/)) {
+        if (/(water and fire flow only|wells with septic|on septic as of|labelled .* septic)/i.test(sentence)) assert.match(sentence, /2017/, sentence)
+      }
+    }
+  })
+
+  it('names no school and links nowhere outside the site', () => {
+    for (const c of COMPARISONS) {
+      for (const s of strings(c)) assert.doesNotMatch(s, /\b(elementary|middle school|high school|academy)\b/i, s)
+      for (const l of c.sections.flatMap((x) => x.links ?? [])) assert.match(l.href, /^\//, `${c.slug}: ${l.href}`)
+    }
+  })
+
+  it('states a community’s numbers as the fact table does', () => {
+    // A sample of figures each head-to-head prints, checked against facts.ts.
+    const lots = (s: string) => renderable(getEstate(s)!, 'lots')!.value
+    for (const c of headToHeads()) {
+      const text = prose(c)
+      for (const s of comparedSlugs(c)) {
+        assert.ok(text.includes(lots(s).medianAcres.toFixed(2)), `${c.slug}: median for ${s}`)
+      }
+    }
+  })
+})
+
+describe('side-by-side table', () => {
+  it('is cell() output for every compared community, in order', () => {
+    for (const c of publishedComparisons()) {
+      const t = comparisonTable(c)
+      assert.deepEqual(t.communities.map((x) => x.slug), comparedSlugs(c))
+      const fromCell = t.rows.filter((r) => r.column)
+      assert.ok(fromCell.length >= 6, `${c.slug}: ${fromCell.length} cell rows`)
+      for (const r of fromCell) {
+        r.cells.forEach((got, i) => assert.deepEqual(got, cell(getEstate(comparedSlugs(c)[i])!, r.column!), `${c.slug} ${r.label}`))
+      }
+      for (const r of t.rows) assert.equal(r.cells.length, comparedSlugs(c).length)
+    }
+  })
+
+  it('a missing fact shows "Ask us", never a blank', () => {
+    const t = comparisonTable(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!)
+    const gate = t.rows.find((r) => r.column === 'gate')!
+    assert.equal(gate.cells[1].text, 'Ask us')
+    assert.equal(gate.cells[1].askUs, true)
+    for (const r of t.rows) for (const x of r.cells) assert.ok(x.text.trim().length > 0, r.label)
+  })
+})
+
+describe('the route', () => {
+  it('generateStaticParams is exactly the published slugs', () => {
+    assert.deepEqual(comparisonParams(), publishedComparisons().map((c) => ({ comparison: c.slug })))
+    const src = readFileSync('src/app/palm-beach-county-estates-and-acreage/[comparison]/page.tsx', 'utf8')
+    assert.match(src, /export function generateStaticParams\(\)\s*\{\s*return comparisonParams\(\)/)
+    assert.match(src, /export const dynamicParams = false/)
+    assert.match(src, /params: Promise<\{ comparison: string \}>/)
+    assert.match(src, /if \(!c\) notFound\(\)/)
+  })
+
+  it('an unknown or unpublished slug resolves to nothing (the page calls notFound)', () => {
+    assert.equal(getComparison('steeplechase-vs-rustic-lakes'), undefined)
+    assert.equal(getComparison(''), undefined)
+    assert.equal(getComparison('../estates'), undefined)
+    for (const c of COMPARISONS.filter((x) => x.batch !== 1)) assert.equal(getComparison(c.slug), undefined, c.slug)
+  })
+
+  it('every comparison link on the five guides and the hub resolves to a published slug', () => {
+    const published = new Set(publishedComparisons().map((c) => comparisonPath(c.slug)))
+    const prefix = `${HUB_PATH}/`
+    for (const s of ['steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates', 'rustic-lakes']) {
+      const g = guide(s)
+      const hrefs = [...g.related, ...g.reading, ...g.sections.flatMap((x) => x.links ?? [])].map((l) => l.href)
+      for (const h of hrefs.filter((h) => h.startsWith(prefix))) assert.ok(published.has(h), `${s}: ${h}`)
+    }
+    const hub = readFileSync('src/components/estates/EstatesHub.tsx', 'utf8')
+    for (const m of hub.matchAll(/palm-beach-county-estates-and-acreage\/([a-z0-9-]+)|\$\{HUB_PATH\}\/([a-z0-9-]+)/g)) {
+      assert.ok(published.has(`${prefix}${m[1] ?? m[2]}`), `hub: ${m[0]}`)
+    }
+    assert.match(hub, /publishedComparisons\(\)/, 'the hub lists the published comparisons')
+  })
+
+  it('the sitemap lists every published comparison', () => {
+    const src = readFileSync('src/app/sitemap.ts', 'utf8')
+    assert.match(src, /publishedComparisons\(\)/)
+    assert.match(src, /comparisonPath\(/)
+  })
+
+  it('the page offers the hub form with the compared communities ticked, under the hub lead name', () => {
+    const src = readFileSync('src/components/estates/ComparisonPage.tsx', 'utf8')
+    assert.match(src, /<EstatesShortlistInquiry[\s\S]*community=\{HUB_LEAD_NAME\}/)
+    assert.match(src, /preselected=\{comparedSlugs\(c\)\}/)
+    assert.match(src, /source=\{/)
+    assert.doesNotMatch(src, /^'use client'/m)
+  })
+})

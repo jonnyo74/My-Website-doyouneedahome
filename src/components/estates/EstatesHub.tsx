@@ -6,6 +6,7 @@ import EstatesShortlistInquiry from '@/components/estates/EstatesShortlistInquir
 import EstatesTable from '@/components/estates/EstatesTable'
 import { HUB_PATH as CLUBS_HUB_PATH } from '@/lib/countryClubs'
 import { HUB_ASK_ID, HUB_LEAD_NAME, HUB_PATH, LIFESTYLES } from '@/lib/estates/hub'
+import { comparisonPath, publishedComparisons } from '@/lib/estates/comparisons'
 import { COLUMNS, hubRows, hubSourceGroups, rowsIn } from '@/lib/estates/table'
 import { SITE_URL } from '@/lib/site'
 
@@ -19,8 +20,6 @@ export const HUB_TITLE = 'Palm Beach County Estates & Acreage'
 const REVIEWED = { text: 'December 15, 2026', iso: '2026-12-15' }
 /** County parcel layer, last edited (facts.ts PARCELS). */
 const RECORDS = 'December 14, 2026'
-/** Theme 9 (Task 10). Batch 1 links this theme only (ruling R5). */
-const THEME_NO_GOLF = `${HUB_PATH}/estates-without-mandatory-golf-membership`
 
 const PAGE = `${SITE_URL}${HUB_PATH}`
 
@@ -34,6 +33,10 @@ const JUMP: [string, string][] = [
 
 export default function EstatesHub() {
   const rows = hubRows()
+  // Task 10: the theme gets a card (ruling R5); the head-to-heads are listed under the cards.
+  const comparisons = publishedComparisons()
+  const theme = comparisons.find((c) => c.theme === 'no-mandatory-golf')
+  const headToHeads = comparisons.filter((c) => c.b)
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -165,13 +168,16 @@ export default function EstatesHub() {
           <p className={eyebrow}>More to compare</p>
           <h2 id="ea-more" className={h2}>Narrow it further</h2>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
-            <li className={`flex flex-col ${card}`}>
-              <h3 className="font-serif text-xl font-semibold text-slate-900">Estates without mandatory golf membership</h3>
-              <p className="mt-2 flex-1 text-sm leading-7 text-slate-600">
-                Large lots where owning a home does not mean joining a golf club, compared from the same records.
-              </p>
-              <Link href={THEME_NO_GOLF} className={`mt-4 text-sm ${textLink}`}>Read the comparison →</Link>
-            </li>
+            {theme && (
+              <li className={`flex flex-col ${card}`}>
+                <h3 className="font-serif text-xl font-semibold text-slate-900">{theme.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-7 text-slate-600">
+                  Large lots with no golf course inside the community, compared from the same records, and where golf
+                  membership is a question instead.
+                </p>
+                <Link href={comparisonPath(theme.slug)} className={`mt-4 text-sm ${textLink}`}>Read the comparison →</Link>
+              </li>
+            )}
             <li className={`flex flex-col ${card}`}>
               <h3 className="font-serif text-xl font-semibold text-slate-900">Country club communities</h3>
               <p className="mt-2 flex-1 text-sm leading-7 text-slate-600">
@@ -187,6 +193,18 @@ export default function EstatesHub() {
               <Link href="/communities/loxahatchee" className={`mt-4 text-sm ${textLink}`}>Loxahatchee area guide →</Link>
             </li>
           </ul>
+          {headToHeads.length > 0 && (
+            <div className="mt-10">
+              <h3 className="font-serif text-xl font-semibold text-slate-900">Head to head</h3>
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {headToHeads.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={comparisonPath(c.slug)} className={textLink}>{c.title} →</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

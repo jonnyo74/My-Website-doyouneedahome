@@ -20,15 +20,24 @@ const boxCls = 'mt-0.5 h-4 w-4 flex-shrink-0 accent-navy-950'
  * `Lifestyle:` tags (lib/estates/leadTags). The names also travel as the first
  * line of the message. Any link with `data-estate="<slug>"` (the table's "Ask
  * us" cells) ticks that community on the way down to the form.
+ *
+ * A comparison page passes `preselected` (the communities it compares, ticked
+ * from the start) and `source` (its title, the first words of the lead note, so
+ * the note shows where the lead came from). `community` stays the hub's lead
+ * name, which is what lets the server read the picks (leadTags.ts).
  */
 export default function EstatesShortlistInquiry({
   community,
   communities,
+  preselected = [],
+  source,
 }: {
   community: string
   communities: { slug: string; name: string }[]
+  preselected?: string[]
+  source?: string
 }) {
-  const [picked, setPicked] = useState<string[]>([])
+  const [picked, setPicked] = useState<string[]>(() => preselected.filter((s) => communities.some((c) => c.slug === s)))
   const [lifestyles, setLifestyles] = useState<Lifestyle[]>([])
 
   useEffect(() => {
@@ -102,7 +111,7 @@ export default function EstatesShortlistInquiry({
         defaultType="listing-alerts"
         types={TYPES}
         interests={interests}
-        messagePrefix={names.length ? `Communities being compared: ${names.join(', ')}.` : undefined}
+        messagePrefix={[source, names.length ? `Communities being compared: ${names.join(', ')}.` : ''].filter(Boolean).join(' ') || undefined}
       />
     </div>
   )

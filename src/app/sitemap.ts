@@ -7,6 +7,7 @@ import { publishedLeadMagnets } from '@/lib/leadMagnets'
 import { SITE_URL } from '@/lib/site'
 import { HUB_PATH, REVIEWED as CLUBS_REVIEWED } from '@/lib/countryClubs'
 import { HUB_PATH as ESTATES_HUB_PATH } from '@/lib/estates/hub'
+import { comparisonPath, publishedComparisons } from '@/lib/estates/comparisons'
 import { discoverImageUrls } from '@/lib/discoverPhotos'
 import { PRESS_KIT_READY } from '@/lib/press/pressKit'
 import { DATA as PRIVATE_SCHOOLS } from '@/lib/privateSchools'
@@ -92,6 +93,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
+  // Estates comparisons: only published ones (batch 1); any other slug 404s.
+  const estateComparisonPages: MetadataRoute.Sitemap = publishedComparisons().map((c) => ({
+    url: `${BASE}${comparisonPath(c.slug)}`,
+    lastModified: '2026-12-15',
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }))
+
   const listingPages: MetadataRoute.Sitemap = listings
     .filter((l) => l.status !== 'Sold')
     .map((l) => ({
@@ -102,6 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
+    ...estateComparisonPages,
     ...leadMagnetPages,
     ...agentPages,
     ...cityPages,
