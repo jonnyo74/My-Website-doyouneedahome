@@ -413,11 +413,11 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates', 'rustic-lakes'],
     neighborhoodGroups: [
       { label: 'Planned communities', slugs: ['pga-national', 'avenir', 'alton', 'artistry'] },
       { label: 'Country clubs and private golf', slugs: ['ballen-isles', 'frenchmans-creek', 'eastpointe', 'mirasol', 'old-palm', 'panther-national'] },
-      { label: 'Estates and acreage', slugs: ['steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates'] },
+      { label: 'Estates and acreage', slugs: ['steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates', 'rustic-lakes'] },
     ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
@@ -4466,6 +4466,22 @@ export const neighborhoods: CommunityItem[] = [
       'The Preserve at Bay Hill Estates is a community of single-family homes built from 2008 to 2016 on lots of about half an acre in the City of Palm Beach Gardens, separate from Bay Hill Estates next door.',
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes on lots of about half an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/rusticLakes.ts; facts in src/lib/estates/facts.ts.
+    // No recorded plat: its outline is drawn from county parcel records.
+    slug: 'rustic-lakes',
+    name: 'Rustic Lakes',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A neighborhood of single-family homes on lots of about five acres in the City of Palm Beach Gardens, with a West Palm Beach mailing address, just south of Northlake Boulevard.',
+    overview:
+      'Rustic Lakes is a neighborhood of single-family homes on lots of about five acres in the City of Palm Beach Gardens, with a West Palm Beach mailing address. The City zones it in agricultural districts where a private stable is a permitted use.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes on lots of about five acres' },
       { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },
     ],
   },

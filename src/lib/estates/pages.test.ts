@@ -9,9 +9,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { getLocalGuide, LOCAL_GUIDES } from '../localGuides/index.ts'
 import type { LocalGuide } from '../localGuides/types.ts'
-import { getEstate, type EstateCommunity } from './facts.ts'
+import { deriveLifestyles, getEstate, type EstateCommunity } from './facts.ts'
 import { HUB_PATH } from './hub.ts'
-import { estateFactSources, estateJurisdictionRow, estateQuickFacts } from './quickFacts.ts'
+import { DATE_IN_COPY_BEFORE, estateFactSources, estateJurisdictionRow, estateQuickFacts } from './quickFacts.ts'
 import { ESTATE_SCOPES, type EstateScopeSlug } from './scopes.ts'
 import { lifestyleLabel } from './hub.ts'
 import { SOURCES } from './sources.ts'
@@ -20,8 +20,9 @@ import { isNoLinkUrl } from '../outbound.ts'
 import { COURSES, HUB_FACTS } from '../pgaNational.ts'
 import { BAY_HILL_ESTATES_BOUNDARY } from './geometry/bay-hill-estates.ts'
 import { PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY } from './geometry/preserve-at-bay-hill-estates.ts'
+import { RUSTIC_LAKES_BOUNDARY } from './geometry/rustic-lakes.ts'
 
-const PAGES: EstateScopeSlug[] = ['steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates']
+const PAGES: EstateScopeSlug[] = ['steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates', 'rustic-lakes']
 /** The two pages the City zones RE (Task 5): the stable wording and "no golf course inside" apply to them. */
 const RE_PAGES: EstateScopeSlug[] = ['steeplechase', 'horseshoe-acres']
 
@@ -342,12 +343,12 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     assert.ok(bay().sources.includes(res))
   })
 
-  // Shared City sources (ruling R16), across all four flagships.
+  // Shared City sources (ruling R16), across every flagship.
   it('every flagship cites the zoning map from the register, and no guide file carries its own copy', () => {
     const map = SOURCES['pbg-zoning-map']
     assert.deepEqual(map, { label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' })
     for (const slug of PAGES) assert.ok(guide(slug).sources.includes(map), `${slug} cites SOURCES['pbg-zoning-map']`)
-    for (const f of ['steeplechase', 'horseshoeAcres', 'bayHillEstates', 'preserveAtBayHillEstates']) {
+    for (const f of ['steeplechase', 'horseshoeAcres', 'bayHillEstates', 'preserveAtBayHillEstates', 'rusticLakes']) {
       const src = readFileSync(`src/lib/localGuides/${f}.ts`, 'utf8')
       assert.doesNotMatch(src, /Color_Blind_Zoning|lf\.pbgfl\.com/, `${f}.ts`)
     }
@@ -441,6 +442,140 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     const op = bay().sources.find((s) => s.url === SOURCES['triple-stick'].url)
     assert.ok(op, 'Bay Hill cites the operator for the course facts')
     assert.ok(isNoLinkUrl(op.url), 'the operator domain is on the no-link list')
+  })
+})
+
+describe('Rustic Lakes (Task 7)', () => {
+  const rl = () => guide('rustic-lakes')
+  /** The page's own copy: the scope objects carry internal evidence notes that never render. */
+  const copy = (g: LocalGuide) => strings({ ...g, listings: { ...g.listings, scope: undefined }, land: g.land && { ...g.land, scope: undefined }, sold: undefined })
+  /** Prose plus the listing, land and sold intros and the meta description. */
+  const body = (g: LocalGuide) => [...prose(g), g.listings.intro, g.land?.intro ?? '', g.soldNote ?? '', g.meta.description]
+
+  it('Rustic Lakes is classed equestrian only if its equestrian fact is allowed or restricted', () => {
+    const r = getEstate('rustic-lakes')!
+    // The fact is the City's use table: AR and AE list a private stable (pbg-code-78-159).
+    assert.equal(r.facts.equestrian?.value, 'allowed')
+    assert.equal(r.facts.equestrian?.source, 'pbg-code-78-159')
+    assert.deepEqual(r.lifestyles, deriveLifestyles(r.facts))
+    assert.ok(r.lifestyles.some((l) => l.key === 'equestrian'))
+    // Without a supporting fact the class goes.
+    for (const value of [undefined, 'not-allowed'] as const) {
+      const facts = { ...r.facts, equestrian: value ? { ...r.facts.equestrian!, value } : undefined }
+      assert.ok(!deriveLifestyles(facts).some((l) => l.key === 'equestrian'), String(value))
+    }
+    // On every flagship, the eyebrow, h1 and meta title say "equestrian" or "horse(s)" only where the fact supports it ("Horseshoe" is a name).
+    for (const slug of PAGES) {
+      const g = guide(slug)
+      const head = `${g.eyebrow} ${g.h1} ${g.meta.title}`
+      const eq = getEstate(slug)!.facts.equestrian?.value
+      if (/\bequestrian\b|\bhorses?\b/i.test(head)) assert.ok(eq === 'allowed' || eq === 'restricted', `${slug}: ${head}`)
+    }
+  })
+
+  it('draws its edge from county parcel records and never cites a plat book and page', () => {
+    for (const s of strings(rl())) assert.doesNotMatch(s, /Plat Book|\bPB\s?\d|135\s?\/\s?99|recorded plat outlines/i, s)
+    assert.ok(
+      copy(rl()).some((s) => /county parcel records/i.test(s) && /no recorded plat/i.test(s)),
+      'says plainly that the edge comes from parcel records, not a recorded plat',
+    )
+    assert.equal(rl().map?.boundary, RUSTIC_LAKES_BOUNDARY)
+    // Its own edge is credited to parcel records; the plat outlines named are the neighbours'.
+    assert.match(rl().map!.attribution, /parcel records for Rustic Lakes/i)
+    assert.equal(getEstate('rustic-lakes')!.facts.lots?.value.approximate, true)
+  })
+
+  it('says "about" wherever it gives the inferred lot set’s counts or area', () => {
+    for (const p of body(rl())) {
+      for (const sentence of sentences(p)) {
+        if (/\b(68|59|9|329(\.4)?)\b/.test(sentence) && /\b(lots?|homes?|parcels?|acres)\b/.test(sentence)) assert.match(sentence, /\babout\b/i, sentence)
+      }
+    }
+  })
+
+  it('keeps the county’s count of lots without a home apart from its vacant land-use code', () => {
+    // 9 lots have no recorded home; the land-use codes class 4 as vacant. Never "4 vacant lots".
+    for (const s of copy(rl())) {
+      for (const sentence of sentences(s)) {
+        if (/\b(4|four)\b(?!\.\d)[^.]*\bvacant\b|\bvacant\b[^.]*\b(4|four)\b(?!\.\d)/i.test(sentence)) assert.match(sentence, /land[- ]use/i, sentence)
+      }
+    }
+    assert.equal(rl().quickFacts.find((r) => r.label === 'Homes')?.value, 'About 59 homes and 9 vacant lots')
+  })
+
+  it('never calls Rustic Lakes gated', () => {
+    // Sentence by sentence: only a sentence whose subject is another community may name a gate.
+    for (const s of copy(rl())) {
+      for (const sentence of sentences(s)) {
+        if (/^(Bay Hill Estates|Steeplechase)\b/.test(sentence)) continue
+        assert.doesNotMatch(sentence, /\bgated\b|guard[- ]?gate|gatehouse|guard booth|staffed/i, sentence)
+      }
+    }
+    assert.equal(getEstate('rustic-lakes')!.facts.gate, undefined)
+    assert.ok(!rl().quickFacts.some((r) => r.label === 'Gate'))
+  })
+
+  it('names no association', () => {
+    assert.equal(getEstate('rustic-lakes')!.facts.association, undefined)
+    assert.ok(!rl().quickFacts.some((r) => r.label === 'Association'))
+    for (const s of copy(rl())) assert.doesNotMatch(s, /\bInc\b|Property Owners Association|Homeowners Association|\bPOA\b|\bHOA\b/, s)
+  })
+
+  it('never describes Rustic Lakes as part of Ibis, and shades its neighbours only in the neutral tone', () => {
+    for (const s of copy(rl())) assert.doesNotMatch(s, /Pineapple Park|part of Ibis|in Ibis|within Ibis|Ibis[’']s/i, s)
+    const zones = rl().map?.zones ?? []
+    assert.deepEqual(zones.map((z) => z.rings), [BAY_HILL_ESTATES_BOUNDARY, PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY])
+    for (const z of zones) assert.equal(z.tone, 'context', z.label)
+  })
+
+  it('says plainly it is in the City of Palm Beach Gardens with a West Palm Beach mailing address', () => {
+    const g = rl()
+    assert.equal(g.citySlug, 'palm-beach-gardens')
+    assert.equal(g.locality, 'West Palm Beach')
+    assert.equal(g.postalCode, '33412')
+    assert.match(g.intro, /City of Palm Beach Gardens, with a West Palm Beach mailing address/)
+    assert.equal(g.quickFacts.at(-1)?.value, 'City of Palm Beach Gardens (West Palm Beach mailing address, ZIP 33412)')
+  })
+
+  it('every page whose sewer fact predates 2020 dates each septic statement or asks', () => {
+    const old = PAGES.filter((slug) => {
+      const f = getEstate(slug)!.facts.sewer
+      return f !== undefined && f.asOf < DATE_IN_COPY_BEFORE
+    })
+    assert.deepEqual(old, ['bay-hill-estates', 'rustic-lakes'])
+    for (const slug of old) {
+      for (const p of body(guide(slug))) {
+        for (const sentence of sentences(p)) {
+          if (/\b(septic|wells?)\b/i.test(sentence) && /2017|City Engineer/i.test(sentence)) assert.match(sentence, /\b2017\b/, `${slug}: ${sentence}`)
+          if (/\bseptic\b/i.test(sentence)) assert.match(sentence, /\b(19|20)\d{2}\b|\bask\b|\?|\bwhether\b/i, `${slug}: ${sentence}`)
+        }
+      }
+    }
+  })
+
+  it('states the stable rules as the City Code states them, and cites it', () => {
+    const text = copy(rl()).join('\n')
+    assert.match(text, /private stable is a permitted use/)
+    assert.match(text, /12 stalls or fewer/)
+    assert.match(text, /Sec\. 78-159/)
+    assert.match(text, /covenants|deed restrictions/i, 'recorded restrictions are a buyer question')
+    assert.ok(rl().sources.includes(SOURCES['pbg-code-78-159']))
+    for (const s of copy(rl())) {
+      for (const sentence of sentences(s)) {
+        if (/commercial stable/i.test(sentence)) assert.match(sentence, /five acres/, sentence)
+        if (/commercial stable/i.test(sentence)) assert.match(sentence, /100 feet/, sentence)
+        // The county's equestrian land-use class is a tax classification, not a permission.
+        if (/classif/i.test(sentence) && /equestrian/i.test(sentence)) assert.match(sentence, /tax/i, sentence)
+      }
+    }
+  })
+
+  it('links to the hub, the no-mandatory-golf comparison and its neighbours, all internal', () => {
+    const h = hrefs(rl())
+    for (const x of [HUB_PATH, `${HUB_PATH}/estates-without-mandatory-golf-membership`, '/communities/bay-hill-estates', '/communities/preserve-at-bay-hill-estates']) {
+      assert.ok(h.includes(x), x)
+    }
+    for (const x of h) assert.doesNotMatch(x, /^https?:/, x)
   })
 })
 
