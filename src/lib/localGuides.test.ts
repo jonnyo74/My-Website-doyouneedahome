@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { classifyProbe } from './abacoaScopes.ts'
+import { classifyProbe, readScopePages } from './abacoaScopes.ts'
+import { ESTATE_SCOPES, ESTATE_SCOPE_SLUGS } from './estates/scopes.ts'
 import { inRing, soldSearches } from './communitySold.ts'
 import { LOCAL_GUIDES, getLocalGuide } from './localGuides/index.ts'
 import { isNoLinkUrl } from './outbound.ts'
@@ -212,4 +213,65 @@ test('historic pages make no before-the-portals promise and keep listings ahead 
   assert.ok(page.indexOf('id="listings"') < page.indexOf('{district && ('), 'district facts follow the listings')
   for (const f of ['src/components/HistoricWpbLanding.tsx', 'src/app/communities/[slug]/page.tsx'])
     assert.doesNotMatch(readFileSync(f, 'utf8'), /before (they|it) (hit|reach)|before the portals/i, f)
+})
+
+// ── Land and homesites widget (estates batch 1, Task 4) ───────────────────────
+
+test('land widget never precedes active listings', () => {
+  const page = readFileSync('src/components/LocalGuideLanding.tsx', 'utf8')
+  const listings = page.indexOf('id="listings"')
+  const first = page.indexOf('guide.sections.slice(0, 1).map(')
+  const land = page.indexOf('<LandSection')
+  const rest = page.indexOf('guide.sections.slice(1).map(')
+  const sold = page.indexOf('<CommunitySoldSection')
+  assert.ok(listings > 0, 'active listings section')
+  assert.ok(first > listings, 'the first content section follows the active listings')
+  assert.ok(land > first, 'land follows the first content section')
+  assert.ok(rest > land, 'the remaining sections follow land')
+  assert.ok(sold > rest, 'recently sold follows every section')
+  // The land section is its own <section id="land">, defined below the page like Section.
+  const def = page.indexOf('function LandSection')
+  assert.ok(def > sold && page.indexOf('id="land"') > def, 'id="land" lives in LandSection')
+  assert.ok(page.indexOf('id="land"') > page.indexOf('id="listings"'))
+  // Jump link, in page order: after the first section's link, before the rest.
+  assert.match(page, /\['#land', 'Land & homesites'\]/)
+})
+
+test('a land scope is land-only and shares the homes scope\'s within ring', () => {
+  const pairs = [
+    ...LOCAL_GUIDES.filter((g) => g.land).map((g) => [g.slug, g.listings.scope!, g.land!.scope] as const),
+    ...ESTATE_SCOPE_SLUGS.map((s) => [s, ESTATE_SCOPES[s].homes, ESTATE_SCOPES[s].land] as const),
+  ]
+  assert.ok(pairs.length >= 5)
+  for (const [slug, homes, land] of pairs) {
+    assert.deepEqual(land.propertyTypes, ['land'], `${slug} land is land-only`)
+    assert.ok(!(homes.propertyTypes ?? []).includes('land'), `${slug} homes never ask for land`)
+    assert.ok(land.within && land.within === homes.within, `${slug} land shares the homes ring`)
+    assert.deepEqual(land.locations, homes.locations, `${slug} same names`)
+    assert.notEqual(land.slug, homes.slug, `${slug} own cache key`)
+  }
+})
+
+test('an empty homes or land answer shows the listing-alert request, never a blank box', async () => {
+  const src = readFileSync('src/components/AbacoaListings.tsx', 'utf8')
+  const start = src.indexOf('function NoListings')
+  assert.ok(start > 0, 'one shared no-listings block')
+  const block = src.slice(start, src.indexOf('\nfunction ', start + 1))
+  assert.match(block, /view === 'empty'[\s\S]*<AlertRequest[\s\S]*kind="alerts"/)
+  // The widget path and the paged path (estate homes and land) both use it.
+  assert.equal(src.match(/<NoListings\b/g)?.length, 2)
+  for (const s of ESTATE_SCOPE_SLUGS) {
+    for (const scope of [ESTATE_SCOPES[s].homes, ESTATE_SCOPES[s].land]) {
+      assert.deepEqual(await readScopePages(scope, async () => ({ raw: [] })), { state: 'empty', comingSoon: 0, pagesRead: 1 }, scope.slug)
+    }
+  }
+})
+
+test('a full search wider than the community is labelled with what it opens', () => {
+  const page = readFileSync('src/components/LocalGuideLanding.tsx', 'utf8')
+  const listings = readFileSync('src/components/AbacoaListings.tsx', 'utf8')
+  const sold = readFileSync('src/components/CommunitySoldSection.tsx', 'utf8')
+  assert.match(page, /fullSearchCovers \? `Search \$\{[^}]*fullSearchCovers\} together →`/)
+  assert.match(listings, /fullSearchCovers/)
+  assert.match(sold, /config\.fullSearchCovers/)
 })

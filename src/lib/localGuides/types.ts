@@ -136,6 +136,18 @@ export interface LocalGuide {
     areaNote: string
     intro: string
   }
+  /**
+   * Active vacant land: a second listings section (id="land", "Land & homesites")
+   * after the first content section and before Recently Sold. Its scope asks for
+   * land only and shares the homes scope's names and `within` ring (estates:
+   * ESTATE_SCOPES[slug].land). Empty, it shows the listing-alert request.
+   */
+  land?: {
+    scope: AbacoaScope
+    intro: string
+    /** "lots", "homesites" */
+    noun: string
+  }
   /** Extra full-search links that keep the community filter. */
   searches?: GuideLink[]
   /** Quick facts and jump links follow the listings, keeping the hero compact. */
