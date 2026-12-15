@@ -309,3 +309,73 @@ describe('the route', () => {
     assert.doesNotMatch(src, /^'use client'/m)
   })
 })
+
+describe('fix round 1 (review of c2f9604, ruling R23)', () => {
+  /**
+   * Wording the addendum or the review mandates, which may match a guide word for word.
+   * A 12-word run is allowed only when it lies wholly inside one of these phrases.
+   */
+  const ALLOWED = [
+    'In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district',
+    'ask for the septic permit and service history, and have the system inspected',
+    'whether owning a home brings any right, priority or obligation to join',
+  ].map((p) => words(p).join(' '))
+  const allowed = (run: string) => ALLOWED.some((p) => p.includes(run))
+
+  /** Every string a guide renders as copy: intro, sections (paragraphs, points, panels), FAQs, sell, listing notes. */
+  const guideRuns = (slug: string) => {
+    const g = guide(slug)
+    const out = new Set<string>()
+    for (const s of strings([g.intro, g.sections, g.faqs, g.sell, g.listings, g.land, g.soldNote])) for (const r of runs(s, 12)) out.add(r)
+    return out
+  }
+
+  it('no comparison repeats a 12-word run from either guide’s copy, mandated wording aside', () => {
+    for (const c of publishedComparisons()) {
+      const theirs = comparedSlugs(c).map((s) => [s, guideRuns(s)] as const)
+      for (const text of [c.intro, ...c.takeaways.map((t) => t.text), ...c.sections.flatMap((s) => s.paragraphs)]) {
+        for (const r of runs(text, 12)) {
+          if (allowed(r)) continue
+          for (const [s, set] of theirs) assert.ok(!set.has(r), `${c.slug} repeats ${s}: "${r}"`)
+        }
+      }
+    }
+  })
+
+  it('never says the Bay Hill course comes with the purchase, or that homeowner membership terms exist', () => {
+    for (const c of COMPARISONS) for (const s of strings(c)) assert.doesNotMatch(s, /comes? with the purchase|part of what you buy|membership terms/i, `${c.slug}: ${s}`)
+  })
+
+  it('theme 9: The Bear’s Club has its own clause (Jupiter, membership required), never the next-door question', () => {
+    const t = theme()
+    const bear = /Bear’s Club/
+    for (const s of [t.intro, ...t.takeaways.flatMap((x) => [x.title, x.text])]) {
+      if (/next door|beside|question/i.test(s)) assert.doesNotMatch(s, bear, s)
+    }
+    for (const s of t.sections) {
+      if (/next door|beside|question/i.test(s.heading)) for (const p of s.paragraphs) assert.doesNotMatch(p, bear, `${s.heading}: ${p}`)
+    }
+    const sentences = prose(t).split(/(?<=[.;])\s+/).filter((x) => bear.test(x))
+    assert.ok(sentences.length > 0, 'Bear’s Club is named')
+    for (const x of sentences) {
+      assert.match(x, /Jupiter/, x)
+      assert.match(x, /requires membership/, x)
+      assert.doesNotMatch(x, /next door|beside|a question/i, x)
+    }
+  })
+
+  it('the record answers whether there is a course, not "the golf question"', () => {
+    for (const s of strings(theme())) assert.doesNotMatch(s, /(settles|answers) the (whole )?golf question/i, s)
+  })
+
+  it('drops the unsourced building and resale claims', () => {
+    for (const c of COMPARISONS) for (const s of strings(c)) assert.doesNotMatch(s, /most building starts|turn on condition/i, `${c.slug}: ${s}`)
+  })
+
+  it('ComparisonPage uses the hub’s ask id and keys paragraphs by index', () => {
+    const src = readFileSync('src/components/estates/ComparisonPage.tsx', 'utf8')
+    assert.match(src, /import \{[^}]*\bHUB_ASK_ID\b[^}]*\} from '@\/lib\/estates\/hub'/)
+    assert.doesNotMatch(src, /const ASK_ID\s*=/)
+    assert.doesNotMatch(src, /p\.slice\(0, 40\)/)
+  })
+})

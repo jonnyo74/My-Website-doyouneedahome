@@ -6,7 +6,7 @@ import { btnGhostDark, btnPrimary, card, eyebrow, h2, section, summaryCls, td, t
 import EstatesShortlistInquiry from '@/components/estates/EstatesShortlistInquiry'
 import { comparedSlugs, comparisonPath, comparisonTable, type Comparison } from '@/lib/estates/comparisons'
 import { ESTATES } from '@/lib/estates/facts'
-import { HUB_LEAD_NAME, HUB_PATH } from '@/lib/estates/hub'
+import { HUB_ASK_ID, HUB_LEAD_NAME, HUB_PATH } from '@/lib/estates/hub'
 import { SOURCES, type SourceId } from '@/lib/estates/sources'
 import type { Cell } from '@/lib/estates/table'
 import { SITE_URL } from '@/lib/site'
@@ -20,13 +20,13 @@ import { SITE_URL } from '@/lib/site'
 const REVIEWED = { text: 'December 15, 2026', iso: '2026-12-15' }
 /** County parcel layer, last edited (facts.ts PARCELS). */
 const RECORDS = 'December 14, 2026'
-/** The form's section. "Ask us" cells link here and tick their community. */
-const ASK_ID = 'ask'
+/** The form's section, the hub's own id. "Ask us" cells link here and tick their community. */
+
 
 function CellBody({ slug, name, label, cell }: { slug: string; name: string; label: string; cell: Cell }) {
   if (cell.askUs) {
     return (
-      <a href={`#${ASK_ID}`} data-estate={slug} className={textLink} aria-label={`Ask us about ${name}: ${label.toLowerCase()}`}>
+      <a href={`#${HUB_ASK_ID}`} data-estate={slug} className={textLink} aria-label={`Ask us about ${name}: ${label.toLowerCase()}`}>
         Ask us
       </a>
     )
@@ -113,7 +113,7 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
           <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">{c.intro}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#side-by-side" className={btnPrimary}>See the side-by-side</a>
-            <a href={`#${ASK_ID}`} className={btnGhostDark}>Ask about {names.length === 2 ? 'these two' : 'these communities'}</a>
+            <a href={`#${HUB_ASK_ID}`} className={btnGhostDark}>Ask about {names.length === 2 ? 'these two' : 'these communities'}</a>
           </div>
         </div>
       </section>
@@ -184,8 +184,8 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
           {c.sections.map((s, i) => (
             <section key={s.heading} className={i ? 'mt-12' : ''} aria-labelledby={`cmp-s${i}`}>
               <h2 id={`cmp-s${i}`} className="font-serif text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl">{s.heading}</h2>
-              {s.paragraphs.map((p) => (
-                <p key={p.slice(0, 40)} className="mt-4 leading-8 text-slate-700">{p}</p>
+              {s.paragraphs.map((p, j) => (
+                <p key={j} className="mt-4 leading-8 text-slate-700">{p}</p>
               ))}
               {s.links && s.links.length > 0 && (
                 <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -203,7 +203,7 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
       </div>
 
       {/* The hub form, with the compared communities ticked. Ticked flagships become CRM tags (lib/estates/leadTags). */}
-      <section id={ASK_ID} className={`scroll-mt-24 bg-navy-950 ${section}`} aria-labelledby="cmp-ask">
+      <section id={HUB_ASK_ID} className={`scroll-mt-24 bg-navy-950 ${section}`} aria-labelledby="cmp-ask">
         <div className={`${wrap} text-white`}>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">Ask DO Homes Group</p>
           <h2 id="cmp-ask" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">
