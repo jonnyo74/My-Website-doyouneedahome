@@ -445,6 +445,22 @@ export function isEligibleType(listing: ProviderListing): boolean {
   return !INELIGIBLE_TYPE.test(listing.listingPropertyType?.displayPropertyType ?? '')
 }
 
+/** A card field the feed sent empty: null, blank or zero. Absent (undefined) is not empty. */
+const sentEmpty = (v: string | number | null | undefined): boolean => v !== undefined && (v === null || v === '' || Number(v) === 0)
+
+/**
+ * A vacant lot the feed files under a home type. The feed sends bedrooms and
+ * living area on card rows, and a house has a living area; when both are sent
+ * and both are empty, the row is a lot. (8288 Man O War Road, Steeplechase,
+ * 2026-12-15: B26067768 "Residential", 0 bedrooms, no living area, the same lot
+ * listed again as Land.) A row without those fields (a trimmed fixture row) is
+ * judged by its type alone, as before; one empty field alone (a studio's 0
+ * bedrooms) is not enough.
+ */
+export function isLotFiledAsHome(listing: ProviderListing): boolean {
+  return sentEmpty(listing.bedrooms) && sentEmpty(listing.livingAreaSqFt)
+}
+
 const LAND_TYPE = /land|vacant/i
 const NOT_RESIDENTIAL_LAND = /rental|lease|commercial|business/i
 
@@ -455,11 +471,12 @@ export const isLandScope = (scope: AbacoaScope): boolean =>
 /**
  * The type rule for a scope's cards. A land scope takes residential land rows
  * ("Land", "Land & Docks") and nothing else; every other scope takes
- * isEligibleType, which never admits land. So a lot can never be a card in a
- * homes section, and a home never a card in a land section.
+ * isEligibleType, which never admits land, and drops a lot filed under a home
+ * type (isLotFiledAsHome). So a lot can never be a card in a homes section, and a
+ * home never a card in a land section.
  */
 export function isEligibleFor(listing: ProviderListing, scope: AbacoaScope): boolean {
-  if (!isLandScope(scope)) return isEligibleType(listing)
+  if (!isLandScope(scope)) return isEligibleType(listing) && !isLotFiledAsHome(listing)
   const type = listing.listingPropertyType?.displayPropertyType ?? ''
   return LAND_TYPE.test(type) && !NOT_RESIDENTIAL_LAND.test(type)
 }

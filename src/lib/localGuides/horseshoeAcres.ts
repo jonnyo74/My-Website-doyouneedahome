@@ -27,9 +27,10 @@ import type { LocalGuide } from './types.ts'
 const SLUG = 'horseshoe-acres'
 const SCOPES = ESTATE_SCOPES[SLUG]
 const ESTATE = getEstate(SLUG)!
-const CATEGORIES = ESTATE.lifestyles.map((l) => lifestyleLabel(l.key))
+/** Hub category names, quoted: they are names, read mid-sentence. */
+const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
 
-const ZONING_MAP = { label: 'City of Palm Beach Gardens: zoning map (June 2025 edition)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' }
+const ZONING_MAP = { label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' }
 
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
@@ -165,7 +166,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
       eyebrow: 'Read before you offer',
       title: 'Renovating, replacing or buying as is',
       paragraphs: [
-        'With homes recorded from 1971 to 2025, many buyers here look at an older house on a lot of more than an acre and weigh renovation against replacement. Both come back to the same documents: the recorded restrictions, the City’s RE zoning, and the septic system.',
+        'With homes recorded from 1971 to 2025, a buyer looking at an older house on a lot of more than an acre can weigh renovation against replacement. Both come back to the same documents: the recorded restrictions, the City’s RE zoning, and the septic system.',
         'Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. A survey shows where the lot lines, easements and setbacks fall before you plan a pool, guest house or addition.',
       ],
       links: [{ label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' }],
@@ -176,7 +177,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
       eyebrow: 'Weighing your options',
       title: 'Horseshoe Acres or Steeplechase',
       paragraphs: [
-        'The two neighbors are often weighed together. Horseshoe Acres has the larger median lot (1.27 acres against 1.07) and the older first homes (1971 against 1981); Steeplechase is guard-gated on roads its improvement district owns. Our comparison sets the records side by side.',
+        'Buyers comparing the two neighbors can start from the records. Horseshoe Acres has the larger median lot (1.27 acres against 1.07) and the older first homes (1971 against 1981). Steeplechase is guard-gated on roads its improvement district owns. Our comparison sets the records side by side.',
       ],
       links: [
         { label: 'Steeplechase vs Horseshoe Acres', href: `${HUB_PATH}/steeplechase-vs-horseshoe-acres` },
@@ -249,6 +250,6 @@ export const HORSESHOE_ACRES: LocalGuide = {
     caption: 'The outline joins the county’s outlines for the Horseshoe Acres subdivision and its Shenandoah Addition. The shaded area is Steeplechase, a separate community.',
     attribution: 'Boundaries: Palm Beach County plat outlines',
     boundary: HORSESHOE_ACRES_BOUNDARY,
-    zones: [{ label: 'Steeplechase (a separate community)', rings: STEEPLECHASE_BOUNDARY, tone: 'light' }],
+    zones: [{ label: 'Steeplechase (a separate community)', rings: STEEPLECHASE_BOUNDARY, tone: 'context' }],
   },
 }

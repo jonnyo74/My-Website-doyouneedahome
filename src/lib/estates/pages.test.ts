@@ -13,6 +13,9 @@ import { getEstate, type EstateCommunity } from './facts.ts'
 import { HUB_PATH } from './hub.ts'
 import { estateFactSources, estateJurisdictionRow, estateQuickFacts } from './quickFacts.ts'
 import { ESTATE_SCOPES, type EstateScopeSlug } from './scopes.ts'
+import { lifestyleLabel } from './hub.ts'
+import { SOURCES } from './sources.ts'
+import { zoneStyle } from '../localGuides/zoneStyle.ts'
 
 const PAGES: EstateScopeSlug[] = ['steeplechase', 'horseshoe-acres']
 
@@ -175,9 +178,43 @@ describe('flagship pages', () => {
   })
 
   it('never describe Horseshoe Acres as gated', () => {
+    // Sentence by sentence: only a sentence whose subject is Steeplechase may name a gate.
     for (const s of strings(guide('horseshoe-acres'))) {
-      if (/Steeplechase/.test(s)) continue
-      assert.doesNotMatch(s, /\bgated\b|guard[- ]?gate|gatehouse/i, s)
+      for (const sentence of s.split(/(?<=[.!?])\s+/)) {
+        if (/^Steeplechase\b/.test(sentence)) continue
+        assert.doesNotMatch(sentence, /\bgated\b|guard[- ]?gate|gatehouse/i, sentence)
+      }
+    }
+  })
+
+  it('shade the neighbouring community in the neutral context tone, not the airport-noise style', () => {
+    for (const slug of PAGES) {
+      const zones = guide(slug).map?.zones ?? []
+      assert.ok(zones.length > 0, `${slug} map shades its neighbour`)
+      for (const z of zones) assert.equal(z.tone, 'context', `${slug}: ${z.label}`)
+    }
+  })
+
+  it('date the zoning map by the PDF’s recorded creation, not an “edition”', () => {
+    for (const slug of PAGES) {
+      const zoning = guide(slug).sources.find((s) => s.url.includes('Color_Blind_Zoning'))
+      assert.ok(zoning, `${slug} cites the zoning map`)
+      assert.doesNotMatch(zoning.label, /edition|2025/i, zoning.label)
+      assert.match(zoning.label, /June 2026/, zoning.label)
+    }
+  })
+
+  it('make no unsourced claim about what buyers usually do', () => {
+    for (const slug of PAGES) {
+      for (const s of strings(guide(slug))) assert.doesNotMatch(s, /often weighed|many buyers|most buyers|buyers (usually|often|tend)/i, s)
+    }
+  })
+
+  it('quote the hub category names mid-sentence', () => {
+    for (const slug of PAGES) {
+      const line = strings(guide(slug)).find((s) => s.startsWith('On our estates and acreage hub'))
+      assert.ok(line, `${slug} category line`)
+      for (const l of getEstate(slug)!.lifestyles) assert.ok(line.includes(`“${lifestyleLabel(l.key)}”`), `${slug}: ${line}`)
     }
   })
 
@@ -205,6 +242,74 @@ describe('flagship pages', () => {
       assert.ok(src.includes(`slug: '${slug}'`), `${slug} entry`)
       assert.ok(linked.includes(`'${slug}'`), `${slug} linked from Palm Beach Gardens`)
       assert.equal(guide(slug).citySlug, 'palm-beach-gardens')
+    }
+  })
+})
+
+describe('estateFactSources (Task 5b)', () => {
+  const s = () => getEstate('steeplechase')!
+  const defined = (list: { label: string; url: string }[]) => list.every((x) => x && typeof x.url === 'string')
+
+  it('a utility-only water row (no water fact) cites the utility and does not throw', () => {
+    const base = s()
+    assert.ok(base.facts.waterUtility, 'Steeplechase has a water utility fact')
+    const { water: _w, ...rest } = base.facts
+    const utilityOnly: EstateCommunity = { ...base, facts: rest }
+    assert.ok(estateQuickFacts(utilityOnly).some((r) => r.label === 'Water'), 'the utility still renders a Water row')
+    const list = estateFactSources(utilityOnly)
+    assert.ok(defined(list), 'every source resolves')
+    assert.ok(list.includes(SOURCES[base.facts.waterUtility!.source]))
+  })
+
+  it('a water fact that is not renderable is not cited; the utility behind the row is', () => {
+    const base = s()
+    const bad: EstateCommunity = { ...base, facts: { ...base.facts, water: { ...base.facts.water!, source: 'no-such-source' as never } } }
+    const list = estateFactSources(bad)
+    assert.ok(defined(list), 'every source resolves')
+    assert.ok(list.includes(SOURCES[base.facts.waterUtility!.source]))
+    assert.ok(defined(estateFactSources({ ...base, facts: { ...base.facts, water: { ...base.facts.water!, asOf: 'someday' } } })), 'an undated water fact: every source resolves')
+  })
+
+  it('a renderable water fact cites both the water record and the utility, as before', () => {
+    const base = s()
+    const list = estateFactSources(base)
+    assert.ok(list.includes(SOURCES[base.facts.water!.source]))
+    assert.ok(list.includes(SOURCES[base.facts.waterUtility!.source]))
+  })
+})
+
+describe('guide map zones', () => {
+  it('keep today’s airport-noise style by default', () => {
+    assert.deepEqual(zoneStyle('light'), {
+      color: '#b4413a', weight: 2, opacity: 0.85, dashArray: '6 5', fillColor: '#b4413a', fillOpacity: 0.17,
+      swatchBorder: '#b4413a', swatchFill: 'rgba(180,65,58,0.2)',
+    })
+    assert.deepEqual(zoneStyle('strong'), {
+      color: '#b4413a', weight: 2, opacity: 0.85, dashArray: '6 5', fillColor: '#b4413a', fillOpacity: 0.3,
+      swatchBorder: '#b4413a', swatchFill: 'rgba(180,65,58,0.36)',
+    })
+  })
+
+  it('draw a context zone in a neutral slate, lighter than either noise tone', () => {
+    const c = zoneStyle('context')
+    assert.notEqual(c.color, '#b4413a')
+    assert.notEqual(c.fillColor, '#b4413a')
+    assert.doesNotMatch(c.swatchFill, /180,65,58/)
+    assert.ok(c.fillOpacity < zoneStyle('light').fillOpacity)
+  })
+
+  it('both map components take their zone colours from zoneStyle', () => {
+    for (const f of ['src/components/localGuide/LocalGuideMapCanvas.tsx', 'src/components/localGuide/LocalGuideMap.tsx']) {
+      const src = readFileSync(f, 'utf8')
+      assert.match(src, /zoneStyle\(z\.tone\)/, f)
+      assert.doesNotMatch(src, /b4413a|180,\s?65,\s?58/i, f)
+    }
+  })
+
+  it('every other guide still uses a noise tone (nothing else changed to context)', () => {
+    for (const g of LOCAL_GUIDES) {
+      if ((PAGES as string[]).includes(g.slug)) continue
+      for (const z of g.map?.zones ?? []) assert.ok(z.tone === 'light' || z.tone === 'strong', `${g.slug}: ${z.label}`)
     }
   })
 })

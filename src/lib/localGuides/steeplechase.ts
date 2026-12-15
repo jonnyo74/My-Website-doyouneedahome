@@ -26,10 +26,11 @@ import type { LocalGuide } from './types.ts'
 const SLUG = 'steeplechase'
 const SCOPES = ESTATE_SCOPES[SLUG]
 const ESTATE = getEstate(SLUG)!
-const CATEGORIES = ESTATE.lifestyles.map((l) => lifestyleLabel(l.key))
+/** Hub category names, quoted: they are names, read mid-sentence. */
+const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
 
 /** The City's zoning map, read for the zoning district of each lot (research only in the fact table). */
-const ZONING_MAP = { label: 'City of Palm Beach Gardens: zoning map (June 2025 edition)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' }
+const ZONING_MAP = { label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' }
 
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
@@ -204,7 +205,7 @@ export const STEEPLECHASE: LocalGuide = {
       eyebrow: 'Weighing your options',
       title: 'Steeplechase next to other estate communities',
       paragraphs: [
-        'Steeplechase is often weighed against its neighbor Horseshoe Acres, with a median lot of 1.27 acres and homes recorded from 1971, and against Bay Hill Estates further west, also guard-gated on lots of about an acre, where a golf course is being rebuilt through the community. Our comparisons set the records side by side.',
+        'Buyers comparing Steeplechase with its neighbor Horseshoe Acres will find a median lot of 1.27 acres there and homes recorded from 1971. Bay Hill Estates, further west, is also guard-gated on lots of about an acre, and a golf course is being rebuilt through that community. Our comparisons set the records side by side.',
       ],
       links: [
         { label: 'Steeplechase vs Horseshoe Acres', href: `${HUB_PATH}/steeplechase-vs-horseshoe-acres` },
@@ -279,6 +280,6 @@ export const STEEPLECHASE: LocalGuide = {
     caption: 'The outline is the recorded Horseshoe Acres West Replat, which is Steeplechase. The shaded area is Horseshoe Acres, a separate community.',
     attribution: 'Boundaries: Palm Beach County plat outlines',
     boundary: STEEPLECHASE_BOUNDARY,
-    zones: [{ label: 'Horseshoe Acres (a separate community)', rings: HORSESHOE_ACRES_BOUNDARY, tone: 'light' }],
+    zones: [{ label: 'Horseshoe Acres (a separate community)', rings: HORSESHOE_ACRES_BOUNDARY, tone: 'context' }],
   },
 }

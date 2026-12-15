@@ -14,6 +14,7 @@ import {
   inRing,
   inScope,
   insideLine,
+  isEligibleFor,
   scopeFullSearchUrl,
   MAX_SCOPE_PAGES,
   readScopePages,
@@ -482,5 +483,56 @@ describe('estates listing scopes: full-search links say what they open (Task 4, 
     for (const s of ['steeplechase', 'horseshoe-acres', 'rustic-lakes'] as const) {
       for (const x of [homes(s), land(s), sold(s)]) assert.equal(x.fullSearchCovers, undefined, s)
     }
+  })
+})
+
+// Task 5b (R15). 8288 Man O War Road is in the feed twice: B26063803 as Land and
+// B26067768 as "Residential". The Residential row carries the lot's card fields,
+// bedrooms 0 and no living area (live read 2026-12-15, kept in the fixture), so a
+// homes section showed a vacant lot as a house.
+describe('estates listing scopes: a lot filed as a home (Task 5b)', () => {
+  const LOT_AS_HOME = 'B26067768'
+  const LOT_AS_LAND = 'B26063803'
+  const steeple = () => inside('steeplechase').filter((r) => r.mode === 'active' || r.mode === 'active-land')
+  const page = (rows: Row[]) => async (): Promise<PageAnswer> => ({ raw: rows })
+  const streets = (o: PagedOutcome) => (o.state === 'results' ? o.cards.map((c) => c.address?.fullStreetAddress) : [])
+
+  it('the fixture keeps the card fields that mark it: Residential, bedrooms 0, no living area', () => {
+    const r = row(LOT_AS_HOME, 'active')
+    assert.equal(r.listingPropertyType?.displayPropertyType, 'Residential')
+    assert.equal(r.bedrooms, 0)
+    assert.equal(r.livingAreaSqFt, null)
+    assert.equal(street(r), '8288 Man O War Road')
+  })
+
+  it('is not eligible for the Steeplechase homes section', () => {
+    assert.equal(isEligibleFor(row(LOT_AS_HOME, 'active'), homes('steeplechase')), false)
+  })
+
+  it('a home with bedrooms and living area is still eligible', () => {
+    const home = row('B26009242', 'active')
+    assert.ok(Number(home.bedrooms) > 0 && Number(home.livingAreaSqFt) > 0, 'fixture home has card fields')
+    assert.equal(isEligibleFor(home, homes('steeplechase')), true)
+  })
+
+  it('a row without those fields is judged by type alone, as before', () => {
+    const { bedrooms: _b, livingAreaSqFt: _s, ...trimmed } = row(LOT_AS_HOME, 'active')
+    assert.equal(isEligibleFor(trimmed, homes('steeplechase')), true)
+    // Only one of the two sent, or one of them filled: still a home (a studio has 0 bedrooms).
+    assert.equal(isEligibleFor({ ...trimmed, bedrooms: 0 }, homes('steeplechase')), true)
+    assert.equal(isEligibleFor({ ...trimmed, bedrooms: 0, livingAreaSqFt: 640 }, homes('steeplechase')), true)
+    assert.equal(isEligibleFor({ ...trimmed, bedrooms: 3, livingAreaSqFt: null }, homes('steeplechase')), true)
+  })
+
+  it('the land scope still takes the same lot filed as Land', () => {
+    assert.equal(isEligibleFor(row(LOT_AS_LAND, 'active-land'), land('steeplechase')), true)
+  })
+
+  it('the paged homes read drops 8288 Man O War Road; the land read still shows it', async () => {
+    const homesOut = await readScopePages(homes('steeplechase'), page(steeple()))
+    const landOut = await readScopePages(land('steeplechase'), page(steeple()))
+    assert.equal(homesOut.state, 'results')
+    assert.ok(!streets(homesOut).includes('8288 Man O War Road'), `homes: ${streets(homesOut).join(', ')}`)
+    assert.ok(streets(landOut).includes('8288 Man O War Road'), `land: ${streets(landOut).join(', ')}`)
   })
 })

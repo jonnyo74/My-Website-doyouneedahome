@@ -3,6 +3,7 @@
 import L from 'leaflet'
 import { useEffect, useRef } from 'react'
 import type { GuideMapData, LngLat } from '@/lib/localGuides/types'
+import { zoneStyle } from '@/lib/localGuides/zoneStyle'
 
 // Leaflet half of the neighborhood-guide map, built like the Sonoma Isles map:
 // OpenStreetMap tiles, county or city geometry on top. One finger scrolls the
@@ -10,8 +11,8 @@ import type { GuideMapData, LngLat } from '@/lib/localGuides/types'
 
 const INK = '#0f2233'
 const GOLD = '#a8832d'
-/** Context zones (airport noise): a muted red, kept under the gold boundary. */
-export const ZONE = '#b4413a'
+// Zones (airport noise in muted red, or a neutral slate neighbour) sit under the
+// gold boundary; their colours come from zoneStyle so the legend matches.
 const FONT = 'var(--font-sans, system-ui, sans-serif)'
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
@@ -36,9 +37,9 @@ export default function LocalGuideMapCanvas({ data }: { data: GuideMapData }) {
     fit()
 
     for (const z of data.zones ?? []) {
-      const strong = z.tone === 'strong'
+      const { color, weight, opacity, dashArray, fillColor, fillOpacity } = zoneStyle(z.tone)
       for (const ring of z.rings) {
-        L.polygon(ring.map(ll), { color: ZONE, weight: 2, opacity: 0.85, dashArray: '6 5', fillColor: ZONE, fillOpacity: strong ? 0.3 : 0.17, interactive: false }).addTo(map)
+        L.polygon(ring.map(ll), { color, weight, opacity, dashArray, fillColor, fillOpacity, interactive: false }).addTo(map)
       }
     }
     for (const ring of data.boundary) {

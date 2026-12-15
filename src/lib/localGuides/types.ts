@@ -76,7 +76,11 @@ export type LngLat = [number, number]
 export interface GuideMapZone {
   label: string
   rings: LngLat[][]
-  tone: 'light' | 'strong'
+  /**
+   * 'light' and 'strong' draw the airport-noise style (muted red). 'context' is a
+   * neutral slate for a neighbouring place that carries no warning. See zoneStyle.ts.
+   */
+  tone: 'light' | 'strong' | 'context'
 }
 
 export interface GuideMapData {

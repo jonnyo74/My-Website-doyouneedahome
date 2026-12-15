@@ -156,19 +156,25 @@ export function estateJurisdictionRow(c: string | EstateCommunity): QuickFact {
   return { label: 'Municipality', value: `City of ${row.jurisdiction.value}${mailing}` }
 }
 
+/** The facts each row is built from, where that is more than its own key. */
+const READS: Partial<Record<keyof EstateFacts, (keyof EstateFacts)[]>> = { water: ['water', 'waterUtility'] }
+
 /**
  * The sources behind the quick facts and the jurisdiction row, each once, in row
- * order. A page's `sources` list must include every one of them.
+ * order. A page's `sources` list must include every one of them. Ids come from
+ * the same `renderable` lookups that build the rows, so a fact that is absent or
+ * not renderable is never cited (the Water row can stand on the utility alone).
  */
 export function estateFactSources(c: string | EstateCommunity): { label: string; url: string }[] {
   const row = community(c)
   const ids: SourceId[] = []
   for (const k of ORDER) {
     if (rows(row, k).length === 0) continue
-    ids.push(row.facts[k]!.source)
-    if (k === 'water' && renderable(row, 'waterUtility')) ids.push(row.facts.waterUtility!.source)
+    for (const read of READS[k] ?? [k]) {
+      const fact = renderable(row, read)
+      if (fact) ids.push(fact.source)
+    }
   }
-  if (!renderable(row, 'water') && renderable(row, 'waterUtility')) ids.push(row.facts.waterUtility!.source)
   ids.push(row.jurisdiction.source)
   return [...new Set(ids)].map((id) => SOURCES[id])
 }
