@@ -37,22 +37,20 @@ against live FUB; send one test submission after merge, then delete the test con
 an image, and drops the photo from the page's structured data and social card. The hero and three
 gallery slots use it. Replace each with a real photo (and remove `placeholder: true`) when supplied.
 
-## TODO list (every visible `[TODO` marker in the page copy)
+## Left off the live page until sourced (2026-12-15 clean-up)
 
-1. **Year built** (living section). Verify on the Palm Beach County Property Appraiser.
-2. **Municipality** (living section). Confirm on the PAO record (code 52 is the City of Palm Beach Gardens).
-3. **2026-27 budget adopted?** and which fee year is current (HOA fee section, first FAQ). Fee year labels
-   are 2025-26 ($654.45/quarter) and 2026-27 budget ($664.45/quarter).
-4. **Approval timeline** in business days (buying section, FAQ).
-5. **Application fee and documents** the purchase application asks for (buying section).
-6. **Welcome meeting timing** relative to closing (buying section).
-7. **Sales summary** for the sold widget note: count, price range, median days on market, from the MLS.
-8. **Drive times**: The Gardens Mall, I-95, PGA Boulevard, the beaches (location section). Measure or pull;
-   none were filled in.
-9. **Management company** name, phone and hours, if wanted (last FAQ).
-10. **Photos**: hero plus three gallery slots (lakes and footbridge; courtyard or balcony; courts or playground).
-11. **School assignments**: not on the page. The standard links-only schools block renders; by site rule no
-    school names or assignments are added.
+The first merge carried visible `[TODO]` markers and photo placeholders; the clean-up removed all of
+them (a guard test in `localGuides.test.ts` now fails if any guide ships one). Add these back only when
+the figure or photo is in hand:
+
+1. Year built (Property Appraiser) and municipality (PAO municipality code 52 is the City of Palm Beach Gardens).
+2. Whether the 2026-27 budget ($664.45/quarter) was adopted. The page says "proposed" until then.
+3. Approval timeline, application fee and documents, welcome-meeting timing.
+4. A sales summary (count, range, median days on market) from the MLS.
+5. A location section with measured drive times (Gardens Mall, I-95, PGA Boulevard, beaches). Removed entirely.
+6. Management company name, phone and hours.
+7. Gallery photos (lakes and footbridge; courtyard or balcony; courts or playground). Hero is the county 2026 aerial.
+8. School assignments: never on the page by site rule; the links-only schools block renders.
 
 ## Claims to double-check as a resident
 

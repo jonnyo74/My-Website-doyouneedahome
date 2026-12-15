@@ -86,6 +86,13 @@ test('images exist, are credited, and carry no placeholder text', () => {
   }
 })
 
+test('no guide ships draft markers or photo placeholders', () => {
+  for (const g of LOCAL_GUIDES) {
+    assert.doesNotMatch(JSON.stringify(g), /\[TODO|TODO:/, `${g.slug}: draft marker on a live page`)
+    for (const p of [g.hero, ...g.sections.flatMap((s) => s.photos ?? [])]) assert.ok(!p.placeholder, `${g.slug}: placeholder photo on a live page`)
+  }
+})
+
 test('the El Cid hero is captioned by city, since its district is not certain', () => {
   const { caption = '', alt, credit } = getLocalGuide('el-cid')!.hero
   assert.match(caption, /West Palm Beach/)

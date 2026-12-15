@@ -3,9 +3,9 @@
 // Association, Inc. documents John holds (declaration, rules, the 2025 reserve study's
 // component list, the 2025-26 budget and the proposed 2026-27 budget), plus the MLS feed.
 //
-// Anything not in those documents is a visible "[TODO: ...]" marker for John's review
-// (year built, sales figures, drive times, approval timeline, school assignments). They are
-// listed in docs/garden-lakes-research.md and must be resolved before this page merges.
+// Anything not in those documents (year built, sales figures, drive times, approval timeline,
+// school assignments) is left off the page rather than guessed; the open research items are in
+// docs/garden-lakes-research.md.
 //
 // Kept OFF the public page on purpose, because they power the gated HOA breakdown: reserve
 // funding percentage, special-assessment recommendations, reserve balances, delinquency or
@@ -94,7 +94,7 @@ export const GARDEN_LAKES: LocalGuide = {
   },
   soldNoun: 'townhomes',
   soldNote:
-    'Compare condition, updates and which unit in the four-unit building a home is. [TODO: add a short sales summary (count, price range, median days on market) from the MLS once pulled.]',
+    'Compare condition, updates and which unit in the four-unit building a home is.',
   sections: [
     {
       id: 'living',
@@ -105,7 +105,7 @@ export const GARDEN_LAKES: LocalGuide = {
         'Garden Lakes is 584 fee-simple townhomes in Palm Beach Gardens, 33418. You own the home and the lot under it, and the Garden Lakes Homeowners Association, Inc. looks after the shared property. The buildings are quad-style: each one holds four townhouse units, kept separate by a Declaration of Party Facilities.',
         'Every home has a private courtyard, and many have balconies. Each unit gets two assigned parking spaces. The association has an on-site management office at 11511 Garden Lakes Circle.',
         'The speed limit on Garden Lakes Circle is 25 mph, enforced by the Palm Beach Gardens Police, and it is 5 mph in the lanes.',
-        'The community was first declared under Official Records Book 2847 in Palm Beach County. The declaration has since been merged, amended and restated, so the current governing documents are the ones to read, not the original. [TODO: year built. Verify on the Palm Beach County Property Appraiser before stating it.] [TODO: confirm municipality on the Property Appraiser record (municipality code 52 is the City of Palm Beach Gardens).]',
+        'The community was first declared under Official Records Book 2847 in Palm Beach County. The declaration has since been merged, amended and restated, so the current governing documents are the ones to read, not the original.',
       ],
       points: [
         { title: 'Lakes', text: 'Lakes with aerator fountains, and a footbridge.' },
@@ -117,35 +117,6 @@ export const GARDEN_LAKES: LocalGuide = {
         { title: 'Exterior changes', text: 'Fences, shutters and landscaping changes need approval from the association’s architectural review committee (ARC) first.' },
         { title: 'No pool', text: 'Garden Lakes does not have a community pool. If a pool matters to you, this is not the community for it.' },
       ],
-      photos: [
-        {
-          src: '',
-          width: 1600,
-          height: 1200,
-          alt: 'TODO: John to supply. The lakes, aerator fountains and footbridge.',
-          caption: 'Placeholder: lakes and footbridge.',
-          credit: 'John Oliver (to be supplied)',
-          placeholder: true,
-        },
-        {
-          src: '',
-          width: 1600,
-          height: 1200,
-          alt: 'TODO: John to supply. A private courtyard or balcony on a Garden Lakes townhome.',
-          caption: 'Placeholder: courtyard or balcony.',
-          credit: 'John Oliver (to be supplied)',
-          placeholder: true,
-        },
-        {
-          src: '',
-          width: 1600,
-          height: 1200,
-          alt: 'TODO: John to supply. The tennis and pickleball courts or the new playground.',
-          caption: 'Placeholder: courts or playground.',
-          credit: 'John Oliver (to be supplied)',
-          placeholder: true,
-        },
-      ],
     },
     {
       id: 'hoa-fee',
@@ -153,7 +124,7 @@ export const GARDEN_LAKES: LocalGuide = {
       eyebrow: 'The real number',
       title: 'What the Garden Lakes HOA fee covers',
       paragraphs: [
-        'The fee is $654.45 per quarter for 2025–26, which works out to about $218 a month. The 2026–27 budget carries $664.45 per quarter, about $221 a month. [TODO: confirm the 2026–27 budget was adopted at that figure, and which fee year is current.] Fees are billed quarterly (January, April, July and October), or you can pay monthly.',
+        'The fee is $654.45 per quarter for 2025–26, which works out to about $218 a month. The proposed 2026–27 budget carries $664.45 per quarter, about $221 a month. Fees are billed quarterly (January, April, July and October), or you can pay monthly.',
         'Here is the part I think matters most. The master property insurance on each building sits inside that fee. The association insures the roof, the mansard, the structural (unfinished) walls and ceilings, and the balcony. Roof and structure are the big-ticket pieces of a home, and in Garden Lakes they are on the association’s policy, not yours.',
         'You still insure what is inside and what you control: the interior, your contents, the doors, windows and sliders, fences, and the wiring and plumbing. That is a walls-in policy. Before you buy, ask your insurance agent to quote it against the declaration, because that is the document that draws the line.',
         'Beyond insurance, the fee also pays for landscaping, irrigation, lake maintenance, pest control, common-area upkeep and reserves.',
@@ -182,7 +153,7 @@ export const GARDEN_LAKES: LocalGuide = {
       title: 'Buying in Garden Lakes: the approval step',
       paragraphs: [
         'Every purchase in Garden Lakes needs the association’s application and approval. A Certificate of Approval has to be attached to the deed. The board may run background and credit checks, and it holds a right of first refusal. Buyers also attend a welcome meeting.',
-        'Build that into your contract timeline and your financing plan. A buyer who applies late, or whose application is incomplete, is the buyer who ends up asking for an extension. [TODO: typical approval timeline, in business days.] [TODO: application fee and the documents the application asks for.] [TODO: when the welcome meeting happens relative to closing.]',
+        'Build that into your contract timeline and your financing plan. A buyer who applies late, or whose application is incomplete, is the buyer who ends up asking for an extension.',
       ],
       points: [
         { title: 'Apply early', text: 'Start the association application as soon as your contract is signed, so approval does not become the thing that holds up your closing.' },
@@ -213,29 +184,6 @@ export const GARDEN_LAKES: LocalGuide = {
         note: 'From the association’s governing documents. Rules and fees change; get the current documents before you buy.',
       },
     },
-    {
-      id: 'location',
-      nav: 'Location',
-      eyebrow: 'The area',
-      title: 'Where Garden Lakes sits',
-      paragraphs: [
-        'Garden Lakes is in Palm Beach Gardens, ZIP 33418. [TODO: add drive times and nearby details only from data you have measured or pulled. Do not fill these in from memory.]',
-      ],
-      table: {
-        label: 'Drive times from Garden Lakes',
-        head: ['Destination', 'Drive time'],
-        rows: [
-          ['The Gardens Mall', '[TODO]'],
-          ['Interstate 95', '[TODO]'],
-          ['PGA Boulevard', '[TODO]'],
-          ['The beaches', '[TODO]'],
-        ],
-      },
-      links: [
-        { label: 'City of Palm Beach Gardens', href: 'https://www.pbgfl.gov/' },
-        { label: 'What it is like living in Palm Beach Gardens', href: '/blog/what-its-really-like-living-in-palm-beach-gardens-florida' },
-      ],
-    },
   ],
   sell: {
     title: 'Thinking of selling in Garden Lakes? I’m your neighbor.',
@@ -262,7 +210,7 @@ export const GARDEN_LAKES: LocalGuide = {
   faqs: [
     {
       q: 'How much is the Garden Lakes HOA fee?',
-      a: 'The fee is $654.45 per quarter for 2025–26, about $218 a month. The 2026–27 budget carries $664.45 per quarter, about $221 a month. Fees are billed quarterly in January, April, July and October, or can be paid monthly. [TODO: confirm the 2026–27 budget was adopted.]',
+      a: 'The fee is $654.45 per quarter for 2025–26, about $218 a month. The proposed 2026–27 budget carries $664.45 per quarter, about $221 a month. Fees are billed quarterly in January, April, July and October, or can be paid monthly.',
     },
     {
       q: 'What does the Garden Lakes HOA fee cover?',
@@ -286,11 +234,11 @@ export const GARDEN_LAKES: LocalGuide = {
     },
     {
       q: 'How long does buying approval take in Garden Lakes?',
-      a: 'Every purchase needs the association’s application and approval, and a Certificate of Approval is attached to the deed. The board may run background and credit checks and holds a right of first refusal, and buyers attend a welcome meeting. [TODO: typical approval timeline.]',
+      a: 'Every purchase needs the association’s application and approval, and a Certificate of Approval is attached to the deed. The board may run background and credit checks and holds a right of first refusal, and buyers attend a welcome meeting. The association sets the review time, so ask it for the current timeline and apply as soon as you are under contract.',
     },
     {
       q: 'Who manages the Garden Lakes HOA?',
-      a: 'Garden Lakes Homeowners Association, Inc. runs the community from an on-site management office at 11511 Garden Lakes Circle. [TODO: add the management company name, phone and hours if you want them on the page.]',
+      a: 'Garden Lakes Homeowners Association, Inc. runs the community from an on-site management office at 11511 Garden Lakes Circle.',
     },
   ],
   sources: [
