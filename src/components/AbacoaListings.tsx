@@ -10,17 +10,15 @@ import {
   getAbacoaScope,
   isLandScope,
   pagedUnavailableCopy,
-  readScopePages,
   scopeFullSearchUrl,
-  scopePageUrl,
   scopeProbeUrl,
   type AbacoaScope,
-  type PageAnswer,
   type PagedOutcome,
   type ProbeOutcome,
   type ProviderListing,
 } from '@/lib/abacoaScopes'
 import type { ClubInquiryType } from '@/lib/clubInquiry'
+import { forgetPaged, readPaged } from '@/lib/pagedScopeRead'
 
 // Wraps the Ylopo results widget for an Abacoa route and decides what the
 // visitor sees. The widget div is rendered by the server (AbacoaScopeWidget)
@@ -419,46 +417,8 @@ function NoListings({
 
 // ── Paged path ─────────────────────────────────────────────────────────────
 
-const PAGE_TIMEOUT_MS = 8_000
-// Same rule as the widget path's cache: one route's answer is never shown on
-// another, and only complete answers are kept.
-const pagedCache = new Map<string, { at: number; outcome: PagedOutcome }>()
-let pageSeq = 0
-
-/** One provider page by JSONP (the same feed and parameters as the results widget, plus a page). */
-function fetchScopePage(scope: AbacoaScope, page: number): Promise<PageAnswer> {
-  return new Promise((resolve) => {
-    const name = `__abacoaPage${pageSeq++}`
-    const w = window as unknown as Record<string, unknown>
-    const script = document.createElement('script')
-    let done = false
-    const finish = (answer: PageAnswer) => {
-      if (done) return
-      done = true
-      clearTimeout(timer)
-      delete w[name]
-      script.remove()
-      resolve(answer)
-    }
-    const timer = setTimeout(() => finish({ failure: 'timeout' }), PAGE_TIMEOUT_MS)
-    w[name] = (body: unknown) => finish({ raw: body })
-    script.onerror = () => finish({ failure: 'error' })
-    script.src = scopePageUrl(scope, page, name)
-    script.async = true
-    document.body.appendChild(script)
-  })
-}
-
-function readPaged(scope: AbacoaScope): Promise<PagedOutcome> {
-  const hit = pagedCache.get(scope.slug)
-  if (hit && Date.now() - hit.at < CACHE_MS) return Promise.resolve(hit.outcome)
-  return readScopePages(scope, (page) => fetchScopePage(scope, page)).then((outcome) => {
-    if (outcome.state === 'empty' || (outcome.state === 'results' && !outcome.partial)) {
-      pagedCache.set(scope.slug, { at: Date.now(), outcome })
-    }
-    return outcome
-  })
-}
+// The read itself (cache, in-flight sharing, JSONP pages) lives in
+// lib/pagedScopeRead, shared with the estates hub's live counts.
 
 /** Cards drawn from a paged read. The cards and the empty state come from the same outcome. */
 function PagedListings({ scope, areaNote, submitLabel, noun, inquiryType, inquiryAction }: ResolvedProps) {
@@ -477,7 +437,7 @@ function PagedListings({ scope, areaNote, submitLabel, noun, inquiryType, inquir
 
   const view: View = outcome?.state ?? 'loading'
   const retry = () => {
-    pagedCache.delete(scope.slug)
+    forgetPaged(scope.slug)
     setOutcome(null)
     setAttempt((n) => n + 1)
   }

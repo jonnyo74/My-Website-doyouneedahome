@@ -47,9 +47,17 @@ function community(c: string | EstateCommunity): EstateCommunity {
 
 const acres = (n: number) => n.toFixed(2)
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
-const dated = (asOf: string) => (asOf < DATE_IN_COPY_BEFORE ? ` (as of ${asOf.slice(0, 4)})` : '')
+/** " (as of 2017)" for a fact dated before DATE_IN_COPY_BEFORE, else ''. The hub table uses it too. */
+export const dated = (asOf: string) => (asOf < DATE_IN_COPY_BEFORE ? ` (as of ${asOf.slice(0, 4)})` : '')
 
-/** The rows one fact produces (the lot record gives two). */
+/**
+ * The rows one fact produces (the lot record gives two). Exported so the hub
+ * table states a fact in the page's own words (src/lib/estates/table.ts).
+ */
+export function estateFactRows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
+  return rows(c, key)
+}
+
 function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
   switch (key) {
     case 'lots': {

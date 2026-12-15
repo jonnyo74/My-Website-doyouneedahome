@@ -4,6 +4,8 @@
 export const HUB_PATH = '/palm-beach-county-estates-and-acreage'
 /** The community name the inquiry form sends to the CRM. Keep stable: it becomes a tag. */
 export const HUB_LEAD_NAME = 'Palm Beach County Estates & Acreage'
+/** The hub's question-form section. Every "Ask us" cell links to it; Task 9 puts the form there. */
+export const HUB_ASK_ID = 'ask'
 
 export type Lifestyle = 'rural-acreage' | 'gated-estate' | 'equestrian' | 'large-lot-golf' | 'established-acreage' | 'land-custom'
 
@@ -17,7 +19,8 @@ export const LIFESTYLES: { key: Lifestyle; label: string; blurb: string }[] = [
   {
     key: 'gated-estate',
     label: 'Luxury gated estate communities',
-    blurb: 'Estate lots behind a staffed or controlled gate, with an association that runs the entrances and common areas.',
+    // The rule (facts.ts deriveLifestyles): a guard or gate fact and a median lot of an acre or more.
+    blurb: 'Communities entered through a guard-gated or gated entrance, where the median lot is an acre or more.',
   },
   {
     key: 'equestrian',
