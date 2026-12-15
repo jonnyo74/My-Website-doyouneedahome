@@ -29,9 +29,6 @@ const ESTATE = getEstate(SLUG)!
 /** Hub category names, quoted: they are names, read mid-sentence. */
 const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
 
-/** The City's zoning map, read for the zoning district of each lot (research only in the fact table). */
-const ZONING_MAP = { label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' }
-
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
 export const STEEPLECHASE: LocalGuide = {
@@ -270,7 +267,7 @@ export const STEEPLECHASE: LocalGuide = {
     { label: 'Palm Beach County recorded plats: Horseshoe Acres West Replat, Plat Book 41, Page 193', url: SOURCES['pbc-plats'].url },
     ...estateFactSources(SLUG),
     SOURCES['pbg-hoa-list'],
-    ZONING_MAP,
+    SOURCES['pbg-zoning-map'],
     SOURCES.flwmi,
   ],
   disclaimer:

@@ -41,14 +41,6 @@ const ESTATE = getEstate(SLUG)!
 /** Hub category names, quoted: they are names, read mid-sentence. */
 const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
 
-/** The City's zoning map, read for each lot's district (research only in the fact table). */
-const ZONING_MAP = { label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' }
-/** `pbg-res-46-2025` (research only): read as text from the City's Laserfiche WebLink. */
-const RESOLUTION_46 = {
-  label: 'City of Palm Beach Gardens Resolution 46, 2025, adopted July 10, 2025 (Bay Hill Estates Pod 3 site plan; City Laserfiche records, document 5829516)',
-  url: 'https://lf.pbgfl.com/WebLink/',
-}
-
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
 export const BAY_HILL_ESTATES: LocalGuide = {
@@ -160,7 +152,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'What the land allows',
       title: 'Residential zoning under a planned unit development',
       paragraphs: [
-        'The City’s zoning map shows every Bay Hill Estates lot as RL-3, Residential Low Density. City Resolution 46, 2025 recites that Ordinances 14 and 15, 2019 placed the annexed area under a planned unit development (PUD) overlay, with RL-3 and Conservation zoning beneath it. In a PUD, the City’s approval of the development governs which uses are allowed.',
+        'The City’s zoning map shows every Bay Hill Estates lot as RL-3, Residential Low Density. City Resolution 46, 2025 recites that Ordinances 14 and 15, 2019 placed Bay Hill Estates under a planned unit development (PUD) overlay, with RL-3 and Conservation zoning beneath it. In a PUD, the City’s approval of the development governs which uses are allowed.',
         'So whether horses or other animals may be kept, or a barn or stable built, is a question to ask the City under that approval, and to check against the association’s recorded covenants. Buyers who want a private stable can look at Rustic Lakes, where the City’s zoning is AR and AE.',
       ],
       links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use' }],
@@ -188,8 +180,8 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Utilities',
       title: 'County water, and septic to check lot by lot',
       paragraphs: [
-        'Bay Hill Estates is in Palm Beach County Water Utilities’ service area, not Seacoast’s. The county’s map of water service lines shows a line ending within 3 meters of 248 of the 254 homes, and the utility’s own service records, as held in the Florida Department of Health’s inventory, list all 254 on county water (both checked December 15, 2026).',
-        'As of the City’s 2017 review, the City Engineer’s map for the annexation labelled the Bay Hill Estates area as water and fire flow only, with septic, and stated that no owner would be forced to connect. The Health Department’s inventory holds septic permits for 65 homes and no sewer record. The newest section’s approved site plan includes a planned sewer system; for an existing home, ask the seller for the septic permit and service history, and have the system inspected.',
+        'Bay Hill Estates is in Palm Beach County Water Utilities’ service area, not Seacoast’s. The county’s map of water service lines shows a line ending within 3 meters of 248 of the 254 homes, and the Florida Department of Health’s inventory lists all 254 as on public water (both checked December 15, 2026).',
+        'As of the City’s 2017 review, the City Engineer’s map for the annexation labelled the Bay Hill Estates area as water and fire flow only, with septic, and stated that no owner would be forced to connect. The Health Department’s inventory, checked December 15, 2026, holds septic permits for 65 homes and no sewer record. The newest section’s approved site plan includes a planned sewer system; for an existing home, ask the seller for the septic permit and service history, and have the system inspected.',
       ],
       points: [
         { title: 'Septic', text: 'Permit, age, last pumping and any repairs, plus an inspection during your inspection period.' },
@@ -203,7 +195,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Read before you offer',
       title: 'Renovation, replacement and the course',
       paragraphs: [
-        'With homes recorded from 1984 to 2024 on lots of about an acre, the choice here runs from an older house to renovate, to a newer one, to one of the few vacant lots outside the newest section. Each comes back to the same papers: the association’s building rules, the City’s PUD approval, the septic records and, for most lots, where the course runs.',
+        'With homes recorded from 1984 to 2024 on lots of about an acre, the choice here runs from an older house to renovate, to a newer one, to one of the few vacant lots outside the newest section. Each comes back to the same papers: the association’s building rules, the City’s PUD approval, the septic records to ask the seller for and, for most lots, where the course runs.',
         'Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. A survey shows where the lot lines, easements and setbacks fall, and where the lot meets the golf land.',
       ],
       links: [{ label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' }],
@@ -289,8 +281,10 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     ...estateFactSources(SLUG),
     SOURCES.flwmi,
     SOURCES['pbc-aerial-2026'],
-    ZONING_MAP,
-    RESOLUTION_46,
+    SOURCES['pbg-zoning-map'],
+    SOURCES['pbg-res-46-2025'],
+    // "where a private stable is a listed use" (the Rustic Lakes paragraph and link note).
+    SOURCES['pbg-code-78-159'],
   ],
   disclaimer:
     'Counts, lot sizes, years built, roads and utility records are from public records retrieved in December 2026; the parcel layer was last edited December 14, 2026. The course details are the operator’s, as its page read on December 15, 2026, and can change. The drive time is a free-flow estimate. Association rules, assessments and security arrangements are set by the association and its recorded documents, and zoning by the City: review them for the home you are considering.',

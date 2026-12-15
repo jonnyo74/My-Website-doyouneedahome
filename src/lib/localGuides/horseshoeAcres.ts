@@ -30,8 +30,6 @@ const ESTATE = getEstate(SLUG)!
 /** Hub category names, quoted: they are names, read mid-sentence. */
 const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
 
-const ZONING_MAP = { label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' }
-
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
 export const HORSESHOE_ACRES: LocalGuide = {
@@ -240,7 +238,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
   sources: [
     { label: 'Palm Beach County plat outlines: Horseshoe Acres and the Shenandoah Addition corrective plat, Plat Book 56, Page 115', url: SOURCES['pbc-plats'].url },
     ...estateFactSources(SLUG),
-    ZONING_MAP,
+    SOURCES['pbg-zoning-map'],
     SOURCES.flwmi,
   ],
   disclaimer:

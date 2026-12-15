@@ -218,8 +218,12 @@ describe('flagship pages', () => {
 
   it('quote the hub category names mid-sentence', () => {
     for (const slug of PAGES) {
-      // A page whose facts support no hub category (The Preserve) has no category line.
-      if (getEstate(slug)!.lifestyles.length === 0) continue
+      // Only The Preserve's facts support no hub category; it alone has no category line.
+      if (getEstate(slug)!.lifestyles.length === 0) {
+        assert.equal(slug, 'preserve-at-bay-hill-estates', `${slug} is the only page allowed no hub category`)
+        assert.ok(!strings(guide(slug)).some((s) => s.startsWith('On our estates and acreage hub')), `${slug}: no category line`)
+        continue
+      }
       const line = strings(guide(slug)).find((s) => s.startsWith('On our estates and acreage hub'))
       assert.ok(line, `${slug} category line`)
       for (const l of getEstate(slug)!.lifestyles) assert.ok(line.includes(`“${lifestyleLabel(l.key)}”`), `${slug}: ${line}`)
@@ -300,6 +304,62 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     }
   })
 
+  it('name the Bayhill Estates PUD plat only in the pinned sentences that make it The Preserve’s alone', () => {
+    // The county plat name belongs to The Preserve. It appears only where the page says so.
+    const allowed = [
+      'The Preserve is one recorded plat, Bayhill Estates PUD, at Plat Book 110, Page 16.',
+      'The outline is the recorded Bayhill Estates PUD plat, which is The Preserve.',
+      'Palm Beach County recorded plats: Bayhill Estates PUD, Plat Book 110, Page 16',
+    ]
+    for (const s of strings(bay())) assert.doesNotMatch(s, /Bayhill Estates PUD/i, s)
+    // The page's own copy; the scope objects carry internal evidence notes that never render.
+    const g = pre()
+    const copy = { ...g, listings: { ...g.listings, scope: undefined }, land: { ...g.land!, scope: undefined }, sold: undefined }
+    const found = strings(copy).flatMap(sentences).filter((x) => /Bayhill Estates PUD/i.test(x))
+    assert.deepEqual([...new Set(found)].sort(), [...allowed].sort())
+    const homes = pre().sections.find((x) => x.id === 'homes')!.paragraphs![0]
+    assert.match(homes, /Bayhill Estates PUD, at Plat Book 110, Page 16\. Despite its name, that plat holds only The Preserve/)
+  })
+
+  it('Bay Hill water copy keeps to its sources (ruling R16)', () => {
+    const text = strings(bay())
+    assert.ok(text.some((s) => /248 of the 254 homes/.test(s)), 'keeps the service-line proximity count')
+    for (const s of text) assert.doesNotMatch(s, /all 254[^.]*county water|utility’s own service records/i, s)
+    const fdoh = text.find((s) => /all 254/.test(s))
+    if (fdoh) assert.match(fdoh, /(Health Department|Department of Health)’s inventory[^.]*all 254[^.]*public water/, fdoh)
+  })
+
+  it('Bay Hill’s PUD recital names Bay Hill Estates, not the whole annexed area', () => {
+    const text = strings(bay())
+    for (const s of text) assert.doesNotMatch(s, /annexed area/i, s)
+    assert.ok(text.some((s) => /placed Bay Hill Estates under a planned unit development \(PUD\) overlay/.test(s)))
+  })
+
+  it('cite Resolution 46, 2025 at its own document in the City’s records', () => {
+    const res = SOURCES['pbg-res-46-2025']
+    assert.ok(res, 'in the source register')
+    assert.match(res.url, /^https:\/\/lf\.pbgfl\.com\/WebLink\/DocView\.aspx\?id=5829516&dbid=4&repo=CityofPalmBeachGardens$/)
+    assert.ok(bay().sources.includes(res))
+  })
+
+  // Shared City sources (ruling R16), across all four flagships.
+  it('every flagship cites the zoning map from the register, and no guide file carries its own copy', () => {
+    const map = SOURCES['pbg-zoning-map']
+    assert.deepEqual(map, { label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' })
+    for (const slug of PAGES) assert.ok(guide(slug).sources.includes(map), `${slug} cites SOURCES['pbg-zoning-map']`)
+    for (const f of ['steeplechase', 'horseshoeAcres', 'bayHillEstates', 'preserveAtBayHillEstates']) {
+      const src = readFileSync(`src/lib/localGuides/${f}.ts`, 'utf8')
+      assert.doesNotMatch(src, /Color_Blind_Zoning|lf\.pbgfl\.com/, `${f}.ts`)
+    }
+  })
+
+  it('a page that says what the stable rules are somewhere cites the City Code', () => {
+    for (const slug of PAGES) {
+      if (!strings(guide(slug)).some((s) => /private stable is (not )?a listed use/i.test(s))) continue
+      assert.ok(guide(slug).sources.includes(SOURCES['pbg-code-78-159']), `${slug} cites Sec. 78-159`)
+    }
+  })
+
   it('each links to the other and to the Bay Hill vs Preserve comparison', () => {
     const comparison = `${HUB_PATH}/bay-hill-estates-vs-preserve-at-bay-hill-estates`
     assert.ok(hrefs(bay()).includes('/communities/preserve-at-bay-hill-estates'))
@@ -341,9 +401,10 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
   })
 
   it('Bay Hill dates its septic statement to the City’s 2017 review or asks', () => {
+    // A year or a question; "records" or "permit" alone is not enough (ruling R16).
     for (const p of prose(bay())) {
       for (const sentence of sentences(p)) {
-        if (/\bseptic\b/i.test(sentence)) assert.match(sentence, /2017|\bask\b|inspect|permit|records?\b/i, sentence)
+        if (/\bseptic\b/i.test(sentence)) assert.match(sentence, /\b(19|20)\d{2}\b|\bask\b|\?|\bwhether\b/i, sentence)
       }
     }
   })

@@ -94,6 +94,15 @@ export const SOURCES: Record<SourceId, { label: string; url: string }> = {
     label: 'City of Palm Beach Gardens: annexation town hall presentation for Rustic Lakes, Bayhill Estates and The Preserve at Bayhill Estates (October 25, 2017)',
     url: 'https://www.pbgfl.gov/DocumentCenter/View/6266',
   },
+  // City records the guides cite directly (ruling R16). No fact in facts.ts reads them.
+  'pbg-zoning-map': {
+    label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)',
+    url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2',
+  },
+  'pbg-res-46-2025': {
+    label: 'City of Palm Beach Gardens Resolution 46, 2025: Bay Hill Estates Pod 3 site plan amendment (adopted July 10, 2025)',
+    url: 'https://lf.pbgfl.com/WebLink/DocView.aspx?id=5829516&dbid=4&repo=CityofPalmBeachGardens',
+  },
   // Club rows (facts.ts clubRow). Basis of the membership group: research file.
   'club-bears-club': clubSource('bears-club', 'The Bear’s Club membership information'),
 }

@@ -33,9 +33,6 @@ import type { LocalGuide } from './types.ts'
 const SLUG = 'preserve-at-bay-hill-estates'
 const SCOPES = ESTATE_SCOPES[SLUG]
 
-/** The City's zoning map, read for each lot's district (research only in the fact table). */
-const ZONING_MAP = { label: 'City of Palm Beach Gardens: zoning map (PDF created June 2026)', url: 'https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2' }
-
 export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   slug: SLUG,
   name: 'The Preserve at Bay Hill Estates',
@@ -250,7 +247,9 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     { label: 'Palm Beach County recorded plats: Bayhill Estates PUD, Plat Book 110, Page 16', url: SOURCES['pbc-plats'].url },
     ...estateFactSources(SLUG),
     SOURCES['pbg-hoa-list'],
-    ZONING_MAP,
+    SOURCES['pbg-zoning-map'],
+    // "where a private stable is a listed use" (the Rustic Lakes link note).
+    SOURCES['pbg-code-78-159'],
   ],
   disclaimer:
     'Counts, lot sizes, years built, roads and utility records are from public records retrieved in December 2026; the parcel layer was last edited December 14, 2026. Features seen from the air are from the county’s 2026 photography. The drive time is a free-flow estimate. Association rules and assessments are set by the association and its recorded documents, and zoning by the City: review them for the home you are considering.',
