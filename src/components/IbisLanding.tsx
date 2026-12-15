@@ -296,7 +296,8 @@ export default function IbisLanding() {
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
             Active listings inside the Ibis gates only, in all 33 neighborhoods. These are not West Palm Beach
             listings at large: homes in Osprey Isles, Bayhill Estates, Rustic Lakes and Carleton Oaks share the ZIP
-            code and are left out.
+            code and are left out. Rustic Lakes, an acreage neighborhood in Palm Beach Gardens, lies on the east side
+            of the Ibis plats and has its <Link href="/communities/rustic-lakes" className={textLink}>own guide</Link>.
           </p>
           <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Ibis homes in the full search →
@@ -838,11 +839,6 @@ export default function IbisLanding() {
             <Link href="/palm-beach-county-country-clubs" className="font-semibold text-navy-950 underline underline-offset-4">
               Compare all Palm Beach County country clubs →
             </Link>
-          </p>
-          <p className="mt-3 text-sm text-slate-700">
-            The county records place the Ibis plats on the west side of{' '}
-            <Link href="/communities/rustic-lakes" className="font-semibold text-navy-950 underline underline-offset-4">Rustic Lakes</Link>,
-            an acreage neighborhood in the City of Palm Beach Gardens, in the same section.
           </p>
           <ul className="mt-6 space-y-3 md:hidden">
             {COMPARE.map((c) => (

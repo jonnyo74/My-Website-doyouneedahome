@@ -346,7 +346,7 @@ export default function PgaNationalLanding() {
           <p className={eyebrow}>Golf</p>
           <h2 id="pga-golf" className={h2}>The golf courses</h2>
           <p className={lead}>
-            The resort lists five courses on site. A sixth, several miles away, is being rebuilt as a separate private club. Names have
+            The resort lists five courses on site. A sixth, several miles away, is being rebuilt as a separate private club in <Link href="/communities/bay-hill-estates" className={textLink}>Bay Hill Estates</Link>, a separate gated community with its own guide. Names have
             changed more than once, so older descriptions may not match.
           </p>
           <ScrollTable label="PGA National golf courses" className="mt-8">
@@ -383,9 +383,6 @@ export default function PgaNationalLanding() {
           </div>
           <p className="mt-6 text-xs text-slate-500">
             Course details from the resort’s course list, read {REVIEWED.facts}. Verify tee-time and guest policies with the club.
-          </p>
-          <p className="mt-2 text-xs text-slate-500">
-            The rebuilt Estate course runs through a separate community, <Link href="/communities/bay-hill-estates" className={textLink}>Bay Hill Estates</Link>, which has its own guide and is not part of PGA National.
           </p>
         </div>
       </section>
