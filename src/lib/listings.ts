@@ -182,6 +182,9 @@ export interface Listing {
 
   listingAgent: ListingAgentInfo
   coListingAgent?: ListingAgentInfo
+  // Follow Up Boss user that showing requests for this listing are assigned to,
+  // matched on name. Absent, FUB's own lead routing decides.
+  fubAssignedTo?: string
   brokerage: string
 
   metaTitle?: string
@@ -509,6 +512,212 @@ export const listings: Listing[] = [
     metaTitle: '8804 Skyward Street — Lakefront in Lotus | Boca Raton, FL',
     metaDescription:
       'Waterfront in Lotus, Boca Raton — a 2021 Sumatra Select with 5 en-suite bedrooms, 6.5 baths, 4,932 sq ft, a custom heated saltwater pool, impact glass and a whole-house generator. Under contract at $2,750,000.',
+  },
+  // ─────────────────────────────────────────────────────────────────────────
+  // Christine's listing (she is the listing agent, John the co-lister) — the
+  // agent roles are swapped from the usual John-first order on purpose.
+  // Active 2026-12-14 at $350,000. Source: MLS sheet pasted 2026-12-15; nothing
+  // from the private remarks or showing instructions is used on the page.
+  // ─────────────────────────────────────────────────────────────────────────
+  {
+    slug: '603-6th-court',
+    status: 'Active',
+    mlsNumber: 'B26110570',
+
+    address: '603 6th Court',
+    city: 'Palm Beach Gardens',
+    citySlug: 'palm-beach-gardens',
+    county: 'Palm Beach',
+    state: 'FL',
+    zip: '33410',
+    // Centroid of the county parcel record for 603 6TH CT (PCN 52434207180006030),
+    // matched on PHY_ADDR1 in the Florida statewide cadastral layer.
+    lat: 26.827763,
+    lng: -80.081374,
+    subdivision: 'Sandalwood Estates',
+    legalDescription: 'Sandalwood Estates Lot 603',
+
+    price: 350000,
+    originalPrice: 350000,
+    pricePerSqft: 283.17,
+
+    propertyType: 'Townhouse',
+    beds: 2,
+    bathsFull: 2,
+    bathsHalf: 1,
+    livingSqft: 1236,
+    livingSqftSource: 'Public records',
+    lotSqft: 2691,
+    lotAcres: 0.06,
+    yearBuilt: 1977,
+    stories: 2,
+    parkingTotal: 2,
+
+    waterfront: false,
+    hoa: {
+      hasHoa: true,
+      fee: '$248/month',
+      notes:
+        'Sandalwood Estates Homeowners Association, managed by Harbor Management of South Florida. The $248 monthly fee covers common areas, the community recreation facilities, roof repairs, and legal and accounting costs. Membership is mandatory, the application fee is $100, and the association keeps reserves.',
+    },
+
+    taxAnnual: 3085.19,
+    taxYear: 2026,
+    homestead: true,
+
+    roof: 'Metal (flat roofline)',
+    roofYear: 2020,
+    cooling: ['Central air conditioning', 'Ceiling fans'],
+    heating: ['Central heat'],
+    constructionMaterials: ['Brick', 'Concrete', 'Stucco'],
+    flooring: ['Ceramic tile downstairs', 'Carpet upstairs'],
+    stormProtection: 'Accordion shutters on some openings, impact-rated glass on some openings (including the primary suite window)',
+    sewer: 'Public sewer',
+    waterSource: 'Public water',
+    floodZone: 'Zone X — a minimal-risk flood zone per FEMA',
+    zoning: 'RM (City of Palm Beach Gardens)',
+    gated: false,
+    utilities: ['Cable available'],
+    appliances: ['Dishwasher', 'Electric range', 'Microwave', 'Refrigerator', 'Washer', 'Dryer', 'Water heater'],
+    interiorFeatures: [
+      'Granite kitchen counters with stainless steel appliances',
+      'Eat-in kitchen dining area',
+      'Walk-in closet',
+      'Laundry inside the home, on the first floor',
+      'Both bedrooms upstairs, each with its own balcony',
+    ],
+    exteriorFeatures: ['Private fenced courtyard (new fencing 2025)', 'Open patio', 'Sliding glass doors to the courtyard'],
+    lotFeatures: ['Wood privacy fencing around the courtyard', 'Less than a quarter acre'],
+
+    leasing: {
+      permitted: true,
+      notes:
+        'Leasing is permitted. Leases must run at least 365 days, with a maximum of one lease per year, and short-term rentals are prohibited.',
+    },
+    pets: {
+      allowed: true,
+      notes: 'Pets are allowed: up to 2, with a 100 lb total weight limit. No pet fee noted on the listing.',
+    },
+
+    roomDimensions: [
+      { name: 'Living Room', dimensions: `21' x 13'`, level: 'First' },
+      { name: 'Kitchen', dimensions: `11' x 11'`, level: 'First' },
+      { name: 'Primary Bedroom', dimensions: `15' x 14'`, level: 'Second' },
+      { name: 'Second Bedroom', dimensions: `14' x 11'`, level: 'Second' },
+    ],
+
+    upgrades: [
+      { item: 'Metal roof', year: 2020 },
+      { item: 'New courtyard fencing', year: 2025 },
+      { item: 'Replacement carpeting' },
+      { item: 'Impact-rated window in the primary suite' },
+    ],
+
+    highlights: [
+      '2 bedrooms, 2.5 baths, 1,236 sq ft over two floors',
+      'Private fenced courtyard with new fencing (2025)',
+      'A balcony off each bedroom, overlooking the courtyard',
+      'Metal roof installed in 2020, and roof repairs are covered by the HOA fee',
+      'Granite counters and stainless steel appliances in the kitchen',
+      'Washer and dryer inside, on the first floor',
+      'Replacement carpet and an impact-rated window in the primary suite',
+      'Community basketball court and playground',
+      '$248 monthly HOA fee; leasing permitted (365-day minimum)',
+      'Flood Zone X, public water and sewer',
+      'Heart of Palm Beach Gardens, built 1977 by DiVosta Homes',
+    ],
+
+    overview: [
+      'A refreshed two-story townhome in the established Sandalwood Estates community, in the middle of Palm Beach Gardens. Two bedrooms, two and a half baths and 1,236 square feet, with the living and sleeping spaces cleanly split between floors.',
+      'Downstairs, the living and dining areas run together beside a kitchen with granite counters and stainless steel appliances, with the washer and dryer tucked inside on the same floor. Sliding glass doors open onto a private, fenced courtyard, the kind of outdoor room that handles morning coffee, a grill night or friends over without needing a yard to maintain.',
+      'Upstairs are both bedrooms, and each opens onto its own balcony above the courtyard. The primary suite has an impact-rated window, and the home includes a walk-in closet.',
+      'The big-ticket items are in hand. The metal roof went on in 2020, the courtyard fencing is new as of 2025, and the carpeting has been replaced. Roof repairs are part of the HOA fee, which also covers common areas and the community recreation facilities, including a basketball court and playground.',
+    ],
+
+    ownershipConsiderations: [
+      'The $248 monthly association fee is mandatory, and the association charges a $100 application fee. Read the HOA documents (they are available on request) for the rules, reserves and any assessment details before you write an offer.',
+      'Leasing is allowed but regulated: a 365-day minimum term, one lease per year, and no short-term rentals. That matters if you ever plan to rent the home out.',
+      'The association restricts parking for boats, RVs and trailers, and pets are limited to two with a 100 lb combined weight limit.',
+      "Property taxes currently reflect the seller's homestead exemption. Taxes are commonly reassessed after a sale, so confirm your expected taxes with the Palm Beach County Property Appraiser.",
+      'Accepted financing types include cash, conventional, FHA and VA loans.',
+    ],
+
+    locationNotes: [
+      'Sandalwood Estates sits just off Burns Road in Palm Beach Gardens, a short drive from PGA Boulevard and the I-95 interchange.',
+      'Shopping, dining and the medical corridor along PGA Boulevard are minutes away, and the beaches of Juno and Singer Island are a short drive east.',
+    ],
+
+    disclosures: [
+      "Improvement dates provided by seller. Public-record living area of 1,236 sq ft; measurements approximate. The listing notes an association special assessment on record; the buyer should review the HOA documents for details. All information deemed reliable but not guaranteed. Buyer to verify all items independently.",
+    ],
+
+    listingDateDisplay: 'December 14, 2026',
+    domCount: 1,
+    possession: 'Close of escrow',
+    financingTermsAccepted: ['Cash', 'Conventional', 'FHA', 'VA Loan'],
+
+    heroPhoto: {
+      src: '/images/listings/603-6th-court/01-courtyard-1.jpg',
+      alt: 'Private fenced courtyard of 603 6th Court in Palm Beach Gardens, FL, with patio dining set and the townhome’s balconies above',
+    },
+    ogImage: {
+      src: '/images/listings/603-6th-court/og-image.jpg',
+      alt: 'Courtyard and balconies of the townhome at 603 6th Court in Palm Beach Gardens, FL',
+    },
+    photos: [
+      { src: '/images/listings/603-6th-court/02-exterior-front.jpg', alt: 'Wood gate and fencing at the front of the townhome, with the building rising behind' },
+      { src: '/images/listings/603-6th-court/03-courtyard-2.jpg', alt: 'Courtyard patio with outdoor dining table, grill and wood privacy fence' },
+      { src: '/images/listings/603-6th-court/04-courtyard-patio.jpg', alt: 'Open courtyard patio with seating and landscaping' },
+      { src: '/images/listings/603-6th-court/05-entryway.jpg', alt: 'Front door and entry beside sliding glass doors to the courtyard' },
+      { src: '/images/listings/603-6th-court/06-entrance-stairs.jpg', alt: 'Entrance with the staircase to the bedrooms and tile flooring' },
+      { src: '/images/listings/603-6th-court/07-living-1.jpg', alt: 'Living room with tile floors and a built-in hearth wall' },
+      { src: '/images/listings/603-6th-court/08-living-2.jpg', alt: 'Furnished living room seating area' },
+      { src: '/images/listings/603-6th-court/09-living-3.jpg', alt: 'Living room looking toward the staircase' },
+      { src: '/images/listings/603-6th-court/10-living-4.jpg', alt: 'Living room with sliding glass doors to the courtyard' },
+      { src: '/images/listings/603-6th-court/11-dining-1.jpg', alt: 'Dining area beneath the stairs with a view through to the kitchen' },
+      { src: '/images/listings/603-6th-court/12-dining-2.jpg', alt: 'Dining area with ceiling fan, open to the kitchen' },
+      { src: '/images/listings/603-6th-court/13-dining-3.jpg', alt: 'Dining area by the stairs' },
+      { src: '/images/listings/603-6th-court/14-kitchen-1.jpg', alt: 'Kitchen and eat-in dining area with doors to the courtyard' },
+      { src: '/images/listings/603-6th-court/15-kitchen-2.jpg', alt: 'Kitchen with dark cabinetry, granite counters and stainless steel appliances' },
+      { src: '/images/listings/603-6th-court/16-kitchen-3.jpg', alt: 'Kitchen with granite counters, electric range and dishwasher' },
+      { src: '/images/listings/603-6th-court/17-kitchen-4.jpg', alt: 'Kitchen with breakfast counter and stainless steel appliances' },
+      { src: '/images/listings/603-6th-court/18-kitchen-5.jpg', alt: 'Kitchen counter looking toward the courtyard sliding doors' },
+      { src: '/images/listings/603-6th-court/19-half-bath-laundry.jpg', alt: 'First-floor half bath with stacked washer and dryer' },
+      { src: '/images/listings/603-6th-court/20-stairwell-1.jpg', alt: 'Staircase to the second floor' },
+      { src: '/images/listings/603-6th-court/21-stairwell-2.jpg', alt: 'View down the stairwell from the second floor' },
+      { src: '/images/listings/603-6th-court/22-upstairs-landing.jpg', alt: 'Upstairs landing with doors to the bedrooms' },
+      { src: '/images/listings/603-6th-court/23-primary-bedroom-1.jpg', alt: 'Primary bedroom with mirrored closet doors' },
+      { src: '/images/listings/603-6th-court/24-primary-bedroom-2.jpg', alt: 'Primary bedroom with ceiling fan and mirrored closets' },
+      { src: '/images/listings/603-6th-court/25-primary-bedroom-3.jpg', alt: 'Primary bedroom with sliding glass doors to the balcony' },
+      { src: '/images/listings/603-6th-court/26-primary-bath-1.jpg', alt: 'Primary bathroom with granite vanity and a large mirror' },
+      { src: '/images/listings/603-6th-court/27-primary-bath-2.jpg', alt: 'Primary bathroom shower with glass enclosure' },
+      { src: '/images/listings/603-6th-court/28-primary-balcony-1.jpg', alt: 'Primary bedroom balcony overlooking the community greenery' },
+      { src: '/images/listings/603-6th-court/29-primary-balcony-2.jpg', alt: 'Primary balcony with iron railing and sliding glass doors' },
+      { src: '/images/listings/603-6th-court/30-guest-bedroom-1.jpg', alt: 'Second bedroom with vanity area and mirrored closet' },
+      { src: '/images/listings/603-6th-court/31-guest-bedroom-2.jpg', alt: 'Second bedroom with sitting chair and mirrored closet' },
+      { src: '/images/listings/603-6th-court/32-guest-bedroom-3.jpg', alt: 'Second bedroom with mirrored closet and sliding doors to the balcony' },
+      { src: '/images/listings/603-6th-court/33-guest-bedroom-4.jpg', alt: 'Second bedroom with sliding glass doors to the balcony' },
+      { src: '/images/listings/603-6th-court/34-guest-balcony-1.jpg', alt: 'Second bedroom balcony beside the building’s shingled facade' },
+      { src: '/images/listings/603-6th-court/35-guest-balcony-2.jpg', alt: 'Second bedroom balcony overlooking the courtyard' },
+      { src: '/images/listings/603-6th-court/36-guest-bath.jpg', alt: 'Second full bathroom with granite vanity' },
+    ],
+    communityPhotos: [
+      {
+        src: '/images/listings/603-6th-court/community-courts.jpg',
+        alt: 'Aerial view of the community basketball court and playground',
+        caption: 'Basketball court and playground, shared by the community and covered by the HOA.',
+      },
+    ],
+
+    listingAgent: { ...CHRISTINE, role: 'Listing Agent' },
+    coListingAgent: { ...JOHN, role: 'Co-Listing Agent' },
+    // Christine's listing: every lead it generates is hers alone.
+    fubAssignedTo: 'Christine Dekant',
+    brokerage: 'Premier Brokers International',
+
+    metaTitle: '603 6th Court: 2 Bed Courtyard Townhome in Palm Beach Gardens, FL',
+    metaDescription:
+      '2 bed, 2.5 bath townhome in Sandalwood Estates, Palm Beach Gardens: private fenced courtyard, balcony off each bedroom, metal roof (2020). $350,000. Schedule a showing.',
   },
   {
     slug: '6145-se-audubon-lane',

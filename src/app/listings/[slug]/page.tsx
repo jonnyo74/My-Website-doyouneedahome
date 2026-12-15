@@ -116,7 +116,10 @@ export default async function ListingPage({ params }: Props) {
   // Coming Soon listings have no MLS number yet, so anything that would quote
   // one drops the reference instead of emailing us "MLS# undefined".
   const mlsRef = listing.mlsNumber ? ` (MLS# ${listing.mlsNumber})` : ''
-  const priceBand = listing.price ? comparableBand(listing.price) : null
+  // The comparables tile and the nearby-homes feed both search single-family
+  // houses from $400K up, so a townhome has nothing honest to point at there.
+  const showsHouseComparables = listing.propertyType === 'Single-Family Residence'
+  const priceBand = listing.price && showsHouseComparables ? comparableBand(listing.price) : null
   const isComingSoon = listing.status === 'Coming Soon'
   const nearbyScope = listing.subdivision ?? listing.city
 
@@ -920,39 +923,41 @@ export default async function ListingPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Other homes for sale nearby (live MLS feed) */}
-              <div>
-                <h2 className="font-serif text-2xl font-semibold text-slate-900">
-                  Other Homes for Sale in {nearbyScope}
-                </h2>
-                <p className="mt-2 text-sm text-slate-500">
-                  Live MLS data, updated daily.
-                  {listing.subdivision ? ` Everything currently on the market inside ${listing.subdivision}.` : ''}
-                </p>
-                <div className="mt-5">
-                  <YlopoInit city={listing.city} />
-                  <YlopoResultsWidget
-                    city={listing.city}
-                    neighborhood={listing.subdivision}
-                    minPrice={400000}
-                    propertyTypes={['house']}
-                    limit={6}
-                  />
+              {/* Other homes for sale nearby (live MLS feed) — house listings only. */}
+              {showsHouseComparables && (
+                <div>
+                  <h2 className="font-serif text-2xl font-semibold text-slate-900">
+                    Other Homes for Sale in {nearbyScope}
+                  </h2>
+                  <p className="mt-2 text-sm text-slate-500">
+                    Live MLS data, updated daily.
+                    {listing.subdivision ? ` Everything currently on the market inside ${listing.subdivision}.` : ''}
+                  </p>
+                  <div className="mt-5">
+                    <YlopoInit city={listing.city} />
+                    <YlopoResultsWidget
+                      city={listing.city}
+                      neighborhood={listing.subdivision}
+                      minPrice={400000}
+                      propertyTypes={['house']}
+                      limit={6}
+                    />
+                  </div>
+                  {/* A subdivision feed can legitimately come back empty, and the
+                      widget renders nothing rather than saying so — this keeps an
+                      exit to the wider market either way. */}
+                  {listing.subdivision && (
+                    <ExtLink
+                      href={searchUrl(listing.city)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex text-sm font-semibold text-gold-600 transition hover:text-gold-700"
+                    >
+                      See everything for sale in {listing.city} →
+                    </ExtLink>
+                  )}
                 </div>
-                {/* A subdivision feed can legitimately come back empty, and the
-                    widget renders nothing rather than saying so — this keeps an
-                    exit to the wider market either way. */}
-                {listing.subdivision && (
-                  <ExtLink
-                    href={searchUrl(listing.city)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex text-sm font-semibold text-gold-600 transition hover:text-gold-700"
-                  >
-                    See everything for sale in {listing.city} →
-                  </ExtLink>
-                )}
-              </div>
+              )}
 
               {/* Agents */}
               <div className="space-y-5">
