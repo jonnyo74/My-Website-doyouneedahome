@@ -16,5 +16,5 @@ Not used, and why:
 
 - Boat Show 2022 and SunFest 2023 frames in Doyouneedphotos: their originals are in the Discover The Palm Beaches folder, so they are not John's.
 - Leo Diaz and CityPlace-1 frames: credited to Discover The Palm Beaches (website-only licence).
-- condowpb `brightline/brightline9.jpg`: John's, but it has no GPS and nothing records which station it shows.
+- condowpb `brightline/brightline1–12`: renderings, not photos (John, 2026-12-15).
 - `west-palm-093` mural: third-party business signage on the building.
