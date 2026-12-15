@@ -7,6 +7,7 @@ import { CENTRAL_PARK } from './centralPark.ts'
 import { DELAIRE } from './delaire.ts'
 import { EL_CID } from './elCid.ts'
 import { FLAMINGO_PARK } from './flamingoPark.ts'
+import { GARDEN_LAKES } from './gardenLakes.ts'
 import { GRANDVIEW_HEIGHTS } from './grandviewHeights.ts'
 import { HARBOUR_ISLES } from './harbourIsles.ts'
 import { HISTORIC_NORTHWEST } from './historicNorthwest.ts'
@@ -49,6 +50,8 @@ export const LOCAL_GUIDES: LocalGuide[] = [
   BOYNTON_GARDENS,
   // Palm Beach Gardens (2026-12-15): 364 townhomes on one plat, plat-line scope.
   SANDALWOOD_ESTATES,
+  // Palm Beach Gardens (2026-12-15): 584 townhomes, written by a resident owner; draft with review TODOs.
+  GARDEN_LAKES,
 ]
 
 export function getLocalGuide(slug: string): LocalGuide | undefined {

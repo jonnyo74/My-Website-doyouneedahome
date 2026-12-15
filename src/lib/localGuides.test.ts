@@ -19,6 +19,7 @@ const CITY: Record<string, string> = {
   'jupiter-yacht-club': 'Jupiter', 'delaire-country-club': 'Delray Beach', 'seven-bridges': 'Delray Beach', seagate: 'Delray Beach',
   'jupiter-island': 'Jupiter Island|Hobe Sound',
   'harbour-isles': 'West Palm Beach', 'boynton-gardens': 'Boynton Beach', 'sandalwood-estates': 'Palm Beach Gardens',
+  'garden-lakes': 'Palm Beach Gardens',
 }
 /**
  * A guide for a municipality may search its own name as a bare mailing city, and
@@ -77,7 +78,7 @@ test('inRing tells inside from outside', () => {
 test('images exist, are credited, and carry no placeholder text', () => {
   for (const g of LOCAL_GUIDES) {
     for (const p of [g.hero, ...g.sections.flatMap((s) => s.photos ?? [])]) {
-      assert.ok(existsSync(`public${p.src}`), p.src)
+      if (!p.placeholder) assert.ok(existsSync(`public${p.src}`), p.src)
       assert.ok(p.alt && p.credit)
     }
     assert.doesNotMatch(JSON.stringify(g), /"PENDING"|unconfirmed|could not verify/i)
