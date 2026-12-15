@@ -18,7 +18,7 @@ const CITY: Record<string, string> = {
   'historic-northwest': 'West Palm Beach', 'northwood-harbor': 'West Palm Beach', 'west-northwood': 'West Palm Beach', vedado: 'West Palm Beach',
   'jupiter-yacht-club': 'Jupiter', 'delaire-country-club': 'Delray Beach', 'seven-bridges': 'Delray Beach', seagate: 'Delray Beach',
   'jupiter-island': 'Jupiter Island|Hobe Sound',
-  'harbour-isles': 'West Palm Beach', 'boynton-gardens': 'Boynton Beach',
+  'harbour-isles': 'West Palm Beach', 'boynton-gardens': 'Boynton Beach', 'sandalwood-estates': 'Palm Beach Gardens',
 }
 /**
  * A guide for a municipality may search its own name as a bare mailing city, and

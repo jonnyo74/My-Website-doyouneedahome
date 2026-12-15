@@ -413,10 +413,11 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'sandalwood-estates'],
     neighborhoodGroups: [
       { label: 'Planned communities', slugs: ['pga-national', 'avenir', 'alton', 'artistry'] },
       { label: 'Country clubs and private golf', slugs: ['ballen-isles', 'frenchmans-creek', 'eastpointe', 'mirasol', 'old-palm', 'panther-national'] },
+      { label: 'Townhome communities', slugs: ['sandalwood-estates'] },
     ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
@@ -4417,6 +4418,26 @@ export const neighborhoods: CommunityItem[] = [
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes' },
       { label: 'Municipality', value: 'Village of North Palm Beach' },
+    ],
+  },
+  {
+    slug: 'sandalwood-estates',
+    name: 'Sandalwood Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    // The page is a source-backed local guide (lib/localGuides/sandalwoodEstates);
+    // this entry feeds the directory, the city page and the sitemap.
+    metaTitle: 'Sandalwood Estates Palm Beach Gardens Townhomes | Guide',
+    metaDescription:
+      'Sandalwood Estates townhomes for sale in Palm Beach Gardens: 364 units built in 1977, one floor plan, what sold since 2024, how the HOA and roofs work, and flood zones.',
+    dateModified: '2026-12-15',
+    description: 'A community of 364 two-story townhomes built in 1977 on numbered courts off Burns Road in Palm Beach Gardens.',
+    overview:
+      'Sandalwood Estates is a community of 364 townhomes in the City of Palm Beach Gardens, all built in 1977 on one recorded plat. Recent sales have been a single two-bedroom, two-and-a-half-bath plan of 1,236 square feet, and the homeowners association owns the common property and handles roof work across each building.',
+    quickFacts: [
+      { label: 'Townhomes', value: '364, on 15 numbered courts' },
+      { label: 'Built', value: '1977' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens' },
     ],
   },
   {

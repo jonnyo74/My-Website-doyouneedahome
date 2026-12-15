@@ -22,6 +22,7 @@ import { PRADO } from './prado.ts'
 import { PROSPECT_SOUTHLAND } from './prospectSouthland.ts'
 import { ROYAL_PALM } from './royalPalm.ts'
 import { SEAGATE } from './seagate.ts'
+import { SANDALWOOD_ESTATES } from './sandalwoodEstates.ts'
 import { SEA_OATS } from './seaOats.ts'
 import { SEVEN_BRIDGES } from './sevenBridges.ts'
 import { SUNSHINE_PARK } from './sunshinePark.ts'
@@ -46,6 +47,8 @@ export const LOCAL_GUIDES: LocalGuide[] = [
   HARBOUR_ISLES,
   // Boynton Beach (2026-12-14): renamed from boynton-beach-gardens, plat-line scope.
   BOYNTON_GARDENS,
+  // Palm Beach Gardens (2026-12-15): 364 townhomes on one plat, plat-line scope.
+  SANDALWOOD_ESTATES,
 ]
 
 export function getLocalGuide(slug: string): LocalGuide | undefined {
