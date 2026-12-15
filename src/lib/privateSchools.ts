@@ -164,16 +164,42 @@ export function formatStreet(street: string): string {
 
 // ── Description ──────────────────────────────────────────────────────────────
 
-const GRADE_WORD = (g: number) => (g === -1 ? 'pre-K' : g === 0 ? 'kindergarten' : `grade ${g}`)
+const an = (w: string) => (/^[aeiou]/i.test(w) ? 'an' : 'a')
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
+const listOf = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+// Qualifiers that read as an adjective before the faith ("an Orthodox Jewish school").
+const PREFIX_QUALIFIER = /^(orthodox|modern orthodox|chabad|lasallian)$/i
 
-/** One plain sentence built from the record. Original by construction; no adjectives. */
-export function describe(s: PrivateSchool): string {
-  const span = s.gradeMin === s.gradeMax ? GRADE_WORD(s.gradeMin) : `${GRADE_WORD(s.gradeMin)} through ${GRADE_WORD(s.gradeMax)}`
-  const kind = s.affiliation ? `${s.affiliation} school` : 'Private school'
-  const models = s.models.filter((m) => m !== 'faith-based' && !(m === 'independent college-prep' && s.affiliation))
-  const modelPart = models.length ? ` with a ${models.slice(0, 2).join(' and ')} program` : ''
-  const where = s.campuses.length > 1 ? ` on ${s.campuses.length} campuses` : ` in ${primaryCity(s)}`
-  return `${kind[0].toUpperCase()}${kind.slice(1)}${modelPart} serving ${span}${where}.`
+// Program labels are written as titles ("Dual enrollment"); inside a sentence the
+// first letter drops to lower case unless the label opens with a name or acronym.
+const KEEP_CAPITAL = /^(Spanish|French|Hebrew|Torah|Judaic|Montessori|Waldorf|Abeka|Prekindergarten|Pre-Kindergarten|Voluntary|Upper|Little|Notre|Duke|Limudei|Bais|University|Academy|Community|Cocoplum|Fishtank|Afternoon|Early|EduCalc|Canopy|Science of)\b/
+export const midSentence = (label: string) =>
+  /^[A-Z0-9][A-Z0-9:/&-]+\b/.test(label) || KEEP_CAPITAL.test(label) || /^\S+ [A-Z]/.test(label) ? label : label[0].toLowerCase() + label.slice(1)
+
+/** The affiliation as a sentence: "Catholic (Diocese of Palm Beach)" → "A Catholic school in the Diocese of Palm Beach." */
+export function affiliationSentence(aff: string): string {
+  const m = aff.match(/^([^(]+?)\s*(?:\(([^)]*)\))?$/)
+  const faith = (m?.[1] ?? aff).trim()
+  const qual = m?.[2]?.trim()
+  if (/\btradition$/i.test(faith)) return `A school in the ${faith}.`
+  if (!qual) return `${cap(an(faith))} ${faith} school.`
+  if (PREFIX_QUALIFIER.test(qual)) return `${cap(an(qual))} ${qual} ${faith} school.`
+  if (/\bschool$/i.test(qual)) return `${cap(an(faith))} ${faith} ${qual}.`
+  if (/^(ministry|affiliate) of /i.test(qual)) return `${cap(an(faith))} ${faith} school, ${an(qual)} ${qual}.`
+  if (/^diocese of /i.test(qual)) return `${cap(an(faith))} ${faith} school in the ${qual}.`
+  return `${cap(an(faith))} ${faith} school (${qual}).`
+}
+
+/**
+ * The card's sentence, built only from facts the card does not already show:
+ * the grade badge, address and program tags carry the rest. Empty when there is
+ * nothing to add. Original by construction; no adjectives about quality.
+ */
+export function describe(s: Pick<PrivateSchool, 'affiliation' | 'programs'>): string {
+  const parts: string[] = []
+  if (s.affiliation) parts.push(affiliationSentence(s.affiliation))
+  if (s.programs.length) parts.push(`Programs include ${listOf(s.programs.slice(0, 3).map((p) => midSentence(p.label)))}.`)
+  return parts.join(' ')
 }
 
 export function schoolsInArea(area: AreaKey): PrivateSchool[] {

@@ -81,7 +81,6 @@ const entries: SchoolEntry[] = SCHOOLS.map((s) => ({
   affiliation: s.affiliation,
   affiliationGroup: affiliationGroup(s),
   description: describe(s),
-  ...(s.note && { note: s.note }),
   website: s.website,
   admissionsUrl: s.admissionsUrl,
   tuitionUrl: s.tuitionUrl,
@@ -118,12 +117,16 @@ const FAQS: { q: string; a: string }[] = [
     a: 'Not necessarily. Mailing addresses near the county line do not follow it: some Jupiter and Tequesta addresses sit in Martin County, and Hobe Sound is in Martin County. The public school district follows the county the property is in, so check the address with the district.',
   },
   {
+    q: 'How do I compare schools across several cities before a move?',
+    a: 'Use the area links above the listings to move between the six areas, or type a city into the search box: a search for Stuart or Boca Raton lists every school with a campus there, including schools with a second campus elsewhere. Grades can differ by campus, so check the campus line and the school’s own site.',
+  },
+  {
     q: 'Why are tuition amounts not listed?',
-    a: 'Tuition, fees and financial aid change every year and often differ by grade. Each listing links to the school’s own tuition or admissions page so you see the current figures from the school itself.',
+    a: 'Schools set tuition, fees and aid each year, often by grade, and the figures change faster than a directory can. Where a school publishes a tuition or financial aid page, the listing links to it; where it does not, contact the school.',
   },
   {
     q: 'How are schools chosen for the directory?',
-    a: `The directory starts from the Florida Department of Education's private school survey for Palm Beach and Martin counties and includes schools with a physical campus serving any of kindergarten through grade 12 and an official website we could verify. Schools are listed alphabetically by area. Inclusion is not an endorsement, and leaving a school out is not a judgment about it.`,
+    a: `Schools with a physical campus in Palm Beach or Martin County serving any of kindergarten through grade 12, and an official website we could check, drawn from the Florida Department of Education's private school survey. They appear alphabetically within each area. Inclusion is not an endorsement, and leaving a school out is not a judgment about it.`,
   },
 ]
 
@@ -194,12 +197,13 @@ export default function Page() {
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-report-gold-light">Palm Beach County · Martin County</p>
           <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-white sm:text-6xl">{TITLE}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">
-            Explore private and independent schools throughout Palm Beach and Martin counties. Research grade levels, educational
-            programs, campus locations, admissions and tuition directly through official school resources.
+            Explore private schools throughout Palm Beach and Martin counties. Compare grade levels, campus locations and
+            educational programs, with direct links to official school websites and admissions and tuition information where
+            available.
           </p>
           <p className="mt-3 hidden max-w-3xl leading-7 text-white/85 sm:block">
-            {`${SCHOOLS.length} schools serving kindergarten through grade 12, `}each listed with its grades, campus address and links to
-            the school&apos;s own website, admissions and tuition pages. Every school sets its own admissions, tuition and calendar.
+            {`${SCHOOLS.length} schools across two counties, `}grouped into six areas from Boca Raton to Stuart so you can compare
+            the cities on your list. Every school sets its own admissions, tuition and calendar.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#directory" className={btnPrimary}>Explore Private Schools</a>
@@ -282,13 +286,14 @@ export default function Page() {
             <h2 className={h2}>How this list was built</h2>
             <ul className="mt-6 space-y-3 leading-7 text-slate-600">
               <li>
-                Every school starts from the Florida Department of Education&apos;s private school survey for Palm Beach and
-                Martin counties. Two campuses that file their survey under another county are included and noted.
+                The starting point is the Florida Department of Education&apos;s private school survey for Palm Beach and
+                Martin counties. A few schools that file their survey under another campus, or not at all, were added after
+                checking their own sites.
               </li>
               <li>
-                Each listing was read against the school&apos;s own website: grades served, campus address, program type and
-                any religious affiliation the school states. Descriptions are written from those facts, not copied from school
-                marketing.
+                Each listing was read against the school&apos;s own website: grades served at each campus, campus address,
+                program type and any religious affiliation the school states. Where campuses serve different grades, each
+                campus line says which. Descriptions are written from those facts, not copied from school marketing.
               </li>
               <li>
                 Included: schools with a physical campus serving any of kindergarten through grade 12 and an official website.
@@ -312,7 +317,7 @@ export default function Page() {
       <section id="faqs" className={`${section} scroll-mt-24`}>
         <div className={wrap}>
           <p className={eyebrow}>FAQs</p>
-          <h2 className={h2}>Questions buyers ask about schools</h2>
+          <h2 className={h2}>Questions about schools when relocating</h2>
           <div className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200">
             {FAQS.map((f) => (
               <details key={f.q} className="group p-5 sm:p-6">

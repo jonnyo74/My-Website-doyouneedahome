@@ -1534,7 +1534,7 @@ export const cities: CommunityItem[] = [
       { label: 'Flagler Museum (Whitehall)', url: 'https://www.flaglermuseum.us', category: 'Arts & Culture' },
       { label: 'Palm Beach Par 3 Golf Course', url: 'https://www.palmbeachpar3.com', category: 'Golf & Recreation' },
       { label: 'Palm Beach Bicycle Trail', url: 'https://www.townofpalmbeach.com', category: 'Parks & Recreation' },
-      { label: 'Palm Beach Day Academy', url: 'https://www.pbda.org', category: 'Education' },
+      { label: 'Palm Beach Day Academy', url: 'https://www.pbday.org', category: 'Education' },
       { label: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', category: 'Healthcare' },
       { label: 'Town of Palm Beach — Official Site', url: 'https://www.townofpalmbeach.com', category: 'City Resources' },
     ],

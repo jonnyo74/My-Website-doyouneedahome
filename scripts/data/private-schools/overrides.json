@@ -1,19 +1,788 @@
 {
   "pine-crest-school": {
-    "note": "Pine Crest files one DOE survey entry, under its Fort Lauderdale campus. Its PK–12 span covers both campuses; the school's site does not say which grades the Boca Raton campus serves, so confirm that with the school.",
+    "note": "Internal provenance: the DOE survey lists Pine Crest once, under its Fort Lauderdale campus (PK–12). The Boca Raton campus is PK–8 per faq.pinecrest.edu; not shown on the page.",
     "admissionsUrl": "https://www.pinecrest.edu/admissions",
-    "tuitionUrl": "https://www.pinecrest.edu/admissions/tuition-fees-and-aid"
+    "tuitionUrl": "https://www.pinecrest.edu/admissions/tuition-fees-and-aid",
+    "sourceUrls": [
+      "https://www.pinecrest.edu/",
+      "https://www.pinecrest.edu/academics/upper-school",
+      "https://www.pinecrest.edu/academics/lower-school",
+      "https://faq.pinecrest.edu/where-is-pine-crest-school-located"
+    ],
+    "campuses": [
+      {
+        "label": "Boca Raton campus (PK–8)",
+        "street": "2700 St. Andrews Boulevard",
+        "city": "Boca Raton",
+        "zip": "33434"
+      }
+    ],
+    "programs": [],
+    "gradeLabel": "PK–8",
+    "gradeMax": 8
   },
   "the-foundations-school": {
     "affiliation": null
   },
   "rosarian-academy": {
-    "affiliation": "Catholic (Adrian Dominican Sisters)"
+    "affiliation": "Catholic (Adrian Dominican Sisters)",
+    "programs": [
+      {
+        "label": "Montessori Early Childhood program",
+        "sourceUrl": "https://rosarian.org/"
+      },
+      {
+        "label": "fine arts",
+        "sourceUrl": "https://rosarian.org/rosarian-academy/academics/fine-arts/"
+      },
+      {
+        "label": "Student clubs including robotics",
+        "sourceUrl": "https://rosarian.org/"
+      }
+    ]
   },
   "high-school-and-beis-medrash-yeshiva-tiferes-torah-of-boca-raton": {
-    "affiliation": "Jewish (affiliate of the Rabbinical Seminary of America)"
+    "affiliation": "Jewish (affiliate of the Rabbinical Seminary of America)",
+    "programs": [
+      {
+        "label": "Limudei Kodesh (Gemara, Chumash, Halacha, Mussar)",
+        "sourceUrl": "https://www.ttboca.org/info"
+      },
+      {
+        "label": "General studies including a biotechnology-oriented science program",
+        "sourceUrl": "https://www.ttboca.org/info"
+      },
+      {
+        "label": "Bais Medrash",
+        "sourceUrl": "https://www.ttboca.org/baismedrash"
+      }
+    ]
   },
   "bethel-junior-academy": {
     "website": "https://rivierabeachfl.adventistschoolconnect.org/"
+  },
+  "advent-school-boca-raton": {
+    "programs": [
+      {
+        "label": "Prekindergarten (Abeka curriculum)",
+        "sourceUrl": "https://adventschoolboca.org/about/"
+      }
+    ]
+  },
+  "atlantic-christian-academy": {
+    "programs": [
+      {
+        "label": "Visual arts, music, theatre and dance",
+        "sourceUrl": "https://www.atlanticca.com/"
+      }
+    ]
+  },
+  "b-ready-academy": {
+    "programs": [
+      {
+        "label": "Students grouped by skill rather than grade level",
+        "sourceUrl": "https://www.breadylearning.com/microschooloptions"
+      },
+      {
+        "label": "A virtual option",
+        "sourceUrl": "https://www.breadylearning.com/microschooloptions"
+      }
+    ]
+  },
+  "banner-lake-academy": {
+    "programs": [
+      {
+        "label": "Fishtank English Language Arts curriculum",
+        "sourceUrl": "https://www.bannerlakeclub.org/banner-lake-academy-curriculum"
+      },
+      {
+        "label": "STEAM computer lab with robotics",
+        "sourceUrl": "https://www.bannerlakeclub.org/banner-lake-academy-programs"
+      }
+    ],
+    "website": "https://www.bannerlakeclub.org/banner-lake-academy"
+  },
+  "berean-christian-school": {
+    "programs": [
+      {
+        "label": "Academic Support Program",
+        "sourceUrl": "https://www.bereanchristianschool.org/"
+      },
+      {
+        "label": "Fine arts",
+        "sourceUrl": "https://www.bereanchristianschool.org/"
+      }
+    ]
+  },
+  "boca-raton-christian-school": {
+    "programs": [
+      {
+        "label": "High School Academies",
+        "sourceUrl": "https://www.bocachristian.org/"
+      },
+      {
+        "label": "STEAM program",
+        "sourceUrl": "https://www.bocachristian.org/"
+      },
+      {
+        "label": "Fine arts (band, drama, music, visual arts and musical theatre)",
+        "sourceUrl": "https://www.bocachristian.org/"
+      }
+    ]
+  },
+  "central-baptist-academy": {
+    "programs": [
+      {
+        "label": "Accelerated Academics for advanced students",
+        "sourceUrl": "https://www.centralbaptistacademy.co/"
+      }
+    ]
+  },
+  "cheder-chabad": {
+    "programs": [
+      {
+        "label": "Torah and Chassidus studies",
+        "sourceUrl": "https://www.chederchabadfl.com"
+      }
+    ]
+  },
+  "cocoplum-nature-school": {
+    "programs": [
+      {
+        "label": "A nature-based curriculum for K–5",
+        "sourceUrl": "https://www.cocoplumnatureschool.org"
+      },
+      {
+        "label": "Cocoplum Nature Tots (18 months to age 4)",
+        "sourceUrl": "https://www.cocoplumnatureschool.org/admissions"
+      },
+      {
+        "label": "Afternoon Nature Play",
+        "sourceUrl": "https://www.cocoplumnatureschool.org/afternoon"
+      }
+    ]
+  },
+  "community-christian-academy": {
+    "programs": [
+      {
+        "label": "Community Christian Autism Program (from grade 1)",
+        "sourceUrl": "https://www.ccacougars.net/who-we-are"
+      }
+    ]
+  },
+  "daughter-of-zion-junior-academy": {
+    "programs": [
+      {
+        "label": "Early Childhood program",
+        "sourceUrl": "https://www.dozja.org/enrollment/students/"
+      },
+      {
+        "label": "BRIDGE curriculum (Stepping Stones and Pathways)",
+        "sourceUrl": "https://www.dozja.org/enrollment/students/"
+      }
+    ]
+  },
+  "donna-klein-jewish-academy": {
+    "programs": [
+      {
+        "label": "Advanced Placement courses",
+        "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+      },
+      {
+        "label": "signature programs (legal studies, engineering, medicine, business)",
+        "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+      },
+      {
+        "label": "Honors courses",
+        "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+      },
+      {
+        "label": "Hebrew, Israel Education and Judaic Studies",
+        "sourceUrl": "https://www.dkja.net/about-us/dkja-facts"
+      }
+    ]
+  },
+  "edna-w-runner-education-center": {
+    "campuses": [
+      {
+        "street": "7187 Edna Runner Way",
+        "city": "Jupiter",
+        "zip": "33458",
+        "label": "Opened with K–1, adding one grade a year toward K–5"
+      }
+    ],
+    "programs": [
+      {
+        "label": "STEAM enrichment",
+        "sourceUrl": "https://ewrunnerctr.org"
+      }
+    ]
+  },
+  "ephesus-adventist-academy": {
+    "programs": [
+      {
+        "label": "Voluntary Pre-Kindergarten (VPK)",
+        "sourceUrl": "https://ephesus.adventistschoolconnect.org"
+      }
+    ]
+  },
+  "first-baptist-christian-school": {
+    "affiliation": "Baptist (ministry of First Baptist Stuart)"
+  },
+  "fuller-academy-fuller-center": {
+    "programs": []
+  },
+  "fusion-academy-boca-raton": {
+    "sourceUrls": [
+      "https://www.fusionacademy.com/campuses/boca-raton/",
+      "https://www.fusionacademy.com/admissions/",
+      "https://www.fusionacademy.com/campuses/boca-raton/tuition/"
+    ],
+    "tuitionUrl": "https://www.fusionacademy.com/campuses/boca-raton/tuition/",
+    "programs": [
+      {
+        "label": "one-to-one classes",
+        "sourceUrl": "https://www.fusionacademy.com/campuses/boca-raton/"
+      },
+      {
+        "label": "AP courses",
+        "sourceUrl": "https://www.fusionacademy.com/academic-programs/ap-courses/"
+      }
+    ],
+    "admissionsUrl": "https://www.fusionacademy.com/admissions/"
+  },
+  "fusion-academy-palm-beach-gardens": {
+    "sourceUrls": [
+      "https://www.fusionacademy.com/campuses/palm-beach-gardens/",
+      "https://www.fusionacademy.com/admissions/",
+      "https://www.fusionacademy.com/campuses/palm-beach-gardens/tuition/"
+    ],
+    "tuitionUrl": "https://www.fusionacademy.com/campuses/palm-beach-gardens/tuition/",
+    "programs": [
+      {
+        "label": "one-to-one classes",
+        "sourceUrl": "https://www.fusionacademy.com/campuses/palm-beach-gardens/"
+      },
+      {
+        "label": "AP courses",
+        "sourceUrl": "https://www.fusionacademy.com/academic-programs/ap-courses/"
+      }
+    ],
+    "admissionsUrl": "https://www.fusionacademy.com/admissions/"
+  },
+  "goliath-academy": {
+    "programs": [
+      {
+        "label": "An in-person day program for grades 9–12",
+        "sourceUrl": "https://www.goliathacademyfl.com/day-school"
+      },
+      {
+        "label": "an online high school",
+        "sourceUrl": "https://www.goliathacademyfl.com/"
+      },
+      {
+        "label": "adult education",
+        "sourceUrl": "https://www.goliathacademyfl.com/"
+      },
+      {
+        "label": "CTE courses",
+        "sourceUrl": "https://www.goliathacademyfl.com/"
+      }
+    ]
+  },
+  "good-shepherd-episcopal-school": {
+    "programs": [
+      {
+        "label": "Early Learning for ages 2 and 3",
+        "sourceUrl": "https://www.goodshepschool.com/"
+      },
+      {
+        "label": "Resource classes",
+        "sourceUrl": "https://www.goodshepschool.com/"
+      }
+    ]
+  },
+  "grandview-preparatory-school": {
+    "programs": [
+      {
+        "label": "college counseling",
+        "sourceUrl": "https://www.grandviewprep.net/"
+      },
+      {
+        "label": "experiential learning",
+        "sourceUrl": "https://www.grandviewprep.net/"
+      }
+    ]
+  },
+  "greenacres-christian-academy": {
+    "programs": [
+      {
+        "label": "Basketball, bowling and volleyball",
+        "sourceUrl": "https://www.my-greenacres.org/"
+      }
+    ]
+  },
+  "gulf-stream-school": {
+    "programs": [
+      {
+        "label": "JAIC/Makerspace",
+        "sourceUrl": "https://www.gulfstreamschool.org/academics/jaicmakerspace"
+      },
+      {
+        "label": "an arts program",
+        "sourceUrl": "https://www.gulfstreamschool.org/arts/the-arts-program"
+      },
+      {
+        "label": "student support",
+        "sourceUrl": "https://www.gulfstreamschool.org/academics/student-support"
+      }
+    ]
+  },
+  "hope-rural-school": {
+    "programs": [],
+    "affiliation": "Catholic"
+  },
+  "lake-worth-christian-school-of-boynton-beach": {
+    "programs": [
+      {
+        "label": "Advanced Placement",
+        "sourceUrl": "https://www.lwcs.org/"
+      },
+      {
+        "label": "Dual enrollment",
+        "sourceUrl": "https://www.lwcs.org/"
+      },
+      {
+        "label": "Discovery Program",
+        "sourceUrl": "https://www.lwcs.org/"
+      },
+      {
+        "label": "International Student Program",
+        "sourceUrl": "https://www.lwcs.org/"
+      }
+    ]
+  },
+  "oakstone-academy-palm-beach": {
+    "programs": [
+      {
+        "label": "A full-inclusion model for students on the autism spectrum and their peers",
+        "sourceUrl": "https://www.oakstonepbc.org/"
+      }
+    ]
+  },
+  "palm-beach-christian-academy": {
+    "programs": [
+      {
+        "label": "A classical curriculum based on the Trivium",
+        "sourceUrl": "https://www.pbchristianacademy.org/academics"
+      },
+      {
+        "label": "VPK program",
+        "sourceUrl": "https://www.pbchristianacademy.org/vpk"
+      },
+      {
+        "label": "arts and foreign language",
+        "sourceUrl": "https://www.pbchristianacademy.org/about"
+      }
+    ],
+    "tuitionUrl": "https://www.pbchristianacademy.org/admissions#tuition"
+  },
+  "palm-beach-international-academy": {
+    "programs": [
+      {
+        "label": "Honors, AP and dual enrollment courses",
+        "sourceUrl": "https://pbiacademy.org/"
+      },
+      {
+        "label": "A hybrid schedule on campus, at home or while traveling",
+        "sourceUrl": "https://pbiacademy.org/"
+      }
+    ]
+  },
+  "rj-hendley-christian-community-school": {
+    "programs": [
+      {
+        "label": "Preschool/VPK and Extended Pre-K/VPK",
+        "sourceUrl": "https://www.rjhendleyccs.org"
+      }
+    ]
+  },
+  "redeemer-lutheran-church-and-school": {
+    "programs": [
+      {
+        "label": "a science and technology makerspace",
+        "sourceUrl": "https://www.redeemerstuart.com/academics-student-life/curriculum/"
+      }
+    ],
+    "affiliation": "Lutheran (Redeemer Lutheran Church)"
+  },
+  "saint-andrews-school": {
+    "tuitionUrl": "https://www.saintandrews.net/admission/tuition-affordability",
+    "campuses": [
+      {
+        "street": "3900 Jog Road",
+        "city": "Boca Raton",
+        "zip": "33434",
+        "label": "PK–12 day school; boarding in grades 9–12"
+      }
+    ],
+    "programs": [
+      {
+        "label": "Upper School boarding",
+        "sourceUrl": "https://www.saintandrews.net/admission/application-process/upper-school-boarding-admission-process"
+      }
+    ],
+    "admissionsUrl": "https://www.saintandrews.net/admission"
+  },
+  "spanish-river-christian-school": {
+    "programs": [
+      {
+        "label": "Fine arts",
+        "sourceUrl": "https://spanishriverchristianschool.com/"
+      },
+      {
+        "label": "Foreign language",
+        "sourceUrl": "https://spanishriverchristianschool.com/"
+      }
+    ]
+  },
+  "st-davids-episcopal-school": {
+    "programs": [
+      {
+        "label": "Preschool and VPK",
+        "sourceUrl": "https://stdavidsepiscopalschool.com/"
+      }
+    ]
+  },
+  "st-joseph-catholic-school": {
+    "programs": [
+      {
+        "label": "Little Disciples Academy (PreK3, PreK4/VPK)",
+        "sourceUrl": "https://www.sjcschargers.com/"
+      },
+      {
+        "label": "Bongino Family Innovation and Robotics Lab",
+        "sourceUrl": "https://www.sjcschargers.com/"
+      },
+      {
+        "label": "Resource Program",
+        "sourceUrl": "https://www.sjcschargers.com/"
+      }
+    ],
+    "affiliation": "Catholic (St. Joseph Catholic Church)"
+  },
+  "the-batt-school": {
+    "programs": [
+      {
+        "label": "Preschool Foundations (ages 3-5, includes Florida VPK)",
+        "sourceUrl": "https://battschools.org/"
+      },
+      {
+        "label": "Hybrid and part-time homeschool options",
+        "sourceUrl": "https://battschools.org/"
+      }
+    ]
+  },
+  "the-benjamin-school": {
+    "programs": [
+      {
+        "label": "Laptop and tablet program",
+        "sourceUrl": "https://www.thebenjaminschool.org/"
+      },
+      {
+        "label": "Fine arts",
+        "sourceUrl": "https://www.thebenjaminschool.org/"
+      }
+    ]
+  },
+  "the-canopy-school": {
+    "programs": [
+      {
+        "label": "Canopy Method curriculum",
+        "sourceUrl": "https://canopyschooling.com/"
+      }
+    ]
+  },
+  "the-french-international-school-of-boca-raton-le-petit-prince": {
+    "programs": [
+      {
+        "label": "French national curriculum with a focus on the arts",
+        "sourceUrl": "https://www.frenchschoolbocaraton.com"
+      },
+      {
+        "label": "Music program",
+        "sourceUrl": "https://www.frenchschoolbocaraton.com"
+      }
+    ]
+  },
+  "the-greene-school": {
+    "programs": [
+      {
+        "label": "Advanced Placement courses",
+        "sourceUrl": "https://www.thegreeneschool.com/"
+      },
+      {
+        "label": "Innovation program (aeronautics, AI, computer science, engineering, robotics)",
+        "sourceUrl": "https://www.thegreeneschool.com/"
+      },
+      {
+        "label": "Performing and visual arts",
+        "sourceUrl": "https://www.thegreeneschool.com/"
+      },
+      {
+        "label": "Tennis Academy",
+        "sourceUrl": "https://www.thegreeneschool.com/"
+      }
+    ]
+  },
+  "the-oaks-classical-christian-academy": {
+    "affiliation": "Christian",
+    "programs": [
+      {
+        "label": "a University-Model option (K–6, two or three days a week)",
+        "sourceUrl": "https://theoaksflorida.com/"
+      },
+      {
+        "label": "a five-day academy",
+        "sourceUrl": "https://theoaksflorida.com/"
+      }
+    ]
+  },
+  "the-pine-school": {
+    "programs": [
+      {
+        "label": "college counseling",
+        "sourceUrl": "https://www.thepineschool.org/about/our-mission-and-history"
+      },
+      {
+        "label": "fine arts",
+        "sourceUrl": "https://www.thepineschool.org/admission/admissions-process"
+      },
+      {
+        "label": "service learning",
+        "sourceUrl": "https://www.thepineschool.org/about/our-mission-and-history"
+      }
+    ]
+  },
+  "the-weiss-school": {
+    "programs": [
+      {
+        "label": "Grade-based and content-based acceleration tracks",
+        "sourceUrl": "https://www.weissschool.org/academics/weiss-school-academic-overview"
+      }
+    ],
+    "admissionsUrl": "https://www.weissschool.org/admissions/apply-now"
+  },
+  "tree-top-academy": {
+    "programs": []
+  },
+  "turtle-river-montessori": {
+    "sourceUrls": [
+      "https://turtlerivermontessori.com/",
+      "https://turtlerivermontessori.com/locations/east-campus/",
+      "https://turtlerivermontessori.com/locations/west-campus/"
+    ],
+    "campuses": [
+      {
+        "label": "East Campus (toddler through kindergarten)",
+        "street": "740 W Indiantown Road",
+        "city": "Jupiter",
+        "zip": "33458"
+      },
+      {
+        "label": "West Campus (age 3 through grade 8)",
+        "street": "926 Maplewood Drive",
+        "city": "Jupiter",
+        "zip": "33458"
+      }
+    ]
+  },
+  "upper-echelon-academy": {
+    "programs": [
+      {
+        "label": "College guidance and consulting",
+        "sourceUrl": "https://upperechelonacademy.com"
+      }
+    ]
+  },
+  "west-palm-beach-junior-academy": {
+    "programs": []
+  },
+  "the-harvey-academy": {
+    "admissionsUrl": "https://forms.gle/4hm3tw24eJzw6UF38",
+    "programs": [
+      {
+        "label": "small-group instruction with a customized learning path",
+        "sourceUrl": "https://www.theharveyacademy.com/"
+      },
+      {
+        "label": "EduCalc courses",
+        "sourceUrl": "https://www.theharveyacademy.com/"
+      }
+    ]
+  },
+  "arthur-i-meyer-jewish-preparatory-school": {
+    "programs": [
+      {
+        "label": "IB Middle School (authorized IB World School)",
+        "sourceUrl": "https://www.meyerprep.org/"
+      },
+      {
+        "label": "Dual language curriculum",
+        "sourceUrl": "https://www.meyerprep.org/"
+      },
+      {
+        "label": "Judaic studies with Hebrew",
+        "sourceUrl": "https://www.meyerprep.org/"
+      },
+      {
+        "label": "Innovation lab",
+        "sourceUrl": "https://www.meyerprep.org/"
+      }
+    ]
+  },
+  "boca-school-for-autism": {
+    "programs": [
+      {
+        "label": "individualized academics toward a diploma or certificate of completion",
+        "sourceUrl": "https://bocaschoolforautism.org/"
+      },
+      {
+        "label": "on-campus therapies through outside licensed providers",
+        "sourceUrl": "https://bocaschoolforautism.org/"
+      },
+      {
+        "label": "a transition program",
+        "sourceUrl": "https://bocaschoolforautism.org/"
+      }
+    ]
+  },
+  "brightnest-academy": {
+    "programs": [
+      {
+        "label": "VPK and preschool programs",
+        "sourceUrl": "https://www.brightnestacademy.org/"
+      }
+    ]
+  },
+  "french-american-international-school-of-boca-raton": {
+    "programs": [
+      {
+        "label": "IB Primary Years Programme (IB World School)",
+        "sourceUrl": "https://faisbr.org/ib/"
+      },
+      {
+        "label": "a full-immersion French/English curriculum",
+        "sourceUrl": "https://faisbr.org/"
+      },
+      {
+        "label": "French as a foreign language",
+        "sourceUrl": "https://faisbr.org/"
+      },
+      {
+        "label": "ESL program for English-language learners",
+        "sourceUrl": "https://faisbr.org/"
+      }
+    ]
+  },
+  "katz-yeshiva-high-school-of-south-florida": {
+    "programs": [
+      {
+        "label": "a dual Judaic and general studies curriculum",
+        "sourceUrl": "https://www.yeshivahs.org/"
+      },
+      {
+        "label": "college guidance",
+        "sourceUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364297&type=d&pREC_ID=817525"
+      },
+      {
+        "label": "STEM",
+        "sourceUrl": "https://www.yeshivahs.org/apps/pages/index.jsp?uREC_ID=364297&type=d&pREC_ID=1615392"
+      }
+    ]
+  },
+  "saint-vincent-ferrer-catholic-school": {
+    "programs": [
+      {
+        "label": "STREAM education",
+        "sourceUrl": "https://www.stvfschool.org/"
+      },
+      {
+        "label": "Fine arts",
+        "sourceUrl": "https://www.stvfschool.org/"
+      },
+      {
+        "label": "counseling",
+        "sourceUrl": "https://www.stvfschool.org/"
+      }
+    ]
+  },
+  "st-ann-catholic-school": {
+    "programs": [
+      {
+        "label": "iPad program (grades 2-8)",
+        "sourceUrl": "https://www.stannwpb.org/"
+      },
+      {
+        "label": "Spanish",
+        "sourceUrl": "https://www.stannwpb.org/"
+      },
+      {
+        "label": "Accelerated Reader program",
+        "sourceUrl": "https://www.stannwpb.org/"
+      }
+    ]
+  },
+  "st-paul-lutheran-school": {
+    "programs": [
+      {
+        "label": "Spanish",
+        "sourceUrl": "https://stpaulbocaschool.com/"
+      },
+      {
+        "label": "STEM",
+        "sourceUrl": "https://stpaulbocaschool.com/"
+      },
+      {
+        "label": "art and music",
+        "sourceUrl": "https://stpaulbocaschool.com/"
+      }
+    ]
+  },
+  "suncoast-christian-academy": {
+    "programs": [
+      {
+        "label": "Early Learning",
+        "sourceUrl": "https://suncoastchristianacademy.org/"
+      },
+      {
+        "label": "arts enrichment",
+        "sourceUrl": "https://suncoastchristianacademy.org/"
+      }
+    ]
+  },
+  "the-harid-conservatory": {
+    "programs": [
+      {
+        "label": "professional ballet training",
+        "sourceUrl": "http://harid.edu/academic-year/"
+      },
+      {
+        "label": "academics through Florida Virtual School",
+        "sourceUrl": "http://harid.edu/academic-year/"
+      },
+      {
+        "label": "a summer intensive",
+        "sourceUrl": "http://harid.edu/"
+      }
+    ]
+  },
+  "wellington-collegiate-academy": {
+    "programs": [
+      {
+        "label": "a STEM program",
+        "sourceUrl": "https://www.gowca.org"
+      }
+    ]
   }
 }

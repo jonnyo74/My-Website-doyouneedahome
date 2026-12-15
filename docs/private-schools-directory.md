@@ -118,3 +118,48 @@ Directory visits from city and neighborhood pages are `school_directory_click`, 
 
 
 Last full link audit: December 14, 2026. 260 links, 245 OK, 15 refused the audit user agent (Cardinal Newman, Oxbridge, Palm Beach Day, Saint Andrew's, King's Academy) and all 15 load in a browser. None broken.
+
+## December 2026 audit (second pass)
+
+An outside audit and a re-check against school sites on December 14, 2026 led to these changes. All record edits live in `scripts/data/private-schools/overrides.json`, so `node scripts/build-private-schools.mjs --verified-on <date>` reproduces `src/lib/privateSchools.json` exactly. Never hand-edit the JSON alone.
+
+- **Pine Crest School**: the Boca Raton campus is PK–8 (faq.pinecrest.edu). Its high school is in Fort Lauderdale, outside both directories, so the record no longer appears under the high school filter.
+- **Turtle River Montessori**: campus lines now give each campus's grades (East: toddler through kindergarten; West: age 3 through grade 8).
+- **Saint Andrew's School**: boarding applies to grades 9–12 only, and that is now on the campus line. The admissions and tuition links point to the school's current pages.
+- **New links**: admissions and tuition pages for both Fusion Academy campuses, an admissions inquiry form for The Harvey Academy, the Weiss School's apply page, and the Palm Beach Christian Academy tuition anchor.
+- **Banner Lake Academy**: the website now points to the academy's own page on bannerlakeclub.org.
+- **Descriptions**: `describe()` no longer repeats the grade badge, city or program chips. It states the affiliation as a sentence and up to three programs. Program labels that were not programs (tuition, scholarships, accreditation, summer camp, "programs page") were removed, and the rest were rewritten to read inside a sentence.
+- **Affiliations**: research notes such as "per fbcstuart.org" and "501(c)(3)" were removed from the affiliation text.
+- **`note`**: this field is internal provenance, explaining why a school outside the DOE list is included. It is never rendered; a test enforces that.
+- **Not schools**: the Palm Beach Day Academy link on the Palm Beach community page pointed to pbda.org, a dead domain. It now points to pbday.org.
+
+### Records to re-check by hand at the next quarterly review
+
+| School | Why |
+|---|---|
+| Banner Lake Academy | The school's own page says both K–4 and K–5; NAIS says K–3. Listed as K–5. |
+| Palm Beach Christian Preparatory School | Its site says both grades 6–12 and 8–12. Its newest content is from 2023–24, and its only working site is on Google Sites. |
+| Edna W. Runner Education Center | The site still reads "New School Coming August 2026". Confirm it opened with K–1. |
+| The Harvey Academy | One check found the site live with SY27-28 tuition; another found conflicting addresses in directories. Confirm it is operating at 1 Main Street. |
+| The Batt School | The street address comes from the DOE survey only, and the school's admissions link is a contact form. |
+| Palm Beach Christian Academy | Its site also lists Palm Beach Gardens and North Stuart campuses (infant to VPK). These are not K–12 campuses, so they are not listed. |
+
+### Link audit additions
+
+`npm run audit:private-schools` now also reports **suspect** links: a 200 response whose page reads as "not found", a parked or for-sale domain, or an admissions or tuition link that now redirects to the homepage. Suspect links fail the run, just as broken ones do. Last run, December 14, 2026: 265 links; 251 OK, 14 blocked by bot protection (the same five schools as before, all loading in a browser), 0 moved, 0 suspect, 0 broken.
+
+### Directory usability
+
+- Above the listings, area links show live counts and follow the current filters.
+- Every active filter appears as a chip that removes that filter alone, alongside a Clear all button.
+- Each area ends with a "Back to filters" link.
+- Search (`src/lib/schoolSearch.ts`) ignores case, accents, apostrophes, periods, hyphens and extra spaces. It matches "St" against "Saint", and each typed word may start any word in the school's name or campus lines, in any order, so a multi-campus school is found by any of its cities.
+
+### Performance baseline (mobile Lighthouse, December 14, 2026)
+
+| Page | Perf | A11y | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| doyouneedahome.com/private-schools (production) | 45 | 100 | 79 | 100 | 5.1 s | 0 |
+| condowpb.com/private-schools (production) | 41 | 100 | 79 | 100 | 5.4 s | 0 |
+
+The LCP element is the hero image: 44 KB at phone widths, and at most 135 KB at any width, including the 3840 request, because the source is 2000 px. Most of LCP (63–73%) is render delay caused by sitewide third-party scripts: Google Tag Manager, the chat widget, the Meta pixel, and reCAPTCHA on condowpb.com. That is a sitewide question, not something this page can fix alone.
