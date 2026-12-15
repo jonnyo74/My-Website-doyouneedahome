@@ -15,6 +15,7 @@ const pageLinks = [
   { href: '/sell', label: 'Sell' },
   { href: '/communities', label: 'Communities' },
   { href: '/palm-beach-county-country-clubs', label: 'Country Club Comparison' },
+  { href: '/palm-beach-county-estates-and-acreage', label: 'Estates & Acreage Comparison' },
   { href: '/private-schools', label: 'Private School Directory' },
   { href: '/team', label: 'Team' },
   { href: '/testimonials', label: 'Testimonials' },

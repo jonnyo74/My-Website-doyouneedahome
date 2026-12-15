@@ -384,6 +384,9 @@ export default function PgaNationalLanding() {
           <p className="mt-6 text-xs text-slate-500">
             Course details from the resort’s course list, read {REVIEWED.facts}. Verify tee-time and guest policies with the club.
           </p>
+          <p className="mt-2 text-xs text-slate-500">
+            The rebuilt Estate course runs through a separate community, <Link href="/communities/bay-hill-estates" className={textLink}>Bay Hill Estates</Link>, which has its own guide and is not part of PGA National.
+          </p>
         </div>
       </section>
 

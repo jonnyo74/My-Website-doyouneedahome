@@ -839,6 +839,11 @@ export default function IbisLanding() {
               Compare all Palm Beach County country clubs →
             </Link>
           </p>
+          <p className="mt-3 text-sm text-slate-700">
+            The county records place the Ibis plats on the west side of{' '}
+            <Link href="/communities/rustic-lakes" className="font-semibold text-navy-950 underline underline-offset-4">Rustic Lakes</Link>,
+            an acreage neighborhood in the City of Palm Beach Gardens, in the same section.
+          </p>
           <ul className="mt-6 space-y-3 md:hidden">
             {COMPARE.map((c) => (
               <li key={c.name} className={card}>

@@ -1268,6 +1268,11 @@ export default async function CommunityPage({ params }: Props) {
                           {g.label} <span className="font-normal text-slate-500">({g.items.length})</span>
                         </h3>
                         <div className="mt-4 grid gap-5 sm:grid-cols-2">{g.items.map((n) => card(n, true))}</div>
+                        {g.more && (
+                          <p className="mt-4 text-sm">
+                            <Link href={g.more.href} className="font-semibold text-gold-600 transition hover:text-gold-700 hover:underline">{g.more.label} →</Link>
+                          </p>
+                        )}
                       </div>
                     ))
                   })()}
