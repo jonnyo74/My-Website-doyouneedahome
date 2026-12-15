@@ -36,6 +36,9 @@ const OVERPASS_ENDPOINTS = [
   'https://overpass.kumi.systems/api/interpreter',
 ]
 
+/** Two race rounds of up to 20s each need more than the platform default. */
+export const maxDuration = 60
+
 /** How long a mirror gets before the next one is started alongside it. */
 const HEDGE_DELAY_MS = 1_500
 
@@ -159,7 +162,14 @@ async function loadFeatures(key: string): Promise<SiteFeatures> {
 );
 out geom qt;`
 
-  const elements = await queryOverpass(query)
+  // All mirrors failing inside a couple of seconds means they are erroring, not
+  // slow (seen on the audit day: 500 / 502 / DB-socket errors at once). One
+  // short pause and a second round recovers most of those without the visitor
+  // ever seeing a failure.
+  const elements = await queryOverpass(query).catch(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1_000))
+    return queryOverpass(query)
+  })
 
   const buildings: BuildingFootprint[] = []
   const pools: PoolFootprint[] = []
