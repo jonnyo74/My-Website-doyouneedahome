@@ -82,8 +82,8 @@ bay-hill-estates: 308 parcels, 254 homes, 44 vacant lots; lot acres min 0.99 / p
     geometry: 1 outer ring(s) [601.9 ac], 0 hole(s) []; bbox -80.229671,26.783901,-80.21992,26.812157
 preserve-at-bay-hill-estates: 204 parcels, 194 homes, 0 vacant lots; lot acres min 0.47 / p25 0.5 / median 0.54 / p75 0.59 / max 1.19; built 2008-2016; jurisdiction Palm Beach Gardens 194
     geometry: 1 outer ring(s) [374.5 ac], 0 hole(s) []; bbox -80.229895,26.78061,-80.213493,26.795254
-rustic-lakes: 69 parcels, 59 homes, 10 vacant lots; lot acres min 2 / p25 4.74 / median 4.99 / p75 5 / max 11.35; built 1973-2019; jurisdiction Palm Beach Gardens 69
-    geometry: 1 outer ring(s) [334.6 ac], 0 hole(s) []; bbox -80.221217,26.795092,-80.212877,26.810508
+rustic-lakes: 68 parcels, 59 homes, 9 vacant lots; lot acres min 2 / p25 4.21 / median 4.99 / p75 5 / max 11.35; built 1973-2019; jurisdiction Palm Beach Gardens 68
+    geometry: 1 outer ring(s) [329.4 ac], 0 hole(s) []; bbox -80.221217,26.795263,-80.212877,26.810508
 old-palm: 369 parcels, 314 homes, 0 vacant lots; lot acres min 0.25 / p25 0.28 / median 0.44 / p75 0.72 / max 2.09; built 2003-2024; jurisdiction Palm Beach Gardens 314
 bears-club: 119 parcels, 63 homes, 5 vacant lots; lot acres min 0.21 / p25 0.97 / median 1.16 / p75 1.41 / max 3.05; built 2001-2025; jurisdiction Jupiter 68
 ```
@@ -108,8 +108,9 @@ Notes on the numbers:
   within about half a metre.
 - **Neighbours share edges.** Steeplechase touches Horseshoe Acres; Bay Hill Estates touches
   The Preserve and Rustic Lakes; Rustic Lakes touches The Preserve. Bay Hill Estates and
-  Rustic Lakes overlap by a sliver of about 0.08 acre (one is drawn from plats, the other from
-  parcels). Along Steeplechase's east edge four Woodbine lots (City of Riviera Beach) have
+  Rustic Lakes overlap by a sliver of about 0.08 to 0.1 acre (one is drawn from plats, the
+  other from parcels); `data.test.ts` uses that sliver as the positive control for its check
+  that Bay Hill Estates and The Preserve share no ground. Along Steeplechase's east edge four Woodbine lots (City of Riviera Beach) have
   centroids just inside the plat outline, and two Hidden Hollow Plat 1 parcels sit just inside
   Horseshoe Acres' outline; six Vintage Oaks townhouse parcels sit inside the north end of the
   Stonewal Estates plat on Northlake Boulevard. **For Task 3:** a map-position filter alone
@@ -270,15 +271,42 @@ Not on the page:
 
 Field list from the brief: the same field set as Steeplechase and Horseshoe Acres, adapted.
 
+**The outline and the membership are inferred, not recorded.** No plat, declaration or
+association document listing the Rustic Lakes lots was found, so the selection is built from
+the county's own legal descriptions:
+
+- every parcel in Section 23-42-41 with no plat name (the unrecorded "Kramers Sub"), plus the
+  one recorded replat inside it (Rustic Lakes Lots 28 & 29);
+- each unnamed parcel must be described as part of Section 23, or of the strip of Section 24
+  "lying W of agreement line" (eleven parcels, 57.2 acres, are described as 23/24-42-41),
+  measured within the east half; the build script stops if any is not;
+- one parcel is left out on its own words: 52414223000005320 (5.23 acres, agricultural) is
+  described as the triangular parcel lying between the south line of the Kramers unrecorded
+  subdivision and the south section line, so it is outside the subdivision (tightened
+  2026-12-15, fix round 1; the previous selection had 69 parcels and 334.6 acres);
+- the outline is the dissolve of those 68 parcels (329.4 acres). The east half of a standard
+  section is about 320 acres; the Section 24 strips account for the difference.
+
+The test file holds the selection to 60–75 parcels and a 320–335 acre outline and checks that
+the excluded parcel stays out, so a change to the query fails loudly.
+
+What would confirm it: the Kramers Sub unrecorded plat or a survey of it (Clerk of the Circuit
+Court records; the online search requires accepting a user agreement, which was not done); a
+recorded declaration or deed restrictions for Rustic Lakes naming the lots; the association's
+Sunbiz filing and its governing documents; the City of Palm Beach Gardens annexation ordinance
+that brought the area in, if it describes the boundary; or the association's own map of its
+members. The two board addresses in the City list (8729 and 8689 112th Terrace North) are
+both inside the selection, which is consistent with it but does not fix its edges.
+
 Verified:
 
 | Claim | Source | Checked |
 | --- | --- | --- |
 | No recorded plat for the community: the legal descriptions are aliquot strips of the east half of Section 23-42-41 "as shown on unrec pl of Kramers Sub", with one replat inside it (Rustic Lakes Lots 28 & 29, PB 135/99). | `pao-parcels` legal descriptions; `pbc-plats` | 2026-12-15 |
-| 69 parcels, every one a lot (59 with a home, 10 vacant). | build script | 2026-12-15 |
-| Lots: median 4.99 acres, middle half 4.74–5.00, smallest 2.00, largest 11.35. | build script | 2026-12-15 |
+| 68 parcels in the inferred selection (see above), every one a lot (59 with a home, 9 vacant). | build script | 2026-12-15 |
+| Lots: median 4.99 acres, middle half 4.21–5.00, smallest 2.00, largest 11.35. | build script | 2026-12-15 |
 | Homes built 1973 to 2019. | build script | 2026-12-15 |
-| Thirteen lots carry an agricultural classification, three of them "Equestrian". | `pao-parcels` land use | 2026-12-15 |
+| Twelve lots carry an agricultural classification, three of them "Equestrian". | `pao-parcels` land use | 2026-12-15 |
 | In the City of Palm Beach Gardens (every lot); parcel record city West Palm Beach, ZIP 33412. | build script; `pao-parcels` | 2026-12-15 |
 | The City lists a "Rustic Lakes" association, self-managed, with board addresses on 112th Terrace North. | `pbg-hoa-list` | 2026-12-15 |
 | Sits about 180 m south of Northlake Boulevard; shares edges with Bay Hill Estates and The Preserve. The Ibis plats lie on its west side in the same section. | `pbc-roads`; build script | 2026-12-15 |

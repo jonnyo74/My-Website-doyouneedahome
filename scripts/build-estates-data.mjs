@@ -19,7 +19,9 @@
 //   subdivision ("Kramers Sub Unrec" in the legal descriptions): every parcel
 //   in Section 23-42-41 with no plat name, plus the one plat inside it
 //   ("Rustic Lakes Lots 28 & 29"). The Ibis plats in the same section carry
-//   plat names and so fall out.
+//   plat names and so fall out; one parcel whose legal description places it
+//   south of the subdivision is left out. This membership is inferred from the
+//   legal descriptions, not from a recorded plat (see the research file).
 //   The county's records name the original Bay Hill Estates plats "STONEWAL
 //   ESTATES" (the course opened as Stonewall) and The Preserve at Bay Hill
 //   Estates plat "BAYHILL ESTATES PUD". The two share no plat and no parcel.
@@ -45,7 +47,7 @@
 //   resulting ring, [lng, lat], outer rings first, then holes: a point is inside
 //   when it falls inside an odd number of rings. <NAME>_OUTER is written only
 //   when the dissolve leaves exactly one outer ring. Never a convex hull.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, renameSync, writeFileSync } from 'node:fs'
 
 const AGOL = 'https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services'
 const PARCELS = `${AGOL}/Parcels_and_Property_Details_WebMercator/FeatureServer/0`
@@ -61,7 +63,17 @@ const COMMUNITIES = [
     slug: 'rustic-lakes',
     name: 'RUSTIC_LAKES',
     plats: ['RUSTIC LAKES LOTS 28 & 29'],
-    unrecorded: { name: 'KRAMERS SUB UNREC (Rustic Lakes)', where: "PARCEL_NUMBER LIKE '__414223%' AND SUBDIV_NAME IS NULL" },
+    unrecorded: {
+      name: 'KRAMERS SUB UNREC (Rustic Lakes)',
+      where: "PARCEL_NUMBER LIKE '__414223%' AND SUBDIV_NAME IS NULL",
+      // Every unnamed parcel must be described as a piece of Section 23 (or the
+      // strip of Section 24 west of the agreement line) measured within the east
+      // half: the aliquot strips of the unrecorded Kramers Sub.
+      member: /^\s*23(\/24)?[- ]42[- ]4[13],.*(E 1\/2|NE 1\/4|KRAMER|OF E \d)/i,
+      // Excluded on the legal description's own words: the triangular parcel
+      // "lying between the S line of Kramers Unrec Sub & S section line".
+      outside: /S LI OF KRAMERS/i,
+    },
     geometry: true,
   },
   // Existing club pages: lot statistics only (ruling R1).
@@ -251,6 +263,7 @@ for (const { attributes: a } of platRows) if (!platBook.has(a.SUBNAME)) platBook
 
 const result = {}
 const summary = []
+const geometryFiles = [] // [slug, contents], written only after every community has built
 for (const c of COMMUNITIES) {
   // Parcel names are plat names cut to 40 characters.
   const where = c.platPrefix
@@ -269,12 +282,15 @@ for (const c of COMMUNITIES) {
       p.acres += Number(f.attributes.ACRES) || 0
     } else byId.set(id, { attributes: f.attributes, rings: [...f.geometry.rings], acres: Number(f.attributes.ACRES) || 0 })
   }
-  const parcels = [...byId.values()]
+  let parcels = [...byId.values()]
   if (!parcels.length) throw new Error(`${c.slug}: no parcels`)
 
   if (c.unrecorded) {
-    // Every unnamed parcel must be described as part of the east half of the section (Kramers Sub).
-    const odd = parcels.filter((p) => !p.attributes.SUBDIV_NAME && !/E 1\/2|NE 1\/4|KRAMER|OF E \d/i.test([p.attributes.LEGAL1, p.attributes.LEGAL2, p.attributes.LEGAL3].join(' ')))
+    const legal = (p) => [p.attributes.LEGAL1, p.attributes.LEGAL2, p.attributes.LEGAL3].filter(Boolean).join(' ').replace(/\s+/g, ' ')
+    const excluded = parcels.filter((p) => !p.attributes.SUBDIV_NAME && c.unrecorded.outside.test(legal(p)))
+    parcels = parcels.filter((p) => !excluded.includes(p))
+    if (excluded.length) console.log(`${c.slug}: left out ${excluded.map((p) => p.attributes.PARCEL_NUMBER).join(', ')} (legal description places it outside the subdivision)`)
+    const odd = parcels.filter((p) => !p.attributes.SUBDIV_NAME && !c.unrecorded.member.test(legal(p)))
     if (odd.length) throw new Error(`${c.slug}: parcels outside the unrecorded subdivision: ${odd.map((p) => p.attributes.PARCEL_NUMBER).join(', ')}`)
   }
 
@@ -360,8 +376,7 @@ for (const c of COMMUNITIES) {
       single ? `\nexport const ${c.name}_OUTER: [number, number][] = ${c.name}_BOUNDARY[0]` : '',
       '',
     ].join('\n')
-    mkdirSync(new URL('../src/lib/estates/geometry/', import.meta.url), { recursive: true })
-    writeFileSync(new URL(`../src/lib/estates/geometry/${c.slug}.ts`, import.meta.url), file)
+    geometryFiles.push([c.slug, file])
     const bx = outers.flat().map((p) => p[0]), by = outers.flat().map((p) => p[1])
     geo = `${outers.length} outer ring(s) [${outers.map((r) => acresOf(r, lat).toFixed(1) + ' ac').join(', ')}], ${holes.length} hole(s) [${holes.map((r) => acresOf(r, lat).toFixed(2) + ' ac').join(', ')}]; bbox ${Math.min(...bx)},${Math.min(...by)},${Math.max(...bx)},${Math.max(...by)}`
   }
@@ -372,6 +387,15 @@ for (const c of COMMUNITIES) {
   )
 }
 
-writeFileSync(new URL('../src/lib/estates/estatesData.generated.json', import.meta.url), JSON.stringify(result, null, 1) + '\n')
+// Every query has succeeded: write the outputs together, each to a temporary
+// file first and then renamed over the old one, so a failed run leaves the
+// previous geometry and JSON untouched and in step.
+const outputs = [
+  ...geometryFiles.map(([slug, text]) => [new URL(`../src/lib/estates/geometry/${slug}.ts`, import.meta.url), text]),
+  [new URL('../src/lib/estates/estatesData.generated.json', import.meta.url), JSON.stringify(result, null, 1) + '\n'],
+]
+mkdirSync(new URL('../src/lib/estates/geometry/', import.meta.url), { recursive: true })
+for (const [url, text] of outputs) writeFileSync(new URL(`${url.href}.tmp`), text)
+for (const [url] of outputs) renameSync(new URL(`${url.href}.tmp`), url)
 console.log(`County records as of ${asOf}`)
 for (const s of summary) console.log(s)
