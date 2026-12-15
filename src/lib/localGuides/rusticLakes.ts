@@ -5,7 +5,8 @@
 // "Comparison fields") or from the fact table (src/lib/estates/facts.ts). The quick
 // facts are estateQuickFacts() output. Left out, per the research file's "Not on the
 // page" list: a gate (no City or County record states one, so the page never calls
-// it gated and asks instead), the association's legal name and status, who owns the
+// it gated and asks instead), the association's legal name and status (whether one is
+// active for a lot is asked, never stated, and the City's association list is not cited), who owns the
 // roads, well or county water for a given lot, recorded covenants, the developer and
 // history, and the listing-site acreage range.
 //
@@ -116,9 +117,9 @@ export const RUSTIC_LAKES: LocalGuide = {
       eyebrow: 'What the land allows',
       title: 'Agricultural zoning, where a private stable is a permitted use',
       paragraphs: [
-        'The City’s zoning map puts 63 of the lots in AR, Agricultural Residential, and the five on 81st Court North in AE, Agricultural Estate. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is a permitted use in both districts, and is listed in no other. Note 75 to the table allows a private stable as an accessory to a single-family home with 12 stalls or fewer.',
-        'A commercial stable, for breeding, boarding or training horses not necessarily owned by its owners or operators, is also listed: permitted in AR and a major conditional use in AE, on a lot of at least five acres with at least 100 feet of road frontage (note 75). By the county’s figures, at least half the lots here are under five acres, so check the survey before planning one.',
-        'On the county’s land-use codes, 52 lots are single-family, 4 are vacant land and 12 carry an agricultural classification, three of them equestrian; those are property-tax classifications, not zoning permissions. Because a lot without a recorded year built counts as vacant in our figures, that count is higher than the four lots the land-use codes class as vacant.',
+        'Of the lots counted here, the City’s zoning map puts 63 in AR, Agricultural Residential, and the five on 81st Court North in AE, Agricultural Estate. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is a permitted use in both districts, and is listed in no other. Note 75(b) to the table allows a private stable as an accessory to a single-family home with 12 stalls or fewer.',
+        'A commercial stable, for breeding, boarding or training horses not necessarily owned by its owners or operators, is also listed: permitted in AR and a major conditional use in AE, on a lot of at least five acres with at least 100 feet of road frontage (note 75(a)). By the county’s figures, at least half the lots here are under five acres, so check the survey before planning one.',
+        'By the county’s land-use codes for the lots counted here, 52 are single-family, 4 are vacant land and 12 carry an agricultural classification, three of them equestrian; those are property-tax classifications, not zoning permissions. Because a lot without a recorded year built counts as vacant in our figures, our count of about 9 lots without a home is higher than the four lots the land-use codes class as vacant.',
         'The City’s zoning is one layer. Recorded deed restrictions or covenants can restrict animals, barns and fences further, so ask for them before you count on keeping horses. When the City presented annexation to residents on October 25, 2017, whether owners could keep animals such as horses, goats and pigs was among the residents’ questions listed in the presentation.',
       ],
       points: [
@@ -147,18 +148,18 @@ export const RUSTIC_LAKES: LocalGuide = {
     },
     {
       id: 'association',
-      nav: 'Roads and association',
+      nav: 'Roads and restrictions',
       eyebrow: 'Governance',
-      title: 'The association, the roads and the entrance',
+      title: 'Deed restrictions, the roads and the entrance',
       paragraphs: [
-        'The City’s list of associations includes an entry for Rustic Lakes, shown as self-managed. Before you write an offer, ask for the association’s current documents and any recorded deed restrictions, and read them: they can govern what you build, add or keep on a lot.',
+        'Before you write an offer, ask whether an association is active for the lot, for its documents if there is one, and for any recorded deed restrictions, and read them: they can govern what you build, add or keep on a lot.',
       ],
       points: [
-        { title: 'Membership', text: 'Whether membership in the association comes with the lot, and what a sale requires from it.' },
+        { title: 'Association', text: 'Whether an association is active for the lot, its documents, and whether membership comes with the lot.' },
         { title: 'Roads', text: 'Who owns and maintains the streets, and how repairs are decided and paid for.' },
         { title: 'The entrance', text: 'Whether there is a gate at the entrance, whether it is kept closed, and who runs it.' },
-        { title: 'Building and renovating', text: 'Whether plans need the association’s approval and what its standards cover.' },
-        { title: 'Money', text: 'What the association charges, what that covers, and any special assessment. We do not print fee figures; ask us and we will request them.' },
+        { title: 'Building and renovating', text: 'Whether plans need anyone’s approval under the recorded restrictions, and what the standards cover.' },
+        { title: 'Money', text: 'Whether any association or road charge applies to the lot, what it covers, and whether a special assessment is planned. We do not print fee figures; ask us and we will request them.' },
       ],
       inquiry: { type: 'ownership-costs', label: 'Request Current Ownership Costs' },
     },
@@ -233,7 +234,7 @@ export const RUSTIC_LAKES: LocalGuide = {
     },
     {
       q: 'How big are the lots in Rustic Lakes?',
-      a: 'The median lot is about five acres (4.99), and half of all lots are between 4.21 and 5.00 acres. The smallest is 2.00 acres and the largest 11.35 acres.',
+      a: 'By the county’s figures, the median lot is about five acres (4.99), half of all lots are between about 4.21 and 5.00 acres, the smallest is about 2.00 acres and the largest about 11.35 acres.',
     },
     {
       q: 'Can I keep horses in Rustic Lakes?',
@@ -255,7 +256,6 @@ export const RUSTIC_LAKES: LocalGuide = {
   sources: [
     ...estateFactSources(SLUG),
     SOURCES['pbg-zoning-map'],
-    SOURCES['pbg-hoa-list'],
   ],
   disclaimer:
     'Counts, lot sizes, years built, roads and utility records are from public records retrieved in December 2026; the parcel layer was last edited December 14, 2026. Rustic Lakes has no recorded plat, so its outline and counts rest on the county’s legal descriptions and are approximate. The drive time is a free-flow estimate. Zoning is set by the City and any deed restrictions by their recorded documents: review them for the home you are considering.',

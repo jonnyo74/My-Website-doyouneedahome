@@ -231,10 +231,11 @@ describe('flagship pages', () => {
     }
   })
 
-  it('Steeplechase points to the private-school directory and names no school', () => {
-    const g = guide('steeplechase')
-    assert.ok(hrefs(g).some((h) => h.startsWith('/private-schools')))
-    for (const s of strings(g)) assert.doesNotMatch(s, /\b(Academy|Elementary|Middle School|High School|Prep)\b/, s)
+  it('Steeplechase points to the private-school directory, and no flagship names a school', () => {
+    assert.ok(hrefs(guide('steeplechase')).some((h) => h.startsWith('/private-schools')))
+    for (const slug of PAGES) {
+      for (const s of strings(guide(slug))) assert.doesNotMatch(s, /\b(Academy|Elementary|Middle School|High School|Prep)\b/, `${slug}: ${s}`)
+    }
   })
 
   it('use the county aerial, credited, and never a place it is not', () => {
@@ -485,12 +486,37 @@ describe('Rustic Lakes (Task 7)', () => {
     assert.equal(getEstate('rustic-lakes')!.facts.lots?.value.approximate, true)
   })
 
-  it('says "about" wherever it gives the inferred lot set’s counts or area', () => {
+  it('frames every figure from the inferred lot set as approximate or as the county’s figures', () => {
+    // Counts, splits and acreages that rest on the inferred parcel set (fix round 1, I2).
+    const figure = /(?<![\d.])(68|59|9|329|63|52)(?![\d]|\.\d)|(?<![\d.])(4\.99|4\.21|5\.00|2\.00|11\.35|329\.4)(?![\d])/
+    const framed = /\babout\b|\bby the county’s (figures|records|land-use codes)\b|\bcounted here\b/i
     for (const p of body(rl())) {
       for (const sentence of sentences(p)) {
-        if (/\b(68|59|9|329(\.4)?)\b/.test(sentence) && /\b(lots?|homes?|parcels?|acres)\b/.test(sentence)) assert.match(sentence, /\babout\b/i, sentence)
+        if (figure.test(sentence)) assert.match(sentence, framed, sentence)
       }
     }
+  })
+
+  it('treats the association’s existence and status as a buyer question (fix round 1, I1)', () => {
+    // Its legal name and status are unsettled (research, "Not on the page"): no sentence
+    // may present an association as existing or active, and the City list is not cited.
+    // Rendered text only: ids such as the section id 'association' are not copy.
+    for (const s of copy(rl()).filter((x) => /\s/.test(x))) {
+      assert.doesNotMatch(s, /self-managed|professionally managed/i, s)
+      for (const sentence of sentences(s)) {
+        if (/\bassociations?(’s)?\b/i.test(sentence)) assert.match(sentence, /\bwhether\b|\bask\b|\?/i, sentence)
+      }
+    }
+    assert.ok(!rl().sources.includes(SOURCES['pbg-hoa-list']), 'the City association list is not cited')
+  })
+
+  it('cites note 75(a) for the commercial-stable standards', () => {
+    for (const s of copy(rl())) {
+      for (const sentence of sentences(s)) {
+        if (/commercial stable/i.test(sentence) && /note 75/i.test(sentence)) assert.match(sentence, /note 75\(a\)/, sentence)
+      }
+    }
+    assert.match(readFileSync('docs/estates-acreage-research.md', 'utf8'), /\| Stable, Commercial \| P \| C\* \|/)
   })
 
   it('keeps the county’s count of lots without a home apart from its vacant land-use code', () => {

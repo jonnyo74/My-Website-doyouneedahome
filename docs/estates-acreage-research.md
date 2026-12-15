@@ -388,7 +388,7 @@ Not on the page:
   (City map), and Table 21 permits a private stable in both (note 75: accessory to a home,
   12 stalls or fewer), so `allowed` is recorded. Recorded covenants can restrict further
   (Clerk records not opened): ask the association. A commercial stable needs five acres
-  and 100 feet of frontage (note 75a).
+  and 100 feet of frontage (note 75(a); permitted in AR, a major conditional use in AE).
 - Listing-site range "2.5–15 acres": the county range is 2.0–11.35; use the county figures.
 
 ## Comparison fields (Task 2b, ruling R8)
@@ -465,6 +465,26 @@ district, with PUDs excluded because a PUD's approval governs its uses:
 | Bay Hill Estates | RL-3 | Yes: PUD overlay, Ordinances 14 and 15, 2019 (Resolution 46, 2025) | left out |
 | The Preserve | RL-3 | Yes: Phase II of the same PUD; county plat "Bayhill Estates PUD" | left out |
 | Rustic Lakes | AR (63), AE (5) | No: no recorded plat, no PUD in any record read | `allowed`, `pbg-code-78-159`, 2026-12-15 |
+
+**Stable rows and note 75 in full (Task 7 fix round 1).** From the same City Code section
+(`pbg-code-78-159`, Sec. 78-159, Table 21, retrieved 2026-12-15; verbatim extract in
+`.superpowers/sdd/2026-12-15-estate-acreage-batch1/municode-pbg-stables-2026-12-15.md`):
+
+| Table 21 row | AR | AE | Other districts | Note |
+| --- | --- | --- | --- | --- |
+| Stable, Private | P | P | blank (not listed) | 75 |
+| Stable, Commercial | P | C* | blank (not listed) | 75 |
+
+- Note 75(a), Stable, Commercial: "An establishment for the breeding, boarding, training,
+  or raising of horses not necessarily owned by the owners or operators of the
+  establishment, including the rental of horses for riding or other equestrian uses, not
+  including commercial spectator activities", subject to: 1. a minimum road frontage of
+  100 feet; 2. a minimum lot size of five acres; 3. may be operated in conjunction with a
+  residence; 4. "Shall be reviewed as a Major Conditional Use within the AE zoning district."
+- Note 75(b), Stable, Private: the breeding, boarding, training or raising of horses owned
+  by the occupants or owners of the premises; 1. may be permitted as accessory to a
+  single-family dwelling with 12 stalls or less; 2. more than 12 stalls may be a principal
+  structure.
 
 The City zoning map has no PUD symbol (Bay Hill shows as plain RL-3), so "no PUD" rests on
 the county plat names and the City documents read, not on the map. The county's land-use record

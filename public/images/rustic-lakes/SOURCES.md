@@ -2,7 +2,7 @@
 
 ## rustic-lakes-aerial.jpg
 
-- **What:** a crop of Palm Beach County's 2026 aerial photography of Rustic Lakes itself. The window (-80.22101,26.80588,-80.21296,26.80998, WGS84) sits inside the community's plat outline (`src/lib/estates/geometry/rustic-lakes.ts`) (at least 92% of it).
+- **What:** a crop of Palm Beach County's 2026 aerial photography of Rustic Lakes itself. The window (-80.22101,26.80588,-80.21296,26.80998, WGS84) sits inside the community's parcel outline (Rustic Lakes has no recorded plat) (`src/lib/estates/geometry/rustic-lakes.ts`) (at least 92% of it).
 - **Source:** Palm Beach County image service `https://gis.pbcgov.org/image/rest/services/Aerialphotgraphy_2026_WebMercator/ImageServer/exportImage`, exported 2026-12-15 at 2000 x 1140 px (Web Mercator).
 - **Processing:** `node scripts/build-guide-aerials.mjs rustic-lakes`: alpha removed, saturation x1.15, brightness x1.08, JPEG quality 74. Nothing added or removed.
 - **Credit line:** Aerial: Palm Beach County, 2026
