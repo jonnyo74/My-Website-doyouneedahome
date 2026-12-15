@@ -119,6 +119,24 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
         'The streets are numbered courts, 1st Court through 15th Court, and the leading digits of a house number are the court: 603 6th Court is on 6th Court, 1417 14th Court on 14th. House numbers run from 101 to 1526.',
         'Every one of the 43 sales the MLS shows since February 2024 was the same plan: two bedrooms, two and a half baths and 1,236 square feet over two floors. Confirm the plan for any unit you are considering, but it means you are mostly comparing condition and updates, not size.',
       ],
+      photos: [
+        {
+          src: '/images/listings/603-6th-court/02-exterior-front.jpg',
+          width: 2048,
+          height: 1731,
+          alt: 'Front of a Sandalwood Estates townhome: brown mansard-style shingle roof, two upstairs balconies and a wood privacy fence with a gate to the entry patio',
+          caption: 'The street side of 603 6th Court: mansard roof, upstairs balconies and a fenced entry patio.',
+          credit: 'Photo: Magicbox',
+        },
+        {
+          src: '/images/listings/603-6th-court/01-courtyard-1.jpg',
+          width: 2048,
+          height: 1731,
+          alt: 'Fenced patio behind a Sandalwood Estates townhome with a dining table, sliding doors and two upstairs balconies',
+          caption: 'The private patio at 603 6th Court, with sliding doors to the living areas and balconies above.',
+          credit: 'Photo: Magicbox',
+        },
+      ],
       table: {
         label: 'Sandalwood Estates in county records',
         head: ['Court', 'Townhomes', 'House numbers'],
