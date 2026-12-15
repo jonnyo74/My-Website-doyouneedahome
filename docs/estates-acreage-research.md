@@ -530,6 +530,105 @@ The City's 2017 slide also shows what connection would have cost under a special
 assessment (dollar figures, not for copy) and states "No Forced Hookups": connection was
 voluntary.
 
+## Listing scopes (Task 3)
+
+Checked 2026-12-15 against the Ylopo feed (`portal.ylopo.com`), the same feed the site's
+search uses. Code: `src/lib/estates/scopes.ts`; tests and fixture:
+`src/lib/estates/scopes.test.ts`, `scripts/fixtures/estates-ylopo-2026-12-15.json`.
+Listing feeds are a listings source only, never a fact source for the pages.
+
+**Method.** Position first, names second. ZIPs 33412 and 33418 were swept: every active row
+(default residential set: 217 and 336 rows; land: 17 and 14) and the newest sold rows (500
+homes and 55/35 lots each, back to 2025-10 in 33412 and 2026-06 in 33418). Every row was
+placed against the county outlines (`./geometry`, the feed's `addressStandard` position
+first, as the page's own check reads it). Then each candidate name was run alone, active
+and sold, homes and land, and kept only if every row it returned sat inside one of the
+five outlines. None returned a row outside them.
+
+**Autocomplete** (`portal.ylopo.com/api/1.0/autocomplete?q=<name>&partyWebsite=search.doyouneedahome.com`):
+
+| Query | Entries returned (type: value, city) |
+| --- | --- |
+| Bay Hill / Bay Hill Estates | community: Bay Hill Estates (WPB); The Preserve At Bay Hill Estates (WPB); Bay Hill Estates - Stonewall Estates (WPB); Tghe Preserve At Bay Hill Estates (WPB). subdivision: Bay Hill Estates (WPB); The Preserve At Bay Hill Estates (WPB); Bay Hill Estates (Palm Beach Gardens) |
+| Bayhill | community: Bayhill (WPB) |
+| Bayhill Estates, Preserve at Bayhill | nothing |
+| Preserve at Bay Hill | community: The Preserve At Bay Hill Estates; Tghe Preserve At Bay Hill Estates. subdivision: The Preserve At Bay Hill Estates (all WPB) |
+| Stonewal, Stonewall | community: Bay Hill Estates - Stonewall Estates (WPB) |
+| Rustic Lakes | community: Rustic Lakes (WPB). subdivision: Rustic Lakes (WPB); Rustic Lakes, Rustic Lakes Sec 2, Sec 3 (Miami) |
+| Steeplechase | community: Steeplechase (PBG). subdivision: Steeplechase (PBG); Steeplechase (Coral Springs); Steeplechase / Polo Club (Boca Raton); Steeplechase At Eagle Tra (Coral Springs) |
+| Horseshoe Acres | community: Horseshoe Acres (Boca Raton). subdivision: Horseshoe Acres (PBG); Horseshoe Acres West (PBG) |
+| Kramer, Shenandoah | nothing in Palm Beach County |
+| Pineapple Park | neighborhood: Pineapple Park / Ibis (WPB), which also returns Bay Hill Estates and Rustic Lakes; never used |
+
+**Each name run alone** (rows returned: active homes / active land / sold homes / sold land;
+every row inside the outline named):
+
+| Location (city) | Returns |
+| --- | --- |
+| community Bay Hill Estates (WPB) | 8 / 0 / 11 / 0: 7 Bay Hill + 1 Preserve active; 6 + 5 sold |
+| community The Preserve At Bay Hill Estates (WPB) | 1 / 0 / 1 / 0, Preserve |
+| community Bay Hill Estates - Stonewall Estates (WPB) | 1 / 0 / 0 / 0, Bay Hill |
+| community Tghe Preserve At Bay Hill Estates, community Bayhill (WPB) | 0 / 0 / 0 / 0 |
+| subdivision Bay Hill Estates (WPB) | 11 / 0 / 18 / 1: 7 Bay Hill + 4 Preserve active |
+| subdivision Bay Hill Estates (PBG) | 0 / 0 / 42 / 1: 24 Bay Hill + 18 Preserve sold (older closings) |
+| subdivision The Preserve At Bay Hill Estates (WPB) | 0 / 0 / 3 / 0, Preserve |
+| subdivision The Preserve At Bayhill (WPB) | sold 1: 7708 Maywood Crest Drive, Preserve (filed under no other name) |
+| community / subdivision Rustic Lakes (WPB) | 1 / 1 / 0 / 1 and 2 / 2 / 0 / 1 |
+| community / subdivision Rustic Lakes (PBG) | sold 1 and sold 3 (+1 lot) |
+| community Steeplechase (PBG) | 6 / 2 / 38 / 0 |
+| subdivision Steeplechase (PBG) | 5 / 2 / 37 / 1 |
+| subdivision Horseshoe Acres West (PBG) | 1 / 0 / 9 / 0, **Steeplechase** (its plat is Horseshoe Acres West Replat) |
+| subdivision Horseshoe Acres West Repl (Steeplechase) (PBG) | active 1: 8119 Man O War Road, Steeplechase (filed under no other name) |
+| subdivision Steeplechase Horseshoe Acres West (PBG) | sold 1: 5564 Whirlaway Road, Steeplechase |
+| subdivision Horseshoe Acres (PBG) | 0 / 1 / 15 / 1 |
+| community Horseshoe Acres (PBG) | 0 / 0 / 9 / 1 |
+| community Horseshoe Acres Club (PBG) | 0 / 1 / 0 / 0 |
+
+**What the names do not do.** The provider's subdivision key is not the printed
+subdivision: "Stonewal Estates" returns nothing, while "Bay Hill Estates" returns homes
+printed "STONEWAL ESTATES" and "BAYHILL ESTATES". And Bay Hill Estates and The Preserve
+cannot be told apart by name: Preserve homes are printed "BAYHILL ESTATES" (the Preserve's
+own plat), "Bay Hill Estates" and community "BAY HILL ESTATES"; a Bay Hill home (11699
+Blackwoods Lane) is printed "Bayhill Estates". So both scopes accept the whole name family
+and the recorded plat line decides. Mailing cities: Bay Hill, The Preserve and Rustic Lakes
+rows read West Palm Beach or Palm Beach Gardens (ZIP 33412); Steeplechase and Horseshoe
+Acres rows read Palm Beach Gardens (ZIP 33418).
+
+**Live probe of the finished scopes** (2026-12-15; each scope's `scopeProbeUrl`, the widget's
+own six-row search, then the same search un-capped, then the sold searches):
+
+| Scope | Active homes in scope | Widget probe (6 rows) | Active land | Sold homes accepted |
+| --- | --- | --- | --- | --- |
+| Steeplechase | 7, all inside | 6 shown, 0 hidden | 2 | 47 of 47 |
+| Horseshoe Acres | 0 (empty) | empty | 1 (8267 Nashua Drive) | 15 of 15 |
+| Bay Hill Estates | 9 of 13 returned; 4 Preserve hidden by the line | 4 shown, 2 Preserve hidden | 0 (empty) | 33 of 63 (30 are Preserve) |
+| The Preserve | 4 of 11 returned; 7 Bay Hill hidden by the line | 2 shown, 4 Bay Hill hidden | 0 (empty) | 31 of 64 (33 are Bay Hill) |
+| Rustic Lakes | 2, all inside | 2 shown | 2 | 3 of 3 |
+
+Every in-outline active row the ZIP sweep found was returned by its scope. The 64 distinct
+Bay Hill / Preserve sold rows split 33 / 31 by the plat lines, none in both, none in
+neither. No returned row failed the name check (which would make a page read
+"unavailable").
+
+**Leak cases, tested** (`scopes.test.ts`): Preserve rows filed under Bay Hill names stay off
+Bay Hill and the reverse; Ibis rows (including community "THE PRESERVE" in Pineapple Park /
+Ibis) stay off Bay Hill, The Preserve and Rustic Lakes even when moved inside an outline;
+Woodbine (Steeplechase east edge), Hidden Hollow and Square Lake (Horseshoe Acres), Vintage
+Oaks (Bay Hill north end, Rustic Lakes), Avenir and Acreage rows stay out by name even when
+moved inside; a nameless 1.15-acre lot on "86th N Road" whose MLS position is in The
+Acreage but whose fallback geocode lands on Rustic Lakes' 86th Road North stays out; any
+row with a matching name 50 m outside a line is hidden; "Horseshoe Acres West" rows never
+reach Horseshoe Acres.
+
+**Open.** Bay Hill Estates and The Preserve share provider names, so each widget's six
+newest rows include the neighbour's homes, which are hidden: on the probe date the Bay Hill
+widget showed 4 of its 9 homes and The Preserve's 2 of its 4, and either would show the
+empty state if all six rows were the neighbour's. A larger row limit shared by the widget
+and its probe (both sets together were 13 active rows) would close it; that is a widget
+change, not a scope change. Also: a listing filed under a name no agent has used yet will be
+missed until the name is added, and the sold sweep reaches back only to 2025-10 (33412) and
+2026-06 (33418), so rarer older names may exist.
+
 ## Photos
 
 - `Website Folders\Doyouneedphotos` has no folder for any of the five (checked 2026-12-15).
