@@ -847,6 +847,12 @@ export default async function ListingPage({ params }: Props) {
                   <div className="mt-5">
                     <SandalwoodMap />
                   </div>
+                  <p className="mt-4 text-sm">
+                    <Link href="/communities/sandalwood-estates" className="font-semibold text-gold-700 underline-offset-4 hover:underline">
+                      Read the Sandalwood Estates neighborhood guide
+                    </Link>
+                    <span className="text-slate-500">: sales since 2024, how the HOA and roofs work, rules and flood zone.</span>
+                  </p>
                 </div>
               )}
 

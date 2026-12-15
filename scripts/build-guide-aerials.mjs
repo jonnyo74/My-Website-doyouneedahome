@@ -18,6 +18,8 @@ const JOBS = [
   { slug: 'harbour-isles', bbox: '-80.0772,26.8276,-80.0610,26.8358' },
   // The townhouse rows and houses, with West Boynton Beach Boulevard along the south.
   { slug: 'boynton-gardens', bbox: '-80.13548,26.52729,-80.12862,26.53079' },
+  // The 364-townhome plat, Burns Road along the north and the hospital campus at the northwest.
+  { slug: 'sandalwood-estates', bbox: '-80.08947,26.82442,-80.07481,26.83192' },
 ]
 
 async function exportAerial(bbox) {
