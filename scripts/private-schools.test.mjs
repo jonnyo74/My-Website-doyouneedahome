@@ -5,8 +5,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  DATA, SCHOOLS, AREAS, areaOf, knownCity, describe, servesBand, affiliationGroup, allSchoolLinks, formatStreet,
+  DATA, SCHOOLS, AREAS, areaOf, knownCity, describe, servesBand, affiliationGroup, allSchoolLinks, formatStreet, schoolsInArea,
 } from '../src/lib/privateSchools.ts'
+import { matchesSearch } from '../src/lib/schoolSearch.ts'
 
 const MODELS = new Set([
   'independent college-prep', 'faith-based', 'Montessori', 'Waldorf', 'classical', 'International Baccalaureate',
@@ -18,7 +19,7 @@ const MODELS = new Set([
 const LOADED = /\b(best|top[- ]rated|top|elite|premier|prestigious|finest|leading (school|academy|provider|institution)|excellent|excellence|superior|desirable|exclusive|award[- ]winning|#1|number one|highly rated|rated|ranking|ranked|world[- ]class)\b/i
 
 // Hosts that schools use for admissions and tuition forms on their behalf.
-const PLATFORMS = /(^|\.)(ravennahub\.com|ravenna-hub\.com|myschoolapp\.com|blackbaud\.com|finalsite\.com|finalsite\.net|factsmgt\.com|factsmgt\.net|schooladmin\.com|smart\.tuition|smarttuition\.com|sycamoreschool\.com|veracross\.com|opennetworks\.org|schoolmint\.net|jotform\.com|google\.com|wufoo\.com|praxi\.com|sycamoreeducation\.com|gomembers\.com|campusschoolsoftware\.com|schoolsoftware\.com|renweb\.com|geniussis\.com)$/
+const PLATFORMS = /(^|\.)(ravennahub\.com|ravenna-hub\.com|myschoolapp\.com|blackbaud\.com|finalsite\.com|finalsite\.net|factsmgt\.com|factsmgt\.net|schooladmin\.com|smart\.tuition|smarttuition\.com|sycamoreschool\.com|veracross\.com|opennetworks\.org|schoolmint\.net|jotform\.com|google\.com|forms\.gle|wufoo\.com|praxi\.com|sycamoreeducation\.com|gomembers\.com|campusschoolsoftware\.com|schoolsoftware\.com|renweb\.com|geniussis\.com)$/
 
 const root = (u) => new URL(u).hostname.replace(/^www\./, '').split('.').slice(-2).join('.')
 const sameSiteOrPlatform = (u, site) => root(u) === root(site) || PLATFORMS.test(new URL(u).hostname)
@@ -123,4 +124,78 @@ test('directory page copy is neutral and the page is linked', () => {
   }
   assert.match(readFileSync('src/app/sitemap.ts', 'utf8'), /\/private-schools`/)
   assert.match(readFileSync('src/components/Footer.tsx', 'utf8'), /href: '\/private-schools'/)
+})
+
+test('card descriptions read as plain English', () => {
+  const errors = []
+  for (const s of SCHOOLS) {
+    const d = describe(s)
+    if (!d) continue
+    if (/\b(a) [aeiou]/i.test(d) && !/\ba (uni|one|eu)/i.test(d)) errors.push(`${s.id}: "a" before a vowel in "${d}"`)
+    if (/\ban [^aeiou\s]/i.test(d)) errors.push(`${s.id}: "an" before a consonant in "${d}"`)
+    const dup = d.match(/\b(\w+) \1\b/i)
+    if (dup) errors.push(`${s.id}: repeated word "${dup[0]}" in "${d}"`)
+    if (!/\.$/.test(d)) errors.push(`${s.id}: description does not end in a full stop`)
+  }
+  assert.deepEqual(errors, [])
+})
+
+test('no research notes or non-program items reach the page', () => {
+  const NOTE = /\b(DOE|survey|verified|snippet|research|audit|database|record)\b/i
+  const NOT_PROGRAM = /\b(tuition|scholarship|financial|accredit|admission page|programs page|curriculum pages|lunch|summer camp|aftercare|step up)\b/i
+  const errors = []
+  for (const s of SCHOOLS) {
+    if (s.affiliation && /\b(per |;|501\(c\))/i.test(s.affiliation)) errors.push(`${s.id}: affiliation carries a research note: "${s.affiliation}"`)
+    for (const p of s.programs) if (NOT_PROGRAM.test(p.label)) errors.push(`${s.id}: "${p.label}" is not a program`)
+    for (const c of s.campuses) if (c.label && NOTE.test(c.label)) errors.push(`${s.id}: campus label reads as a note: "${c.label}"`)
+  }
+  assert.deepEqual(errors, [])
+  // `note` is internal provenance (why a school outside the DOE list is included). It never reaches the page.
+  assert.doesNotMatch(readFileSync('src/app/private-schools/page.tsx', 'utf8'), /\bnote\b/)
+  assert.doesNotMatch(readFileSync('src/components/privateSchools/PrivateSchoolDirectory.tsx', 'utf8'), /s\.note/)
+})
+
+test('campus-specific grades are not stretched across campuses', () => {
+  const pine = SCHOOLS.find((s) => s.id === 'pine-crest-school')
+  assert.equal(pine.gradeLabel, 'PK–8', 'Pine Crest Boca Raton is PK–8; its high school is in Fort Lauderdale')
+  assert.equal(pine.gradeMax, 8)
+  assert.equal(servesBand(pine, 'high'), false)
+  assert.ok(pine.campuses.every((c) => c.city === 'Boca Raton'))
+  const pbda = SCHOOLS.find((s) => s.id === 'palm-beach-day-academy')
+  const byCity = Object.fromEntries(pbda.campuses.map((c) => [c.city, c.label]))
+  assert.match(byCity['West Palm Beach'], /PK2.*3/)
+  assert.match(byCity['Palm Beach'], /4.*8/)
+})
+
+test('grade spans are valid and the badge matches the numbers', () => {
+  const word = (g) => (g === -1 ? 'PK' : g === 0 ? 'K' : String(g))
+  for (const s of SCHOOLS) {
+    assert.ok(s.gradeMin >= -1 && s.gradeMax <= 12 && s.gradeMin <= s.gradeMax, `${s.id}: ${s.gradeMin}–${s.gradeMax}`)
+    assert.match(s.gradeLabel, new RegExp(`^${word(s.gradeMin)}[0-9]?(–${word(s.gradeMax)})?$`), `${s.id}: badge ${s.gradeLabel}`)
+  }
+})
+
+test('search ignores punctuation and case and finds every campus city', () => {
+  assert.ok(matchesSearch("Saint Andrew's School Boca Raton", 'st andrews'))
+  assert.ok(matchesSearch("Saint Andrew's School", 'SAINT-ANDREWS'))
+  assert.ok(matchesSearch("St. Joan of Arc School", 'saint joan'))
+  assert.ok(matchesSearch('High School and Beis Medrash Yeshiva Tiferes Torah', 'beis-medrash'))
+  assert.ok(matchesSearch('Fusion Academy  Palm Beach Gardens', '  palm   beach  gardens '))
+  assert.ok(matchesSearch("Saint Andrew's School Boca Raton", 'boca andr'))
+  assert.ok(!matchesSearch('Pine Crest School Boca Raton', 'stuart'))
+  assert.ok(matchesSearch('anything', '   '))
+  for (const s of SCHOOLS.filter((x) => x.campuses.length > 1)) {
+    for (const c of s.campuses) assert.ok(matchesSearch(`${s.name} ${s.campuses.map((k) => `${k.label ?? ''} ${k.street}, ${k.city}`).join(' ')}`, c.city), `${s.id} not found by ${c.city}`)
+  }
+})
+
+test('schools are alphabetical within each area and every area anchor is unique', () => {
+  const anchors = new Set()
+  for (const key of Object.keys(AREAS)) {
+    const names = schoolsInArea(key).map((s) => s.name)
+    assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)), `${key} is not alphabetical`)
+    const id = `area-${key}`
+    assert.ok(!anchors.has(id)); anchors.add(id)
+  }
+  assert.equal(SCHOOLS.filter((s) => areaOf(s)).length, SCHOOLS.length, 'a school has no area')
 })

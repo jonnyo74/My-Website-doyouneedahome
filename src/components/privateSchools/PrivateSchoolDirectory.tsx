@@ -3,6 +3,7 @@
 import ExtLink from '@/components/ExtLink'
 import { trackEvent } from '@/lib/analytics'
 import { areaAnchor, type AreaKey } from '@/lib/privateSchoolAreas'
+import { matchesSearch } from '@/lib/schoolSearch'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 
@@ -32,7 +33,6 @@ export interface SchoolEntry {
   /** Filter bucket for the affiliation. */
   affiliationGroup: string
   description: string
-  note?: string
   website: string
   admissionsUrl: string | null
   tuitionUrl: string | null
@@ -57,12 +57,10 @@ const selectCls =
   'mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-gold-600 focus:outline-none focus:ring-2 focus:ring-gold-600/30'
 const labelCls = 'block text-xs font-semibold uppercase tracking-wider text-slate-600'
 const linkCls =
-  'inline-flex items-center gap-1 text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
+  'inline-flex min-h-[40px] items-center gap-1 text-sm font-semibold text-gold-600 underline-offset-4 hover:text-gold-700 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
 
 // The description already names the affiliation, so "faith-based" would only repeat it.
 const chips = (s: SchoolEntry) => (s.affiliation ? s.models.filter((m) => m !== 'faith-based') : s.models)
-
-const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
 
 export default function PrivateSchoolDirectory({
   schools,
@@ -81,27 +79,12 @@ export default function PrivateSchoolDirectory({
   const [aff, setAff] = useState('')
   const [query, setQuery] = useState('')
 
-  const q = norm(query.trim())
   const visible = (s: SchoolEntry) =>
     (!area || s.area === area) &&
     (!band || s.bands.includes(band)) &&
     (!model || s.models.includes(model)) &&
     (!aff || s.affiliationGroup === aff) &&
-    (!q || norm(`${s.name} ${s.campuses.join(' ')}`).includes(q))
-
-  const shown = schools.filter(visible).length
-  const filtered = Boolean(area || band || model || aff || q)
-  const reset = () => {
-    trackEvent('private_school_filter', { filter: 'reset', value: 'all' })
-    setArea('')
-    setBand('')
-    setModel('')
-    setAff('')
-    setQuery('')
-  }
-
-  const onOutbound = (s: SchoolEntry, linkType: 'website' | 'admissions' | 'tuition') =>
-    trackEvent('private_school_outbound', { school_id: s.id, link_type: linkType, area: s.area })
+    matchesSearch(`${s.name} ${s.campuses.join(' ')}`, query)
 
   // Filter engagement. Select values are fixed option ids, never free text; the
   // search box reports only that it was used, once per page view, not what was typed.
@@ -116,11 +99,33 @@ export default function PrivateSchoolDirectory({
     }
   }
 
+  const shown = schools.filter(visible).length
+  const active: { key: string; label: string; clear: () => void }[] = [
+    area && { key: 'area', label: `Area: ${areas.find((a) => a.key === area)?.label ?? area}`, clear: () => { setArea(''); onFilter('area', '') } },
+    band && { key: 'grades', label: `Grades: ${BAND_OPTIONS.find((b) => b.id === band)?.label ?? band}`, clear: () => { setBand(''); onFilter('grades', '') } },
+    model && { key: 'program', label: `Program: ${model}`, clear: () => { setModel(''); onFilter('program', '') } },
+    aff && { key: 'affiliation', label: `Affiliation: ${affiliationGroups.find((g) => g.id === aff)?.label ?? aff}`, clear: () => { setAff(''); onFilter('affiliation', '') } },
+    query.trim() && { key: 'search', label: `Search: “${query.trim()}”`, clear: () => setQuery('') },
+  ].filter(Boolean) as { key: string; label: string; clear: () => void }[]
+  const reset = () => {
+    trackEvent('private_school_filter', { filter: 'reset', value: 'all' })
+    setArea('')
+    setBand('')
+    setModel('')
+    setAff('')
+    setQuery('')
+  }
+
+  const onOutbound = (s: SchoolEntry, linkType: 'website' | 'admissions' | 'tuition') =>
+    trackEvent('private_school_outbound', { school_id: s.id, link_type: linkType, area: s.area })
+
   return (
     <div>
       <form
+        id="directory-filters"
         role="search"
         aria-label="Filter the private school directory"
+        tabIndex={-1}
         onSubmit={(e) => e.preventDefault()}
         className="grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-5"
       >
@@ -165,25 +170,59 @@ export default function PrivateSchoolDirectory({
         </label>
       </form>
 
+      <nav aria-label="Jump to an area" className="mt-4">
+        <ul className="flex flex-wrap gap-2">
+          {areas.map((a) => {
+            const n = schools.filter((x) => x.area === a.key && visible(x)).length
+            return (
+              <li key={a.key}>
+                {n > 0 ? (
+                  <a href={`#${areaAnchor(a.key as AreaKey)}`} className="inline-flex min-h-[40px] items-center rounded-full border px-3.5 text-sm font-medium transition border-slate-300 bg-white text-slate-900 hover:border-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600">
+                    {a.label}&nbsp;<span className="text-slate-600">({n})</span>
+                  </a>
+                ) : (
+                  <span aria-disabled="true" className="inline-flex min-h-[40px] items-center rounded-full border border-dashed px-3.5 text-sm border-slate-200 text-slate-400">
+                    {a.label}&nbsp;(0)
+                  </span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-600" aria-live="polite">
+        <p className="text-sm text-slate-600" aria-live="polite" aria-atomic="true">
           Showing <strong className="text-slate-900">{shown}</strong> of {schools.length} schools, listed alphabetically within each area.
         </p>
-        {filtered && (
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-900 transition hover:border-slate-900"
-          >
-            Clear filters
-          </button>
-        )}
       </div>
+      {active.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">Active filters</span>
+          <ul className="flex flex-wrap gap-2">
+            {active.map((f) => (
+              <li key={f.key}>
+                <button type="button" onClick={f.clear} className="inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3.5 text-sm transition border-slate-300 bg-white text-slate-900 hover:border-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600">
+                  {f.label}
+                  <span aria-hidden="true">×</span>
+                  <span className="sr-only">(remove this filter)</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" onClick={reset} className="min-h-[40px] px-2 text-sm font-semibold underline underline-offset-4 text-gold-600 hover:text-gold-700">
+            Clear all
+          </button>
+        </div>
+      )}
 
       {shown === 0 && (
-        <p className="mt-8 rounded-2xl border border-dashed border-slate-300 p-6 text-center text-slate-600">
-          No school in the directory matches every filter. Try removing one.
-        </p>
+        <div className="mt-8 rounded-2xl border border-dashed border-slate-300 p-6 text-center text-slate-600">
+          <p>No school in the directory matches every filter. Remove one, or clear them all.</p>
+          <button type="button" onClick={reset} className="mt-3 min-h-[40px] text-sm font-semibold underline underline-offset-4 text-gold-600 hover:text-gold-700">
+            Clear all filters
+          </button>
+        </div>
       )}
 
       {areas.map((a) => {
@@ -213,7 +252,7 @@ export default function PrivateSchoolDirectory({
                     <ul className="mt-2 space-y-0.5 text-sm text-slate-600">
                       {s.campuses.map((c) => <li key={c}>{c}</li>)}
                     </ul>
-                    <p className="mt-3 text-sm leading-6 text-slate-700">{s.description}</p>
+                    {s.description && <p className="mt-3 text-sm leading-6 text-slate-700">{s.description}</p>}
                     {chips(s).length > 0 && (
                       <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Program type">
                         {chips(s).map((m) => (
@@ -221,8 +260,7 @@ export default function PrivateSchoolDirectory({
                         ))}
                       </ul>
                     )}
-                    {s.note && <p className="mt-3 text-xs leading-5 text-slate-600">{s.note}</p>}
-                    <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-100 pt-4">
+                    <div className="mt-auto flex flex-wrap gap-x-5 border-t border-slate-100 pt-2">
                       <ExtLink href={s.website} {...ext} className={linkCls} onClick={() => onOutbound(s, 'website')}>
                         School website<span aria-hidden="true">↗</span>
                         <span className="sr-only"> for {s.name} (opens in a new tab)</span>
@@ -256,6 +294,11 @@ export default function PrivateSchoolDirectory({
                 ))}
               </p>
             )}
+            <p className="mt-4 text-right text-sm">
+              <a href="#directory-filters" className="inline-flex min-h-[40px] items-center font-semibold underline-offset-4 hover:underline text-gold-600 hover:text-gold-700">
+                Back to filters <span aria-hidden="true">↑</span>
+              </a>
+            </p>
           </section>
         )
       })}

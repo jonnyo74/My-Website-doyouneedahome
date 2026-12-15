@@ -108,6 +108,8 @@ for (const members of groups.values()) {
   rec.gradeLabel = gradeLabel(rec.gradeMin, rec.gradeMax)
   if (c.supplementary) rec.note = c.supplementary
   Object.assign(rec, overrides[rec.id] ?? {})
+  // An override of null removes the field (a note that no longer applies).
+  for (const [k, v] of Object.entries(rec)) if (v === null && k === 'note') delete rec[k]
   if (rec.exclude) { skipped.push({ key: members.map((m) => m.r.key).join('+'), doeName: rec.name, status: 'excluded in review', notes: rec.exclude }); continue }
   schools.push(rec)
 }
