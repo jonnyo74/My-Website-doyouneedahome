@@ -36,8 +36,11 @@ const OVERPASS_ENDPOINTS = [
   'https://overpass.kumi.systems/api/interpreter',
 ]
 
-/** Two race rounds of up to 20s each need more than the platform default. */
-export const maxDuration = 60
+/** Two race rounds plus the pause stay under ~21s; 30s leaves headroom. */
+export const maxDuration = 30
+
+const FIRST_ROUND_MS = 12_000
+const RETRY_ROUND_MS = 8_000
 
 /** How long a mirror gets before the next one is started alongside it. */
 const HEDGE_DELAY_MS = 1_500
@@ -108,10 +111,10 @@ async function queryEndpoint(
 
 /** First valid answer wins. Later mirrors only start if earlier ones are slow
  *  or have already failed, so a healthy primary costs one upstream request. */
-async function queryOverpass(query: string): Promise<OverpassElement[]> {
+async function queryOverpass(query: string, ceilingMs: number): Promise<OverpassElement[]> {
   const controller = new AbortController()
   // Hard ceiling on the whole race, so a property can never wait longer than this.
-  const ceiling = setTimeout(() => controller.abort(), 20_000)
+  const ceiling = setTimeout(() => controller.abort(), ceilingMs)
 
   const attempts = OVERPASS_ENDPOINTS.map(
     (endpoint, index) =>
@@ -166,9 +169,14 @@ out geom qt;`
   // slow (seen on the audit day: 500 / 502 / DB-socket errors at once). One
   // short pause and a second round recovers most of those without the visitor
   // ever seeing a failure.
-  const elements = await queryOverpass(query).catch(async () => {
+  //
+  // Budgets are deliberately short: 12s for the first round and 8s for the
+  // retry, so a visitor hears "unavailable" in about 21s at worst rather than
+  // waiting 40s for an upstream that is plainly down. (A healthy answer for the
+  // 250 m box takes a few seconds.)
+  const elements = await queryOverpass(query, FIRST_ROUND_MS).catch(async () => {
     await new Promise((resolve) => setTimeout(resolve, 1_000))
-    return queryOverpass(query)
+    return queryOverpass(query, RETRY_ROUND_MS)
   })
 
   const buildings: BuildingFootprint[] = []
