@@ -32,7 +32,10 @@ export const MAX_SHADOW_LENGTH_M = 250
 
 /** Overpass fetch radius around the property, and the cap on how many
  *  buildings we will project. Both keep mobile responsive — see README. */
-export const FEATURE_FETCH_RADIUS_M = 400
+/* Cut from 400 m on 2026-12-15: query time scales with area and the one public
+ *  Overpass mirror still answering took ~10 s for the 400 m box. Exposure only
+ *  looks 90 m out; what is lost is the far tail of very long low-sun shadows. */
+export const FEATURE_FETCH_RADIUS_M = 250
 export const MAX_SHADOW_BUILDINGS = 220
 
 /** Radius within which a building can plausibly shade the property's yard.
