@@ -20,6 +20,8 @@ const JOBS = [
   { slug: 'boynton-gardens', bbox: '-80.13548,26.52729,-80.12862,26.53079' },
   // The 364-townhome plat, Burns Road along the north and the hospital campus at the northwest.
   { slug: 'sandalwood-estates', bbox: '-80.08947,26.82442,-80.07481,26.83192' },
+  // The 584 townhomes, framed on MLS rooftop positions with padding (no recorded plat line pulled yet).
+  { slug: 'garden-lakes', bbox: '-80.1150,26.8405,-80.1035,26.8465' },
 ]
 
 async function exportAerial(bbox) {
