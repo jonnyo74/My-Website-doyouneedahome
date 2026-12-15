@@ -29,6 +29,7 @@ All checks were made on **2026-12-15** unless a different date is given.
 | `osrm` | `https://router.project-osrm.org/route/v1/driving/...` | Free-flow drive estimate (OpenStreetMap road data, car profile, no traffic) |
 | `pbc-aerial-2026` | `https://gis.pbcgov.org/image/rest/services/Aerialphotgraphy_2026_WebMercator/ImageServer` | County 2026 aerial photography (hero images; also read for visible features) |
 | `pbg-annex-2017` | `https://www.pbgfl.gov/DocumentCenter/View/6266` (dated October 25, 2017) | City of Palm Beach Gardens annexation town hall presentation for Rustic Lakes, Bayhill Estates and The Preserve at Bayhill Estates (70 slides; City Engineer's water/sewer map and roadway photos) |
+| `pbg-code-78-159` | `https://library.municode.com/fl/palm_beach_gardens/codes/code_of_ordinances?nodeId=SPBLADERE_CH78LADE_ARTIVZODI_S78-159PEUSMIMACOUSPRUS` (read 2026-12-15 by the controller in a real browser; verbatim extract in `.superpowers/sdd/2026-12-15-estate-acreage-batch1/municode-pbg-stables-2026-12-15.md`) | City of Palm Beach Gardens Code, Sec. 78-159, Table 21: "Stable, Private" is P in AR and AE only; 78-159(d) prohibits any unlisted use; note 75 (private stable accessory to a single-family home, 12 stalls or fewer) |
 | `pbg-zoning-map` (research only) | `https://pbgfl.gov/DocumentCenter/View/21754/Color_Blind_Zoning_06032025v2` (ArcGIS Pro GeoPDF, created 2026-06-04, "Source: PBG GIS Department") | City zoning map. The PDF carries its own georeference (State Plane Florida East), so each lot centroid was placed on it and the district colour read against the legend |
 | `pbg-res-46-2025` (research only) | City Resolution 46, 2025 (Laserfiche `lf.pbgfl.com`, document 5829516), adopted July 10, 2025 | Bay Hill Estates Pod 3 site plan amendment; recites the annexation and the 2019 zoning ordinances |
 | `flwmi` | `https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer/0` | Florida Department of Health water-management inventory: per parcel, wastewater (septic/sewer) and drinking water (well/public), each graded Known, Likely or Somewhat Likely, with source and year |
@@ -48,8 +49,9 @@ ArcGIS Online organisation, `services7.arcgis.com/6SeXQWrXePwcXtEx`, holds parks
 boundaries only), but its zoning map PDF is a georeferenced GeoPDF (`pbg-zoning-map`).
 The City's Code of Ordinances and Land Development Regulations are published only on
 Municode (`library.municode.com`, `api.municode.com`), which answers automated requests
-with HTTP 403 or a Cloudflare challenge; the challenge was not worked around, so no LDR
-section text was read. Zoneomics and similar mirrors are not primary sources and were not
+with HTTP 403 or a Cloudflare challenge; the challenge was not worked around. Fix round 1
+(ruling R11): the controller read Sec. 78-159 and Table 21 in a real browser, where
+Municode loads with no challenge, and supplied the verbatim text (`pbg-code-78-159`). Zoneomics and similar mirrors are not primary sources and were not
 used. City resolutions were read as text from the City's Laserfiche WebLink
 (`lf.pbgfl.com`), which needs no agreement.
 
@@ -182,8 +184,9 @@ Not on the page (unverified; drop or ask):
   at the entranceways; the number of manned gates is not stated).
 - Sewer versus septic for a given lot: 88 homes have Health Department septic records and
   none a sewer record, but the rest are estimates (see "Water and sewer" below). Ask.
-- What the RE (Residential Estate) district allows for horses, other animals and
-  outbuildings: the zoning is on the City map, the LDR text was not read. Ask the City.
+- Horses: the lots are zoned RE (City map) and City Code Table 21 lists no stable in RE, so
+  stables are not permitted (Sec. 78-159(d)); recorded now as `not-allowed`. Recorded
+  covenants can add rules of their own (Clerk records not opened): ask.
 - Whether any membership in the association is mandatory (no primary source read).
 - Amenities beyond roads, canals and common elements: none found in the records.
 - Teardown and rebuild activity: the 2025 year-built record suggests new construction, but a
@@ -215,9 +218,9 @@ Not on the page:
 - Gates: no gate tract, guard gate or improvement district appears in the records or the
   City list for Horseshoe Acres, and no City document shows one. Ask or check on the
   ground before saying "gated".
-- Equestrian use: no parcel carries an agricultural or equestrian classification. The
-  zoning is RE (City map); what RE allows for horses is LDR text not read, and deed
-  restrictions are Clerk records. Ask.
+- Equestrian use: no parcel carries an agricultural or equestrian classification; the
+  zoning is RE (City map), where Table 21 lists no stable, so `not-allowed` is recorded.
+  Deed restrictions are Clerk records: ask.
 - Deed restrictions and how the club enforces them (Clerk record not opened); whether
   membership in Horseshoe Acres Club, Inc. is mandatory.
 - Septic versus sewer per lot: 74 homes have Health Department septic records and two
@@ -266,7 +269,9 @@ Not on the page:
   City treats both as the "Bay Hill Estates PUD" (Phase I and Phase II, Resolution 46,
   2025), which is a zoning label, not a shared association or scope. The pages keep them
   separate.
-- What RL-3 under the PUD allows for horses (LDR text not read).
+- Horses: no equestrian fact. The lots are RL-3 (where Table 21 lists no stable) but sit
+  under the Bay Hill Estates PUD overlay (Ordinances 14 and 15, 2019), whose approval
+  governs uses. Ask the City what the PUD allows, and check the covenants.
 - Plans and timing for the 34 vacant Plat 3A lots; the owner's name is a developer, so no
   link or name in copy.
 - Vintage Oaks townhouses at the Northlake end sit inside the original plat outline; whether
@@ -317,7 +322,9 @@ Not on the page:
 - Sewer for every home: 108 of 194 homes are on county sewer by the utility's own records
   (FDOH inventory, 2014 and 2017), none is a known septic, the rest are unknown. Not enough
   for a community value under the rule. Ask, or the next utility data release may settle it.
-- What RL-3 under the PUD allows for animals (LDR not read).
+- Horses and other animals: no equestrian fact, because the City treats The Preserve as
+  Phase II of the Bay Hill Estates PUD, whose approval governs uses. Ask the City and the
+  association.
 
 ## Rustic Lakes
 
@@ -367,9 +374,9 @@ Verified:
 
 Not on the page:
 
-- Gated: now recorded from the City's 2017 presentation photo (swing gates and a call box,
-  no guard). Whether the gates are kept closed today, and who runs them, is not recorded.
-  Ask.
+- Gated: no City or County record states a gate. The City's 2017 presentation photographs
+  the entrance (slide 22), but a photo is not a record (fix round 1 ruling), so no gate
+  fact. Ask whether there is a gate, whether it is kept closed, and who runs it.
 - The association's legal name and status (Sunbiz refused; the City list's row is truncated
   and an "inactive, administrative dissolution" note sits next to it in the PDF layout, which
   may belong to the neighbouring entry). Confirm before naming the association.
@@ -377,11 +384,11 @@ Not on the page:
   lots as easements). Ask.
 - Well versus county water for a given lot: the community is mixed (see "Water and
   sewer"); ask per address.
-- Whether horses are permitted on every lot: the zoning is AR (63 lots) with a few AE lots
-  on 81st Court North (City map), and three lots are classified agricultural equestrian;
-  what AR and AE allow is LDR text not read, and deed restrictions are Clerk records. Ask
-  the City and the association. The 2017 annexation town hall took residents' questions
-  on keeping horses and other animals; the answers are not in the slides.
+- Horses on a given lot: the zoning is AR (63 lots) with a few AE lots on 81st Court North
+  (City map), and Table 21 permits a private stable in both (note 75: accessory to a home,
+  12 stalls or fewer), so `allowed` is recorded. Recorded covenants can restrict further
+  (Clerk records not opened): ask the association. A commercial stable needs five acres
+  and 100 feet of frontage (note 75a).
 - Listing-site range "2.5–15 acres": the county range is 2.0–11.35; use the county figures.
 
 ## Comparison fields (Task 2b, ruling R8)
@@ -445,9 +452,22 @@ each lot centroid on the map, and the colour there is matched to the legend.
 | The Preserve | 194 | RL-3: 192; one centroid on the CONS edge and one on a map label. Same PUD overlay (Resolution 46, 2025). |
 | Rustic Lakes | 68 | AR, Agricultural Residential: 63; the other five, all on 81st Court North, fall on the map's AE (Agricultural Estate) hatching or a label |
 
-Equestrian is **left out of `facts.ts` for every community**: the district is known, but
-what each district allows for horses and other animals is in the City's LDR text, which
-could not be read from a primary source (Municode refused). The county's land-use record
+**Equestrian (fix round 1, ruling R11).** City Code Sec. 78-159 and Table 21
+(`pbg-code-78-159`, read 2026-12-15): "Stable, Private" is permitted (P) in AR and AE and
+listed in no other district; 78-159(d) makes any unlisted use prohibited; note 75 allows a
+private stable accessory to a single-family home with 12 stalls or fewer. Applied by
+district, with PUDs excluded because a PUD's approval governs its uses:
+
+| Community | District | PUD? | Fact |
+| --- | --- | --- | --- |
+| Steeplechase | RE | No: plat "Horseshoe Acres West Replat", no PUD in any record read | `not-allowed`, `pbg-code-78-159`, 2026-12-15 |
+| Horseshoe Acres | RE | No: unrecorded plat and Shenandoah Addition, no PUD in any record read | `not-allowed`, `pbg-code-78-159`, 2026-12-15 |
+| Bay Hill Estates | RL-3 | Yes: PUD overlay, Ordinances 14 and 15, 2019 (Resolution 46, 2025) | left out |
+| The Preserve | RL-3 | Yes: Phase II of the same PUD; county plat "Bayhill Estates PUD" | left out |
+| Rustic Lakes | AR (63), AE (5) | No: no recorded plat, no PUD in any record read | `allowed`, `pbg-code-78-159`, 2026-12-15 |
+
+The City zoning map has no PUD symbol (Bay Hill shows as plain RL-3), so "no PUD" rests on
+the county plat names and the City documents read, not on the map. The county's land-use record
 shows three Rustic Lakes lots classified "AG Classification EQUESTRIAN" and nine more in
 other agricultural classes (`pao-parcels`): horses are kept there today, but that is a
 tax classification, not a rule. The City's 2017 annexation presentation lists Rustic Lakes
@@ -463,12 +483,12 @@ City or County records only.
 | --- | --- | --- |
 | Steeplechase | Guard booths at the entranceways, owned by the association, on district-privatized roads (`oppaga-snid`). | `guard` (unchanged) |
 | Bay Hill Estates | City list: "Gatehouse Bay Hill Estates Property Associates, Guard Gate, 9100 Bay Hill Drive", 24/7 (`pbg-hoa-list`, entries updated 4/24/2026). Resolution 46, 2025 also requires an emergency entrance gate at 120th Avenue North for Pod 3. | `guard` (unchanged) |
-| Rustic Lakes | The City's 2017 presentation, slide 22 "Roadway Ownership", photographs the Rustic Lakes entrance: a "RUSTIC LAKES" sign, swing gates on both sides of the road and a call-box pedestal in the median (`pbg-annex-2017`). No guard appears in any record. | `gate`, `pbg-annex-2017`, 2017-10-25 |
+| Rustic Lakes | No City or County record states a gate. The City's 2017 presentation, slide 22 "Roadway Ownership", photographs the entrance, but reading a gate from a photo is image inference (fix round 1 ruling). | left out (buyer question) |
 | Horseshoe Acres | No gate in the City list, the parcel records (no gate tract) or any City document found. | left out |
 | The Preserve | No gate row in the City list (the Bay Hill gatehouse row names the Bay Hill association only). | left out |
 
-The `gated-estate` rule needs a gate **and** an association of record (the category is an
-association-run entrance), so Rustic Lakes' gate does not make it a gated estate.
+The `gated-estate` rule (fix round 1 ruling): a gate fact of `guard` or `gate` and a median
+lot of at least 1 acre (`GATED_ESTATE_MIN_MEDIAN_ACRES`).
 
 ### Association type
 
@@ -532,10 +552,9 @@ voluntary.
   realigned roads, a preserve, an emergency gate on 120th Avenue North and a planned
   sewer system. The owner is a developer, so no name in copy.
 - Drive times are a stated free-flow estimate (`osrm`), not a measured drive.
-- Task 2b: equestrian rules need the City's LDR text (Municode refuses automated
-  requests). If John can read the AR, AE, RE and RL-3 animal provisions (or the 2019
-  ordinances that created AR/AE for Rustic Lakes) and send the section numbers, the
-  equestrian facts can be filled.
+- Task 2b fix round 1: equestrian is filled from Sec. 78-159 / Table 21 except in the Bay
+  Hill Estates PUD. Reading Ordinances 14 and 15, 2019 (the PUD's use list) would settle
+  Bay Hill Estates and The Preserve.
 - Task 2b: The Preserve's sewer (108 of 194 homes on county sewer by utility record, the
   rest unknown) and Steeplechase/Horseshoe Acres sewer (septic records for part of each)
   stay out under the rule; a later FDOH release or the utilities' own sewer GIS would settle

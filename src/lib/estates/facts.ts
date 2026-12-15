@@ -161,16 +161,18 @@ export const RURAL_MIN_MEDIAN_ACRES = 2
 export const ESTABLISHED_MAX_FIRST_BUILT = 1990
 /** large-lot-golf, and the floor for any acreage category: median lot of at least this many acres. */
 export const LARGE_LOT_MIN_MEDIAN_ACRES = 0.5
+/** gated-estate: a guard or gate fact and a median lot of at least this many acres. */
+export const GATED_ESTATE_MIN_MEDIAN_ACRES = 1
 
 /**
  * The lifestyle categories the facts support, in the hub's order. Every row's
  * `lifestyles` is this function's output; the tests hold them equal.
  *   rural-acreage        median lot ≥ RURAL_MIN_MEDIAN_ACRES and no guard gate
- *   gated-estate         a guard or gate fact other than 'none', and an association of record
- *                        (the category is an association-run entrance, not any gate on a rural road)
+ *   gated-estate         a gate fact of 'guard' or 'gate' and median ≥ GATED_ESTATE_MIN_MEDIAN_ACRES
  *   equestrian           equestrian allowed or restricted
  *   large-lot-golf       a course in the community (requirement not 'none') and median ≥ LARGE_LOT_MIN_MEDIAN_ACRES;
- *                        a course not yet open qualifies only with its status recorded
+ *                        a golf fact that names a course qualifies only with its status recorded
+ *                        (open, under construction or planned), so copy can say which
  *   established-acreage  oldest home ≤ ESTABLISHED_MAX_FIRST_BUILT and median ≥ LARGE_LOT_MIN_MEDIAN_ACRES
  *   land-custom          vacant lots ≥ LAND_CUSTOM_MIN_VACANT, or a custom-build fact
  */
@@ -178,9 +180,10 @@ export function deriveLifestyles(f: EstateFacts): EstateCommunity['lifestyles'] 
   const median = f.lots?.value.medianAcres ?? 0
   const out: EstateCommunity['lifestyles'] = []
   if (f.lots && median >= RURAL_MIN_MEDIAN_ACRES && f.gate?.value !== 'guard') out.push({ key: 'rural-acreage', because: 'lots' })
-  if (f.gate && f.gate.value !== 'none' && f.association) out.push({ key: 'gated-estate', because: 'gate' })
+  if ((f.gate?.value === 'guard' || f.gate?.value === 'gate') && median >= GATED_ESTATE_MIN_MEDIAN_ACRES) out.push({ key: 'gated-estate', because: 'gate' })
   if (f.equestrian && f.equestrian.value !== 'not-allowed') out.push({ key: 'equestrian', because: 'equestrian' })
-  if (f.golf && f.golf.value.requirement !== 'none' && median >= LARGE_LOT_MIN_MEDIAN_ACRES) out.push({ key: 'large-lot-golf', because: 'golf' })
+  const golfStated = f.golf && f.golf.value.requirement !== 'none' && (!f.golf.value.course || f.golf.value.status)
+  if (golfStated && median >= LARGE_LOT_MIN_MEDIAN_ACRES) out.push({ key: 'large-lot-golf', because: 'golf' })
   if (f.yearBuilt && f.yearBuilt.value.min <= ESTABLISHED_MAX_FIRST_BUILT && median >= LARGE_LOT_MIN_MEDIAN_ACRES) out.push({ key: 'established-acreage', because: 'yearBuilt' })
   if (f.customBuild?.value === true) out.push({ key: 'land-custom', because: 'customBuild' })
   else if ((f.lots?.value.vacant ?? 0) >= LAND_CUSTOM_MIN_VACANT) out.push({ key: 'land-custom', because: 'lots' })
@@ -266,6 +269,9 @@ const FLAGSHIPS: EstateCommunity[] = [
       // association owns the guard booths and pays for security (OPPAGA review).
       gate: { value: 'guard', source: 'oppaga-snid', asOf: CHECKED },
       association: { value: { legalName: 'Steeplechase Property Owners Association, Inc.' }, source: 'pbg-snid', asOf: CHECKED },
+      // City zoning map: all 324 lots RE, no PUD (plat Horseshoe Acres West Replat). Table 21
+      // lists no stable in RE, and Sec. 78-159(d) prohibits unlisted uses.
+      equestrian: { value: 'not-allowed', source: 'pbg-code-78-159', asOf: CHECKED },
       golf: NO_COURSE,
       lots: countyLots('steeplechase'),
       yearBuilt: countyYearBuilt('steeplechase'),
@@ -282,6 +288,8 @@ const FLAGSHIPS: EstateCommunity[] = [
     name: 'Horseshoe Acres',
     facts: {
       association: { value: { legalName: 'Horseshoe Acres Club, Inc.' }, source: 'pbg-hoa-list', asOf: CHECKED },
+      // City zoning map: all 152 lots RE, no PUD. No stable in RE (Table 21; Sec. 78-159(d)).
+      equestrian: { value: 'not-allowed', source: 'pbg-code-78-159', asOf: CHECKED },
       golf: NO_COURSE,
       lots: countyLots('horseshoe-acres'),
       yearBuilt: countyYearBuilt('horseshoe-acres'),
@@ -310,6 +318,8 @@ const FLAGSHIPS: EstateCommunity[] = [
         source: 'triple-stick',
         asOf: CHECKED,
       },
+      // No equestrian fact: the lots are RL-3 under the Bay Hill Estates PUD overlay
+      // (Ordinances 14 and 15, 2019), whose approval governs uses, not Table 21 alone.
       lots: countyLots('bay-hill-estates'),
       yearBuilt: countyYearBuilt('bay-hill-estates'),
       waterUtility: COUNTY_WATER,
@@ -329,7 +339,8 @@ const FLAGSHIPS: EstateCommunity[] = [
     mailingCity: 'West Palm Beach',
     zip: '33412',
     // No gate fact, no course tied to it by a primary source, no vacant lots, and homes
-    // from 2008 on: no category applies.
+    // from 2008 on: no category applies. No equestrian fact: the City treats it as Phase II
+    // of the Bay Hill Estates PUD, whose approval governs uses.
     facts: {
       association: { value: { legalName: 'Preserve at Bay Hill Estates HOA, Inc.' }, source: 'pao-parcels', asOf: PARCELS },
       lots: countyLots('preserve-at-bay-hill-estates'),
@@ -350,9 +361,9 @@ const FLAGSHIPS: EstateCommunity[] = [
     zip: '33412',
     // No association fact: the association's legal name and status are unsettled.
     facts: {
-      // The City's 2017 annexation presentation shows the Rustic Lakes entrance with
-      // swing gates and a call box; no record shows a guard.
-      gate: { value: 'gate', source: 'pbg-annex-2017', asOf: ANNEX_2017 },
+      // City zoning map: AR (63 lots) and AE (5 on 81st Court North). Code Table 21 permits
+      // a private stable in both (note 75: accessory to a home, 12 stalls or fewer).
+      equestrian: { value: 'allowed', source: 'pbg-code-78-159', asOf: CHECKED },
       golf: NO_COURSE,
       // The lot set is inferred from legal descriptions (no recorded plat): "about".
       lots: countyLots('rustic-lakes', { approximate: true }),

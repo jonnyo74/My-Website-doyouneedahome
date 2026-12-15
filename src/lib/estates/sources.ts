@@ -86,6 +86,10 @@ export const SOURCES: Record<SourceId, { label: string; url: string }> = {
     label: 'Florida Department of Health: Florida Water Management Inventory (drinking water and wastewater by parcel)',
     url: 'https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer/0',
   },
+  'pbg-code-78-159': {
+    label: 'City of Palm Beach Gardens Code, Sec. 78-159, Table 21',
+    url: 'https://library.municode.com/fl/palm_beach_gardens/codes/code_of_ordinances?nodeId=SPBLADERE_CH78LADE_ARTIVZODI_S78-159PEUSMIMACOUSPRUS',
+  },
   'pbg-annex-2017': {
     label: 'City of Palm Beach Gardens: annexation town hall presentation for Rustic Lakes, Bayhill Estates and The Preserve at Bayhill Estates (October 25, 2017)',
     url: 'https://www.pbgfl.gov/DocumentCenter/View/6266',
