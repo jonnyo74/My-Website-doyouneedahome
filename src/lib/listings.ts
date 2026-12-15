@@ -558,7 +558,7 @@ export const listings: Listing[] = [
       hasHoa: true,
       fee: '$248/month',
       notes:
-        'Sandalwood Estates Homeowners Association, managed by Harbor Management of South Florida. The $248 monthly fee covers common areas, the community recreation facilities, roof repairs, and legal and accounting costs. Membership is mandatory, the application fee is $100, and the association keeps reserves.',
+        'Sandalwood Estates Homeowners Association, managed by Harbor Management of South Florida. The $248 monthly fee covers common areas, the community recreation facilities, roof repairs, and legal and accounting costs. Membership is mandatory, and the association keeps reserves.',
     },
 
     taxAnnual: 3085.19,
@@ -596,7 +596,7 @@ export const listings: Listing[] = [
     },
     pets: {
       allowed: true,
-      notes: 'Pets are allowed: up to 2, with a 100 lb total weight limit. No pet fee noted on the listing.',
+      notes: "Pets are allowed under the HOA rules: up to 2 dogs or cats, each no more than 40 pounds. Dogs may not be walked on the community grass beyond the area around the owner's courtyard.",
     },
 
     roomDimensions: [
@@ -635,9 +635,10 @@ export const listings: Listing[] = [
     ],
 
     ownershipConsiderations: [
-      'The $248 monthly association fee is mandatory, and the association charges a $100 application fee. Read the HOA documents (they are available on request) for the rules, reserves and any assessment details before you write an offer.',
+      'The $248 monthly association fee is mandatory. The association runs an application for every purchase: $100 per adult applicant, a background check, and a review period of up to 30 days. Build that into your closing timeline, and have your agent send the application the day you are under contract.',
+      "The association's 2026 financials show about $626,000 collected in special assessments across the community. The HOA documents show what that covered and whether anything remains owed on this home, so ask for that in writing before you write an offer.",
       'Leasing is allowed but regulated: a 365-day minimum term, one lease per year, and no short-term rentals. That matters if you ever plan to rent the home out.',
-      'The association restricts parking for boats, RVs and trailers, and pets are limited to two with a 100 lb combined weight limit.',
+      'The association restricts parking for boats, RVs and trailers, and pets are limited to two dogs or cats at 40 pounds each.',
       "Property taxes currently reflect the seller's homestead exemption. Taxes are commonly reassessed after a sale, so confirm your expected taxes with the Palm Beach County Property Appraiser.",
       'Accepted financing types include cash, conventional, FHA and VA loans.',
     ],
@@ -648,7 +649,7 @@ export const listings: Listing[] = [
     ],
 
     disclosures: [
-      "Improvement dates provided by seller. Public-record living area of 1,236 sq ft; measurements approximate. The listing notes an association special assessment on record; the buyer should review the HOA documents for details. All information deemed reliable but not guaranteed. Buyer to verify all items independently.",
+      "Improvement dates provided by seller. Public-record living area of 1,236 sq ft; measurements approximate. The association collected a community special assessment in 2026; the buyer should review the HOA documents for details. All information deemed reliable but not guaranteed. Buyer to verify all items independently.",
     ],
 
     listingDateDisplay: 'December 14, 2026',
@@ -700,13 +701,6 @@ export const listings: Listing[] = [
       { src: '/images/listings/603-6th-court/34-guest-balcony-1.jpg', alt: 'Second bedroom balcony beside the building’s shingled facade' },
       { src: '/images/listings/603-6th-court/35-guest-balcony-2.jpg', alt: 'Second bedroom balcony overlooking the courtyard' },
       { src: '/images/listings/603-6th-court/36-guest-bath.jpg', alt: 'Second full bathroom with granite vanity' },
-    ],
-    communityPhotos: [
-      {
-        src: '/images/listings/603-6th-court/community-courts.jpg',
-        alt: 'Aerial view of the community basketball court and playground',
-        caption: 'Basketball court and playground, shared by the community and covered by the HOA.',
-      },
     ],
 
     listingAgent: { ...CHRISTINE, role: 'Listing Agent' },
