@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { classifyProbe, readScopePages } from './abacoaScopes.ts'
+import { classifyProbe, pagedUnavailableCopy, readScopePages } from './abacoaScopes.ts'
 import { ESTATE_SCOPES, ESTATE_SCOPE_SLUGS } from './estates/scopes.ts'
 import { inRing, soldSearches } from './communitySold.ts'
 import { LOCAL_GUIDES, getLocalGuide } from './localGuides/index.ts'
@@ -272,6 +272,43 @@ test('a full search wider than the community is labelled with what it opens', ()
   const listings = readFileSync('src/components/AbacoaListings.tsx', 'utf8')
   const sold = readFileSync('src/components/CommunitySoldSection.tsx', 'utf8')
   assert.match(page, /fullSearchCovers \? `Search \$\{[^}]*fullSearchCovers\} together →`/)
-  assert.match(listings, /fullSearchCovers/)
+  // The listings block labels it through pagedUnavailableCopy (button tested in fix round 1).
+  assert.match(listings, /pagedUnavailableCopy\(scope, noun\)/)
   assert.match(sold, /config\.fullSearchCovers/)
+})
+
+// ── Fix round 1: the unavailable state on paged (estate) pages ────────────────
+
+const BANNED = /could not|unable to|unconfirmed|we found no/i
+
+test('a paged page whose feed failed says so without "could not confirm"-style wording', () => {
+  for (const s of ESTATE_SCOPE_SLUGS) {
+    const homes = pagedUnavailableCopy(ESTATE_SCOPES[s].homes, 'homes')
+    const land = pagedUnavailableCopy(ESTATE_SCOPES[s].land, 'lots')
+    for (const c of [homes, land]) {
+      for (const t of [c.heading, c.body, c.button]) assert.doesNotMatch(t, BANNED, t)
+      assert.match(c.body, /did not load/)
+    }
+    // Land reads as land: the scope's noun, never "homes", and no "lots listings".
+    assert.match(land.heading, /land listings are temporarily unavailable$/)
+    assert.match(land.body, /\blots\b/)
+    assert.doesNotMatch(`${land.heading} ${land.body}`, /\bhomes\b|lots listings/)
+    assert.match(homes.body, /\bhomes\b/)
+    assert.doesNotMatch(homes.heading, /land/)
+  }
+  // The shared-name pair still says what its search opens.
+  assert.match(pagedUnavailableCopy(ESTATE_SCOPES['bay-hill-estates'].land, 'lots').button, /^Search Bay Hill Estates and The Preserve at Bay Hill Estates together →$/)
+})
+
+test('NoListings uses the paged copy only for paged scopes and leaves the widget pages\' text as it was', () => {
+  const src = readFileSync('src/components/AbacoaListings.tsx', 'utf8').replace(/\r\n/g, '\n')
+  // JSX collapses line breaks and indentation in text, so compare with whitespace collapsed.
+  const block = src.slice(src.indexOf('function NoListings'), src.indexOf('// ── Paged path')).replace(/\s+/g, ' ')
+  assert.match(block, /scope\.paged\s*\?[\s\S]*pagedUnavailableCopy\(scope, noun\)/)
+  // The non-paged branch, verbatim as before Task 4.
+  for (const line of [
+    "{scope.name} {noun === 'homes' ? 'listings' : `${noun} listings`} are temporarily unavailable",
+    'We could not confirm the current {scope.name} listings, so we are not showing a count. This can happen with a content blocker or a slow connection. The {scope.name} search below uses the same area, or we can send you matching homes directly.',
+    'Open the {scope.name} search →',
+  ]) assert.ok(block.includes(line), line)
 })

@@ -518,6 +518,27 @@ export function classifyProbe(
 
 // ── Bounded paging (opt-in: AbacoaScope.paged) ─────────────────────────────
 
+/**
+ * Visitor copy for a paged scope whose feed did not load (AbacoaListings'
+ * NoListings). It says what happened and what to do, with none of the
+ * "could not confirm" wording the site's copy rules ban, and a land section
+ * speaks of land and its own noun ("lots"), never of homes. Widget (unpaged)
+ * pages keep their original wording; this is not used for them.
+ */
+export function pagedUnavailableCopy(scope: AbacoaScope, noun: string): { heading: string; body: string; button: string } {
+  const what = isLandScope(scope) ? `${scope.name} land listings` : `${scope.name} listings`
+  const search = scope.fullSearchCovers
+    ? `The search below opens ${scope.fullSearchCovers} together, because they share listing names.`
+    : `The ${scope.name} search below uses the same area.`
+  return {
+    heading: `${what} are temporarily unavailable`,
+    body:
+      `The current ${what} did not load just now, so we are not showing a count. This can happen with a content blocker or a slow connection. ` +
+      `${search} Try again shortly, or ask us and we will send you the ${noun} for sale today.`,
+    button: scope.fullSearchCovers ? `Search ${scope.fullSearchCovers} together →` : `Open the ${scope.name} search →`,
+  }
+}
+
 /** One provider page: the parsed JSONP body, or the reason there is none. */
 export type PageAnswer = { raw: unknown; failure?: undefined } | { raw?: undefined; failure: 'error' | 'timeout' }
 

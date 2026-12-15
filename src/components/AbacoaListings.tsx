@@ -9,6 +9,7 @@ import {
   classifyProbe,
   getAbacoaScope,
   isLandScope,
+  pagedUnavailableCopy,
   readScopePages,
   scopeFullSearchUrl,
   scopePageUrl,
@@ -330,7 +331,8 @@ function NoListings({
   onRetry: () => void
 }) {
   const fullSearch = scopeFullSearchUrl(scope)
-  const covers = scope.fullSearchCovers
+  // Paged (estate) pages: wording without "could not confirm", land-aware. Widget pages keep theirs.
+  const paged = scope.paged ? pagedUnavailableCopy(scope, noun) : null
   // A paged land section counts lots, not homes. Every other scope keeps its wording.
   const landNoun = scope.paged && isLandScope(scope)
   const soonOne = landNoun ? noun.replace(/s$/, '') : 'home'
@@ -364,16 +366,23 @@ function NoListings({
 
       {view === 'unavailable' && (
         <div role="status" className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
-          <h3 className="font-serif text-xl font-semibold text-slate-900">
-            {scope.name} {noun === 'homes' ? 'listings' : `${noun} listings`} are temporarily unavailable
-          </h3>
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
-            We could not confirm the current {scope.name} listings, so we are not showing a count. This
-            can happen with a content blocker or a slow connection.{' '}
-            {covers
-              ? `The search below opens ${covers} together, because they share listing names, or we can send you matching ${noun} directly.`
-              : `The ${scope.name} search below uses the same area, or we can send you matching homes directly.`}
-          </p>
+          {paged ? (
+            <>
+              <h3 className="font-serif text-xl font-semibold text-slate-900">{paged.heading}</h3>
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">{paged.body}</p>
+            </>
+          ) : (
+            <>
+              <h3 className="font-serif text-xl font-semibold text-slate-900">
+                {scope.name} {noun === 'homes' ? 'listings' : `${noun} listings`} are temporarily unavailable
+              </h3>
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
+                We could not confirm the current {scope.name} listings, so we are not showing a count. This
+                can happen with a content blocker or a slow connection. The {scope.name} search below uses the
+                same area, or we can send you matching homes directly.
+              </p>
+            </>
+          )}
           <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ExtLink
               href={fullSearch}
@@ -381,7 +390,7 @@ function NoListings({
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
-              {covers ? `Search ${covers} together →` : `Open the ${scope.name} search →`}
+              {paged ? paged.button : <>Open the {scope.name} search →</>}
             </ExtLink>
           </div>
           <button
