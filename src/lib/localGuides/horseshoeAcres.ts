@@ -18,6 +18,7 @@
 import { getEstate } from '../estates/facts.ts'
 import { HORSESHOE_ACRES_BOUNDARY } from '../estates/geometry/horseshoe-acres.ts'
 import { STEEPLECHASE_BOUNDARY } from '../estates/geometry/steeplechase.ts'
+import { HOW_WE_KNOW } from '../estates/howWeKnow.ts'
 import { HUB_PATH, lifestyleLabel } from '../estates/hub.ts'
 import { estateFactSources, estateJurisdictionRow, estateQuickFacts } from '../estates/quickFacts.ts'
 import { ESTATE_SCOPES } from '../estates/scopes.ts'
@@ -29,8 +30,6 @@ const SCOPES = ESTATE_SCOPES[SLUG]
 const ESTATE = getEstate(SLUG)!
 /** Hub category names, quoted: they are names, read mid-sentence. */
 const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
-/** The technical fold-out under a section (editorialRules HOW_WE_KNOW). */
-const HOW_WE_KNOW = 'How we know'
 
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
@@ -58,7 +57,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
   heroFacts: [
     { label: 'Lots', value: '152, median 1.27 acres' },
     { label: 'Homes built', value: '1971 to 2025' },
-    { label: 'Horses', value: 'Private stable not a listed use' },
+    { label: 'Horses', value: 'Zoning does not list a private stable' },
     { label: 'Golf', value: 'No course inside' },
   ],
   hero: {
@@ -145,7 +144,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
       eyebrow: 'What to know',
       title: 'About the name: horses and golf',
       paragraphs: [
-        'Despite the name, do not assume you can keep a horse here. The City zones Horseshoe Acres for residential estates, and a private stable is not one of the listed uses there.',
+        'Despite the name, do not assume you can keep a horse here. The City zones Horseshoe Acres for residential estates, and a private stable is not among the uses its zoning lists.',
         'If a home has an existing barn, paddock or stalls, ask the City about its status before you count on using it, and ask whether any restrictions are recorded for the lot. If keeping horses matters to you, look at Rustic Lakes, where the City’s zoning allows a private stable for your own horses, with 12 stalls or fewer, as an addition to a home; any recorded restrictions on the lot still apply.',
         'There is no golf course inside the community. If a golf club is part of the plan, our BallenIsles guide explains how membership works at one of the club communities in Palm Beach Gardens.',
       ],
@@ -159,7 +158,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
         },
       ],
       links: [
-        { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use, with conditions' },
+        { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where the zoning allows a private stable, with conditions' },
         { label: 'BallenIsles membership guide', href: '/communities/ballen-isles' },
       ],
     },
@@ -267,7 +266,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
     },
     {
       q: 'Can I keep horses in Horseshoe Acres?',
-      a: 'Do not count on it, despite the name. The City zones Horseshoe Acres for residential estates, and a private stable is not a listed use there. For a home with an existing barn, ask the City about its status, and ask whether any restrictions are recorded for the lot.',
+      a: 'Do not count on it, despite the name. The City zones Horseshoe Acres for residential estates, and a private stable is not among the uses its zoning lists. For a home with an existing barn, ask the City about its status, and ask whether any restrictions are recorded for the lot.',
     },
     {
       q: 'Is there a golf course in Horseshoe Acres?',

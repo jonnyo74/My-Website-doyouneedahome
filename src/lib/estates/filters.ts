@@ -51,7 +51,8 @@ export const TOGGLES: { id: string; label: string; key: ToggleKey; set: Partial<
   { id: 'association-none', label: 'No association', key: 'association', set: { association: 'none' } },
   { id: 'golf-required', label: 'Golf membership required', key: 'golfRequired', set: { golfRequired: true } },
   { id: 'no-onsite-course', label: 'No on-site golf course', key: 'onSiteCourse', set: { onSiteCourse: false } },
-  { id: 'stable', label: 'Private stable permitted', key: 'equestrian', set: { equestrian: true } },
+  // The id is the toggle's key; only the visible label changed (final wave M-5). Not a CRM tag.
+  { id: 'stable', label: 'Private stable allowed (with conditions)', key: 'equestrian', set: { equestrian: true } },
   { id: 'public-water', label: 'Public water', key: 'publicWater', set: { publicWater: true } },
   { id: 'wells', label: 'Private wells', key: 'publicWater', set: { publicWater: false } },
 ]

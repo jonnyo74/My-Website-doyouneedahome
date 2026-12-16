@@ -29,6 +29,7 @@ import { getEstate } from '../estates/facts.ts'
 import { BAY_HILL_ESTATES_BOUNDARY } from '../estates/geometry/bay-hill-estates.ts'
 import { PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY } from '../estates/geometry/preserve-at-bay-hill-estates.ts'
 import { RUSTIC_LAKES_BOUNDARY } from '../estates/geometry/rustic-lakes.ts'
+import { HOW_WE_KNOW } from '../estates/howWeKnow.ts'
 import { HUB_PATH, lifestyleLabel } from '../estates/hub.ts'
 import { estateFactSources, estateJurisdictionRow, estateQuickFacts } from '../estates/quickFacts.ts'
 import { ESTATE_SCOPES } from '../estates/scopes.ts'
@@ -41,8 +42,6 @@ const SCOPES = ESTATE_SCOPES[SLUG]
 const ESTATE = getEstate(SLUG)!
 /** Hub category names, quoted: they are names, read mid-sentence. */
 const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
-/** The technical fold-out under a section (editorialRules HOW_WE_KNOW). */
-const HOW_WE_KNOW = 'How we know'
 
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
@@ -71,7 +70,7 @@ export const RUSTIC_LAKES: LocalGuide = {
   heroFacts: [
     { label: 'Lots', value: 'About 68, median 4.99 acres' },
     { label: 'Homes built', value: '1973 to 2019' },
-    { label: 'Horses', value: 'Private stable, with conditions' },
+    { label: 'Horses', value: 'Private stable allowed with conditions' },
     { label: 'Golf', value: 'No course inside' },
   ],
   hero: {
@@ -240,8 +239,8 @@ export const RUSTIC_LAKES: LocalGuide = {
       eyebrow: 'Weighing your options',
       title: 'Rustic Lakes next to its neighbors',
       paragraphs: [
-        'If land is what you are after, start with acreage. Of the five Northlake Boulevard estate communities in our guides, Rustic Lakes has by far the largest lots, and it is the only one in an agricultural zoning district, where the City Code lists a private stable. Bay Hill Estates and The Preserve sit under a development approval that governs their uses, so whether a stable is allowed there is a question for the City. There is no golf course inside Rustic Lakes.',
-        'Bay Hill Estates, next door, is guard-gated on lots with a median of 1.00 acre, and a golf course is being rebuilt through it; as of December 2026 its operator says the course opens in late fall 2026, with the clubhouse anticipated in 2028. The Preserve at Bay Hill Estates, also next door, has lots with a median of 0.54 acre and homes from 2008 to 2016. Further east, Horseshoe Acres and Steeplechase sit on lots of about an acre, zoned for residential estates, where a private stable is not a listed use.',
+        'If land is what you are after, start with acreage. Of the five Northlake Boulevard estate communities in our guides, Rustic Lakes has by far the largest lots, and it is the only one in an agricultural zoning district, where a private stable is allowed with conditions. Bay Hill Estates and The Preserve sit under a development approval that governs their uses, so whether a stable is allowed there is a question for the City. There is no golf course inside Rustic Lakes.',
+        'Bay Hill Estates, next door, is guard-gated on lots with a median of 1.00 acre, and a golf course is being rebuilt through it; the operator’s page, checked December 16, 2026, says the course opens in late fall 2026, with the clubhouse anticipated in 2028. The Preserve at Bay Hill Estates, also next door, has lots with a median of 0.54 acre and homes from 2008 to 2016. Further east, Horseshoe Acres and Steeplechase sit on lots of about an acre, zoned for residential estates, where a private stable is not among the uses the zoning lists.',
       ],
       links: [
         { label: 'Estates without an on-site golf course', href: `${HUB_PATH}/estates-without-mandatory-golf-membership` },
@@ -283,7 +282,7 @@ export const RUSTIC_LAKES: LocalGuide = {
     },
     {
       q: 'Can I keep horses in Rustic Lakes?',
-      a: 'Yes, within the City’s conditions: Rustic Lakes’ agricultural zoning allows a private stable for your own horses, with 12 stalls or fewer, as an addition to a single-family home. Individual property restrictions still matter, so ask for any recorded deed restrictions on the lot you like.',
+      a: 'Its agricultural zoning allows a private stable under conditions: the stable is for your own horses, has 12 stalls or fewer and is an addition to a single-family home. Individual property restrictions still matter, so ask for any recorded deed restrictions on the lot you like.',
     },
     {
       q: 'Is Rustic Lakes in Palm Beach Gardens or West Palm Beach?',

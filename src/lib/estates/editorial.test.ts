@@ -6,9 +6,8 @@
 // every number and year that was on a page must still be on it, in the main text, a
 // "How we know" panel or the sources.
 //
-// The copy rules run only for pages in EDITED. Task C of the accuracy plan
-// (docs/superpowers/plans/2026-12-16-estates-accuracy.md) adds all ten page keys
-// (a guide slug, 'hub', or a comparison slug) when it lands its fixes.
+// The copy rules run for every page key in EDITED (a guide slug, 'hub', or a
+// comparison slug); all ten estates pages are in it.
 
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -122,14 +121,9 @@ describe('factTokens', () => {
   })
 })
 
-// The hero facts and the author line go onto each guide when Task C of the accuracy
-// plan lands its fixes (its slug joins EDITED); until then the check is skipped for
-// that guide. factsBelowListings is already set on all five.
-const PAGE_OPT_INS = (slug: string) => (EDITED.has(slug) ? {} : { skip: 'heroFacts and authorNote are set on the guide in Task C' })
-
 describe('estate guides: template opt-ins', () => {
   for (const slug of ESTATE_GUIDE_SLUGS) {
-    it(`${slug}: 2 to 4 hero facts, each value 40 characters or fewer`, PAGE_OPT_INS(slug), () => {
+    it(`${slug}: 2 to 4 hero facts, each value 40 characters or fewer`, () => {
       const facts = guide(slug).heroFacts
       assert.ok(facts, `${slug} has no heroFacts`)
       assert.ok(facts.length >= 2 && facts.length <= 4, `${slug} has ${facts.length} hero facts`)
@@ -141,7 +135,7 @@ describe('estate guides: template opt-ins', () => {
     it(`${slug}: quick facts follow the listings`, () => {
       assert.equal(guide(slug).factsBelowListings, true)
     })
-    it(`${slug}: carries the author line`, PAGE_OPT_INS(slug), () => {
+    it(`${slug}: carries the author line`, () => {
       assert.equal(guide(slug).authorNote, AUTHOR_NOTE)
     })
   }
@@ -321,8 +315,6 @@ describe('pointsHeading: a small heading above a section’s points', async () =
     const others = LOCAL_GUIDES.filter((g) => !EDITED.has(g.slug)).flatMap((g) => g.sections.filter((s) => s.pointsHeading).map((s) => `${g.slug}#${s.id}`))
     assert.deepEqual(others, [])
   })
-  // Task C of the accuracy plan sets "What to check" on each estate guide as it joins
-  // EDITED; the guides not yet in EDITED are checked by the test above (no heading).
   it('the estate guides in EDITED head every section’s points "What to check"', () => {
     const edited = ESTATE_GUIDE_SLUGS.filter((slug) => EDITED.has(slug))
     assert.ok(edited.length > 0, 'no estate guide is in EDITED')

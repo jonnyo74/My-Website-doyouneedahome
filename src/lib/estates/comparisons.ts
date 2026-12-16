@@ -17,8 +17,8 @@
 //    unsourced claims about what buyers do.
 //  * Flagship wording carried over: in the records panels a private stable "is not a
 //    listed use in the RE district" and is "permitted in AR and AE, note 75(b)"; the
-//    main copy says it plainly ("does not allow", "permits one under certain
-//    conditions"), never a zoning name (Task C3). Bay Hill Estates and The Preserve
+//    main copy says it plainly ("not among the uses its zoning lists", "permits one
+//    under certain conditions"), never a zoning name (final wave M-5). Bay Hill Estates and The Preserve
 //    are a question for the City under a PUD approval. The Bay Hill course is under
 //    construction, its opening dated to the operator's page (OPERATOR_CHECKED). Lots
 //    with no recorded home are never "land to build on": the 34 Pod 3 lots carry the
@@ -26,7 +26,7 @@
 //    Steeplechase and Bay Hill Estates are called gated. Pre-2020 facts carry their
 //    year. Rustic Lakes figures read "about". The City's PUD name for Bay Hill and
 //    The Preserve together stays out; The Preserve's plat name appears as on its page.
-//  * Theme 9 members (Task 2, replacing ruling R22): exactly the flagship rows whose
+//  * Theme 9 members: exactly the flagship rows whose
 //    golf fact has a sourced requirement of 'none', no course inside the outline. A
 //    course with optional membership is still a course, so it is not a member. 'none'
 //    is worded "no golf course inside the community", never "no membership required".
@@ -226,7 +226,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Horses: ask before you plan a barn in either',
         paragraphs: [
-          'If horses are the reason you want land, neither of these is the easy answer. Steeplechase’s zoning does not allow a private stable. In Bay Hill Estates the City’s approval for the development decides what is allowed, so ask the City. Association documents can add their own rules in both.',
+          'If horses are the reason you want land, neither of these is the easy answer. A private stable is not among the uses Steeplechase’s zoning lists. In Bay Hill Estates the City’s approval for the development decides what is allowed, so ask the City. Association documents can add their own rules in both.',
           'For a private stable, look next door to Bay Hill at Rustic Lakes, where the City’s zoning permits one under certain conditions.',
         ],
         records: [
@@ -281,7 +281,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         title: 'Same zoning, same water, septic to check',
-        text: 'Neither community’s zoning allows a private stable. Seacoast supplies the water. In either one, ask about the septic system before you buy.',
+        text: 'In both, a private stable is not among the uses the zoning lists. Seacoast supplies the water. In either one, ask about the septic system before you buy.',
       },
       {
         title: 'Check the name on the listing',
@@ -321,7 +321,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Horses: the same answer in both',
         paragraphs: [
-          'The Horseshoe name can fool you. Neither community’s zoning allows a private stable. If a house comes with a barn, paddock or stalls, check its status with the City before you count on using it, and read any recorded restrictions.',
+          'The Horseshoe name can fool you. A private stable is not among the uses either community’s zoning lists. If a house comes with a barn, paddock or stalls, check its status with the City before you count on using it, and read any recorded restrictions.',
           'Bringing horses? Look farther west at Rustic Lakes, where the City’s zoning permits a private stable under certain conditions.',
         ],
         records: [
@@ -428,7 +428,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `In Bay Hill Estates, ${BAY_HILL_GOLF_LOTS} of the ${B.lots} lots sit against the golf land. The course is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club. On ${OPERATOR_CHECKED}, the operator’s page gave late fall 2026 as the course’s opening and 2028 as the year the clubhouse is anticipated.`,
           'The operator says nothing about homeowners, so ask the club and the association the same thing: does owning a home bring any right, priority or obligation to join? Then check on a current survey where the lot meets the golf land, and ask how the holes and paths will run beside it.',
-          'No course runs through The Preserve. There is one golf-course parcel of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for. The Preserve’s 2008 declaration says owning a home there does not by itself give any right to use the golf property, so if golf matters to you, ask the club directly. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
+          'No course runs through The Preserve. There is one golf-course parcel of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for. The Preserve’s 2008 declaration says owning a home there does not by itself give any right to use the golf and sports properties it names, so if golf matters to you, ask the club directly. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
         ],
         records: [
           'Golf frontage is counted from county parcel lines.',
@@ -514,7 +514,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         slug: 'horseshoe-acres',
-        text: `Horseshoe Acres might suit you if you want a bit more ground, with a median lot of ${H.median} acres, on an established street where some homes date from the ${Math.floor(H.from / 10) * 10}s.`,
+        text: `Horseshoe Acres might suit you if you want a bit more ground, with a median lot of ${H.median} acres, on an established street with homes dating from ${H.from}.`,
       },
       {
         slug: 'rustic-lakes',
@@ -536,14 +536,14 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Steeplechase: a guard gate, on about an acre',
         paragraphs: [
-          `Steeplechase has a guard at the entrance and neighbors on similar lots: ${S.lots} lots with a median of ${S.median} acres, and homes built from ${S.from} to ${S.to}. The association pays for the guards and the private roads, so ask for its budget. The zoning does not allow a private stable. Water comes from Seacoast; ask whether the home is on septic and have the system inspected.`,
+          `Steeplechase has a guard at the entrance and neighbors on similar lots: ${S.lots} lots with a median of ${S.median} acres, and homes built from ${S.from} to ${S.to}. The association pays for the guards and the private roads, so ask for its budget. A private stable is not among the uses its zoning lists. Water comes from Seacoast; ask whether the home is on septic and have the system inspected.`,
         ],
         links: [link('steeplechase')],
       },
       {
         heading: 'Horseshoe Acres: larger lots, the oldest homes',
         paragraphs: [
-          `Horseshoe Acres has ${H.lots} lots with a median of ${H.median} acres, and its first home, from ${H.from}, is the oldest of the three. Its association, Horseshoe Acres Club, Inc., holds the common areas; despite the word club, there is no golf course inside the community. The zoning matches Steeplechase next door, so a private stable is ruled out here too, and water comes from Seacoast. Ask how the entrances work and who maintains the streets.`,
+          `Horseshoe Acres has ${H.lots} lots with a median of ${H.median} acres, and its first home, from ${H.from}, is the oldest of the three. Its association, Horseshoe Acres Club, Inc., holds the common areas; despite the word club, there is no golf course inside the community. The zoning matches Steeplechase next door, so a private stable is not among the uses it lists either, and water comes from Seacoast. Ask how the entrances work and who maintains the streets.`,
         ],
         links: [link('horseshoe-acres'), { label: 'Steeplechase vs Horseshoe Acres', href: comparisonPath('steeplechase-vs-horseshoe-acres') }],
       },
@@ -561,7 +561,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Beside them, golf is a question instead',
         paragraphs: [
           `Bay Hill Estates, next to Rustic Lakes, is not on this list: a golf course is being rebuilt through it, and the operator’s page, checked ${OPERATOR_CHECKED}, says it opens in late fall 2026. Whether homeowners must, may or may not join is a question to put to the club and the association before you buy.`,
-          'The Preserve at Bay Hill Estates is not on it either: there is a golf-course parcel inside its outline, held by a separate owner. Its 2008 declaration says owning a home there does not by itself give any right to use the golf property, so if golf matters to you, ask the club.',
+          'The Preserve at Bay Hill Estates is not on it either: there is a golf-course parcel inside its outline, held by a separate owner. Its 2008 declaration says owning a home there does not by itself give any right to use the golf and sports properties it names, so if golf matters to you, ask the club.',
         ],
         records: [OPERATOR_RECORD],
         links: [link('bay-hill-estates'), link('preserve-at-bay-hill-estates')],

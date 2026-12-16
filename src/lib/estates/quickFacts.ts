@@ -6,8 +6,9 @@
 // is left off, never shown as "unknown". Wording rules carried from earlier rulings:
 //  * golf `requirement: 'none'` means no course inside the outline. It says so, and
 //    never "no membership required".
-//  * equestrian is the City's use table: "a listed use" or "not a listed use", never
-//    "horses are banned".
+//  * equestrian is the City's use table, in one plain phrase shared with the hub and
+//    comparison tables: "allowed with conditions" or "not among the uses its zoning
+//    lists", never "horses are banned" (final wave M-5).
 //  * a fact dated before DATE_IN_COPY_BEFORE carries its year in the row.
 //  * an `approximate` lot set (Rustic Lakes) reads "About".
 //  * a gate with one recorded entrance (Bay Hill Estates) is singular and names it;

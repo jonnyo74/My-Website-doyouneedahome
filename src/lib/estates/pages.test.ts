@@ -84,7 +84,7 @@ describe('estateQuickFacts', () => {
     assert.equal(estateQuickFacts('rustic-lakes').find((r) => r.label === 'Horses')!.value, 'A private stable is allowed with conditions')
   })
 
-  it('gives Pod 3 no platting year, which no source records (ruling V4)', () => {
+  it('gives Pod 3 no platting year, which no source records', () => {
     for (const s of strings(getLocalGuide('bay-hill-estates'))) assert.doesNotMatch(s, /platted (as lots )?in 2005|were platted in 2005/i, s)
   })
 
@@ -231,7 +231,7 @@ describe('flagship pages', () => {
 
   it('quote the hub category names mid-sentence', () => {
     for (const slug of PAGES) {
-      // Every flagship now has a category (Task 2: The Preserve is "Newer homes on half-acre-plus lots").
+      // Every flagship has a category (The Preserve's is "Newer homes on half-acre-plus lots").
       assert.ok(getEstate(slug)!.lifestyles.length > 0, `${slug} has a hub category`)
       const line = strings(guide(slug)).find((s) => s.startsWith('On our estates and acreage hub'))
       assert.ok(line, `${slug} category line`)
@@ -458,6 +458,14 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
       }
     }
     assert.ok(!pre().quickFacts.some((r) => r.label === 'Gate' || r.label === 'Sewer'))
+  })
+
+  it('The Preserve states its golf clause no stronger than §11.1 (no vested right, not "no right"; final wave I-1)', () => {
+    for (const s of strings(pre())) assert.doesNotMatch(s, /gives (you )?no right/i, s)
+    const text = strings(pre()).join('\n')
+    assert.match(text, /does not by itself give you any right to use the golf and sports properties it names/)
+    const faq = pre().faqs.find((f) => /golf course/i.test(f.q))!
+    assert.match(faq.a, /does not by itself give you any right to use the golf and sports properties it names/)
   })
 
   it('mention Avenir only as a nearby development, through its page here', () => {

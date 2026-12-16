@@ -265,10 +265,10 @@ describe('estates hub table: cells', () => {
     for (const c of ESTATES) assert.doesNotMatch(cell(c, 'golf').text, /no (golf )?membership (is )?required/i)
   })
 
-  it('equestrian: the City Code wording with its conditions, never "no horses" (C3: H14, H23)', () => {
-    assert.equal(cell(est('rustic-lakes'), 'equestrian').text, 'Private stable permitted under conditions (City Code)')
-    assert.equal(cell(est('steeplechase'), 'equestrian').text, 'City zoning does not allow a private stable')
-    assert.equal(cell(est('horseshoe-acres'), 'equestrian').text, 'City zoning does not allow a private stable')
+  it('equestrian: the guides’ own Horses wording, with its conditions, never "no horses" (C3: H14, H23; final wave M-5)', () => {
+    assert.equal(cell(est('rustic-lakes'), 'equestrian').text, 'A private stable is allowed with conditions')
+    assert.equal(cell(est('steeplechase'), 'equestrian').text, 'A private stable is not among the uses its zoning lists')
+    assert.equal(cell(est('horseshoe-acres'), 'equestrian').text, 'A private stable is not among the uses its zoning lists')
     for (const c of ESTATES) assert.doesNotMatch(cell(c, 'equestrian').text, /no horses|horses? (are|is) (banned|not allowed|prohibited)/i)
   })
 
@@ -557,7 +557,7 @@ describe('estates hub: shared cache and blurbs', () => {
   })
 })
 
-// ── Phone cards (Task 2) ─────────────────────────────────────────────────────
+// ── Phone cards ─────────────────────────────────────────────────────
 // The client table is .tsx: the test hooks resolve `@/` and transpile TSX
 // (scripts/test-alias-hooks.mjs). Effects never run in a static render, so no
 // listing read is made and nothing touches the network.

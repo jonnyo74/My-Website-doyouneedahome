@@ -12,7 +12,7 @@
 // vacant). Tract R of Plat 2 (10.42 acres) is a tract inside the Pod 3 site plan, not
 // a homesite; the build script excludes it (NOT_HOMESITES). The Pod 3 owner is "one
 // developer and its principals"; no person or company is named for it (ruling R26).
-// Pod 3's 34 lots are already platted (no recording year is sourced, ruling V4); the 2025 approval re-lays them out, so the
+// Pod 3's 34 lots are already platted (no source records a platting year); the 2025 approval re-lays them out, so the
 // page never calls them new or additional homesites, never implies they are for sale
 // one by one, and keeps the new-plat condition. No recorded document annexes Pod 3 to
 // the Bay Hill declaration by name, so that is a buyer question.
@@ -51,6 +51,7 @@ import { getEstate } from '../estates/facts.ts'
 import { BAY_HILL_ESTATES_BOUNDARY } from '../estates/geometry/bay-hill-estates.ts'
 import { PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY } from '../estates/geometry/preserve-at-bay-hill-estates.ts'
 import { RUSTIC_LAKES_BOUNDARY } from '../estates/geometry/rustic-lakes.ts'
+import { HOW_WE_KNOW } from '../estates/howWeKnow.ts'
 import { HUB_PATH, lifestyleLabel } from '../estates/hub.ts'
 import { estateFactSources, estateJurisdictionRow, estateQuickFacts } from '../estates/quickFacts.ts'
 import { ESTATE_SCOPES } from '../estates/scopes.ts'
@@ -63,8 +64,6 @@ const SCOPES = ESTATE_SCOPES[SLUG]
 const ESTATE = getEstate(SLUG)!
 /** Hub category names, quoted: they are names, read mid-sentence. */
 const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
-/** The technical fold-out under a section (editorialRules HOW_WE_KNOW). */
-const HOW_WE_KNOW = 'How we know'
 
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 /** The source list keys on the url, so each source appears once. */
@@ -84,7 +83,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   eyebrow: 'Palm Beach Gardens estate homes',
   h1: 'Bay Hill Estates Homes for Sale in Palm Beach Gardens',
   intro:
-    'Bay Hill Estates is a guard-gated Palm Beach Gardens community where nearly every homesite is about an acre, so you have room to spread out. A golf course runs through it and is being rebuilt as Triple Stick Golf Club. County records show 297 homesites: 254 with a home, built from 1984 to 2024, and 43 with no recorded home. 34 of those 43 are in Pod 3, the newest section, where the City approved a new 34-homesite layout in 2025. The mailing address is West Palm Beach, ZIP 33412.',
+    'Bay Hill Estates is a guard-gated Palm Beach Gardens community where nearly every homesite is about an acre, with room to spread out. A golf course running through it is being rebuilt as Triple Stick Golf Club. Of the 297 homesites, 254 have homes built from 1984 to 2024. Most of the others sit in Pod 3, the newest section, with no homes yet.',
   meta: {
     title: 'Bay Hill Estates Homes for Sale, Palm Beach Gardens | Guide',
     description:
@@ -120,7 +119,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   land: {
     scope: SCOPES.land,
     noun: 'lots',
-    intro: 'Lots listed for sale in Bay Hill Estates show up here. County records show 43 lots with no recorded home on the county roll as of December 14, 2026. 34 of them are in Pod 3, held by one developer and its principals since 2023, and the City requires a new plat there before any house can be permitted. The other 9 are in the original sections. A lot without a home is not necessarily for sale, so check the listing and ask what design review applies before you plan a house.',
+    intro: 'Lots listed for sale in Bay Hill Estates show up here. County records show 43 lots with no recorded home on the county roll as of December 14, 2026. Of those, 34 are in Pod 3, held by one developer and its principals since 2023, and the City requires a new plat there before any house can be permitted. The other 9 are in the original sections. A lot without a home is not necessarily for sale, so check the listing and ask what design review applies before you plan a house.',
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',
@@ -184,6 +183,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       paragraphs: [
         'Space is the big difference here. The typical homesite is one acre, and the lots are very consistent in size: half of them measure between 1.00 and 1.05 acres, and 289 of the 297 measure 1.00 acre or more. An acre gives you room for a yard and some breathing space from the neighbors, and space for a pool, subject to the association’s design review.',
         'The homes are not all of one era. Recorded years built run from 1984 to 2024, with most from the 1990s, so you may tour an older house that is ready for your ideas and then a much newer one.',
+        'County records show 297 homesites: 254 with a home and 43 with no recorded home. Of those 43, 34 are in Pod 3, the newest section, where the City approved a new 34-homesite layout in 2025. You can read more about Pod 3 below.',
         'A typical home has about 3,600 square feet of living area, and sizes run from about 2,400 to about 6,600. Most are a single story, and most have a pool: of the 254 homes, 225 are one story and 234 have a pool.',
         `On our estates and acreage hub, Bay Hill Estates is listed under ${list(CATEGORIES)}. The “${lifestyleLabel('land-custom')}” group counts lots with no recorded home, most of them in Pod 3, and does not mean any lot is for sale.`,
       ],
@@ -208,7 +208,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       paragraphs: [
         'Golf is part of the landscape here: 194 of the 297 homesites touch the course land. That course is being rebuilt. The county’s 2026 aerial photos show bare, re-graded ground, so go and see for yourself what sits behind a home today.',
         'The new course will be Triple Stick Golf Club, a private club with limited membership run by PGA National Members Club: 18 holes, par 70, designed by Love Golf Design. The operator’s page, checked December 16, 2026, says the course opens in late fall 2026 and that the clubhouse opening is anticipated in 2028, and it does not describe the course as open.',
-        'The City has approved the course renovation. A change to the clubhouse plans was still in the City’s review as of December 15, 2026.',
+        'The City has approved the course renovation. An amendment to the clubhouse site plan was still in the City’s review as of December 15, 2026.',
       ],
       pointsHeading: 'What to check',
       points: [
@@ -236,7 +236,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
         'There are two separate things to understand here. The first is the property owners association. For a lot subject to the declaration, membership is mandatory and goes with the lot.',
         'The second is the golf club. It is private, and the course land is not part of the association. Do not assume a home here comes with a membership.',
         'The association’s recorded declaration keeps the golf course separate. The course is not part of the association’s common property, the course owner is not a member, and nothing in the declaration ties a lot to club membership or gives lot owners a right to use the course. If golf matters to you, ask the club about its terms and whether owning a home brings any right, priority or obligation to join. The association can answer the same question from its side.',
-        'Plan on design review. Before you build, add on, put up a fence or a pool, or even repaint in a new color, the association’s architectural review committee has to approve your plans in writing. If it does not decide within 30 days, the plans count as approved. The board appoints the committee and can overrule it.',
+        'For a lot under the Bay Hill Estates declaration, plan on design review. Before you build, add on, put up a fence or a pool, or even repaint in a new color, the association’s architectural review committee has to approve your plans in writing. If it does not decide within 30 days, the plans count as approved. The board appoints the committee and can overrule it. Looking at a Pod 3 lot? Ask which association will review your plans there.',
         'The architectural guidelines recorded in 2004 set a minimum home size of 3,000 square feet of air-conditioned space for a one-story home and 3,700 for a two-story home. For lots under the declaration, they also set deep setbacks: 50 feet from the front lot line and 20 feet from the sides. They call for at least a two-car garage, and rule out asphalt-shingle and wood-shake roofs and above-ground pools, with tight limits on fences. Ask the association for the current guidelines before you plan a house or an addition.',
         'Thinking about renting the home out? Under the association’s 2016 declaration, a home may be rented only under an approved lease, for the whole house, for at least 120 days, and directly between the owner and the tenants. Tenants must be people, not companies, and subleasing is not allowed. The board can also adopt leasing rules.',
         'Please read the declaration and its amendments before you write an offer. They can govern what you build, add or keep on a lot, and can set rules of their own on top of the City’s zoning.',
@@ -321,11 +321,11 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'What the land allows',
       title: 'Horses, barns and outbuildings',
       paragraphs: [
-        'An acre lot can make you wonder about a horse, a barn or a detached garage. Do not assume. The City does not list a private stable as a use in this zoning, and the lots also fall under a planned unit development with its own approval.',
+        'An acre lot can make you wonder about a horse, a barn or a detached garage. Do not assume. A private stable is not among the uses the City’s zoning here lists, and the lots also fall under a planned unit development with its own approval.',
         'The association’s rules matter too. They let owners keep normal household pets, under rules the board can set, and the board can require a pet that becomes a nuisance to be removed. They do not mention horses or livestock, so ask before you plan on them. Outbuildings need the review committee’s approval, and the guidelines recorded in 2004 discourage a detached garage (though one can be approved) and rule out prefabricated buildings.',
         'Commercial trucks, RVs and trailers cannot be parked on a lot or the common areas, except a work vehicle while it is doing a job. Pickups, vans and SUVs without business lettering are fine. On the community’s lakes, power boats are not allowed except small electric-motor boats, a length limit applies, boats cannot be stored along the water, and docks are not allowed. The rules do not separately cover a boat kept in a garage, so ask.',
         'Before you fall for a plan, ask the City what the development’s approval allows on the specific lot, and check the declaration. That goes for horses and other animals, a guest house, a workshop, or boat and RV storage.',
-        'If horses are the main reason you are moving, look next door at Rustic Lakes. Its zoning lists a private stable as a permitted use, with conditions, and each property’s own restrictions still matter.',
+        'If horses are the main reason you are moving, look next door at Rustic Lakes. Its zoning allows a private stable with conditions, and each property’s own restrictions still matter.',
       ],
       panels: [
         {
@@ -339,7 +339,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
           ],
         },
       ],
-      links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage next door where a private stable is a listed use, with conditions' }],
+      links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage next door where the zoning allows a private stable, with conditions' }],
     },
     {
       id: 'utilities',
@@ -431,7 +431,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in Bay Hill Estates?',
-      a: '254 homes. County records show 297 homesites in all: 254 with a home, built from 1984 to 2024, and 43 with no recorded home as of December 14, 2026. 34 of those 43 are in Pod 3, the newest section, which one developer and its principals hold; the other 9 are in the original sections.',
+      a: 'There are 254 homes. County records show 297 homesites in all: 254 with a home, built from 1984 to 2024, and 43 with no recorded home as of December 14, 2026. Of those 43, 34 are in Pod 3, the newest section, which one developer and its principals hold; the other 9 are in the original sections.',
     },
     {
       q: 'How big are the lots in Bay Hill Estates?',
@@ -443,7 +443,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'When will the Triple Stick course be finished?',
-      a: 'The operator’s page, checked December 16, 2026, says the rebuilt course opens in late fall 2026 and that the clubhouse opening is anticipated in 2028, and it does not describe the course as open. The City’s records on December 15, 2026 showed a change to the clubhouse plans still in review.',
+      a: 'The operator’s page, checked December 16, 2026, says the rebuilt course opens in late fall 2026 and that the clubhouse opening is anticipated in 2028, and it does not describe the course as open. The City’s records on December 15, 2026 showed an amendment to the clubhouse site plan still in review.',
     },
     {
       q: 'Does owning a Bay Hill Estates home come with a Triple Stick membership?',
@@ -483,7 +483,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Do I need the association’s approval to build or renovate?',
-      a: 'Yes. Before you build, add on, put up a fence or a pool, or repaint in a new color, the association’s architectural review committee must approve the plans in writing. The architectural guidelines recorded in 2004 set a minimum of 3,000 square feet of air-conditioned space for a one-story home and 3,700 for a two-story home; ask the association for the current guidelines.',
+      a: 'For a lot under the Bay Hill Estates declaration, yes. Before you build, add on, put up a fence or a pool, or repaint in a new color, the association’s architectural review committee must approve the plans in writing. The architectural guidelines recorded in 2004 set a minimum of 3,000 square feet of air-conditioned space for a one-story home and 3,700 for a two-story home; ask the association for the current guidelines. For a Pod 3 lot, ask which association reviews plans, since Pod 3 has its own design guidelines.',
     },
     {
       q: 'Can I rent out a home in Bay Hill Estates?',

@@ -10,8 +10,10 @@
 // page" list: a gate (no gate fact, so the page never calls it gated and asks
 // instead), amenities beyond the courts seen from the air (the photos show neither
 // owner nor who may use them, so the page asks), the builder and sales history, and
-// any golf fact for the 12-acre golf parcel inside the plat beyond the declaration's
-// denial of a right to use it. Sewer: 108 of 194 homes have a utility sewer record and
+// any golf fact for the 12-acre golf parcel inside the plat. The declaration's §11.1 is
+// stated no stronger than it reads: ownership gives no vested right to use the golf and
+// sports properties it names (final wave I-1), and no recorded document read ties the
+// 12-acre parcel to those properties. Sewer: 108 of 194 homes have a utility sewer record and
 // the rest are ungraded, so the main copy states nothing and asks; the panel gives the
 // partial count as partial.
 //
@@ -32,6 +34,7 @@ import { BAY_HILL_ESTATES_BOUNDARY } from '../estates/geometry/bay-hill-estates.
 import { PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY } from '../estates/geometry/preserve-at-bay-hill-estates.ts'
 import { RUSTIC_LAKES_BOUNDARY } from '../estates/geometry/rustic-lakes.ts'
 import { getEstate } from '../estates/facts.ts'
+import { HOW_WE_KNOW } from '../estates/howWeKnow.ts'
 import { HUB_PATH, lifestyleLabel } from '../estates/hub.ts'
 import { estateFactSources, estateJurisdictionRow, estateQuickFacts } from '../estates/quickFacts.ts'
 import { ESTATE_SCOPES } from '../estates/scopes.ts'
@@ -44,8 +47,6 @@ const SCOPES = ESTATE_SCOPES[SLUG]
 const ESTATE = getEstate(SLUG)!
 /** Hub category names, quoted: they are names, read mid-sentence. */
 const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
-/** The technical fold-out under a section (editorialRules HOW_WE_KNOW). */
-const HOW_WE_KNOW = 'How we know'
 
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
@@ -61,7 +62,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   eyebrow: 'Palm Beach Gardens homes',
   h1: 'The Preserve at Bay Hill Estates Homes for Sale',
   intro:
-    'The Preserve at Bay Hill Estates is a Palm Beach Gardens neighborhood of 194 homes built from 2008 to 2016, on lots of about half an acre (the median is 0.54 acre). Take a look here if you want a newer house without a full acre to care for. It sits beside Bay Hill Estates, with a West Palm Beach mailing address.',
+    'The Preserve at Bay Hill Estates is a Palm Beach Gardens neighborhood of 194 homes built from 2008 to 2016, on lots of about half an acre (the median is 0.54 acre). It has its own homeowners association and sits beside Bay Hill Estates, with a West Palm Beach mailing address.',
   meta: {
     title: 'The Preserve at Bay Hill Estates Homes for Sale | Guide',
     description:
@@ -165,7 +166,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'What the land allows',
       title: 'Golf, horses and what to ask',
       paragraphs: [
-        'There is a golf-course parcel of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. The Preserve’s recorded declaration is plain about golf: owning a home here, or belonging to the association, gives you no right to use the golf and sports properties it names. It also warns that views can change as trees grow and course features change. Ask what the parcel is used for, and ask any club that uses it about membership terms.',
+        'There is a golf-course parcel of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. The Preserve’s recorded declaration is plain about golf: owning a home here, or belonging to the association, does not by itself give you any right to use the golf and sports properties it names. It also warns that views can change as trees grow and course features change. Ask what the parcel is used for, and ask any club that uses it about membership terms.',
         'The declaration lets owners keep up to three domestic pets, as County rules allow, and no animals may be raised, bred or kept for commercial purposes. Thinking about horses or anything larger? The neighborhood is a planned unit development, and the City’s approval for it governs what is allowed, so ask the City about that approval, and ask the association.',
       ],
       panels: [
@@ -180,7 +181,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       ],
       links: [
         { label: 'Bay Hill Estates', href: '/communities/bay-hill-estates', note: 'Next door, on its own plats, with a golf course being rebuilt through it' },
-        { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use, with conditions' },
+        { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where the zoning allows a private stable, with conditions' },
       ],
     },
     {
@@ -292,7 +293,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is there a golf course in The Preserve?',
-      a: 'There is a golf-course parcel of about 12 acres inside the neighborhood, held by a separate owner, and no Preserve lot touches it. The Preserve’s declaration says owning a home here gives no right to use the golf and sports properties. Ask the club about any membership terms.',
+      a: 'There is a golf-course parcel of about 12 acres inside the neighborhood, held by a separate owner, and no Preserve lot touches it. The Preserve’s declaration says owning a home here does not by itself give you any right to use the golf and sports properties it names. Ask the club about any membership terms.',
     },
     {
       q: 'Can I keep horses in The Preserve?',
@@ -335,7 +336,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       label: `${SOURCES['pbc-clerk'].label}: Declaration of Covenants, Conditions and Restrictions for The Preserve at Bay Hill Estates (OR 22669/1594, re-recorded in OR 26450/159) and Bay Hill’s 2016 Amended and Restated Declaration (OR 28674/155)`,
       url: SOURCES['pbc-clerk'].url,
     },
-    // "where a private stable is a listed use" (the Rustic Lakes link note).
+    // "where the zoning allows a private stable, with conditions" (the Rustic Lakes link note).
     SOURCES['pbg-code-78-159'],
   ],
   disclaimer:

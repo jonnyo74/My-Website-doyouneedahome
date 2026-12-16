@@ -11,6 +11,7 @@
 import { getLocalGuide } from '../localGuides/index.ts'
 import type { LocalGuide } from '../localGuides/types.ts'
 import { comparisonTable, publishedComparisons, type Comparison } from './comparisons.ts'
+import { HOW_WE_KNOW } from './howWeKnow.ts'
 import { HUB_STARTS, hubIntro, LIFESTYLES } from './hub.ts'
 import { SOURCES, type SourceId } from './sources.ts'
 import { hubRows, hubSourceGroups } from './table.ts'
@@ -63,8 +64,8 @@ export const MUNICIPAL_TERMS: RegExp[] = [
   /Table \d+/,
 ]
 
-/** The title every technical fold-out panel uses. */
-export const HOW_WE_KNOW = 'How we know'
+/** The title every technical fold-out panel uses (declared once, in howWeKnow.ts). */
+export { HOW_WE_KNOW }
 
 const pointText = (p: { title: string; text: string }) => [p.title, p.text]
 

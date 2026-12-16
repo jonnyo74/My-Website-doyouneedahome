@@ -16,6 +16,7 @@
 import { getEstate } from '../estates/facts.ts'
 import { STEEPLECHASE_BOUNDARY } from '../estates/geometry/steeplechase.ts'
 import { HORSESHOE_ACRES_BOUNDARY } from '../estates/geometry/horseshoe-acres.ts'
+import { HOW_WE_KNOW } from '../estates/howWeKnow.ts'
 import { HUB_PATH, lifestyleLabel } from '../estates/hub.ts'
 import { estateFactSources, estateJurisdictionRow, estateQuickFacts } from '../estates/quickFacts.ts'
 import { ESTATE_SCOPES } from '../estates/scopes.ts'
@@ -28,8 +29,6 @@ const SCOPES = ESTATE_SCOPES[SLUG]
 const ESTATE = getEstate(SLUG)!
 /** Hub category names, quoted: they are names, read mid-sentence. */
 const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
-/** The technical fold-out under a section (editorialRules HOW_WE_KNOW). */
-const HOW_WE_KNOW = 'How we know'
 
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
@@ -179,7 +178,7 @@ export const STEEPLECHASE: LocalGuide = {
       title: 'Thinking about golf or horses?',
       paragraphs: [
         'There is no golf course inside the community. If a golf club is part of the plan, our BallenIsles guide explains how membership works at one of the club communities in Palm Beach Gardens.',
-        'If you are hoping to keep horses at home, know this before you fall for a property: the City zones Steeplechase for residential estates, and a private stable is not one of the listed uses there.',
+        'If you are hoping to keep horses at home, know this before you fall for a property: the City zones Steeplechase for residential estates, and a private stable is not among the uses its zoning lists.',
         'If a home has an existing barn, paddock or stalls, ask the City about its status before you count on using it, and ask for any covenants the association has recorded. If keeping horses matters to you, look at Rustic Lakes, where the City’s zoning allows a private stable for your own horses, with 12 stalls or fewer, as an addition to a home; any recorded restrictions on the lot still apply.',
       ],
       panels: [
@@ -193,7 +192,7 @@ export const STEEPLECHASE: LocalGuide = {
       ],
       links: [
         { label: 'BallenIsles membership guide', href: '/communities/ballen-isles' },
-        { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use, with conditions' },
+        { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where the zoning allows a private stable, with conditions' },
         { label: 'Estates without an on-site golf course', href: `${HUB_PATH}/estates-without-mandatory-golf-membership` },
       ],
     },
@@ -264,7 +263,7 @@ export const STEEPLECHASE: LocalGuide = {
       eyebrow: 'Weighing your options',
       title: 'Steeplechase next to other estate communities',
       paragraphs: [
-        'Next door, Horseshoe Acres has a slightly larger median lot, 1.27 acres, and homes dating from 1971. Further west, Bay Hill Estates is also guard-gated with lots of about an acre, and a golf course is being rebuilt through that community; as of December 2026 its operator says the course opens in late fall 2026, with the clubhouse anticipated in 2028. Our comparisons put them side by side.',
+        'Next door, Horseshoe Acres has a slightly larger median lot, 1.27 acres, and homes dating from 1971. Further west, Bay Hill Estates is also guard-gated with lots of about an acre, and a golf course is being rebuilt through that community; the operator’s page, checked December 16, 2026, says the course opens in late fall 2026, with the clubhouse anticipated in 2028. Our comparisons put them side by side.',
       ],
       links: [
         { label: 'Steeplechase vs Horseshoe Acres', href: `${HUB_PATH}/steeplechase-vs-horseshoe-acres` },
@@ -314,7 +313,7 @@ export const STEEPLECHASE: LocalGuide = {
     },
     {
       q: 'Can I keep horses in Steeplechase?',
-      a: 'Do not count on it. The City zones Steeplechase for residential estates, and a private stable is not a listed use there. For a home with an existing barn, ask the City about its status, and ask for any covenants the association has recorded.',
+      a: 'Do not count on it. The City zones Steeplechase for residential estates, and a private stable is not among the uses its zoning lists. For a home with an existing barn, ask the City about its status, and ask for any covenants the association has recorded.',
     },
     {
       q: 'Is Steeplechase in Palm Beach Gardens?',

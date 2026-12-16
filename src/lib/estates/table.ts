@@ -111,13 +111,11 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
     case 'equestrian': {
       const f = renderable(c, 'equestrian')
       if (!f) return ASK
-      // Note 75(b)'s conditions travel with the permission; the RE wording is plain (Task C3, H14, H23).
-      const text = {
-        allowed: 'Private stable permitted under conditions (City Code)',
-        restricted: 'Horses allowed with restrictions; ask for the rules',
-        'not-allowed': 'City zoning does not allow a private stable',
-      }[f.value]
-      return { text: `${text}${dated(f.asOf)}`, askUs: false, source: f.source }
+      // The page's own Horses row (quickFacts.ts), so the hub, the comparisons and the
+      // guides use one phrase: "allowed with conditions" (note 75(b)) or "not among the
+      // uses its zoning lists" (final wave M-5).
+      const row = estateFactRows(c, 'equestrian')[0]
+      return row ? { text: `${row.value}${dated(f.asOf)}`, askUs: false, source: f.source } : ASK
     }
 
     case 'customBuild': {

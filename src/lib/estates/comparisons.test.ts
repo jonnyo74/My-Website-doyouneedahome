@@ -149,7 +149,7 @@ describe('head-to-heads', () => {
   })
 })
 
-describe('theme 9: estates without an on-site golf course (Task 2; was ruling R22)', () => {
+describe('theme 9: estates without an on-site golf course', () => {
   it('every member has a sourced golf requirement of none (no course inside its outline)', () => {
     for (const s of theme().members!) {
       const golf = renderable(getEstate(s)!, 'golf')
@@ -503,8 +503,13 @@ describe('final fix wave (ruling R30)', () => {
   })
 })
 
-/** A stable sentence is exempt from the conditions rule only when the negation governs the verb (C3 round 1). */
-const NEGATED_STABLE = /\b(does not|doesn't|doesn’t|neither|never|not)\b[^.]*\b(allow|permit)|ruled out/i
+/**
+ * A stable sentence is exempt from the conditions rule only when the negation governs
+ * the verb: at most two words between "not" (or "neither") and allow/permit, an
+ * explicit "neither … nor …" before the verb, or "ruled out" (final wave I-2).
+ */
+const NEGATED_STABLE =
+  /\b(?:does not|doesn't|doesn’t|never|not|neither)\s+(?:[\w’'-]+\s+){0,2}(?:allow|permit)|\bneither\b[^.]*\bnor\s+(?:[\w’'-]+\s+){0,3}(?:allow|permit)|\bruled out\b/i
 
 describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
   it('exempts only stable sentences whose negation governs the verb', () => {
@@ -513,6 +518,16 @@ describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
     assert.ok(NEGATED_STABLE.test('so a private stable is ruled out here too'))
     assert.ok(!NEGATED_STABLE.test('Rustic Lakes allows a private stable, which is not a commercial barn'))
     assert.ok(!NEGATED_STABLE.test('The zoning permits a private stable, though not every lot has room'))
+  })
+
+  it('a negation far from the verb does not exempt a stable sentence (final wave I-2)', () => {
+    // Must fail: the "not" governs "far", not "allows".
+    assert.ok(!NEGATED_STABLE.test('X is not far from Y, and its zoning allows a private stable'))
+    assert.ok(!NEGATED_STABLE.test('Neither gate is staffed, and the zoning allows a private stable'))
+    // Must pass: the negation governs the verb.
+    assert.ok(NEGATED_STABLE.test('The zoning does not allow a private stable.'))
+    assert.ok(NEGATED_STABLE.test('Its zoning does not by itself permit a private stable.'))
+    assert.ok(NEGATED_STABLE.test('Neither Steeplechase nor Horseshoe Acres allows a private stable.'))
   })
 
   it('round 1: Pod 3 has no platting year, and the reviewer’s wording lands', () => {
@@ -529,7 +544,7 @@ describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
     }
     const bp = mainProse(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!)
     assert.match(bp, /each with its own plats, association and recorded declaration/)
-    assert.match(bp, /does not by itself give any right to use the golf property/)
+    assert.match(bp, /does not by itself give any right to use the golf and sports properties it names/)
     assert.match(mainProse(getComparison('steeplechase-vs-bay-hill-estates')!), /approved a new layout for that section: 34 homesites, each at least an acre/)
   })
 

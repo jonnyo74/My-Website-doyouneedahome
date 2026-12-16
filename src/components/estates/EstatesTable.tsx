@@ -23,7 +23,7 @@ import type { Cell, ColumnKey, HubRow } from '@/lib/estates/table'
 // key, so a sort only moves them: nothing unmounts and no count is read again.
 // Sorting and filtering compose: the sorted order, with non-matching rows hidden.
 //
-// Phones (Task 2): below Tailwind's sm breakpoint (640px) the same rows render as
+// Phones: below Tailwind's sm breakpoint (640px) the same rows render as
 // a list of cards and the table is hidden; from sm up, the table only. Both read
 // one filter state, one sort and the same HubRow cells, so they cannot disagree.
 // The cards have their own sort menu, since the table's sort headers are hidden.
