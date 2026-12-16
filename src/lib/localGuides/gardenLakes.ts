@@ -50,13 +50,13 @@ export const GARDEN_LAKES: LocalGuide = {
   dateModified: '2026-12-16',
   reviewedLabel: 'December 2026',
   hero: {
-    src: '/images/garden-lakes/garden-lakes-aerial.jpg',
+    src: '/images/garden-lakes/garden-lakes-rainbow-fountain.jpg',
     width: 2000,
-    height: 1140,
-    alt: 'Aerial photograph of Garden Lakes in Palm Beach Gardens: four-unit townhome buildings around parking courts, a loop road, several lakes, and blue tennis and pickleball courts near the center, with a divided highway along the east side',
-    caption: 'Garden Lakes from above: the lakes, the courts near the center and the loop road around the community.',
-    credit: 'Aerial: Palm Beach County, 2026',
-    position: 'center 50%',
+    height: 1500,
+    alt: 'A rainbow over a lake with a fountain in Garden Lakes, with trees and townhomes along the far bank',
+    caption: 'A rainbow over one of the lakes in Garden Lakes.',
+    credit: 'Photo by John Oliver',
+    position: 'center 55%',
   },
   quickFacts: [
     { label: 'Homes', value: '584 townhomes, built in 1978' },
@@ -92,6 +92,32 @@ export const GARDEN_LAKES: LocalGuide = {
       nav: 'Living here',
       eyebrow: 'The community',
       title: 'What it is like to live in Garden Lakes',
+      photos: [
+        {
+          src: '/images/garden-lakes/garden-lakes-footbridge-sunset.jpg',
+          width: 1600,
+          height: 1200,
+          alt: 'The wooden footbridge in Garden Lakes crossing a lake at sunset, under oak branches',
+          caption: 'The footbridge at sunset.',
+          credit: 'Photo by John Oliver',
+        },
+        {
+          src: '/images/garden-lakes/garden-lakes-sunset-reflection.jpg',
+          width: 1600,
+          height: 1200,
+          alt: 'A pink and orange sunset reflected in a still lake in Garden Lakes, with townhomes beyond',
+          caption: 'Evening on the water.',
+          credit: 'Photo by John Oliver',
+        },
+        {
+          src: '/images/garden-lakes/garden-lakes-long-lake-fountain.jpg',
+          width: 1600,
+          height: 1200,
+          alt: 'A tall fountain in a long lake at dusk, seen from a lawn',
+          caption: 'A lake fountain at dusk.',
+          credit: 'Photo by John Oliver',
+        },
+      ],
       paragraphs: [
         'Picture low townhome buildings set around parking courts, with lakes in between and a loop road that ties it all together. Each building holds four homes, so you have neighbors close by and a front door of your own.',
         'The courtyard is what many buyers remember. Every home has a private, fenced outdoor space for a morning coffee, a few potted plants or a place for the dog to stretch out. Many homes have a balcony too.',
@@ -119,6 +145,16 @@ export const GARDEN_LAKES: LocalGuide = {
       nav: 'The homes',
       eyebrow: 'The townhomes',
       title: 'The homes: space, courtyards and condition',
+      photos: [
+        {
+          src: '/images/garden-lakes/garden-lakes-townhome-on-lake.jpg',
+          width: 1536,
+          height: 1152,
+          alt: 'A Garden Lakes townhome building across a lake: brown mansard roof, two upstairs balconies and a fenced courtyard',
+          caption: 'Townhomes on the water, with the mansard roof, balconies and fenced courtyards.',
+          credit: 'Photo by John Oliver',
+        },
+      ],
       paragraphs: [
         'These are roomy two-story townhomes. County records put every one at 1,596 square feet of living area with two full baths and a half bath, and all but one have two bedrooms. That shared design makes shopping simple: you are comparing condition, updates and setting more than floor plans. You may see a listing advertise a third bedroom. If so, ask how the extra room was created and whether the work was permitted and approved.',
         'These are fee-simple homes, which means you own the home and the ground under it. The association looks after the shared property. Each home has two assigned parking spaces.',
@@ -135,6 +171,16 @@ export const GARDEN_LAKES: LocalGuide = {
       nav: 'Location',
       eyebrow: 'Around you',
       title: 'Everyday life from Garden Lakes',
+      photos: [
+        {
+          src: '/images/garden-lakes/garden-lakes-aerial.jpg',
+          width: 2000,
+          height: 1140,
+          alt: 'Aerial photograph of Garden Lakes: four-unit townhome buildings around parking courts, a loop road, several lakes, courts near the center and a divided highway along the east side',
+          caption: 'Garden Lakes from above.',
+          credit: 'Aerial: Palm Beach County, 2026',
+        },
+      ],
       paragraphs: [
         'Errands are easy from here. The community sits just north of PGA Boulevard near Military Trail, with Garden Square Shops and its Publix on the corner and a CVS nearby.',
         'For an evening out or a longer shopping trip, The Gardens Mall and Legacy Place are about two miles east. The Gardens North County District Park is under two miles away, and the drive to the ocean at Juno Beach is about six miles.',
