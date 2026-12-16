@@ -538,8 +538,10 @@ everywhere except Bay Hill Estates.
 
 Task 6c: Bay Hill Estates is `mandatory`, from its Amended and Restated Articles of
 Incorporation filed with the state 2002-02-22 (Sunbiz N00511, Art. IV, read as a filing
-image in the built-in browser; `sunbiz-bhe-poa`, B12). The hub's "Mandatory association"
-filter therefore appears with one community in it.
+image in the built-in browser; `sunbiz-bhe-poa`, B12), for a lot subject to the
+declaration. Ruling R27: the hub offers no association toggle while any other association
+row is untyped (a lone "Mandatory association" filter would imply the others are not); the
+type shows only in Bay Hill's own quick facts and hub cell.
 
 ### Water and sewer
 
@@ -785,7 +787,7 @@ Pod 3
   (ruling R26). `pao-parcels`.
 - B10. Resolution 46, 2025 (adopted 2025-07-10): 34 single-family sites on 83.16 acres;
   reconfigured lots, realigned roads, upland and wetland preserves; emergency gate at 120th
-  Avenue North; playground, pavilions and mail kiosk; NFPA 13D sprinklers for homes of 5,000
+  Avenue North; playground, pavilions, and a mail kiosk or individual delivery (SP-3); NFPA 13D sprinklers for homes of 5,000
   square feet or more under air; a new plat before any vertical building permit.
   `pbg-res-46-2025`; `pbg-pod3-site-plan`.
 - B11. Pod 3 standards, SP-1, Pod 3 only: lot at least 1.0 acre, width at least 100 feet,
@@ -841,7 +843,8 @@ Homes, zoning and utilities (original section, 254 homes)
 - B24. City Code Table 21 lists a private stable only in AR and AE; none of the PUD
   approvals read (R-83-1041, R-2004-2429, R-2010-0442, Resolution 46, 2025) adds stables or
   livestock; Resolution 59, 2024 aligned PUD standards to RL-3. Page: "a private stable is
-  not a listed use in RL-3", then a question for the City and the declaration (R11).
+  not a listed use in RL-3", then a question for the City and the declaration (R11). Fix
+  round 1 (R27): the page no longer states what the approvals read do not add.
   `pbg-code-78-159`; B5–B8.
 - B25. Utilities by section: original, the City's 2017 review recorded county water "on a
   voluntary basis" and septic fields (`pbg-annex-2017`), FDOH as before (`flwmi`: all 254

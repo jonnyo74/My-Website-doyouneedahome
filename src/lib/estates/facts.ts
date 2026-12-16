@@ -313,6 +313,8 @@ const FLAGSHIPS: EstateCommunity[] = [
       // member, and membership cannot be separated from the lot. Art. I names the former
       // names, Stonewal Property Owners Association and The Estates Property Owners
       // Association; the gate tract is still recorded to "Estates Prop Owners Assn Inc".
+      // Ruling R27: the type shows in Bay Hill's own quick facts and hub cell; the hub
+      // offers no association toggle until every association row has a sourced type.
       association: { value: { legalName: 'Bay Hill Estates Property Owners Association, Inc.', type: 'mandatory' }, source: 'sunbiz-bhe-poa', asOf: CHECKED },
       // The operator, PGA National Members Club, presents the course as set within the
       // community and opening late fall 2026 on the routing of the former Estates Course:

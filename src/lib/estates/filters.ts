@@ -22,6 +22,8 @@ export type Filters = {
 export interface FilterKeys {
   lifestyles: Lifestyle[]
   gated?: boolean
+  /** The row has a renderable association fact, typed or not (ruling R27). */
+  hasAssociation?: boolean
   association?: 'mandatory' | 'voluntary' | 'none'
   golfRequired?: boolean
   equestrian?: boolean
@@ -64,7 +66,13 @@ export function matches(k: FilterKeys, f: Filters): boolean {
   return true
 }
 
-/** The toggles at least one row can match, in TOGGLES order. */
+/**
+ * The toggles at least one row can match, in TOGGLES order. The association toggles
+ * also need every row with an association fact to carry a sourced type (ruling R27):
+ * with one typed row among untyped ones, "Mandatory association" would imply the
+ * others are not.
+ */
 export function availableToggles(keys: FilterKeys[]): typeof TOGGLES {
-  return TOGGLES.filter((t) => keys.some((k) => matches(k, { lifestyles: [], ...t.set })))
+  const associationsTyped = keys.filter((k) => k.hasAssociation).every((k) => k.association !== undefined)
+  return TOGGLES.filter((t) => (t.key !== 'association' || associationsTyped) && keys.some((k) => matches(k, { lifestyles: [], ...t.set })))
 }

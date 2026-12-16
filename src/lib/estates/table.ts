@@ -163,13 +163,15 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
 /** The row's filter keys, from renderable facts only. An absent key matches neither side of a filter. */
 export function filterKeys(c: EstateCommunity): FilterKeys {
   const gate = renderable(c, 'gate')?.value
-  const association = renderable(c, 'association')?.value.type
+  const associationFact = renderable(c, 'association')
+  const association = associationFact?.value.type
   const golf = renderable(c, 'golf')?.value.requirement
   const equestrian = renderable(c, 'equestrian')?.value
   const water = renderable(c, 'water')?.value
   return {
     lifestyles: c.lifestyles.map((l) => l.key),
     ...(gate && { gated: gate !== 'none' }),
+    ...(associationFact && { hasAssociation: true }),
     ...(association && { association }),
     // 'none' is no course inside the community: no golf membership to require.
     // A course with no published terms (Bay Hill Estates) is neither.

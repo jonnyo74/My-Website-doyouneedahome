@@ -27,6 +27,7 @@ import {
   filterRows,
   hubRows,
   type ColumnKey,
+  type FilterKeys,
   type Filters,
 } from './table.ts'
 
@@ -124,22 +125,36 @@ describe('estates hub table: filterRows', () => {
 })
 
 describe('estates hub table: toggles', () => {
-  it('renders a toggle only when at least one row can match it', () => {
+  it('renders a toggle only when at least one row can match it (association: only when every association is typed)', () => {
     const keys = hubRows().map((r) => r.keys)
     const shown = availableToggles(keys)
+    const allTyped = keys.filter((k) => k.hasAssociation).every((k) => k.association !== undefined)
     for (const t of TOGGLES) {
       const matches = filterRows(ESTATES, { lifestyles: [], ...t.set }).length
-      assert.equal(shown.some((s) => s.id === t.id), matches > 0, `${t.id}: ${matches} rows`)
+      const expected = matches > 0 && (t.key !== 'association' || allTyped)
+      assert.equal(shown.some((s) => s.id === t.id), expected, `${t.id}: ${matches} rows`)
     }
   })
 
-  it('on batch-1 data: gate, both golf sides, stable, public water and mandatory association render', () => {
+  it('on batch-1 data: gate, both golf sides, stable and public water render; no association toggle', () => {
     const shown = availableToggles(hubRows().map((r) => r.keys)).map((t) => t.id)
-    assert.deepEqual(shown.sort(), ['association-mandatory', 'gated', 'golf-not-required', 'golf-required', 'public-water', 'stable'].sort())
-    // Only Bay Hill Estates has a sourced association type (2002 articles, Task 6c); a row
-    // without one matches neither side of the filter.
-    assert.deepEqual(filterRows(ESTATES, { lifestyles: [], association: 'mandatory' }).map((c) => c.slug), ['bay-hill-estates'])
-    assert.ok(!shown.includes('association-voluntary') && !shown.includes('association-none'))
+    assert.deepEqual(shown.sort(), ['gated', 'golf-not-required', 'golf-required', 'public-water', 'stable'].sort())
+    // Ruling R27: only Bay Hill Estates has a sourced type (2002 articles); a toggle would
+    // imply the other associations are not mandatory.
+    assert.ok(!shown.some((id) => id.startsWith('association')), 'not every association row has a sourced type')
+  })
+
+  it('one typed association among untyped association rows shows no association toggle (R27)', () => {
+    const typed: FilterKeys = { lifestyles: [], hasAssociation: true, association: 'mandatory' }
+    const untyped: FilterKeys = { lifestyles: [], hasAssociation: true }
+    const noAssociation: FilterKeys = { lifestyles: [] }
+    assert.ok(!availableToggles([typed, untyped]).some((t) => t.key === 'association'))
+    // Every association row typed: the toggle offers itself; a row with no association fact does not block it.
+    assert.ok(availableToggles([typed, noAssociation]).some((t) => t.id === 'association-mandatory'))
+    // The hub keys carry the fact's presence: Bay Hill typed, the others untyped.
+    const bay = hubRows().find((r) => r.slug === 'bay-hill-estates')!.keys
+    assert.deepEqual([bay.hasAssociation, bay.association], [true, 'mandatory'])
+    assert.ok(hubRows().some((r) => r.keys.hasAssociation && r.keys.association === undefined))
   })
 
   it('a synthetic row with an association type makes that toggle render', () => {

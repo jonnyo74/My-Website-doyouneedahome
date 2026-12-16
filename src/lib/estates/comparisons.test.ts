@@ -226,6 +226,13 @@ describe('copy rules (house rules and flagship wording)', () => {
     assert.match(strings(getComparison('steeplechase-vs-bay-hill-estates')!).join('\n'), /held by one developer and its principals since 2023/)
   })
 
+  it('fix round 1 (R27): membership qualified as the articles word it; the gate tract under a former name', () => {
+    const all = COMPARISONS.flatMap((c) => strings(c)).join('\n')
+    assert.doesNotMatch(all, /every lot owner a member|went by before 2002/)
+    assert.match(strings(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!).join('\n'), /every record owner of a lot subject to the declaration/)
+    assert.match(strings(getComparison('steeplechase-vs-bay-hill-estates')!).join('\n'), /a former name, The Estates Property Owners Association/)
+  })
+
   it('sewer statements from the 2017 slide carry their year', () => {
     for (const c of COMPARISONS) {
       for (const sentence of prose(c).split(/(?<=\.)\s+/)) {

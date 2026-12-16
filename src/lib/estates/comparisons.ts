@@ -160,7 +160,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Two gates on different footings',
         paragraphs: [
           'Steeplechase’s gate rests on a public district. The City created the Steeplechase Neighborhood Improvement District in 1989 so the roads, about 34,000 feet of them, could be owned privately and gated. The property owners association owns the guard booths and security equipment and pays for security and road maintenance; the district itself recorded no revenue or spending in fiscal 2023-24, by the state-contracted review published in August 2025.',
-          'Bay Hill Estates’ gate is the association’s own. It stands at 9100 Bay Hill Drive and is staffed 24 hours a day, by an April 2026 entry in the City’s association list, and the county’s records put the gate tract in the name the association went by before 2002, The Estates Property Owners Association. The City’s 2025 approval for the newest section adds an emergency entrance gate on 120th Avenue North.',
+          'Bay Hill Estates’ gate is the association’s own. It stands at 9100 Bay Hill Drive and is staffed 24 hours a day, by an April 2026 entry in the City’s association list, and the county’s records put the gate tract under a former name, The Estates Property Owners Association. The City’s 2025 approval for the newest section adds an emergency entrance gate on 120th Avenue North.',
           'What it means: in Steeplechase, the roads as well as the guards are the association’s to fund, so ask how resurfacing and repairs are planned and paid for. In Bay Hill Estates, ask how guests, deliveries and contractors are admitted, and what the association’s assessment covers. We print no fee figures; ask us and we will request them.',
         ],
       },
@@ -316,7 +316,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Two plats, two associations',
         paragraphs: [
           'Bay Hill Estates’ four recorded plats carry the name Stonewal Estates, with a single L. The Preserve has a single recorded plat of its own (Plat Book 110, Page 16). It is filed as Bayhill Estates PUD, yet none of the original Bay Hill Estates lots is on it: every lot on it is a Preserve lot, though a separately owned golf parcel also lies inside it. No parcel in the county’s records belongs to both.',
-          'Each has its own association. Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas, and its 2002 articles make every lot owner a member; The Preserve at Bay Hill Estates Homeowners Association, Inc. took title to The Preserve’s common areas on November 25, 2013. The City’s list shows both as professionally managed. Ask a Preserve seller whether owners there also belong to, or pay into, any other association, and read the documents of the one that governs the lot you are considering.',
+          'Each has its own association. Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas, and under its 2002 articles every record owner of a lot subject to the declaration is a member; The Preserve at Bay Hill Estates Homeowners Association, Inc. took title to The Preserve’s common areas on November 25, 2013. The City’s list shows both as professionally managed. Ask a Preserve seller whether owners there also belong to, or pay into, any other association, and read the documents of the one that governs the lot you are considering.',
         ],
       },
       {

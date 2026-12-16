@@ -562,6 +562,22 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
     for (const s of copy(bay())) assert.doesNotMatch(s, /Jupiter Farms|Palm Beach Country Estates|Old Marsh|shopping|restaurant|dining/i, s)
   })
 
+  it('fix round 1 (R27): qualified membership, Pod 3 wording, dated vacant counts, no method note', () => {
+    const g = bay()
+    const text = copy(g).join('\n')
+    assert.doesNotMatch(text, /that we reviewed|we reviewed|we read/i)
+    assert.match(text, /For a lot subject to the declaration, membership (in the association )?is mandatory/)
+    const faq = g.faqs.find((f) => /mandatory/i.test(f.q))!
+    assert.doesNotMatch(faq.a, /^Yes\b/)
+    assert.match(faq.a, /subject to the declaration/)
+    assert.match(text, /mail kiosk or individual delivery/)
+    for (const sentence of copy(g).flatMap(sentences)) if (/35%/.test(sentence)) assert.match(sentence, /up to 35%/, sentence)
+    assert.match(text, /recorded the development as inside the county utility’s service area/)
+    assert.match(g.land!.intro, /on the county roll as of December 14, 2026/)
+    for (const f of g.faqs.filter((x) => /43 vacant/.test(x.a))) assert.match(f.a, /on the county roll as of December 14, 2026/, f.q)
+    assert.match(g.meta.description, /297 homesites of about an acre/)
+  })
+
   it('The Preserve page carries the Sunbiz name and the Phase II relationship', () => {
     const text = copy(pre()).join('\n')
     assert.match(text, /The Preserve at Bay Hill Estates Homeowners Association, Inc\./)

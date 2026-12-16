@@ -103,7 +103,7 @@ export const SOURCES: Record<SourceId, { label: string; url: string }> = {
     label: 'City of Palm Beach Gardens Resolution 46, 2025: Bay Hill Estates Pod 3 site plan amendment (adopted July 10, 2025)',
     url: 'https://lf.pbgfl.com/WebLink/DocView.aspx?id=5829516&dbid=4&repo=CityofPalmBeachGardens',
   },
-  // Bay Hill Estates deep dive (Task 6c, research file lines B1-B40). Official records
+  // Bay Hill Estates deep dive (Task 6c, research file lines B1–B26). Official records
   // only; the operator page and the resort owner's release are shown without a link.
   'sunbiz-bhe-poa': {
     label: 'Florida Division of Corporations (Sunbiz): Bay Hill Estates Property Owners Association, Inc., document N00511, Amended and Restated Articles of Incorporation (filed February 22, 2002)',

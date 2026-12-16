@@ -69,7 +69,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   meta: {
     title: 'Bay Hill Estates Homes for Sale, Palm Beach Gardens | Guide',
     description:
-      'Bay Hill Estates homes for sale in Palm Beach Gardens: 297 one-acre homesites, the Triple Stick rebuild, Pod 3 new homesites, the association, zoning and utilities.',
+      'Bay Hill Estates homes for sale in Palm Beach Gardens: 297 homesites of about an acre, Triple Stick rebuild, Pod 3 new homesites, the association, zoning and utilities.',
   },
   dateModified: '2026-12-15',
   reviewedLabel: 'December 2026',
@@ -94,7 +94,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   land: {
     scope: SCOPES.land,
     noun: 'lots',
-    intro: 'Vacant lots and new homesites listed for sale inside the plat line. County records show 43 vacant lots: 9 in the original plats and 34 in Pod 3, the newest section, held by one developer and its principals since 2023.',
+    intro: 'Vacant lots and new homesites listed for sale inside the plat line. County records show 43 vacant lots on the county roll as of December 14, 2026: 9 in the original plats and 34 in Pod 3, the newest section, held by one developer and its principals since 2023.',
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',
@@ -173,7 +173,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Membership',
       title: 'Golf membership, and the property owners association',
       paragraphs: [
-        'Membership in the property owners association is mandatory. Its amended and restated articles, filed with the state on February 22, 2002, make every record owner of a lot subject to the declaration a member, and tie membership to the lot so the two cannot be separated. The association of record is Bay Hill Estates Property Owners Association, Inc.; the City’s list shows it as Bay Hill Estates Property Associates, professionally managed. The county records the gate and private road tract at 9100 Bay Hill Drive under a former name, Estates Property Owners Association.',
+        'For a lot subject to the declaration, membership in the property owners association is mandatory. Its amended and restated articles, filed with the state on February 22, 2002, make every record owner of a lot subject to the declaration a member, and tie membership to the lot so the two cannot be separated. The association of record is Bay Hill Estates Property Owners Association, Inc.; the City’s list shows it as Bay Hill Estates Property Associates, professionally managed. The county records the gate and private road tract at 9100 Bay Hill Drive under a former name, Estates Property Owners Association.',
         'Golf club membership is a separate matter. The operator’s page describes a private club whose membership includes access to the PGA National courses, and Salamander Hotels & Resorts’ release of September 16, 2026 offered current PGA National members options to add access; neither says anything about Bay Hill homeowners. Before you buy, ask the club and the association whether owning a home brings any right, priority or obligation to join.',
         'Before you write an offer, read the declaration and its amendments. They can govern what you build, add or keep on a lot, and can set rules of their own on top of the City’s zoning.',
       ],
@@ -207,8 +207,8 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'New homesites',
       title: 'Pod 3: 34 new homesites on an approved site plan',
       paragraphs: [
-        'The newest section, PUD Plat 3A, is what the City calls Pod 3. Its 34 lots are vacant and have been held by one developer and its principals since 2023. On July 10, 2025, the City approved a revised site plan for Pod 3 in Resolution 46, 2025: 34 single-family sites on about 83 acres, with reconfigured lots, realigned roads, an upland preserve and a wetland preserve, an emergency entrance gate at 120th Avenue North, a playground, pavilions and a mail kiosk.',
-        'Pod 3’s approved standards apply to Pod 3 only: lots of at least 1 acre and at least 100 feet wide, lot coverage of 35%, and homes of up to 3 stories and 36 feet. In Pod 3, front setbacks are 25 feet, side setbacks the greater of 7.5 feet or 10% of the lot width, corner setbacks 20 feet and rear setbacks 10 feet.',
+        'The newest section, PUD Plat 3A, is what the City calls Pod 3. Its 34 lots are vacant and have been held by one developer and its principals since 2023. On July 10, 2025, the City approved a revised site plan for Pod 3 in Resolution 46, 2025: 34 single-family sites on about 83 acres, with reconfigured lots, realigned roads, an upland preserve and a wetland preserve, an emergency entrance gate at 120th Avenue North, a playground, pavilions, and a mail kiosk or individual delivery.',
+        'Pod 3’s approved standards apply to Pod 3 only: lots of at least 1 acre and at least 100 feet wide, lot coverage of up to 35%, and homes of up to 3 stories and 36 feet. In Pod 3, front setbacks are 25 feet, side setbacks the greater of 7.5 feet or 10% of the lot width, corner setbacks 20 feet and rear setbacks 10 feet.',
         'Pod 3 also has its own design guidelines, the Bayhill Estates Phase 3 Design Guidelines, with review by an architectural review committee. In Pod 3, homes of 5,000 square feet or more under air need NFPA 13D fire sprinklers, and the City requires a new plat for Pod 3 before any vertical building permit.',
         'Pod 3’s approved plans also show a lift station and a force main, a sewer system planned for Pod 3 only. For an existing home elsewhere in Bay Hill Estates, ask about septic as set out under water and septic below.',
       ],
@@ -224,7 +224,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       title: 'RL-3 zoning under a planned unit development',
       paragraphs: [
         'The City’s zoning map shows every Bay Hill Estates lot as RL-3, Residential Low Density, and the Property Appraiser’s records give RL-3 for every home. City Resolution 46, 2025 recites that Ordinances 14 and 15, 2019 placed Bay Hill Estates under a planned unit development (PUD) overlay, with RL-3 and Conservation zoning beneath it, and Resolution 59, 2024 set the development’s setbacks and fences to the City’s RL-3 standards.',
-        'In the City Code’s use table (Sec. 78-159, Table 21), a private stable is a listed use only in the AR and AE districts; it is not a listed use in RL-3. The County and City approvals for the development that we reviewed, from 1983, 2004, 2010 and 2025, add no stables or livestock. Whether horses or other animals may be kept, or a barn or stable built, is a question to ask the City under the PUD approval and to check against the declaration.',
+        'In the City Code’s use table (Sec. 78-159, Table 21), a private stable is a listed use only in the AR and AE districts; it is not a listed use in RL-3. Whether horses or other animals may be kept, or a barn or stable built, is a question to ask the City under the PUD approval and to check against the declaration.',
         'For outbuildings, the county’s records show what has been built, not what is allowed: four homesites carry a second building, and none records a barn, stable or guest house. For a detached garage, guest house, workshop or boat and RV storage, read the declaration and ask the City what the PUD approval and RL-3 allow on the lot.',
         'For a lot where a private stable is a listed use, see Rustic Lakes, next door, where the City’s zoning is AR and AE.',
       ],
@@ -238,7 +238,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       paragraphs: [
         'Bay Hill Estates is in Palm Beach County Water Utilities’ service area, not Seacoast’s. The county’s map of water service lines shows a line ending within 3 meters of 248 of the 254 homes, and the Florida Department of Health’s inventory lists all 254 as on public water, from utility records dated 2014 and 2017 (both checked December 15, 2026).',
         'As of the City’s 2017 annexation review, a resident question recorded the area as served by county water “on a voluntary basis”, with homes on septic fields, and the City Engineer’s map labelled it water and fire flow only, with septic, and no forced hookups. The Health Department’s inventory, checked December 15, 2026, holds septic permits for 65 homes and no sewer record.',
-        'For The Preserve, the County’s 2004 and 2010 conditions required a water and wastewater service commitment before permits, and placed the development inside the county utility’s service area. For Pod 3, the approved plans show a lift station and force main for Pod 3 only. For an existing Bay Hill home, ask the seller for the septic permit and service history, and have the system inspected.',
+        'For The Preserve, the County’s 2004 and 2010 conditions required a water and wastewater service commitment before permits, and recorded the development as inside the county utility’s service area. For Pod 3, the approved plans show a lift station and force main for Pod 3 only. For an existing Bay Hill home, ask the seller for the septic permit and service history, and have the system inspected.',
       ],
       points: [
         { title: 'Septic', text: 'Permit, age, last pumping and any repairs, plus an inspection during your inspection period.' },
@@ -308,7 +308,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in Bay Hill Estates?',
-      a: 'County records show 297 homesites on four recorded plats: 254 with a home, built from 1984 to 2024, and 43 vacant, 9 of them in the original plats and 34 in Pod 3, the newest section.',
+      a: 'County records show 297 homesites on four recorded plats: 254 with a home, built from 1984 to 2024, and 43 vacant on the county roll as of December 14, 2026, 9 of them in the original plats and 34 in Pod 3, the newest section.',
     },
     {
       q: 'How big are the lots in Bay Hill Estates?',
@@ -332,7 +332,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is membership in the Bay Hill Estates association mandatory?',
-      a: 'Yes. The amended and restated articles filed with the state on February 22, 2002 make every record owner of a lot subject to the declaration a member of Bay Hill Estates Property Owners Association, Inc., and membership goes with the lot. We do not print fee figures; ask us and we will request them.',
+      a: 'For a lot subject to the declaration, membership is mandatory. The amended and restated articles filed with the state on February 22, 2002 make every record owner of a lot subject to the declaration a member of Bay Hill Estates Property Owners Association, Inc., and membership goes with the lot. We do not print fee figures; ask us and we will request them.',
     },
     {
       q: 'Is Bay Hill Estates gated?',
@@ -356,7 +356,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Can I build a new home in Bay Hill Estates?',
-      a: 'County records show 43 vacant lots: 9 in the original plats and 34 in Pod 3. In Pod 3, the approved standards set lots of at least 1 acre, lot coverage of 35% and homes of up to 3 stories and 36 feet, with design guidelines and an architectural review committee. Elsewhere, read the declaration and ask the City what the PUD approval allows.',
+      a: 'County records show 43 vacant lots on the county roll as of December 14, 2026: 9 in the original plats and 34 in Pod 3. In Pod 3, the approved standards set lots of at least 1 acre, lot coverage of up to 35% and homes of up to 3 stories and 36 feet, with design guidelines and an architectural review committee. Elsewhere, read the declaration and ask the City what the PUD approval allows.',
     },
     {
       q: 'Is Bay Hill Estates on public water and sewer?',

@@ -4440,7 +4440,7 @@ export const neighborhoods: CommunityItem[] = [
   {
     // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
     // src/lib/localGuides/bayHillEstates.ts; facts in src/lib/estates/facts.ts.
-    // Phase I of the PUD; The Preserve (Phase II) has its own plat, association and page.
+    // Phases I and 3 of the PUD; The Preserve (Phase II) has its own plat, association and page.
     slug: 'bay-hill-estates',
     name: 'Bay Hill Estates',
     type: 'Neighborhood',
