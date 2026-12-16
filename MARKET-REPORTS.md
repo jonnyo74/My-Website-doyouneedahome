@@ -17,6 +17,11 @@ step, so the initial form stays short.
 | `relocation-decision-guide` | Palm Beach County vs. the Treasure Coast: 2026 Relocation Decision Guide | `/palm-beach-county-treasure-coast-relocation-guide` | evergreen guide | yes |
 | `condo-due-diligence` | Florida Condo Buyer's Due-Diligence and Red-Flag Checklist | `/florida-condo-buyers-due-diligence-checklist` | evergreen guide | yes |
 
+The publish switch for each magnet is `MAGNET_PUBLISHED` in `src/lib/leadMagnetKeys.ts`
+(its record's `published` reads from there, and so does its `landingPage`, from
+`MAGNET_LANDING_PAGES`). A new magnet needs its key, switch and landing page
+added in that file as well as its record in `src/lib/leadMagnets.ts`.
+
 `published: false` takes a magnet completely out of circulation: never routed
 onto a page, absent from the sitemap, landing page 404s in production (it still
 renders in `next dev` so the flow can be tested), download route 404s, and

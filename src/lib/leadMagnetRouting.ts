@@ -33,7 +33,7 @@
 // whole content library to the browser.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { leadMagnets, type LeadMagnetSelection } from '@/lib/leadMagnets'
+import { MAGNET_LANDING_PAGES, MAGNET_PUBLISHED, type LeadMagnetSelection } from '@/lib/leadMagnetKeys'
 import { DISCOVER_POST_PATHS } from '@/lib/discoverPaths'
 
 // ── Geography ────────────────────────────────────────────────────────────────
@@ -91,7 +91,7 @@ function isTwoCountyCommunity(slug: string | undefined): boolean {
 }
 
 function twoCountyMagnet(): LeadMagnetSelection {
-  return leadMagnets['martin-county-market-report'].published
+  return MAGNET_PUBLISHED['martin-county-market-report']
     ? 'martin-and-palm-beach-county'
     : 'palm-beach-county-market-report'
 }
@@ -108,7 +108,7 @@ function countyMagnet(county: TreasureCoastCounty | undefined): LeadMagnetSelect
       : county === 'st-lucie'
         ? 'st-lucie-county-market-report'
         : undefined
-  return key && leadMagnets[key].published ? key : 'relocation-decision-guide'
+  return key && MAGNET_PUBLISHED[key] ? key : 'relocation-decision-guide'
 }
 
 // ── Intent signals ───────────────────────────────────────────────────────────
@@ -293,7 +293,7 @@ const EXCLUDED_PATH_PREFIXES = [
   '/communities/old-palm',
   // Jupiter Country Club's own listings, membership, sales and valuation requests replace the county report offers.
   '/communities/jupiter-country-club',
-  ...Object.values(leadMagnets).map((m) => m.landingPage),
+  ...Object.values(MAGNET_LANDING_PAGES),
   // Blog posts that carry Discover The Palm Beaches photos: no sticky bar or exit-intent offer.
   ...DISCOVER_POST_PATHS,
 ]

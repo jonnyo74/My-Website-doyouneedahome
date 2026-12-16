@@ -4,7 +4,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
-import { magnetsForSelection, type LeadMagnetSelection } from '@/lib/leadMagnets'
+import type { LeadMagnetSelection } from '@/lib/leadMagnetKeys'
+import { useMagnetsForSelection } from './LeadMagnetProvider'
 import { hasDownloaded, subscribeToDownloads } from '@/lib/leadMagnetState'
 import { trackEvent } from '@/lib/analytics'
 import LeadMagnetModal from './LeadMagnetModal'
@@ -62,6 +63,7 @@ export default function LeadMagnetCTA({
   const triggerRef = useRef<HTMLButtonElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
+  const magnetsForSelection = useMagnetsForSelection()
   const covers = magnetsForSelection(selection)
   const magnet = covers.length === 1 ? covers[0] : null
 

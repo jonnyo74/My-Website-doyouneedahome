@@ -2,7 +2,7 @@
 
 import ExtLink from '@/components/ExtLink'
 import { useRef, useState } from 'react'
-import type { LeadMagnet } from '@/lib/leadMagnets'
+import type { ClientLeadMagnet as LeadMagnet } from '@/lib/leadMagnets'
 import { markDownloaded } from '@/lib/leadMagnetState'
 import { trackEvent, trackLeadConversion } from '@/lib/analytics'
 import { getUtmAndReferrer } from '@/lib/utm'

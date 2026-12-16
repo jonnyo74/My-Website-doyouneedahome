@@ -3,12 +3,8 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useId, useRef, useState } from 'react'
-import {
-  leadMagnets,
-  magnetsForSelection,
-  type LeadMagnetKey,
-  type LeadMagnetSelection,
-} from '@/lib/leadMagnets'
+import type { LeadMagnetKey, LeadMagnetSelection } from '@/lib/leadMagnetKeys'
+import { useLeadMagnet, useMagnetsForSelection } from './LeadMagnetProvider'
 import { trackEvent } from '@/lib/analytics'
 import LeadMagnetForm from './LeadMagnetForm'
 
@@ -40,6 +36,7 @@ export default function LeadMagnetModal({
   headline,
   intro,
 }: LeadMagnetModalProps) {
+  const magnetsForSelection = useMagnetsForSelection()
   const choices = magnetsForSelection(selection)
   const singleKey = choices.length === 1 ? choices[0].key : null
 
@@ -56,7 +53,7 @@ export default function LeadMagnetModal({
   const idPrefix = `magnet-modal-${ctaLocation}-${uid}`
   const titleId = `${idPrefix}-title`
 
-  const magnet = chosenKey ? leadMagnets[chosenKey] : null
+  const magnet = useLeadMagnet(chosenKey)
   const resolvedHeadline = headline ?? magnet?.ctaHeadline ?? 'Choose Your Free Market Report'
 
   // Open/close side effects: body scroll lock, initial focus, restore focus.

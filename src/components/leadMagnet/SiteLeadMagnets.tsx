@@ -5,11 +5,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import {
-  isLeadMagnetSelection,
-  magnetsForSelection,
-  type LeadMagnetSelection,
-} from '@/lib/leadMagnets'
+import { isLeadMagnetSelection, type LeadMagnetSelection } from '@/lib/leadMagnetKeys'
+import type { ClientLeadMagnet } from '@/lib/leadMagnets'
+import { useMagnetsForSelection } from './LeadMagnetProvider'
 import { isGlobalOfferExcluded, selectMagnetForPath } from '@/lib/leadMagnetRouting'
 import { hasDownloaded } from '@/lib/leadMagnetState'
 import { trackEvent } from '@/lib/analytics'
@@ -39,8 +37,8 @@ function withinDays(ts: number | null, days: number): boolean {
  * is per magnet and per edition, so taking the single-family report no longer
  * silences the relocation guide, and next month's report is a fresh offer.
  */
-function alreadyHasSelection(selection: LeadMagnetSelection): boolean {
-  return magnetsForSelection(selection).every((m) => hasDownloaded(m.key, m.edition))
+function alreadyHasSelection(magnets: ClientLeadMagnet[]): boolean {
+  return magnets.every((m) => hasDownloaded(m.key, m.edition))
 }
 
 /**
@@ -99,6 +97,7 @@ function StickyMobileBar({ pathname }: { pathname: string }) {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const viewTrackedRef = useRef(false)
 
+  const magnetsForSelection = useMagnetsForSelection()
   const magnets = magnetsForSelection(selection)
   const primary = magnets[0]
 
@@ -111,7 +110,7 @@ function StickyMobileBar({ pathname }: { pathname: string }) {
     setLastPath(pathname)
     setSelection(next)
     setDismissed(withinDays(readTimestamp(STICKY_DISMISSED_KEY), STICKY_DISMISS_DAYS))
-    setHasMagnet(alreadyHasSelection(next))
+    setHasMagnet(alreadyHasSelection(magnetsForSelection(next)))
     setVisible(false)
     setModalOpen(false)
   }
@@ -254,6 +253,7 @@ function ExitIntentOffer({ pathname }: { pathname: string }) {
     setSelection(selectionForPage(pathname))
     setOpen(false)
   }
+  const magnetsForSelection = useMagnetsForSelection()
   const primary = magnetsForSelection(selection)[0]
 
   useEffect(() => {
@@ -261,7 +261,7 @@ function ExitIntentOffer({ pathname }: { pathname: string }) {
     if (typeof window === 'undefined') return
     if (!window.matchMedia('(pointer: fine)').matches || window.innerWidth < 1024) return
     // Never interrupt someone to re-offer a download they already have.
-    if (alreadyHasSelection(selection)) return
+    if (alreadyHasSelection(magnetsForSelection(selection))) return
     if (withinDays(readTimestamp(EXIT_SHOWN_KEY), EXIT_SHOWN_DAYS)) return
 
     // Arm after a grace period so an immediate bounce isn't intercepted.

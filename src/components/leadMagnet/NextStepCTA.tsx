@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import type { LeadMagnet } from '@/lib/leadMagnets'
+import type { ClientLeadMagnet as LeadMagnet } from '@/lib/leadMagnets'
 import { trackEvent } from '@/lib/analytics'
 
 /**
