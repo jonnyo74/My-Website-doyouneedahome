@@ -57,13 +57,13 @@ export const RUSTIC_LAKES: LocalGuide = {
   eyebrow: 'Palm Beach Gardens equestrian acreage',
   h1: 'Rustic Lakes Homes for Sale in Palm Beach Gardens',
   intro:
-    'Rustic Lakes is a neighborhood of about 68 lots, with a median lot of about five acres, in the City of Palm Beach Gardens, with a West Palm Beach mailing address, about 600 feet south of Northlake Boulevard. The City zones it in two agricultural districts, AR and AE, where a private stable is a permitted use. County records show homes built from 1973 to 2019.',
+    'Looking for room to spread out? Rustic Lakes is a neighborhood of about 68 lots, typically around five acres each, just south of Northlake Boulevard. It sits in the City of Palm Beach Gardens, with a West Palm Beach mailing address. Its agricultural zoning allows private stables under certain conditions, and the homes range from 1970s builds to much newer ones.',
   meta: {
     title: 'Rustic Lakes Homes for Sale, Palm Beach Gardens | Acreage Guide',
     description:
-      'Rustic Lakes homes for sale: lots of about five acres in Palm Beach Gardens, zoning where a private stable is permitted, what to ask about wells and septic, recent sales.',
+      'Rustic Lakes homes for sale: about five acres a lot in Palm Beach Gardens, zoning that allows private stables, what to ask about wells and septic, and recent sales.',
   },
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-16',
   reviewedLabel: 'December 2026',
   hero: {
     src: '/images/rustic-lakes/rustic-lakes-aerial.jpg',
@@ -79,33 +79,36 @@ export const RUSTIC_LAKES: LocalGuide = {
     noun: 'homes',
     areaNote:
       'These are listings the MLS files under the Rustic Lakes name in West Palm Beach or Palm Beach Gardens, kept to the community’s outline. The MLS also has a Rustic Lakes in Miami; its listings are not shown here.',
-    intro: 'Homes listed for sale inside Rustic Lakes. With about 59 homes in the community, there may be none for sale at a given time; ask us to send new ones as they list.',
+    intro: 'Homes for sale in Rustic Lakes right now. With only about 59 homes here, there may be none at the moment, so ask us to send you the next one when it lists.',
   },
   land: {
     scope: SCOPES.land,
     noun: 'lots',
-    intro: 'Vacant land listed for sale inside Rustic Lakes. County records show a home on about 59 of its roughly 68 lots.',
+    intro: 'Land for sale in Rustic Lakes, if you would rather start fresh. Choices are limited, since county records already show a home on about 59 of the roughly 68 lots.',
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',
-  soldNote: 'Compare a sale by its acreage, the age of the house and whether it is on a well or county water: recorded years built here run from 1973 to 2019.',
+  soldNote: 'No two properties here are quite alike. When you look at a sale, compare the acreage, the age of the house and whether it uses a well or county water. Homes here were built from 1973 to 2019.',
   sections: [
     {
       id: 'homes',
-      nav: 'The land',
-      eyebrow: 'What is here',
-      title: 'About 68 lots of about five acres, with no recorded plat',
+      nav: 'Living here',
+      eyebrow: 'The land and the homes',
+      title: 'Living in Rustic Lakes: room to spread out',
       paragraphs: [
-        'Rustic Lakes has no recorded plat. The county’s legal descriptions place its lots in the east half of Section 23, Township 42, Range 41, as shown on an unrecorded plat called Kramers Sub, with one small recorded replat of two lots inside it. So the outline on this page is drawn from county parcel records, not from a recorded plat: it joins the parcels those descriptions cover, about 68 of them and about 329 acres in all.',
-        'The county records a home on about 59 of the lots, built from 1973 to 2019, and no home on about 9. By the county’s figures for these parcels, the lots run to about five acres: a median of 4.99, half of all lots between 4.21 and 5.00 acres, the smallest 2.00 acres and the largest 11.35.',
+        'This is a place for people who want land around them. From above you see houses on large, open lots, long driveways, ponds, stands of woods and straight, rural-feeling roads. It is a different pace from a typical subdivision, and it comes with more to look after.',
+        'The typical lot is about five acres. By the county’s figures, half of them fall between 4.21 and 5.00 acres, the smallest is 2.00 acres and the largest 11.35. Think about what you would do with that much ground, and also who will mow it, fence it and keep the drainage working.',
+        'The houses were not built all at once. They date from 1973 to 2019, so you might tour an older home you can make your own one day and a much newer one the next. County records show a home on about 59 of the roughly 68 lots, with about 9 still without one.',
         `On our estates and acreage hub, Rustic Lakes is listed under ${list(CATEGORIES)}.`,
       ],
       panels: [
         {
-          title: 'How the outline and counts were made',
+          title: 'Plat, legal description and how we counted',
           paragraphs: [
-            'Because the community has no recorded plat, the outline is built from the county’s own legal descriptions: every parcel in the east half of Section 23 that carries no plat name, which the descriptions tie to the unrecorded Kramers Sub, plus the one recorded replat inside it. Eleven of those parcels run into a strip of Section 24 west of an agreement line, which is why the outline measures about 329 acres rather than the roughly 320 of a half section. One agricultural parcel at the south end is left out, because its own description places it south of the Kramers Sub.',
-            'Counts come from the Palm Beach County Property Appraiser’s parcel layer as edited on December 14, 2026. A home is a lot with a recorded year built; a lot without one counts as vacant. Every lot sits inside the City of Palm Beach Gardens boundary on the county’s municipal map, and the Property Appraiser’s record gives West Palm Beach as the city, which is the mailing address, ZIP 33412.',
+            'Rustic Lakes has no recorded plat, so the outline and counts on this page come from county parcel records and are approximate. The county’s legal descriptions place its lots in the east half of Section 23, Township 42, Range 41, as shown on an unrecorded plat called Kramers Sub, with one small recorded replat of two lots inside it.',
+            'The outline joins every parcel in that half section that carries no plat name, plus the recorded replat, about 68 parcels and about 329 acres in all. Eleven of those parcels run into a strip of Section 24 west of an agreement line, which is why the outline measures about 329 acres rather than the roughly 320 of a half section. One agricultural parcel at the south end is left out, because its own description places it south of the Kramers Sub.',
+            'Counts come from the Palm Beach County Property Appraiser’s parcel layer as edited on December 14, 2026. By the county’s figures, the median lot is 4.99 acres. A home is a lot with a recorded year built; a lot without one counts as vacant.',
+            'By the county’s land-use codes for the lots counted here, 52 are single-family, 4 are vacant land and 12 carry an agricultural classification, three of them equestrian; those are property-tax classifications, not zoning permissions. Because a lot without a recorded year built counts as vacant in our figures, our count of about 9 lots without a home is higher than the four lots the land-use codes class as vacant.',
           ],
         },
       ],
@@ -114,29 +117,38 @@ export const RUSTIC_LAKES: LocalGuide = {
     {
       id: 'zoning',
       nav: 'Horses and zoning',
-      eyebrow: 'What the land allows',
-      title: 'Agricultural zoning, where a private stable is a permitted use',
+      eyebrow: 'Horses',
+      title: 'Thinking about bringing your horses?',
       paragraphs: [
-        'Of the lots counted here, the City’s zoning map puts 63 in AR, Agricultural Residential, and the five on 81st Court North in AE, Agricultural Estate. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is a permitted use in both districts, and is listed in no other. Note 75(b) to the table allows a private stable as an accessory to a single-family home with 12 stalls or fewer.',
-        'A commercial stable, for breeding, boarding or training horses not necessarily owned by its owners or operators, is also listed: permitted in AR and a major conditional use in AE, on a lot of at least five acres with at least 100 feet of road frontage (note 75(a)). By the county’s figures, at least half the lots here are under five acres, so check the survey before planning one.',
-        'By the county’s land-use codes for the lots counted here, 52 are single-family, 4 are vacant land and 12 carry an agricultural classification, three of them equestrian; those are property-tax classifications, not zoning permissions. Because a lot without a recorded year built counts as vacant in our figures, our count of about 9 lots without a home is higher than the four lots the land-use codes class as vacant.',
-        'The City’s zoning is one layer. Recorded deed restrictions or covenants can restrict animals, barns and fences further, so ask for them before you count on keeping horses. When the City presented annexation to residents on October 25, 2017, whether owners could keep animals such as horses, goats and pigs was among the residents’ questions listed in the presentation.',
+        'Rustic Lakes is worth exploring. The City’s agricultural zoning here allows private stables under certain conditions, as an addition to a single-family home with 12 stalls or fewer.',
+        'The zoning is only part of the answer, and a big lot alone does not settle it. Deed restrictions or covenants recorded against a property can limit animals, barns and fences further. Ask for them before you count on keeping horses on a particular lot.',
+        'Boarding or training other people’s horses is a bigger step with its own rules, including lot size and road frontage. If that is your plan, tell us early so you only spend time on land that could work.',
       ],
       points: [
         { title: 'Restrictions', text: 'Any recorded deed restrictions or covenants for the lot, any amendments, and who enforces them.' },
         { title: 'An existing barn', text: 'Permits for any barn, stalls, arena or fencing, and the number of stalls.' },
         { title: 'Commercial use', text: 'For boarding or training, the lot’s acreage and road frontage, and the City’s review for the district.' },
       ],
+      panels: [
+        {
+          title: 'The zoning districts and City Code',
+          paragraphs: [
+            'Of the lots counted here, the City’s zoning map puts 63 in AR, Agricultural Residential, and the five on 81st Court North in AE, Agricultural Estate.',
+            'In the City Code’s use table (Sec. 78-159, Table 21), a private stable is a permitted use in both districts, and is listed in no other. Note 75(b) to the table allows a private stable as an accessory to a single-family home with 12 stalls or fewer.',
+            'A commercial stable, for breeding, boarding or training horses not necessarily owned by its owners or operators, is also listed under note 75(a): permitted in AR and a major conditional use in AE, on a lot of at least five acres with at least 100 feet of road frontage. By the county’s figures, at least half the lots here are under five acres, so check the survey before planning one.',
+          ],
+        },
+      ],
     },
     {
       id: 'location',
       nav: 'Location and map',
       eyebrow: 'Where it sits',
-      title: 'South of Northlake Boulevard, beside Bay Hill Estates and The Preserve',
+      title: 'Just south of Northlake Boulevard',
       paragraphs: [
-        'Rustic Lakes sits about 600 feet south of Northlake Boulevard and shares boundaries with Bay Hill Estates and The Preserve at Bay Hill Estates, both separate communities. The Ibis plats lie to its west, in the same section.',
-        'Every lot is inside the City of Palm Beach Gardens, with a West Palm Beach mailing address, ZIP 33412. The City’s annexation presentation of October 25, 2017 covered Rustic Lakes together with Bay Hill Estates and The Preserve.',
-        'Palm Beach Gardens City Hall, at 10500 North Military Trail, is about 9.4 miles and 19 minutes away by car, as a free-flow estimate with no traffic. Drive it at the hour you would use it.',
+        'Rustic Lakes sits about 600 feet south of Northlake Boulevard. Its neighbors are Bay Hill Estates and The Preserve at Bay Hill Estates, which share its boundaries, and the Ibis plats to the west. Each is a separate community.',
+        'You are in the City of Palm Beach Gardens, even though your mail will say West Palm Beach, ZIP 33412.',
+        'Palm Beach Gardens City Hall, at 10500 North Military Trail, is about 9.4 miles away, roughly 19 minutes by car without traffic. Before you fall in love with a property, drive your own daily trips at the hours you would make them.',
       ],
       map: true,
       links: [
@@ -147,19 +159,29 @@ export const RUSTIC_LAKES: LocalGuide = {
       ],
     },
     {
+      id: 'history',
+      nav: 'History',
+      eyebrow: 'The story so far',
+      title: 'How Rustic Lakes grew, one house at a time',
+      paragraphs: [
+        'Rustic Lakes took shape differently from most neighborhoods around it. The county still describes its lots by an old layout called Kramers Sub that was never formally recorded as a plat. The earliest recorded homes date to 1973, and building carried on, house by house, through 2019.',
+        'A newer chapter came in October 2017, when the City of Palm Beach Gardens held a town hall on annexing Rustic Lakes along with Bay Hill Estates and The Preserve. One question residents raised tells you a lot about the place: could they keep their horses, goats and pigs? Today every lot is inside the city.',
+      ],
+    },
+    {
       id: 'association',
       nav: 'Roads and restrictions',
-      eyebrow: 'Governance',
+      eyebrow: 'Before you write an offer',
       title: 'Deed restrictions, the roads and the entrance',
       paragraphs: [
-        'Before you write an offer, ask whether an association is active for the lot, for its documents if there is one, and for any recorded deed restrictions, and read them: they can govern what you build, add or keep on a lot.',
+        'With acreage, the paperwork matters as much as the house. Ask whether an association is active for the lot, ask for its documents if there is one, and ask for any recorded deed restrictions. Read them early: they can shape what you build, add or keep on the property.',
       ],
       points: [
         { title: 'Association', text: 'Whether an association is active for the lot, its documents, and whether membership comes with the lot.' },
         { title: 'Roads', text: 'Who owns and maintains the streets, and how repairs are decided and paid for.' },
         { title: 'The entrance', text: 'Whether there is a gate at the entrance, whether it is kept closed, and who runs it.' },
         { title: 'Building and renovating', text: 'Whether plans need anyone’s approval under the recorded restrictions, and what the standards cover.' },
-        { title: 'Money', text: 'Whether any association or road charge applies to the lot, what it covers, and whether a special assessment is planned. We do not print fee figures; ask us and we will request them.' },
+        { title: 'Money', text: 'Whether any association or road charge applies to the lot, what it covers, and whether a special assessment is planned. Ask us and we will request the current amounts.' },
       ],
       inquiry: { type: 'ownership-costs', label: 'Request Current Ownership Costs' },
     },
@@ -167,25 +189,35 @@ export const RUSTIC_LAKES: LocalGuide = {
       id: 'utilities',
       nav: 'Wells and septic',
       eyebrow: 'Utilities',
-      title: 'Wells, county water and septic, lot by lot',
+      title: 'Water and septic: check each property',
       paragraphs: [
-        'Rustic Lakes is inside Palm Beach County Water Utilities’ service area, but a service area is not a connection. As of the City’s 2017 review, the City Engineer’s map for the annexation labelled the Rustic Lakes area as on water wells with septic, and the same slide stated that no owner would be forced to connect.',
-        'The Florida Department of Health’s inventory, checked December 15, 2026, holds well records for 7 homes and public water records for 6; for the rest it gives an estimate or no grade at all. The same inventory holds septic permits for 28 homes, so ask the seller for the permit and service history of the system at the home you are considering, and have it inspected.',
+        'Out here, do not assume one home is set up like the next. Some have private wells and some have public water. Ask which one serves the address you like.',
+        'Ask about wastewater too. When the City reviewed the area in 2017, it showed Rustic Lakes on wells and septic. For any home you consider, ask for the septic permit and service history, and have the system inspected.',
       ],
       points: [
         { title: 'Water', text: 'Whether the home is on a private well or county water; for a well, its permit, age and a recent water test.' },
         { title: 'Septic', text: 'Permit, age, last pumping and any repairs, plus an inspection during your inspection period.' },
         { title: 'Connection', text: 'Whether county water or sewer could reach the address, and what connecting would involve.' },
       ],
+      panels: [
+        {
+          title: 'What the public utility and health records show',
+          paragraphs: [
+            'Rustic Lakes is inside Palm Beach County Water Utilities’ service area, but a service area is not a connection. As of the City’s 2017 review, the City Engineer’s map for the annexation labelled the Rustic Lakes area as on water wells with septic, and the same slide stated that no owner would be forced to connect.',
+            'The Florida Department of Health’s inventory, checked December 15, 2026, holds well records for 7 homes and public water records for 6; for the rest it gives an estimate or no grade at all. The same inventory holds septic permits for 28 homes, so ask the seller for the records on the home you are considering.',
+          ],
+        },
+      ],
     },
     {
       id: 'buying',
       nav: 'Before you buy',
-      eyebrow: 'Read before you offer',
-      title: 'Acreage, older houses and building',
+      eyebrow: 'Buyer questions',
+      title: 'What to check before you buy',
       paragraphs: [
-        'With homes recorded from 1973 to 2019 on lots of about five acres, the choice here runs from an older house to renovate, to a newer house, to one of the lots without a home. Each comes back to the same papers: the recorded restrictions, the City’s AR or AE zoning, the well and septic records to ask the seller for, and a current survey.',
-        'Ask for permits on the roof, windows, any additions and any barn or outbuilding, a wind mitigation report and the age of the air conditioning. A survey shows where the lot lines, setbacks and any road or utility easements fall.',
+        'Start with how you want to live. Do you want an older house to renovate, a newer one that is ready to go, or a lot where you can begin from scratch? All three can turn up here.',
+        'Whichever it is, ask for permits on the roof, windows, additions and any barn or outbuilding, a wind mitigation report and the age of the air conditioning. A current survey shows where the lot lines, setbacks and any road or utility easements fall.',
+        'Then ask for the recorded restrictions and the well and septic records, and check the zoning for that lot. We are glad to help you work through them.',
       ],
       links: [{ label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' }],
     },
@@ -195,7 +227,7 @@ export const RUSTIC_LAKES: LocalGuide = {
       eyebrow: 'Weighing your options',
       title: 'Rustic Lakes next to its neighbors',
       paragraphs: [
-        'Of the five Northlake Boulevard estate communities in our guides, Rustic Lakes has by far the largest lots, and it is the only one whose zoning district lists a private stable. There is no golf course inside it; the county records every one of its parcels as a lot.',
+        'If land is what you are after, Rustic Lakes stands out. Of the five Northlake Boulevard estate communities in our guides, it has by far the largest lots, and it is the only one whose zoning district lists a private stable. There is no golf course inside it.',
         'Bay Hill Estates, next door, is guard-gated on lots with a median of 1.00 acre, and a golf course is being rebuilt through it. The Preserve at Bay Hill Estates, also next door, has lots with a median of 0.54 acre and homes from 2008 to 2016. Further east, Horseshoe Acres and Steeplechase sit on lots of about an acre in the RE district, where a private stable is not a listed use.',
       ],
       links: [
@@ -207,7 +239,7 @@ export const RUSTIC_LAKES: LocalGuide = {
   sell: {
     title: 'Selling a Rustic Lakes home',
     paragraphs: [
-      'When you compare Rustic Lakes sales, compare the acreage, any barn or outbuildings, the well or county water, the year built and the updates. Having the paperwork ready helps a buyer who is also lining up insurance, a well test and a septic inspection.',
+      'Thinking of selling? Your land is a big part of the story, and we want buyers to see it. We look at your acreage, any barn or outbuildings, your water setup, the age of the house and your updates. Having the paperwork ready helps a buyer who is also lining up insurance, a well test and a septic inspection.',
     ],
     points: [
       { title: 'The land', text: 'Acreage, a current survey, easements, fencing, and any barn or stalls with their permits.' },
@@ -230,27 +262,27 @@ export const RUSTIC_LAKES: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in Rustic Lakes?',
-      a: 'By the county’s records for the parcels that make up the community, there are about 68 lots: about 59 with a home, built from 1973 to 2019, and about 9 without one. Rustic Lakes has no recorded plat, so its edge is drawn from county parcel records.',
+      a: 'By the county’s records there are about 68 lots: about 59 with a home, built from 1973 to 2019, and about 9 without one. Rustic Lakes has no recorded plat, so we drew its edge from county parcel records and treat the counts as approximate.',
     },
     {
       q: 'How big are the lots in Rustic Lakes?',
-      a: 'By the county’s figures, the median lot is about five acres (4.99), half of all lots are between about 4.21 and 5.00 acres, the smallest is about 2.00 acres and the largest about 11.35 acres.',
+      a: 'The typical lot is about five acres. By the county’s figures, half of all lots are between about 4.21 and 5.00 acres, the smallest is about 2.00 acres and the largest about 11.35 acres.',
     },
     {
       q: 'Can I keep horses in Rustic Lakes?',
-      a: 'The City zones the lots AR and AE, and under the City Code (Sec. 78-159, Table 21) a private stable, accessory to a single-family home with 12 stalls or fewer, is a permitted use in both. Recorded deed restrictions can restrict further, so ask for them for the lot you are considering.',
+      a: 'Rustic Lakes is worth exploring if you have horses. Its agricultural zoning allows a private stable with 12 stalls or fewer as an addition to a single-family home. Individual property restrictions still matter, so ask for any recorded deed restrictions on the lot you like.',
     },
     {
       q: 'Is Rustic Lakes in Palm Beach Gardens or West Palm Beach?',
-      a: 'Every lot is inside the City of Palm Beach Gardens; the mailing address is West Palm Beach, ZIP 33412.',
+      a: 'Both names come up. Every lot is inside the City of Palm Beach Gardens, and the mailing address is West Palm Beach, ZIP 33412.',
     },
     {
       q: 'Is Rustic Lakes on public water and sewer?',
-      a: 'It is inside Palm Beach County Water Utilities’ service area, but as of the City’s 2017 review the area was on wells and septic, and Health Department records show some homes on private wells and some on public water. Ask for the well or utility records and the septic records for the home you are considering.',
+      a: 'It depends on the property. Health Department records show some homes on private wells and some on public water, and the City’s 2017 review showed the area on wells and septic. Ask for the water and septic records for the home you are considering.',
     },
     {
       q: 'Is there a golf course in Rustic Lakes?',
-      a: 'There is no golf course inside the community; the county records every one of its parcels as a lot.',
+      a: 'No. There is no golf course inside the community; the county records every one of its parcels as a lot.',
     },
   ],
   sources: [

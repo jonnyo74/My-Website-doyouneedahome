@@ -46,7 +46,13 @@ export interface Comparison {
   meta: { title: string; description: string }
   intro: string
   takeaways: { title: string; text: string }[]
-  sections: { heading: string; paragraphs: string[]; links?: { label: string; href: string; note?: string }[] }[]
+  sections: {
+    heading: string
+    paragraphs: string[]
+    /** Record references and method, shown in a tap-to-open panel under the section. */
+    records?: string[]
+    links?: { label: string; href: string; note?: string }[]
+  }[]
   /** Theme pages: the communities compared, in hub order. */
   members?: string[]
   /** Sources the narrative draws on, beyond the side-by-side table's own cells. */
@@ -137,71 +143,84 @@ export const COMPARISONS: Comparison[] = [
       description:
         'Steeplechase or Bay Hill Estates? Two guard-gated Palm Beach Gardens communities on lots of about an acre, compared: golf, gates, zoning, water, septic, drives.',
     },
-    intro: `Both are on Northlake Boulevard in the City of Palm Beach Gardens, both are guard-gated, and both sit on lots of about an acre: a median of ${S.median} acres in Steeplechase and ${B.median} in Bay Hill Estates. What separates them is what surrounds the lot. A golf course runs through Bay Hill Estates and is being rebuilt, while Steeplechase has none; the two gates rest on different arrangements; and different utilities supply the water. This page sets the records side by side and says what each difference means before you write an offer.`,
+    intro: `Want an acre or so behind a guard gate in Palm Beach Gardens? These two are natural ones to look at together. Both sit on Northlake Boulevard, and the lots are close in size: a median of ${S.median} acres in Steeplechase and ${B.median} in Bay Hill Estates. The big difference is golf. A course runs through Bay Hill Estates and is being rebuilt, while Steeplechase has none. Here is how to decide which one fits you, and what we would ask before writing an offer.`,
     takeaways: [
       {
-        title: 'The golf question',
-        text: `In Bay Hill Estates, ${BAY_HILL_GOLF_LOTS} of the ${B.lots} lots touch the golf land, so for most addresses the course runs beside the lot; ask whether owning a home brings any right, priority or obligation to join, and what the rebuild schedule is. Steeplechase has no golf course inside the community.`,
+        title: 'Do you want golf next door?',
+        text: `If a golf setting appeals to you, look at Bay Hill Estates, where ${BAY_HILL_GOLF_LOTS} of the ${B.lots} lots touch the golf land. Ask whether owning a home brings any right, priority or obligation to join, and how the rebuild is going. If you would rather skip the question, Steeplechase has no golf course inside the community.`,
       },
       {
-        title: 'Who pays for the gate',
-        text: 'In Steeplechase a City-created district owns the roads so the association can gate them, and the association pays for the guards and the road upkeep. Bay Hill Estates’ guard gate stands on Bay Hill Drive, on a tract its association owns. In both, ask what the association charges and what that covers.',
+        title: 'Two gates, set up differently',
+        text: 'Steeplechase’s association pays for the guards and the upkeep of the private roads. Bay Hill’s guard gate sits on a tract its association owns. In both, ask what the association charges and what that covers.',
       },
       {
-        title: 'Lots alike, houses of every decade',
-        text: `Half the Steeplechase lots measure ${S.p25} to ${S.p75} acres and half the Bay Hill lots ${B.p25} to ${B.p75}. Recorded years built run ${S.from} to ${S.to} in Steeplechase and ${B.from} to ${B.to} in Bay Hill Estates.`,
+        title: 'Similar lots, houses of every age',
+        text: `Half the Steeplechase lots measure ${S.p25} to ${S.p75} acres and half the Bay Hill lots ${B.p25} to ${B.p75}. Homes were built from ${S.from} to ${S.to} in Steeplechase and ${B.from} to ${B.to} in Bay Hill Estates, so shop house by house.`,
       },
       {
-        title: 'Distance and utilities',
-        text: `Steeplechase is about ${S.miles} miles from Palm Beach Gardens City Hall and Bay Hill Estates about ${B.miles}, by free-flow estimate. Seacoast supplies Steeplechase’s water and the county supplies Bay Hill’s; septic is a question for each house in both.`,
+        title: 'Drive, water and septic',
+        text: `Steeplechase is closer to Palm Beach Gardens City Hall, about ${S.miles} miles against ${B.miles}. They get water from different utilities. In either one, ask whether the house is on septic and when it was last serviced.`,
       },
     ],
     sections: [
       {
         heading: 'Golf: a course through one, none in the other',
         paragraphs: [
-          `The largest difference is the golf course. One runs through Bay Hill Estates: by county parcel lines, ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots border the golf land, taking a lot as bordering when its edge lies within about 5 meters of a golf parcel. It is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club. As the operator’s page read on December 15, 2026, the course was due to open in late fall 2026 and the clubhouse was anticipated in 2028, and the county’s 2026 aerial photography shows the course as re-graded ground.`,
-          'A Bay Hill buyer has questions a Steeplechase buyer does not: does this lot border the golf land, where do the rebuilt holes and paths fall beside it, how much construction is left, and whether owning a home brings any right, priority or obligation to join. The operator’s page describes a private club and says nothing about homeowners, so put that last question to the club and to the association.',
-          'Steeplechase has no golf course inside the community. By the county’s land-use codes, its plat holds houses, empty lots, common land, district land and a single commercial parcel on Bee Line Highway, and no golf or club land. Golf for a Steeplechase owner means a club elsewhere, on that club’s terms; our country club hub sets out who has to join at each.',
+          `This is the choice that changes daily life the most. In Bay Hill Estates, ${BAY_HILL_GOLF_LOTS} of the ${B.lots} lots border the golf land. The course is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club. When we read the operator’s page on December 15, 2026, the course was due to open in late fall 2026 and the clubhouse was anticipated in 2028.`,
+          'So walk a Bay Hill lot with a few questions in mind. Does it border the golf land? Where will the rebuilt holes and paths fall beside it? How much construction is left? Does owning a home bring any right, priority or obligation to join? The operator describes a private club and says nothing about homeowners, so put that last question to the club and to the association.',
+          'Steeplechase is homes, a few empty lots and common land, with no golf or club land. If you want to play, you join a club elsewhere on that club’s terms. Our country club hub shows who has to join at each.',
+        ],
+        records: [
+          'Bordering lots are counted from county parcel lines: a lot counts when its edge lies within about 5 meters of a golf parcel. The county’s 2026 aerial photography shows the course as re-graded ground. By the county’s land-use codes, the Steeplechase plat holds houses, empty lots, common land, district land and a single commercial parcel on Bee Line Highway.',
         ],
         links: [{ label: 'Palm Beach County country club communities', href: CLUBS_HUB_PATH }],
       },
       {
-        heading: 'Two gates on different footings',
+        heading: 'The gates and what you pay for',
         paragraphs: [
-          'Steeplechase’s gate rests on a public district. The City created the Steeplechase Neighborhood Improvement District in 1989 so the roads, about 34,000 feet of them, could be owned privately and gated. The property owners association owns the guard booths and security equipment and pays for security and road maintenance; the district itself recorded no revenue or spending in fiscal 2023-24, by the state-contracted review published in August 2025.',
-          'Bay Hill Estates’ gate is the association’s own. It stands at 9100 Bay Hill Drive and is staffed 24 hours a day, by an April 2026 entry in the City’s association list, and the county’s records put the gate tract under a former name, The Estates Property Owners Association. The City’s 2025 approval for the newest section adds an emergency entrance gate on 120th Avenue North.',
-          'What it means: in Steeplechase, the roads as well as the guards are the association’s to fund, so ask how resurfacing and repairs are planned and paid for. In Bay Hill Estates, ask how guests, deliveries and contractors are admitted, and what the association’s assessment covers. We print no fee figures; ask us and we will request them.',
+          'In Steeplechase the roads are private so they can be gated. The property owners association owns the guard booths and security equipment and pays for security and road maintenance. That means road repairs are a neighbor expense too, so ask how resurfacing is planned and paid for.',
+          'In Bay Hill Estates the gate is the association’s own, at 9100 Bay Hill Drive, listed as staffed 24 hours a day. Ask how guests, deliveries and contractors get in, and what the assessment covers. Ask us and we will request the current figures for either community.',
+        ],
+        records: [
+          'The City created the Steeplechase Neighborhood Improvement District in 1989 so the roads, about 34,000 feet of them, could be owned privately and gated. The district itself recorded no revenue or spending in fiscal 2023-24, by the state-contracted review published in August 2025.',
+          'The 24-hour staffing comes from an April 2026 entry in the City’s association list. County records put the Bay Hill gate tract under a former name, The Estates Property Owners Association. The City’s 2025 approval for the newest section adds an emergency entrance gate on 120th Avenue North.',
         ],
       },
       {
         heading: 'Lots, houses and land to build on',
         paragraphs: [
-          `On paper the lots are close. Steeplechase’s ${S.lots} lots have a median of ${S.median} acres, with half between ${S.p25} and ${S.p75}; Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75}. Both are unusually even, so when you compare two homes in either, compare the house, its setting and, in Bay Hill, whether the lot touches the course.`,
-          `The houses span similar decades: recorded years built run from ${S.from} to ${S.to} in Steeplechase and from ${B.from} to ${B.to} in Bay Hill Estates. So in either community a buyer can weigh renovating an older house, buying a newer one or building, and every route leads back to the association’s building rules and the septic system.`,
-          `For building, the counts of lots without a home look further apart than they are. Steeplechase has ${S.vacant} lots with no recorded home. Bay Hill Estates has ${B.vacant}, but ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023, where the City approved a revised site plan in 2025 for 34 home sites with a planned water and sewer system for that section. Outside that section, Bay Hill Estates has ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} lots with no recorded home. Ask what will be built in the new section, and when.`,
+          `You will not feel much difference in lot size. Steeplechase’s ${S.lots} lots have a median of ${S.median} acres and Bay Hill Estates’ ${B.lots} lots a median of ${B.median} acre. Compare the house, where it sits and, in Bay Hill, whether it touches the course.`,
+          `Both have older and newer homes side by side, built from ${S.from} to ${S.to} in Steeplechase and ${B.from} to ${B.to} in Bay Hill Estates. You can renovate, buy something newer or build. Whichever you choose, check the association’s building rules and the septic system first.`,
+          `Want to build? Steeplechase has ${S.vacant} lots with no recorded home. Bay Hill Estates has ${B.vacant}, but ${BAY_HILL_NEW_SECTION_VACANT} of those are in its newest section, held by one developer and its principals since 2023. A 2025 City approval revised the site plan there to 34 home sites, with a planned water and sewer system. Outside that section there are ${B.vacant - BAY_HILL_NEW_SECTION_VACANT}. Ask what will be built in the new section, and when.`,
         ],
       },
       {
         heading: 'Horses: ask before you plan a barn in either',
         paragraphs: [
-          'Every Steeplechase lot is zoned RE (Residential Estate) on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)).',
-          'Bay Hill Estates is zoned RL-3 under a planned unit development, and in a PUD the City’s approval governs which uses are allowed, so whether horses may be kept there is a question for the City. In both, the association’s recorded documents can add rules of their own. For a private stable, look at Rustic Lakes, beside Bay Hill Estates, where the City’s zoning is AR and AE.',
+          'If horses are the reason you want land, neither of these is the easy answer. Steeplechase is zoned Residential Estate, where a private stable is not a listed use. In Bay Hill Estates the City’s approval for the development decides what is allowed, so ask the City. Association documents can add their own rules in both.',
+          'For a private stable, look next door to Bay Hill at Rustic Lakes, where the City’s zoning permits one under certain conditions.',
+        ],
+        records: [
+          'Every Steeplechase lot is zoned RE on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)).',
+          'Bay Hill Estates is zoned RL-3 under a planned unit development. Rustic Lakes is zoned AR and AE.',
         ],
         links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use' }],
       },
       {
         heading: 'Water, septic and the drive',
         paragraphs: [
-          `Different utilities supply the water. Steeplechase is on Seacoast Utility Authority water: 312 of its ${S.homes} homes appear in Seacoast’s November 2024 service-line inventory. Bay Hill Estates is served by Palm Beach County Water Utilities, and on the county’s map, service lines end within 3 meters of 248 of its ${B.homes} homes. Either way, ask for the utility account for the address.`,
-          'Sewer is the question to settle in both. Health Department records list septic permits for 88 homes in Steeplechase and 65 in Bay Hill Estates, and record a sewer connection for neither. As of the City’s 2017 review, its engineer’s map labelled the Bay Hill Estates area water and fire flow only, with septic; the newest section’s approved plan includes a planned sewer system. For any existing home, ask for the septic permit and service history, and have the system inspected.',
-          `Steeplechase is the eastern of the two, framed by Northlake Boulevard, Bee Line Highway and North Haverhill Road, about ${S.miles} miles and ${S.minutes} minutes from Palm Beach Gardens City Hall by free-flow estimate. Bay Hill Estates is further west, where it meets Northlake Boulevard at its north end, about ${B.miles} miles and ${B.minutes} minutes from City Hall; it is inside the City, though its mailing address is West Palm Beach, ZIP 33412. Drive each at the hour you would use it.`,
+          'Steeplechase gets water from Seacoast Utility Authority, and Bay Hill Estates from Palm Beach County Water Utilities. Sewer is the thing to check. Many homes in both have septic permits, so ask for the permit and service history and have the system inspected. Ask for the utility account for the address too.',
+          `Steeplechase sits farther east, about ${S.miles} miles and ${S.minutes} minutes from Palm Beach Gardens City Hall. Bay Hill Estates is farther west, about ${B.miles} miles and ${B.minutes} minutes, inside the City with a West Palm Beach mailing address, ZIP 33412. Those times assume no traffic, so drive each at the hour you would use it.`,
+        ],
+        records: [
+          `Seacoast’s November 2024 service-line inventory lists 312 of the ${S.homes} Steeplechase homes. On the county’s map, service lines end within 3 meters of 248 of the ${B.homes} Bay Hill homes. Health Department records list septic permits for 88 homes in Steeplechase and 65 in Bay Hill Estates, and record a sewer connection for neither.`,
+          'As of the City’s 2017 review, its engineer’s map labelled the Bay Hill Estates area water and fire flow only, with septic. The newest section’s approved plan includes a planned sewer system. Steeplechase is framed by Northlake Boulevard, Bee Line Highway and North Haverhill Road; Bay Hill Estates meets Northlake Boulevard at its north end.',
         ],
       },
       {
         heading: 'Read each community’s guide',
         paragraphs: [
-          'Each guide carries the full record for its community: the plats, the association, the map, the homes and land for sale now, and recent sales. The estates hub sets both beside the other estate communities in our guides.',
+          'Each guide shows what it is like there, the map, the homes and land for sale now and recent sales. The estates hub puts both beside the other estate communities we cover.',
         ],
         links: [link('steeplechase'), link('bay-hill-estates'), HUB_LINK, { label: 'Steeplechase vs Horseshoe Acres', href: comparisonPath('steeplechase-vs-horseshoe-acres') }, { label: 'Bay Hill Estates vs The Preserve at Bay Hill Estates', href: comparisonPath('bay-hill-estates-vs-preserve-at-bay-hill-estates') }],
       },
@@ -221,68 +240,81 @@ export const COMPARISONS: Comparison[] = [
       description:
         'Steeplechase or Horseshoe Acres? Two neighboring Palm Beach Gardens acre-lot communities compared: lot sizes, home ages, the gate, associations, zoning, septic.',
     },
-    intro: `Steeplechase and Horseshoe Acres share a boundary beside Northlake Boulevard, and in the records they differ in ways that matter to a buyer. Horseshoe Acres has the bigger lots, at a median of ${H.median} acres against ${S.median}, and the older first homes; Steeplechase has the guard gate${S.lots > H.lots ? ` and ${moreLotsPhrase(S.lots, H.lots)}` : ''}. Both sit in the same zoning district, take water from the same utility and have no golf course inside. Here is how the two compare, and what each difference means before you write an offer.`,
+    intro: `These two are next-door neighbors off Northlake Boulevard, so you may find yourself touring both on the same afternoon. Horseshoe Acres gives you more land, with a median lot of ${H.median} acres against ${S.median}, and its first homes are older. Steeplechase gives you a guard gate${S.lots > H.lots ? ` and ${moreLotsPhrase(S.lots, H.lots)}` : ''}. Zoning and water are the same, and neither has a golf course inside. Here is how to choose.`,
     takeaways: [
       {
-        title: 'More ground in Horseshoe Acres',
-        text: `Its median lot is ${H.median} acres against Steeplechase’s ${S.median}, half its lots measure ${H.p25} to ${H.p75} acres against ${S.p25} to ${S.p75}, and its largest is ${H.max} acres against ${S.max}.`,
+        title: 'Want more ground? Start with Horseshoe Acres',
+        text: `Its median lot is ${H.median} acres against Steeplechase’s ${S.median}. Half its lots measure ${H.p25} to ${H.p75} acres against ${S.p25} to ${S.p75}, and its largest is ${H.max} acres against ${S.max}.`,
       },
       {
-        title: 'A gate on record in Steeplechase',
-        text: 'Steeplechase is guard-gated on roads a City-created district owns. For a Horseshoe Acres home, ask how the entrances work and who owns and maintains the streets.',
+        title: 'Want a guard gate? Start with Steeplechase',
+        text: 'Steeplechase is guard-gated on private roads. For a Horseshoe Acres home, ask how the entrances work and who owns and maintains the streets.',
       },
       {
-        title: 'Same zoning, same water, septic in both',
-        text: 'The City zones both RE, where a private stable is not a listed use. Seacoast supplies the water to both, and Health Department records show septic permits for 88 Steeplechase homes and 74 in Horseshoe Acres.',
+        title: 'Same zoning, same water, septic to check',
+        text: 'The City zones both Residential Estate, where a private stable is not a listed use. Seacoast supplies the water. In either one, ask about the septic system before you buy.',
       },
       {
-        title: 'Mind the names',
-        text: 'Steeplechase’s recorded plat is Horseshoe Acres West Replat, and the MLS files some Steeplechase homes as Horseshoe Acres West. Those homes are in Steeplechase.',
+        title: 'Check the name on the listing',
+        text: 'The MLS files some Steeplechase homes as Horseshoe Acres West. Those homes are in Steeplechase.',
       },
     ],
     sections: [
       {
         heading: 'Lots and houses',
         paragraphs: [
-          `Horseshoe Acres has the larger lots. Its median is ${H.median} acres against Steeplechase’s ${S.median}, half of its lots measure ${H.p25} to ${H.p75} acres against ${S.p25} to ${S.p75}, and its largest is ${H.max} acres against ${S.max}. Steeplechase’s lots are the more uniform of the two. The communities differ in size too: Steeplechase has ${S.lots} lots and Horseshoe Acres ${H.lots}.`,
-          `Horseshoe Acres is the older of the two. Its first recorded home was built in ${H.from}, ${yearsPhrase(S.from - H.from)} before Steeplechase’s first in ${S.from}, and the newest recorded homes in both date from ${S.to === H.to ? S.to : `${H.to} and ${S.to}`}. An older house on an acre or more raises the same choice in each, between renovating and replacing, and both choices come back to the recorded rules, the City’s zoning and the septic system.`,
-          `Little land is left in either. County records show ${S.vacant} Steeplechase lots and ${H.vacant} in Horseshoe Acres with no recorded home, so a lot to build on is the exception in both.`,
+          `Horseshoe Acres is the roomier choice. Its median lot is ${H.median} acres against Steeplechase’s ${S.median}, half of its lots measure ${H.p25} to ${H.p75} acres against ${S.p25} to ${S.p75}, and its largest is ${H.max} acres against ${S.max}. Steeplechase’s lots are more alike from one to the next. It is also the bigger neighborhood, with ${S.lots} lots to Horseshoe Acres’ ${H.lots}.`,
+          `Horseshoe Acres got started earlier. Its first recorded home was built in ${H.from}, ${yearsPhrase(S.from - H.from)} before Steeplechase’s first in ${S.from}, and the newest homes in both date from ${S.to === H.to ? S.to : `${H.to} and ${S.to}`}. With an older house on an acre or more, you will likely be weighing whether to renovate or rebuild. Check the recorded rules, the zoning and the septic system either way.`,
+          `If you hope to build from scratch, know that there is little left. County records show ${S.vacant} Steeplechase lots and ${H.vacant} in Horseshoe Acres with no recorded home.`,
         ],
       },
       {
         heading: 'The gate, the roads and the two associations',
         paragraphs: [
-          'Steeplechase is guard-gated. The City created its neighborhood improvement district in 1989 so the roads could be owned privately and gated, and the property owners association owns the guard booths and pays for security and road maintenance. The association, Steeplechase Property Owners Association, Inc., is self-managed by the City’s list.',
-          'Horseshoe Acres’ association of record is Horseshoe Acres Club, Inc., also self-managed by the City’s list, which owns the common areas on Kelso Drive and Travelers Way. Despite the word club, there is no golf course inside the community. For a Horseshoe Acres home, ask who owns and maintains the streets, how the entrances work, and for the recorded deed restrictions, which can matter as much as the zoning.',
-          'The costs follow from that. In Steeplechase, the guards and the private roads sit on the association’s budget; in Horseshoe Acres, ask what the club charges, what that covers and whether any special assessment is planned. We print no fee figures; ask us and we will request them.',
+          'Steeplechase has the guard gate. Its property owners association, Steeplechase Property Owners Association, Inc., owns the guard booths, pays for security and road maintenance, and is self-managed. Ask for its budget.',
+          'Horseshoe Acres has its own association, Horseshoe Acres Club, Inc., also self-managed, which owns common areas on Kelso Drive and Travelers Way. Despite the word club, there is no golf course inside the community. Ask who maintains the streets, how the entrances work, and for the recorded deed restrictions, which can matter as much as the zoning.',
+          'Ask what each association charges, what that covers and whether any special assessment is planned. Ask us and we will request the current figures.',
+        ],
+        records: [
+          'The City created Steeplechase’s neighborhood improvement district in 1989 so the roads could be owned privately and gated. The City’s association list shows both associations as self-managed.',
         ],
       },
       {
         heading: 'Horses: the same answer in both',
         paragraphs: [
-          'Despite the Horseshoe name, every lot in both communities is zoned RE (Residential Estate) on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)). On the county roll, none of the Horseshoe Acres parcels is classed as agricultural or equestrian.',
-          'Where a house in either comes with a barn, paddock or stalls, check its status with the City before relying on it, and read the recorded covenants or restrictions. For a private stable, look at Rustic Lakes, further west, where the City’s zoning is AR and AE.',
+          'The Horseshoe name can fool you. A private stable is not a listed use in the zoning of either community. If a house comes with a barn, paddock or stalls, check its status with the City before you count on using it, and read the recorded restrictions.',
+          'Bringing horses? Look farther west at Rustic Lakes, where the City’s zoning permits a private stable under certain conditions.',
+        ],
+        records: [
+          'Every lot in both communities is zoned RE (Residential Estate) on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)).',
+          'On the county roll, none of the Horseshoe Acres parcels is classed as agricultural or equestrian. Rustic Lakes is zoned AR and AE.',
         ],
         links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use' }],
       },
       {
         heading: 'Water and septic',
         paragraphs: [
-          `Both are in Seacoast Utility Authority’s service area. Seacoast’s November 2024 service-line inventory covers all ${H.homes} Horseshoe Acres homes and 312 of the ${S.homes} in Steeplechase; the two without are recent builds, from 2021 and 2024, newer than the inventory.`,
-          'Septic is the question in both. Health Department records list septic permits for 88 homes in Steeplechase and 74 in Horseshoe Acres, plus, in Horseshoe Acres, two permits from 2015 for abandoning a septic system. For the remaining homes in each, the Health Department’s inventory holds an estimate rather than a record. Before you buy, ask for the septic permit and service history, and have the system inspected.',
+          'Both are served by Seacoast Utility Authority. Septic is the part to check. Many homes in each have a septic permit on file, and for others there is only an estimate. Before you buy, ask for the permit and service history and have the system inspected.',
+        ],
+        records: [
+          `Seacoast’s November 2024 service-line inventory covers all ${H.homes} Horseshoe Acres homes and 312 of the ${S.homes} in Steeplechase; the two without are recent builds, from 2021 and 2024, newer than the inventory.`,
+          'Health Department records list septic permits for 88 homes in Steeplechase and 74 in Horseshoe Acres, plus, in Horseshoe Acres, two permits from 2015 for abandoning a septic system. For the remaining homes in each, the Health Department’s inventory holds an estimate rather than a record.',
         ],
       },
       {
-        heading: 'Location, and the names on the records',
+        heading: 'Location, and the names on listings',
         paragraphs: [
-          `The two share a boundary. Northlake Boulevard runs along Horseshoe Acres’ north edge; Steeplechase is framed by Northlake Boulevard, Bee Line Highway and North Haverhill Road. By free-flow estimate, Horseshoe Acres is about ${H.miles} miles and ${H.minutes} minutes from Palm Beach Gardens City Hall, and Steeplechase about ${S.miles} miles and ${S.minutes} minutes.`,
-          'The names are a trap. Steeplechase is recorded as one plat, Horseshoe Acres West Replat, Plat Book 41, Page 193, and the MLS files some Steeplechase listings under Horseshoe Acres West: those homes are in Steeplechase, not Horseshoe Acres. Horseshoe Acres is an unrecorded subdivision, apart from its Shenandoah Addition, whose corrective plat sits at Plat Book 56, Page 115. The listings on each community’s page are kept to its own outline, so each shows only its own homes.',
+          `The two share a boundary, with Northlake Boulevard along the north side of Horseshoe Acres. Horseshoe Acres is about ${H.miles} miles and ${H.minutes} minutes from Palm Beach Gardens City Hall without traffic, and Steeplechase about ${S.miles} miles and ${S.minutes} minutes.`,
+          'Watch the names. Some Steeplechase homes are listed under Horseshoe Acres West, and they are in Steeplechase, not Horseshoe Acres. The listings on each community’s page are kept to its own outline, so each shows only its own homes.',
+        ],
+        records: [
+          'Steeplechase is recorded as one plat, Horseshoe Acres West Replat, Plat Book 41, Page 193. Horseshoe Acres is an unrecorded subdivision, apart from its Shenandoah Addition, whose corrective plat sits at Plat Book 56, Page 115. Steeplechase is framed by Northlake Boulevard, Bee Line Highway and North Haverhill Road.',
         ],
       },
       {
         heading: 'Read each community’s guide',
         paragraphs: [
-          'Each guide carries the full record for its community: the plat, the association, the map, the homes and land for sale now, and recent sales. The estates hub sets both beside the other estate communities in our guides.',
+          'Each guide shows what it is like there, the map, the homes and land for sale now and recent sales. The estates hub puts both beside the other estate communities we cover.',
         ],
         links: [link('steeplechase'), link('horseshoe-acres'), HUB_LINK, { label: 'Steeplechase vs Bay Hill Estates', href: comparisonPath('steeplechase-vs-bay-hill-estates') }, { label: 'Estates without mandatory golf membership', href: comparisonPath(NO_GOLF_SLUG) }],
       },
@@ -302,76 +334,90 @@ export const COMPARISONS: Comparison[] = [
       description:
         'Bay Hill Estates or The Preserve next door? Separate plats and associations compared: acre lots and a golf course rebuild against half-acre lots and newer homes.',
     },
-    intro: `The two share part of a name and a boundary, and the MLS files their listings under the same names, so they are easy to confuse. The City and the County treat The Preserve as the second phase of the planned unit development Bay Hill Estates began, but each has its own records: four Stonewal Estates plats against one plat of its own, a property owners association against a homeowners association, and lots with a median of ${B.median} acre against ${P.median}. This page compares them record by record, so you can tell which one a listing is in and what that means for the house.`,
+    intro: `These two are easy to mix up. They share part of a name and a boundary, and listings for both show up under the same names. Living in them is another matter. Bay Hill Estates has lots with a median of ${B.median} acre, a golf course being rebuilt through it and some land left to build on. The Preserve has lots with a median of ${P.median} acre, homes close in age and no course running through it. Here is how to tell which one suits you, and which one a listing is in.`,
     takeaways: [
       {
-        title: 'About twice the lot in Bay Hill',
-        text: `Bay Hill Estates’ median lot is ${B.median} acre and The Preserve’s ${P.median}. Half the Bay Hill lots measure ${B.p25} to ${B.p75} acres, half the Preserve lots ${P.p25} to ${P.p75}.`,
+        title: 'Want more yard? Bay Hill',
+        text: `Bay Hill Estates’ median lot is ${B.median} acre and The Preserve’s ${P.median}, so a typical Bay Hill lot has about twice the ground. Half the Bay Hill lots measure ${B.p25} to ${B.p75} acres, half the Preserve lots ${P.p25} to ${P.p75}.`,
       },
       {
-        title: 'Newer houses in The Preserve',
-        text: `Every Preserve home was built from ${P.from} to ${P.to}. Bay Hill Estates’ homes run from ${B.from} to ${B.to}, and ${B.vacant} of its lots have no recorded home, against none in The Preserve.`,
+        title: 'Want homes of a similar age? The Preserve',
+        text: `Every Preserve home was built from ${P.from} to ${P.to}. Bay Hill’s run from ${B.from} to ${B.to}, and ${B.vacant} of its lots have no recorded home, against none in The Preserve.`,
       },
       {
-        title: 'A course through one, a parcel in the other',
-        text: `A golf course runs through Bay Hill Estates and is being rebuilt; ${BAY_HILL_GOLF_LOTS} of its lots touch the golf land. Inside The Preserve’s plat, the county shows a golf parcel of about 12 acres owned by a separate party, not the association, and it borders none of The Preserve’s lots.`,
+        title: 'Golf beside the lot, or not',
+        text: `A course runs through Bay Hill Estates and is being rebuilt; ${BAY_HILL_GOLF_LOTS} of its lots touch the golf land. The Preserve has a separately owned golf parcel of about 12 acres inside its outline that borders none of its lots.`,
       },
       {
         title: 'Check the address, not the listing name',
-        text: 'A listing named Bay Hill Estates can be in either community. The plat line decides, and the gate, the association and the documents follow from it.',
+        text: 'A listing named Bay Hill Estates can be in either community. The plat line decides which gate, association and documents come with the home.',
       },
     ],
     sections: [
       {
-        heading: 'Two plats, two associations',
+        heading: 'Two neighborhoods, two associations',
         paragraphs: [
-          'Bay Hill Estates’ four recorded plats carry the name Stonewal Estates, with a single L. The Preserve has a single recorded plat of its own (Plat Book 110, Page 16). It is filed as Bayhill Estates PUD, yet none of the original Bay Hill Estates lots is on it: every lot on it is a Preserve lot, though a separately owned golf parcel also lies inside it. No parcel in the county’s records belongs to both.',
-          'Each has its own association. Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas, and under its 2002 articles every record owner of a lot subject to the declaration is a member; The Preserve at Bay Hill Estates Homeowners Association, Inc. took title to The Preserve’s common areas on November 25, 2013. The City’s list shows both as professionally managed. Ask a Preserve seller whether owners there also belong to, or pay into, any other association, and read the documents of the one that governs the lot you are considering.',
+          'The City and County treat The Preserve as the second phase of the development Bay Hill Estates began. For you as a buyer, though, they are separate places with separate rules and no lot that belongs to both.',
+          'Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas, and every record owner of a lot subject to the declaration is a member. The Preserve at Bay Hill Estates Homeowners Association, Inc. holds The Preserve’s common areas. Both are professionally managed. Ask a Preserve seller whether owners also belong to, or pay into, any other association, and read the documents for the lot you want.',
+        ],
+        records: [
+          'Bay Hill Estates’ four recorded plats carry the name Stonewal Estates, with a single L. The Preserve has a single recorded plat of its own (Plat Book 110, Page 16), filed as Bayhill Estates PUD. None of the original Bay Hill Estates lots is on it; every lot on it is a Preserve lot, though a separately owned golf parcel also lies inside it. No parcel in the county’s records belongs to both.',
+          'The membership rule is in Bay Hill’s 2002 articles. The Preserve’s association took title to its common areas on November 25, 2013. Professional management is as shown on the City’s list.',
         ],
       },
       {
         heading: 'Lots, houses and building',
         paragraphs: [
-          `The Preserve’s ${P.lots} lots have a median of ${P.median} acre, with half between ${P.p25} and ${P.p75} and the largest at ${P.max} acres. Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75} and the largest at ${B.max} acres. On a typical lot, Bay Hill has about twice the ground.`,
-          `The ages differ too. Every Preserve home was built between ${P.from} and ${P.to}, so the houses are close in age. Bay Hill’s homes span ${B.from} to ${B.to}, so the choice there runs from an older house to renovate to a newer one.`,
-          `Only Bay Hill Estates has land to build on. Every Preserve lot has a recorded home. Bay Hill has ${B.vacant} lots with no recorded home, ${BAY_HILL_NEW_SECTION_VACANT} of them in its newest section, held by one developer and its principals since 2023, where the City approved a revised site plan in 2025 for 34 home sites; ask what will be built there and when.`,
+          `The Preserve’s ${P.lots} lots have a median of ${P.median} acre, with half between ${P.p25} and ${P.p75} and the largest at ${P.max} acres. It suits you if you want a yard without an acre to look after. Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75} and the largest at ${B.max} acres.`,
+          `In The Preserve the houses were all built between ${P.from} and ${P.to}. In Bay Hill they span ${B.from} to ${B.to}, so you can choose between an older house to renovate and a newer one.`,
+          `Only Bay Hill Estates has land to build on. It has ${B.vacant} lots with no recorded home, and ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023. A 2025 City approval allows 34 home sites there, so ask what will be built and when. Every Preserve lot already has a home.`,
         ],
       },
       {
         heading: 'The golf course, and the golf parcel',
         paragraphs: [
-          `A golf course runs through Bay Hill Estates: county parcel lines put ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots against the golf land. It is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club; the operator’s page, read on December 15, 2026, gave the course’s opening as late fall 2026 and the clubhouse as anticipated in 2028. Its page is silent on homeowners, so take one question to the club and to the association alike: whether owning a home brings any right, priority or obligation to join.`,
-          'No course runs through The Preserve. In the county’s records, one golf-course parcel of about 12 acres lies inside its plat, owned by a separate party rather than the association, and it borders none of The Preserve’s lots. Ask what that parcel is for, and whether a home there carries any golf membership right or obligation.',
-          'So for most Bay Hill lots the course, and for now its rebuild, runs beside the lot: check on a current survey where the lot meets the golf land, and ask how the holes and paths will run beside it. In The Preserve, look at what lies behind the lot: water, the wetland tract or another house.',
+          `In Bay Hill Estates, ${BAY_HILL_GOLF_LOTS} of the ${B.lots} lots sit against the golf land. The course is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club. The operator’s page, read on December 15, 2026, gave the course’s opening as late fall 2026 and the clubhouse as anticipated in 2028.`,
+          'The operator says nothing about homeowners, so ask the club and the association the same thing: does owning a home bring any right, priority or obligation to join? Then check on a current survey where the lot meets the golf land, and ask how the holes and paths will run beside it.',
+          'No course runs through The Preserve. There is one golf-course parcel of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for, and whether a home there carries any golf membership right or obligation. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
         ],
+        records: ['Golf frontage is counted from county parcel lines.'],
       },
       {
         heading: 'Gate and amenities',
         paragraphs: [
-          'Bay Hill Estates’ gate is a guard gate at 9100 Bay Hill Drive, staffed 24 hours a day, according to the City’s association list (April 2026 entry). For The Preserve, ask how its entrances work: is there a gate, who staffs it, and how are guests and deliveries let in?',
-          'The Preserve’s association holds a common area of 169 acres, plus a 7-acre piece; the county’s 2026 aerial photography shows it as wetland with tree islands, and shows tennis courts by the lake near the homes. Ask either association what it owns and maintains, who may use it, and what its assessment covers. We print no fee figures; ask us and we will request them.',
+          'Bay Hill Estates has a guard gate at 9100 Bay Hill Drive, listed as staffed 24 hours a day. For The Preserve, ask how its entrances work: is there a gate, who staffs it, and how do guests and deliveries get in?',
+          'The Preserve has tennis courts by the lake near the homes, and a large stretch of wetland with tree islands held by its association. Ask either association what it owns and maintains, who may use it and what the assessment covers. Ask us and we will request the current figures.',
+        ],
+        records: [
+          'The gate detail is from the City’s association list (April 2026 entry). The Preserve’s association holds a common area of 169 acres plus a 7-acre piece; the county’s 2026 aerial photography shows it as wetland with tree islands and shows the tennis courts.',
         ],
       },
       {
         heading: 'Zoning and horses',
         paragraphs: [
-          'The City’s zoning map shows every Bay Hill Estates lot and 192 of the 194 Preserve lots as RL-3, Residential Low Density. Each sits under a planned unit development: City Resolution 46, 2025 recites the overlay for Bay Hill Estates, and The Preserve’s recorded plat is itself a PUD. In a PUD, the City’s approval governs the uses allowed, so whether horses or other animals may be kept is a question for the City in both, and for the association’s documents.',
-          'For a private stable, look at Rustic Lakes, which borders both and where the City’s zoning is AR and AE.',
+          'In both communities the City’s approval for the development decides what is allowed, so whether you may keep horses or other animals is a question for the City and for the association’s documents.',
+          'If a private stable is a must, look at Rustic Lakes, which borders both and where the City’s zoning permits one under certain conditions.',
+        ],
+        records: [
+          'The City’s zoning map shows every Bay Hill Estates lot and 192 of the 194 Preserve lots as RL-3, Residential Low Density. Each sits under a planned unit development: City Resolution 46, 2025 recites the overlay for Bay Hill Estates, and The Preserve’s recorded plat is itself a PUD. Rustic Lakes is zoned AR and AE.',
         ],
         links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage beside both where a private stable is a listed use' }],
       },
       {
         heading: 'Water, sewer and location',
         paragraphs: [
-          `Both are in Palm Beach County Water Utilities’ service area, and the Health Department’s inventory lists every home in each on public water, from the utility’s own records: all ${B.homes} in Bay Hill Estates, from records dated 2014 and 2017, and all ${P.homes} in The Preserve.`,
-          'Sewer is a question in both. As of the City’s 2017 review, its engineer’s map labelled the Bay Hill Estates area water and fire flow only, with septic, and the Health Department’s inventory holds septic permits for 65 Bay Hill homes. For a Preserve home, ask whether it is on county sewer or septic, and for the account or permit that shows it.',
-          `Both lie inside the City of Palm Beach Gardens and carry West Palm Beach mailing addresses, ZIP 33412. Bay Hill Estates meets Northlake Boulevard at its north end; Orange Boulevard is The Preserve’s nearest major road. By free-flow estimate, Palm Beach Gardens City Hall is about ${B.miles} miles and ${B.minutes} minutes from Bay Hill Estates and ${P.miles} miles and ${P.minutes} minutes from The Preserve.`,
+          `The Health Department’s inventory lists every home in both on public water from Palm Beach County Water Utilities: all ${B.homes} in Bay Hill Estates, from records dated 2014 and 2017, and all ${P.homes} in The Preserve.`,
+          'Sewer is a question in both. For any home, ask whether it is on county sewer or septic, ask for the account or permit that shows it, and have a septic system inspected.',
+          `Both are inside the City of Palm Beach Gardens with West Palm Beach mailing addresses, ZIP 33412. Bay Hill Estates reaches Northlake Boulevard at its north end, and Orange Boulevard is The Preserve’s nearest major road. Without traffic, City Hall is about ${B.miles} miles and ${B.minutes} minutes from Bay Hill Estates and ${P.miles} miles and ${P.minutes} minutes from The Preserve.`,
+        ],
+        records: [
+          'As of the City’s 2017 review, its engineer’s map labelled the Bay Hill Estates area water and fire flow only, with septic. The Health Department’s inventory holds septic permits for 65 Bay Hill homes.',
         ],
       },
       {
         heading: 'Telling them apart in a listing',
         paragraphs: [
-          'The MLS files homes in both communities under the Bay Hill Estates name, and some under the printed plat name Bayhill Estates, so a listing’s name does not settle which community it is in. The address does: check it against the plat lines on each community’s map, or ask us. The listings on each community’s page are kept to its own plat line, so neither page shows the other’s homes.',
+          'Homes in both communities are listed under the Bay Hill Estates name, and some as Bayhill Estates, so the name alone will not tell you. Check the address against the map on each community’s page, or ask us. The listings on each page are kept to its own boundary, so neither one shows the other’s homes.',
         ],
         links: [link('bay-hill-estates'), link('preserve-at-bay-hill-estates'), HUB_LINK, { label: 'Steeplechase vs Bay Hill Estates', href: comparisonPath('steeplechase-vs-bay-hill-estates') }],
       },
@@ -392,52 +438,58 @@ export const COMPARISONS: Comparison[] = [
       description:
         'Large-lot Palm Beach Gardens communities with no golf course inside: Steeplechase, Horseshoe Acres and Rustic Lakes compared, and where golf is a question.',
     },
-    intro: `On our estates and acreage hub, ${NO_GOLF_MEMBERS.length} communities have no golf course inside the community, by the county’s land-use records: ${list(NO_GOLF_MEMBERS.map((s) => fx(s).name))}. Beyond that they have little in common, from lots of about an acre to lots of about five, and from a guard gate to land where a private stable is permitted. Here is how they compare, and which estate communities beside them are a golf question instead.`,
+    intro: `Want land without a golf club attached to the neighborhood? Of the communities on our estates and acreage hub, ${NO_GOLF_MEMBERS.length} have no golf course inside the community: ${list(NO_GOLF_MEMBERS.map((s) => fx(s).name))}. They feel quite different from one another, from a guard gate and lots of about an acre to lots of about five acres where a private stable is permitted. Here is who each one suits, and where golf is still a question to ask.`,
     takeaways: [
       {
-        title: 'How a community makes this list',
-        text: 'By the record alone: no golf course inside the community on the county’s land-use records, or a course whose membership a published source makes optional. All three here qualify on the first.',
+        title: 'What gets a community on this list',
+        text: 'Either there is no golf course inside the community, or there is one and its membership is published as optional. All three here have no course inside.',
       },
       {
-        title: 'Three kinds of land',
-        text: `Steeplechase is guard-gated on a median lot of ${S.median} acres; Horseshoe Acres has a median of ${H.median} acres and homes from ${H.from}; Rustic Lakes has lots of about five acres in districts where a private stable is permitted.`,
+        title: 'Three ways to live on land',
+        text: `Pick Steeplechase for a guard gate on a median lot of ${S.median} acres, Horseshoe Acres for a median of ${H.median} acres and homes dating from ${H.from}, or Rustic Lakes for lots of about five acres where a private stable is permitted.`,
       },
       {
         title: 'Golf as a question, next door',
-        text: 'A golf course is being rebuilt through Bay Hill Estates, and a golf parcel lies inside The Preserve’s plat. Neither is on this list: in both, whether a home carries any golf membership right or obligation is a question to ask.',
+        text: 'A golf course is being rebuilt through Bay Hill Estates, and a golf parcel lies inside The Preserve’s outline. Neither is on this list: ask whether a home there carries any golf membership right or obligation.',
       },
       {
         title: 'Still read the documents',
-        text: 'The record shows there is no golf course inside; it does not settle every obligation. Read the association’s recorded documents and ask whether any club membership or charge comes with the lot.',
+        text: 'No course inside does not settle every obligation. Read the association’s recorded documents and ask whether any club membership or charge comes with the lot.',
       },
     ],
     sections: [
       {
         heading: 'What “without mandatory golf membership” means here',
         paragraphs: [
-          'A community is on this list only when a record shows there is no golf course inside it, or makes a course’s membership optional. For the three here, the record is the county’s: the Property Appraiser’s land-use records show no golf, recreation or club parcel inside the community’s outline. Steeplechase’s parcels are houses, empty lots, common land, district land and a single commercial parcel; Horseshoe Acres’ are houses, empty lots, common land and district land; in Rustic Lakes, every parcel is a lot.',
-          'A community whose course has a published optional membership would qualify too; none of the estate communities in this first group has one. A community where membership is required, or where a course lies inside but the terms for homeowners are not published, stays off the list: for those, membership is a question to settle before an offer.',
-          'With no golf course inside the community, there is no course to front, and no rebuild to wait on. The association’s recorded documents still govern the lot, so ask whether any club membership, social membership or other charge comes with it.',
+          'We list a community here only when there is no golf course inside it, or when a course’s membership is published as optional. None of the communities in this first group falls in the second case.',
+          'Where membership is required, or where a course lies inside and the terms for homeowners are not published, the community stays off the list. Settle that question before you make an offer.',
+          'With no golf course inside, there is no course to back up to and no rebuild to wait on. The association’s documents still govern the lot, so ask whether any club membership, social membership or other charge comes with it.',
+        ],
+        records: [
+          'For the three listed, the Property Appraiser’s land-use records show no golf, recreation or club parcel inside the community’s outline. Steeplechase’s parcels are houses, empty lots, common land, district land and a single commercial parcel; Horseshoe Acres’ are houses, empty lots, common land and district land; in Rustic Lakes, every parcel is a lot.',
         ],
       },
       {
         heading: 'Steeplechase: a guard gate, on about an acre',
         paragraphs: [
-          `Steeplechase has ${S.lots} lots with a median of ${S.median} acres and homes recorded from ${S.from} to ${S.to}. Its guard-gated entrances sit on roads that a City-created improvement district owns so the association can gate them, and the association pays for the guards and the road upkeep, so ask for its budget. The City zones the lots RE, where a private stable is not a listed use. Seacoast supplies the water, and septic is checked house by house.`,
+          `Choose Steeplechase if you like the idea of a guard at the entrance and neighbors on similar lots. It has ${S.lots} lots with a median of ${S.median} acres and homes built from ${S.from} to ${S.to}. The association pays for the guards and the private roads, so ask for its budget. A private stable is not a listed use here. Water comes from Seacoast, and septic is checked house by house.`,
         ],
         links: [link('steeplechase')],
       },
       {
         heading: 'Horseshoe Acres: larger lots, the oldest homes',
         paragraphs: [
-          `Horseshoe Acres has ${H.lots} lots with a median of ${H.median} acres, and its first recorded home, from ${H.from}, is the oldest of the three. The association of record, Horseshoe Acres Club, Inc., holds the common areas; despite the word club, there is no golf course inside the community. The zoning is RE, as in Steeplechase next door, and Seacoast supplies the water. Ask how the entrances work and who maintains the streets.`,
+          `Choose Horseshoe Acres if you want a bit more ground and do not mind an older house. It has ${H.lots} lots with a median of ${H.median} acres, and its first home, from ${H.from}, is the oldest of the three. Its association, Horseshoe Acres Club, Inc., holds the common areas; despite the word club, there is no golf course inside the community. The zoning matches Steeplechase next door, and water comes from Seacoast. Ask how the entrances work and who maintains the streets.`,
         ],
         links: [link('horseshoe-acres'), { label: 'Steeplechase vs Horseshoe Acres', href: comparisonPath('steeplechase-vs-horseshoe-acres') }],
       },
       {
         heading: 'Rustic Lakes: about five acres, and room for a stable',
         paragraphs: [
-          `Rustic Lakes has about ${R.lots} lots with a median of about ${R.median} acres, homes recorded from ${R.from} to ${R.to}, and no recorded plat, so its outline is drawn from county parcel records. The City zones the lots AR and AE; under note 75(b), a private stable is permitted in both districts as an accessory to a single-family home, up to 12 stalls. Some homes are on private wells and some on county water; the City’s 2017 review recorded the area on septic. Ask for the well, utility and septic records for the address.`,
+          `Thinking about bringing horses? Start here. Rustic Lakes has about ${R.lots} lots with a median of about ${R.median} acres and homes built from ${R.from} to ${R.to}. The City’s zoning permits a private stable under certain conditions, though individual property rules still matter. Some homes are on private wells and some on county water, so ask for the well, utility and septic records for the address.`,
+        ],
+        records: [
+          'The City zones the lots AR and AE; under note 75(b), a private stable is permitted in both districts as an accessory to a single-family home, up to 12 stalls. Rustic Lakes has no recorded plat, so its outline is drawn from county parcel records. The City’s 2017 review recorded the area on septic.',
         ],
         links: [link('rustic-lakes')],
       },
@@ -445,7 +497,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Beside them, golf is a question instead',
         paragraphs: [
           'Bay Hill Estates, next to Rustic Lakes, is not on this list: a golf course is being rebuilt through it, and whether homeowners must, may or may not join is a question to put to the club and the association before you buy.',
-          'The Preserve at Bay Hill Estates is not on it either: the county records a golf-course parcel inside its plat, held by a separate owner, so ask whether a home there carries any membership right or obligation.',
+          'The Preserve at Bay Hill Estates is not on it either: there is a golf-course parcel inside its outline, held by a separate owner, so ask whether a home there carries any membership right or obligation.',
         ],
         links: [link('bay-hill-estates'), link('preserve-at-bay-hill-estates')],
       },
@@ -453,14 +505,14 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Club communities, where membership is required',
         paragraphs: [
           ...(bears ? [`Elsewhere on our hub, ${bears.name} in ${bears.jurisdiction.value} requires membership, so it is not on this list either.`] : []),
-          'For club communities, where membership is the point, our country club hub sets out who has to join at each and what to ask before an offer.',
+          'If club life is the point of your move, our country club hub shows who has to join at each community and what to ask before an offer.',
         ],
         links: [{ label: 'Palm Beach County country club communities', href: CLUBS_HUB_PATH }],
       },
       {
         heading: 'Choosing among the three',
         paragraphs: [
-          'Choose by what the land has to do. For a guard gate on record, Steeplechase; in the other two, ask how the entrances work. For the most room in an acre-lot neighborhood, Horseshoe Acres has the larger lots of the two RE communities. For horses, Rustic Lakes is the only one of the three whose zoning lists a private stable. For utilities, Steeplechase and Horseshoe Acres take Seacoast water, while Rustic Lakes mixes wells and county water, so a well test belongs in the inspection there.',
+          'Start with what you want the land to do. For a guard gate, look at Steeplechase. For a roomier acre-lot street, look at Horseshoe Acres. For horses, Rustic Lakes is the only one of the three whose zoning lists a private stable. Then think about water: Steeplechase and Horseshoe Acres are on Seacoast water, while Rustic Lakes mixes wells and county water, so plan a well test when the home has a well.',
         ],
         links: [HUB_LINK],
       },

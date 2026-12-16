@@ -9,8 +9,8 @@ that edits a page. Re-measure with `npm run audit:editorial -- <url> --out <dir>
 |---|---|---|---|
 | 0 | Sitewide critical fixes, standard, build guard | Done 2026-12-16 | Branch `feat/editorial-standard`; live once merged |
 | 1 | Garden Lakes (benchmark) | Done 2026-12-16 | Awaiting John's observations and photos (`garden-lakes-research.md`) |
-| 2 | Estates and acreage: hub, 5 guides, comparisons | **Next** | Heaviest records jargon on the site: Bay Hill Estates, The Preserve, comparisons |
-| 3 | Homepage and city pages | Not started | |
+| 2 | Estates and acreage: hub, 5 guides, 4 comparisons | **Done 2026-12-16**, awaiting merge | Rewritten buyer-first; records detail moved to tap-to-open panels. John and Christine observations and ground photos still wanted |
+| 3 | Homepage and city pages | **Next** | |
 | 4 | Recently rebuilt luxury pages (Seven Bridges, Seagate, Delaire, Jupiter Yacht Club, Harbour Isles, Sandalwood, Boynton Gardens) | Not started | Records jargon |
 | 5 | Golf and country club pages | Not started | Also: Avenir pages read thin on costs after figures came out; give them a voice pass |
 | 6 | PGA National hub and neighborhoods | Not started | |

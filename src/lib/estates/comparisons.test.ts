@@ -50,7 +50,8 @@ function strings(value: unknown, out: string[] = []): string[] {
 /** Lower-case words; a decimal point stays inside a number ("1.07"), a full stop does not. */
 const words = (s: string) =>
   s.toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9.]+/).map((w) => w.replace(/^\.+|\.+$/g, '')).filter(Boolean)
-const wordCount = (c: Comparison) => c.sections.flatMap((s) => s.paragraphs).reduce((n, p) => n + p.split(/\s+/).filter(Boolean).length, 0)
+const paras = (s: Comparison['sections'][number]) => [...s.paragraphs, ...(s.records ?? [])]
+const wordCount = (c: Comparison) => c.sections.flatMap(paras).reduce((n, p) => n + p.split(/\s+/).filter(Boolean).length, 0)
 
 /** Every run of `n` consecutive words in `a`, joined. */
 function runs(text: string, n: number): Set<string> {
@@ -61,7 +62,7 @@ function runs(text: string, n: number): Set<string> {
 }
 
 /** The comparison's own prose: intro, takeaways and sections. */
-const prose = (c: Comparison) => [c.intro, ...c.takeaways.flatMap((t) => [t.title, t.text]), ...c.sections.flatMap((s) => [s.heading, ...s.paragraphs])].join(' ')
+const prose = (c: Comparison) => [c.intro, ...c.takeaways.flatMap((t) => [t.title, t.text]), ...c.sections.flatMap((s) => [s.heading, ...paras(s)])].join(' ')
 
 const guide = (slug: string): LocalGuide => {
   const g = getLocalGuide(slug)
@@ -357,7 +358,7 @@ describe('fix round 1 (review of c2f9604, ruling R23)', () => {
   it('no comparison repeats a 12-word run from either guide’s copy, mandated wording aside', () => {
     for (const c of publishedComparisons()) {
       const theirs = comparedSlugs(c).map((s) => [s, guideRuns(s)] as const)
-      for (const text of [c.intro, ...c.takeaways.map((t) => t.text), ...c.sections.flatMap((s) => s.paragraphs)]) {
+      for (const text of [c.intro, ...c.takeaways.map((t) => t.text), ...c.sections.flatMap(paras)]) {
         for (const r of runs(text, 12)) {
           if (allowed(r)) continue
           for (const [s, set] of theirs) assert.ok(!set.has(r), `${c.slug} repeats ${s}: "${r}"`)
@@ -377,7 +378,7 @@ describe('fix round 1 (review of c2f9604, ruling R23)', () => {
       if (/next door|beside|question/i.test(s)) assert.doesNotMatch(s, bear, s)
     }
     for (const s of t.sections) {
-      if (/next door|beside|question/i.test(s.heading)) for (const p of s.paragraphs) assert.doesNotMatch(p, bear, `${s.heading}: ${p}`)
+      if (/next door|beside|question/i.test(s.heading)) for (const p of paras(s)) assert.doesNotMatch(p, bear, `${s.heading}: ${p}`)
     }
     const sentences = prose(t).split(/(?<=[.;])\s+/).filter((x) => bear.test(x))
     assert.ok(sentences.length > 0, 'Bear’s Club is named')
@@ -421,7 +422,7 @@ describe('final fix wave (ruling R30)', () => {
 
   it('states Sec. 78-159(d) in full wherever it cites the use table', () => {
     for (const c of COMPARISONS) {
-      for (const p of c.sections.flatMap((s) => s.paragraphs)) {
+      for (const p of c.sections.flatMap(paras)) {
         assert.doesNotMatch(p, /a use not listed for a district may not/, p)
         if (/Sec\. 78-159, Table 21/.test(p)) {
           assert.match(p, /a use that is neither listed for a district nor recognized as a similar use may not be established there \(Sec\. 78-159\(d\)\)/, p)

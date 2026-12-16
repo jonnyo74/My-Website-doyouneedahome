@@ -43,13 +43,13 @@ export const STEEPLECHASE: LocalGuide = {
   eyebrow: 'Palm Beach Gardens estate homes',
   h1: 'Steeplechase Homes for Sale in Palm Beach Gardens',
   intro:
-    'Steeplechase is a guard-gated neighborhood of 324 lots in the City of Palm Beach Gardens, bounded by Northlake Boulevard, Bee Line Highway and North Haverhill Road. Most lots are just over an acre. County records show 314 homes, built from 1981 to 2025, and 10 lots with no recorded home.',
+    'Steeplechase is a guard-gated neighborhood in Palm Beach Gardens where most homes sit on a little more than an acre. The houses come from five decades, so you can shop an early 1980s home, a much newer one or, now and then, an empty lot. Here is what it is like, what to ask before you buy and what is for sale now.',
   meta: {
     title: 'Steeplechase Palm Beach Gardens Homes for Sale | Estate Guide',
     description:
       'Steeplechase homes for sale in Palm Beach Gardens: 324 guard-gated lots of about an acre, the improvement district, zoning, utilities and recent sales.',
   },
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-16',
   reviewedLabel: 'December 2026',
   hero: {
     src: '/images/steeplechase/steeplechase-aerial.jpg',
@@ -65,7 +65,7 @@ export const STEEPLECHASE: LocalGuide = {
     noun: 'homes',
     areaNote:
       'These are listings the MLS files under Steeplechase or Horseshoe Acres West, the name of its recorded plat, kept to the plat line.',
-    intro: 'Homes listed for sale inside Steeplechase. With 314 homes in the community, only a handful are usually for sale at once.',
+    intro: 'Homes listed for sale inside Steeplechase. With 314 homes in the community, only a handful are usually for sale at once, so ask us to send new ones as they come up.',
   },
   land: {
     scope: SCOPES.land,
@@ -79,17 +79,19 @@ export const STEEPLECHASE: LocalGuide = {
     {
       id: 'homes',
       nav: 'The homes',
-      eyebrow: 'What is here',
-      title: '324 lots of about an acre on one recorded plat',
+      eyebrow: 'Living here',
+      title: 'Room to spread out: 324 lots of about an acre',
       paragraphs: [
-        'Steeplechase is one recorded plat, Horseshoe Acres West Replat, Plat Book 41, Page 193. The county records 330 parcels inside it: 324 residential lots, 314 of them with a recorded home and 10 without one, plus common areas, district land and one commercial parcel on Bee Line Highway. The state’s 2025 review of the neighborhood’s improvement district counts the same 324 platted lots on about 494 acres.',
-        'The lots are unusually even in size. Half of them fall between 1.03 and 1.17 acres, the median is 1.07 acres, the smallest is 0.80 acre and the largest 2.56 acres. The houses are not even in age: recorded years built run from 1981 to 2025, so homes from five decades stand side by side.',
+        'The first thing to picture about Steeplechase is space. From above you see curving roads, wooded lots, backyard pools, a lake and a canal. Half of the lots fall between 1.03 and 1.17 acres, so an acre or so is what you can expect. The median is 1.07 acres, the smallest is 0.80 acre and the largest 2.56 acres.',
+        'The lots may be even, but the houses are not all of an age. Recorded years built run from 1981 to 2025, so early homes and nearly new ones share the neighborhood. That gives you a real choice: a house to update, a newer one ready to enjoy, or one of the 10 lots with no recorded home.',
+        'There are 324 homesites in all, and 314 of them have a home. If you come across a listing filed under Horseshoe Acres West, that is Steeplechase by the name on its land records, and not the separate Horseshoe Acres neighborhood.',
         `On our estates and acreage hub, Steeplechase is listed under ${list(CATEGORIES)}.`,
       ],
       panels: [
         {
-          title: 'How these counts were made',
+          title: 'Plat records and how we counted',
           paragraphs: [
+            'Steeplechase is one recorded plat, Horseshoe Acres West Replat, Plat Book 41, Page 193. The county records 330 parcels inside it: 324 residential lots, 314 of them with a recorded home and 10 without one, plus common areas, district land and one commercial parcel on Bee Line Highway. The state’s 2025 review of the neighborhood’s improvement district counts the same 324 platted lots on about 494 acres.',
             'Counts come from the Palm Beach County Property Appraiser’s parcel layer as edited on December 14, 2026. A lot is a single-family or vacant residential parcel inside the plat; common areas, district land and the commercial parcel are not lots. A home is a lot with a recorded year built. The plat outline itself measures 495.6 acres.',
             'Every one of the 324 lots sits inside the City of Palm Beach Gardens boundary on the county’s municipal map.',
           ],
@@ -98,13 +100,23 @@ export const STEEPLECHASE: LocalGuide = {
       links: [{ label: 'Palm Beach County estates and acreage hub', href: HUB_PATH }],
     },
     {
+      id: 'history',
+      nav: 'History',
+      eyebrow: 'How it came together',
+      title: 'How Steeplechase got its gate',
+      paragraphs: [
+        'The oldest homes in the county’s records here date to 1981. In July 1989 the City of Palm Beach Gardens created something a little unusual: a public district just for this neighborhood, called the Steeplechase Neighborhood Improvement District.',
+        'Its job was to own the roads and keep them private, so that the property owners association could put gates on them. That arrangement is still what stands behind the guard booths at the entrances. Building carried on long after, with homes recorded as recently as 2025.',
+      ],
+    },
+    {
       id: 'gate',
       nav: 'Gate and roads',
-      eyebrow: 'Security',
-      title: 'Guard-gated, on roads a public district took private',
+      eyebrow: 'Coming and going',
+      title: 'A guard gate and private roads',
       paragraphs: [
-        'The gate in Steeplechase rests on an unusual arrangement. The City of Palm Beach Gardens created the Steeplechase Neighborhood Improvement District by Ordinance 17, 1989, on July 6, 1989, as a safe neighborhood improvement district under section 163.508 of the Florida Statutes. The City lists its service as privatized roads and gated security, and the district’s board is the board of Steeplechase Property Owners Association, Inc.',
-        'The district exists to own the roads, about 34,000 feet of roadway and adjoining rights-of-way, and keep them private so the property owners association can gate them. The association owns the guard booths and security equipment at the entrances and pays for security and road maintenance. A state-commissioned performance review in August 2025 found the district had no revenue or spending in the 2023-24 fiscal year: the association carries those costs.',
+        'Steeplechase is guard-gated. The improvement district owns the roads. The property owners association owns the guard booths and security equipment at the entrances, and it pays for security and road maintenance.',
+        'For you, that means road upkeep is a neighborhood cost, so it is worth knowing how the association plans for it.',
       ],
       points: [
         { title: 'Ask about the entrances', text: 'How many entrances are staffed, during which hours, and how guests and deliveries are admitted.' },
@@ -113,9 +125,17 @@ export const STEEPLECHASE: LocalGuide = {
       ],
       panels: [
         {
+          title: 'The improvement district, in detail',
+          paragraphs: [
+            'The City of Palm Beach Gardens created the Steeplechase Neighborhood Improvement District by Ordinance 17, 1989, on July 6, 1989, as a safe neighborhood improvement district under section 163.508 of the Florida Statutes. The City lists its service as privatized roads and gated security, and the district’s board is the board of Steeplechase Property Owners Association, Inc.',
+            'The district exists to own the roads, about 34,000 feet of roadway and adjoining rights-of-way, and keep them private so the property owners association can gate them.',
+          ],
+        },
+        {
           title: 'What the 2025 state review covers',
           paragraphs: [
-            'The state-contracted review, prepared for OPPAGA, describes the district as about 494 acres and congruent with the Steeplechase neighborhood, with 324 platted single-family lots. It sets out why the district was formed (to privatize the roads so they could be gated), who owns the security equipment (the association) and the district’s finances for the year reviewed.',
+            'The state-contracted review, prepared for OPPAGA and dated August 2025, describes the district as about 494 acres and congruent with the Steeplechase neighborhood, with 324 platted single-family lots. It sets out why the district was formed (to privatize the roads so they could be gated), who owns the security equipment (the association) and the district’s finances for the year reviewed.',
+            'The review found the district had no revenue or spending in the 2023-24 fiscal year: the association carries those costs.',
           ],
         },
       ],
@@ -124,11 +144,11 @@ export const STEEPLECHASE: LocalGuide = {
     {
       id: 'association',
       nav: 'Association',
-      eyebrow: 'Governance',
+      eyebrow: 'Before you buy',
       title: 'Steeplechase Property Owners Association',
       paragraphs: [
-        'The association of record is Steeplechase Property Owners Association, Inc. The county records its common areas under the names Horseshoe West Club Inc and Steeplechase Property Owners Association, and the City’s list of associations shows it as self-managed. Northern Palm Beach County Improvement District owns parcels of water-management land inside the plat on Haverhill Road.',
-        'Before you write an offer, read the association’s recorded documents. They can govern what you build, add or keep on a lot, and can set rules of their own on top of the City’s zoning.',
+        'The neighborhood’s association is Steeplechase Property Owners Association, Inc., which the City lists as self-managed.',
+        'One thing worth doing early: read the association’s recorded documents before you write an offer. They can shape what you build, add or keep on your lot, and can set rules of their own on top of the City’s zoning. If you have plans for a guest house, a boat or a new fence, this is where you find out.',
       ],
       points: [
         { title: 'Membership', text: 'Whether membership in the association comes with the lot, and what a sale requires from it.' },
@@ -136,16 +156,33 @@ export const STEEPLECHASE: LocalGuide = {
         { title: 'Rules', text: 'Rentals, outbuildings, fences, animals and vehicles, from the declaration and any amendments.' },
         { title: 'Money', text: 'The budget, the assessment for the year and any special assessment, planned or under discussion.' },
       ],
+      panels: [
+        {
+          title: 'Common areas and district land',
+          paragraphs: [
+            'The county records the common areas under the names Horseshoe West Club Inc and Steeplechase Property Owners Association. Northern Palm Beach County Improvement District owns parcels of water-management land inside the plat on Haverhill Road.',
+          ],
+        },
+      ],
     },
     {
       id: 'zoning',
       nav: 'Golf and horses',
-      eyebrow: 'What the land allows',
-      title: 'No golf course, and what the zoning says about stables',
+      eyebrow: 'What to know',
+      title: 'Thinking about golf or horses?',
       paragraphs: [
-        'There is no golf course inside the community. The county’s land-use records for the plat show homes, vacant lots, common areas, district land and one commercial parcel, and no golf or club land. For a club community in Palm Beach Gardens, our BallenIsles guide covers how its membership works.',
-        'The City’s zoning map puts every Steeplechase lot in RE, Residential Estate. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is a listed use only in the AR and AE agricultural districts, and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)). So a private stable is not a listed use in the RE district the City applies here.',
-        'If a home has an existing barn, paddock or stalls, ask the City about its status before you count on using it, and read the association’s recorded covenants, which can add rules of their own. Buyers who want a private stable can look at Rustic Lakes, where the City’s zoning is AR and AE.',
+        'There is no golf course inside the community. If a golf club is part of the plan, our BallenIsles guide explains how membership works at one of the club communities in Palm Beach Gardens.',
+        'If you are hoping to keep horses at home, know this before you fall for a property: the City zones Steeplechase for residential estates, and a private stable is not one of the listed uses there.',
+        'If a home has an existing barn, paddock or stalls, ask the City about its status before you count on using it, and read the association’s recorded covenants. If horses are a must, take a look at Rustic Lakes, where the City’s zoning lists private stables.',
+      ],
+      panels: [
+        {
+          title: 'The zoning rules behind this',
+          paragraphs: [
+            'The City’s zoning map puts every Steeplechase lot in RE, Residential Estate. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is a listed use only in the AR and AE agricultural districts, and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)). So a private stable is not a listed use in the RE district the City applies here.',
+            'The county’s land-use records for the plat show homes, vacant lots, common areas, district land and one commercial parcel, and no golf or club land.',
+          ],
+        },
       ],
       links: [
         { label: 'BallenIsles membership guide', href: '/communities/ballen-isles' },
@@ -156,11 +193,11 @@ export const STEEPLECHASE: LocalGuide = {
     {
       id: 'location',
       nav: 'Location and map',
-      eyebrow: 'Where it sits',
-      title: 'Northlake Boulevard, Bee Line Highway and Haverhill Road',
+      eyebrow: 'Around you',
+      title: 'Off Northlake Boulevard, Bee Line Highway and Haverhill Road',
       paragraphs: [
-        'Public roads frame the plat: Northlake Boulevard and North Haverhill Road, both county roads, and Bee Line Highway, a state road, each run within about 20 to 30 meters of its outline. Horseshoe Acres shares part of its boundary.',
-        'Palm Beach Gardens City Hall, at 10500 North Military Trail, is about 3.8 miles and 11 minutes away by car from the middle of the plat, as a free-flow estimate with no traffic. Drive it at the hour you would use it.',
+        'Steeplechase sits between Northlake Boulevard, Bee Line Highway and North Haverhill Road, with Horseshoe Acres right next door. Palm Beach Gardens City Hall, on North Military Trail, is about 3.8 miles away, or around 11 minutes by car without traffic.',
+        'Busy roads are handy for getting places. If road noise matters to you, visit the home you like at rush hour and again in the evening, and drive your own regular routes at the hours you would use them.',
       ],
       map: true,
       links: [
@@ -172,25 +209,33 @@ export const STEEPLECHASE: LocalGuide = {
       id: 'utilities',
       nav: 'Water and septic',
       eyebrow: 'Utilities',
-      title: 'Public water, and septic to check lot by lot',
+      title: 'Public water, and septic to check home by home',
       paragraphs: [
-        'Steeplechase is in Seacoast Utility Authority’s service area, and Seacoast’s own inventory of water service lines, last updated in November 2024, lists a line for 312 of the 314 homes. The two without one are recent builds, from 2021 and 2024, that the inventory does not yet list.',
-        'Sewer is the question to settle for each house. The Florida Department of Health’s inventory holds septic permits for 88 Steeplechase homes and no sewer connection record; for the other homes it gives an estimate, not a record. Ask the seller for the septic permit and service history, and have the system inspected.',
+        'Steeplechase is served by Seacoast Utility Authority for public water. Sewer is the question to settle for each house. If you have never owned a septic system, do not let it worry you: ask whether the home uses one, when it was last serviced and for the permit, and have it inspected.',
       ],
       points: [
         { title: 'Septic', text: 'Permit, age, last pumping and any repairs, plus an inspection during your inspection period.' },
         { title: 'Water', text: 'The Seacoast account for the address and, for an older home, the age and material of the service line.' },
-        { title: 'Drainage', text: 'Where the lot drains and who maintains the water-management land nearby. The Northern Palm Beach County Improvement District owns parcels inside the plat.' },
+        { title: 'Drainage', text: 'Where the lot drains and who maintains the water-management land nearby.' },
+      ],
+      panels: [
+        {
+          title: 'What the utility and health records show',
+          paragraphs: [
+            'Seacoast’s own inventory of water service lines, last updated in November 2024, lists a line for 312 of the 314 homes. The two without one are recent builds, from 2021 and 2024, that the inventory does not yet list.',
+            'The Florida Department of Health’s inventory holds septic permits for 88 Steeplechase homes and no sewer connection record; for the other homes it gives an estimate, not a record.',
+          ],
+        },
       ],
     },
     {
       id: 'buying',
-      nav: 'Before you buy',
+      nav: 'Buying tips',
       eyebrow: 'Read before you offer',
-      title: 'Resale, renovation and replacement',
+      title: 'Update it, buy newer or start fresh',
       paragraphs: [
-        'With homes recorded from 1981 to 2025 on lots of about an acre, compare an older house to renovate, a newer house and one of the few lots with no recorded home. Each comes back to the same documents: the association’s rules on building, the City’s RE zoning, and the condition of the septic system.',
-        'Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. A survey shows where the lot lines, easements and setbacks fall, which matters on a lot this size if you plan a pool, guest house or addition.',
+        'With homes recorded from 1981 to 2025 on lots of about an acre, compare what you would be taking on. An older one may give you room to make it yours. A newer one may save you the work. Whichever you choose, check the association’s building rules, the City’s zoning and the condition of the septic system before you plan changes.',
+        'Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. Get a survey too. On a lot this size it shows where the lot lines, easements and setbacks fall, which matters if you are picturing a pool, guest house or addition.',
       ],
       links: [
         { label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' },
@@ -202,7 +247,7 @@ export const STEEPLECHASE: LocalGuide = {
       eyebrow: 'Weighing your options',
       title: 'Steeplechase next to other estate communities',
       paragraphs: [
-        'Buyers comparing Steeplechase with its neighbor Horseshoe Acres will find a median lot of 1.27 acres there and homes recorded from 1971. Bay Hill Estates, further west, is also guard-gated on lots of about an acre, and a golf course is being rebuilt through that community. Our comparisons set the records side by side.',
+        'Next door, Horseshoe Acres has a slightly larger median lot, 1.27 acres, and homes dating from 1971. Further west, Bay Hill Estates is also guard-gated with lots of about an acre, and a golf course is being rebuilt through that community. Our comparisons put them side by side.',
       ],
       links: [
         { label: 'Steeplechase vs Horseshoe Acres', href: `${HUB_PATH}/steeplechase-vs-horseshoe-acres` },
@@ -214,7 +259,7 @@ export const STEEPLECHASE: LocalGuide = {
   sell: {
     title: 'Selling a Steeplechase home',
     paragraphs: [
-      'When you compare Steeplechase sales, compare the lot size, the year built and the updates. Having the paperwork ready helps a buyer who is also lining up insurance and a septic inspection.',
+      'When you compare Steeplechase sales, we look at the lot size, the year built and the updates. Having the paperwork ready helps your buyer, who may be lining up insurance and inspections at the same time.',
     ],
     points: [
       { title: 'The lot', text: 'Acreage, frontage, any water or preserve behind it, and a current survey.' },
@@ -236,7 +281,7 @@ export const STEEPLECHASE: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in Steeplechase?',
-      a: 'County records show 324 lots on one recorded plat: 314 with a home, built from 1981 to 2025, and 10 with no recorded home.',
+      a: 'There are 324 homesites: 314 with a home, built from 1981 to 2025, and 10 with no recorded home.',
     },
     {
       q: 'How big are the lots in Steeplechase?',
@@ -244,7 +289,7 @@ export const STEEPLECHASE: LocalGuide = {
     },
     {
       q: 'Is Steeplechase gated?',
-      a: 'Yes. A neighborhood improvement district the City created in 1989 owns the roads and keeps them private so the property owners association can gate them, and the association owns the guard booths at the entrances. Ask how many entrances are staffed and when.',
+      a: 'Yes, it is guard-gated. A public district the City created in 1989 owns the roads and keeps them private, and the property owners association owns the guard booths. Ask how many entrances are staffed and when.',
     },
     {
       q: 'Is there a golf course in Steeplechase?',
@@ -252,15 +297,15 @@ export const STEEPLECHASE: LocalGuide = {
     },
     {
       q: 'Can I keep horses in Steeplechase?',
-      a: 'The City zones Steeplechase RE, Residential Estate, and a private stable is not a listed use in RE under the City Code (Sec. 78-159, Table 21). For a home with an existing barn, ask the City about its status, and check the association’s covenants.',
+      a: 'Do not count on it. The City zones Steeplechase for residential estates, and a private stable is not a listed use there. For a home with an existing barn, ask the City about its status, and check the association’s covenants.',
     },
     {
       q: 'Is Steeplechase in Palm Beach Gardens?',
-      a: 'Yes. Every lot is inside the City of Palm Beach Gardens boundary on the county’s municipal map.',
+      a: 'Yes. Every lot is inside the City of Palm Beach Gardens.',
     },
     {
       q: 'Is Steeplechase on public water and sewer?',
-      a: 'Seacoast Utility Authority supplies the water, with a service line listed for 312 of the 314 homes. Sewer differs by house: Health Department records show septic permits for 88 homes, so ask for the records for the one you are considering.',
+      a: 'Seacoast Utility Authority supplies public water. Sewer can differ by house, so ask whether the home you are considering uses septic, and ask for its records.',
     },
   ],
   sources: [
