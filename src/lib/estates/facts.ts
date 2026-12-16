@@ -36,7 +36,8 @@ export interface Sourced<T> {
 }
 
 export interface EstateFacts {
-  gate?: Sourced<'guard' | 'gate' | 'none'>
+  /** `entrance`: the one gate's address, where the record names a single gated entrance (Task C3, H19). */
+  gate?: Sourced<'guard' | 'gate' | 'none'> & { entrance?: string }
   /** `type` is absent where the association of record is known but the governing documents were not read. */
   association?: Sourced<{ type?: 'mandatory' | 'voluntary' | 'none'; legalName?: string }>
   /**
@@ -59,7 +60,10 @@ export interface EstateFacts {
    * `vacant` and `minAcres` are absent where the county's parcel set includes non-lot
    * tracts (The Bear's Club cottage tracts): the count and the smallest parcel may be a tract.
    * `approximate` marks a community whose lot set is inferred, not recorded (Rustic
-   * Lakes): copy says "about".
+   * Lakes): copy says "about". `uncounted` names homes in the community that are not
+   * lots (The Bear's Club condominium villas), so the home count reads as partial (Task C3, H16).
+   * `vacantNote` says what the lots with no recorded home are, where most are not
+   * ready to build on (Bay Hill Estates' Pod 3); the hub's Vacant lots cell adds it (Task C3, H15).
    */
   lots?: Sourced<{
     typicalAcres: [number, number]
@@ -69,6 +73,8 @@ export interface EstateFacts {
     homes: number
     vacant?: number
     approximate?: true
+    uncounted?: string
+    vacantNote?: string
   }>
   /** Recorded year built of the oldest and newest home. */
   yearBuilt?: Sourced<{ min: number; max: number }>
@@ -123,7 +129,10 @@ function stats(slug: string) {
  * maximum stays: for The Bear's Club it was checked to be a single-family lot with
  * a 2013 home (research file). `approximate` marks an inferred lot set.
  */
-function countyLots(slug: string, opts: { hideTracts?: boolean; approximate?: boolean } = {}): NonNullable<EstateFacts['lots']> {
+function countyLots(
+  slug: string,
+  opts: { hideTracts?: boolean; approximate?: boolean; uncounted?: string; vacantNote?: string } = {},
+): NonNullable<EstateFacts['lots']> {
   const s = stats(slug)
   return {
     value: {
@@ -133,6 +142,8 @@ function countyLots(slug: string, opts: { hideTracts?: boolean; approximate?: bo
       homes: s.homes,
       ...(opts.hideTracts ? {} : { minAcres: s.acres.min, vacant: s.vacant }),
       ...(opts.approximate ? { approximate: true as const } : {}),
+      ...(opts.uncounted ? { uncounted: opts.uncounted } : {}),
+      ...(opts.vacantNote ? { vacantNote: opts.vacantNote } : {}),
     },
     source: 'pao-parcels',
     asOf: PARCELS,
@@ -249,8 +260,9 @@ const CLUB_CANDIDATES: Record<string, Pick<EstateFacts, 'lots' | 'water' | 'eque
   // Median lot 0.44 acre: below the threshold, so no row.
   'old-palm': { lots: countyLots('old-palm') },
   // The county's parcel set includes cottage tracts, so the vacant count and the
-  // minimum acreage (possibly a tract, not a lot) are never exposed.
-  'bears-club': { lots: countyLots('bears-club', { hideTracts: true }) },
+  // minimum acreage (possibly a tract, not a lot) are never exposed. Its condominium
+  // units are not lots (research file, lot definition), so the homes are single-family only.
+  'bears-club': { lots: countyLots('bears-club', { hideTracts: true, uncounted: 'condominium villas' }) },
 }
 
 const CLUB_ROWS = Object.entries(CLUB_CANDIDATES)
@@ -310,8 +322,9 @@ const FLAGSHIPS: EstateCommunity[] = [
     mailingCity: 'West Palm Beach',
     zip: '33412',
     facts: {
-      // City list: guard gate at 9100 Bay Hill Drive, staffed 24/7.
-      gate: { value: 'guard', source: 'pbg-hoa-list', asOf: CHECKED },
+      // City list: guard gate at 9100 Bay Hill Drive, staffed 24/7. One gate on record;
+      // the emergency gate on 120th Avenue North is only required for Pod 3 (Resolution 46, 2025).
+      gate: { value: 'guard', source: 'pbg-hoa-list', asOf: CHECKED, entrance: '9100 Bay Hill Drive' },
       // Amended and restated articles, filed with the state February 22, 2002 (Sunbiz
       // N00511), Art. IV: every record owner of a lot subject to the declaration is a
       // member, and membership cannot be separated from the lot. Art. I names the former
@@ -337,7 +350,12 @@ const FLAGSHIPS: EstateCommunity[] = [
       // The pages put it as a question for the City and the declaration (ruling R11).
       // Lots: 297 homesites. Tract R of Plat 2 (10.42 acres) is a tract in the Pod 3
       // site plan, not a homesite (NOT_HOMESITES in scripts/build-estates-data.mjs).
-      lots: countyLots('bay-hill-estates'),
+      // 34 of the 43 lots with no recorded home are Pod 3 (PUD Plat 3A), held by one developer
+      // and its principals since 2023; Resolution 46, 2025 re-laid them out as 34 homesites and
+      // requires a new plat before any vertical building permit.
+      lots: countyLots('bay-hill-estates', {
+        vacantNote: '34 of them in a developer-held section approved in 2025 for 34 homesites, where a new plat is needed before any building permit',
+      }),
       yearBuilt: countyYearBuilt('bay-hill-estates'),
       waterUtility: COUNTY_WATER,
       // County service lines end within 3 m of 248 of 254 homes (252 within 10 m); the

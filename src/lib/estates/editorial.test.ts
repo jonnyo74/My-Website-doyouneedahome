@@ -23,17 +23,33 @@ import {
   BANNED_PHRASES,
   editorialViolations,
   ESTATE_GUIDE_SLUGS,
+  comparisonCopy,
   factPageTexts,
   factTokens,
   HOW_WE_KNOW,
+  hubCopy,
+  HUB_KEY,
   leafText,
   MUNICIPAL_TERMS,
+  municipalViolations,
   RESEARCH_STATUS,
   textViolations,
 } from './editorialRules.ts'
+import { getComparison, publishedComparisons } from './comparisons.ts'
 
-/** Page keys whose copy has passed the accuracy pass: Task C1's three guides and Task C2's two. */
-export const EDITED = new Set<string>(['steeplechase', 'horseshoe-acres', 'rustic-lakes', 'bay-hill-estates', 'preserve-at-bay-hill-estates'])
+/** Page keys whose copy has passed the accuracy pass: Task C1's three guides, Task C2's two, and Task C3's hub and four comparisons. */
+export const EDITED = new Set<string>([
+  'steeplechase',
+  'horseshoe-acres',
+  'rustic-lakes',
+  'bay-hill-estates',
+  'preserve-at-bay-hill-estates',
+  'hub',
+  'steeplechase-vs-bay-hill-estates',
+  'steeplechase-vs-horseshoe-acres',
+  'bay-hill-estates-vs-preserve-at-bay-hill-estates',
+  'estates-without-mandatory-golf-membership',
+])
 
 const FIXTURE = before as { faqCounts: Record<string, number>; tokens: Record<string, string[]> }
 const guide = (slug: string): LocalGuide => {
@@ -155,13 +171,47 @@ describe('copy rules for rewritten pages (EDITED)', () => {
   it('EDITED names only known page keys', () => {
     for (const key of EDITED) assert.ok(key in now, `EDITED has unknown page key ${key}`)
   })
+  /**
+   * A guide gets every rule. The hub and a comparison get the banned-phrase and
+   * research-status checks on everything they render, and the municipal-term check on
+   * their main copy (hubCopy, comparisonCopy): records panels and sources are left out.
+   */
+  const violations = (key: string): string[] => {
+    if (isGuide(key)) return editorialViolations(guide(key), FIXTURE.faqCounts[key] ?? 0)
+    const main = key === HUB_KEY ? hubCopy() : comparisonCopy(getComparison(key)!)
+    return [...textViolations(now[key] ?? ''), ...municipalViolations(main)]
+  }
   for (const key of EDITED) {
-    // Hub and comparison keys get the banned-phrase and research-status checks only.
     it(`${key}: passes the copy rules`, () => {
-      const v = isGuide(key) ? editorialViolations(guide(key), FIXTURE.faqCounts[key] ?? 0) : textViolations(now[key] ?? '')
+      const v = violations(key)
       assert.deepEqual(v, [], `${key}:\n${v.join('\n')}`)
     })
   }
+  it('every published comparison and the hub are in EDITED', () => {
+    assert.ok(EDITED.has(HUB_KEY))
+    for (const c of publishedComparisons()) assert.ok(EDITED.has(c.slug), c.slug)
+  })
+})
+
+describe('hub and comparison main copy (municipal terms)', () => {
+  it('hubCopy holds the intro, the lifestyle blurbs and the shortcut cards', () => {
+    const text = hubCopy().join('\n')
+    assert.match(text, /side by side/)
+    assert.match(text, /five or more lots without a recorded home/)
+    assert.match(text, /Look at Rustic Lakes/)
+  })
+  it('comparisonCopy holds the intro, takeaways, the "suits you" cards and section paragraphs, never the records panels', () => {
+    const c = getComparison('steeplechase-vs-horseshoe-acres')!
+    const text = comparisonCopy(c).join('\n')
+    assert.ok(text.includes(c.intro))
+    for (const t of c.takeaways) assert.ok(text.includes(t.text))
+    for (const x of c.suits ?? []) assert.ok(text.includes(x.text))
+    for (const r of c.sections.flatMap((s) => s.records ?? [])) assert.ok(!text.includes(r), r)
+  })
+  it('municipalViolations flags a code section in main copy', () => {
+    assert.match(municipalViolations(['Under Sec. 78-159 a stable is allowed.']).join('\n'), /municipal term/)
+    assert.deepEqual(municipalViolations(['Ask what the zoning allows.']), [])
+  })
 })
 
 describe('the copy rules catch what they should (synthetic guide)', () => {

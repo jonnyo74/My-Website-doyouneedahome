@@ -80,6 +80,12 @@ function pageWords(c: EstateCommunity, key: keyof EstateFacts): Cell {
   return { text: row.value, askUs: false, source: f.source }
 }
 
+/**
+ * A flagship gets a land link unless the county records every lot with a home
+ * (The Preserve): then a land link would suggest land the records do not show (Task C3, H20).
+ */
+const offersLand = (c: EstateCommunity) => c.kind === 'flagship' && renderable(c, 'lots')?.value.vacant !== 0
+
 export function cell(c: EstateCommunity, column: ColumnKey): Cell {
   switch (column) {
     case 'gate':
@@ -105,10 +111,11 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
     case 'equestrian': {
       const f = renderable(c, 'equestrian')
       if (!f) return ASK
+      // Note 75(b)'s conditions travel with the permission; the RE wording is plain (Task C3, H14, H23).
       const text = {
-        allowed: 'Private stable permitted (City Code)',
+        allowed: 'Private stable permitted under conditions (City Code)',
         restricted: 'Horses allowed with restrictions; ask for the rules',
-        'not-allowed': 'Private stable not a listed use (City Code)',
+        'not-allowed': 'City zoning does not allow a private stable',
       }[f.value]
       return { text: `${text}${dated(f.asOf)}`, askUs: false, source: f.source }
     }
@@ -122,7 +129,8 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
       const n = lots?.value.vacant
       if (!lots || n === undefined) return ASK
       const about = lots.value.approximate ? 'About ' : ''
-      const text = n === 0 ? 'Every lot has a recorded home' : `${about}${n} ${n === 1 ? 'lot' : 'lots'} with no recorded home`
+      const note = n > 0 && lots.value.vacantNote ? `; ${lots.value.vacantNote}` : ''
+      const text = n === 0 ? 'Every lot has a recorded home' : `${about}${n} ${n === 1 ? 'lot' : 'lots'} with no recorded home${note}`
       return { text: `${text}${dated(lots.asOf)}`, askUs: false, source: lots.source }
     }
 
@@ -131,8 +139,12 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
       if (!f) return ASK
       const v = f.value
       const about = v.approximate ? 'About ' : ''
+      // A partial count reads as partial: homes that are not lots are named (Task C3, H16).
+      const homes = v.uncounted
+        ? `${v.homes} single-family ${v.homes === 1 ? 'home' : 'homes'} (${v.uncounted} not counted)`
+        : `${v.homes} ${v.homes === 1 ? 'home' : 'homes'}`
       return {
-        text: `${about}${v.homes} ${v.homes === 1 ? 'home' : 'homes'}; median lot ${acreage(v.medianAcres)}; half of all lots ${acres(v.typicalAcres[0])} to ${acres(v.typicalAcres[1])} acres${dated(f.asOf)}`,
+        text: `${about}${homes}; median lot ${acreage(v.medianAcres)}; half of all lots ${acres(v.typicalAcres[0])} to ${acres(v.typicalAcres[1])} acres${dated(f.asOf)}`,
         askUs: false,
         source: f.source,
       }
@@ -151,8 +163,9 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
 
     case 'listings': {
       const links = [{ label: 'Homes for sale', href: `${c.href}#listings` }]
-      if (c.kind === 'flagship') links.push({ label: 'Land for sale', href: `${c.href}#land` })
-      return { text: c.kind === 'flagship' ? 'Homes and land for sale' : 'Homes for sale', askUs: false, links }
+      const land = offersLand(c)
+      if (land) links.push({ label: 'Land for sale', href: `${c.href}#land` })
+      return { text: land ? 'Homes and land for sale' : 'Homes for sale', askUs: false, links }
     }
 
     case 'sold': {
@@ -226,8 +239,8 @@ export interface HubRow {
   cells: Record<ColumnKey, Cell>
   /** Every source a rendered cell or the place line draws on, once. */
   sources: SourceId[]
-  /** Flagships: the homes and land scopes their page reads, for the live counts. */
-  scopes?: { homes: AbacoaScope; land: AbacoaScope }
+  /** Flagships: the homes scope their page reads, and the land scope where the row offers land, for the live counts. */
+  scopes?: { homes: AbacoaScope; land?: AbacoaScope }
 }
 
 export function hubRows(rows: EstateCommunity[] = ESTATES): HubRow[] {
@@ -250,7 +263,7 @@ export function hubRows(rows: EstateCommunity[] = ESTATES): HubRow[] {
       },
       cells,
       sources: [...new Set(ids)],
-      ...(scopes && { scopes: { homes: scopes.homes, land: scopes.land } }),
+      ...(scopes && { scopes: { homes: scopes.homes, ...(offersLand(c) && { land: scopes.land }) } }),
     }
   })
 }

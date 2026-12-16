@@ -248,9 +248,9 @@ describe('estates hub table: cells', () => {
     }
   })
 
-  it('gate: only sourced gates; the guard-gated two say so', () => {
+  it('gate: only sourced gates; the guard-gated two say so, Bay Hill with its one recorded gate (C3: H19, A13, C11)', () => {
     assert.equal(cell(est('steeplechase'), 'gate').text, 'Guard-gated entrances')
-    assert.equal(cell(est('bay-hill-estates'), 'gate').text, 'Guard-gated entrances')
+    assert.equal(cell(est('bay-hill-estates'), 'gate').text, 'Guard-gated entrance (9100 Bay Hill Drive)')
   })
 
   it('golf: no course inside says so (never "no membership required"); Bay Hill is under construction, dated, never open', () => {
@@ -265,10 +265,10 @@ describe('estates hub table: cells', () => {
     for (const c of ESTATES) assert.doesNotMatch(cell(c, 'golf').text, /no (golf )?membership (is )?required/i)
   })
 
-  it('equestrian: the City Code wording, never "no horses"', () => {
-    assert.equal(cell(est('rustic-lakes'), 'equestrian').text, 'Private stable permitted (City Code)')
-    assert.equal(cell(est('steeplechase'), 'equestrian').text, 'Private stable not a listed use (City Code)')
-    assert.equal(cell(est('horseshoe-acres'), 'equestrian').text, 'Private stable not a listed use (City Code)')
+  it('equestrian: the City Code wording with its conditions, never "no horses" (C3: H14, H23)', () => {
+    assert.equal(cell(est('rustic-lakes'), 'equestrian').text, 'Private stable permitted under conditions (City Code)')
+    assert.equal(cell(est('steeplechase'), 'equestrian').text, 'City zoning does not allow a private stable')
+    assert.equal(cell(est('horseshoe-acres'), 'equestrian').text, 'City zoning does not allow a private stable')
     for (const c of ESTATES) assert.doesNotMatch(cell(c, 'equestrian').text, /no horses|horses? (are|is) (banned|not allowed|prohibited)/i)
   })
 
@@ -277,13 +277,19 @@ describe('estates hub table: cells', () => {
     // A median of exactly 1.00 is one acre (R30).
     assert.match(cell(est('bay-hill-estates'), 'lots').text, /; median lot 1\.00 acre; /)
     assert.match(cell(est('rustic-lakes'), 'lots').text, /^About 59 homes; median lot 4\.99 acres/)
+    // A partial count reads as partial (C3: H16).
+    assert.match(cell(est('bears-club'), 'lots').text, /^63 single-family homes \(condominium villas not counted\); median lot 1\.16 acres/)
   })
 
   it('custom building: lots with no recorded home, in the build’s own terms (R30); hidden tract counts are "Ask us"', () => {
     assert.equal(cell(est('steeplechase'), 'customBuild').text, '10 lots with no recorded home')
     assert.equal(cell(est('preserve-at-bay-hill-estates'), 'customBuild').text, 'Every lot has a recorded home')
     assert.equal(cell(est('rustic-lakes'), 'customBuild').text, 'About 9 lots with no recorded home')
-    assert.equal(cell(est('bay-hill-estates'), 'customBuild').text, '43 lots with no recorded home')
+    // The 34 developer-held Pod 3 lots are flagged with the new-plat condition (C3: H15, A14, C12).
+    assert.equal(
+      cell(est('bay-hill-estates'), 'customBuild').text,
+      '43 lots with no recorded home; 34 of them in a developer-held section approved in 2025 for 34 homesites, where a new plat is needed before any building permit',
+    )
     const c = est('steeplechase')
     const one: EstateCommunity = { ...c, facts: { ...c.facts, lots: { ...c.facts.lots!, value: { ...c.facts.lots!.value, vacant: 1 } } } }
     assert.equal(cell(one, 'customBuild').text, '1 lot with no recorded home')
@@ -301,7 +307,11 @@ describe('estates hub table: cells', () => {
 
   it('water: the same wording as the pages', () => {
     assert.equal(cell(est('steeplechase'), 'water').text, 'Public water from Seacoast Utility Authority')
-    assert.match(cell(est('rustic-lakes'), 'water').text, /^Private wells and public water/)
+    // Health Department records, not service-area availability, show the wells and the public water (C3: H18, D23).
+    assert.equal(
+      cell(est('rustic-lakes'), 'water').text,
+      'Private wells at some homes and public water at others, by Health Department records; in the Palm Beach County Water Utilities service area',
+    )
   })
 
   it('a fact older than 2020 carries its year (the pages’ dated() rule)', () => {
@@ -332,6 +342,10 @@ describe('estates hub table: cells', () => {
     )
     const b = cell(est('bears-club'), 'listings')
     assert.deepEqual(b.links?.map((l) => l.href), ['/communities/bears-club#listings'])
+    // Every Preserve lot has a home: no land link suggests land the records do not show (C3: H20).
+    const p = cell(est('preserve-at-bay-hill-estates'), 'listings')
+    assert.equal(p.text, 'Homes for sale')
+    assert.deepEqual(p.links?.map((l) => l.href), ['/communities/preserve-at-bay-hill-estates#listings'])
   })
 
   it('sold links to the page’s sold section and never contains a digit (no sale counts)', () => {
@@ -344,12 +358,13 @@ describe('estates hub table: cells', () => {
     assert.deepEqual(cell(est('rustic-lakes'), 'sold').links?.map((l) => l.href), ['/communities/rustic-lakes#sold'])
   })
 
-  it('flagship rows carry their homes and land scopes; club rows none', () => {
+  it('flagship rows carry their homes scope, and their land scope where a lot has no recorded home; club rows none', () => {
     for (const r of hubRows()) {
       if (r.kind === 'flagship') {
         const s = ESTATE_SCOPES[r.slug as keyof typeof ESTATE_SCOPES]
         assert.equal(r.scopes?.homes.slug, s.homes.slug)
-        assert.equal(r.scopes?.land.slug, s.land.slug)
+        if (r.slug === 'preserve-at-bay-hill-estates') assert.equal(r.scopes?.land, undefined, r.slug)
+        else assert.equal(r.scopes?.land?.slug, s.land.slug)
       } else assert.equal(r.scopes, undefined, r.slug)
     }
   })
@@ -652,6 +667,14 @@ describe('estates hub page copy', () => {
   })
   it('no longer tells phone visitors to scroll the table sideways (they get cards)', () => {
     assert.doesNotMatch(hub, /scroll sideways/i)
+  })
+  it('explains "Ask us" as a question worth asking, not as something that depends on the home (C3: H11)', () => {
+    assert.doesNotMatch(hub, /depends on the home/)
+    assert.match(hub, /a question worth asking about the community or the home you like/)
+  })
+  it('takes its intro and shortcut cards from hub.ts, where the editorial harness reads them', () => {
+    assert.match(hub, /hubIntro\(rows\.length\)/)
+    assert.match(hub, /HUB_STARTS\.map\(/)
   })
 })
 

@@ -17,7 +17,7 @@ import { SITE_URL } from '@/lib/site'
 // component: facts.ts never reaches the browser, only the form's name list does.
 
 /** Sources re-read (web, city and utility records). */
-const REVIEWED = { text: 'December 15, 2026', iso: '2026-12-15' }
+const REVIEWED = { text: 'December 16, 2026', iso: '2026-12-16' }
 /** County parcel layer, last edited (facts.ts PARCELS). */
 const RECORDS = 'December 14, 2026'
 
@@ -120,7 +120,7 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
       <section className={section} aria-labelledby="cmp-takeaways">
         <div className={wrap}>
           <p className={eyebrow}>The short version</p>
-          <h2 id="cmp-takeaways" className={h2}>Which one fits you?</h2>
+          <h2 id="cmp-takeaways" className={h2}>What sets them apart</h2>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {c.takeaways.map((t) => (
               <li key={t.title} className={card}>
@@ -132,14 +132,38 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
         </div>
       </section>
 
+      {/* Which community might suit you better: one card per compared community (opt-in, c.suits). */}
+      {c.suits && c.suits.length > 0 && (
+        <section className={section} aria-labelledby="cmp-suits">
+          <div className={wrap}>
+            <p className={eyebrow}>Your shortlist</p>
+            <h2 id="cmp-suits" className={h2}>Which community might suit you better?</h2>
+            <ul className={`mt-8 grid gap-5 ${c.suits.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+              {c.suits.map((x) => {
+                const place = table.communities.find((t) => t.slug === x.slug)
+                return (
+                  <li key={x.slug} className={card}>
+                    <h3 className="font-serif text-xl font-semibold text-slate-900">
+                      {place ? <Link href={place.href} className={textLink}>{place.name}</Link> : x.slug}
+                    </h3>
+                    <p className="mt-2 text-sm leading-7 text-slate-600">{x.text}</p>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* Side by side */}
       <section id="side-by-side" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="cmp-table">
         <div className={wrap}>
           <p className={eyebrow}>Side by side</p>
           <h2 id="cmp-table" className={h2}>{names.length === 2 ? `${names[0]} and ${names[1]}, side by side` : 'The communities, side by side'}</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            The quick facts, lined up. Scroll sideways on a phone. Where you see “Ask us”, the answer depends on the
-            home you are considering; tap it and it takes you to the form below.
+            The quick facts, lined up. Scroll sideways on a phone.
+            Where you see “Ask us”, that is a question worth asking about the community or the home you like; tap it
+            and it takes you to the form below.
           </p>
           <ScrollTable label={`${c.title}: side-by-side records`} className="mt-6">
             <table className="w-full min-w-[36rem] border-collapse">

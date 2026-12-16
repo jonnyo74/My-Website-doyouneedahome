@@ -104,7 +104,8 @@ function CellBody({
   card?: boolean
 }) {
   if (column.key === 'listings' && row.scopes) {
-    return <ListingCounts homes={counts[row.scopes.homes.slug] ?? null} land={counts[row.scopes.land.slug] ?? null} href={row.href} wrap={card} />
+    const land = row.scopes.land
+    return <ListingCounts homes={counts[row.scopes.homes.slug] ?? null} land={land ? (counts[land.slug] ?? null) : undefined} href={row.href} wrap={card} />
   }
   if (cell.links?.length) {
     return (
@@ -139,7 +140,7 @@ export default function EstatesTable({
 }) {
   const [filters, setFilters] = useState<Filters>(initialFilters)
   // One read per scope for the whole table, shared by the cards and the table rows.
-  const scopes = useMemo(() => rows.flatMap((r) => (r.scopes ? [r.scopes.homes, r.scopes.land] : [])), [rows])
+  const scopes = useMemo(() => rows.flatMap((r) => (r.scopes ? [r.scopes.homes, ...(r.scopes.land ? [r.scopes.land] : [])] : [])), [rows])
   const counts = useListingCounts(scopes)
   const [sort, setSort] = useState<{ key: SortKey; dir: SortDir } | null>(null)
   // A new column sorts ascending; the same column again flips the direction.

@@ -10,8 +10,8 @@
 
 import { getLocalGuide } from '../localGuides/index.ts'
 import type { LocalGuide } from '../localGuides/types.ts'
-import { comparisonTable, publishedComparisons } from './comparisons.ts'
-import { LIFESTYLES } from './hub.ts'
+import { comparisonTable, publishedComparisons, type Comparison } from './comparisons.ts'
+import { HUB_STARTS, hubIntro, LIFESTYLES } from './hub.ts'
 import { SOURCES, type SourceId } from './sources.ts'
 import { hubRows, hubSourceGroups } from './table.ts'
 
@@ -211,13 +211,7 @@ export const MIN_FAQS_IF_HAD = 10
  * passes. `beforeFaqCount` is the guide's FAQ count in the pre-rewrite fixture.
  */
 export function editorialViolations(guide: LocalGuide, beforeFaqCount: number): string[] {
-  const out = textViolations(allCopy(guide))
-  for (const t of mainCopy(guide)) {
-    for (const re of MUNICIPAL_TERMS) {
-      const m = re.exec(t)
-      if (m) out.push(`municipal term ${re} in the main text: …${snippet(t, m.index, m[0].length)}…`)
-    }
-  }
+  const out = [...textViolations(allCopy(guide)), ...municipalViolations(mainCopy(guide))]
   for (const s of guide.sections) {
     for (const p of s.panels ?? []) {
       if (p.title !== HOW_WE_KNOW) continue
@@ -229,6 +223,45 @@ export function editorialViolations(guide: LocalGuide, beforeFaqCount: number): 
   if (n > MAX_FAQS) out.push(`${n} FAQs, more than ${MAX_FAQS}`)
   if (beforeFaqCount >= MIN_FAQS_IF_HAD && n < MIN_FAQS_IF_HAD) out.push(`${n} FAQs; the page had ${beforeFaqCount}, so it keeps at least ${MIN_FAQS_IF_HAD}`)
   return out
+}
+
+/** Municipal and legal terms in main text, one message per hit. */
+export function municipalViolations(texts: string[]): string[] {
+  const out: string[] = []
+  for (const t of texts) {
+    for (const re of MUNICIPAL_TERMS) {
+      const m = re.exec(t)
+      if (m) out.push(`municipal term ${re} in the main text: …${snippet(t, m.index, m[0].length)}…`)
+    }
+  }
+  return out
+}
+
+/**
+ * The hub's main copy: the hero intro, each lifestyle's label and blurb, and the
+ * shortcut cards. The table's cells, its "How to read" panel and the sources are
+ * reference material and are left out.
+ */
+export function hubCopy(): string[] {
+  return [
+    hubIntro(hubRows().length),
+    ...LIFESTYLES.flatMap((l) => [l.label, l.blurb]),
+    ...HUB_STARTS.flatMap((s) => [s.want, s.text]),
+  ]
+}
+
+/**
+ * A comparison's main copy: the intro, the takeaways, the "suits you" cards and each
+ * section's heading and paragraphs. The "records behind this" panels, link notes and
+ * the side-by-side table are reference material and are left out.
+ */
+export function comparisonCopy(c: Comparison): string[] {
+  return [
+    c.intro,
+    ...c.takeaways.flatMap((t) => [t.title, t.text]),
+    ...(c.suits ?? []).map((x) => x.text),
+    ...c.sections.flatMap((s) => [s.heading, ...s.paragraphs]),
+  ]
 }
 
 const sourceLabels = (ids: (SourceId | undefined)[]) =>

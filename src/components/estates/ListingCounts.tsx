@@ -53,6 +53,7 @@ const linkCls = 'font-semibold text-gold-600 underline-offset-4 hover:text-gold-
 /**
  * The two links with their counts, from answers read by useListingCounts (null while
  * loading). `wrap` lets the pair break between the links, for a narrow phone card.
+ * `land` undefined: the row offers no land (every lot has a home), so only the homes link shows.
  */
 export default function ListingCounts({
   homes,
@@ -61,21 +62,25 @@ export default function ListingCounts({
   wrap = false,
 }: {
   homes: PagedOutcome | null
-  land: PagedOutcome | null
+  land: PagedOutcome | null | undefined
   href: string
   wrap?: boolean
 }) {
   const homesText = countText(homes, 'homes')
-  const landText = countText(land, 'land')
+  const landText = countText(land ?? null, 'land')
   return (
     <span className={wrap ? 'inline-flex flex-wrap gap-x-1 [&>a]:whitespace-nowrap' : 'whitespace-nowrap'}>
       <Link href={`${href}#listings`} className={linkCls}>
         {homesText ?? 'Homes for sale'}
       </Link>
-      <span className="text-slate-400" aria-hidden="true"> · </span>
-      <Link href={`${href}#land`} className={linkCls}>
-        {landText ?? 'Land for sale'}
-      </Link>
+      {land !== undefined && (
+        <>
+          <span className="text-slate-400" aria-hidden="true"> · </span>
+          <Link href={`${href}#land`} className={linkCls}>
+            {landText ?? 'Land for sale'}
+          </Link>
+        </>
+      )}
     </span>
   )
 }

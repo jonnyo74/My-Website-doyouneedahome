@@ -61,8 +61,13 @@ function runs(text: string, n: number): Set<string> {
   return out
 }
 
-/** The comparison's own prose: intro, takeaways and sections. */
-const prose = (c: Comparison) => [c.intro, ...c.takeaways.flatMap((t) => [t.title, t.text]), ...c.sections.flatMap((s) => [s.heading, ...paras(s)])].join(' ')
+/** The comparison's own prose: intro, takeaways, the "suits you" cards and sections. */
+const prose = (c: Comparison) =>
+  [c.intro, ...c.takeaways.flatMap((t) => [t.title, t.text]), ...(c.suits ?? []).map((x) => x.text), ...c.sections.flatMap((s) => [s.heading, ...paras(s)])].join(' ')
+/** The main copy only: prose without the "records behind this" panels. */
+const mainProse = (c: Comparison) =>
+  [c.intro, ...c.takeaways.flatMap((t) => [t.title, t.text]), ...(c.suits ?? []).map((x) => x.text), ...c.sections.flatMap((s) => [s.heading, ...s.paragraphs])].join(' ')
+const sentencesOf = (text: string) => text.split(/(?<=[.;?])\s+/)
 
 const guide = (slug: string): LocalGuide => {
   const g = getLocalGuide(slug)
@@ -388,7 +393,7 @@ describe('fix round 1 (review of c2f9604, ruling R23)', () => {
   it('no comparison repeats a 12-word run from either guide’s copy, mandated wording aside', () => {
     for (const c of publishedComparisons()) {
       const theirs = comparedSlugs(c).map((s) => [s, guideRuns(s)] as const)
-      for (const text of [c.intro, ...c.takeaways.map((t) => t.text), ...c.sections.flatMap(paras)]) {
+      for (const text of [c.intro, ...c.takeaways.map((t) => t.text), ...(c.suits ?? []).map((x) => x.text), ...c.sections.flatMap(paras)]) {
         for (const r of runs(text, 12)) {
           if (allowed(r)) continue
           for (const [s, set] of theirs) assert.ok(!set.has(r), `${c.slug} repeats ${s}: "${r}"`)
@@ -495,5 +500,87 @@ describe('final fix wave (ruling R30)', () => {
     // "About twice the lot in Bay Hill".
     const ratio = B.medianAcres / P.medianAcres
     assert.ok(ratio >= 1.75 && ratio <= 2.25, String(ratio))
+  })
+})
+
+describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
+  it('each comparison says which community might suit whom, one card per compared community, in order', () => {
+    for (const c of publishedComparisons()) {
+      assert.deepEqual(c.suits?.map((x) => x.slug), comparedSlugs(c), c.slug)
+      for (const x of c.suits!) assert.ok(x.text.split(/\s+/).length >= 12, `${c.slug} ${x.slug}: ${x.text}`)
+    }
+    const src = readFileSync('src/components/estates/ComparisonPage.tsx', 'utf8')
+    assert.match(src, /Which community might suit you better\?/)
+    assert.match(src, /c\.suits/)
+    assert.doesNotMatch(src, /Which one fits you\?/)
+  })
+
+  it('explains "Ask us" as a question worth asking, never as something that depends on the home (A12, B8, C13, D25)', () => {
+    const src = readFileSync('src/components/estates/ComparisonPage.tsx', 'utf8')
+    assert.doesNotMatch(src, /depends on the\s+home/)
+    assert.match(src, /a question worth asking about the community or the home you like/)
+  })
+
+  it('dates the operator’s course and clubhouse wording to the December 16, 2026 check, and never calls it open', () => {
+    for (const c of publishedComparisons()) {
+      for (const x of sentencesOf(mainProse(c)).filter((s) => /late fall 2026|2028/.test(s))) {
+        assert.match(x, /December 16, 2026/, `${c.slug}: ${x}`)
+        assert.doesNotMatch(x, /December 15/, `${c.slug}: ${x}`)
+      }
+    }
+    const src = readFileSync('src/components/estates/ComparisonPage.tsx', 'utf8')
+    assert.match(src, /text: 'December 16, 2026', iso: '2026-12-16'/)
+  })
+
+  it('never calls lots with no recorded home land to build on, and states the new-plat condition with the 34 Pod 3 lots', () => {
+    for (const c of publishedComparisons()) {
+      const text = mainProse(c)
+      assert.doesNotMatch(text, /land (left )?to build on|little left|You can renovate, buy something newer or build\./i, c.slug)
+      if (/34 of (those|them|the 43)/.test(text)) assert.match(text, /new plat/, c.slug)
+    }
+    for (const slug of ['steeplechase-vs-bay-hill-estates', 'bay-hill-estates-vs-preserve-at-bay-hill-estates']) {
+      const text = mainProse(getComparison(slug)!)
+      assert.match(text, /at least an acre/, slug)
+      assert.match(text, /not .*for sale or ready to build on|for sale or ready to build on/, slug)
+    }
+  })
+
+  it('qualifies every private stable it says is allowed, and keeps "listed use" and zoning names in the records panels', () => {
+    for (const c of publishedComparisons()) {
+      const main = mainProse(c)
+      assert.doesNotMatch(main, /listed use|Residential Estate|room for a stable/i, c.slug)
+      for (const x of sentencesOf(main)) {
+        if (/private stable/i.test(x) && /\b(permits?|permitted|allows?|allowed)\b/i.test(x) && !/\b(not|neither|never)\b|ruled out/i.test(x)) {
+          assert.match(x, /condition/i, `${c.slug}: ${x}`)
+        }
+      }
+    }
+  })
+
+  it('states tennis courts only as seen in the county aerial (C9)', () => {
+    for (const c of publishedComparisons()) {
+      for (const x of sentencesOf(mainProse(c)).filter((s) => /tennis courts/i.test(s))) assert.match(x, /aerial/i, `${c.slug}: ${x}`)
+    }
+  })
+
+  it('Rustic Lakes water is read from Health Department records, never as a plain mix (D19, D22)', () => {
+    const text = mainProse(theme())
+    assert.doesNotMatch(text, /mixes wells and county water|Some homes are on private wells and some on county water/)
+    for (const x of sentencesOf(text).filter((s) => /private wells/i.test(s))) assert.match(x, /Health Department/, x)
+  })
+
+  it('the golf theme rests on the on-site course rule, with plain wording (D4–D13, D21, carried voice fixes)', () => {
+    const t = theme()
+    const text = mainProse(t)
+    assert.doesNotMatch(text, /golf club attached|keeps a community off|optional membership still keeps|no rebuild to wait on|Settle that question|this first group/i)
+    assert.match(t.takeaways[0].text, /No golf course inside the community\. A course with optional membership still counts as a course\./)
+    assert.ok(!t.sections.some((s) => /where membership is required/i.test(s.heading)))
+  })
+
+  it('The Preserve’s ties to the Bay Hill association are stated as the 2008 declaration records them (C5, C6, C16)', () => {
+    const text = mainProse(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!)
+    assert.doesNotMatch(text, /separate places with separate rules/)
+    assert.match(text, /share of the Bay Hill association’s costs/)
+    assert.doesNotMatch(text, /which gate, association/)
   })
 })
