@@ -139,8 +139,8 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       ],
       pointsHeading: 'What to check',
       points: [
-        { title: 'Entrances', text: 'How the entrances work, who runs them and how guests and deliveries get in. The declaration refers to a 2004 agreement with the Bay Hill association and to an Orange Avenue entrance, so ask what that agreement covers today.' },
-        { title: 'Membership', text: 'Whether membership in the association comes with the lot, and what the share of Bay Hill’s common-area costs covers.' },
+        { title: 'Entrances', text: 'How the entrances work, who runs them and how guests and deliveries get in. The declaration refers to a 2004 agreement with the Bay Hill association and to an entrance it calls the Orange Avenue Entrance, so ask what that agreement covers today.' },
+        { title: 'Membership', text: 'Whether membership in the association comes with the lot, what the share of Bay Hill’s common-area costs covers, and whether owners pay into any other association or district.' },
         { title: 'Building and renovating', text: 'The association’s design standards, and how long a review takes.' },
         { title: 'Rules', text: 'The declaration and amendments on fences, pools, animals and anything else you have in mind.' },
         { title: 'Amenities', text: 'What the association owns and maintains, including the courts seen from the air, and who may use them.' },
@@ -152,7 +152,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
           paragraphs: [
             'The association of record is The Preserve at Bay Hill Estates Homeowners Association, Inc. It was registered with the state in 2005 as The Estates at Bayhill Homeowners Association, took its present name in 2008, and took title to the community’s common areas on November 25, 2013. The City’s list of associations shows it as professionally managed.',
             'The largest common area is a tract of about 169 acres, with a second piece of about 7 acres.',
-            'The rules on this page come from the Declaration of Covenants, Conditions and Restrictions for The Preserve at Bay Hill Estates, recorded May 30, 2008 (OR 22669/1594), read in the copy re-recorded inside the Bay Hill association’s 2013 notice under the Marketable Record Title Act (OR 26450/159). §12.1 (notice p.290): owners pay a pro-rata share of the Bay Hill association’s general common area costs. §15.26.7 (OR 22669/1623, notice p.299): leasing. §15.5.3 (OR 22669/1620, notice p.296): vehicles and boats. §12.2.1: a February 10, 2004 agreement with the Bay Hill association, and the Orange Avenue entrance. §12.5: three neighborhood parks. Recital D (OR 22669/1601) says The Preserve forms part of the planned unit development formerly known as Stonewal Estates PUD.',
+            'The rules on this page come from the Declaration of Covenants, Conditions and Restrictions for The Preserve at Bay Hill Estates, recorded May 30, 2008 (OR 22669/1594), read in the copy re-recorded inside the Bay Hill association’s 2013 notice under the Marketable Record Title Act (OR 26450/159). §12.1 (notice p.290): owners pay a pro-rata share of the Bay Hill association’s general common area costs. §15.26.7 (OR 22669/1623, notice p.299): leasing. §15.5.3 (OR 22669/1620, notice p.296): vehicles and boats. §12.2.1: a February 10, 2004 agreement with the Bay Hill association, and an entrance it calls the Orange Avenue Entrance. §12.5: three neighborhood parks. Recital D (OR 22669/1601) says The Preserve forms part of the planned unit development formerly known as Stonewal Estates PUD.',
             'Bay Hill’s 2016 declaration sets the matching share for the second phase in §6.2, and in §8.3 (OR 28674/171) gives a second-phase sub-association its own architectural review board (OR 28674/155–174).',
           ],
         },
@@ -165,7 +165,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'What the land allows',
       title: 'Golf, horses and what to ask',
       paragraphs: [
-        'There is a golf-course parcel of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. The Preserve’s recorded declaration is plain about golf: owning a home here, or belonging to the association, gives you no right to use the golf and sports properties it names. It also warns that views can change as trees grow and course features change. Ask what the parcel is used for; whether a club offers membership to owners is a question for the club.',
+        'There is a golf-course parcel of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. The Preserve’s recorded declaration is plain about golf: owning a home here, or belonging to the association, gives you no right to use the golf and sports properties it names. It also warns that views can change as trees grow and course features change. Ask what the parcel is used for, and ask any club that uses it about membership terms.',
         'The declaration lets owners keep up to three domestic pets, as County rules allow, and no animals may be raised, bred or kept for commercial purposes. Thinking about horses or anything larger? The neighborhood is a planned unit development, and the City’s approval for it governs what is allowed, so ask the City about that approval, and ask the association.',
       ],
       panels: [
@@ -173,7 +173,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
           title: HOW_WE_KNOW,
           paragraphs: [
             'The City’s zoning map shows 192 of the 194 lots in RL-3, Residential Low Density; the other two fall on a district edge or a map label. The recorded plat is a planned unit development (PUD).',
-            'Golf: the Preserve declaration §11.1 and §11.2 (OR 22669/1613, notice p.289). §11.1: ownership of a home or membership in the association “does not give any vested right or easement, prescriptive or otherwise, to use the Golf & Sport Properties”; §11.2 lists view changes from maturing trees and golf course features among the risks owners accept. In 2008 those properties were owned by WFGR Estates V, LLC and WFGR Service V, LLC. The 12-acre golf parcel inside the plat is now recorded to HP Palm Beach Investment LP.',
+            'Golf: the Preserve declaration §11.1 and §11.2 (OR 22669/1613, notice p.289). §11.1: ownership of a home or membership in the association “does not give any vested right or easement, prescriptive or otherwise, to use the Golf & Sport Properties”; §11.2 lists view changes from maturing trees and golf course features among the risks owners accept. In 2008 those properties were owned by WFGR Estates V, LLC and WFGR Service V, LLC. Separately, the 12-acre golf parcel inside the plat is now recorded to HP Palm Beach Investment LP. No recorded document read ties the 12-acre parcel to those properties by name.',
             'Pets: §15.3 (OR 22669/1620, notice p.296).',
           ],
         },

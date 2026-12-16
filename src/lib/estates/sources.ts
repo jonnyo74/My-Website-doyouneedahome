@@ -160,7 +160,7 @@ export const SOURCES: Record<SourceId, { label: string; url: string }> = {
   // Recorded covenants for Bay Hill Estates and The Preserve, read December 16, 2026
   // (bayhill-covenants-clerk.md): the guides give each document's OR book and page.
   'pbc-clerk': {
-    label: 'Palm Beach County Clerk official records search',
+    label: 'Palm Beach County Clerk: official records (read December 16, 2026)',
     url: 'https://erec.mypalmbeachclerk.com/',
   },
   // Club rows (facts.ts clubRow). Basis of the membership group: research file.

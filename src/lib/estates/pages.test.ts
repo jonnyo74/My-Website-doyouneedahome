@@ -403,7 +403,7 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     for (const s of text) assert.doesNotMatch(s, /course is (now )?open|now open|open for play|playable|tee times?|play the course today/i, s)
     const opening = text.filter((s) => /late fall 2026/i.test(s))
     assert.ok(opening.length > 0, 'states the operator’s opening date')
-    for (const s of opening) assert.match(s, /December 1[56], 2026|December 2026/, `dated: ${s}`)
+    for (const s of opening) assert.match(s, /December 16, 2026/, `dated: ${s}`)
   })
 
   it('Bay Hill renders the county lot record as it is, names no owner of the vacant block, and leaves Vintage Oaks out', () => {
@@ -476,7 +476,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
 
   it('states the corrected counts: 297 homesites, 254 homes, 43 vacant, 1.36 acres at most', () => {
     const text = copy(bay()).join('\n')
-    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 (vacant|with no recorded home)/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
+    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 (vacant|with no recorded home)/, /43 with no recorded home/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
     assert.equal(bay().quickFacts.find((r) => r.label === 'Homes')?.value, '254 homes and 43 lots with no recorded home')
     assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /0\.99 to 1\.36 overall/)
   })
@@ -501,7 +501,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
       assert.doesNotMatch(s, /course (is|has) (now )?open|now open|open for play|playable|tee times?|is open\b/i, s)
       for (const sentence of sentences(s)) {
         if (!/\b(open|opens|opened|opening)\b/i.test(sentence) || !/course|Triple Stick|club/i.test(sentence)) continue
-        assert.match(sentence, /December 1[56], 2026/, sentence)
+        assert.match(sentence, /December 16, 2026/, sentence)
         assert.match(sentence, /late fall 2026/i, sentence)
       }
     }
