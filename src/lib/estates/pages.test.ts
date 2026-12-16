@@ -403,7 +403,7 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     for (const s of text) assert.doesNotMatch(s, /course is (now )?open|now open|open for play|playable|tee times?|play the course today/i, s)
     const opening = text.filter((s) => /late fall 2026/i.test(s))
     assert.ok(opening.length > 0, 'states the operator’s opening date')
-    for (const s of opening) assert.match(s, /December 15, 2026|December 2026/, `dated: ${s}`)
+    for (const s of opening) assert.match(s, /December 1[56], 2026|December 2026/, `dated: ${s}`)
   })
 
   it('Bay Hill renders the county lot record as it is, names no owner of the vacant block, and leaves Vintage Oaks out', () => {
@@ -466,7 +466,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
   const pre = () => guide('preserve-at-bay-hill-estates')
   /** Rendered copy only: the scope objects carry internal evidence notes that never render. */
   const copy = (g: LocalGuide) => strings({ ...g, listings: { ...g.listings, scope: undefined }, land: g.land && { ...g.land, scope: undefined }, sold: undefined })
-  const OFFICIAL = /^https:\/\/(www\.)?(pbcpao\.gov|discover\.pbc\.gov|gis\.pbcgov\.org|services\d?\.arcgis\.com|pbgfl\.gov|lf\.pbgfl\.com|palmbeachgardensfl-energovweb\.tylerhost\.net|search\.sunbiz\.org|maps\.floridahealth\.gov|library\.municode\.com|swagit-attachments\.granicus\.com|router\.project-osrm\.org)\//
+  const OFFICIAL = /^https:\/\/(www\.)?(pbcpao\.gov|discover\.pbc\.gov|gis\.pbcgov\.org|services\d?\.arcgis\.com|pbgfl\.gov|lf\.pbgfl\.com|palmbeachgardensfl-energovweb\.tylerhost\.net|search\.sunbiz\.org|maps\.floridahealth\.gov|library\.municode\.com|swagit-attachments\.granicus\.com|router\.project-osrm\.org|erec\.mypalmbeachclerk\.com)\//
 
   it('keeps the template order: sections from the map through history, homes, golf, Pod 3, zoning and utilities to the comparisons', () => {
     assert.deepEqual(bay().sections.map((s) => s.id), ['location', 'history', 'homes', 'triple-stick', 'membership', 'preserve', 'pod-3', 'zoning', 'utilities', 'buying', 'compare'])
@@ -476,7 +476,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
 
   it('states the corrected counts: 297 homesites, 254 homes, 43 vacant, 1.36 acres at most', () => {
     const text = copy(bay()).join('\n')
-    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 vacant/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
+    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 (vacant|with no recorded home)/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
     assert.equal(bay().quickFacts.find((r) => r.label === 'Homes')?.value, '254 homes and 43 lots with no recorded home')
     assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /0\.99 to 1\.36 overall/)
   })
@@ -501,7 +501,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
       assert.doesNotMatch(s, /course (is|has) (now )?open|now open|open for play|playable|tee times?|is open\b/i, s)
       for (const sentence of sentences(s)) {
         if (!/\b(open|opens|opened|opening)\b/i.test(sentence) || !/course|Triple Stick|club/i.test(sentence)) continue
-        assert.match(sentence, /December 15, 2026/, sentence)
+        assert.match(sentence, /December 1[56], 2026/, sentence)
         assert.match(sentence, /late fall 2026/i, sentence)
       }
     }
@@ -548,7 +548,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
       assert.ok(bay().sources.includes(SOURCES[id]), `cites ${id}`)
     }
     assert.equal(new Set(bay().sources.map((s) => s.url)).size, bay().sources.length, 'source urls are unique (they key the list)')
-    assert.match(bay().disclaimer, /^Last verified December 15, 2026\./)
+    assert.match(bay().disclaimer, /^Last verified December 16, 2026\./)
   })
 
   it('links only to verified internal pages, and to none of the batch-2 places', () => {

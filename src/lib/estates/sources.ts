@@ -157,6 +157,12 @@ export const SOURCES: Record<SourceId, { label: string; url: string }> = {
     label: 'Salamander Hotels & Resorts press release on PGA National Resort membership and Triple Stick (September 16, 2026)',
     url: 'https://www.salamanderhotels.com/press/news-releases/pga-national-resort-announces-transformative-membe',
   },
+  // Recorded covenants for Bay Hill Estates and The Preserve, read December 16, 2026
+  // (bayhill-covenants-clerk.md): the guides give each document's OR book and page.
+  'pbc-clerk': {
+    label: 'Palm Beach County Clerk official records search',
+    url: 'https://erec.mypalmbeachclerk.com/',
+  },
   // Club rows (facts.ts clubRow). Basis of the membership group: research file.
   'club-bears-club': clubSource('bears-club', 'The Bear’s Club membership information'),
 }

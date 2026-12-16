@@ -370,7 +370,9 @@ const FLAGSHIPS: EstateCommunity[] = [
       // The county utility's own service records (via the FDOH inventory) list all 194
       // homes on county water; 108 of them on county sewer too.
       water: { value: 'public', source: 'flwmi', asOf: CHECKED },
-      amenities: { value: ['Tennis courts'], source: 'pbc-aerial-2026', asOf: CHECKED },
+      // Aerial photos only: they show courts, not who owns them or who may use them
+      // (findings P10 / H17), so the row says where it comes from and asks.
+      amenities: { value: ['Tennis courts seen in 2026 aerial photos; ask who may use them'], source: 'pbc-aerial-2026', asOf: CHECKED },
       access: { value: 'Orange Boulevard is the nearest major road', source: 'pbc-roads', asOf: CHECKED },
       cityHallDrive: drive(10.7, 24),
     },

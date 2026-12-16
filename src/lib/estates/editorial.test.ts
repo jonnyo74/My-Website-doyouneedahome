@@ -32,8 +32,8 @@ import {
   textViolations,
 } from './editorialRules.ts'
 
-/** Page keys whose copy has passed the accuracy pass. Task C1 adds three guides; C2 the rest. */
-export const EDITED = new Set<string>(['steeplechase', 'horseshoe-acres', 'rustic-lakes'])
+/** Page keys whose copy has passed the accuracy pass: Task C1's three guides and Task C2's two. */
+export const EDITED = new Set<string>(['steeplechase', 'horseshoe-acres', 'rustic-lakes', 'bay-hill-estates', 'preserve-at-bay-hill-estates'])
 
 const FIXTURE = before as { faqCounts: Record<string, number>; tokens: Record<string, string[]> }
 const guide = (slug: string): LocalGuide => {
