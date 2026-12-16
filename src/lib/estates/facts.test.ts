@@ -339,7 +339,9 @@ describe('comparison fields from primary sources (ruling R8)', () => {
     assert.equal(golf.source, 'triple-stick')
     assert.match(golf.asOf, DATE)
     assert.equal(golf.value.course, 'Triple Stick Golf Club')
-    assert.equal(golf.value.operator, 'PGA National Resort')
+    // The club's operator (Task 6c ledger): PGA National Members Club. The course land's
+    // owner of record (HP Palm Beach Investment LP) is a separate party.
+    assert.equal(golf.value.operator, 'PGA National Members Club')
     assert.equal(golf.value.status, 'under-construction')
     assert.equal(golf.value.requirement, undefined, 'residents’ membership terms are not published')
   })
@@ -396,7 +398,12 @@ describe('comparison fields from primary sources (ruling R8)', () => {
   })
 
   it('no association type without a primary source saying so', () => {
-    for (const slug of FLAGSHIPS) assert.equal(getEstate(slug)!.facts.association?.value.type, undefined, slug)
+    // Bay Hill Estates: the 2002 amended and restated articles (Sunbiz N00511, Art. IV)
+    // make every record owner of a lot subject to the declaration a member (Task 6c).
+    const bay = getEstate('bay-hill-estates')!.facts.association!
+    assert.equal(bay.value.type, 'mandatory')
+    assert.equal(bay.source, 'sunbiz-bhe-poa')
+    for (const slug of FLAGSHIPS.filter((s) => s !== 'bay-hill-estates')) assert.equal(getEstate(slug)!.facts.association?.value.type, undefined, slug)
   })
 
   it('equestrian from the City code (Sec. 78-159, Table 21) by zoning district; none inside a PUD (ruling R11)', () => {
@@ -411,6 +418,24 @@ describe('comparison fields from primary sources (ruling R8)', () => {
     // Both sit in the Bay Hill Estates PUD, whose approving ordinance governs uses.
     assert.equal(pick('bay-hill-estates'), undefined)
     assert.equal(pick('preserve-at-bay-hill-estates'), undefined)
+  })
+
+  it('Bay Hill Estates (Task 6c deep dive): 297 homesites, 254 homes, 43 vacant, largest 1.36 acres', () => {
+    const lots = getEstate('bay-hill-estates')!.facts.lots!.value
+    assert.equal(lots.homes, 254)
+    assert.equal(lots.vacant, 43)
+    assert.equal(lots.homes + (lots.vacant ?? 0), 297)
+    assert.equal(lots.minAcres, 0.99)
+    assert.equal(lots.medianAcres, 1)
+    // Tract R of Plat 2 (10.42 acres) is a tract in the Pod 3 site plan, not a homesite.
+    assert.equal(lots.maxAcres, 1.36)
+  })
+
+  it('The Preserve’s association carries its Sunbiz legal name', () => {
+    const a = getEstate('preserve-at-bay-hill-estates')!.facts.association!
+    assert.equal(a.value.legalName, 'The Preserve at Bay Hill Estates Homeowners Association, Inc.')
+    assert.equal(a.source, 'sunbiz-preserve-hoa')
+    for (const s of strings([ESTATES, SOURCES])) assert.doesNotMatch(s, /Preserve at Bay Hill Estates HOA, Inc|single owner/i, s)
   })
 
   it('Rustic Lakes lot facts are marked approximate (inferred boundary); no other community’s are', () => {

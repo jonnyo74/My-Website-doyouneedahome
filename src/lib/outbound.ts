@@ -12,6 +12,8 @@ export const NO_LINK_HOSTS = [
   'experienceibis.com', 'welcometoibis.com', 'ibisplatinum.com', 'jonathanslanding.com', 'trumpnationaljupiter.com',
   'delaire.org', 'thesanctuaryofbocaraton.com', 'standrewscc.com', 'losttreeclub.com', 'oldmarshgolf.com',
   'harbourridge.com', 'tequestacountryclub.com', 'invitedclubs.com',
+  // Resort and club owners' corporate sites (press releases cited by name and date)
+  'salamanderhotels.com',
   // Builders and developers selling homes
   'glhomes.com', 'kolterhomes.com', 'divosta.com', 'minto.com', 'tollbrothers.com', 'akelhomes.com',
   'pultegroupseflorida.com', 's204.q4cdn.com', 'avenirpbg.com', 'touravenir.com', 'relatedross.com',

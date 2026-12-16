@@ -294,16 +294,28 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     const bayAssoc = getEstate('bay-hill-estates')!.facts.association!.value.legalName!
     const preAssoc = getEstate('preserve-at-bay-hill-estates')!.facts.association!.value.legalName!
     assert.notEqual(bayAssoc, preAssoc)
-    assert.equal(bay().quickFacts.find((r) => r.label === 'Association')?.value, bayAssoc)
+    // Bay Hill's row adds the membership type its 2002 articles state (Task 6c).
+    assert.equal(bay().quickFacts.find((r) => r.label === 'Association')?.value, `${bayAssoc} (mandatory membership)`)
     assert.equal(pre().quickFacts.find((r) => r.label === 'Association')?.value, preAssoc)
     for (const s of strings(bay())) assert.ok(!s.includes(preAssoc.replace(/, Inc\.$/, '')), `Bay Hill names the Preserve association: ${s}`)
     for (const s of strings(pre())) assert.ok(!/Bay Hill Estates Property (Owners|Associates)/.test(s), `The Preserve names the Bay Hill association: ${s}`)
   })
 
   it('never present the City’s PUD label as something the two share', () => {
+    // Task 6c: the City and County treat The Preserve as Phase II of the same PUD. A page
+    // may say so only in a sentence that also gives The Preserve its own plat and its own
+    // association; the City's joint "Bay Hill Estates PUD" label never appears.
     for (const g of [bay(), pre()]) {
-      for (const s of strings(g)) assert.doesNotMatch(s, /Bay Hill Estates PUD|\bPhase (I|II|1|2)\b/i, `${g.slug}: ${s}`)
+      for (const s of strings(g)) {
+        assert.doesNotMatch(s, /Bay Hill Estates PUD/i, `${g.slug}: ${s}`)
+        for (const sentence of sentences(s)) {
+          if (!/\bPhase (I|II|1|2)\b|same planned unit development/i.test(sentence)) continue
+          assert.match(sentence, /own (recorded )?plat/i, `${g.slug}: ${sentence}`)
+          assert.match(sentence, /own (homeowners |property owners )?association/i, `${g.slug}: ${sentence}`)
+        }
+      }
     }
+    for (const g of [bay(), pre()]) assert.ok(strings(g).some((s) => /Phase II of the same planned unit development/.test(s)), `${g.slug} states the Phase II relationship`)
   })
 
   it('name the Bayhill Estates PUD plat only in the pinned sentences that make it The Preserve’s alone', () => {
@@ -398,7 +410,9 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
   })
 
   it('Bay Hill renders the county lot record as it is, names no owner of the vacant block, and leaves Vintage Oaks out', () => {
-    for (const s of strings(bay())) assert.doesNotMatch(s, /over an acre|more than an acre|\bLLC\b|Vintage Oaks|HP Palm Beach/i, s)
+    // The course land's owner of record may be named (Task 6c ledger); the Pod 3 developer and its principals never are.
+    for (const s of strings(bay())) assert.doesNotMatch(s, /over an acre|more than an acre|\bLLC\b|Vintage Oaks|Kovvan|Kovach|Vanzutphen/i, s)
+    for (const s of strings(bay()).filter((x) => /HP Palm Beach/.test(x))) assert.match(s, /HP Palm Beach Investment LP/, s)
     assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /^1\.00 acres at the median/)
   })
 
@@ -417,8 +431,12 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
       assert.match(text, /planned unit development/i, g.slug)
       assert.match(text, /ask the City/i, g.slug)
       assert.ok(!g.quickFacts.some((r) => r.label === 'Horses'), `${g.slug}: no horse row`)
-      for (const s of strings(g)) assert.doesNotMatch(s, /not a listed use|(horses|stables?) (are|is) (not )?(allowed|permitted|prohibited)/i, `${g.slug}: ${s}`)
+      for (const s of strings(g)) assert.doesNotMatch(s, /(horses|stables?) (are|is) (not )?(allowed|permitted|prohibited)/i, `${g.slug}: ${s}`)
     }
+    // R11 wording on Bay Hill (Task 6c): "not a listed use" only for RL-3, and only beside the City question.
+    for (const s of strings(pre())) assert.doesNotMatch(s, /not a listed use/i, s)
+    for (const s of strings(bay())) for (const sentence of sentences(s)) if (/not a listed use/i.test(sentence)) assert.match(sentence, /RL-3/, sentence)
+    assert.ok(strings(bay()).some((s) => /a private stable is a listed use only in the AR and AE districts; it is not a listed use in RL-3/.test(s)))
   })
 
   it('never call The Preserve gated, and never state its sewer', () => {
@@ -443,6 +461,111 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     const op = bay().sources.find((s) => s.url === SOURCES['triple-stick'].url)
     assert.ok(op, 'Bay Hill cites the operator for the course facts')
     assert.ok(isNoLinkUrl(op.url), 'the operator domain is on the no-link list')
+  })
+})
+
+describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
+  const bay = () => guide('bay-hill-estates')
+  const pre = () => guide('preserve-at-bay-hill-estates')
+  /** Rendered copy only: the scope objects carry internal evidence notes that never render. */
+  const copy = (g: LocalGuide) => strings({ ...g, listings: { ...g.listings, scope: undefined }, land: g.land && { ...g.land, scope: undefined }, sold: undefined })
+  const OFFICIAL = /^https:\/\/(www\.)?(pbcpao\.gov|discover\.pbc\.gov|gis\.pbcgov\.org|services\d?\.arcgis\.com|pbgfl\.gov|lf\.pbgfl\.com|palmbeachgardensfl-energovweb\.tylerhost\.net|search\.sunbiz\.org|maps\.floridahealth\.gov|library\.municode\.com|swagit-attachments\.granicus\.com|router\.project-osrm\.org)\//
+
+  it('keeps the template order: sections from the map through history, homes, golf, Pod 3, zoning and utilities to the comparisons', () => {
+    assert.deepEqual(bay().sections.map((s) => s.id), ['location', 'history', 'homes', 'triple-stick', 'membership', 'preserve', 'pod-3', 'zoning', 'utilities', 'buying', 'compare'])
+    assert.equal(bay().sections[0].map, true, 'the map leads the content sections')
+    assert.equal(bay().factsBelowListings, true, 'quick facts follow the listings')
+  })
+
+  it('states the corrected counts: 297 homesites, 254 homes, 43 vacant, 1.36 acres at most', () => {
+    const text = copy(bay()).join('\n')
+    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 vacant/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
+    assert.equal(bay().quickFacts.find((r) => r.label === 'Homes')?.value, '254 homes and 43 vacant lots')
+    assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /0\.99 to 1\.36 overall/)
+  })
+
+  it('carries none of the superseded figures or wording', () => {
+    for (const g of [bay(), pre()]) {
+      for (const s of copy(g)) {
+        assert.doesNotMatch(s, /\b298\b|\b44 vacant|44 of the|single owner|one outlier|separate community in the county/i, `${g.slug}: ${s}`)
+        assert.doesNotMatch(s, /6\.76/, `${g.slug}: ${s}`)
+        // 10.42 acres is Tract R, a tract, never a lot.
+        for (const sentence of sentences(s)) if (/10\.42/.test(sentence)) assert.match(sentence, /Tract R/, sentence)
+      }
+    }
+  })
+
+  it('says the Pod 3 section is held by one developer and its principals, naming no individual', () => {
+    assert.ok(copy(bay()).some((s) => /held by one developer and its principals since 2023/.test(s)))
+  })
+
+  it('never calls the course open or playable; every opening statement is the operator’s, dated', () => {
+    for (const s of strings(bay())) {
+      assert.doesNotMatch(s, /course (is|has) (now )?open|now open|open for play|playable|tee times?|is open\b/i, s)
+      for (const sentence of sentences(s)) {
+        if (!/\b(open|opens|opened|opening)\b/i.test(sentence) || !/course|Triple Stick|club/i.test(sentence)) continue
+        assert.match(sentence, /December 15, 2026/, sentence)
+        assert.match(sentence, /late fall 2026/i, sentence)
+      }
+    }
+  })
+
+  it('dates the City record on the course and keeps the clubhouse approval in review', () => {
+    const text = copy(bay()).join('\n')
+    for (const x of [/ADMN-26-01-0052/, /ADMN-26-04-0066/, /SPLA-26-10-0009/]) assert.match(text, x)
+    // Page copy, not the source labels (the EnerGov citation lists the record numbers).
+    for (const sentence of copy({ ...bay(), sources: [] }).flatMap(sentences).filter((x) => /SPLA-26-10-0009/.test(x))) assert.match(sentence, /in review/i, sentence)
+  })
+
+  it('states mandatory association membership from the 2002 articles, and puts the golf right as a question', () => {
+    const text = copy(bay()).join('\n')
+    assert.match(text, /February 22, 2002/)
+    assert.match(text, /whether owning a home brings any right, priority or obligation to join/)
+    for (const s of copy(bay())) assert.doesNotMatch(s, /homeowners? (get|receive|are entitled to)|membership (is included|comes with the home)/i, s)
+  })
+
+  it('applies Pod 3’s standards to Pod 3 only, and its sewer to Pod 3 only', () => {
+    for (const sentence of copy(bay()).flatMap(sentences)) {
+      if (/NFPA 13D|100 feet wide|35%|36 feet|lift station|force main/i.test(sentence)) assert.match(sentence, /Pod 3/, sentence)
+    }
+  })
+
+  it('has 12 to 18 substantive FAQs, rendered as FAQPage data by the template', () => {
+    const n = bay().faqs.length
+    assert.ok(n >= 12 && n <= 18, `${n} FAQs`)
+    for (const f of bay().faqs) assert.ok(f.a.split(/\s+/).length >= 20, `thin answer: ${f.q}`)
+    assert.equal(new Set(bay().faqs.map((f) => f.q)).size, n, 'questions are unique')
+    assert.match(readFileSync('src/components/LocalGuideLanding.tsx', 'utf8'), /'@type': 'FAQPage'/)
+  })
+
+  it('cites only official records by link; the operator and the resort’s release are named without a link', () => {
+    for (const s of bay().sources) {
+      if (isNoLinkUrl(s.url)) continue
+      assert.match(s.url, OFFICIAL, `${s.label}: ${s.url}`)
+    }
+    for (const id of ['triple-stick', 'salamander-pga-2026-09-16']) {
+      assert.ok(bay().sources.includes(SOURCES[id]), `cites ${id}`)
+      assert.ok(isNoLinkUrl(SOURCES[id].url), `${id} is never linked`)
+    }
+    for (const id of ['sunbiz-bhe-poa', 'pbc-r-83-1040', 'pbc-r-83-1041', 'pbc-r-2004-2429', 'pbc-r-2010-0442', 'pbg-res-59-2024', 'pbg-pod3-site-plan', 'pbg-energov', 'pao-course-parcel', 'pao-details']) {
+      assert.ok(bay().sources.includes(SOURCES[id]), `cites ${id}`)
+    }
+    assert.equal(new Set(bay().sources.map((s) => s.url)).size, bay().sources.length, 'source urls are unique (they key the list)')
+    assert.match(bay().disclaimer, /^Last verified December 15, 2026\./)
+  })
+
+  it('links only to verified internal pages, and to none of the batch-2 places', () => {
+    const h = hrefs(bay())
+    for (const x of ['/communities/palm-beach-gardens', '/communities/steeplechase', '/communities/horseshoe-acres', '/communities/rustic-lakes', '/communities/preserve-at-bay-hill-estates', '/communities/avenir', '/communities/pga-national', HUB_PATH]) assert.ok(h.includes(x), x)
+    assert.ok(h.some((x) => x.startsWith('/private-schools')), 'private school directory')
+    for (const x of h) assert.doesNotMatch(x, /^https?:|jupiter-farms|palm-beach-country-estates|old-marsh/, x)
+    for (const s of copy(bay())) assert.doesNotMatch(s, /Jupiter Farms|Palm Beach Country Estates|Old Marsh|shopping|restaurant|dining/i, s)
+  })
+
+  it('The Preserve page carries the Sunbiz name and the Phase II relationship', () => {
+    const text = copy(pre()).join('\n')
+    assert.match(text, /The Preserve at Bay Hill Estates Homeowners Association, Inc\./)
+    assert.doesNotMatch(text, /Preserve at Bay Hill Estates HOA/)
   })
 })
 

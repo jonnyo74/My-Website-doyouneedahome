@@ -133,10 +133,13 @@ describe('estates hub table: toggles', () => {
     }
   })
 
-  it('on batch-1 data: gate, both golf sides, stable and public water render; no association toggle', () => {
+  it('on batch-1 data: gate, both golf sides, stable, public water and mandatory association render', () => {
     const shown = availableToggles(hubRows().map((r) => r.keys)).map((t) => t.id)
-    assert.deepEqual(shown.sort(), ['gated', 'golf-not-required', 'golf-required', 'public-water', 'stable'].sort())
-    assert.ok(!shown.some((id) => id.startsWith('association')), 'no row has an association type yet')
+    assert.deepEqual(shown.sort(), ['association-mandatory', 'gated', 'golf-not-required', 'golf-required', 'public-water', 'stable'].sort())
+    // Only Bay Hill Estates has a sourced association type (2002 articles, Task 6c); a row
+    // without one matches neither side of the filter.
+    assert.deepEqual(filterRows(ESTATES, { lifestyles: [], association: 'mandatory' }).map((c) => c.slug), ['bay-hill-estates'])
+    assert.ok(!shown.includes('association-voluntary') && !shown.includes('association-none'))
   })
 
   it('a synthetic row with an association type makes that toggle render', () => {
@@ -405,7 +408,7 @@ describe('estates hub: sorting', () => {
   it('hub rows carry the sort values from renderable facts (Bear’s Club vacant hidden, so last)', () => {
     const hub = hubRows()
     const bh = hub.find((x) => x.slug === 'bay-hill-estates')!
-    assert.deepEqual(bh.sort, { medianAcres: 1, vacant: 44 })
+    assert.deepEqual(bh.sort, { medianAcres: 1, vacant: 43 })
     assert.equal(hub.find((x) => x.slug === 'bears-club')!.sort.vacant, undefined)
     const keys: SortKey[] = ['name', 'medianAcres', 'vacant']
     for (const k of keys) for (const d of ['asc', 'desc'] as const) assert.equal(sortRows(hub, k, d).length, hub.length)

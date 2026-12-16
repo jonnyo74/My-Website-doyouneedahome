@@ -575,13 +575,13 @@
   ],
   "parcels": 308,
   "homes": 254,
-  "vacant": 44,
+  "vacant": 43,
   "acres": {
    "min": 0.99,
    "p25": 1,
    "median": 1,
    "p75": 1.05,
-   "max": 10.42
+   "max": 1.36
   },
   "yearBuilt": {
    "min": 1984,
@@ -589,7 +589,7 @@
   },
   "jurisdiction": "Palm Beach Gardens",
   "jurisdictionLots": {
-   "Palm Beach Gardens": 298
+   "Palm Beach Gardens": 297
   },
   "asOf": "2026-12-15",
   "parcelIds": [

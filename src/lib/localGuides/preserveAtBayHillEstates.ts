@@ -11,10 +11,12 @@
 // are unknown, so the page states nothing and asks), and any golf fact for the
 // 12-acre golf parcel inside the plat.
 //
-// Bay Hill Estates is a separate community with its own page, plats, association and
-// listing scope. The City's zoning treats both as one PUD; that label stays in the
-// research file and is never presented here as a shared fact. The map draws only The
-// Preserve's plat; Bay Hill Estates and Rustic Lakes are neutral context shading.
+// The City (Resolution 46, 2025) and the County (R-2004-2429, R-2010-0442) treat The
+// Preserve as Phase II of the same planned unit development as Bay Hill Estates. It has
+// its own plat (PB 110/16), its own association and its own page and listing scope;
+// the page says "Phase II" only beside its own plat and association (Task 6c). The
+// City's joint "Bay Hill Estates PUD" label stays in the research file. The map draws
+// only The Preserve's plat; Bay Hill Estates and Rustic Lakes are context shading.
 //
 // House rules: no dollar figures, no hedging wording, no club or builder links, no
 // school names. Horse-keeping is a question for the City under the PUD approval,
@@ -45,7 +47,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   eyebrow: 'Palm Beach Gardens homes',
   h1: 'The Preserve at Bay Hill Estates Homes for Sale',
   intro:
-    'The Preserve at Bay Hill Estates is a community of 194 homes in the City of Palm Beach Gardens, with a West Palm Beach mailing address, beside Bay Hill Estates but separate from it in the county’s records. Every lot has a home, built from 2008 to 2016, and the median lot is 0.54 acre.',
+    'The Preserve at Bay Hill Estates is a community of 194 homes in the City of Palm Beach Gardens, with a West Palm Beach mailing address, beside Bay Hill Estates. The City and the County treat it as Phase II of the same planned unit development as Bay Hill Estates, with its own recorded plat and its own homeowners association. Every lot has a home, built from 2008 to 2016, and the median lot is 0.54 acre.',
   meta: {
     title: 'The Preserve at Bay Hill Estates Homes for Sale | Guide',
     description:
@@ -103,9 +105,9 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       id: 'association',
       nav: 'The association',
       eyebrow: 'Governance',
-      title: 'Preserve at Bay Hill Estates HOA',
+      title: 'The Preserve at Bay Hill Estates Homeowners Association',
       paragraphs: [
-        'The association of record is Preserve at Bay Hill Estates HOA, Inc., which took title to the community’s common areas on November 25, 2013. The City’s list of associations shows it as professionally managed.',
+        'The association of record is The Preserve at Bay Hill Estates Homeowners Association, Inc. It was registered with the state in 2005 as The Estates at Bayhill Homeowners Association, took its present name in 2008, and took title to the community’s common areas on November 25, 2013. The City’s list of associations shows it as professionally managed.',
         'Its largest common area is a tract of about 169 acres, with a second piece of about 7 acres, that the county’s 2026 aerial photography shows as wetland with tree islands. The same photography shows tennis courts and a parking area beside the lake by the homes.',
         'Before you write an offer, read the association’s recorded documents. They can govern what you build, add or keep on a lot, and can set rules of their own on top of the City’s zoning.',
       ],
@@ -129,7 +131,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
         'The City’s zoning map shows 192 of the 194 lots in RL-3, Residential Low Density; the other two fall on a district edge or a map label. The recorded plat is a planned unit development, and a PUD’s City approval governs the uses allowed in it. Whether horses or other animals may be kept is a question to ask the City under that approval, and to check against the association’s recorded documents.',
       ],
       links: [
-        { label: 'Bay Hill Estates', href: '/communities/bay-hill-estates', note: 'The separate community next door, with a golf course through it' },
+        { label: 'Bay Hill Estates', href: '/communities/bay-hill-estates', note: 'Next door, on its own plats, with a golf course through it' },
         { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use' },
       ],
     },
@@ -139,7 +141,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Where it sits',
       title: 'Orange Boulevard, beside Bay Hill Estates and Rustic Lakes',
       paragraphs: [
-        'Orange Boulevard is the nearest major road, within about 11 meters of the plat. The Preserve shares boundaries with Bay Hill Estates and Rustic Lakes, both separate communities.',
+        'Orange Boulevard is the nearest major road, within about 11 meters of the plat. The Preserve shares boundaries with Bay Hill Estates and Rustic Lakes.',
         'Every lot is inside the City of Palm Beach Gardens, with a West Palm Beach mailing address, ZIP 33412. Palm Beach Gardens City Hall, at 10500 North Military Trail, is about 10.7 miles and 24 minutes away by car, as a free-flow estimate with no traffic. Drive it at the hour you would use it.',
       ],
       map: true,
@@ -179,7 +181,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Weighing your options',
       title: 'The Preserve or Bay Hill Estates',
       paragraphs: [
-        'The two neighbors share part of a name and a boundary, but in the county’s records they are separate communities, on different plats with different associations. Bay Hill Estates has lots of about twice the size, with a median of 1.00 acre, homes recorded from 1984 to 2024 and a golf course being rebuilt through it. The Preserve’s homes are all from 2008 to 2016, on lots with a median of 0.54 acre. Our comparison sets the records side by side.',
+        'The two neighbors share part of a name and a boundary. The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but each has its own recorded plat and its own association. Bay Hill Estates has lots of about twice the size, with a median of 1.00 acre, homes recorded from 1984 to 2024 and a golf course being rebuilt through it. The Preserve’s homes are all from 2008 to 2016, on lots with a median of 0.54 acre. Our comparison sets the records side by side.',
       ],
       links: [
         { label: 'Bay Hill Estates vs The Preserve at Bay Hill Estates', href: `${HUB_PATH}/bay-hill-estates-vs-preserve-at-bay-hill-estates` },
@@ -200,7 +202,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     ],
   },
   related: [
-    { label: 'Bay Hill Estates', href: '/communities/bay-hill-estates', note: 'A separate community next door, on lots of about an acre' },
+    { label: 'Bay Hill Estates', href: '/communities/bay-hill-estates', note: 'Next door, on lots of about an acre' },
     { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Lots of about five acres beside The Preserve' },
     { label: 'Palm Beach Gardens homes', href: '/communities/palm-beach-gardens' },
     { label: 'Palm Beach County estates and acreage', href: HUB_PATH },
@@ -220,7 +222,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is The Preserve part of Bay Hill Estates?',
-      a: 'The Preserve is a separate community in the county’s records, with its own recorded plat and its own homeowners association, and it has its own guide. Bay Hill Estates is on the Stonewal Estates plats next door.',
+      a: 'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but it has its own recorded plat and its own homeowners association, and it has its own guide. Bay Hill Estates is on the Stonewal Estates plats next door.',
     },
     {
       q: 'Is there a golf course in The Preserve?',
@@ -248,6 +250,10 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     ...estateFactSources(SLUG),
     SOURCES['pbg-hoa-list'],
     SOURCES['pbg-zoning-map'],
+    // "Phase II of the same planned unit development" (Task 6c).
+    SOURCES['pbg-res-46-2025'],
+    SOURCES['pbc-r-2004-2429'],
+    SOURCES['pbc-r-2010-0442'],
     // "where a private stable is a listed use" (the Rustic Lakes link note).
     SOURCES['pbg-code-78-159'],
   ],
@@ -255,11 +261,11 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     'Counts, lot sizes, years built, roads and utility records are from public records retrieved in December 2026; the parcel layer was last edited December 14, 2026. Features seen from the air are from the county’s 2026 photography. The drive time is a free-flow estimate. Association rules and assessments are set by the association and its recorded documents, and zoning by the City: review them for the home you are considering.',
   map: {
     description: 'Map of The Preserve at Bay Hill Estates plat boundary in Palm Beach Gardens, with the neighboring Bay Hill Estates and Rustic Lakes outlines shaded',
-    caption: 'The outline is the recorded Bayhill Estates PUD plat, which is The Preserve. The shaded areas are Bay Hill Estates and Rustic Lakes, separate communities.',
+    caption: 'The outline is the recorded Bayhill Estates PUD plat, which is The Preserve. The shaded areas are Bay Hill Estates, on its own plats, and Rustic Lakes.',
     attribution: 'Boundaries: Palm Beach County plat outlines',
     boundary: PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY,
     zones: [
-      { label: 'Bay Hill Estates (a separate community)', rings: BAY_HILL_ESTATES_BOUNDARY, tone: 'context' },
+      { label: 'Bay Hill Estates (its own plats and association)', rings: BAY_HILL_ESTATES_BOUNDARY, tone: 'context' },
       { label: 'Rustic Lakes (a separate community)', rings: RUSTIC_LAKES_BOUNDARY, tone: 'context' },
     ],
   },

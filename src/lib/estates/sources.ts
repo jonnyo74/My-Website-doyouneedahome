@@ -103,6 +103,60 @@ export const SOURCES: Record<SourceId, { label: string; url: string }> = {
     label: 'City of Palm Beach Gardens Resolution 46, 2025: Bay Hill Estates Pod 3 site plan amendment (adopted July 10, 2025)',
     url: 'https://lf.pbgfl.com/WebLink/DocView.aspx?id=5829516&dbid=4&repo=CityofPalmBeachGardens',
   },
+  // Bay Hill Estates deep dive (Task 6c, research file lines B1-B40). Official records
+  // only; the operator page and the resort owner's release are shown without a link.
+  'sunbiz-bhe-poa': {
+    label: 'Florida Division of Corporations (Sunbiz): Bay Hill Estates Property Owners Association, Inc., document N00511, Amended and Restated Articles of Incorporation (filed February 22, 2002)',
+    url: 'https://search.sunbiz.org/Inquiry/CorporationSearch/ConvertTiffToPDF?storagePath=COR%5C2002%5C0226%5C60901156.tif&documentNumber=N00511',
+  },
+  'sunbiz-preserve-hoa': {
+    label: 'Florida Division of Corporations (Sunbiz): The Preserve at Bay Hill Estates Homeowners Association, Inc., document N05000010242 (filed October 4, 2005; name changed January 18, 2008)',
+    url: 'https://search.sunbiz.org/Inquiry/CorporationSearch/ByName',
+  },
+  'pbc-r-83-1040': {
+    label: 'Palm Beach County Resolution R-83-1040: rezoning from AR to RE (September 13, 1983)',
+    url: 'https://discover.pbc.gov/pzb/zoning/Resolutions-1982-1992/R-83-1040.pdf',
+  },
+  'pbc-r-83-1041': {
+    label: 'Palm Beach County Resolution R-83-1041: planned unit development special exception, a first phase of 253 lots (September 13, 1983)',
+    url: 'https://discover.pbc.gov/pzb/zoning/Resolutions-1982-1992/R-83-1041.pdf',
+  },
+  'pbc-r-2004-2429': {
+    label: 'Palm Beach County Resolution R-2004-2429: development order amendment for the second phase, now The Preserve, petition of Lennar Homes (November 18, 2004)',
+    url: 'https://discover.pbc.gov/pzb/zoning/Resolutions-2004-2014/R-2004-2429.pdf',
+  },
+  'pbc-r-2010-0442': {
+    label: 'Palm Beach County Resolution R-2010-0442: development order amendment listing every plat of the PUD (March 31, 2010)',
+    url: 'https://discover.pbc.gov/pzb/zoning/Resolutions-2004-2014/R-2010-0442.pdf',
+  },
+  'pbg-res-59-2024': {
+    label: 'City of Palm Beach Gardens City Council agenda, November 7, 2024: Resolution 59, 2024, setbacks and fences in the Bay Hill Estates planned unit development set to RL-3 standards',
+    url: 'https://swagit-attachments.granicus.com/uploads/video/agenda_file/319611/11-7_Palm_Beach_Gardens.pdf',
+  },
+  'pbg-pod3-site-plan': {
+    label: 'City of Palm Beach Gardens: Bay Hill Estates Pod 3 approved site plan, sheets SP-1 to SP-3 (Resolution 46, 2025; July 10, 2025)',
+    url: 'https://www.pbgfl.gov/DocumentCenter/View/15535',
+  },
+  'pbg-energov': {
+    label: 'City of Palm Beach Gardens permit and planning records (EnerGov): ADMN-26-01-0052, ADMN-26-04-0066, SPLA-26-10-0009, guardhouse at 9100 Bay Hill Drive (read December 15, 2026)',
+    url: 'https://palmbeachgardensfl-energovweb.tylerhost.net/apps/SelfService#/search',
+  },
+  'pao-course-parcel': {
+    label: 'Palm Beach County Property Appraiser: golf course parcel 52414214070280010 (owner of record and deed)',
+    url: 'https://pbcpao.gov/Property/Details?parcelId=52414214070280010',
+  },
+  'pao-gate-tract': {
+    label: 'Palm Beach County Property Appraiser: gate and private road tract 52414214070010000',
+    url: 'https://pbcpao.gov/Property/Details?parcelId=52414214070010000',
+  },
+  'pao-details': {
+    label: 'Palm Beach County Property Appraiser: property detail records for each home (living area, stories, zoning, extra features; read December 15, 2026)',
+    url: 'https://pbcpao.gov/',
+  },
+  'salamander-pga-2026-09-16': {
+    label: 'Salamander Hotels & Resorts press release on PGA National Resort membership and Triple Stick (September 16, 2026)',
+    url: 'https://www.salamanderhotels.com/press/news-releases/pga-national-resort-announces-transformative-membe',
+  },
   // Club rows (facts.ts clubRow). Basis of the membership group: research file.
   'club-bears-club': clubSource('bears-club', 'The Bear’s Club membership information'),
 }

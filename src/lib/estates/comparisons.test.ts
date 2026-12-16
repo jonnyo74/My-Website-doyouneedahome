@@ -213,6 +213,19 @@ describe('copy rules (house rules and flagship wording)', () => {
     }
   })
 
+  it('carries the Task 6c corrections: no single owner, no 10.42-acre outlier, the Sunbiz names, the operator', () => {
+    for (const c of COMPARISONS) {
+      for (const s of strings(c)) {
+        assert.doesNotMatch(s, /single owner|one outlier|10\.42|\b298\b|Preserve at Bay Hill Estates HOA|same number as Steeplechase/i, `${c.slug}: ${s}`)
+        assert.doesNotMatch(s, /PGA National Resort is rebuilding/i, `${c.slug}: ${s}`)
+      }
+    }
+    const text = strings(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!).join('\n')
+    assert.match(text, /The Preserve at Bay Hill Estates Homeowners Association, Inc\./)
+    assert.match(text, /held by one developer and its principals since 2023/)
+    assert.match(strings(getComparison('steeplechase-vs-bay-hill-estates')!).join('\n'), /held by one developer and its principals since 2023/)
+  })
+
   it('sewer statements from the 2017 slide carry their year', () => {
     for (const c of COMPARISONS) {
       for (const sentence of prose(c).split(/(?<=\.)\s+/)) {

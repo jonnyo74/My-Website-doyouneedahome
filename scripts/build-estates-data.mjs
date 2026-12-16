@@ -32,7 +32,9 @@
 //   lots     parcels whose land use is single family, vacant (residential) or
 //            an agricultural classification; common areas, golf, district,
 //            commercial and utility parcels are not lots, nor are condominium
-//            units, nor a vacant parcel drawn in more than one piece (a tract)
+//            units, nor a vacant parcel drawn in more than one piece (a tract),
+//            nor a parcel named in NOT_HOMESITES (a tract a City approval places
+//            in a site plan)
 //   homes    lots with a recorded year built
 //   vacant   lots without one
 //   acres    quartiles of lot acreage (a lot-size statistic, not a sale statistic)
@@ -80,6 +82,14 @@ const COMMUNITIES = [
   { slug: 'old-palm', plats: ['OLD PALM PL 2', 'OLD PALM PL 3', 'OLD PALM PL 3 REPL OF LTS 123 THRU 143', 'OLD PALM PL 4', 'OLD PALM PL 4 PARTIAL REPL', 'OLD PALM PL 5', 'OLD PALM EAST'] },
   { slug: 'bears-club', platPrefix: 'BEARS CLUB' },
 ]
+
+// Parcels the county codes as a residential use that are tracts, not homesites.
+// They stay in the community's parcel set (and parcelIds) but are never lots.
+//   52414226010150000  Tract R of Stonewal Estates Plat 2 (PB 61/3), 10.42 acres,
+//                      coded VACANT by the Property Appraiser. City Resolution 46,
+//                      2025 (Bay Hill Estates Pod 3 site plan, adopted 2025-07-10)
+//                      takes it into the Pod 3 site plan as a tract, not a lot.
+const NOT_HOMESITES = new Set(['52414226010150000'])
 
 const JURISDICTION = { 'PALM BEACH GARDENS': 'Palm Beach Gardens', 'WEST PALM BEACH': 'West Palm Beach' }
 const UNINCORPORATED = 'Unincorporated Palm Beach County'
@@ -303,8 +313,13 @@ for (const c of COMMUNITIES) {
   if (!c.platPrefix) for (const p of c.plats) if (!parcels.some((x) => x.attributes.SUBDIV_NAME === p.slice(0, 40))) throw new Error(`${c.slug}: plat ${p} has no parcels`)
 
   // A vacant parcel drawn in several pieces is a tract (Old Palm has one of 28
-  // acres in four pieces), not a homesite.
-  const lots = parcels.filter((p) => isLot(p.attributes.PROPERTY_USE) && !(p.attributes.PROPERTY_USE === 'VACANT' && p.rings.filter((r) => signedArea(r) < 0).length > 1))
+  // acres in four pieces), not a homesite; nor is a parcel in NOT_HOMESITES.
+  const lots = parcels.filter(
+    (p) =>
+      isLot(p.attributes.PROPERTY_USE) &&
+      !NOT_HOMESITES.has(p.attributes.PARCEL_NUMBER) &&
+      !(p.attributes.PROPERTY_USE === 'VACANT' && p.rings.filter((r) => signedArea(r) < 0).length > 1),
+  )
   const homes = lots.filter((p) => yearOf(p.attributes))
   const vacant = lots.filter((p) => !yearOf(p.attributes))
   const acres = lots.map((p) => p.acres).filter((n) => n > 0).sort((a, b) => a - b)

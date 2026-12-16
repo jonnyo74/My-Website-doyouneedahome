@@ -308,18 +308,29 @@ const FLAGSHIPS: EstateCommunity[] = [
     facts: {
       // City list: guard gate at 9100 Bay Hill Drive, staffed 24/7.
       gate: { value: 'guard', source: 'pbg-hoa-list', asOf: CHECKED },
-      association: { value: { legalName: 'Bay Hill Estates Property Owners Association, Inc.' }, source: 'pao-parcels', asOf: PARCELS },
-      // The operator presents the course as set within the community, "a new private
-      // club experience at PGA National Resort", opening late fall 2026 on the routing
-      // of the former Estates Course: not open on the date checked. Residents'
-      // membership rights or obligations are not published, so no requirement.
+      // Amended and restated articles, filed with the state February 22, 2002 (Sunbiz
+      // N00511), Art. IV: every record owner of a lot subject to the declaration is a
+      // member, and membership cannot be separated from the lot. Art. I names the former
+      // names, Stonewal Property Owners Association and The Estates Property Owners
+      // Association; the gate tract is still recorded to "Estates Prop Owners Assn Inc".
+      association: { value: { legalName: 'Bay Hill Estates Property Owners Association, Inc.', type: 'mandatory' }, source: 'sunbiz-bhe-poa', asOf: CHECKED },
+      // The operator, PGA National Members Club, presents the course as set within the
+      // community and opening late fall 2026 on the routing of the former Estates Course:
+      // not open on the date checked. The course land's owner of record is HP Palm Beach
+      // Investment LP (deed recorded 2025-01-27). Neither the operator nor the resort's
+      // release says anything of homeowners, so no requirement.
       golf: {
-        value: { course: 'Triple Stick Golf Club', operator: 'PGA National Resort', status: 'under-construction' },
+        value: { course: 'Triple Stick Golf Club', operator: 'PGA National Members Club', status: 'under-construction' },
         source: 'triple-stick',
         asOf: CHECKED,
       },
       // No equestrian fact: the lots are RL-3 under the Bay Hill Estates PUD overlay
       // (Ordinances 14 and 15, 2019), whose approval governs uses, not Table 21 alone.
+      // Table 21 lists a private stable only in AR and AE; no PUD approval read adds
+      // stables, and Resolution 59, 2024 aligned the PUD's setbacks and fences to RL-3.
+      // The pages put it as a question for the City and the declaration (ruling R11).
+      // Lots: 297 homesites. Tract R of Plat 2 (10.42 acres) is a tract in the Pod 3
+      // site plan, not a homesite (NOT_HOMESITES in scripts/build-estates-data.mjs).
       lots: countyLots('bay-hill-estates'),
       yearBuilt: countyYearBuilt('bay-hill-estates'),
       waterUtility: COUNTY_WATER,
@@ -327,7 +338,8 @@ const FLAGSHIPS: EstateCommunity[] = [
       // utility's own records, via the FDOH inventory, list all 254 on county water.
       water: { value: 'public', source: 'wud-laterals', asOf: CHECKED },
       // City Engineer's 2017 slide: 'Water and Fire Flow Only with Septic'. The 34 unbuilt
-      // Pod 3 lots have an approved sewer plan (Resolution 46, 2025): planned, not built.
+      // Pod 3 lots have a planned lift station and force main (Resolution 46, 2025): for
+      // Pod 3 only, planned, not built; nothing in it serves the existing homes.
       sewer: { value: 'septic', source: 'pbg-annex-2017', asOf: ANNEX_2017 },
       access: { value: 'Touches Northlake Boulevard at its north end', source: 'pbc-roads', asOf: CHECKED },
       cityHallDrive: drive(10.6, 24),
@@ -339,10 +351,13 @@ const FLAGSHIPS: EstateCommunity[] = [
     mailingCity: 'West Palm Beach',
     zip: '33412',
     // No gate fact, no course tied to it by a primary source, no vacant lots, and homes
-    // from 2008 on: no category applies. No equestrian fact: the City treats it as Phase II
-    // of the Bay Hill Estates PUD, whose approval governs uses.
+    // from 2008 on: no category applies. No equestrian fact: the City and the County treat
+    // it as Phase II of the Bay Hill Estates PUD (own plat, PB 110/16; own association),
+    // whose approval governs uses.
     facts: {
-      association: { value: { legalName: 'Preserve at Bay Hill Estates HOA, Inc.' }, source: 'pao-parcels', asOf: PARCELS },
+      // Sunbiz N05000010242, filed 2005 as The Estates at Bayhill Homeowners Association,
+      // Inc.; renamed January 18, 2008. Its common areas are recorded to it (2013-11-25).
+      association: { value: { legalName: 'The Preserve at Bay Hill Estates Homeowners Association, Inc.' }, source: 'sunbiz-preserve-hoa', asOf: CHECKED },
       lots: countyLots('preserve-at-bay-hill-estates'),
       yearBuilt: countyYearBuilt('preserve-at-bay-hill-estates'),
       waterUtility: COUNTY_WATER,

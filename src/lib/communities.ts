@@ -4440,7 +4440,7 @@ export const neighborhoods: CommunityItem[] = [
   {
     // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
     // src/lib/localGuides/bayHillEstates.ts; facts in src/lib/estates/facts.ts.
-    // A separate community from The Preserve at Bay Hill Estates.
+    // Phase I of the PUD; The Preserve (Phase II) has its own plat, association and page.
     slug: 'bay-hill-estates',
     name: 'Bay Hill Estates',
     type: 'Neighborhood',
@@ -4456,14 +4456,14 @@ export const neighborhoods: CommunityItem[] = [
   {
     // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
     // src/lib/localGuides/preserveAtBayHillEstates.ts; facts in src/lib/estates/facts.ts.
-    // A separate community from Bay Hill Estates.
+    // Phase II of the Bay Hill Estates PUD, with its own plat, association and page.
     slug: 'preserve-at-bay-hill-estates',
     name: 'The Preserve at Bay Hill Estates',
     type: 'Neighborhood',
     region: 'Palm Beach Gardens',
     description: 'A community of single-family homes built from 2008 to 2016 on lots of about half an acre in the City of Palm Beach Gardens, with a West Palm Beach mailing address.',
     overview:
-      'The Preserve at Bay Hill Estates is a community of single-family homes built from 2008 to 2016 on lots of about half an acre in the City of Palm Beach Gardens, separate from Bay Hill Estates next door.',
+      'The Preserve at Bay Hill Estates is a community of single-family homes built from 2008 to 2016 on lots of about half an acre in the City of Palm Beach Gardens, next to Bay Hill Estates, on its own plat with its own homeowners association.',
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes on lots of about half an acre' },
       { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },

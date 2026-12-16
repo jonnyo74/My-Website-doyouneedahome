@@ -92,9 +92,12 @@ const P = fx('preserve-at-bay-hill-estates')
 const R = fx('rustic-lakes')
 
 // Research-file figures (docs/estates-acreage-research.md), worded as the flagship pages word them.
-/** Bay Hill lots whose edge comes within about 5 m of a golf parcel ("Comparison fields", Golf). */
+/**
+ * Bay Hill homesites whose edge comes within about 5 m of a golf parcel: 194 of 297
+ * ("Comparison fields", Golf; recomputed in Task 6c without Tract R, which touches no golf land).
+ */
 const BAY_HILL_GOLF_LOTS = 194
-/** Bay Hill vacant lots in PUD Plat 3A, held by one owner since 2023 ("Bay Hill Estates", Verified). */
+/** Bay Hill vacant lots in PUD Plat 3A (Pod 3), held by one developer and its principals since 2023 (Task 6c). */
 const BAY_HILL_NEW_SECTION_VACANT = 34
 
 const link = (slug: string) => ({ label: `${fx(slug).name} community guide`, href: fx(slug).href })
@@ -147,7 +150,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Golf: a course through one, none in the other',
         paragraphs: [
-          `The largest difference is the golf course. One runs through Bay Hill Estates: by county parcel lines, ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots border the golf land, taking a lot as bordering when its edge lies within about 5 meters of a golf parcel. PGA National Resort is rebuilding it as Triple Stick Golf Club, a private club. As the operator’s page read on December 15, 2026, the course was due to open in late fall 2026 and the clubhouse was anticipated in 2028, and the county’s 2026 aerial photography shows the course as re-graded ground.`,
+          `The largest difference is the golf course. One runs through Bay Hill Estates: by county parcel lines, ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots border the golf land, taking a lot as bordering when its edge lies within about 5 meters of a golf parcel. It is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club. As the operator’s page read on December 15, 2026, the course was due to open in late fall 2026 and the clubhouse was anticipated in 2028, and the county’s 2026 aerial photography shows the course as re-graded ground.`,
           'A Bay Hill buyer has questions a Steeplechase buyer does not: does this lot border the golf land, where do the rebuilt holes and paths fall beside it, how much construction is left, and whether owning a home brings any right, priority or obligation to join. The operator’s page describes a private club and says nothing about homeowners, so put that last question to the club and to the association.',
           'Steeplechase has no golf course inside the community. By the county’s land-use codes, its plat holds houses, empty lots, common land, district land and a single commercial parcel on Bee Line Highway, and no golf or club land. Golf for a Steeplechase owner means a club elsewhere, on that club’s terms; our country club hub sets out who has to join at each.',
         ],
@@ -157,7 +160,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Two gates on different footings',
         paragraphs: [
           'Steeplechase’s gate rests on a public district. The City created the Steeplechase Neighborhood Improvement District in 1989 so the roads, about 34,000 feet of them, could be owned privately and gated. The property owners association owns the guard booths and security equipment and pays for security and road maintenance; the district itself recorded no revenue or spending in fiscal 2023-24, by the state-contracted review published in August 2025.',
-          'Bay Hill Estates’ gate is the association’s own. It stands at 9100 Bay Hill Drive and is staffed 24 hours a day, by an April 2026 entry in the City’s association list, and the county’s records put the gate tract in the association’s name. The City’s 2025 approval for the newest section adds an emergency entrance gate on 120th Avenue North.',
+          'Bay Hill Estates’ gate is the association’s own. It stands at 9100 Bay Hill Drive and is staffed 24 hours a day, by an April 2026 entry in the City’s association list, and the county’s records put the gate tract in the name the association went by before 2002, The Estates Property Owners Association. The City’s 2025 approval for the newest section adds an emergency entrance gate on 120th Avenue North.',
           'What it means: in Steeplechase, the roads as well as the guards are the association’s to fund, so ask how resurfacing and repairs are planned and paid for. In Bay Hill Estates, ask how guests, deliveries and contractors are admitted, and what the association’s assessment covers. We print no fee figures; ask us and we will request them.',
         ],
       },
@@ -166,7 +169,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `On paper the lots are close. Steeplechase’s ${S.lots} lots have a median of ${S.median} acres, with half between ${S.p25} and ${S.p75}; Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75}. Both are unusually even, so lot size alone seldom explains the difference between two homes in either: the house, its setting and, in Bay Hill, the course do.`,
           `The houses span similar decades: recorded years built run from ${S.from} to ${S.to} in Steeplechase and from ${B.from} to ${B.to} in Bay Hill Estates. So in either community a buyer can weigh renovating an older house, buying a newer one or building, and every route leads back to the association’s building rules and the septic system.`,
-          `For building, the vacant-lot counts look further apart than they are. Steeplechase has ${S.vacant} vacant lots on the county roll. Bay Hill Estates has ${B.vacant}, but ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by a single owner since a 2023 purchase, where the City approved a revised site plan in 2025 for 34 home sites with a planned water and sewer system. Outside that section, Bay Hill Estates has ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} vacant lots${B.vacant - BAY_HILL_NEW_SECTION_VACANT === S.vacant ? ', the same number as Steeplechase' : ''}. Ask what will be built in the new section, and when.`,
+          `For building, the vacant-lot counts look further apart than they are. Steeplechase has ${S.vacant} vacant lots on the county roll. Bay Hill Estates has ${B.vacant}, but ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023, where the City approved a revised site plan in 2025 for 34 home sites with a planned water and sewer system for that section. Outside that section, Bay Hill Estates has ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} vacant lots. Ask what will be built in the new section, and when.`,
         ],
       },
       {
@@ -289,7 +292,7 @@ export const COMPARISONS: Comparison[] = [
       description:
         'Bay Hill Estates or The Preserve next door? Separate plats and associations compared: acre lots and a golf course rebuild against half-acre lots and newer homes.',
     },
-    intro: `The two share part of a name and a boundary, and the MLS files their listings under the same names, so they are easy to confuse. In the county’s records they are separate communities: four Stonewal Estates plats against one plat of its own, a property owners association against a homeowners association, and lots with a median of ${B.median} acre against ${P.median}. This page compares them record by record, so you can tell which one a listing is in and what that means for the house.`,
+    intro: `The two share part of a name and a boundary, and the MLS files their listings under the same names, so they are easy to confuse. The City and the County treat The Preserve as the second phase of the planned unit development Bay Hill Estates began, but each has its own records: four Stonewal Estates plats against one plat of its own, a property owners association against a homeowners association, and lots with a median of ${B.median} acre against ${P.median}. This page compares them record by record, so you can tell which one a listing is in and what that means for the house.`,
     takeaways: [
       {
         title: 'About twice the lot in Bay Hill',
@@ -313,21 +316,21 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Two plats, two associations',
         paragraphs: [
           'Bay Hill Estates’ four recorded plats carry the name Stonewal Estates, with a single L. The Preserve has a single recorded plat of its own (Plat Book 110, Page 16). It is filed as Bayhill Estates PUD, yet none of the original Bay Hill Estates lots is on it: every lot on it is a Preserve lot, though a separately owned golf parcel also lies inside it. No parcel in the county’s records belongs to both.',
-          'Each has its own association. Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas; Preserve at Bay Hill Estates HOA, Inc. took title to The Preserve’s common areas on November 25, 2013. The City’s list shows both as professionally managed. Ask a Preserve seller whether owners there also belong to, or pay into, any other association, and read the documents of the one that governs the lot you are considering.',
+          'Each has its own association. Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas, and its 2002 articles make every lot owner a member; The Preserve at Bay Hill Estates Homeowners Association, Inc. took title to The Preserve’s common areas on November 25, 2013. The City’s list shows both as professionally managed. Ask a Preserve seller whether owners there also belong to, or pay into, any other association, and read the documents of the one that governs the lot you are considering.',
         ],
       },
       {
         heading: 'Lots, houses and building',
         paragraphs: [
-          `The Preserve’s ${P.lots} lots have a median of ${P.median} acre, with half between ${P.p25} and ${P.p75} and the largest at ${P.max} acres. Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75}, and one outlier of ${B.max} acres. On a typical lot, Bay Hill has about twice the ground.`,
+          `The Preserve’s ${P.lots} lots have a median of ${P.median} acre, with half between ${P.p25} and ${P.p75} and the largest at ${P.max} acres. Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75} and the largest at ${B.max} acres. On a typical lot, Bay Hill has about twice the ground.`,
           `The ages differ too. Every Preserve home was built between ${P.from} and ${P.to}, so the houses are close in age. Bay Hill’s homes span ${B.from} to ${B.to}, so the choice there runs from an older house to renovate to a newer one.`,
-          `Only Bay Hill Estates has land to build on. The Preserve has no vacant lot on the county roll. Bay Hill has ${B.vacant}, ${BAY_HILL_NEW_SECTION_VACANT} of them in its newest section, held by a single owner since 2023, where the City approved a revised site plan in 2025 for 34 home sites; ask what will be built there and when.`,
+          `Only Bay Hill Estates has land to build on. The Preserve has no vacant lot on the county roll. Bay Hill has ${B.vacant}, ${BAY_HILL_NEW_SECTION_VACANT} of them in its newest section, held by one developer and its principals since 2023, where the City approved a revised site plan in 2025 for 34 home sites; ask what will be built there and when.`,
         ],
       },
       {
         heading: 'The golf course, and the golf parcel',
         paragraphs: [
-          `A golf course runs through Bay Hill Estates: county parcel lines put ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots against the golf land. PGA National Resort is rebuilding it as Triple Stick Golf Club, a private club; the operator’s page, read on December 15, 2026, gave the course’s opening as late fall 2026 and the clubhouse as anticipated in 2028. Its page is silent on homeowners, so take one question to the club and to the association alike: whether owning a home brings any right, priority or obligation to join.`,
+          `A golf course runs through Bay Hill Estates: county parcel lines put ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots against the golf land. It is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club; the operator’s page, read on December 15, 2026, gave the course’s opening as late fall 2026 and the clubhouse as anticipated in 2028. Its page is silent on homeowners, so take one question to the club and to the association alike: whether owning a home brings any right, priority or obligation to join.`,
           'No course runs through The Preserve. In the county’s records, one golf-course parcel of about 12 acres lies inside its plat, owned by a separate party rather than the association, and it borders none of The Preserve’s lots. Ask what that parcel is for, and whether a home there carries any golf membership right or obligation.',
           'So for most Bay Hill lots the course, and for now its rebuild, runs beside the lot: check on a current survey where the lot meets the golf land, and ask how the holes and paths will run beside it. In The Preserve, look at what lies behind the lot: water, the wetland tract or another house.',
         ],

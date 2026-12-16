@@ -35,6 +35,15 @@ All checks were made on **2026-12-15** unless a different date is given.
 | `flwmi` | `https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer/0` | Florida Department of Health water-management inventory: per parcel, wastewater (septic/sewer) and drinking water (well/public), each graded Known, Likely or Somewhat Likely, with source and year |
 | `sua-lcrr` | `https://services1.arcgis.com/ZkbJeKLwpS1ygJlC/arcgis/rest/services/SUA_LCRR_ServiceLineInventory_View/FeatureServer/0` (last edited 2024-11-12) | Seacoast Utility Authority's lead and copper service line inventory: one record per water service line, keyed by parcel number |
 | `wud-laterals` | `https://gis.pbcgov.org/arcgis/rest/services/WUD/WUD_Water_LateralLine/MapServer/0` and `.../WUD_Water_Main/MapServer/0` | Palm Beach County Water Utilities water service laterals and mains |
+| `sunbiz-bhe-poa` (Task 6c) | `https://search.sunbiz.org/Inquiry/CorporationSearch/ConvertTiffToPDF?storagePath=COR%5C2002%5C0226%5C60901156.tif&documentNumber=N00511` (filing image, read 2026-12-15 in the built-in browser) | Bay Hill Estates Property Owners Association, Inc., Sunbiz N00511: Amended and Restated Articles, filed 2002-02-22 |
+| `sunbiz-preserve-hoa` (Task 6c) | `https://search.sunbiz.org/Inquiry/CorporationSearch/ByName` (name search; the document-number search returned HTTP 500) | The Preserve at Bay Hill Estates Homeowners Association, Inc., Sunbiz N05000010242 |
+| `pbc-r-83-1040`, `pbc-r-83-1041` (Task 6c) | `https://discover.pbc.gov/pzb/zoning/Resolutions-1982-1992/R-83-1040.pdf`, `.../R-83-1041.pdf` | County rezoning AR to RE and PUD special exception, 1983-09-13 |
+| `pbc-r-2004-2429`, `pbc-r-2010-0442` (Task 6c) | `https://discover.pbc.gov/pzb/zoning/Resolutions-2004-2014/R-2004-2429.pdf`, `.../R-2010-0442.pdf` | County development order amendments, 2004-11-18 and 2010-03-31 |
+| `pbg-res-59-2024` (Task 6c) | `https://swagit-attachments.granicus.com/uploads/video/agenda_file/319611/11-7_Palm_Beach_Gardens.pdf` | City Council agenda 2024-11-07 (Resolution 59, 2024); the resolution text itself was not readable (Laserfiche block) |
+| `pbg-pod3-site-plan` (Task 6c) | `https://www.pbgfl.gov/DocumentCenter/View/15535` | Pod 3 approved site plan, sheets SP-1 to SP-3, stamped with Resolution 46, 2025 |
+| `pbg-energov` (Task 6c) | `https://palmbeachgardensfl-energovweb.tylerhost.net/apps/SelfService#/search` (public keyword search, no login) | City permit and planning records |
+| `pao-course-parcel`, `pao-gate-tract`, `pao-details` (Task 6c) | `https://pbcpao.gov/Property/Details?parcelId=52414214070280010`, `...=52414214070010000`, `https://pbcpao.gov/` | Property Appraiser detail pages (owner, deed, living area, stories, zoning, extra features) |
+| `salamander-pga-2026-09-16` (Task 6c; named, never linked) | `https://www.salamanderhotels.com/press/news-releases/pga-national-resort-announces-transformative-membe` | Salamander Hotels & Resorts release, 2026-09-16, on PGA National membership and Triple Stick |
 
 Sources tried and refused: Sunbiz (`search.sunbiz.org`) answers automated requests with
 HTTP 403, so no association filing was read there. The Clerk's official records
@@ -63,11 +72,13 @@ The community names buyers use are not the names on the plats.
 | --- | --- | --- | --- |
 | Steeplechase | HORSESHOE ACRES WEST REPL | 41 / 193 | The plat holds Steeplechase Drive; its roads are owned by "STEEPLECHASE SAFE NBHD IMP DISTRICT" and common areas by "HORSESHOE WEST CLUB INC / STEEPLECHASE PROP OWNERS ASSN" (`pao-parcels`, owner of record). The dissolved plat measures 495.6 acres and holds 324 lots; the state review says the district is "approximately 494 acres", "congruent to the Steeplechase neighborhood", with "324 platted single-family residential lots" (`oppaga-snid`, pp. 2–3). |
 | Horseshoe Acres | HORSESHOE ACRES UNREC ON AM-95; HORSESHOE ACRES SHENANDOAH ADD CORRECTIVE PL | 999 / 950 (an assessor's map reference for an unrecorded subdivision, not a recorded plat); 56 / 115 | Common areas owned by "HORSESHOE ACRES CLUB INC" (`pao-parcels`); the City lists "Horseshoe Acres Club, Inc." with a board address on Damascus Drive, a street in this plat (`pbg-hoa-list`). |
-| Bay Hill Estates | STONEWAL ESTATES (sic, one L); STONEWAL ESTATES PL 2; STONEWAL ESTATES PL 3; STONEWAL ESTATES PUD PL 3A | 47 / 12; 61 / 3; 71 / 133; 105 / 57 | Common areas and the 9100 Bay Hill Drive gate tract owned by "BAY HILL ESTATES PROP OWNERS ASSN INC" / "ESTATES PROP OWNERS ASSN INC" (`pao-parcels`); the City lists "Bay Hill Estates Property Associates" with a 24/7 guard gate at 9100 Bay Hill Drive (`pbg-hoa-list`). |
-| The Preserve at Bay Hill Estates | BAYHILL ESTATES PUD | 110 / 16 | Every common-area parcel owned by "PRESERVE AT BAY HILL ESTATES HOA INC" (`pao-parcels`); the City lists "The Preserve at Bay Hill Estates" (`pbg-hoa-list`). |
+| Bay Hill Estates | STONEWAL ESTATES (sic, one L); STONEWAL ESTATES PL 2; STONEWAL ESTATES PL 3; STONEWAL ESTATES PUD PL 3A | 47 / 12; 61 / 3; 71 / 133; 105 / 57 | Common areas and the 9100 Bay Hill Drive gate tract owned by "BAY HILL ESTATES PROP OWNERS ASSN INC" / "ESTATES PROP OWNERS ASSN INC", a former name (2002 articles, B12) (`pao-parcels`); the City lists "Bay Hill Estates Property Associates" with a 24/7 guard gate at 9100 Bay Hill Drive (`pbg-hoa-list`). |
+| The Preserve at Bay Hill Estates | BAYHILL ESTATES PUD | 110 / 16 | Every common-area parcel owned by "PRESERVE AT BAY HILL ESTATES HOA INC" (`pao-parcels`), the parcel-roll form of The Preserve at Bay Hill Estates Homeowners Association, Inc. (Sunbiz, B14); the City lists "The Preserve at Bay Hill Estates" (`pbg-hoa-list`). |
 | Rustic Lakes | no recorded plat for the community: "KRAMERS SUB UNREC" in the legal descriptions, all of it in the east half of Section 23-42-41; one replat inside it, RUSTIC LAKES LOTS 28 & 29 | 135 / 99 (the replat only) | The City lists "Rustic Lakes" with board addresses at 8729 and 8689 112th Terrace North (`pbg-hoa-list`), both parcels in this selection (`pao-parcels`). |
 
-**Bay Hill Estates and The Preserve are separate in every record checked**: different plats
+**Bay Hill Estates and The Preserve are separate in every parcel record checked** (Task 6c
+nuance: the City and the County treat The Preserve as Phase II of the same planned unit
+development, B6 and B19; it keeps its own plat and association): different plats
 (STONEWAL ESTATES family vs BAYHILL ESTATES PUD), different associations of record, no
 shared parcel (asserted in `src/lib/estates/data.test.ts`), and their dissolved outlines do
 not overlap (sampled on a 400 x 400 grid: 0.00 acres shared). They do share a boundary.
@@ -97,7 +108,8 @@ steeplechase: 330 parcels, 314 homes, 10 vacant lots; lot acres min 0.8 / p25 1.
     geometry: 1 outer ring(s) [495.6 ac], 0 hole(s) []; bbox -80.13115,26.785624,-80.115008,26.809338
 horseshoe-acres: 156 parcels, 150 homes, 2 vacant lots; lot acres min 0.97 / p25 1.11 / median 1.27 / p75 1.42 / max 3.19; built 1971-2025; jurisdiction Palm Beach Gardens 152
     geometry: 1 outer ring(s) [286.9 ac], 0 hole(s) []; bbox -80.123095,26.794615,-80.114437,26.809003
-bay-hill-estates: 308 parcels, 254 homes, 44 vacant lots; lot acres min 0.99 / p25 1 / median 1 / p75 1.05 / max 10.42; built 1984-2024; jurisdiction Palm Beach Gardens 298
+bay-hill-estates: 308 parcels, 254 homes, 43 vacant lots; lot acres min 0.99 / p25 1 / median 1 / p75 1.05 / max 1.36; built 1984-2024; jurisdiction Palm Beach Gardens 297
+    (Task 6c: Tract R of Plat 2, 52414226010150000, 10.42 acres, excluded as NOT_HOMESITES; before: 44 vacant, max 10.42, 298)
     geometry: 1 outer ring(s) [601.9 ac], 0 hole(s) []; bbox -80.229671,26.783901,-80.21992,26.812157
 preserve-at-bay-hill-estates: 204 parcels, 194 homes, 0 vacant lots; lot acres min 0.47 / p25 0.5 / median 0.54 / p75 0.59 / max 1.19; built 2008-2016; jurisdiction Palm Beach Gardens 194
     geometry: 1 outer ring(s) [374.5 ac], 0 hole(s) []; bbox -80.229895,26.78061,-80.213493,26.795254
@@ -243,14 +255,14 @@ Verified:
 | Claim | Source | Checked |
 | --- | --- | --- |
 | Platted as Stonewal Estates (PB 47/12), Plat 2 (61/3), Plat 3 (71/133) and PUD Plat 3A (105/57). | `pbc-plats` | 2026-12-15 |
-| 308 parcels; 298 lots (254 with a home, 44 vacant). | build script | 2026-12-15 |
-| Lots: median 1.00 acre, middle half 1.00–1.05, smallest 0.99, largest 10.42. | build script | 2026-12-15 |
+| 308 parcels; 297 homesites (254 with a home, 43 vacant: 9 original, 34 in Plat 3A). Tract R of Plat 2 (10.42 acres) is not a homesite (B1). | build script | 2026-12-15 |
+| Homesites: median 1.00 acre, middle half 1.00–1.05, smallest 0.99, largest 1.36; 289 of 297 at 1.00 acre or more (B2). | build script | 2026-12-15 |
 | Homes built 1984 to 2024. | build script | 2026-12-15 |
-| Of the 44 vacant lots, 34 are in PUD Plat 3A, which with Plat 3 is held by a single LLC that bought it on 2023-06-26 (lots and common areas): the newest section is undeveloped. | `pao-parcels` owner of record and sale date | 2026-12-15 |
+| Of the 43 vacant lots, 34 are in PUD Plat 3A (Pod 3), held by one developer and its principals since 2023: the developer bought the section on 2023-06-26 and holds 32 of the 34 lots; two were quitclaimed to its principals on 2023-08-31 (B9). The newest section is undeveloped. | `pao-parcels` owner of record and sale date | 2026-12-15 |
 | In the City of Palm Beach Gardens (every lot); the parcel record's city reads West Palm Beach (mailing), ZIP 33412. | build script; `pao-parcels` | 2026-12-15 |
-| Association of record: Bay Hill Estates Property Owners Association, Inc.; the City lists it as "Bay Hill Estates Property Associates", professionally managed, with a guard gate at 9100 Bay Hill Drive staffed 24/7. | `pao-parcels`; `pbg-hoa-list` | 2026-12-15 |
+| Association of record: Bay Hill Estates Property Owners Association, Inc.; membership is mandatory (2002 articles, Art. IV, B12); the City lists it as "Bay Hill Estates Property Associates", professionally managed, with a guard gate at 9100 Bay Hill Drive staffed 24/7. | `sunbiz-bhe-poa`; `pao-parcels`; `pbg-hoa-list` | 2026-12-15 |
 | The golf course parcels inside the plat (about 105 acres in nine pieces), the clubhouse and maintenance area plat (PB 109/158) and a 12-acre golf parcel inside the BAYHILL ESTATES PUD plat are owned by HP Palm Beach Investment LP (sale recorded 2025-01-27), the same owner of record as PGA National Resort's courses, cottages and hotel parcels. | `pao-parcels` where `OWNER_NAME1 LIKE 'HP PALM BEACH%'` | 2026-12-15 |
-| The course operator presents Triple Stick Golf Club as "Set within the Bay Hill Estates Community", private, non-equity, membership "intentionally limited", 18 holes, par 70, Love Golf Design; course "Opens Late Fall 2026", clubhouse "Anticipated in 2028"; membership includes access to the PGA National courses. The page says nothing about residents' membership rights or obligations. | `triple-stick` | 2026-12-15 |
+| The course operator (PGA National Members Club, B15) presents Triple Stick Golf Club as "Set within the Bay Hill Estates Community", private, non-equity, membership "intentionally limited", 18 holes, par 70, Love Golf Design; course "Opens Late Fall 2026", clubhouse "Anticipated in 2028"; membership includes access to the PGA National courses. The page says nothing about residents' membership rights or obligations. | `triple-stick` | 2026-12-15 |
 | The 2026 county aerial shows the course as bare, re-graded ground (under reconstruction). | `pbc-aerial-2026` (hero crop) | 2026-12-15 |
 | Touches Northlake Boulevard at its north end (within about 17 m); shares edges with The Preserve and Rustic Lakes. Avenir CDD owns a 0.01-acre parcel at 11998 Northlake Boulevard inside the original plat. | `pbc-roads`; build script; `pao-parcels` | 2026-12-15 |
 | Avenir lies north of Northlake Boulevard and west of Bay Hill Drive (from the adopting ordinance, as recorded in `src/lib/avenir.ts`). | existing sourced repo copy | 2026-12-15 |
@@ -262,23 +274,26 @@ Not on the page:
 - Whether owning a home carries any golf membership right, requirement or priority. Ask
   the club and the association. (The PGA National relationship itself is now sourced:
   see "Golf" under "Comparison fields".)
-- Which individual lots front the course: 194 of 298 lots touch a golf parcel (measured,
-  see "Golf"), but no per-lot list is published here.
+- Which individual lots front the course: 194 of 297 homesites touch a golf parcel
+  (measured, see "Golf" and B3), but no per-lot list is published here.
 - That the course is open or playable: the operator says it opens late fall 2026.
-- Whether Bay Hill Estates and The Preserve share anything beyond the City's zoning: the
-  City treats both as the "Bay Hill Estates PUD" (Phase I and Phase II, Resolution 46,
-  2025), which is a zoning label, not a shared association or scope. The pages keep them
-  separate.
+- Whether Bay Hill Estates and The Preserve share anything beyond the development
+  approvals: the City treats both as the "Bay Hill Estates PUD" (Phase I and Phase II,
+  Resolution 46, 2025), and the County as one PUD (B6, B19). Task 6c: the pages now say
+  "Phase II of the same planned unit development" only beside The Preserve's own plat
+  and own association; the joint label stays out of copy and scopes.
 - Horses: no equestrian fact. The lots are RL-3 (where Table 21 lists no stable) but sit
   under the Bay Hill Estates PUD overlay (Ordinances 14 and 15, 2019), whose approval
-  governs uses. Ask the City what the PUD allows, and check the covenants.
-- Plans and timing for the 34 vacant Plat 3A lots; the owner's name is a developer, so no
-  link or name in copy.
+  governs uses. Task 6c: the page now says "a private stable is not a listed use in RL-3"
+  (ruling R11) and that no approval read adds stables (B24), then asks the City.
+- Plans and timing for the 34 vacant Plat 3A lots; the owner is a developer and its
+  principals, so no name in copy (ruling R26).
 - Vintage Oaks townhouses at the Northlake end sit inside the original plat outline; whether
   they belong to the Bay Hill Estates association is unknown.
 - Declaration: architectural review, minimum house size, rentals. Ask.
 - Sewer versus septic per lot.
-- Developer and recording dates (Clerk not opened). The 1984 "Stonewall" course opening is in
+- Developer and recording dates (Clerk not opened). Task 6c: the County resolutions now
+  give the approval history (B5–B7); the page names Lennar Homes only as the 2004 petitioner. The 1984 "Stonewall" course opening is in
   the PGA National research file, from resort material; not re-verified here. (Resolution
   46, 2025 does record that Palm Beach County approved Phase I, "formerly known as
   Stonewal Estates", in 1983, and that annexation took effect on March 24, 2018 after the
@@ -290,7 +305,8 @@ Not on the page:
 
 ## The Preserve at Bay Hill Estates
 
-Separate page, separate scope, separate association (see the names table above).
+Separate page, separate scope, separate association (see the names table above). The City
+and the County treat it as Phase II of the same planned unit development (B6, B19).
 
 Verified:
 
@@ -301,7 +317,7 @@ Verified:
 | Lots: median 0.54 acre, middle half 0.50–0.59, smallest 0.47, largest 1.19. Roughly half the size of the original Bay Hill Estates lots. | build script | 2026-12-15 |
 | Homes built 2008 to 2016. | build script | 2026-12-15 |
 | In the City of Palm Beach Gardens (every lot); parcel record city West Palm Beach, ZIP 33412. | build script; `pao-parcels` | 2026-12-15 |
-| Association of record: Preserve at Bay Hill Estates HOA, Inc., which took title to the common areas on 2013-11-25; professionally managed per the City list. | `pao-parcels`; `pbg-hoa-list` | 2026-12-15 |
+| Association of record: The Preserve at Bay Hill Estates Homeowners Association, Inc. (Sunbiz N05000010242; originally The Estates at Bayhill Homeowners Association, Inc., renamed 2008-01-18, B14), which took title to the common areas on 2013-11-25; professionally managed per the City list. | `sunbiz-preserve-hoa`; `pao-parcels`; `pbg-hoa-list` | 2026-12-15 |
 | Its largest common area is a 169-acre tract (plus a 7-acre piece) that the 2026 aerial shows as wetland with tree islands. | `pao-parcels` parcel 52414226060160000; `pbc-aerial-2026` | 2026-12-15 |
 | The 2026 aerial shows tennis courts and a parking area beside the lake by the homes. | `pbc-aerial-2026` (hero crop) | 2026-12-15 |
 | A 12-acre golf parcel inside the plat belongs to HP Palm Beach Investment LP (see Bay Hill Estates). | `pao-parcels` | 2026-12-15 |
@@ -410,7 +426,7 @@ point-in-polygon test of its centroid against the outline (`pao-parcels`, layer 
 | Steeplechase | No golf, recreation or club parcel in or near the outline. Land uses: single family 316, vacant 8, common area 3, district 2, vacant commercial 1. | `requirement: 'none'`, `pao-parcels`, 2026-12-14 |
 | Horseshoe Acres | None. Land uses: single family 151, vacant 1, common area 3, district 1. | `requirement: 'none'`, `pao-parcels`, 2026-12-14 |
 | Rustic Lakes | None. All 68 parcels are lots (single family 52, vacant 4, agricultural classifications 12). | `requirement: 'none'`, `pao-parcels`, 2026-12-14 |
-| Bay Hill Estates | One golf-course parcel (52414214070280010, about 105 acres in ten pieces) inside the Stonewal Estates plats; the clubhouse and maintenance plat sits just outside. Owner of record HP Palm Beach Investment LP. **194 of the 298 lots touch a golf parcel** (parcel edges within 5 m): course frontage is the norm, not the exception. | course, operator and status from `triple-stick` (below) |
+| Bay Hill Estates | One golf-course parcel (52414214070280010, about 105 acres in ten pieces) inside the Stonewal Estates plats; the clubhouse and maintenance plat sits just outside. Owner of record HP Palm Beach Investment LP. **194 of the 297 homesites touch a golf parcel** (parcel edges within 5 m; recomputed in Task 6c without Tract R, which touches none, B3): course frontage is the norm, not the exception. | course, operator and status from `triple-stick` (below) |
 | The Preserve | One 12.24-acre golf-course parcel (52414226060040000) lies inside the Bayhill Estates PUD plat, same owner of record; it is 143 m from the nearest Bay Hill course parcel and **no Preserve lot touches it**. No operator or City record ties it to the Triple Stick course by name. | none: golf left out |
 
 **Bay Hill course status and operator.** The operator's page (`triple-stick`, checked
@@ -423,8 +439,9 @@ September 16, 2026 (PR Newswire, republished at firstcallgolf.com) says "The ful
 redesigned course will open later this year with the clubhouse to follow", that the resort
 was bought in 2025 by Henderson Park with South Street Partners, and that Salamander
 manages it. Neither says the course is open on the date checked; the 2026 county aerial
-shows re-graded ground. Recorded: `course: 'Triple Stick Golf Club'`, `operator: 'PGA
-National Resort'`, `status: 'under-construction'`, source `triple-stick`, 2026-12-15.
+shows re-graded ground. Recorded: `course: 'Triple Stick Golf Club'`, `operator: 'PGA National
+Members Club'` (Task 6c, B15: was 'PGA National Resort'), `status: 'under-construction'`,
+source `triple-stick`, 2026-12-15.
 Copy must not imply the course is playable today.
 
 **PGA National relationship (supported).** Two primary sources: the operator presents
@@ -448,7 +465,7 @@ each lot centroid on the map, and the colour there is matched to the legend.
 | --- | --- | --- |
 | Steeplechase | 324 | RE, Residential Estate: all 324 |
 | Horseshoe Acres | 152 | RE, Residential Estate: all 152 |
-| Bay Hill Estates | 298 | RL-3, Residential Low Density-3: all 298. Resolution 46, 2025 recites that Ordinances 14 and 15, 2019 gave the annexed area a PUD overlay with underlying RL-3 and Conservation zoning (`pbg-res-46-2025`). |
+| Bay Hill Estates | 297 | RL-3, Residential Low Density-3: all 297 (Task 6c; Tract R, now excluded, is not a homesite). The Property Appraiser's zoning field reads RL3 for all 254 homes (B23). Resolution 46, 2025 recites that Ordinances 14 and 15, 2019 gave the annexed area a PUD overlay with underlying RL-3 and Conservation zoning (`pbg-res-46-2025`). |
 | The Preserve | 194 | RL-3: 192; one centroid on the CONS edge and one on a map label. Same PUD overlay (Resolution 46, 2025). |
 | Rustic Lakes | 68 | AR, Agricultural Residential: 63; the other five, all on 81st Court North, fall on the map's AE (Agricultural Estate) hatching or a label |
 
@@ -517,7 +534,12 @@ list (`pbg-hoa-list`, 60 pages, updated January to April 2026) has no such colum
 OPPAGA review and the City's district page describe the Steeplechase district and the
 association's gates but not membership; Sunbiz still refuses automated requests and the
 declarations are Clerk records (not opened, ruling R7). `association.type` stays absent
-everywhere.
+everywhere except Bay Hill Estates.
+
+Task 6c: Bay Hill Estates is `mandatory`, from its Amended and Restated Articles of
+Incorporation filed with the state 2002-02-22 (Sunbiz N00511, Art. IV, read as a filing
+image in the built-in browser; `sunbiz-bhe-poa`, B12). The hub's "Mandatory association"
+filter therefore appears with one community in it.
 
 ### Water and sewer
 
@@ -684,7 +706,8 @@ missed until the name is added, and the sold sweep reaches back only to 2025-10 
 - The research list asked for history, developer and declarations; none could be read from a
   primary source today (Clerk agreement not accepted, Sunbiz 403). They are on the "Not on the
   page" lists.
-- Golf frontage: 194 of 298 Bay Hill lots touch a golf parcel (Task 2b); a per-lot list was
+- Golf frontage: 194 of 297 Bay Hill homesites touch a golf parcel (Task 2b, recomputed in
+  Task 6c, B3); a per-lot list was
   not made. The Plat 3A (Pod 3) plans are now sourced to Resolution 46, 2025: 34 home sites,
   realigned roads, a preserve, an emergency gate on 120th Avenue North and a planned
   sewer system. The owner is a developer, so no name in copy.
@@ -712,6 +735,127 @@ missed until the name is added, and the sold sweep reaches back only to 2025-10 
   is `/communities/ballen-isles` (`src/lib/communities.ts`, and the redirect from
   `/new-communities/ballenisles-real-estate` in `next.config.ts`). The pages link there and claim
   no geographic relationship with it: none is in this file.
+
+## Bay Hill deep dive (Task 6c, 2026-12-15)
+
+Source: the primary-source ledger at
+`.superpowers/sdd/2026-12-15-estate-acreage-batch1/bayhill-deep-dive-ledger.md` (read only;
+no agreement accepted anywhere). Every new fact on the Bay Hill page, the Preserve page and
+the comparisons carries one of these numbers. No fee or dues figure is recorded.
+
+Counts and lots
+- B1. Tract R of Stonewal Estates Plat 2 (PCN 52414226010150000, 10.42 acres) is coded VACANT
+  by the Property Appraiser but is a tract taken into the Pod 3 site plan by Resolution 46,
+  2025 (legal description). The build script now excludes it (`NOT_HOMESITES`), so Bay Hill
+  has 297 homesites: 254 homes, 43 vacant (9 original, 34 Plat 3A). Regenerated 2026-12-15;
+  no other community's figures changed. `pao-parcels`; `pbg-res-46-2025`.
+- B2. Homesite acres: min 0.99, p25 1.00, median 1.00, p75 1.05, max 1.36 (1.3579, original
+  section); 289 of 297 at 1.00 acre or more (about 97%). `pao-parcels`.
+- B3. Golf frontage recomputed without Tract R: 194 of 297 homesites (190 homes, 4 vacant)
+  have an edge within 5 m of a golf parcel; by plat, Stonewal Estates 194 of 253, Plat 2 0 of
+  10, Plat 3A 0 of 34. Tract R touches no golf parcel, so the old 194 of 298 drops by none.
+  Sensitivity: 1 m 193, 3 m 193, 5 m 194, 10 m 197. Method: lots and golf parcels from
+  `pao-parcels` (PROPERTY_USE LIKE '%GOLF%' within a 0.005-degree padded box), minimum edge
+  distance on an equirectangular projection at 26.8 N. Script
+  `.superpowers/sdd/2026-12-15-estate-acreage-batch1/scratch-6c-golf-frontage.mjs`.
+- B4. The course land, about 105 acres inside the plats, is a geometry measurement from the
+  parcel outlines; the parcel's own ACRES attribute (6.762) understates the tract and is not
+  printed. `pao-parcels`.
+
+History
+- B5. County R-83-1040 (1983-09-13) rezoned the land from AR to RE; R-83-1041 (same date)
+  granted a PUD special exception with a first phase of 253 lots, allowed clearing for a golf
+  course among other areas, and allowed an on-site sewage treatment plant subject to County
+  septic policies (an entitlement only: no record shows one built; the page does not mention
+  the plant). `pbc-r-83-1040`; `pbc-r-83-1041`.
+- B6. County R-2004-2429 (2004-11-18), petition of Lennar Homes, titled "Bayhill Estates (aka
+  Stonewall PUD)", reconfigured the master plan for Phase 2, now The Preserve.
+  `pbc-r-2004-2429`.
+- B7. County R-2010-0442 (2010-03-31) lists the plats of the PUD in Exhibit A, from Stonewal
+  Estates PUD Plat 1 to Bayhill Estates PUD (PB 110/16-30). `pbc-r-2010-0442`.
+- B8. City: Ordinance 24, 2017; referendum 2018-03-13; annexation effective 2018-03-24;
+  Ordinances 14 and 15, 2019 (PUD overlay over RL-3 and CONS); Resolution 59, 2024 (adopted
+  2024-11-07: PUD setbacks and fences to RL-3 standards); Resolution 46, 2025 (Pod 3).
+  `pbg-res-46-2025` recitals; `pbg-res-59-2024` agenda.
+
+Pod 3
+- B9. The Pod 3 developer bought Plat 3A and Tract R of Plats 2 and 3 on 2023-06-26 and holds
+  32 of the 34 lots; two lots were quitclaimed on 2023-08-31 to its principals. Page wording:
+  "held by one developer and its principals since 2023"; no company or person is named
+  (ruling R26). `pao-parcels`.
+- B10. Resolution 46, 2025 (adopted 2025-07-10): 34 single-family sites on 83.16 acres;
+  reconfigured lots, realigned roads, upland and wetland preserves; emergency gate at 120th
+  Avenue North; playground, pavilions and mail kiosk; NFPA 13D sprinklers for homes of 5,000
+  square feet or more under air; a new plat before any vertical building permit.
+  `pbg-res-46-2025`; `pbg-pod3-site-plan`.
+- B11. Pod 3 standards, SP-1, Pod 3 only: lot at least 1.0 acre, width at least 100 feet,
+  coverage 35%, height 3 stories / 36 feet; setbacks front 25, side the greater of 7.5 feet or
+  10% of width, corner 20, rear 10; Bayhill Estates Phase 3 Design Guidelines with an ARC;
+  a lift station and force main (a sewer system for Pod 3 only). `pbg-pod3-site-plan`;
+  `pbg-res-46-2025`.
+
+Associations and gate
+- B12. Bay Hill Estates Property Owners Association, Inc. (Sunbiz N00511): Amended and
+  Restated Articles filed 2002-02-22. Art. I: formerly Stonewal Property Owners Association,
+  Inc. and/or The Estates Property Owners Association, Inc. Art. IV: every record owner of a
+  lot subject to the declaration is a member; membership is appurtenant to the lot.
+  `sunbiz-bhe-poa`.
+- B13. The gate and private road tract (Tract A, 52414214070010000, 0.59 acre) is recorded to
+  "ESTATES PROP OWNERS ASSN INC", a former name of the association; City permits list a
+  guardhouse at 9100 Bay Hill Drive. `pao-gate-tract`; `pbg-energov`.
+- B14. The Preserve at Bay Hill Estates Homeowners Association, Inc. (Sunbiz N05000010242),
+  filed 2005-10-04 as The Estates at Bayhill Homeowners Association, Inc.; renamed
+  2008-01-18. `sunbiz-preserve-hoa`.
+
+Course and club (all as of 2026-12-15)
+- B15. Operator: PGA National Members Club. Its Triple Stick page: course "Opens Late Fall
+  2026", clubhouse "Opening Anticipated in 2028"; Love Golf Design, 18 holes, par 70; private,
+  non-equity, "intentionally limited"; membership includes the PGA National courses; nothing
+  about Bay Hill homeowners. `triple-stick` (named, never linked).
+- B16. Salamander Hotels & Resorts release, 2026-09-16: current PGA National members get
+  options to add access; no mention of homeowners. `salamander-pga-2026-09-16` (named, never
+  linked).
+- B17. Owner of record of the course land and the clubhouse plat parcels: HP Palm Beach
+  Investment LP, deed recorded 2025-01-27 (OR 35532/149). `pao-course-parcel`.
+- B18. City records: ADMN-26-01-0052 (golf course renovation) complete 2026-02-27;
+  ADMN-26-04-0066 (landscape modifications) complete 2026-05-19; SPLA-26-10-0009 (clubhouse
+  site plan and two comfort stations) applied 2026-10-02, In Review. No primary source shows
+  the course open on 2026-12-15. `pbg-energov`.
+
+The Preserve
+- B19. Resolution 46, 2025 recites "Phase II also known as The Preserve at Bay Hill Estates";
+  the County treats it as Phase 2 of the same PUD (B6, B7). Own plat (PB 110/16), own
+  association (B14). Pages say "Phase II of the same planned unit development" only beside
+  both. `pbg-res-46-2025`; `pbc-r-2004-2429`; `pbc-r-2010-0442`.
+- B20. Preserve homes (Property Appraiser detail pages, 194 of 194): living area 2,839 to
+  6,680 square feet, median 4,097 (page: about 4,100); 131 one-story, 63 two-story; built 2008
+  to 2016. `pao-details`.
+
+Homes, zoning and utilities (original section, 254 homes)
+- B21. Built 1984 to 2024, median 1997: 1980s 17, 1990s 176, 2000s 47, 2010s 4, 2020s 10.
+  `pao-details`.
+- B22. Living area 2,414 to 6,599 square feet, median 3,633 (page: about 3,600, about 2,400 to
+  about 6,600); 225 one-story, 28 two-story, 1 one-and-a-half; pools 234 of 254; 4 parcels
+  with two buildings; no barn, stable or guest house recorded. `pao-details`.
+- B23. Zoning field RL3 on all 254 homes (and all 194 Preserve homes). `pao-details`.
+- B24. City Code Table 21 lists a private stable only in AR and AE; none of the PUD
+  approvals read (R-83-1041, R-2004-2429, R-2010-0442, Resolution 46, 2025) adds stables or
+  livestock; Resolution 59, 2024 aligned PUD standards to RL-3. Page: "a private stable is
+  not a listed use in RL-3", then a question for the City and the declaration (R11).
+  `pbg-code-78-159`; B5–B8.
+- B25. Utilities by section: original, the City's 2017 review recorded county water "on a
+  voluntary basis" and septic fields (`pbg-annex-2017`), FDOH as before (`flwmi`: all 254
+  Known Public from utility records dated 2014 and 2017; 65 Known Septic, no sewer record);
+  The Preserve, the County's 2004 and 2010 conditions required a water and wastewater service
+  commitment and place it in the county utility's service area (`pbc-r-2004-2429`,
+  `pbc-r-2010-0442`); Pod 3, a planned lift station and force main for Pod 3 only (B11).
+- B26. Mailing address West Palm Beach 33412 (Property Appraiser); the City's permit records
+  use Palm Beach Gardens with ZIP 33412. `pao-parcels`; `pbg-energov`.
+
+Left out of the page (rulings R26 and the brief): the declaration's book and page and its use
+rules (Clerk agreement not accepted), Pod 3's utility provider and approval expiry, any
+Bay Hill–Preserve master arrangement, nearby shopping and dining, and the Pod 3 owner's
+names. Buyer questions cover the first three.
 
 ## CRM tags (Task 9, 2026-12-15)
 

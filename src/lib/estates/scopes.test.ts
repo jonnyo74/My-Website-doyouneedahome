@@ -267,6 +267,31 @@ describe('estates listing scopes: Bay Hill Estates and The Preserve never share 
     assert.equal(pre.total, preIds.length)
   })
 
+  it('Pod 3 (Stonewal Estates PUD Plat 3A) belongs to Bay Hill; a Bayhill Estates PUD row is The Preserve’s (Task 6c)', () => {
+    // 11899 Eagles Crossing, a vacant Pod 3 lot: parcel centroid from the county layer (2026-12-15).
+    const pod3: [number, number] = [-80.226301, 26.786558]
+    assert.ok(inRing(pod3, BAY_HILL_ESTATES_OUTER), 'Pod 3 lies inside the Bay Hill outline')
+    assert.ok(!inRing(pod3, PRESERVE_AT_BAY_HILL_ESTATES_OUTER), 'and outside The Preserve’s')
+    const base = inside('bay-hill-estates').find((r) => r.mode === 'active')!
+    const named = (r: Row, sub: string): Row => ({ ...r, listingAttribute: { ...r.listingAttribute, subdivisionInfo: [sub] } })
+    const pod3Home = movedTo(named(base, 'STONEWAL ESTATES PUD PL 3A'), pod3)
+    const pod3Lot: Row = { ...pod3Home, mode: 'active-land' }
+    assert.ok(inEstateScope(pod3Home, homes('bay-hill-estates')), 'a Pod 3 home shows on Bay Hill')
+    assert.ok(inEstateScope(pod3Lot, land('bay-hill-estates')), 'a Pod 3 lot shows in Bay Hill’s land section')
+    assert.equal(inEstateScope(pod3Home, homes('preserve-at-bay-hill-estates')), false)
+    assert.equal(inEstateScope(pod3Lot, land('preserve-at-bay-hill-estates')), false)
+    // A row printed with The Preserve's plat name, placed in The Preserve, never shows on Bay Hill.
+    const preRow = movedTo(named(base, 'BAYHILL ESTATES PUD'), insidePoint('preserve-at-bay-hill-estates'))
+    assert.equal(inEstateScope(preRow, homes('bay-hill-estates')), false)
+    const preLot: Row = { ...preRow, mode: 'active-land' }
+    assert.equal(inEstateScope(preLot, land('bay-hill-estates')), false)
+    assert.ok(inEstateScope(preRow, homes('preserve-at-bay-hill-estates')))
+    // The City's joint PUD label is no listing name for either scope.
+    for (const s of ['bay-hill-estates', 'preserve-at-bay-hill-estates'] as const) {
+      assert.doesNotMatch(JSON.stringify([homes(s).locations, homes(s).prefixes, land(s).locations]), /Bay Hill Estates PUD/i, s)
+    }
+  })
+
   it('uses different scopes, ids and outlines', () => {
     const a = ESTATE_SCOPES['bay-hill-estates']
     const b = ESTATE_SCOPES['preserve-at-bay-hill-estates']

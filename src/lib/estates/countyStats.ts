@@ -30,8 +30,8 @@ export const COUNTY_STATS: Record<string, CountyStats> = {
   },
   'bay-hill-estates': {
     homes: 254,
-    vacant: 44,
-    acres: { min: 0.99, p25: 1, median: 1, p75: 1.05, max: 10.42 },
+    vacant: 43,
+    acres: { min: 0.99, p25: 1, median: 1, p75: 1.05, max: 1.36 },
     yearBuilt: { min: 1984, max: 2024 },
     jurisdiction: 'Palm Beach Gardens',
   },

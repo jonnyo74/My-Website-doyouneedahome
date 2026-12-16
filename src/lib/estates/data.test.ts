@@ -73,6 +73,32 @@ describe('estates county data', () => {
   })
 })
 
+describe('Bay Hill Estates homesites (Task 6c deep dive)', () => {
+  const TRACT_R = '52414226010150000'
+  it('counts 297 homesites (254 homes, 43 vacant) from 308 parcels, all in Palm Beach Gardens', () => {
+    const d = data['bay-hill-estates'] as Stats & { jurisdictionLots: Record<string, number> }
+    assert.equal(d.parcels, 308)
+    assert.equal(d.homes, 254)
+    assert.equal(d.vacant, 43)
+    assert.deepEqual(d.jurisdictionLots, { 'Palm Beach Gardens': 297 })
+  })
+  it('keeps Tract R of Plat 2 in the parcel set but never as a homesite (largest homesite 1.36 acres)', () => {
+    const d = data['bay-hill-estates']
+    assert.ok(d.parcelIds.includes(TRACT_R), 'Tract R is still a parcel in the plats')
+    assert.equal(d.acres.max, 1.36)
+    assert.equal(d.acres.min, 0.99)
+  })
+  it('names the exclusion in the build script, citing Resolution 46, 2025', () => {
+    const src = readFileSync(new URL('../../../scripts/build-estates-data.mjs', import.meta.url), 'utf8')
+    const at = src.indexOf('const NOT_HOMESITES')
+    assert.ok(at > 0, 'NOT_HOMESITES constant')
+    assert.match(src.slice(at, src.indexOf('\n', at)), new RegExp(TRACT_R))
+    const comment = src.slice(src.lastIndexOf('// Parcels the county codes', at), at)
+    assert.match(comment, /Resolution 46,\s*(\/\/\s*)?2025/)
+    assert.match(src, /!NOT_HOMESITES\.has\(p\.attributes\.PARCEL_NUMBER\)/)
+  })
+})
+
 describe('Rustic Lakes selection (inferred from legal descriptions, so held to a range)', () => {
   it('keeps 60 to 75 parcels', () => {
     const n = data['rustic-lakes'].parcels
