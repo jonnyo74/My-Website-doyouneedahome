@@ -25,34 +25,34 @@ export const LIFESTYLES: { key: Lifestyle; label: string; blurb: string }[] = [
   {
     key: 'rural-acreage',
     label: 'Rural and flexible acreage',
-    blurb: 'Lots of several acres, with more room between neighbors than a typical subdivision. What you can build or keep on the land depends on zoning and any deed restrictions, so check both first.',
+    blurb: 'For people who want breathing room: lots of several acres and more space between neighbors. What you can build or keep depends on zoning and deed restrictions, so check both first.',
   },
   {
     key: 'gated-estate',
     label: 'Luxury gated estate communities',
     // The rule (facts.ts deriveLifestyles): a guard or gate fact and a median lot of an acre or more.
-    blurb: 'Communities entered through a guard-gated or gated entrance, where the median lot is an acre or more.',
+    blurb: 'Want a gate at the entrance and a real yard? These have a guard gate or gated entry, and the median lot is an acre or more.',
   },
   {
     key: 'equestrian',
     label: 'Equestrian properties',
-    blurb: 'Land where keeping horses is part of the picture. Rules differ lot by lot, so ask what the zoning and the association allow before you buy.',
+    blurb: 'Thinking about bringing your horses? Start here. Rules still differ lot by lot, so ask what the zoning and any association allow before you buy.',
   },
   {
     key: 'large-lot-golf',
     label: 'Large-lot golf communities',
-    blurb: 'A golf course inside the community, with typical lots of half an acre or more. Ask how membership works for the address you are considering.',
+    blurb: 'Golf in the neighborhood and a yard with some size to it, typically half an acre or more. Ask how membership works for the address; living there may not include it.',
   },
   {
     key: 'established-acreage',
     label: 'Established residential acreage',
     // The rule (facts.ts deriveLifestyles): oldest recorded home built in or before 1990, median lot of half an acre or more.
-    blurb: 'Neighborhoods whose oldest homes were built in 1990 or earlier, with a median lot of half an acre or more, where homes from different decades stand side by side.',
+    blurb: 'Settled neighborhoods where homes from different decades sit side by side. The oldest were built in 1990 or earlier, with a median lot of half an acre or more.',
   },
   {
     key: 'land-custom',
     label: 'Vacant land and custom home opportunities',
-    blurb: `Communities with ${numberWord(LAND_CUSTOM_MIN_VACANT)} or more lots without a recorded home, for a buyer who wants to design and build. Ask what the association’s architectural review requires.`,
+    blurb: `Want to design your own home? These have ${numberWord(LAND_CUSTOM_MIN_VACANT)} or more lots without a recorded home. That does not mean a lot is for sale, so check, and ask what building review applies.`,
   },
 ]
 

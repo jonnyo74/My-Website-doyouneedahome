@@ -331,7 +331,8 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     const copy = { ...g, listings: { ...g.listings, scope: undefined }, land: { ...g.land!, scope: undefined }, sold: undefined }
     const found = strings(copy).flatMap(sentences).filter((x) => /Bayhill Estates PUD/i.test(x))
     assert.deepEqual([...new Set(found)].sort(), [...allowed].sort())
-    const homes = pre().sections.find((x) => x.id === 'homes')!.paragraphs![0]
+    // Records detail sits in the homes section's tap-to-open panel (editorial standard, level 3).
+    const homes = pre().sections.find((x) => x.id === 'homes')!.panels![0].paragraphs![0]
     assert.match(homes, /Bayhill Estates PUD, at Plat Book 110, Page 16\. Despite its name, that plat holds only The Preserve/)
   })
 

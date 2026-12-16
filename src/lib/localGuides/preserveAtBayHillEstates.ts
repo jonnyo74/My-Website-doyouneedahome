@@ -47,7 +47,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   eyebrow: 'Palm Beach Gardens homes',
   h1: 'The Preserve at Bay Hill Estates Homes for Sale',
   intro:
-    'The Preserve at Bay Hill Estates is a community of 194 homes in the City of Palm Beach Gardens, with a West Palm Beach mailing address, beside Bay Hill Estates. The City and the County treat it as Phase II of the same planned unit development as Bay Hill Estates, with its own recorded plat and its own homeowners association. Every lot has a home, built from 2008 to 2016, and the median lot is 0.54 acre.',
+    'The Preserve at Bay Hill Estates is a Palm Beach Gardens neighborhood of 194 homes built from 2008 to 2016, on lots of about half an acre (the median is 0.54). Take a look here if you want a newer house without a full acre to care for. It sits beside Bay Hill Estates, with a West Palm Beach mailing address.',
   meta: {
     title: 'The Preserve at Bay Hill Estates Homes for Sale | Guide',
     description:
@@ -69,33 +69,45 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     noun: 'homes',
     areaNote:
       'These are listings the MLS files under The Preserve at Bay Hill Estates and Bay Hill Estates names, kept to The Preserve’s plat line. Bay Hill Estates is filed under the same names; its homes are not shown here.',
-    intro: 'Homes listed for sale inside The Preserve. With 194 homes in the community, there may be none for sale at a given time; ask us to send new ones as they list.',
+    intro: 'Homes for sale inside The Preserve. With 194 homes in all, there may be none for sale at a given moment, so ask us to send you new ones as they come up.',
   },
   land: {
     scope: SCOPES.land,
     noun: 'lots',
-    intro: 'Every one of the 194 lots has a home in the county’s records. A vacant lot listed inside the plat line would appear here.',
+    intro: 'All 194 homesites in The Preserve have been developed, so you are generally looking at existing homes rather than vacant lots. A vacant lot listed here would appear in this spot.',
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',
-  soldNote: 'Compare a sale by its lot, what lies behind it, and the condition of the house: recorded years built here run from 2008 to 2016.',
+  soldNote: 'When you compare a sale, look at the lot, what is behind it and the condition of the house. Recorded years built here run from 2008 to 2016.',
   sections: [
     {
       id: 'homes',
       nav: 'The homes',
-      eyebrow: 'What is here',
-      title: '194 homes on one recorded plat, built 2008 to 2016',
+      eyebrow: 'What it is like',
+      title: '194 homes built 2008 to 2016',
       paragraphs: [
-        'The Preserve is one recorded plat, Bayhill Estates PUD, at Plat Book 110, Page 16. Despite its name, that plat holds only The Preserve: the original Bay Hill Estates lots are on the Stonewal Estates plats next door. The county records 204 parcels inside it: 194 residential lots, every one with a home, and 10 other parcels, among them the common areas and a golf-course parcel.',
-        'Half of the lots fall between 0.50 and 0.59 acre, and the median is 0.54 acre, roughly half the size of a typical Bay Hill Estates lot. The smallest is 0.47 acre and the largest 1.19 acres. Recorded years built run only from 2008 to 2016, so the houses are close in age.',
-        'Our estates and acreage hub sets The Preserve’s records beside Bay Hill Estates and the other estate communities in our guides.',
+        'These are roomy houses. A typical home has about 4,100 square feet of living area, and you will find both one-story and two-story homes.',
+        'Lots are about half an acre, roughly half what you would get next door in Bay Hill Estates. Before you picture a pool or an outdoor kitchen, check the survey and the association’s rules.',
+        'Because the houses were built within a few years of each other, look closely at updates, condition and what you see out back.',
+        'Our estates and acreage hub puts The Preserve beside Bay Hill Estates and the other estate communities in our guides.',
+      ],
+      points: [
+        { title: 'Living area', text: 'About 2,839 to 6,680 square feet, with a median of about 4,100.' },
+        { title: 'Stories', text: '131 homes are one story and 63 are two stories.' },
+        { title: 'Lots', text: 'Half fall between 0.50 and 0.59 acre. The smallest is 0.47 acre and the largest 1.19 acres.' },
       ],
       panels: [
         {
-          title: 'How these counts were made',
+          title: 'The plat and how these counts were made',
           paragraphs: [
-            'Counts come from the Palm Beach County Property Appraiser’s parcel layer as edited on December 14, 2026. A lot is a single-family or vacant residential parcel inside the plat; common areas and the golf parcel are not lots. A home is a lot with a recorded year built. The plat outline measures 374.5 acres, much of it the wetland tract described under the association.',
-            'Every one of the 194 lots sits inside the City of Palm Beach Gardens boundary on the county’s municipal map. The Property Appraiser’s record gives West Palm Beach as the city, which is the mailing address, ZIP 33412.',
+            'The Preserve is one recorded plat, Bayhill Estates PUD, at Plat Book 110, Page 16. Despite its name, that plat holds only The Preserve: the original Bay Hill Estates lots are on the Stonewal Estates plats next door. The county records 204 parcels inside it: 194 residential lots, every one with a home, and 10 other parcels, among them the common areas and a golf-course parcel.',
+            'Counts come from the Palm Beach County Property Appraiser’s parcel layer as edited on December 14, 2026. A lot is a single-family or vacant residential parcel inside the plat; common areas and the golf parcel are not lots. A home is a lot with a recorded year built. Living area and stories come from the Property Appraiser’s record for each home. The plat outline measures 374.5 acres, much of it the wetland tract described under the association.',
+          ],
+        },
+        {
+          title: 'How the plan came about',
+          paragraphs: [
+            'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, though it has its own recorded plat and its own homeowners association. The County approved a revised master plan for that second phase in 2004 (Resolution R-2004-2429), and a 2010 amendment (Resolution R-2010-0442) lists its plat among those the development takes in.',
           ],
         },
       ],
@@ -104,20 +116,28 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     {
       id: 'association',
       nav: 'The association',
-      eyebrow: 'Governance',
+      eyebrow: 'Living with an HOA',
       title: 'The Preserve at Bay Hill Estates Homeowners Association',
       paragraphs: [
-        'The association of record is The Preserve at Bay Hill Estates Homeowners Association, Inc. It was registered with the state in 2005 as The Estates at Bayhill Homeowners Association, took its present name in 2008, and took title to the community’s common areas on November 25, 2013. The City’s list of associations shows it as professionally managed.',
-        'Its largest common area is a tract of about 169 acres, with a second piece of about 7 acres, that the county’s 2026 aerial photography shows as wetland with tree islands. The same photography shows tennis courts and a parking area beside the lake by the homes.',
+        'The Preserve has its own homeowners association, and it owns the common areas. One of them is large: about 169 acres that show as wetland dotted with tree islands in the county’s 2026 aerial photos. The same photos show tennis courts and a parking area by the lake near the homes.',
         'Before you write an offer, read the association’s recorded documents. They can govern what you build, add or keep on a lot, and can set rules of their own on top of the City’s zoning.',
       ],
       points: [
-        { title: 'Entrances', text: 'How the entrances work: whether there is a gate, who runs it, and how guests and deliveries are admitted.' },
-        { title: 'Membership', text: 'Whether membership in the association comes with the lot, and whether owners also belong to, or pay into, any other association or district.' },
-        { title: 'Building and renovating', text: 'Whether plans need the association’s approval, what its standards cover and how long a review takes.' },
-        { title: 'Rules', text: 'Rentals, fences, pools, animals and vehicles, from the declaration and any amendments.' },
-        { title: 'Amenities', text: 'What the association owns and maintains beyond the courts, and who may use it.' },
-        { title: 'Money', text: 'The budget, the assessment for the year and any special assessment. We do not print fee figures; ask us and we will request them.' },
+        { title: 'Entrances', text: 'Ask how the entrances work, who runs them and how guests and deliveries get in.' },
+        { title: 'Membership', text: 'Does membership in the association come with the lot, and do owners also belong to, or pay into, any other association or district?' },
+        { title: 'Building and renovating', text: 'Do plans need the association’s approval, what do its standards cover and how long does a review take?' },
+        { title: 'Rules', text: 'What do the declaration and amendments say about rentals, fences, pools, animals and vehicles?' },
+        { title: 'Amenities', text: 'What does the association own and maintain beyond the courts, and who may use it?' },
+        { title: 'Money', text: 'Ask for the budget, this year’s assessment and any special assessment. We do not print fee figures; ask us and we will request them.' },
+      ],
+      panels: [
+        {
+          title: 'Association records',
+          paragraphs: [
+            'The association of record is The Preserve at Bay Hill Estates Homeowners Association, Inc. It was registered with the state in 2005 as The Estates at Bayhill Homeowners Association, took its present name in 2008, and took title to the community’s common areas on November 25, 2013. The City’s list of associations shows it as professionally managed.',
+            'The largest common area is a tract of about 169 acres, with a second piece of about 7 acres.',
+          ],
+        },
       ],
       inquiry: { type: 'ownership-costs', label: 'Request Current Ownership Costs' },
     },
@@ -125,10 +145,18 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       id: 'zoning',
       nav: 'Golf and horses',
       eyebrow: 'What the land allows',
-      title: 'A golf parcel no lot touches, and the PUD approval',
+      title: 'Golf, horses and what to ask',
       paragraphs: [
-        'The county records one golf-course parcel of about 12 acres inside the plat, held by a separate owner, not the association, and no Preserve lot touches it. Ask what the parcel is used for, and whether owning a home here carries any golf membership right or obligation.',
-        'The City’s zoning map shows 192 of the 194 lots in RL-3, Residential Low Density; the other two fall on a district edge or a map label. The recorded plat is a planned unit development, and a PUD’s City approval governs the uses allowed in it. Whether horses or other animals may be kept is a question to ask the City under that approval, and to check against the association’s recorded documents.',
+        'There is a golf-course parcel of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. Ask what it is used for, and whether owning a home carries any golf membership right or obligation.',
+        'Thinking about horses or other animals? The neighborhood is a planned unit development, and the City’s approval for it governs what is allowed. Ask the City about that approval, and check the association’s documents.',
+      ],
+      panels: [
+        {
+          title: 'Zoning records',
+          paragraphs: [
+            'The City’s zoning map shows 192 of the 194 lots in RL-3, Residential Low Density; the other two fall on a district edge or a map label. The recorded plat is a planned unit development (PUD).',
+          ],
+        },
       ],
       links: [
         { label: 'Bay Hill Estates', href: '/communities/bay-hill-estates', note: 'Next door, on its own plats, with a golf course through it' },
@@ -141,10 +169,18 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Where it sits',
       title: 'Orange Boulevard, beside Bay Hill Estates and Rustic Lakes',
       paragraphs: [
-        'Orange Boulevard is the nearest major road, within about 11 meters of the plat. The Preserve shares boundaries with Bay Hill Estates and Rustic Lakes.',
-        'Every lot is inside the City of Palm Beach Gardens, with a West Palm Beach mailing address, ZIP 33412. Palm Beach Gardens City Hall, at 10500 North Military Trail, is about 10.7 miles and 24 minutes away by car, as a free-flow estimate with no traffic. Drive it at the hour you would use it.',
+        'The Preserve sits by Orange Boulevard, with Bay Hill Estates and Rustic Lakes as neighbors.',
+        'Your mail will say West Palm Beach, ZIP 33412, but every lot is inside the City of Palm Beach Gardens. City Hall is about 10.7 miles away, roughly 24 minutes by car without traffic. We suggest driving your regular routes at the hour you would actually make them.',
       ],
       map: true,
+      panels: [
+        {
+          title: 'Location records',
+          paragraphs: [
+            'Orange Boulevard is the nearest major road, within about 11 meters of the plat. Every one of the 194 lots sits inside the City of Palm Beach Gardens boundary on the county’s municipal map. The Property Appraiser’s record gives West Palm Beach as the city, which is the mailing address. City Hall is at 10500 North Military Trail, and the drive time is a free-flow estimate.',
+          ],
+        },
+      ],
       links: [
         { label: 'Bay Hill Estates', href: '/communities/bay-hill-estates', note: 'Lots of about an acre on the Stonewal Estates plats' },
         { label: 'Private schools in north Palm Beach County', href: privateDirectoryHref(schoolsPlace(SLUG, 'palm-beach-gardens')!) },
@@ -156,22 +192,30 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Utilities',
       title: 'County water, and sewer to ask about for each house',
       paragraphs: [
-        'The Preserve is in Palm Beach County Water Utilities’ service area, and the Florida Department of Health’s inventory lists all 194 homes on public water, from the utility’s own service records (inventory read December 15, 2026).',
-        'Ask whether the house you are considering is connected to county sewer or has a septic system, and for the account or permit records that show it.',
+        'Water here comes under Palm Beach County Water Utilities’ service area, and the Florida Department of Health’s inventory lists all 194 homes on public water.',
+        'For the house you like, ask whether it is connected to county sewer or has a septic system, and for the records that show it.',
       ],
       points: [
-        { title: 'Sewer', text: 'Whether the house is on county sewer or septic, with the utility account or the septic permit.' },
-        { title: 'Water', text: 'The county utility account for the address.' },
+        { title: 'Sewer', text: 'Ask whether the house is on county sewer or septic, and for the utility account or septic permit.' },
+        { title: 'Water', text: 'Ask for the county utility account for the address.' },
+      ],
+      panels: [
+        {
+          title: 'Utility records',
+          paragraphs: [
+            'The public water entry comes from the utility’s own service records, as carried in the state inventory read on December 15, 2026.',
+          ],
+        },
       ],
     },
     {
       id: 'buying',
       nav: 'Before you buy',
-      eyebrow: 'Read before you offer',
+      eyebrow: 'Our checklist',
       title: 'Newer homes, and what to check',
       paragraphs: [
-        'With every home built between 2008 and 2016, the questions here turn on condition, updates and the lot. Check what lies behind the lot, whether water, the wetland tract or another house, and what the association allows you to add.',
-        'Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. A survey shows where the lot lines, easements and setbacks fall before you plan a pool, summer kitchen or addition.',
+        'Built between 2008 and 2016, these homes are newer than many, but still old enough to ask what has been replaced. Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning.',
+        'Walk the back of the lot, too. Is it water, the wetland tract or another house? A survey shows where the lot lines, easements and setbacks fall before you plan a pool, summer kitchen or addition, and the association can tell you what it allows.',
       ],
       links: [{ label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' }],
     },
@@ -181,7 +225,8 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Weighing your options',
       title: 'The Preserve or Bay Hill Estates',
       paragraphs: [
-        'The two neighbors share part of a name and a boundary. The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but each has its own recorded plat and its own association. Bay Hill Estates has lots of about twice the size, with a median of 1.00 acre, homes recorded from 1984 to 2024 and a golf course being rebuilt through it. The Preserve’s homes are all from 2008 to 2016, on lots with a median of 0.54 acre. Our comparison sets the records side by side.',
+        'Want newer homes and a smaller yard? Start with The Preserve, where homes date from 2008 to 2016 on lots with a median of 0.54 acre. Want a full acre? Look at Bay Hill Estates, where the median lot is 1.00 acre, homes date from 1984 to 2024 and a golf course is being rebuilt through the neighborhood.',
+        'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but each has its own recorded plat and its own association. Our comparison sets them side by side.',
       ],
       links: [
         { label: 'Bay Hill Estates vs The Preserve at Bay Hill Estates', href: `${HUB_PATH}/bay-hill-estates-vs-preserve-at-bay-hill-estates` },
@@ -192,7 +237,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   sell: {
     title: 'Selling a home in The Preserve',
     paragraphs: [
-      'When you compare Preserve sales, compare the lot, what lies behind it, the year built and the updates. Having the paperwork ready helps a buyer who is also lining up insurance and inspections.',
+      'With homes this close in age, small differences count. We can help you price yours against the right sales and gather the paperwork a buyer will want for insurance and inspections.',
     ],
     points: [
       { title: 'The lot', text: 'Acreage, what lies behind it, and a current survey.' },
@@ -214,27 +259,27 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in The Preserve at Bay Hill Estates?',
-      a: 'County records show 194 lots on one recorded plat, every one with a home, built from 2008 to 2016.',
+      a: 'County records show 194 homes, built from 2008 to 2016. Every homesite has been developed, so you are generally looking at existing homes rather than lots to build on.',
     },
     {
       q: 'How big are the lots in The Preserve?',
-      a: 'Half of the lots are between 0.50 and 0.59 acre, and the median is 0.54 acre. The smallest is 0.47 acre and the largest 1.19 acres.',
+      a: 'About half an acre. The median is 0.54 acre, half of the lots are between 0.50 and 0.59 acre, the smallest is 0.47 acre and the largest 1.19 acres.',
     },
     {
       q: 'Is The Preserve part of Bay Hill Estates?',
-      a: 'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but it has its own recorded plat and its own homeowners association, and it has its own guide. Bay Hill Estates is on the Stonewal Estates plats next door.',
+      a: 'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but it has its own recorded plat and its own homeowners association, and it has its own guide.',
     },
     {
       q: 'Is there a golf course in The Preserve?',
-      a: 'The county records a golf-course parcel of about 12 acres inside the plat, held by a separate owner, and no Preserve lot touches it. Ask what it is used for and whether owning a home here carries any membership right or obligation.',
+      a: 'There is a golf-course parcel of about 12 acres inside the neighborhood, held by a separate owner, and no Preserve lot touches it. Ask what it is used for and whether owning a home here carries any membership right or obligation.',
     },
     {
       q: 'Can I keep horses in The Preserve?',
-      a: 'The plat is a planned unit development, whose City approval governs the uses allowed. Ask the City what that approval permits, and check the association’s recorded documents.',
+      a: 'Please check before you count on it. The neighborhood is a planned unit development, whose City approval governs the uses allowed. Ask the City what that approval permits, and check the association’s recorded documents.',
     },
     {
       q: 'Is The Preserve in Palm Beach Gardens or West Palm Beach?',
-      a: 'Every lot is inside the City of Palm Beach Gardens; the mailing address is West Palm Beach, ZIP 33412.',
+      a: 'It is in the City of Palm Beach Gardens, every lot. The mailing address is West Palm Beach, ZIP 33412.',
     },
     {
       q: 'Is The Preserve on public water and sewer?',
@@ -242,12 +287,14 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'What amenities does The Preserve have?',
-      a: 'The county’s 2026 aerial photography shows tennis courts and a parking area beside the lake. Ask the association what else it owns and maintains.',
+      a: 'The county’s 2026 aerial photos show tennis courts and a parking area beside the lake. Ask the association what else it owns and maintains.',
     },
   ],
   sources: [
     { label: 'Palm Beach County recorded plats: Bayhill Estates PUD, Plat Book 110, Page 16', url: SOURCES['pbc-plats'].url },
     ...estateFactSources(SLUG),
+    // Living area and stories (research B20).
+    SOURCES['pao-details'],
     SOURCES['pbg-hoa-list'],
     SOURCES['pbg-zoning-map'],
     // "Phase II of the same planned unit development" (Task 6c).

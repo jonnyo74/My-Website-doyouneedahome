@@ -120,7 +120,7 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
       <section className={section} aria-labelledby="cmp-takeaways">
         <div className={wrap}>
           <p className={eyebrow}>The short version</p>
-          <h2 id="cmp-takeaways" className={h2}>What the records say</h2>
+          <h2 id="cmp-takeaways" className={h2}>Which one fits you?</h2>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {c.takeaways.map((t) => (
               <li key={t.title} className={card}>
@@ -136,11 +136,10 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
       <section id="side-by-side" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="cmp-table">
         <div className={wrap}>
           <p className={eyebrow}>Side by side</p>
-          <h2 id="cmp-table" className={h2}>{names.length === 2 ? `${names[0]} and ${names[1]}, record by record` : 'The communities, record by record'}</h2>
+          <h2 id="cmp-table" className={h2}>{names.length === 2 ? `${names[0]} and ${names[1]}, side by side` : 'The communities, side by side'}</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            The same records as our estates hub table, in the community pages’ own words. Scroll sideways on a phone.
-            “Ask us” marks an answer we give for the address you are considering; it takes you to the form below. We
-            print no prices, fees or dues.
+            The quick facts, lined up. Scroll sideways on a phone. Where you see “Ask us”, the answer depends on the
+            home you are considering; tap it and it takes you to the form below.
           </p>
           <ScrollTable label={`${c.title}: side-by-side records`} className="mt-6">
             <table className="w-full min-w-[36rem] border-collapse">
@@ -168,11 +167,14 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
               </tbody>
             </table>
           </ScrollTable>
-          <p className="mt-4 text-xs leading-6 text-slate-500">
-            Lot sizes, homes and vacant lots: Palm Beach County Property Appraiser parcel records ({RECORDS}). Horses:
-            the City of Palm Beach Gardens use table for each zoning district, not a promise about any one lot. Drive
-            times are free-flow estimates with no traffic. Each source is listed below.
-          </p>
+          <details className="group mt-4">
+            <summary className={summaryCls}>How to read this table</summary>
+            <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
+              Lot sizes, homes and vacant lots: Palm Beach County Property Appraiser parcel records ({RECORDS}). Horses:
+              the City of Palm Beach Gardens use table for each zoning district, not a promise about any one lot. Drive
+              times are free-flow estimates with no traffic. Each source is listed at the bottom of the page.
+            </p>
+          </details>
         </div>
       </section>
 
@@ -185,6 +187,14 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
               {s.paragraphs.map((p, j) => (
                 <p key={j} className="mt-4 leading-8 text-slate-700">{p}</p>
               ))}
+              {s.records && (
+                <details className="group mt-5">
+                  <summary className={summaryCls}>The records behind this</summary>
+                  {s.records.map((p, j) => (
+                    <p key={j} className="mt-3 text-sm leading-7 text-slate-600">{p}</p>
+                  ))}
+                </details>
+              )}
               {s.links && s.links.length > 0 && (
                 <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                   {s.links.map((l) => (
@@ -208,8 +218,8 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
             Weighing {names.length === 2 ? `${names[0]} and ${names[1]}` : 'these communities'}?
           </h2>
           <p className="mt-4 max-w-2xl leading-8 text-white/90">
-            Gate, association, golf, horses, wells and septic: ask about the address you are considering and we will
-            answer from the records, or ask us to send new listings as they come up.
+            Still deciding? Ask us about the gate, the association, golf, horses, wells or septic for a home you like,
+            or ask us to send new listings as they come up.
           </p>
           <div className="mt-8 max-w-3xl rounded-3xl bg-white p-6 text-slate-900 shadow-card sm:p-8">
             <EstatesShortlistInquiry
