@@ -268,7 +268,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Large-lot communities nearby',
       title: 'Similar large-lot communities in Palm Beach Gardens',
       paragraphs: [
-        'Steeplechase, further east on Northlake Boulevard, is also guard-gated, on lots with a median of 1.07 acres and homes from 1981, and has no golf course inside it. Horseshoe Acres, beside Steeplechase, has larger lots and no gate. Rustic Lakes, next door, has lots of about five acres where the City’s zoning is AR and AE.',
+        'Steeplechase, further east on Northlake Boulevard, is also guard-gated, on lots with a median of 1.07 acres and homes from 1981, and has no golf course inside it. Horseshoe Acres, beside Steeplechase, has larger lots; ask how its entrances work. Rustic Lakes, next door, has lots of about five acres where the City’s zoning is AR and AE.',
         'Our comparisons set the county’s records for these communities side by side.',
       ],
       links: [
@@ -284,7 +284,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   sell: {
     title: 'Selling a Bay Hill Estates home',
     paragraphs: [
-      'Lots here are nearly all the same size, so the house itself, its age and condition, and where it sits on the course explain much of the difference between sales. Having the paperwork ready helps a buyer who is also lining up insurance and a septic inspection.',
+      'When you compare Bay Hill Estates sales, compare the lot, whether it touches the golf land, the year built and the updates. Having the paperwork ready helps a buyer who is also lining up insurance and a septic inspection.',
     ],
     points: [
       { title: 'The lot', text: 'Acreage, whether it touches the golf land, any water or preserve behind it, and a current survey.' },

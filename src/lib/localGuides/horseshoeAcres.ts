@@ -186,7 +186,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
   sell: {
     title: 'Selling a Horseshoe Acres home',
     paragraphs: [
-      'Buyers here compare a short list of recent sales in the neighborhood, and with homes from 1971 to 2025, the age and condition of the house drive much of the difference. Having the paperwork ready helps a buyer who is also lining up insurance and a septic inspection.',
+      'When you compare Horseshoe Acres sales, compare the lot size, the year built and the updates. Having the paperwork ready helps a buyer who is also lining up insurance and a septic inspection.',
     ],
     points: [
       { title: 'The lot', text: 'Acreage, frontage, any water behind it, and a current survey.' },

@@ -214,7 +214,7 @@ export const STEEPLECHASE: LocalGuide = {
   sell: {
     title: 'Selling a Steeplechase home',
     paragraphs: [
-      'Buyers here compare a short list of recent sales inside the gate, and the house’s age and condition drive much of the difference between lots of nearly the same size. Having the paperwork ready helps a buyer who is also lining up insurance and a septic inspection.',
+      'When you compare Steeplechase sales, compare the lot size, the year built and the updates. Having the paperwork ready helps a buyer who is also lining up insurance and a septic inspection.',
     ],
     points: [
       { title: 'The lot', text: 'Acreage, frontage, any water or preserve behind it, and a current survey.' },

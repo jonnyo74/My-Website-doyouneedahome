@@ -41,7 +41,7 @@ export const LIFESTYLES: { key: Lifestyle; label: string; blurb: string }[] = [
   {
     key: 'land-custom',
     label: 'Vacant land and custom home opportunities',
-    blurb: 'Communities with vacant lots on the county roll, for a buyer who wants to design and build. Ask what the association’s architectural review requires.',
+    blurb: 'Communities with several vacant lots (five or more) on the county roll, for a buyer who wants to design and build. Ask what the association’s architectural review requires.',
   },
 ]
 

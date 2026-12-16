@@ -207,7 +207,7 @@ export const RUSTIC_LAKES: LocalGuide = {
   sell: {
     title: 'Selling a Rustic Lakes home',
     paragraphs: [
-      'On lots this size, the land itself and what is on it matter as much as the house. Having the paperwork ready helps a buyer who is also lining up insurance, a well test and a septic inspection.',
+      'When you compare Rustic Lakes sales, compare the acreage, any barn or outbuildings, the well or county water, the year built and the updates. Having the paperwork ready helps a buyer who is also lining up insurance, a well test and a septic inspection.',
     ],
     points: [
       { title: 'The land', text: 'Acreage, a current survey, easements, fencing, and any barn or stalls with their permits.' },

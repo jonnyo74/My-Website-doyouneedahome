@@ -192,7 +192,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   sell: {
     title: 'Selling a home in The Preserve',
     paragraphs: [
-      'With every home built between 2008 and 2016, condition, updates and the lot explain much of the difference between sales here. Having the paperwork ready helps a buyer who is also lining up insurance and inspections.',
+      'When you compare Preserve sales, compare the lot, what lies behind it, the year built and the updates. Having the paperwork ready helps a buyer who is also lining up insurance and inspections.',
     ],
     points: [
       { title: 'The lot', text: 'Acreage, what lies behind it, and a current survey.' },
