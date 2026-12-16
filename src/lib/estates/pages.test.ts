@@ -9,9 +9,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { getLocalGuide, LOCAL_GUIDES } from '../localGuides/index.ts'
 import type { LocalGuide } from '../localGuides/types.ts'
-import { deriveLifestyles, getEstate, type EstateCommunity } from './facts.ts'
+import { deriveLifestyles, ESTATES, getEstate, type EstateCommunity } from './facts.ts'
 import { HUB_PATH } from './hub.ts'
-import { DATE_IN_COPY_BEFORE, estateFactSources, estateJurisdictionRow, estateQuickFacts } from './quickFacts.ts'
+import { DATE_IN_COPY_BEFORE, estateFactRows, estateFactSources, estateJurisdictionRow, estateQuickFacts } from './quickFacts.ts'
 import { ESTATE_SCOPES, type EstateScopeSlug } from './scopes.ts'
 import { lifestyleLabel } from './hub.ts'
 import { SOURCES } from './sources.ts'
@@ -413,7 +413,7 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     // The course land's owner of record may be named (Task 6c ledger); the Pod 3 developer and its principals never are.
     for (const s of strings(bay())) assert.doesNotMatch(s, /over an acre|more than an acre|\bLLC\b|Vintage Oaks|Kovvan|Kovach|Vanzutphen/i, s)
     for (const s of strings(bay()).filter((x) => /HP Palm Beach/.test(x))) assert.match(s, /HP Palm Beach Investment LP/, s)
-    assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /^1\.00 acres at the median/)
+    assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /^1\.00 acre at the median/)
   })
 
   it('Bay Hill dates its septic statement to the City’s 2017 review or asks', () => {
@@ -480,7 +480,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
   it('states the corrected counts: 297 homesites, 254 homes, 43 vacant, 1.36 acres at most', () => {
     const text = copy(bay()).join('\n')
     for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 vacant/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
-    assert.equal(bay().quickFacts.find((r) => r.label === 'Homes')?.value, '254 homes and 43 vacant lots')
+    assert.equal(bay().quickFacts.find((r) => r.label === 'Homes')?.value, '254 homes and 43 lots with no recorded home')
     assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /0\.99 to 1\.36 overall/)
   })
 
@@ -665,7 +665,7 @@ describe('Rustic Lakes (Task 7)', () => {
         if (/\b(4|four)\b(?!\.\d)[^.]*\bvacant\b|\bvacant\b[^.]*\b(4|four)\b(?!\.\d)/i.test(sentence)) assert.match(sentence, /land[- ]use/i, sentence)
       }
     }
-    assert.equal(rl().quickFacts.find((r) => r.label === 'Homes')?.value, 'About 59 homes and 9 vacant lots')
+    assert.equal(rl().quickFacts.find((r) => r.label === 'Homes')?.value, 'About 59 homes and 9 lots with no recorded home')
   })
 
   it('never calls Rustic Lakes gated', () => {
@@ -819,5 +819,68 @@ describe('the land section label', () => {
     assert.match(land, /landViewAllLabel\(land\)/)
     assert.doesNotMatch(land.slice(0, land.indexOf('\n}\n')), /\{viewAllLabel\(land\.scope\)\}/)
     assert.match(page, /See all \$\{land\.noun\} for sale →/)
+  })
+})
+
+describe('final fix wave (ruling R30)', () => {
+  const sentences = (s: string) => s.split(/(?<=[.;:])\s+/)
+  const OTHERS = PAGES.filter((p) => p !== 'bay-hill-estates')
+  const vacantOf = (slug: string) => getEstate(slug)!.facts.lots!.value.vacant ?? 0
+
+  it('the build’s count of lots without a recorded home is never called vacant on the county roll, Bay Hill aside', () => {
+    for (const p of OTHERS) {
+      for (const s of strings(guide(p))) {
+        for (const x of sentences(s)) assert.ok(!(/\bvacant\b/i.test(x) && /county roll/i.test(x)), `${p}: ${x}`)
+        const n = vacantOf(p)
+        if (n > 0) assert.doesNotMatch(s, new RegExp(`\\b${n} vacant\\b`), `${p}: ${s}`)
+      }
+    }
+    assert.match(strings(guide('steeplechase')).join(' '), /10 lots with no recorded home|10 without a recorded home/)
+    assert.match(strings(guide('horseshoe-acres')).join(' '), /2 (of the 152 lots )?(lots )?(with no|without a) recorded home/)
+  })
+
+  it('Bay Hill keeps "on the county roll" only with the dated figure that equals the roll’s VACANT code (ledger Q7)', () => {
+    // Ledger §6: homesite = SINGLE FAMILY or VACANT; all 448 SINGLE FAMILY parcels in the
+    // three sections have a year built, so the 43 without one are exactly the VACANT code.
+    assert.equal(vacantOf('bay-hill-estates'), 43)
+    for (const s of strings(guide('bay-hill-estates'))) {
+      for (const x of sentences(s)) {
+        if (/\bvacant\b/i.test(x) && /county roll/i.test(x)) {
+          assert.match(x, /\b43\b/, x)
+          assert.match(x, /as of December 14, 2026/, x)
+        }
+      }
+    }
+  })
+
+  it('quick facts state homes and lots with no recorded home, never "vacant lots"', () => {
+    assert.equal(estateQuickFacts('steeplechase').find((r) => r.label === 'Homes')?.value, '314 homes and 10 lots with no recorded home')
+    assert.equal(estateQuickFacts('horseshoe-acres').find((r) => r.label === 'Homes')?.value, '150 homes and 2 lots with no recorded home')
+    assert.equal(estateQuickFacts('preserve-at-bay-hill-estates').find((r) => r.label === 'Homes')?.value, '194 homes')
+    for (const c of ESTATES) for (const r of estateQuickFacts(c)) assert.doesNotMatch(r.value, /vacant|county roll/i, `${c.slug}: ${r.value}`)
+  })
+
+  it('a median of exactly 1.00 reads "acre"; any other value "acres"', () => {
+    assert.match(estateQuickFacts('steeplechase').find((r) => r.label === 'Lot sizes')!.value, /^1\.07 acres at the median/)
+    const c = getEstate('steeplechase')!
+    const at = (medianAcres: number): EstateCommunity => ({ ...c, facts: { ...c.facts, lots: { ...c.facts.lots!, value: { ...c.facts.lots!.value, medianAcres } } } })
+    assert.match(estateFactRows(at(1), 'lots')[1].value, /^1\.00 acre at the median/)
+    assert.match(estateFactRows(at(0.999), 'lots')[1].value, /^1\.00 acre at the median/)
+    assert.match(estateFactRows(at(2), 'lots')[1].value, /^2\.00 acres at the median/)
+    for (const g of PAGES) for (const s of strings(guide(g))) assert.doesNotMatch(s, /\b1\.00 acres\b/, `${g}: ${s}`)
+  })
+
+  it('no page generalises about buyers; the Steeplechase buying section is plain advice', () => {
+    for (const p of PAGES) for (const s of strings(guide(p))) assert.doesNotMatch(s, /\bbuyers here\b|\bbuyers (weigh|want|prefer|tend|usually|often|typically)\b/i, `${p}: ${s}`)
+    const buying = guide('steeplechase').sections.find((s) => s.id === 'buying')!
+    assert.match(buying.paragraphs![0], /^With homes recorded from 1981 to 2025 on lots of about an acre, compare /)
+  })
+
+  it('The Preserve’s water statement is the Health Department’s inventory, not a current-service claim', () => {
+    const g = guide('preserve-at-bay-hill-estates')
+    const water = strings(g).filter((s) => /\b194\b/.test(s) && /water/i.test(s))
+    assert.ok(water.length > 0)
+    for (const s of water) assert.match(s, /(Florida Department of Health|Health Department)’s inventory lists all 194 homes/, s)
+    for (const s of strings(g)) assert.doesNotMatch(s, /supplies the water to every home/, s)
   })
 })

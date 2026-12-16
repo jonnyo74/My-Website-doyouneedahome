@@ -8,8 +8,8 @@ import fixture from '../../../scripts/fixtures/estates-ylopo-2026-12-15.json' wi
 import { CARD_LIMIT, MAX_SCOPE_PAGES, readScopePages, type PagedOutcome, type ProviderListing } from '../abacoaScopes.ts'
 import { countText } from './counts.ts'
 import { ESTATES, getEstate, type EstateCommunity } from './facts.ts'
-import { ESTABLISHED_MAX_FIRST_BUILT, GATED_ESTATE_MIN_MEDIAN_ACRES, LARGE_LOT_MIN_MEDIAN_ACRES } from './facts.ts'
-import { LIFESTYLES, type Lifestyle } from './hub.ts'
+import { ESTABLISHED_MAX_FIRST_BUILT, GATED_ESTATE_MIN_MEDIAN_ACRES, LAND_CUSTOM_MIN_VACANT, LARGE_LOT_MIN_MEDIAN_ACRES } from './facts.ts'
+import { LIFESTYLES, numberWord, type Lifestyle } from './hub.ts'
 import { createReadQueue } from './readQueue.ts'
 import { sortRows, type SortKey } from './sort.ts'
 import { CACHE_MS } from '../pagedScopeRead.ts'
@@ -245,20 +245,27 @@ describe('estates hub table: cells', () => {
 
   it('lots: county figures, "About" for the inferred Rustic Lakes set', () => {
     assert.equal(cell(est('steeplechase'), 'lots').text, '314 homes; median lot 1.07 acres; half of all lots 1.03 to 1.17 acres')
+    // A median of exactly 1.00 is one acre (R30).
+    assert.match(cell(est('bay-hill-estates'), 'lots').text, /; median lot 1\.00 acre; /)
     assert.match(cell(est('rustic-lakes'), 'lots').text, /^About 59 homes; median lot 4\.99 acres/)
   })
 
-  it('custom building: vacant lots on the county roll where the count may show; hidden tract counts are "Ask us"', () => {
-    assert.equal(cell(est('steeplechase'), 'customBuild').text, '10 vacant lots on the county roll')
-    assert.equal(cell(est('preserve-at-bay-hill-estates'), 'customBuild').text, 'No vacant lots on the county roll')
-    assert.equal(cell(est('rustic-lakes'), 'customBuild').text, 'About 9 vacant lots on the county roll')
+  it('custom building: lots with no recorded home, in the build’s own terms (R30); hidden tract counts are "Ask us"', () => {
+    assert.equal(cell(est('steeplechase'), 'customBuild').text, '10 lots with no recorded home')
+    assert.equal(cell(est('preserve-at-bay-hill-estates'), 'customBuild').text, 'Every lot has a recorded home')
+    assert.equal(cell(est('rustic-lakes'), 'customBuild').text, 'About 9 lots with no recorded home')
+    assert.equal(cell(est('bay-hill-estates'), 'customBuild').text, '43 lots with no recorded home')
+    const c = est('steeplechase')
+    const one: EstateCommunity = { ...c, facts: { ...c.facts, lots: { ...c.facts.lots!, value: { ...c.facts.lots!.value, vacant: 1 } } } }
+    assert.equal(cell(one, 'customBuild').text, '1 lot with no recorded home')
+    for (const x of ESTATES) assert.doesNotMatch(cell(x, 'customBuild').text, /county roll|vacant/i, x.slug)
     assert.equal(cell(est('bears-club'), 'customBuild').askUs, true)
   })
 
   it('the Vacant lots column is always the county count: a custom-build fact never replaces it', () => {
     const c = est('steeplechase')
     const custom: EstateCommunity = { ...c, facts: { ...c.facts, customBuild: { value: true, source: 'pao-parcels', asOf: '2026-12-14' } } }
-    assert.equal(cell(custom, 'customBuild').text, '10 vacant lots on the county roll')
+    assert.equal(cell(custom, 'customBuild').text, '10 lots with no recorded home')
     assert.equal(cell(custom, 'customBuild').source, 'pao-parcels')
     assert.equal(COLUMNS.find((col) => col.key === 'customBuild')?.label, 'Vacant lots')
   })
@@ -487,5 +494,15 @@ describe('estates hub: shared cache and blurbs', () => {
     assert.match(blurb('established-acreage'), /median lot of half an acre or more/)
     assert.doesNotMatch(blurb('established-acreage'), /about an acre/)
     assert.match(blurb('gated-estate'), /median lot is an acre or more/)
+  })
+
+  it('the land-custom blurb takes its threshold from LAND_CUSTOM_MIN_VACANT and the build’s wording (R30)', () => {
+    const blurb = LIFESTYLES.find((l) => l.key === 'land-custom')!.blurb
+    assert.match(blurb, new RegExp(`\\b${numberWord(LAND_CUSTOM_MIN_VACANT)} or more lots without a recorded home\\b`))
+    assert.doesNotMatch(blurb, /county roll|vacant lots/i)
+    assert.equal(numberWord(5), 'five')
+    assert.equal(numberWord(1), 'one')
+    assert.equal(numberWord(10), 'ten')
+    assert.equal(numberWord(12), '12')
   })
 })

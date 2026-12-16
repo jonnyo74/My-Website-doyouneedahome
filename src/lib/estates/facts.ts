@@ -26,7 +26,7 @@
 
 import { CLUBS, REVIEWED, type MembershipGroup } from '../countryClubs.ts'
 import { COUNTY_STATS } from './countyStats.ts'
-import type { Lifestyle } from './hub.ts'
+import { LAND_CUSTOM_MIN_VACANT, type Lifestyle } from './hub.ts'
 import { SOURCES, type SourceId } from './sources.ts'
 
 export interface Sourced<T> {
@@ -153,8 +153,8 @@ const SEACOAST: NonNullable<EstateFacts['waterUtility']> = { value: 'Seacoast Ut
 const COUNTY_WATER: NonNullable<EstateFacts['waterUtility']> = { value: 'Palm Beach County Water Utilities', source: 'pbc-water-areas', asOf: WATER_AREAS }
 
 // ── Lifestyle rules ──────────────────────────────────────────────────────────
-/** land-custom: at least this many vacant lots on the county roll. */
-export const LAND_CUSTOM_MIN_VACANT = 5
+/** land-custom: at least this many lots without a recorded home (defined in hub.ts, whose blurb states it). */
+export { LAND_CUSTOM_MIN_VACANT }
 /** rural-acreage: median lot of at least this many acres, and no guard gate. */
 export const RURAL_MIN_MEDIAN_ACRES = 2
 /** established-acreage: the oldest recorded home was built in or before this year. */
@@ -174,7 +174,7 @@ export const GATED_ESTATE_MIN_MEDIAN_ACRES = 1
  *                        a golf fact that names a course qualifies only with its status recorded
  *                        (open, under construction or planned), so copy can say which
  *   established-acreage  oldest home ≤ ESTABLISHED_MAX_FIRST_BUILT and median ≥ LARGE_LOT_MIN_MEDIAN_ACRES
- *   land-custom          vacant lots ≥ LAND_CUSTOM_MIN_VACANT, or a custom-build fact
+ *   land-custom          lots without a recorded home ≥ LAND_CUSTOM_MIN_VACANT, or a custom-build fact
  */
 export function deriveLifestyles(f: EstateFacts): EstateCommunity['lifestyles'] {
   const median = f.lots?.value.medianAcres ?? 0

@@ -24,7 +24,7 @@ import { ESTATES, renderable, type EstateCommunity, type EstateFacts } from './f
 import { availableToggles, matches, NO_MATCH, TOGGLES, type FilterKeys, type Filters } from './filters.ts'
 import { sortRows, type SortDir, type SortKey, type SortValues } from './sort.ts'
 import type { Lifestyle } from './hub.ts'
-import { dated, estateFactRows } from './quickFacts.ts'
+import { acreage, dated, estateFactRows } from './quickFacts.ts'
 import { ESTATE_SCOPES, type EstateScopeSlug } from './scopes.ts'
 import { SOURCES, type SourceId } from './sources.ts'
 
@@ -114,13 +114,15 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
     }
 
     case 'customBuild': {
-      // Headed "Vacant lots": always the county roll count (ruling R19). A customBuild
-      // fact never stands in for it, so the heading and the cell cannot disagree.
+      // Headed "Vacant lots": always the county count of lots with no recorded home
+      // (rulings R19, R30). A customBuild fact never stands in for it, so the heading
+      // and the cell cannot disagree. The wording is the build's own: the roll's
+      // VACANT land-use code can count fewer.
       const lots = renderable(c, 'lots')
       const n = lots?.value.vacant
       if (!lots || n === undefined) return ASK
       const about = lots.value.approximate ? 'About ' : ''
-      const text = n === 0 ? 'No vacant lots on the county roll' : `${about}${n} vacant ${n === 1 ? 'lot' : 'lots'} on the county roll`
+      const text = n === 0 ? 'Every lot has a recorded home' : `${about}${n} ${n === 1 ? 'lot' : 'lots'} with no recorded home`
       return { text: `${text}${dated(lots.asOf)}`, askUs: false, source: lots.source }
     }
 
@@ -130,7 +132,7 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
       const v = f.value
       const about = v.approximate ? 'About ' : ''
       return {
-        text: `${about}${v.homes} ${v.homes === 1 ? 'home' : 'homes'}; median lot ${acres(v.medianAcres)} acres; half of all lots ${acres(v.typicalAcres[0])} to ${acres(v.typicalAcres[1])} acres${dated(f.asOf)}`,
+        text: `${about}${v.homes} ${v.homes === 1 ? 'home' : 'homes'}; median lot ${acreage(v.medianAcres)}; half of all lots ${acres(v.typicalAcres[0])} to ${acres(v.typicalAcres[1])} acres${dated(f.asOf)}`,
         askUs: false,
         source: f.source,
       }

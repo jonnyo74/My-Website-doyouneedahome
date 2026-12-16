@@ -156,7 +156,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Utilities',
       title: 'County water, and sewer to ask about for each house',
       paragraphs: [
-        'The Preserve is in Palm Beach County Water Utilities’ service area, and the utility’s own service records, as held in the Florida Department of Health’s inventory, list all 194 homes on county water (checked December 15, 2026).',
+        'The Preserve is in Palm Beach County Water Utilities’ service area, and the Florida Department of Health’s inventory lists all 194 homes on public water, from the utility’s own service records (inventory read December 15, 2026).',
         'Ask whether the house you are considering is connected to county sewer or has a septic system, and for the account or permit records that show it.',
       ],
       points: [
@@ -238,7 +238,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is The Preserve on public water and sewer?',
-      a: 'Palm Beach County Water Utilities supplies the water to every home, by the utility’s own records. Ask whether the home you are considering is on county sewer or septic.',
+      a: 'The Florida Department of Health’s inventory lists every home on public water, from Palm Beach County Water Utilities’ own records. Ask for the utility account, and whether the home you are considering is on county sewer or septic.',
     },
     {
       q: 'What amenities does The Preserve have?',

@@ -11,6 +11,8 @@ import { getLocalGuide } from '../localGuides/index.ts'
 import type { LocalGuide } from '../localGuides/types.ts'
 import {
   COMPARISONS,
+  moreLotsPhrase,
+  yearsPhrase,
   comparedSlugs,
   comparisonParams,
   comparisonPath,
@@ -339,6 +341,8 @@ describe('fix round 1 (review of c2f9604, ruling R23)', () => {
     'In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district',
     'ask for the septic permit and service history, and have the system inspected',
     'whether owning a home brings any right, priority or obligation to join',
+    // Sec. 78-159(d), in the guides' own words (final fix wave, R30).
+    'and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d))',
   ].map((p) => words(p).join(' '))
   const allowed = (run: string) => ALLOWED.some((p) => p.includes(run))
 
@@ -397,5 +401,68 @@ describe('fix round 1 (review of c2f9604, ruling R23)', () => {
     assert.match(src, /import \{[^}]*\bHUB_ASK_ID\b[^}]*\} from '@\/lib\/estates\/hub'/)
     assert.doesNotMatch(src, /const ASK_ID\s*=/)
     assert.doesNotMatch(src, /p\.slice\(0, 40\)/)
+  })
+})
+
+describe('final fix wave (ruling R30)', () => {
+  const lots = (s: string) => renderable(getEstate(s)!, 'lots')!.value
+  const built = (s: string) => renderable(getEstate(s)!, 'yearBuilt')!.value
+  const all = () => COMPARISONS.flatMap((c) => strings(c))
+
+  it('never calls the build’s count "vacant on the county roll"', () => {
+    for (const s of all()) {
+      for (const x of s.split(/(?<=[.;:])\s+/)) assert.ok(!(/\bvacant\b/i.test(x) && /county roll/i.test(x)), x)
+      assert.doesNotMatch(s, /county roll shows/i, s)
+    }
+    const sb = prose(getComparison('steeplechase-vs-bay-hill-estates')!)
+    assert.match(sb, new RegExp(`Steeplechase has ${lots('steeplechase').vacant} lots with no recorded home`))
+    assert.match(prose(getComparison('steeplechase-vs-horseshoe-acres')!), /with no recorded home/)
+  })
+
+  it('states Sec. 78-159(d) in full wherever it cites the use table', () => {
+    for (const c of COMPARISONS) {
+      for (const p of c.sections.flatMap((s) => s.paragraphs)) {
+        assert.doesNotMatch(p, /a use not listed for a district may not/, p)
+        if (/Sec\. 78-159, Table 21/.test(p)) {
+          assert.match(p, /a use that is neither listed for a district nor recognized as a similar use may not be established there \(Sec\. 78-159\(d\)\)/, p)
+        }
+      }
+    }
+  })
+
+  it('dates The Preserve’s water statement to the Health Department’s inventory and Bay Hill’s to 2014 and 2017', () => {
+    const text = prose(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!)
+    const water = text.split(/(?<=\.)\s+/).filter((x) => /county water|public water/i.test(x))
+    assert.ok(water.length > 0)
+    for (const x of water) assert.match(x, /Health Department’s inventory lists/, x)
+    assert.match(water.join(' '), /2014 and 2017/)
+    assert.doesNotMatch(text, /every home in each is on county water/)
+  })
+
+  it('derives its comparatives from the fact table', () => {
+    assert.equal(yearsPhrase(10), 'a decade')
+    assert.equal(yearsPhrase(1), 'a year')
+    assert.equal(yearsPhrase(9), '9 years')
+    assert.equal(moreLotsPhrase(324, 152), 'more than twice as many lots')
+    assert.equal(moreLotsPhrase(304, 152), 'twice as many lots')
+    assert.equal(moreLotsPhrase(300, 152), 'more lots')
+    const sh = getComparison('steeplechase-vs-horseshoe-acres')!
+    const S = lots('steeplechase'), H = lots('horseshoe-acres')
+    const sLots = S.homes + (S.vacant ?? 0), hLots = H.homes + (H.vacant ?? 0)
+    assert.match(sh.intro, new RegExp(moreLotsPhrase(sLots, hLots)))
+    const gap = built('steeplechase').min - built('horseshoe-acres').min
+    assert.match(prose(sh), new RegExp(`${yearsPhrase(gap)} before Steeplechase’s first in ${built('steeplechase').min}`))
+  })
+
+  it('the direction of every hand-worded comparison holds for the current figures', () => {
+    const S = lots('steeplechase'), H = lots('horseshoe-acres'), B = lots('bay-hill-estates'), P = lots('preserve-at-bay-hill-estates')
+    // "Horseshoe Acres has the bigger lots" and "the older first homes" / "the older of the two".
+    assert.ok(H.medianAcres > S.medianAcres)
+    assert.ok(built('horseshoe-acres').min < built('steeplechase').min)
+    // "Steeplechase has the guard gate and … lots" (only printed when Steeplechase has more).
+    assert.ok(S.homes + (S.vacant ?? 0) > H.homes + (H.vacant ?? 0))
+    // "About twice the lot in Bay Hill".
+    const ratio = B.medianAcres / P.medianAcres
+    assert.ok(ratio >= 1.75 && ratio <= 2.25, String(ratio))
   })
 })

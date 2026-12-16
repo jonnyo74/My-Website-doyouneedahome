@@ -7,6 +7,17 @@ export const HUB_LEAD_NAME = 'Palm Beach County Estates & Acreage'
 /** The hub's question-form section. Every "Ask us" cell links to it; Task 9 puts the form there. */
 export const HUB_ASK_ID = 'ask'
 
+/**
+ * land-custom: at least this many lots without a recorded home (the build's `vacant`:
+ * a lot with no recorded year built). Defined here so the blurb below states it;
+ * facts.ts applies it and re-exports it.
+ */
+export const LAND_CUSTOM_MIN_VACANT = 5
+
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+/** A count in words up to ten, as a numeral above. */
+export const numberWord = (n: number) => WORDS[n] ?? String(n)
+
 export type Lifestyle = 'rural-acreage' | 'gated-estate' | 'equestrian' | 'large-lot-golf' | 'established-acreage' | 'land-custom'
 
 /** Labels are fixed by the plan; they become `Lifestyle: <label>` CRM tags. Keep them stable. */
@@ -41,7 +52,7 @@ export const LIFESTYLES: { key: Lifestyle; label: string; blurb: string }[] = [
   {
     key: 'land-custom',
     label: 'Vacant land and custom home opportunities',
-    blurb: 'Communities with several vacant lots (five or more) on the county roll, for a buyer who wants to design and build. Ask what the association’s architectural review requires.',
+    blurb: `Communities with ${numberWord(LAND_CUSTOM_MIN_VACANT)} or more lots without a recorded home, for a buyer who wants to design and build. Ask what the association’s architectural review requires.`,
   },
 ]
 

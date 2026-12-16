@@ -46,6 +46,8 @@ function community(c: string | EstateCommunity): EstateCommunity {
 }
 
 const acres = (n: number) => n.toFixed(2)
+/** "1.00 acre", "1.07 acres": the unit agrees with the printed figure. The hub table uses it too. */
+export const acreage = (n: number) => `${acres(n)} ${acres(n) === '1.00' ? 'acre' : 'acres'}`
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 /** " (as of 2017)" for a fact dated before DATE_IN_COPY_BEFORE, else ''. The hub table uses it too. */
 export const dated = (asOf: string) => (asOf < DATE_IN_COPY_BEFORE ? ` (as of ${asOf.slice(0, 4)})` : '')
@@ -65,13 +67,14 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
       if (!f) return []
       const v = f.value
       const about = v.approximate ? 'About ' : ''
-      const homes = `${plural(v.homes, 'home', 'homes')}${v.vacant ? ` and ${plural(v.vacant, 'vacant lot', 'vacant lots')}` : ''}`
+      // `vacant` is the build's: a lot with no recorded year built (ruling R30).
+      const homes = `${plural(v.homes, 'home', 'homes')}${v.vacant ? ` and ${plural(v.vacant, 'lot', 'lots')} with no recorded home` : ''}`
       const span = v.minAcres !== undefined ? `${acres(v.minAcres)} to ${acres(v.maxAcres)} overall` : `up to ${acres(v.maxAcres)}`
       return [
         { label: 'Homes', value: `${about}${homes}` },
         {
           label: 'Lot sizes',
-          value: `${about}${acres(v.medianAcres)} acres at the median; half of all lots ${acres(v.typicalAcres[0])} to ${acres(v.typicalAcres[1])}; ${span}`,
+          value: `${about}${acreage(v.medianAcres)} at the median; half of all lots ${acres(v.typicalAcres[0])} to ${acres(v.typicalAcres[1])}; ${span}`,
         },
       ]
     }

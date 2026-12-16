@@ -43,7 +43,7 @@ export const STEEPLECHASE: LocalGuide = {
   eyebrow: 'Palm Beach Gardens estate homes',
   h1: 'Steeplechase Homes for Sale in Palm Beach Gardens',
   intro:
-    'Steeplechase is a guard-gated neighborhood of 324 lots in the City of Palm Beach Gardens, bounded by Northlake Boulevard, Bee Line Highway and North Haverhill Road. Most lots are just over an acre. County records show 314 homes, built from 1981 to 2025, and 10 vacant lots.',
+    'Steeplechase is a guard-gated neighborhood of 324 lots in the City of Palm Beach Gardens, bounded by Northlake Boulevard, Bee Line Highway and North Haverhill Road. Most lots are just over an acre. County records show 314 homes, built from 1981 to 2025, and 10 lots with no recorded home.',
   meta: {
     title: 'Steeplechase Palm Beach Gardens Homes for Sale | Estate Guide',
     description:
@@ -82,7 +82,7 @@ export const STEEPLECHASE: LocalGuide = {
       eyebrow: 'What is here',
       title: '324 lots of about an acre on one recorded plat',
       paragraphs: [
-        'Steeplechase is one recorded plat, Horseshoe Acres West Replat, Plat Book 41, Page 193. The county records 330 parcels inside it: 324 residential lots, 314 of them with a home and 10 vacant, plus common areas, district land and one commercial parcel on Bee Line Highway. The state’s 2025 review of the neighborhood’s improvement district counts the same 324 platted lots on about 494 acres.',
+        'Steeplechase is one recorded plat, Horseshoe Acres West Replat, Plat Book 41, Page 193. The county records 330 parcels inside it: 324 residential lots, 314 of them with a recorded home and 10 without one, plus common areas, district land and one commercial parcel on Bee Line Highway. The state’s 2025 review of the neighborhood’s improvement district counts the same 324 platted lots on about 494 acres.',
         'The lots are unusually even in size. Half of them fall between 1.03 and 1.17 acres, the median is 1.07 acres, the smallest is 0.80 acre and the largest 2.56 acres. The houses are not even in age: recorded years built run from 1981 to 2025, so homes from five decades stand side by side.',
         `On our estates and acreage hub, Steeplechase is listed under ${list(CATEGORIES)}.`,
       ],
@@ -189,7 +189,7 @@ export const STEEPLECHASE: LocalGuide = {
       eyebrow: 'Read before you offer',
       title: 'Resale, renovation and replacement',
       paragraphs: [
-        'With homes recorded from 1981 to 2025 on lots of about an acre, buyers here weigh an older house to renovate, a newer house, and one of the few vacant lots. Each comes back to the same documents: the association’s rules on building, the City’s RE zoning, and the condition of the septic system.',
+        'With homes recorded from 1981 to 2025 on lots of about an acre, compare an older house to renovate, a newer house and one of the few lots with no recorded home. Each comes back to the same documents: the association’s rules on building, the City’s RE zoning, and the condition of the septic system.',
         'Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. A survey shows where the lot lines, easements and setbacks fall, which matters on a lot this size if you plan a pool, guest house or addition.',
       ],
       links: [
@@ -236,7 +236,7 @@ export const STEEPLECHASE: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in Steeplechase?',
-      a: 'County records show 324 lots on one recorded plat: 314 with a home, built from 1981 to 2025, and 10 vacant.',
+      a: 'County records show 324 lots on one recorded plat: 314 with a home, built from 1981 to 2025, and 10 with no recorded home.',
     },
     {
       q: 'How big are the lots in Steeplechase?',

@@ -83,7 +83,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
       eyebrow: 'What is here',
       title: '152 lots, with homes from 1971 on',
       paragraphs: [
-        'Horseshoe Acres is an unrecorded subdivision together with its Shenandoah Addition, whose corrective plat is recorded at Plat Book 56, Page 115. Together they hold 156 parcels in the county’s records: 152 residential lots, 150 of them with a home and 2 vacant, plus the club’s common areas and one district parcel.',
+        'Horseshoe Acres is an unrecorded subdivision together with its Shenandoah Addition, whose corrective plat is recorded at Plat Book 56, Page 115. Together they hold 156 parcels in the county’s records: 152 residential lots, 150 of them with a recorded home and 2 without one, plus the club’s common areas and one district parcel.',
         'Half of the lots fall between 1.11 and 1.42 acres, and the median is 1.27 acres. The smallest is 0.97 acre and the largest 3.19 acres. Recorded years built run from 1971 to 2025, the earliest start of the five Northlake Boulevard estate communities in our guides, so the neighborhood mixes homes from the 1970s with homes built in the 2020s.',
         `On our estates and acreage hub, Horseshoe Acres is listed under ${list(CATEGORIES)}.`,
       ],
@@ -208,7 +208,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in Horseshoe Acres?',
-      a: 'County records show 152 lots: 150 with a home, built from 1971 to 2025, and 2 vacant.',
+      a: 'County records show 152 lots: 150 with a home, built from 1971 to 2025, and 2 with no recorded home.',
     },
     {
       q: 'How big are the lots in Horseshoe Acres?',

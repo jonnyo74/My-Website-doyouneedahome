@@ -111,6 +111,16 @@ const NO_GOLF_MEMBERS = ['steeplechase', 'horseshoe-acres', 'rustic-lakes']
 
 const bears = getEstate('bears-club')
 
+/** "a decade" for ten years, "a year" for one, else "N years". */
+export const yearsPhrase = (n: number) => (n === 10 ? 'a decade' : n === 1 ? 'a year' : `${n} years`)
+
+/** How many lots `more` has against `fewer`, said only as far as the counts bear out. Call it only when more > fewer. */
+export function moreLotsPhrase(more: number, fewer: number): string {
+  if (more > 2 * fewer) return 'more than twice as many lots'
+  if (more === 2 * fewer) return 'twice as many lots'
+  return 'more lots'
+}
+
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
 // ── The comparisons ──────────────────────────────────────────────────────────
@@ -169,13 +179,13 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `On paper the lots are close. Steeplechase’s ${S.lots} lots have a median of ${S.median} acres, with half between ${S.p25} and ${S.p75}; Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75}. Both are unusually even, so when you compare two homes in either, compare the house, its setting and, in Bay Hill, whether the lot touches the course.`,
           `The houses span similar decades: recorded years built run from ${S.from} to ${S.to} in Steeplechase and from ${B.from} to ${B.to} in Bay Hill Estates. So in either community a buyer can weigh renovating an older house, buying a newer one or building, and every route leads back to the association’s building rules and the septic system.`,
-          `For building, the vacant-lot counts look further apart than they are. Steeplechase has ${S.vacant} vacant lots on the county roll. Bay Hill Estates has ${B.vacant}, but ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023, where the City approved a revised site plan in 2025 for 34 home sites with a planned water and sewer system for that section. Outside that section, Bay Hill Estates has ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} vacant lots. Ask what will be built in the new section, and when.`,
+          `For building, the counts of lots without a home look further apart than they are. Steeplechase has ${S.vacant} lots with no recorded home. Bay Hill Estates has ${B.vacant}, but ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023, where the City approved a revised site plan in 2025 for 34 home sites with a planned water and sewer system for that section. Outside that section, Bay Hill Estates has ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} lots with no recorded home. Ask what will be built in the new section, and when.`,
         ],
       },
       {
         heading: 'Horses: ask before you plan a barn in either',
         paragraphs: [
-          'Every Steeplechase lot is zoned RE (Residential Estate) on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use not listed for a district may not be established there.',
+          'Every Steeplechase lot is zoned RE (Residential Estate) on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)).',
           'Bay Hill Estates is zoned RL-3 under a planned unit development, and in a PUD the City’s approval governs which uses are allowed, so whether horses may be kept there is a question for the City. In both, the association’s recorded documents can add rules of their own. For a private stable, look at Rustic Lakes, beside Bay Hill Estates, where the City’s zoning is AR and AE.',
         ],
         links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use' }],
@@ -211,7 +221,7 @@ export const COMPARISONS: Comparison[] = [
       description:
         'Steeplechase or Horseshoe Acres? Two neighboring Palm Beach Gardens acre-lot communities compared: lot sizes, home ages, the gate, associations, zoning, septic.',
     },
-    intro: `Steeplechase and Horseshoe Acres share a boundary beside Northlake Boulevard, and in the records they differ in ways that matter to a buyer. Horseshoe Acres has the bigger lots, at a median of ${H.median} acres against ${S.median}, and the older first homes; Steeplechase has the guard gate and more than twice as many lots. Both sit in the same zoning district, take water from the same utility and have no golf course inside. Here is how the two compare, and what each difference means before you write an offer.`,
+    intro: `Steeplechase and Horseshoe Acres share a boundary beside Northlake Boulevard, and in the records they differ in ways that matter to a buyer. Horseshoe Acres has the bigger lots, at a median of ${H.median} acres against ${S.median}, and the older first homes; Steeplechase has the guard gate${S.lots > H.lots ? ` and ${moreLotsPhrase(S.lots, H.lots)}` : ''}. Both sit in the same zoning district, take water from the same utility and have no golf course inside. Here is how the two compare, and what each difference means before you write an offer.`,
     takeaways: [
       {
         title: 'More ground in Horseshoe Acres',
@@ -235,8 +245,8 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Lots and houses',
         paragraphs: [
           `Horseshoe Acres has the larger lots. Its median is ${H.median} acres against Steeplechase’s ${S.median}, half of its lots measure ${H.p25} to ${H.p75} acres against ${S.p25} to ${S.p75}, and its largest is ${H.max} acres against ${S.max}. Steeplechase’s lots are the more uniform of the two. The communities differ in size too: Steeplechase has ${S.lots} lots and Horseshoe Acres ${H.lots}.`,
-          `Horseshoe Acres is the older of the two. Its first recorded home was built in ${H.from}, a decade before Steeplechase’s first in ${S.from}, and the newest recorded homes in both date from ${S.to === H.to ? S.to : `${H.to} and ${S.to}`}. An older house on an acre or more raises the same choice in each, between renovating and replacing, and both choices come back to the recorded rules, the City’s zoning and the septic system.`,
-          `Little land is left in either. The county roll shows ${S.vacant} Steeplechase lots and ${H.vacant} in Horseshoe Acres without a home, so a vacant lot is the exception in both.`,
+          `Horseshoe Acres is the older of the two. Its first recorded home was built in ${H.from}, ${yearsPhrase(S.from - H.from)} before Steeplechase’s first in ${S.from}, and the newest recorded homes in both date from ${S.to === H.to ? S.to : `${H.to} and ${S.to}`}. An older house on an acre or more raises the same choice in each, between renovating and replacing, and both choices come back to the recorded rules, the City’s zoning and the septic system.`,
+          `Little land is left in either. County records show ${S.vacant} Steeplechase lots and ${H.vacant} in Horseshoe Acres with no recorded home, so a lot to build on is the exception in both.`,
         ],
       },
       {
@@ -250,7 +260,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Horses: the same answer in both',
         paragraphs: [
-          'Despite the Horseshoe name, every lot in both communities is zoned RE (Residential Estate) on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use not listed for a district may not be established there. On the county roll, none of the Horseshoe Acres parcels is classed as agricultural or equestrian.',
+          'Despite the Horseshoe name, every lot in both communities is zoned RE (Residential Estate) on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)). On the county roll, none of the Horseshoe Acres parcels is classed as agricultural or equestrian.',
           'Where a house in either comes with a barn, paddock or stalls, check its status with the City before relying on it, and read the recorded covenants or restrictions. For a private stable, look at Rustic Lakes, further west, where the City’s zoning is AR and AE.',
         ],
         links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use' }],
@@ -300,7 +310,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         title: 'Newer houses in The Preserve',
-        text: `Every Preserve home was built from ${P.from} to ${P.to}. Bay Hill Estates’ homes run from ${B.from} to ${B.to}, and ${B.vacant} of its lots are vacant, against none in The Preserve.`,
+        text: `Every Preserve home was built from ${P.from} to ${P.to}. Bay Hill Estates’ homes run from ${B.from} to ${B.to}, and ${B.vacant} of its lots have no recorded home, against none in The Preserve.`,
       },
       {
         title: 'A course through one, a parcel in the other',
@@ -324,7 +334,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `The Preserve’s ${P.lots} lots have a median of ${P.median} acre, with half between ${P.p25} and ${P.p75} and the largest at ${P.max} acres. Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75} and the largest at ${B.max} acres. On a typical lot, Bay Hill has about twice the ground.`,
           `The ages differ too. Every Preserve home was built between ${P.from} and ${P.to}, so the houses are close in age. Bay Hill’s homes span ${B.from} to ${B.to}, so the choice there runs from an older house to renovate to a newer one.`,
-          `Only Bay Hill Estates has land to build on. The Preserve has no vacant lot on the county roll. Bay Hill has ${B.vacant}, ${BAY_HILL_NEW_SECTION_VACANT} of them in its newest section, held by one developer and its principals since 2023, where the City approved a revised site plan in 2025 for 34 home sites; ask what will be built there and when.`,
+          `Only Bay Hill Estates has land to build on. Every Preserve lot has a recorded home. Bay Hill has ${B.vacant} lots with no recorded home, ${BAY_HILL_NEW_SECTION_VACANT} of them in its newest section, held by one developer and its principals since 2023, where the City approved a revised site plan in 2025 for 34 home sites; ask what will be built there and when.`,
         ],
       },
       {
@@ -353,7 +363,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Water, sewer and location',
         paragraphs: [
-          `Palm Beach County Water Utilities serves both: by the utility’s own records, as the Florida Department of Health’s inventory holds them, every home in each is on county water, all ${B.homes} in Bay Hill Estates and all ${P.homes} in The Preserve.`,
+          `Both are in Palm Beach County Water Utilities’ service area, and the Health Department’s inventory lists every home in each on public water, from the utility’s own records: all ${B.homes} in Bay Hill Estates, from records dated 2014 and 2017, and all ${P.homes} in The Preserve.`,
           'Sewer is a question in both. As of the City’s 2017 review, its engineer’s map labelled the Bay Hill Estates area water and fire flow only, with septic, and the Health Department’s inventory holds septic permits for 65 Bay Hill homes. For a Preserve home, ask whether it is on county sewer or septic, and for the account or permit that shows it.',
           `Both lie inside the City of Palm Beach Gardens and carry West Palm Beach mailing addresses, ZIP 33412. Bay Hill Estates meets Northlake Boulevard at its north end; Orange Boulevard is The Preserve’s nearest major road. By free-flow estimate, Palm Beach Gardens City Hall is about ${B.miles} miles and ${B.minutes} minutes from Bay Hill Estates and ${P.miles} miles and ${P.minutes} minutes from The Preserve.`,
         ],
