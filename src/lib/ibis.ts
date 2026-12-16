@@ -374,7 +374,7 @@ export const COURSES: Course[] = [
     yards: '7,345 (the club); 7,350 in one article',
     rating: '75.8 / 142',
     character: 'Wraps the neighborhoods nearest the clubhouse, from Quail Meadow to Ibis Isle.',
-    history: 'Renovated by Chris Cochran of Nicklaus Design. We could not confirm the year it reopened.',
+    history: 'Renovated by Chris Cochran of Nicklaus Design. Ask the club when it reopened.',
   },
   {
     key: 'Tradition',

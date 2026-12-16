@@ -13,7 +13,7 @@
 //  * Panther National has its own page. Nothing here restates its membership terms.
 
 import { FACTS_DATE, FACTS_ISO, NEIGHBORHOODS, COUNTY_DATE } from './avenirNeighborhoods'
-import { CDD_CLUBHOUSE, CDD_OM, CDD_YEAR, CLUBHOUSE_CHARGED, MILLAGE, cddSpan, clubhouseTotal, hoaSpan, usd, usd2 } from './avenirCosts'
+import { CDD_YEAR, CLUBHOUSE_CHARGED, MILLAGE, usd } from './avenirCosts'
 import { ACCESS_SUMMARY, AMENITY_URLS, BLUE_HERON, GREAT_EGRET, TOWN_CENTER_LISTED, TOWN_CENTER_OPEN, TOWN_CENTER_SUMMARY } from './avenirAmenities'
 
 const NAMES: Record<string, string> = Object.fromEntries(NEIGHBORHOODS.map((n) => [n.key, n.name]))
@@ -102,15 +102,15 @@ export const BUILDER_GUIDE: { heading: string; body: string }[] = [
 export const COST_NOTES: { heading: string; body: string }[] = [
   {
     heading: 'The CDD assessment',
-    body: `The Avenir Community Development District levies an annual assessment on each lot, shown on the property tax bill. It has two parts: operations and maintenance (O&M, which is not debt) and debt service on the bonds that paid for infrastructure. For ${CDD_FY} the budgeted O&M is ${usd2(CDD_OM)} per unit, and the debt service varies by neighborhood and lot size. The amounts below are gross, meaning before the early-payment discount and including the county’s collection fees. Source: the district’s final budget.`,
+    body: `The Avenir Community Development District levies a yearly assessment on each lot, shown on the property tax bill. It has two parts: operations and maintenance, and debt service on the bonds that paid for roads and other infrastructure. The amount depends on the neighborhood and lot size. The District’s ${CDD_FY} budget lists each one, and the seller’s tax bill shows what a specific home pays.`,
   },
   {
     heading: 'The clubhouse assessment is not universal',
-    body: `The CDD’s Avenir Clubhouse adds an operations assessment (${usd2(CDD_CLUBHOUSE.om)}) and a debt assessment (${usd2(CDD_CLUBHOUSE.debt)}) only on the Phase 1 and 2 parcels: Watermark, La Terre, Windgate, Coral Isles, Essex, Avondale and Solana Bay. Regency, Apex, Esprit, L’Ambiance, Longview, Stone Gate, Lake Ridge, Orchid Isles and Panther National are not charged it. That one line adds about ${usd(clubhouseTotal())} a year (${usd2(CDD_CLUBHOUSE.om)} plus ${usd2(CDD_CLUBHOUSE.debt)}).`,
+    body: 'The District’s Avenir Clubhouse adds its own operations and debt lines only on the Phase 1 and 2 parcels: Watermark, La Terre, Windgate, Coral Isles, Essex, Avondale and Solana Bay. Regency, Apex, Esprit, L’Ambiance, Longview, Stone Gate, Lake Ridge, Orchid Isles and Panther National are not charged it.',
   },
   {
     heading: 'Association dues',
-    body: 'Each neighborhood has its own association, and the dues cover different things. The figures in the table are estimates drawn from recent listings and closed sales, not association budgets. A dash means no reliable figure is available. Ask for the current budget and the most recent financial statement before you contract.',
+    body: 'Each neighborhood has its own association, and the dues cover different things. Ask for the current budget, what the dues cover and the most recent financial statement before you contract.',
   },
   {
     heading: 'Property tax and new construction',
@@ -127,7 +127,6 @@ export const COST_NOTES: { heading: string; body: string }[] = [
 ]
 
 /** Prepayment, per-lot principal and association statements were not found. */
-export const COST_SOURCE_NOTE = `CDD figures: ${CDD_FY} final budget, published ${CDD_YEAR.published}. Gross of the 4% early-payment discount and two 1% county collection fees.`
 
 // ── Amenities ────────────────────────────────────────────────────────────
 
@@ -136,7 +135,7 @@ export const AMENITY_GROUPS: { heading: string; intro: string; items: { name: st
     heading: 'Master community clubhouses',
     intro: ACCESS_SUMMARY,
     items: [
-      { name: `${BLUE_HERON.name} (${BLUE_HERON.aka}), ${BLUE_HERON.address}`, text: `${BLUE_HERON.sqft} with ${BLUE_HERON.features}. Opened ${BLUE_HERON.opened}. It is operated by the community development district and serves the neighborhoods that pay the Avenir Clubhouse assessment: ${CLUBHOUSE_CHARGED.map((k) => NAMES[k] ?? k).join(', ')}. Designated renters and non-resident patrons may use it by fee (${BLUE_HERON.fee} for non-resident patrons, per the district’s fee schedule).`, status: 'Open' },
+      { name: `${BLUE_HERON.name} (${BLUE_HERON.aka}), ${BLUE_HERON.address}`, text: `${BLUE_HERON.sqft} with ${BLUE_HERON.features}. Opened ${BLUE_HERON.opened}. It is operated by the community development district and serves the neighborhoods that pay the Avenir Clubhouse assessment: ${CLUBHOUSE_CHARGED.map((k) => NAMES[k] ?? k).join(', ')}. Designated renters and non-resident patrons may use it for a fee set in the district’s fee schedule.`, status: 'Open' },
       { name: `${GREAT_EGRET.name}, western Avenir`, text: `${GREAT_EGRET.acres} acres with ${GREAT_EGRET.features}. Opened in ${GREAT_EGRET.opened} and described by the developer as serving ${GREAT_EGRET.serves}. Builders state resident access for Apex, Esprit, L’Ambiance and Orchid Isles. The developer notes that access is not automatic in every neighborhood and is set by each neighborhood’s documents, and eligibility terms for the other neighborhoods have not been published, so confirm access in writing.`, status: 'Open' },
     ],
   },
@@ -209,15 +208,15 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How much does it cost to live in Avenir?',
-    a: `It depends on the neighborhood. Each lot pays the CDD assessment, shown on the tax bill, plus its own association dues. On the ${CDD_FY} budget, total annual CDD assessments run from about ${usd(cddSpan().min)} in Regency and Apex (50 ft lots) to about ${usd(cddSpan().max)} on the largest Panther National lots, before the early-payment discount. Add property tax, insurance and any club cost. See the cost table on this page.`,
+    a: 'It depends on the neighborhood. Each lot pays the District assessment, shown on the tax bill, plus its own association dues, and then property tax, insurance and any club cost. The Phase 1 and 2 neighborhoods also pay toward the Avenir Clubhouse. Ask us to line these up for a specific home.',
   },
   {
     q: 'What are Avenir’s CDD fees?',
-    a: `The district’s ${CDD_FY} budgeted operations and maintenance assessment is ${usd2(CDD_OM)} per unit. Debt service varies by neighborhood and lot size, and the Avenir Clubhouse assessment applies only to the Phase 1 and 2 parcels. The per-neighborhood totals are in the cost table, taken from the district’s final budget.`,
+    a: `They are yearly District assessments on the property tax bill, covering operations and debt service. They vary by neighborhood and lot size, and the Avenir Clubhouse lines apply only to the Phase 1 and 2 parcels. The District’s ${CDD_FY} budget lists each one.`,
   },
   {
     q: 'Are HOA fees different by neighborhood?',
-    a: `Yes. Each neighborhood has its own association. The monthly figures we see range from about ${usd(hoaSpan().min)} to ${usd(hoaSpan().max)}. They are estimates from recent listings and closed sales, not association budgets, and some neighborhoods have no reliable figure yet. Ask for the current budget for the exact home.`,
+    a: 'Yes. Each neighborhood has its own association, and what the dues cover differs. Ask for the current budget for the exact home.',
   },
   {
     q: 'Does Avenir have 55+ communities?',

@@ -42,17 +42,6 @@ function A({ href, className, children }: { href: string; className?: string; ch
 }
 
 function Figure({ p }: { p: GuidePhoto }) {
-  if (p.placeholder) {
-    return (
-      <figure className="overflow-hidden rounded-2xl border-2 border-dashed border-slate-400 bg-slate-50">
-        <div role="img" aria-label={`Photo placeholder: ${p.alt}`} className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1 px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-700">Photo placeholder</p>
-          <p className="text-sm leading-6 text-slate-700">{p.alt}</p>
-        </div>
-        <figcaption className="px-4 py-2 text-xs leading-5 text-slate-600">{p.caption}</figcaption>
-      </figure>
-    )
-  }
   return (
     <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
       <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw" loading="lazy" className="aspect-[4/3] w-full object-cover" />
@@ -128,7 +117,7 @@ export default function LocalGuideLanding({
     name: guide.meta.title,
     description: guide.meta.description,
     dateModified: guide.dateModified,
-    ...(guide.hero.placeholder ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}${encodeURI(guide.hero.src)}`, caption: guide.hero.alt } }),
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}${encodeURI(guide.hero.src)}`, caption: guide.hero.alt },
     about: {
       '@type': 'Place',
       name,
@@ -148,19 +137,10 @@ export default function LocalGuideLanding({
 
       <section className="border-b border-slate-200 bg-gradient-to-b from-sky-50 via-amber-50/50 to-white">
         <div className={`relative w-full sm:aspect-[21/9] ${district ? 'aspect-[2/1] sm:max-h-[420px]' : 'aspect-[4/3] sm:max-h-[560px]'}`}>
-          {guide.hero.placeholder ? (
-            <div role="img" aria-label={`Photo placeholder: ${guide.hero.alt}`} className="absolute inset-0 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-400 bg-slate-100 px-6 text-center">
-              <p className="text-sm font-bold uppercase tracking-widest text-slate-700">Hero photo placeholder</p>
-              <p className="max-w-xl text-base leading-7 text-slate-700">{guide.hero.alt}</p>
-            </div>
-          ) : (
-            <>
-              <Image src={guide.hero.src} alt={guide.hero.alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" style={guide.hero.position ? { objectPosition: guide.hero.position } : undefined} />
-              <p className="absolute bottom-2 right-3 max-w-[92%] rounded bg-white/85 px-2 py-0.5 text-[11px] text-slate-700">
-                {guide.hero.caption ? `${guide.hero.caption} ` : ''}{guide.hero.credit}
-              </p>
-            </>
-          )}
+          <Image src={guide.hero.src} alt={guide.hero.alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" style={guide.hero.position ? { objectPosition: guide.hero.position } : undefined} />
+          <p className="absolute bottom-2 right-3 max-w-[92%] rounded bg-white/85 px-2 py-0.5 text-[11px] text-slate-700">
+            {guide.hero.caption ? `${guide.hero.caption} ` : ''}{guide.hero.credit}
+          </p>
         </div>
         <div className={`${wrap} px-6 sm:px-8 ${district ? 'pb-6 pt-5 sm:pt-8' : 'pb-10 pt-8 sm:pt-12'}`}>
           <nav aria-label="Breadcrumb" className="mb-5">
@@ -386,7 +366,7 @@ export default function LocalGuideLanding({
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="authors-heading" className={h2}>Local guidance from DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} compareLink={Boolean(guide.club)} clubNote={!district} /></div>
+          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} compareLink={Boolean(guide.club)} clubNote={!district && !guide.residentAuthor} /></div>
         </div>
       </section>
 

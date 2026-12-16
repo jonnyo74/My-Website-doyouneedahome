@@ -14,7 +14,7 @@ import { btnOutline, btnPrimary, card, eyebrow, h2, h3, lead, section, summaryCl
 import { scopeSearch } from '@/lib/abacoaScopes'
 import { avenirSearchUrl } from '@/lib/avenirScope'
 import { STATUS_LABELS, countyOf, getNeighborhood } from '@/lib/avenirNeighborhoods'
-import { CDD_CLUBHOUSE, CDD_OM, CDD_YEAR, MILLAGE } from '@/lib/avenirCosts'
+import { CDD_YEAR, MILLAGE } from '@/lib/avenirCosts'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
 import { AVENIR_SOLD, avenirHoodSold } from '@/lib/avenirSold'
 import type { HoodPage } from '@/lib/avenirHoods/types'
@@ -32,7 +32,6 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 const HUB = '/communities/avenir'
 
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
-const money2 = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const nf = (n: number) => n.toLocaleString('en-US')
 const Pill = ({ cls, children }: { cls: string; children: React.ReactNode }) => (
   <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cls}`}>{children}</span>
@@ -100,16 +99,11 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
     ['#faqs', 'FAQs'],
   ]
 
-  // Annual cost breakdown: total from the registry, the clubhouse lines only
-  // where the registry's total includes them, debt service by subtraction.
-  const clubhouse = page.costs.clubhouseCharged ? CDD_CLUBHOUSE.om + CDD_CLUBHOUSE.debt : 0
-  const cdd = (reg.cdd ?? []).map((r) => ({ label: r.label, total: r.total, debt: Math.round((r.total - CDD_OM - clubhouse) * 100) / 100 }))
-  const hoaYear = page.costs.hoaMonthly ? page.costs.hoaMonthly * 12 : null
-  const cddTotals = cdd.map((r) => r.total)
+  const lotTypes = reg.cdd ?? []
   const sellerCarry = [
-    hoaYear ? `HOA of about ${money(page.costs.hoaMonthly!)} a month (${money(hoaYear)} a year, ${page.costs.hoaAsOf})` : null,
-    cddTotals.length ? `a District charge of about ${money(Math.min(...cddTotals))}${Math.max(...cddTotals) > Math.min(...cddTotals) ? ` to ${money(Math.max(...cddTotals))}` : ''} a year` : null,
-    page.costs.clubhouseCharged ? 'a clubhouse assessment inside that District charge' : null,
+    'the HOA dues',
+    lotTypes.length ? 'the District charge on the tax bill' : null,
+    page.costs.clubhouseCharged ? 'the clubhouse assessment inside that District charge' : null,
   ].filter(Boolean)
   const taxPer100k = Math.round((100_000 * MILLAGE.mills) / 1000)
 
@@ -339,43 +333,23 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           <h2 id="ah-costs" className={h2}>What it costs to own in {page.name}</h2>
           <p className={lead}>{page.costs.intro}</p>
 
-          <h3 className={`mt-10 ${h3}`}>Annual CDD assessment, {CDD_YEAR.fy}</h3>
-          <ScrollTable label={`${page.name} annual CDD assessment by lot type`} className="mt-4">
-            <table className="w-full min-w-[34rem] divide-y divide-slate-200 text-left">
-              <caption className="sr-only">Annual CDD operations, debt service and total by lot type</caption>
-              <thead className="bg-slate-50"><tr>
-                <th scope="col" className={th}>Lot or parcel</th>
-                <th scope="col" className={`${th} text-right`}>Operations and maintenance</th>
-                {clubhouse > 0 && <th scope="col" className={`${th} text-right`}>Clubhouse (ops + debt)</th>}
-                <th scope="col" className={`${th} text-right`}>Debt service</th>
-                <th scope="col" className={`${th} text-right`}>Total per year</th>
-                <th scope="col" className={`${th} text-right`}>Per month</th>
-              </tr></thead>
-              <tbody className="divide-y divide-slate-100">
-                {cdd.map((r) => (
-                  <tr key={r.label}>
-                    <th scope="row" className={`${td} font-semibold`}>{r.label}</th>
-                    <td className={`${td} text-right tabular-nums`}>{money2(CDD_OM)}</td>
-                    {clubhouse > 0 && <td className={`${td} text-right tabular-nums`}>{money2(clubhouse)}</td>}
-                    <td className={`${td} text-right tabular-nums`}>{money2(r.debt)}</td>
-                    <td className={`${td} text-right font-semibold tabular-nums`}>{money2(r.total)}</td>
-                    <td className={`${td} text-right tabular-nums`}>{money2(r.total / 12)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </ScrollTable>
-          <p className="mt-3 text-xs leading-5 text-slate-600">
-            Source: <ExtLink href={CDD_YEAR.sourceUrl} {...ext} className={textLink}>{CDD_YEAR.sourceLabel}</ExtLink>, published {CDD_YEAR.published}. Totals are before the early-payment discount and include the county’s collection fees. Debt service is the part of the total not allocated to operations{clubhouse > 0 ? ' or the clubhouse' : ''}. The assessment appears on the property tax bill as a non-ad valorem charge.
-          </p>
-          {page.costs.lotNote && <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{page.costs.lotNote}</p>}
+          {lotTypes.length > 0 && (
+            <>
+              <h3 className={`mt-10 ${h3}`}>The District (CDD) charge, {CDD_YEAR.fy}</h3>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">
+                The District bills these separately: {lotTypes.join('; ')}. It appears on the property tax bill and includes debt service{page.costs.clubhouseCharged ? ' and the Avenir Clubhouse lines' : ''}. Find the current amount for a specific lot on its tax bill or in the{' '}
+                <ExtLink href={CDD_YEAR.sourceUrl} {...ext} className={textLink}>{CDD_YEAR.sourceLabel}</ExtLink>, published {CDD_YEAR.published}.
+              </p>
+              {page.costs.lotNote && <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{page.costs.lotNote}</p>}
+            </>
+          )}
 
           <h3 className={`mt-12 ${h3}`}>Every cost in one place</h3>
           <ScrollTable label={`${page.name} cost of ownership summary`} className="mt-4">
             <table className="w-full min-w-[36rem] divide-y divide-slate-200 text-left">
-              <caption className="sr-only">Cost items with amount, period and notes</caption>
+              <caption className="sr-only">Cost items, how each is set, period and notes</caption>
               <thead className="bg-slate-50"><tr>
-                {['Cost', 'Amount', 'Period', 'Note'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
+                {['Cost', 'How it is set', 'Period', 'Note'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
               </tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {page.costs.rows.map((r) => (
@@ -390,17 +364,12 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             </table>
           </ScrollTable>
 
-          {cdd.length > 0 && (
-            <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <h3 className="font-serif text-xl font-semibold text-slate-900">An illustration, not a quote</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-700">
-                {hoaYear && <>HOA at {money(page.costs.hoaMonthly!)} a month is {money(hoaYear)} a year (an estimate based on {page.costs.hoaAsOf}; confirm the current figure with the association). </>}
-                CDD runs {cdd.length > 1 ? `${money(Math.min(...cdd.map((c) => c.total)))} to ${money(Math.max(...cdd.map((c) => c.total)))}` : money(cdd[0].total)} a year.{' '}
-                {hoaYear && <>Together that is {money(hoaYear + Math.min(...cdd.map((c) => c.total)))}{cdd.length > 1 ? ` to ${money(hoaYear + Math.max(...cdd.map((c) => c.total)))}` : ''} a year before property tax, insurance and any club cost. </>}
-                Property tax is separate and is not in those figures. At the {MILLAGE.year} Palm Beach Gardens millage of {MILLAGE.mills}, each $100,000 of taxable value costs about {money(taxPer100k)} a year before exemptions. Which tax code applies to a given lot, the homestead exemption and assessment limits all change that, so ask us to run the numbers for a specific home.
-              </p>
-            </div>
-          )}
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <h3 className="font-serif text-xl font-semibold text-slate-900">Ask us to line up a specific home</h3>
+            <p className="mt-2 text-sm leading-7 text-slate-700">
+              Ask for the current HOA budget, the District line on the seller’s tax bill and any club cost. Property tax is separate: at the {MILLAGE.year} Palm Beach Gardens millage of {MILLAGE.mills}, each $100,000 of taxable value costs about {money(taxPer100k)} a year before exemptions. Which tax code applies to a given lot, the homestead exemption and assessment limits all change that.
+            </p>
+          </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {page.costs.extra.map((b) => (
@@ -451,7 +420,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           <h2 id="ah-sell" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">What Is Your {page.name} Home Worth?</h2>
           <p className="mt-4 max-w-3xl leading-8 text-white/90">Recent closings are the comparison a buyer will use on your price. A valuation for your {page.name} home reads them against your plan, lot, finishes and timing, not against a neighborhood average.</p>
           {page.listings.scope && sellerCarry.length > 0 && (
-            <p className="mt-4 max-w-3xl leading-8 text-white/90">Buyers in {page.name} also add up the yearly carry before they bid: {sellerCarry.join(', ')}. Expect those figures to sit next to your price, so we line them up with the builder’s before you list.</p>
+            <p className="mt-4 max-w-3xl leading-8 text-white/90">Buyers in {page.name} also add up the yearly carry before they bid: {sellerCarry.join(', ')}. Expect those costs to sit next to your price, so we line them up with the builder’s before you list.</p>
           )}
           <p className="mt-4 max-w-3xl leading-8 text-white/90">{page.seller.intro}</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">

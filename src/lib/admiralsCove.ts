@@ -263,7 +263,7 @@ export const MEMBERSHIP_STRUCTURE: { title: string; body: string }[] = [
   },
   {
     title: 'Marina dockage is separate',
-    body: 'Dockage at the club marina is not a membership category on the fee schedule. The club takes inquiries for annual, seasonal and transient dockage and quotes rates through its marina office. We could not confirm from the club who is eligible for a slip, so ask before you count on one.',
+    body: 'Dockage at the club marina is not a membership category on the fee schedule. The club takes inquiries for annual, seasonal and transient dockage and quotes rates through its marina office. Ask the marina office who is eligible for a slip before you count on one.',
   },
   {
     title: 'The Yacht Club',
@@ -414,7 +414,7 @@ export const DUE_DILIGENCE: { title: string; body: string; link?: { label: strin
   },
   {
     title: 'Seawall, dock and water depth',
-    body: 'Have a marine contractor inspect the seawall and dock. Ask for permits and for the depth at the dock at low water. We could not confirm from a public source who dredges the canals or how the cost is shared, so put that question to the master association.',
+    body: 'Have a marine contractor inspect the seawall and dock. Ask for permits and for the depth at the dock at low water. Ask who dredges the canals and how the cost is shared, and put that question to the master association.',
     link: { label: 'Master POA dock rules', url: URLS.mpoaDocks },
   },
   {
@@ -529,7 +529,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can buyers choose their membership category?',
-    a: 'The club’s schedule lists four: Golf, Sports, Tennis and Social. Whether every category is open to a new member at a given time, and whether a particular property carries a minimum, are questions for the club. We could not confirm a wait list or the rules for changing category from a public source.',
+    a: 'The club’s schedule lists four: Golf, Sports, Tennis and Social. Whether every category is open to a new member at a given time, and whether a particular property carries a minimum, are questions for the club. Ask, too, about any wait list and the rules for changing category.',
   },
   {
     q: 'What is the difference between the East Side and Golf Village?',
@@ -545,7 +545,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Can residents without a waterfront home keep a boat at the marina?',
-    a: 'The club takes dockage inquiries for annual, seasonal and transient stays. We could not confirm from the club who is eligible, whether there is a wait, or how slips are allocated. Ask the marina office before you buy on the assumption that a slip will be available.',
+    a: 'The club takes dockage inquiries for annual, seasonal and transient stays. Ask the marina office who is eligible, whether there is a wait and how slips are allocated before you buy on the assumption that a slip will be available.',
   },
   {
     q: 'Are there condominiums in Admirals Cove?',

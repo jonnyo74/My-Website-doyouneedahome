@@ -1,5 +1,7 @@
 # Historic neighborhood playbook
 
+> **Copy follows [editorial-standards.md](editorial-standards.md).** Where this document and that one differ on voice or wording, that one wins.
+
 Mandatory for every DYNAH historic neighborhood page and hub. West Palm Beach is
 the first ecosystem. The same rules apply to Lake Worth Beach, Delray Beach, Boca
 Raton and any later city.

@@ -138,7 +138,7 @@ export const DUE_DILIGENCE: { title: string; body: string; link?: { label: strin
   {
     title: 'Beach Club membership',
     body:
-      'County records show the club parcel is owned by Jupiter Inlet Beach Club Inc., not by the Town. The Town does not publish the club’s membership terms, and we could not confirm them from a public source. Ask the club, in writing, whether a buyer of that address can join, what it costs, and whether there is a wait. Do not assume a membership transfers with a house.',
+      'County records show the club parcel is owned by Jupiter Inlet Beach Club Inc., not by the Town. The Town does not publish the club’s membership terms, so the club is the place to ask. Ask the club, in writing, whether a buyer of that address can join, what it costs, and whether there is a wait. Do not assume a membership transfers with a house.',
   },
   {
     title: 'Elevation and insurance',
@@ -186,7 +186,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Does a home come with Jupiter Inlet Beach Club membership?',
-    a: 'Do not assume so. The club is a private corporation that owns its own land at 244 Ocean Drive. Its membership terms are not published by the Town, and we could not confirm them from a public source. Ask the club in writing before you rely on it.',
+    a: 'Do not assume so. The club is a private corporation that owns its own land at 244 Ocean Drive. Its membership terms are not published by the Town, so the club is the place to ask. Ask the club in writing before you rely on it.',
   },
   {
     q: 'Can I tear down and rebuild?',

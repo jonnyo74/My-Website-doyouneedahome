@@ -1,5 +1,5 @@
 import type { HoodPage } from './types.ts'
-import { HOA, clubhouseCharged, resolveCostTokens } from '../avenirCosts.ts'
+import { clubhouseCharged, resolveCostTokens } from '../avenirCosts.ts'
 import { APEX } from './apex.ts'
 import { CORAL_ISLES } from './coral-isles.ts'
 import { AVONDALE } from './avondale.ts'
@@ -12,15 +12,10 @@ import { WATERMARK } from './watermark.ts'
 import { WINDGATE } from './windgate.ts'
 import { LA_TERRE } from './la-terre.ts'
 
-// Cost figures in the modules are tokens ({{cdd:apex:0}}, {{hoa:apex}}) resolved here from
-// avenirCosts.ts, so a figure is typed once. The HOA headline and the clubhouse flag also come from there.
+// Shared facts in the modules are tokens ({{bldp:apex}}) resolved here. The clubhouse flag comes from avenirCosts.ts.
 const finish = (page: HoodPage): HoodPage => {
   const done = resolveCostTokens(page)
-  const hoa = HOA[page.key]
-  return {
-    ...done,
-    costs: { ...done.costs, hoaMonthly: hoa?.headline ?? undefined, hoaAsOf: hoa?.headline != null ? hoa.asOf : undefined, clubhouseCharged: clubhouseCharged(page.key) },
-  }
+  return { ...done, costs: { ...done.costs, clubhouseCharged: clubhouseCharged(page.key) } }
 }
 
 // Priority order from the Phase 2 brief, then the Phase 3 resale neighborhoods.

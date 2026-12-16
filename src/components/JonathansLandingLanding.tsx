@@ -926,7 +926,7 @@ export default function JonathansLandingLanding() {
           <p className={eyebrow}>Research and sources</p>
           <h2 id="jl-sources" className={h2}>Where this page’s facts come from</h2>
           <details className="group mt-5">
-            <summary className={summaryCls}>Sources and what we could not confirm</summary>
+            <summary className={summaryCls}>Sources and questions to ask</summary>
             <div className="mt-6">
               <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={REVIEWED.records} />
             </div>

@@ -133,7 +133,7 @@ export const OFFERS: Record<OfferKey, OfferDefinition> = {
         hint: 'Either one is fine.',
       },
     ],
-    reassurance: 'We will tell you what we could and could not confirm. No obligation.',
+    reassurance: 'We will tell you what we found and what is still worth asking. No obligation.',
     successTitle: 'Got it. We will review the building.',
     successBody:
       'Christine or John will email a brief summary of what is known about dues, reserves, assessments and inspections, and what you still need to verify.',

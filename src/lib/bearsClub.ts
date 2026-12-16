@@ -162,7 +162,7 @@ export const AMENITIES: { title: string; body: string }[] = [
 ]
 
 export const AMENITIES_NOTE =
-  'You may see tennis, pools or a spa mentioned on listing sites. We could not verify them from a club or town source, so they are not listed here.'
+  'You may see tennis, pools or a spa mentioned on listing sites. Ask the club which of these it offers today before you count on them.'
 
 // ── Residential collections ──────────────────────────────────────────────
 

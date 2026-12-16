@@ -25,8 +25,8 @@ export const REGENCY: HoodPage = {
     { label: 'Sizes', value: 'Palms 1,883 to 2,421 sq ft; Tradewinds 2,538 to 2,908 sq ft by plan (Toll quotes up to 2,973 on a quick move-in home)', confidence: 'Verified' },
     { label: 'Gated', value: '{{bldg:regency}}', confidence: 'Verified' },
     { label: 'Clubhouse', value: 'The Pearl, 30,000 sq ft, opened December 2022, exclusive to Regency residents per Toll', confidence: 'Verified' },
-    { label: 'Monthly HOA', value: '{{hoar:regency}} on recent listings and sales. Ask the association for the current budget', confidence: 'Reported' },
-    { label: 'Yearly CDD', value: '{{cdd:regency:0}} on 50 ft lots, {{cdd:regency:1}} on 60 ft lots, {{fy}}. No Avenir Clubhouse charge', confidence: 'Verified' },
+    { label: 'HOA', value: 'Yes, through the neighborhood’s own association. Ask for the current budget and what it covers', confidence: 'Reported' },
+    { label: 'District (CDD) charge', value: 'Billed by the District on the property tax bill ({{fy}} budget). Ask for the amount on the specific lot', confidence: 'Verified' },
     { label: 'Builder inventory', value: 'Toll posts quick move-in homes on its own page and they change often. Ask us what is available now', confidence: 'Open' },
     { label: 'New and resale', value: 'Both. Toll sells new homes here and the resale record is deep', confidence: 'Verified' },
   ],
@@ -34,7 +34,7 @@ export const REGENCY: HoodPage = {
     'Regency is the established 55-plus choice in Avenir. Toll Brothers began it in 2019, and its clubhouse, The Pearl, has been open since December 2022, so you can see what residents actually use before you buy. That separates it from Esprit, whose private clubhouse is still planned.',
     'It is a single-story neighborhood. All ten plans are one level, in two collections: Palms, from about 1,880 to 2,420 square feet, and Tradewinds, about 2,540 to 2,910. Toll quotes starting prices from the $670,000s for Palms and the $960,000s for Tradewinds. The resale market gives you a way to buy at a different point on that range.',
     'The age rule deserves a close read. Toll describes Regency as a “55+ active-adult community,” and the City approved it as age-restricted. The percentage of homes that must have a resident 55 or older, the minimum age for others, and the guest and visitor rules are set out in the recorded declaration. If someone in your household is under 55, ask for that document and read it before you contract, not after.',
-    'Money is the other place to look closely. Regency’s District charge is among the lowest in this group, at about {{cdda:regency}} a year, because it has its own clubhouse and is not assessed for the Avenir one. The HOA is the larger number, at roughly {{hoar:regency}} a month on recent listings.',
+    'Money is the other place to look closely. Regency’s District charge is among the lowest in this group, because it has its own clubhouse and is not assessed for the Avenir one. The HOA is usually the larger of the two, so ask for the current budget.',
   ],
   versus: [
     {
@@ -92,14 +92,14 @@ export const REGENCY: HoodPage = {
     intro:
       'Regency’s yearly District charge is relatively low. The HOA is the main recurring cost beyond the mortgage.',
     rows: [
-      { label: 'HOA dues', amount: '{{hoar:regency}} a month ({{hoayrr:regency}} a year)', period: 'per month', note: 'Based on recent listings and sales, October 2026. Ask the association for the current budget and what it covers.', confidence: 'Reported' },
-      { label: 'Community Development District (CDD), gross', amount: '{{cdd:regency:0}} (50 ft) or {{cdd:regency:1}} (60 ft)', period: 'per year', note: '{{fy}} final budget. No Avenir Clubhouse charge, since Regency has its own. On the November tax bill.', confidence: 'Verified' },
+      { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Reported' },
+      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. No Avenir Clubhouse charge. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions. Regency homes pay city taxes like other Palm Beach Gardens addresses.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Quote it for the specific home.', confidence: 'Open' },
       { label: 'Landscaping and exterior', amount: 'Ask the association', period: 'varies', note: 'Listings say lawn care and common areas are covered. Ask the association to confirm what the HOA includes.', confidence: 'Open' },
       { label: 'Builder premiums', amount: 'Lot, options and design studio', period: 'one time', note: 'Toll says buyer-agent commission, where paid, is calculated on the base house price. Ask us how that works for your purchase.', confidence: 'Open' },
     ],
-    lotNote: 'The 60 ft parcel pays about {{cdddiff:regency:0:1}} a year more than the 50 ft parcel.',
+    lotNote: 'The 60 ft parcel is billed somewhat more than the 50 ft parcel.',
     extra: [],
   },
   newConstruction: {
@@ -151,8 +151,8 @@ export const REGENCY: HoodPage = {
     { q: 'Is Regency a 55-plus community?', a: 'Toll describes it as a 55+ active-adult community and the City approved it as age-restricted. The exact occupancy rule is in the recorded declaration. Ask for it before you contract.' },
     { q: 'How many homes are there?', a: '469 single-story homes, per Toll.' },
     { q: 'What does it cost?', a: 'Palms start at $674,995 and Tradewinds at $964,995 before the homesite and options. Quick move-ins are priced separately, and resale results are in the recently sold list on this page.' },
-    { q: 'What is the HOA?', a: 'Recent listings and sales show {{hoar:regency}} a month. Ask the association for the current budget and what it covers.' },
-    { q: 'What is the CDD?', a: '{{cdd:regency:0}} on 50 ft lots and {{cdd:regency:1}} on 60 ft lots a year, {{fy}}. Regency pays no Avenir Clubhouse charge.' },
+    { q: 'What is the HOA?', a: 'The neighborhood has its own association. Ask it for the current budget, what the dues cover and whether a special assessment is pending.' },
+    { q: 'What is the CDD?', a: 'Yes, billed on the property tax bill. Regency pays no Avenir Clubhouse charge because it has its own clubhouse. Check the tax bill or the {{fy}} District budget for the amount on a 50 or 60 ft lot.' },
     { q: 'Do Regency residents use the other Avenir clubhouses?', a: 'Ask in writing whether Regency residents may use them and what it costs.' },
     { q: 'Regency or Esprit?', a: 'Regency’s clubhouse is established and its resale record is deep. Esprit is newer, with a planned private clubhouse and a higher District charge. We lay out the details on the Esprit page.' },
   ],

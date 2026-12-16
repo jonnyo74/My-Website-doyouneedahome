@@ -37,7 +37,6 @@ export const BLUE_HERON = {
   opened: 'March 1, 2022',
   features:
     'a resort-style pool with waterfalls, an eight-person spa, a two-lane lap pool, a kids zone and splash pad, a fitness center, an event hall and clubroom, eight tennis courts, six pickleball courts, a fire pit and event lawns',
-  fee: '$3,727.50 for FY 2025/26',
 } as const
 
 export const GREAT_EGRET = {
@@ -92,7 +91,7 @@ export function blueHeronItem(key: string): AmenityItem {
   }
   return {
     ...base,
-    text: `${where} This parcel is not on the District’s list that pays the Avenir Clubhouse assessment, so access is not included in the yearly District charge. The District’s fee schedule lists a non-resident patron fee (${BLUE_HERON.fee}). Ask the association what applies to a household here.`,
+    text: `${where} This parcel is not on the District’s list that pays the Avenir Clubhouse assessment, so access is not included in the yearly District charge. The District’s fee schedule offers a non-resident patron option for a fee. Ask the association what applies to a household here.`,
     scope: 'Optional or paid',
   }
 }

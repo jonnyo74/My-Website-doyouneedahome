@@ -374,7 +374,7 @@ function NoListings({
                 {scope.name} {noun === 'homes' ? 'listings' : `${noun} listings`} are temporarily unavailable
               </h3>
               <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
-                We could not confirm the current {scope.name} listings, so we are not showing a count. This
+                The current {scope.name} listings did not load, so we are not showing a count. This
                 can happen with a content blocker or a slow connection. The {scope.name} search below uses the
                 same area, or we can send you matching homes directly.
               </p>

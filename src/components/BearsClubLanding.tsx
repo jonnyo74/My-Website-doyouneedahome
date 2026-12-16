@@ -725,7 +725,7 @@ export default function BearsClubLanding() {
             from the MLS.
           </p>
           <details className="group mt-5">
-            <summary className={summaryCls}>Dated sources and what we could not confirm</summary>
+            <summary className={summaryCls}>Dated sources and questions to ask</summary>
             <div className="mt-6">
               <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={REVIEWED.facts} />
             </div>

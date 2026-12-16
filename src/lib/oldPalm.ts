@@ -146,7 +146,7 @@ export const SHORT_COURSE = {
 // ── Capital program ──────────────────────────────────────────────────────
 
 export const CAPITAL_NOTE =
-  'Executive recruitment material for the club has been reported to put recent capital work at about 55 million dollars, covering the clubhouse, course renovation and lifestyle center. We saw that figure only in search excerpts and could not open the document, so treat it as unconfirmed. No source we read places the 2026 short course and range project inside it.'
+  'Executive recruitment material for the club has been reported to put recent capital work at about 55 million dollars, covering the clubhouse, course renovation and lifestyle center. We saw that figure only secondhand, so ask the club before relying on it. No source we read places the 2026 short course and range project inside it.'
 
 export const IMPROVEMENTS: { name: string; detail: string; who: string }[] = [
   { name: 'Clubhouse renovation and expansion', detail: 'The builder describes about 45,000 square feet of work. Lounges were modified and bar and dining space expanded. Interiors by J. Banks Design.', who: 'Hedrick Brothers, CAA ICON, J. Banks' },

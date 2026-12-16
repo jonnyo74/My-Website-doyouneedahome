@@ -25,14 +25,14 @@ export const WINDGATE: HoodPage = {
     { label: 'Built', value: 'Built roughly 2021 to 2023, per listings', confidence: 'Reported' },
     { label: 'Gated', value: '{{bldg:windgate}}', confidence: 'Open' },
     { label: 'Age restriction', value: '{{bldage:windgate}}', confidence: 'Open' },
-    { label: 'Monthly HOA', value: 'Listings show {{hoar:windgate}} a month. Confirm with the association', confidence: 'Reported' },
-    { label: 'Yearly CDD', value: '{{cdd:windgate:0}}, {{fy}}. Includes the clubhouse lines', confidence: 'Verified' },
+    { label: 'HOA', value: 'Yes, through the neighborhood’s own association. Ask for the current budget and what it covers', confidence: 'Reported' },
+    { label: 'District (CDD) charge', value: 'Billed by the District on the property tax bill ({{fy}} budget). Ask for the amount on the specific lot', confidence: 'Verified' },
     { label: 'Clubhouse', value: 'Pays the District’s Avenir Clubhouse assessment (Blue Heron). Ask whether Great Egret access is included', confidence: 'Verified' },
     { label: 'Market', value: 'Resale. The builder is no longer selling here', confidence: 'Open' },
   ],
   about: [
     'Windgate is the larger of Toll Brothers’ two early Avenir neighborhoods by home count, with 119 homes, and the more compact by size. Toll’s plans here run roughly 2,300 to 2,900 square feet in one- and two-story designs, which puts Windgate below Watermark’s larger plans and, in the resale market, usually below it in price too. For many buyers it is the entry point to a Toll home in Avenir.',
-    'The yearly District charge is the number to price first. For {{fy}} the Community Development District bills about {{cdda:windgate}} a year on a Windgate home, which is a little lower than Watermark ({{cdda:watermark}}) and La Terre ({{cdda:la-terre}}). It appears on the November tax bill, so lenders count it. The HOA is the other piece. Listings show it anywhere from {{hoar:windgate}} a month, so get the current number and what it covers from the listing agent in writing before you offer.',
+    'The yearly District charge is the number to price first. The Community Development District bills each Windgate home, a little less than in Watermark or La Terre. It appears on the November tax bill, so lenders count it. The HOA is the other piece. Listings do not agree on it, so get the current number and what it covers from the listing agent in writing before you offer.',
     'Windgate pays the District’s Avenir Clubhouse (Blue Heron) assessment, so residents are on the list for that clubhouse. No clubhouse, pool or court belongs to Windgate alone. Whether Windgate can use the newer Great Egret Clubhouse is not clear, so ask before you assume it.',
     'The builder is no longer selling here, so a Windgate purchase is a resale purchase. The MLS files these homes under several spellings, and many sit only under the generic Avenir plat. The live feed shows the homes the MLS names for Windgate; the full Avenir search shows the rest, and we can search by street for you.',
   ],
@@ -43,11 +43,11 @@ export const WINDGATE: HoodPage = {
     },
     {
       heading: 'Windgate or La Terre',
-      body: 'La Terre is K. Hovnanian’s 92 homes, with plans that reach into the 4,000s. Windgate’s plans are smaller and its yearly District charge a little lower ({{cdda:windgate}} against {{cdda:la-terre}}). Tour a plan in each and compare finishes and lot position.',
+      body: 'La Terre is K. Hovnanian’s 92 homes, with plans that reach into the 4,000s. Windgate’s plans are smaller and its yearly District charge a little lower. Tour a plan in each and compare finishes and lot position.',
     },
     {
       heading: 'Windgate or Avondale',
-      body: 'Avondale has DiVosta building new homes, so you can price a new home against a resale one. Windgate is resale only. Avondale’s District charge runs about {{cdda:avondale}} a year, so the decision turns on plan, lot, price and timing.',
+      body: 'Avondale has DiVosta building new homes, so you can price a new home against a resale one. Windgate is resale only. Avondale carries its own District charge, so the decision turns on plan, lot, price and timing.',
     },
   ],
   homes: {
@@ -80,14 +80,14 @@ export const WINDGATE: HoodPage = {
     intro:
       'Plan on three yearly costs beyond the mortgage: the HOA, the District charge on your tax bill, and property tax and insurance. The District charge comes straight from the District’s budget. Confirm the HOA with the association.',
     rows: [
-      { label: 'HOA dues', amount: '{{hoar:windgate}} a month', period: 'per month', note: 'Listings seen in December 2026 show different amounts, and one lists grounds, pest control and security as included. Confirm the current amount with the association.', confidence: 'Reported' },
-      { label: 'Community Development District (CDD), gross', amount: '{{cdd:windgate:0}}', period: 'per year', note: '{{fy}} final budget, parcel A-3. Includes the Avenir Clubhouse operation and debt lines. On the November tax bill.', confidence: 'Verified' },
+      { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Reported' },
+      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. Includes the Avenir Clubhouse lines and debt service. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Get a quote on the specific home before you contract.', confidence: 'Open' },
       { label: 'Landscaping and internet', amount: 'Ask the association', period: 'varies', note: 'Ask whether yard care and bulk services are in the HOA.', confidence: 'Open' },
     ],
     extra: [
-      { heading: 'Ask for the HOA in writing', body: 'The listing figures differ by almost $100 a month. Ask the listing agent for the current assessment and the association’s budget summary, and for what the dues include, before you write an offer.' },
+      { heading: 'Ask for the HOA in writing', body: 'Listings do not agree on the amount. Ask the listing agent for the current assessment and the association’s budget summary, and for what the dues include, before you write an offer.' },
     ],
   },
   seller: {
@@ -127,8 +127,8 @@ export const WINDGATE: HoodPage = {
     { q: 'Who built Windgate?', a: 'Toll Brothers. Trade press reported Toll’s 2019 purchase of the lots.' },
     { q: 'How many homes are in Windgate?', a: '119 single-family homes, which matches the District’s unit count for parcel A-3.' },
     { q: 'How big are the homes?', a: 'About 2,285 to 2,930 square feet in the original designs, one and two stories. Confirm the heated area on each listing.' },
-    { q: 'What is the CDD?', a: '{{cdd:windgate:0}} a year for {{fy}}, which includes the Avenir Clubhouse lines and debt service. It is on the November tax bill.' },
-    { q: 'What is the HOA?', a: 'Listings show {{hoar:windgate}} a month. Confirm the current amount and what it covers with the association.' },
+    { q: 'What is the CDD?', a: 'Yes. It is on the November tax bill and includes debt service and the Avenir Clubhouse lines. Check the tax bill or the {{fy}} District budget for the amount on a specific home.' },
+    { q: 'What is the HOA?', a: 'The neighborhood has its own association. Ask it for the current budget, what the dues cover and whether a special assessment is pending.' },
     { q: 'Is Windgate gated?', a: 'Brokers and listing records describe it as gated. Confirm the entry and any staffing with the association.' },
     { q: 'Is Windgate 55 and over?', a: 'It is not marketed as an age-restricted neighborhood. See Regency at Avenir or Esprit for Avenir’s 55-plus neighborhoods.' },
     { q: 'Can Windgate residents use the Avenir clubhouses?', a: 'Windgate pays the District’s Avenir Clubhouse (Blue Heron) assessment. Great Egret access is not clear, so ask in writing.' },

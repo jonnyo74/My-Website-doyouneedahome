@@ -11,7 +11,7 @@ import InquiryLink from '@/components/clubCommunity/InquiryLink'
 import CommunitySoldSection from '@/components/CommunitySoldSection'
 import { TOWN_CENTER_SUMMARY } from '@/lib/avenirAmenities'
 import { AVENIR_SOLD } from '@/lib/avenirSold'
-import { CDD as CDD_DATA, usd, usd2 } from '@/lib/avenirCosts'
+import { CLUBHOUSE_CHARGED } from '@/lib/avenirCosts'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import {
@@ -52,7 +52,6 @@ import {
   AMENITY_GROUPS,
   BUILDER_GUIDE,
   COST_NOTES,
-  COST_SOURCE_NOTE,
   DISTANCES,
   FAQS,
   LOCATION_NOTE,
@@ -95,14 +94,6 @@ const JUMP: [string, string][] = [
 ]
 
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
-const range = (rows: { total: number }[] | null) => {
-  if (!rows?.length) return null
-  const t = rows.map((r) => r.total)
-  const lo = Math.min(...t)
-  const hi = Math.max(...t)
-  return lo === hi ? money(lo) : `${money(lo)} – ${money(hi)}`
-}
-
 const DEV_CLS: Record<DevStatus, string> = {
   Open: 'bg-emerald-50 text-emerald-800 ring-emerald-600/30',
   'Under construction': 'bg-sky-50 text-sky-800 ring-sky-600/30',
@@ -132,7 +123,6 @@ function HoodName({ n }: { n: Neighborhood }) {
   )
 }
 
-const cddAll = Object.values(CDD_DATA).flatMap((rows) => rows.map((r) => r.total)).sort((a, b) => a - b)
 
 export default function AvenirLanding() {
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
@@ -404,17 +394,16 @@ export default function AvenirLanding() {
           <p className={eyebrow}>Compare</p>
           <h2 id="av-compare" className={h2}>Neighborhoods side by side</h2>
           <p className={lead}>
-            Two columns change the monthly picture more than the price does. The CDD is a yearly charge on your tax bill
-            that runs from about {usd(Math.round(cddAll[0] / 100) * 100)} to about {usd(Math.round(cddAll[cddAll.length - 1] / 100) * 100)} depending on the neighborhood, and the HOA is on top of it. CDD
-            totals are the district’s {CDD_FY} gross figure per home. HOA figures are estimates from recent listings and sales, not association
-            statements, so confirm the current figure with the association. A dash means no figure is available.
+            Look past the list price. Every neighborhood has its own association dues and a yearly District (CDD)
+            charge on the tax bill, and some also pay toward the Avenir Clubhouse. Ask for the current amounts for
+            any home you are considering.
           </p>
           <ScrollTable label="Avenir neighborhood comparison table" className="mt-8">
             <table className="min-w-[72rem] w-full divide-y divide-slate-200 text-left">
-              <caption className="sr-only">Avenir neighborhoods compared by builder, product, gating, age, price, fees and MLS activity</caption>
+              <caption className="sr-only">Avenir neighborhoods compared by builder, gating, age, price and yearly charges</caption>
               <thead className="bg-slate-50">
                 <tr>
-                  {['Neighborhood', 'Status', 'Builder', 'Gated · Age', 'Starting price', 'HOA (monthly)', 'CDD per year'].map((h) => (
+                  {['Neighborhood', 'Status', 'Builder', 'Gated · Age', 'Starting price', 'Yearly charges to ask about'].map((h) => (
                     <th key={h} scope="col" className={th}>{h}</th>
                   ))}
                 </tr>
@@ -428,8 +417,7 @@ export default function AvenirLanding() {
                       <td className={td}>{builderLine(n)}</td>
                       <td className={td}>{n.gated}. {n.age}.</td>
                       <td className={td}>{n.price ? n.price.text : '—'}</td>
-                      <td className={td}>{n.hoa ? `${n.hoa.text} (${n.hoa.as})` : '—'}</td>
-                      <td className={td}>{range(n.cdd) ?? '—'}</td>
+                      <td className={td}>{['HOA', n.cdd ? 'CDD' : null, CLUBHOUSE_CHARGED.includes(n.key) ? 'Avenir Clubhouse' : null].filter(Boolean).join(', ')}</td>
                     </tr>
                   )
                 })}
@@ -469,8 +457,8 @@ export default function AvenirLanding() {
           <p className={eyebrow}>True cost of ownership</p>
           <h2 id="av-costs" className={h2}>What it costs to own in Avenir</h2>
           <p className={lead}>
-            No single neighborhood’s fees represent Avenir. Two homes at the same price can differ by several thousand
-            dollars a year in assessments.
+            No single neighborhood’s fees represent Avenir. Two homes at the same price can carry quite different yearly
+            assessments.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {COST_NOTES.map((c) => (
@@ -481,33 +469,11 @@ export default function AvenirLanding() {
             ))}
           </div>
 
-          <h3 className={`mt-12 ${h3}`}>CDD assessment by neighborhood, {CDD_FY}</h3>
-          <ScrollTable label="Avenir CDD annual assessments by neighborhood and lot type" className="mt-4">
-            <table className="w-full min-w-[32rem] divide-y divide-slate-200 text-left">
-              <caption className="sr-only">Gross annual CDD assessment per home by neighborhood and lot type</caption>
-              <thead className="bg-slate-50"><tr>
-                <th scope="col" className={th}>Neighborhood</th>
-                <th scope="col" className={th}>Lot or parcel</th>
-                <th scope="col" className={`${th} text-right`}>Per year</th>
-              </tr></thead>
-              <tbody className="divide-y divide-slate-100">
-                {NEIGHBORHOODS.flatMap((n) =>
-                  (n.cdd ?? []).map((r) => (
-                    <tr key={`${n.key}-${r.label}`}>
-                      <th scope="row" className={`${td} font-semibold`}>{n.name}</th>
-                      <td className={td}>{r.label}</td>
-                      <td className={`${td} text-right tabular-nums`}>{money(r.total)}</td>
-                    </tr>
-                  )),
-                )}
-              </tbody>
-            </table>
-          </ScrollTable>
-          <p className="mt-3 text-xs leading-5 text-slate-600">
-            {COST_SOURCE_NOTE} Source:{' '}
-            <ExtLink href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</ExtLink>. The budget prints parcels A-17 (144 units)
-            and A-19 (149 units) at {usd2(CDD_DATA.lumiere[0].total)} without a name. Those counts match the City’s approved Lumiere (144 lots)
-            and Le Rivage (149 lots), so the match is very likely, but no District document prints the names.
+          <p className="mt-8 max-w-3xl text-sm leading-7 text-slate-700">
+            The amount for each neighborhood and lot type is in the{' '}
+            <ExtLink href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</ExtLink> for {CDD_FY}, and the tax bill shows what a specific home pays. The budget prints parcels A-17 (144 units)
+            and A-19 (149 units) without a name. Those counts match the City’s approved Lumiere (144 lots) and Le Rivage (149 lots),
+            so the match is very likely, but no District document prints the names.
           </p>
         </div>
       </section>

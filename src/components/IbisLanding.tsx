@@ -993,7 +993,7 @@ export default function IbisLanding() {
             Listings and sales come live from the MLS.
           </p>
           <details className="group mt-5">
-            <summary className={summaryCls}>Sources and what we could not confirm</summary>
+            <summary className={summaryCls}>Sources and questions to ask</summary>
             <div className="mt-6">
               <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={REVIEWED.facts} />
             </div>

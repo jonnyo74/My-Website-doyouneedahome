@@ -281,7 +281,7 @@ export const listings: Listing[] = [
 
     hoa: {
       hasHoa: true,
-      fee: '$720/month, billed quarterly at $2,160',
+      fee: 'Yes, billed quarterly',
       notes:
         'Lotus is a guard-gated GL Homes community with a 24-hour manned gate. The HOA assessment covers the gate, lawn maintenance for each home, the common areas, the clubhouse, and a full-time social director — so the monthly figure carries more than a typical Boca Raton association fee does. Confirm the current assessment and what it includes with the association before writing an offer.',
     },
@@ -340,7 +340,7 @@ export const listings: Listing[] = [
     ],
 
     ownershipConsiderations: [
-      'Lotus charges a buyer capital contribution of $4,320 at closing — two quarterly assessments — on top of the regular $720/month association fee, billed quarterly at $2,160.',
+      'Lotus charges a buyer capital contribution at closing, on top of the regular association fee, which is billed quarterly. Ask for both current amounts before you write an offer.',
       "A signed Seller's Property Disclosure is already on file and available on request. On it the seller reports the roof as installed in 2021 and never having leaked, no history of water intrusion, drainage or flooding problems, no sinkhole activity or claims, no environmental hazards, no boundary disputes or encroachments, no pending litigation or special assessments, and that none of the appliances are leased. The home is owner-occupied. Read the disclosure yourself rather than relying on this summary of it.",
       'Lotus carries a mandatory homeowners association with a monthly assessment that covers the manned gate, lawn maintenance, common areas, clubhouse, and social programming. Review the association documents, the current budget, and any pending assessments during your inspection period.',
       'The community and the home are subject to HOA architectural and use restrictions, and GL Homes communities typically limit leasing. Confirm the current leasing rules with the association if a rental is part of your plan.',
@@ -568,9 +568,9 @@ export const listings: Listing[] = [
     waterfront: false,
     hoa: {
       hasHoa: true,
-      fee: '$248/month',
+      fee: 'Yes, monthly',
       notes:
-        'Sandalwood Estates Homeowners Association, managed by Harbor Management of South Florida. The $248 monthly fee covers common areas, the community recreation facilities, roof repairs, and legal and accounting costs. Membership is mandatory, and the association keeps reserves.',
+        'Sandalwood Estates Homeowners Association, managed by Harbor Management of South Florida. The monthly fee covers common areas, the community recreation facilities, roof repairs, and legal and accounting costs. Membership is mandatory, and the association keeps reserves.',
     },
 
     taxAnnual: 3085.19,
@@ -634,7 +634,7 @@ export const listings: Listing[] = [
       'Washer and dryer inside, on the first floor',
       'Replacement carpet and an impact-rated window in the primary suite',
       'Community basketball court and playground',
-      '$248 monthly HOA fee; leasing permitted (365-day minimum)',
+      'Monthly HOA; leasing permitted (365-day minimum)',
       'Flood Zone X, public water and sewer',
       'Heart of Palm Beach Gardens, built 1977 by DiVosta Homes',
     ],
@@ -647,8 +647,8 @@ export const listings: Listing[] = [
     ],
 
     ownershipConsiderations: [
-      'The $248 monthly association fee is mandatory. The association runs an application for every purchase: $100 per adult applicant, a background check, and a review period of up to 30 days. Build that into your closing timeline, and have your agent send the application the day you are under contract.',
-      "The association's 2026 financials show about $626,000 collected in special assessments across the community. The HOA documents show what that covered and whether anything remains owed on this home, so ask for that in writing before you write an offer.",
+      'The monthly association fee is mandatory, so ask for the current amount. The association runs an application for every purchase: a form for each adult applicant, a background check, and a review period of up to 30 days. Build that into your closing timeline, and have your agent send the application the day you are under contract.',
+      "The association's 2026 financials show special assessments collected across the community. The HOA documents show what that covered and whether anything remains owed on this home, so ask for that in writing before you write an offer.",
       'Leasing is allowed but regulated: a 365-day minimum term, one lease per year, and no short-term rentals. That matters if you ever plan to rent the home out.',
       'The association restricts parking for boats, RVs and trailers, and pets are limited to two dogs or cats at 40 pounds each.',
       "Property taxes currently reflect the seller's homestead exemption. Taxes are commonly reassessed after a sale, so confirm your expected taxes with the Palm Beach County Property Appraiser.",

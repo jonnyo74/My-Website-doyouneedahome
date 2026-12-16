@@ -50,22 +50,6 @@ describe('registry', () => {
   })
 })
 
-describe('CDD figures', () => {
-  const budget: Record<string, number[]> = {
-    watermark: [5673.02], 'la-terre': [5578.6], windgate: [5484.19], 'coral-isles': [5767.43],
-    regency: [3310.99, 3405.4], essex: [4659.72], avondale: [5917.89, 6149.89], 'solana-bay': [5293.2],
-    longview: [7051.69], 'stone-gate': [5909.03], 'panther-national': [6524.69, 7681.69, 9333.69],
-    apex: [3311.69, 3405.69], esprit: [4879.69, 5571.69, 6608.69], 'orchid-isles': [5669.15],
-    lambiance: [3357.69, 3452.69], 'lake-ridge': [5277.47],
-  }
-  for (const [k, totals] of Object.entries(budget)) {
-    // The budget's printed totals, pinned here as an independent check on avenirCosts.ts.
-    it(`${k} matches the FY 2026/27 budget`, () => {
-      assert.deepEqual(CDD[k].map((l) => l.total), totals)
-    })
-  }
-})
-
 describe('scope and search links', () => {
   it('uses only Palm Beach Gardens, FL provider names', () => {
     assert.ok(AVENIR_LOCATIONS.length >= 50)

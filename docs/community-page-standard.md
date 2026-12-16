@@ -1,5 +1,7 @@
 # Community page standard: listings first
 
+> **Copy follows [editorial-standards.md](editorial-standards.md).** Where this document and that one differ on voice or wording, that one wins.
+
 **Rule.** Every community and neighborhood page must prioritize the primary active
 Homes for Sale IDX widget immediately following the introductory content.
 Community-specific editorial sections may vary, but extensive content must not

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { readFileSync, readdirSync } from 'node:fs'
-import { CDD, CDD_YEAR, HOA, costToken, resolveCostString, resolveCostTokens, usd2 } from './avenirCosts.ts'
+import { CDD_YEAR, costToken, resolveCostString, resolveCostTokens } from './avenirCosts.ts'
 import { HOODS } from './avenirHoods/index.ts'
 
 const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), 'utf8')
@@ -27,49 +27,23 @@ describe('Avenir ownership costs live in one file', () => {
     assert.ok(CDD_YEAR.sourceUrl.startsWith('https://avenircdd.org/'))
     assert.match(CDD_YEAR.checked, /^[A-Z][a-z]+ \d{1,2}, 20\d\d$/)
   })
-  it('keeps no CDD total, and no HOA figure, anywhere else', () => {
-    const totals = Object.values(CDD).flat().map((l) => usd2(l.total))
-    for (const [file, src] of SOURCES) {
-      for (const t of new Set(totals)) assert.ok(!src.includes(t), `${file} repeats ${t}`)
-      for (const [key, h] of Object.entries(HOA)) {
-        for (const n of [...h.seen, h.headline ?? 0].filter(Boolean)) {
-          assert.ok(!new RegExp(`\\$${n}(?![\\d,])(?! (million|M))`).test(src.replace(/\{\{[^}]*\}\}/g, '')), `${file} repeats ${key} HOA $${n}`)
-        }
-      }
+  it('publishes no HOA or District dollar amount (house rule)', () => {
+    for (const h of HOODS) {
+      assert.doesNotMatch(JSON.stringify([h.quickFacts, h.costs, h.faqs, h.about, h.versus]), /(HOA|CDD|District|dues|assessment)[^.$"]{0,80}\$\d/i, h.key)
     }
-  })
-  it('keeps the district’s per-unit figures out of other files', () => {
-    for (const [file, src] of SOURCES) assert.ok(!/1,?422\.69|1,?431\.20/.test(src), `${file} repeats a district line`)
+    for (const [file, src] of SOURCES) assert.doesNotMatch(src, /\$\d[\d,.]* a (month|year) (HOA|in dues)|fee of \$\d/i, file)
   })
   it('every token resolves, and a typo throws instead of printing', () => {
     for (const h of HOODS) assert.doesNotMatch(JSON.stringify(h), /\{\{|\}\}/, h.key)
     assert.throws(() => resolveCostString('{{nonsense:apex}}'))
-    assert.throws(() => resolveCostString('{{cdd:nowhere:0}}'))
-    assert.throws(() => resolveCostString('{{cdd:apex:9}}'))
+    assert.throws(() => resolveCostString('{{cdd:apex:0}}'), 'amount tokens no longer exist')
+    assert.throws(() => resolveCostString('{{hoa:apex}}'), 'amount tokens no longer exist')
   })
-  it('resolves the figures it is asked for', () => {
-    assert.equal(costToken('cdd', ['apex', '0']), '$3,311.69')
-    assert.equal(costToken('cddr', ['apex']), '$3,311.69 to $3,405.69')
-    assert.equal(costToken('cdddiff', ['apex', '0', '1']), '$94')
-    assert.equal(costToken('hoar', ['apex']), '$284 to $487')
-    assert.equal(costToken('hoayr', ['apex']), '$3,408')
-    assert.equal(resolveCostTokens({ a: ['{{om}}'], scope: { name: '{{om}}' } }).a[0], '$1,422.69')
-  })
-  it('each page’s printed figures follow the central data', () => {
-    const apex = HOODS.find((h) => h.key === 'apex')!
-    assert.equal(apex.costs.hoaMonthly, HOA.apex.headline)
-    assert.equal(apex.costs.hoaAsOf, HOA.apex.asOf)
-    assert.match(JSON.stringify(apex), new RegExp(usd2(CDD.apex[0].total).replace('$', '\\$')))
-    const coral = HOODS.find((h) => h.key === 'coral-isles')!
-    assert.equal(coral.costs.hoaMonthly, undefined, 'conflicting sources: no headline')
-    assert.equal(coral.costs.clubhouseCharged, true)
-    assert.equal(apex.costs.clubhouseCharged, false)
-  })
-  it('labels every HOA entry as estimated until an association statement replaces it', () => {
-    for (const [k, h] of Object.entries(HOA)) {
-      assert.equal(h.basis, 'estimated', k)
-      assert.ok(h.asOf.length > 0, k)
-    }
+  it('resolves the facts it is asked for', () => {
+    assert.equal(resolveCostTokens({ a: ['{{mills}}'], scope: { name: '{{mills}}' } }).a[0], '17.8608')
+    assert.equal(costToken('fy', []), 'FY 2026/27')
+    assert.equal(HOODS.find((h) => h.key === 'coral-isles')!.costs.clubhouseCharged, true)
+    assert.equal(HOODS.find((h) => h.key === 'apex')!.costs.clubhouseCharged, false)
   })
 })
 

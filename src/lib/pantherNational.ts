@@ -12,7 +12,7 @@
 //    notes about what the developer has or has not published.
 //  * No membership, dues or HOA amount appears here: none has a current,
 //    dated official source. Listing remarks and press figures are not one.
-//    The only fee amounts printed are the Avenir district's adopted budget.
+//    District assessments are named by parcel, without amounts.
 //  * An amenity is "open" only if the developer describes it as operating now
 //    and nothing newer from the developer calls it planned.
 //  * No appreciation, early-buyer or VIP-access language.
@@ -20,7 +20,7 @@
 //    brokerage). Sources are linked only in the Sources section.
 
 import mapData from './pantherNationalData.generated.json'
-import { CDD as CDD_DATA, CDD_OM, CDD_YEAR, cddRangeText, usd2 } from './avenirCosts'
+import { CDD as CDD_DATA, CDD_YEAR } from './avenirCosts'
 
 /** Dates of the last real review. Change one only when that material was actually re-checked. */
 export const REVIEWED = {
@@ -248,15 +248,13 @@ export const MEMBERSHIP_NOTE =
 // ── Costs ────────────────────────────────────────────────────────────────
 
 /**
- * Avenir Community Development District, adopted budget, per unit. Every figure comes from avenirCosts.ts, the
- * one place the annual CDD update is made; debt service is the district's total less its operations line.
+ * The parcels the Avenir Community Development District bills separately. No amounts are published
+ * (house rule); a buyer reads the figure in the District budget or on the parcel's tax bill.
  */
-const PANTHER_CDD = CDD_DATA['panther-national']
-const PANTHER_CDD_LABELS = ['Parcel A-12 (Pod 12)', 'Parcel A-13/14, “125 ft” lots', 'Parcel A-13/14, “175 ft” lots']
 export const CDD = {
   year: `Fiscal year ${CDD_YEAR.fyShort.replace('FY ', '')} (October 1, 2026 to September 30, 2027)`,
-  rows: PANTHER_CDD.map((l, i) => ({ parcel: PANTHER_CDD_LABELS[i], om: usd2(CDD_OM), debt: usd2(l.total - CDD_OM), total: usd2(l.total) })),
-  note: 'Gross yearly amounts per unit, before the 4% early-payment discount and including the county’s two 1% fees. Which row applies to a lot, and any bond debt already paid off, shows on that parcel’s tax bill.',
+  parcels: CDD_DATA['panther-national'],
+  note: 'The District bills each parcel a yearly amount for operations and debt service. Which one applies to a lot, and any bond debt already paid off, shows on that parcel’s tax bill.',
 }
 
 export const COSTS = [
@@ -324,7 +322,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is there a CDD fee in Panther National?',
-    a: `Yes. The Avenir Community Development District’s ${CDD.year.toLowerCase()} budget shows yearly per-unit totals from ${cddRangeText('panther-national')} for its Panther National parcels, gross. Check the specific parcel’s tax bill.`,
+    a: 'Yes. The Avenir Community Development District bills a yearly assessment on each parcel, on top of club and association costs. Check the specific parcel’s tax bill.',
   },
   {
     q: 'Is every homesite on the water?',
@@ -365,7 +363,7 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
     items: [
       { label: 'City of Palm Beach Gardens: Approved Projects', url: URLS.cityApproved, used: 'Avenir and Panther National approvals' },
       { label: 'City of Palm Beach Gardens: Projects Under Construction', url: URLS.cityBuilding, used: 'Clubhouse, lifestyle center, Pod 12 and Pod 14 listed' },
-      { label: 'Avenir Community Development District: final budget, FY 2026/2027', url: URLS.cdd, used: 'Per-unit assessments for the Panther National parcels' },
+      { label: 'Avenir Community Development District: final budget, FY 2026/2027', url: URLS.cdd, used: 'Which parcels are assessed separately' },
       { label: 'Palm Beach County GIS: parcels', url: URLS.parcels, used: 'Plat names, streets, lot numbers, acreage, owners and the July 2026 deed' },
       { label: 'Palm Beach County: 2026 aerial imagery', url: URLS.aerial, used: 'Lake outlines and a check on the clubhouse site' },
       { label: 'Palm Beach County GIS: road centerlines', url: URLS.roads, used: 'Roads on the map' },

@@ -85,7 +85,7 @@ const GROUPS: {
   {
     id: 'other',
     title: 'On the map, not on the road',
-    kicker: 'Destinations & unconfirmed sites',
+    kicker: 'Destinations & call-ahead sites',
     blurb:
       'Two categories worth knowing so you do not waste a Saturday: places you can only arrive at by water, and town projects where the launch is designed and permitted but the open date is not public. Call before you load the roof rack.',
   },

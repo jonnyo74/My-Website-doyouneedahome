@@ -85,7 +85,7 @@ test('inRing tells inside from outside', () => {
 test('images exist, are credited, and carry no placeholder text', () => {
   for (const g of LOCAL_GUIDES) {
     for (const p of [g.hero, ...g.sections.flatMap((s) => s.photos ?? [])]) {
-      if (!p.placeholder) assert.ok(existsSync(`public${p.src}`), p.src)
+      assert.ok(existsSync(`public${p.src}`), p.src)
       assert.ok(p.alt && p.credit)
     }
     assert.doesNotMatch(JSON.stringify(g), /"PENDING"|unconfirmed|could not verify/i)
@@ -315,7 +315,7 @@ test('NoListings uses the paged copy only for paged scopes and leaves the widget
   // The non-paged branch, verbatim as before Task 4.
   for (const line of [
     "{scope.name} {noun === 'homes' ? 'listings' : `${noun} listings`} are temporarily unavailable",
-    'We could not confirm the current {scope.name} listings, so we are not showing a count. This can happen with a content blocker or a slow connection. The {scope.name} search below uses the same area, or we can send you matching homes directly.',
+    'The current {scope.name} listings did not load, so we are not showing a count. This can happen with a content blocker or a slow connection. The {scope.name} search below uses the same area, or we can send you matching homes directly.',
     'Open the {scope.name} search →',
   ]) assert.ok(block.includes(line), line)
 })

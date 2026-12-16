@@ -12030,7 +12030,7 @@ In each pair, the cheaper listing can be the more expensive home to own, or the 
 | 30-year fixed mortgage rate | 7.40% | [Freddie Mac](https://www.freddiemac.com/pmms), national weekly average, October 8, 2026 (15-year: 6.73%) |
 | Wellington median sale price | $649,570 | [Redfin](https://www.redfin.com/city/19199/FL/Wellington/housing-market), city of Wellington, all home types, closed sales, August 2026, down 3.0% from a year earlier |
 | Closed sales in the month | 257 | Redfin, Wellington, August 2026 |
-| Acme drainage assessment | $275 per unit | [Acme Improvement District](https://acme.wellingtonfl.gov/revenue-information), fiscal 2026, set per unit, not by value |
+| Acme drainage assessment | Set per unit; see the District’s page | [Acme Improvement District](https://acme.wellingtonfl.gov/revenue-information), fiscal 2026, set per unit, not by value |
 | Village operating millage | 2.4700 mills | [Property Appraiser list](https://pbcpao.gov/pdf/taxroll/2025_Final_vs_Proposed_Millage_Rates.pdf), 2025 final rate, one of several levies |
 
 ## What do Wellington homes cost to buy?
@@ -12070,7 +12070,7 @@ This is not tax advice. Rules and amounts change, so confirm with the Property A
 
 ## The Acme Improvement District assessment
 
-The [Acme Improvement District](https://acme.wellingtonfl.gov/what-is-the-acme-improvement-district) is a dependent special district of the Village, created in 1953, that funds drainage and related infrastructure through non-ad valorem assessments. Those are not based on a property's value, so they are separate from the millage calculation. The District's [revenue page](https://acme.wellingtonfl.gov/revenue-information) lists a fiscal 2026 rate of $275 per unit, and its [notices page](https://acme.wellingtonfl.gov/notices) shows a preliminary rate for fiscal 2026 to 2027 of $275 per unit, with $305 per unit for the Palm Beach Polo sub-unit. That preliminary figure is not final. The unit count depends on the parcel, so a larger parcel can carry several units.
+The [Acme Improvement District](https://acme.wellingtonfl.gov/what-is-the-acme-improvement-district) is a dependent special district of the Village, created in 1953, that funds drainage and related infrastructure through non-ad valorem assessments. Those are not based on a property's value, so they are separate from the millage calculation. The District posts the current per-unit rate on its [revenue page](https://acme.wellingtonfl.gov/revenue-information) and proposed rates on its [notices page](https://acme.wellingtonfl.gov/notices), including a separate rate for the Palm Beach Polo sub-unit. The unit count depends on the parcel, so a larger parcel can carry several units.
 
 To verify it for a specific property, find the non-ad valorem lines on the tax notice or tax bill, which list each assessment by name, and ask the District. Do not assume every parcel carries the same assessment.
 
@@ -12093,7 +12093,7 @@ Amenities and fee obligations differ by community, so request current documents 
 
 These are **hypothetical** scenarios for illustration. They are not Wellington averages, not listings, and not a statement of what you would qualify for. Every assumption can be changed in the calculator below.
 
-Common assumptions: a 30-year fixed loan at 7.40% (the Freddie Mac national average of October 8, 2026, which your quote will not match exactly), 20% down, property tax at an assumed 1.8% of price a year, and an Acme assessment of $275 per unit. The tax rate is an assumption: the Village, county, library, fire-rescue and school levies alone already add up to about 17 mills, roughly 1.7% of taxable value, before the other districts' levies and any exemption, so your actual rate depends on the parcel. Insurance, association dues, utilities and upkeep are placeholders to replace with your own figures.
+Common assumptions: a 30-year fixed loan at 7.40% (the Freddie Mac national average of October 8, 2026, which your quote will not match exactly), 20% down, property tax at an assumed 1.8% of price a year, and an assumed allowance for the Acme assessment. The tax rate is an assumption: the Village, county, library, fire-rescue and school levies alone already add up to about 17 mills, roughly 1.7% of taxable value, before the other districts' levies and any exemption, so your actual rate depends on the parcel. Insurance, association dues, utilities and upkeep are placeholders to replace with your own figures.
 
 | | A: Townhome or villa | B: Single-family home | C: Equestrian or larger lot |
 |---|---|---|---|
@@ -12103,14 +12103,13 @@ Common assumptions: a 30-year fixed loan at 7.40% (the Freddie Mac national aver
 | Principal and interest | $2,493 | $3,600 | $9,970 |
 | Property tax (1.8%) | $675 | $975 | $2,700 |
 | Homeowners insurance (assumed) | $292 | $500 | $1,000 |
-| HOA or association (assumed) | $400 | $150 | $0 |
-| Acme assessment | $23 | $23 | $115 |
+| Association and district charges (assumed) | $423 | $173 | $115 |
 | Utilities and maintenance (assumed) | $450 | $900 | $1,800 |
 | Land and animal operating costs (assumed) | $0 | $0 | $2,500 |
 | **Monthly total** | **$4,333** | **$6,148** | **$18,085** |
 | Annual recurring total | $51,996 | $73,776 | $217,020 |
 
-Scenario B uses a price near the August 2026 city median only for illustration. Scenario C assumes five Acme units, equal to $1,375 a year. Monthly figures are rounded to the dollar, so the rows sum to the totals shown. Flood insurance, transportation and one-time costs such as closing costs are not included. Cash flow is not the whole picture: part of each payment builds equity in the home, but maintenance, special assessments, insurance changes and reassessment can move the total over time. This is not a mortgage qualification and the figures do not predict your costs.
+Scenario B uses a price near the August 2026 city median only for illustration. Scenario C assumes a larger parcel that carries several Acme units. Monthly figures are rounded to the dollar, so the rows sum to the totals shown. Flood insurance, transportation and one-time costs such as closing costs are not included. Cash flow is not the whole picture: part of each payment builds equity in the home, but maintenance, special assessments, insurance changes and reassessment can move the total over time. This is not a mortgage qualification and the figures do not predict your costs.
 
 ## Renting or buying in Wellington?
 
@@ -12169,7 +12168,7 @@ Only matched figures are compared. Redfin city pages reported these median sale 
       },
       {
         q: "What is the Acme Improvement District assessment?",
-        a: "A non-ad valorem assessment, not based on value, that funds drainage and related infrastructure. The District's page lists $275 per unit for fiscal 2026, with a preliminary $275 for 2026 to 2027 and $305 for the Palm Beach Polo sub-unit. The unit count depends on the parcel."
+        a: "A non-ad valorem assessment, not based on value, that funds drainage and related infrastructure. The District's page shows the current per-unit rate. The unit count depends on the parcel, so ask how many units a property carries."
       },
       {
         q: "How much are Wellington HOA fees?",
@@ -34997,7 +34996,7 @@ These are hypothetical. They are **not** local averages, medians or quotes. Comm
 | Tax | $1,125 | $2,250 | $750 |
 | Policy | $500 | $1,000 | $150 |
 | Flood | $0 | $333 | $0 |
-| Dues | $0 | $0 | $900 |
+| Dues (assumed) | $0 | $0 | $900 |
 | Utilities | $450 | $650 | $250 |
 | Upkeep | $625 | $1,875 | $200 |
 | Reserve | $0 | $500 | $250 |

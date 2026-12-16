@@ -764,7 +764,7 @@ export default function MirasolLanding() {
             records and map data. Listings and latest sales come live from the MLS. Reviewed {REVIEWED.facts}.
           </p>
           <details className="group mt-5">
-            <summary className={summaryCls}>Sources and what we could not confirm</summary>
+            <summary className={summaryCls}>Sources and questions to ask</summary>
             <div className="mt-6">
               <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={day(RECORDS_DATE)} />
             </div>

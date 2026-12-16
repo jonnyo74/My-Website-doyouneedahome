@@ -139,7 +139,7 @@ export const paddleCommunities: PaddleCommunity[] = [
     detail:
       'The best-documented community launch in the northern half of this guide, and the association says it in its own words. Three riverside parks — North, South and Country Club Drive — plus a day dock and ramp, with a clear run to the inlet and no fixed bridges on the route.',
     flag:
-      'Membership in the civic association is voluntary at $200 a year, with the boat-ramp key an optional $250 on top. Trailer parking is limited to the grass and the ramp is use-at-your-own-risk. For a kayak, the waterfront parks may give you bank access without the key at all — confirm that, because it changes the maths.',
+      'Membership in the civic association is voluntary, and the boat-ramp key costs extra. Trailer parking is limited to the grass and the ramp is use-at-your-own-risk. For a kayak, the waterfront parks may give you bank access without the key at all — confirm that, because it changes the maths.',
     sources: [
       { label: 'Tequesta Country Club Civic Association', href: 'https://tccca.online/about-us' },
       { label: 'Waterfront Properties — Tequesta Country Club', href: 'https://www.waterfront-properties.com/loxahatcheetequestacountryclub.php' },
@@ -412,7 +412,7 @@ export const paddleCommunities: PaddleCommunity[] = [
     detail:
       'A ramp, slips and trailer storage together in a 55+ community is genuinely unusual, and would be a strong entry if it holds up.',
     flag:
-      'Single listing remark — and, critically, whether the canal reaches the river or dead-ends could not be confirmed. Do not repeat the “easy water access” line until you know. One call to the HOA settles both questions.',
+      'Single listing remark — and, critically, whether the canal reaches the river or dead-ends is the question to settle first. Do not rely on an “easy water access” line until you know. One call to the HOA settles both questions.',
     sources: [
       { label: 'Redfin — Jupiter community boat ramp listings', href: 'https://www.redfin.com/city/9126/FL/Jupiter/amenity/community+boat+ramp' },
     ],
