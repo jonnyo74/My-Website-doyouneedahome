@@ -778,7 +778,7 @@ export default async function CommunityPage({ params }: Props) {
                     Ready to buy or sell?
                   </p>
                   <p className="mt-3 text-sm leading-7 text-slate-600">
-                    Get a personalized market consultation from Christine or John — same-day response guaranteed.
+                    Talk over your move with Christine or John, whether you are buying or selling. We usually reply the same day.
                   </p>
                   <div className="mt-5 space-y-3">
                     <ExtLink
@@ -1199,7 +1199,7 @@ export default async function CommunityPage({ params }: Props) {
                     ))}
                   </div>
                   <p className="mt-3 text-xs text-slate-500">
-                    Ranges are approximate and reflect current market conditions. Contact us for a precise valuation.
+                    These ranges are approximate and move with the market. Ask us what a particular home is worth.
                   </p>
                   {community.priceNote && (
                     <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -1231,8 +1231,8 @@ export default async function CommunityPage({ params }: Props) {
                     Neighborhoods & Communities in {community.name}
                   </h2>
                   <p className="mt-2 text-sm leading-7 text-slate-500">
-                    Explore the featured neighborhoods and gated communities within {community.name}.
-                    Each community has its own character, amenity set, and price profile.
+                    Here are neighborhoods and gated communities in {community.name}. Each has its own
+                    feel, amenities and price range, and we are happy to help you compare them.
                   </p>
                   {(() => {
                     const card = (n: CommunityItem, grouped: boolean) => {
@@ -1359,7 +1359,7 @@ export default async function CommunityPage({ params }: Props) {
               {/* Hidden Gems */}
               {community.hiddenGems && community.hiddenGems.length > 0 && (
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold text-slate-900">Hidden Gems</h2>
+                  <h2 className="font-serif text-2xl font-semibold text-slate-900">Local Favorites Worth a Stop</h2>
                   <ul className="mt-5 space-y-3">
                     {community.hiddenGems.map((item) => (
                       <li key={item} className="flex items-start gap-3">
@@ -1496,8 +1496,8 @@ export default async function CommunityPage({ params }: Props) {
                     Living in {articleCity.name}: Guides & Insights
                   </h2>
                   <p className="mt-2 text-sm leading-7 text-slate-500">
-                    Everything we tell our own buyers about {articleCity.name} — cost of living, best
-                    neighborhoods, pros and cons, and local favorites.
+                    Get to know {articleCity.name} before you move: cost of living, neighborhoods, pros
+                    and cons, and local favorites.
                   </p>
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {shownArticles.map((a) => (
@@ -1570,8 +1570,8 @@ export default async function CommunityPage({ params }: Props) {
                     Your Local Experts
                   </p>
                   <p className="mt-3 text-sm leading-7 text-slate-600">
-                    Our team knows {community.name} inside and out. Tell us what you're looking for
-                    and we'll send you matching homes as they come on the market.
+                    Tell us what you're looking for in {community.name} and we'll send you matching
+                    homes as they come on the market. Selling there? We can help with that too.
                   </p>
                   <div className="mt-5 space-y-3">
                     <ExtLink
@@ -1686,8 +1686,8 @@ export default async function CommunityPage({ params }: Props) {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-white">
             {noFeed
-              ? `Ask us for the current ${searchPlace} listings, checked against the town limits. Or call us and we'll hand-pick homes that match your criteria.`
-              : `Browse all active MLS listings in ${searchPlace} — updated daily. Or call us and we'll hand-pick homes that match your criteria.`}
+              ? `Ask us for the current ${searchPlace} listings, checked against the town limits. Or call us, tell us what you want, and we'll pick out homes worth a look.`
+              : `Browse all active MLS listings in ${searchPlace} — updated daily. Or call us, tell us what you want, and we'll pick out homes worth a look.`}
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <ExtLink

@@ -214,10 +214,10 @@ export const cities: CommunityItem[] = [
       },
     ],
     region: 'Palm Beach County',
-    description: 'A vibrant waterfront city blending culture, history, nightlife, and coastal living — directly across the water from Palm Beach Island.',
+    description: 'A waterfront city with history, arts and nightlife, right across the water from Palm Beach Island.',
     overview:
-      "West Palm Beach was incorporated in 1894, fifteen years before Palm Beach County existed, and it is the county seat. It sits on the mainland shore of the Lake Worth Lagoon, facing the Town of Palm Beach, which is a separate municipality. Few places in the county have as much prewar housing: the city's residential historic districts run from Northwood south through Flamingo Park, El Cid and Prospect Park, most of them built in the 1920s, alongside the condo towers of downtown and Flagler Drive and Brightline's downtown station.\n\nThe name covers more ground than the city does. Large unincorporated areas to the west carry a West Palm Beach mailing address, and Singer Island, often listed with one, is actually Riviera Beach and Palm Beach Shores. The Property Appraiser's record settles it: municipality code 74 is the city. Downtown condo buildings are covered one by one on our sister site, CondoWPB.com.",
-    lifestyle: 'West Palm Beach is one of the easiest major cities to navigate in South Florida. Palm Beach Island is 3–5 minutes away, DJT Airport is 8–10 minutes, and the Brightline station is practically walkable. The waterfront green market draws buyers from across the county every Saturday. Clematis by Night, the Kravis Center, Norton Museum, the Boat Show — there is always something happening. Walkable urban living, a year-round arts and culture calendar, and the widest span of condo and historic-home price points in the county are what set WPB apart.',
+      "West Palm Beach was incorporated in 1894, fifteen years before Palm Beach County existed, and it is the county seat. It sits on the mainland side of the Lake Worth Lagoon, looking across at the Town of Palm Beach, which is its own town. Few places in the county have as much prewar housing: the city's residential historic districts run from Northwood south through Flamingo Park, El Cid and Prospect Park, most of them built in the 1920s, alongside the condo towers of downtown and Flagler Drive and Brightline's downtown station.\n\nThe name covers more ground than the city does. Large unincorporated areas to the west carry a West Palm Beach mailing address, and Singer Island, often listed with one, is actually Riviera Beach and Palm Beach Shores. To check an address, look it up on the Property Appraiser's site: code 74 means it is in the city. Downtown condo buildings are covered one by one on our sister site, CondoWPB.com.",
+    lifestyle: 'West Palm Beach is one of the easiest major cities to navigate in South Florida. Palm Beach Island is 3–5 minutes away, DJT Airport is 8–10 minutes, and the Brightline station is practically walkable. On Saturdays, people come from across the county for the waterfront green market. Clematis by Night, the Kravis Center, the Norton Museum and the Boat Show keep the calendar full. What sets WPB apart is that you can walk to a lot, there are arts all year, and condos and historic homes come in the widest range of prices in the county.',
     localLoves: [
       'Flagler Drive waterfront — walking, biking, and some of the best sunset views in South Florida',
       'West Palm Beach Green Market — one of the top-rated farmers markets in the USA',
@@ -232,8 +232,8 @@ export const cities: CommunityItem[] = [
       { name: 'El Cid', description: 'City historic district of 1920s Mediterranean Revival homes between South Dixie Highway and Flagler Drive, across the road from the Intracoastal.' },
       { name: 'SoSo (South of Southern)', description: 'A renovation-heavy area of WPB — modern updates on historic homes, close to downtown and walkable.' },
       { name: 'Flamingo Park', description: 'Historic district of 1920s Mission Revival houses on a ridge southwest of downtown.' },
-      { name: 'Northwood Village', description: 'Artsy and revitalized district with galleries, independent cafés, piano bars, and a creative community identity.' },
-      { name: 'Downtown / CityPlace', description: 'Urban condo living steps from Clematis Street, the Brightline, waterfront parks, and every convenience.' },
+      { name: 'Northwood Village', description: 'An artsy district that has come back to life, with galleries, independent cafés, piano bars and a creative feel.' },
+      { name: 'Downtown / CityPlace', description: 'City condo living, steps from Clematis Street, Brightline, waterfront parks and everyday errands.' },
     ],
     dining: [
       'E.R. Bradley\'s Saloon — iconic waterfront bar on Clematis',
@@ -255,8 +255,8 @@ export const cities: CommunityItem[] = [
       'Palm Harbor Marina & Palm Beach Yacht Club',
     ],
     hospitals: [
-      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Full-service hospital — downtown WPB' },
-      { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Level II trauma center — Palm Beach Lakes Blvd' },
+      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Level I trauma center — West Palm Beach' },
+      { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Hospital — Palm Beach Lakes Blvd' },
       { name: 'Cleveland Clinic — Palm Beach', url: 'https://my.clevelandclinic.org', note: 'Outpatient and specialty care' },
     ],
     commuteTimes: [
@@ -297,9 +297,9 @@ export const cities: CommunityItem[] = [
       'Brightline station 2–4 minutes away — direct rail to Boca, Fort Lauderdale, and Miami',
       '41+ condo buildings across all price points — from $200K downtown to $35M+ ultra-luxury on South Flagler',
       'Major new construction wave underway — Olara, Ritz-Carlton Residences, South Flagler House, Shorecrest and more',
-      'Historic neighborhoods (El Cid, Flamingo Park, SoSo) rivaling the best in South Florida',
+      'Historic neighborhoods such as El Cid, Flamingo Park and SoSo, full of older homes with character',
       'DJT Airport 8–10 minutes — the easiest airport access of any city in the county',
-      'Kravis Center, Norton Museum, Clematis by Night — endless arts and culture year-round',
+      'Kravis Center, Norton Museum and Clematis by Night: arts and nights out all year',
     ],
     keyLinks: [
       { label: 'West Palm Beach Green Market', url: 'https://wpb.org/green-market', category: 'Markets & Events' },
@@ -317,11 +317,11 @@ export const cities: CommunityItem[] = [
     faqs: [
       {
         q: "Is Palm Beach the same as West Palm Beach?",
-        a: "No. The Town of Palm Beach is a separate municipality on the barrier island across the Lake Worth Lagoon. West Palm Beach is the city on the mainland side. On the Property Appraiser's site their municipality codes are 50 (Palm Beach) and 74 (West Palm Beach).",
+        a: "No. The Town of Palm Beach is its own town on the barrier island, across the Lake Worth Lagoon. West Palm Beach is the city on the mainland side. If you look up a home on the Property Appraiser's site, code 50 means Palm Beach and 74 means West Palm Beach.",
       },
       {
         q: "Does a West Palm Beach address mean the home is in the city?",
-        a: "Not necessarily. Large unincorporated areas west of the city carry a West Palm Beach mailing address. The parcel number settles it: if its first two digits are 74 the home is in the city, and 00 means unincorporated Palm Beach County.",
+        a: "Not necessarily. Large unincorporated areas west of the city carry a West Palm Beach mailing address. To check, look at the home's parcel number. If it starts with 74, the home is in the city. If it starts with 00, it is in unincorporated Palm Beach County.",
       },
       {
         q: "Is Singer Island in West Palm Beach?",
@@ -333,7 +333,7 @@ export const cities: CommunityItem[] = [
       },
       {
         q: "How do I check a West Palm Beach home's flood zone?",
-        a: "Search the address on FEMA's Flood Map Service Center, which shows the effective flood map, any revisions, and a printable FIRMette. For a home inside city limits, the city handles floodplain questions; for a parcel in unincorporated Palm Beach County, the county's flood services do. Ask the seller for an elevation certificate if one exists.",
+        a: "Search the address on FEMA's Flood Map Service Center, which shows the current flood map, any changes and a printable copy (called a FIRMette). For flood zone questions, contact the city if the home is inside city limits, or the county's flood services if it is in unincorporated Palm Beach County. Ask the seller for an elevation certificate if one exists.",
       },
     ],
     quickFacts: [
@@ -377,10 +377,10 @@ export const cities: CommunityItem[] = [
       },
     ],
     region: 'Northern Palm Beach County',
-    description: 'A master-planned city offering golf, shopping, gated and non-gated neighborhoods, and a range of housing types.',
+    description: 'A planned city with golf, shopping, gated and non-gated neighborhoods, and many kinds of homes.',
     overview:
-      "Palm Beach Gardens has been a city since 1959, and most of its housing sits in planned communities rather than a traditional street grid. The golf and country club communities buyers ask about most, PGA National, BallenIsles, Mirasol, Old Palm and Frenchman's Creek, are all inside the city limits, and so is Avenir, the master-planned community being built out on the city's western edge. PGA Boulevard runs through the middle of it: The Gardens Mall, Downtown at the Gardens, Legacy Place and PGA Commons sit along or just off it, and both I-95 and Florida's Turnpike have exits on it.\n\nOne thing to check early: Palm Beach Gardens is also a mailing name, and thousands of homes with a Palm Beach Gardens address sit in unincorporated Palm Beach County instead of the city. That changes who provides police and fire rescue, which tax rate applies and which planning rules govern the property. The Property Appraiser's record settles it in seconds; municipality code 52 is the city.",
-    lifestyle: 'Palm Beach Gardens blends laid-back Florida living with an amenity-rich, active setting. Golf and tennis club communities, gated master-planned neighborhoods, and the county\'s second-largest shopping and dining corridor all sit within a few minutes of one another. PGA Boulevard anchors the shopping and dining corridor — The Gardens Mall, Downtown at the Gardens, Legacy Place, PGA Commons, and Midtown each offer their own vibe from casual to fine dining.',
+      "Palm Beach Gardens has been a city since 1959, and most of its housing sits in planned communities rather than a traditional street grid. The golf and country club communities buyers ask about most, PGA National, BallenIsles, Mirasol, Old Palm and Frenchman's Creek, are all inside the city limits, and so is Avenir, the master-planned community being built out on the city's western edge. PGA Boulevard runs through the middle of it: The Gardens Mall, Downtown at the Gardens, Legacy Place and PGA Commons sit along or just off it, and both I-95 and Florida's Turnpike have exits on it.\n\nOne thing to check early: Palm Beach Gardens is also a mailing name, and thousands of homes with a Palm Beach Gardens address sit in unincorporated Palm Beach County instead of the city. That changes who provides police and fire rescue, which tax rate applies and which planning rules govern the property. You can check in seconds on the Property Appraiser's site: code 52 means the home is in the city.",
+    lifestyle: 'Life in Palm Beach Gardens is relaxed and active, with plenty to do close to home. Golf and tennis club communities, gated master-planned neighborhoods, and the county\'s second-largest shopping and dining corridor all sit within a few minutes of one another. Along PGA Boulevard you will find The Gardens Mall, Downtown at the Gardens, Legacy Place, PGA Commons and Midtown, each with its own feel, from a casual bite to a nice dinner out.',
     localLoves: [
       'Gardens Green Market — farmers market with local produce and vendors',
       'Downtown at the Gardens — outdoor concerts, dining, and shopping',
@@ -430,9 +430,9 @@ export const cities: CommunityItem[] = [
     ],
     highlights: [
       'Home to Mirasol, BallenIsles, Old Palm, Frenchman\'s Creek, and PGA National — some of Florida\'s top private clubs',
-      'Avenir is one of South Florida\'s largest active new construction corridors — still pre-buildout',
+      'Avenir is one of South Florida\'s largest areas of new construction, and it is still being built',
       'Burns Road Community Center gives residents Olympic pool, pickleball, tennis, and fitness at reduced rates',
-      'PGA Boulevard corridor offers premier dining from casual to fine — Capital Grille to local favorites',
+      'Dining along PGA Boulevard runs from local favorites to the Capital Grille',
       'Minutes from Juno and Jupiter beaches — coastal access without barrier island pricing',
       '20 minutes to President Donald J. Trump International Airport and the Brightline station',
     ],
@@ -443,11 +443,11 @@ export const cities: CommunityItem[] = [
       },
       {
         q: "Are PGA National, BallenIsles, Mirasol, Avenir, Old Palm and Frenchman's Creek in the City of Palm Beach Gardens?",
-        a: "Yes. Property Appraiser records for the parcels in those communities' plats carry the Palm Beach Gardens municipality code, 52. That matters for which police, fire rescue, planning rules and city tax rate apply.",
+        a: "Yes. The Property Appraiser lists the homes in those communities inside the city (code 52). That matters because it decides which police, fire rescue, planning rules and city tax rate apply.",
       },
       {
         q: "Is North Palm Beach part of Palm Beach Gardens?",
-        a: "No. The Village of North Palm Beach is a separate municipality to the east, with its own government and its own code on the Property Appraiser's site (68). Juno Beach and Jupiter are also separate towns.",
+        a: "No. The Village of North Palm Beach is its own village to the east, with its own government. On the Property Appraiser's site its code is 68. Juno Beach and Jupiter are separate towns too.",
       },
       {
         q: "How do property taxes work for a Palm Beach Gardens home?",
@@ -455,7 +455,7 @@ export const cities: CommunityItem[] = [
       },
       {
         q: "How do I check a Palm Beach Gardens home's flood zone?",
-        a: "Search the address on FEMA's Flood Map Service Center, which shows the effective flood map, any revisions, and a printable FIRMette. For a home inside the city limits, the city handles floodplain questions; for a parcel in unincorporated Palm Beach County, the county's flood services do. Ask the seller for an elevation certificate if one exists.",
+        a: "Search the address on FEMA's Flood Map Service Center, which shows the current flood map, any changes and a printable copy (called a FIRMette). For flood zone questions, contact the city if the home is inside city limits, or the county's flood services if it is in unincorporated Palm Beach County. Ask the seller for an elevation certificate if one exists.",
       },
     ],
     quickFacts: [
@@ -503,10 +503,10 @@ export const cities: CommunityItem[] = [
     name: 'Jupiter',
     type: 'City',
     region: 'Northern Palm Beach County',
-    description: 'A coastal town with oceanfront living, top private clubs, and a laid-back Florida lifestyle that attracts buyers from around the world.',
+    description: 'A relaxed coastal town with oceanfront living, well-known private clubs, and buyers who come from around the world.',
     overview:
-      'Welcome to Jupiter — where sunrise paddleboarding, wide beaches, and a small-town feel meet South Florida living. Located at the northern tip of Palm Beach County, Jupiter offers an easygoing coastal lifestyle with quick access to I-95, President Donald J. Trump International Airport, the Brightline, and downtown West Palm Beach. Whether you\'re searching for a waterfront condo, gated golf community, new construction home, or a lock-and-leave townhome — Jupiter delivers a lifestyle that feels like vacation every day.\n\nJupiter is relaxed, outdoorsy, and community-focused — but with just the right amount of luxury. You\'ll see golf carts at dinner, paddleboards on Jeeps, kids biking to school, and neighbors who actually wave back. Housing runs from oceanfront condos to waterfront estates, gated golf communities, and acreage in Jupiter Farms. It\'s one of the most sought-after markets in all of Palm Beach County — and our team has the local knowledge to get you in. Jupiter\'s Town Council is scheduled to hold a first reading on October 29, 2026 for the Suni-Sands (Sperry Property) redevelopment at 961-997 N. A1A — a proposed Planned Unit Development with residential condominiums and retail, plus special-exception hotel, restaurant and marina uses along the Jupiter Inlet.',
-    lifestyle: 'Jupiter is one of those rare places where the lifestyle sells itself. The dog-friendly beach, the waterfront dining at Harbourside Place, the Saturday farmers markets, the golf cart nights in Abacoa — it\'s a community that draws people in and keeps them. The low building heights, beach access, and Loxahatchee River frontage are the features buyers cite most often, and a meaningful share of seasonal owners eventually convert to full-time residency. If you\'re looking for a place that feels like vacation but still feels like home, Jupiter is hard to beat.',
+      'Sunrise paddleboarding, wide beaches and a small-town feel: that is Jupiter. It sits at the north end of Palm Beach County, with easy access to I-95, President Donald J. Trump International Airport, the Brightline and downtown West Palm Beach. You can shop for a waterfront condo, a home in a gated golf community, a newly built house or a lock-and-leave townhome.\n\nJupiter is relaxed and outdoorsy, with a touch of luxury. You\'ll see golf carts at dinner, paddleboards on Jeeps and neighbors who actually wave back. Housing runs from oceanfront condos to waterfront estates, gated golf communities, and acreage in Jupiter Farms. It\'s one of the most sought-after markets in Palm Beach County, and we are glad to help you find your place in it. One project to watch: a redevelopment of the Suni-Sands (Sperry) property at 961-997 N. A1A, along the Jupiter Inlet, was set for its first Town Council reading on October 29, 2026. The proposal includes condos and shops, plus a hotel, restaurant and marina that need special approval.',
+    lifestyle: 'People tend to come to Jupiter and stay. There is the dog-friendly beach, waterfront dining at Harbourside Place, Saturday farmers markets and golf cart nights in Abacoa. Buyers often mention the low building heights, the beach access and the Loxahatchee River, and many seasonal owners end up living here full time. If you want a place that feels like vacation and still feels like home, Jupiter is hard to beat.',
     localLoves: [
       'Dog-friendly Jupiter Beach and sunrise paddleboarding on the Intracoastal',
       'Weekend farmers markets and live music at Harbourside Place',
@@ -518,7 +518,7 @@ export const cities: CommunityItem[] = [
       'Sandbar parties on weekends',
     ],
     hospitals: [
-      { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Top-rated — ranked in top 10% nationally for quality & patient satisfaction' },
+      { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Full-service hospital in Jupiter' },
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: '15 minutes south via I-95' },
     ],
     commuteTimes: [
@@ -557,11 +557,11 @@ export const cities: CommunityItem[] = [
     faqs: [
       {
         q: "Does a Jupiter mailing address mean the home is in the Town of Jupiter?",
-        a: "Not always. The Town itself notes that a Jupiter mailing address does not make a property part of incorporated Jupiter. Jupiter Farms and Jonathan's Landing, for example, have Jupiter addresses but are in unincorporated Palm Beach County. On the Property Appraiser's site, the first two digits of a parcel number are the municipality code: 30 for the Town of Jupiter, 00 for unincorporated county.",
+        a: "Not always. The Town itself notes that a Jupiter mailing address does not mean a property is part of the Town of Jupiter. Jupiter Farms and Jonathan's Landing, for example, have Jupiter addresses but are in unincorporated Palm Beach County. To check, look up the parcel number on the Property Appraiser's site. If it starts with 30, the home is in the Town of Jupiter. If it starts with 00, it is in unincorporated county.",
       },
       {
         q: "Is Abacoa in the Town of Jupiter?",
-        a: "Yes. Property Appraiser records for Abacoa's parcels carry the Town of Jupiter's code, 30.",
+        a: "Yes. Abacoa is inside the Town of Jupiter. The Property Appraiser lists its homes under the town's code, 30.",
       },
       {
         q: "Is Jupiter Island part of Jupiter?",
@@ -573,7 +573,7 @@ export const cities: CommunityItem[] = [
       },
       {
         q: "How do I check a Jupiter home's flood zone?",
-        a: "Search the address on FEMA's Flood Map Service Center, which shows the effective flood map, any revisions, and a printable FIRMette. For a home inside the Town of Jupiter, the Town handles floodplain questions; for a parcel in unincorporated Palm Beach County, the county's flood services do. Ask the seller for an elevation certificate if one exists.",
+        a: "Search the address on FEMA's Flood Map Service Center, which shows the current flood map, any changes and a printable copy (called a FIRMette). For flood zone questions, contact the Town if the home is inside the Town of Jupiter, or the county's flood services if it is in unincorporated Palm Beach County. Ask the seller for an elevation certificate if one exists.",
       },
     ],
     quickFacts: [
@@ -599,11 +599,11 @@ export const cities: CommunityItem[] = [
     hasMembershipCommunities: true,
     highlights: [
       'Served by Palm Beach County schools — verify current assignment and boundaries for a specific address with the district',
-      'Home to Admirals Cove, The Bear\'s Club, The Loxahatchee Club, and Jonathan\'s Landing — among Florida\'s most exclusive private clubs',
+      'Home to Admirals Cove, The Bear\'s Club, The Loxahatchee Club, and Jonathan\'s Landing — some of Florida\'s best-known private clubs',
       'Harbourside Place and Riverwalk offer waterfront dining, shopping, and live music year-round',
-      'Jupiter Beach and Carlin Park are dog-friendly and draw year-round outdoor lifestyle buyers',
-      'Abacoa offers walkable town-center living — shops, restaurants, and Roger Dean Stadium steps away',
-      'New construction between $700K–$1.5M is strong, with resort amenities and HOA perks common',
+      'Jupiter Beach and Carlin Park are dog-friendly and easy to enjoy all year',
+      'In Abacoa you can walk to the town center for shops, restaurants and Roger Dean Stadium',
+      'There is plenty of new construction from $700K–$1.5M, often with resort-style amenities through the HOA',
       '30 minutes to President Donald J. Trump International Airport, 25 minutes to downtown West Palm Beach',
       'Jupiter Medical Center is one of the top-rated hospitals in Palm Beach County',
       'Jupiter Fire Rescue, the town\'s new independent fire department, officially began serving the community on October 1, 2026',
@@ -647,8 +647,8 @@ export const cities: CommunityItem[] = [
     region: 'Western Palm Beach County',
     description: 'A master-planned community known for its equestrian show grounds, gated and non-gated neighborhoods, and a wide range of housing.',
     overview:
-      'Wellington is one of the most distinctive communities in all of South Florida — a master-planned village in western Palm Beach County internationally recognized as the equestrian capital of the world. From January through April, the Winter Equestrian Festival and the Global Dressage Festival transform Wellington into a global gathering point for riders, owners, and enthusiasts from more than 50 countries. On Sundays during polo season, the International Polo Club Palm Beach draws thousands to watch world-class matches with Veuve Clicquot in hand.\n\nBut Wellington is far more than a seasonal destination. It\'s a real, fully lived-in community — with extensive parks, a shopping corridor along State Road 7, strong year-round demand, and an extraordinary range of homes from attainable single-family neighborhoods to gated luxury estates and equestrian compounds. Outside capital is taking notice: in August 2026, Related Ross — downtown West Palm Beach\'s dominant developer — closed on Wellington\'s Village Landing (K-Park) site for $28.3 million, with plans for a mixed-use district including a hotel and retail. The village offers lot size, amenities, and green space without barrier-island prices. School assignment is address-specific and boundaries change — verify current assignment with the district.',
-    lifestyle: 'Wellington is built around the winter equestrian circuit, which connects it to sister show venues in Europe and South America and produces seasonal rental demand unlike anywhere else in the country. Beyond the show grounds, the village offers larger lots, barn and paddock acreage, and gated master-planned neighborhoods. The social calendar runs hot from January through April and never fully stops. Polo Sundays at the International Polo Club, horses on every back road, golf carts at dinner, school athletics drawing the whole community out — Wellington has the kind of neighborhood culture that\'s rare in South Florida.',
+      'Wellington is a planned village in western Palm Beach County, often called the equestrian capital of the world. From January through April, the Winter Equestrian Festival and the Global Dressage Festival bring riders, owners and fans from more than 50 countries. On Sundays in polo season, thousands head to the International Polo Club Palm Beach, many with a glass of Veuve Clicquot in hand.\n\nWellington is also a year-round home town. It has plenty of parks, shopping along State Road 7, and homes that run from single-family neighborhoods with friendlier prices to gated estates and horse farms. More is on the way: in August 2026, Related Ross, a major developer in downtown West Palm Beach, bought Wellington\'s Village Landing (K-Park) site for $28.3 million, with plans for shops, a hotel and more. You get bigger lots, amenities and green space without barrier-island prices. School assignment depends on the address and boundaries change, so check the current assignment with the district.',
+    lifestyle: 'Wellington is built around the winter equestrian circuit, which ties it to sister show grounds in Europe and South America and brings seasonal rental demand unlike anywhere else in the country. Beyond the show grounds, the village offers larger lots, barn and paddock acreage, and gated master-planned neighborhoods. The social calendar is busiest from January through April and never fully stops. Polo Sundays at the International Polo Club, horses on every back road, golf carts at dinner, school athletics drawing the whole community out — Wellington has the kind of neighborhood culture that\'s rare in South Florida.',
     localLoves: [
       'Sunday polo at the International Polo Club Palm Beach — lawn access free, box seats sell fast',
       'Winter Equestrian Festival at Palm Beach International Equestrian Center — world\'s largest hunter/jumper show',
@@ -660,24 +660,24 @@ export const cities: CommunityItem[] = [
       'Lion Country Safari — 20 minutes away, the only drive-through safari in Florida',
     ],
     subNeighborhoods: [
-      { name: 'Equestrian Club Estates', description: 'The premier gated equestrian community — custom estate homes with private paddocks, direct access to the show circuit, and a lifestyle built entirely around the horse world.' },
-      { name: 'Grand Prix Village', description: 'The top of the equestrian market — farms built for the sport beside the show grounds, with barns, arenas and direct trail access. These trade as much like commercial sporting property as residential real estate, and buyers are frequently international.' },
+      { name: 'Equestrian Club Estates', description: 'A leading gated equestrian community, with custom estate homes, private paddocks, direct access to the show grounds and daily life built around horses.' },
+      { name: 'Grand Prix Village', description: 'The top of the equestrian market — farms built for the sport beside the show grounds, with barns, arenas and direct trail access. Buyers here are weighing the horse facilities as much as the house, and many come from outside the U.S.' },
       { name: 'Saddle Trail Park', description: 'Closer-in and established, prized for the ability to hack to the show grounds rather than trailer. Older housing stock on larger lots, much of it rebuilt or heavily renovated.' },
       { name: 'Palm Beach Point', description: 'Sprawling equestrian and polo estates on generous acreage — home to some of the most significant equestrian compounds in South Florida.' },
-      { name: 'Paddock Park I & II', description: 'Established equestrian acreage neighborhoods with barns, paddocks, and direct hack access — the workingman\'s equestrian community, practical and well-loved.' },
+      { name: 'Paddock Park I & II', description: 'Established equestrian acreage neighborhoods with barns, paddocks, and direct hack access — a practical, well-loved place to keep horses.' },
       { name: 'Olympia', description: 'One of Wellington\'s largest gated communities — resort-style amenities, a clubhouse, pools, and tennis in a well-established neighborhood with consistent demand.' },
       { name: 'Grand Isles', description: 'Gated lakefront community with custom homes on large lots — boat docks on Lake Wellington, waterfront views, and a quiet, established feel.' },
       { name: 'Versailles', description: 'A grand gated neighborhood known for its European-inspired architecture, mature landscaping, and larger estate-style lots in western Wellington.' },
       { name: 'Palm Beach Polo Golf & Country Club', description: 'The big established Wellington club name — private and gated, with golf and the equestrian lifestyle side by side, an 18-hole Pete Dye / P.B. Dye Cypress course, and housing that runs from condominiums and patio homes up to substantial estates.' },
       { name: 'The Wanderers Club', description: 'A private 18-hole golf club in the village with racquets, pool, dining and fitness, and a strong equestrian connection.' },
-      { name: 'Binks Forest', description: 'A quiet, established golf community built around the Binks Forest Golf Course — single-family homes with course and preserve views at strong value price points. Wellington National Golf Club, a private club, is also here.' },
+      { name: 'Binks Forest', description: 'A quiet, established golf community built around the Binks Forest Golf Course — single-family homes with course and preserve views, often at a good value. Wellington National Golf Club, a private club, is also here.' },
       { name: 'Greenview Shores', description: 'One of Wellington\'s original neighborhoods — established homes on larger lots with a canal and lake frontage option, strong community character, and excellent value.' },
     ],
     dining: [
       'Bravura Italian Restaurant — Wellington\'s go-to upscale Italian, consistently strong',
       'The Battered Fish — local pub favorite with seafood, fish and chips, and a loyal neighborhood crowd',
       'Tutto Fresco Trattoria — casual Italian with a warm neighborhood feel',
-      'Pepperoni\'s Pizza — local institution, Wellington families have been ordering here for decades',
+      'Pepperoni\'s Pizza — local institution, locals have been ordering here for decades',
       'Ippudo — ramen chain that draws from across the county to Wellington Green',
       'Bahama Breeze — island-themed casual dining near Wellington Green',
       'Duffy\'s Sports Grill — neighborhood favorite for game nights and casual dining',
@@ -697,7 +697,7 @@ export const cities: CommunityItem[] = [
     ],
     hospitals: [
       { name: 'Wellington Regional Medical Center', url: 'https://www.wellingtonregional.com', note: 'Full-service hospital — located within Wellington on Forest Hill Blvd' },
-      { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Level II trauma center — West Palm Beach, 20 minutes east' },
+      { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Hospital — West Palm Beach, 20 minutes east' },
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service — 30 minutes north via Florida Turnpike' },
     ],
     commuteTimes: [
@@ -723,8 +723,8 @@ export const cities: CommunityItem[] = [
       'More than 100 miles of public and private bridle trails run throughout the village — open to walkers and, in most sections, cyclists, not just riders',
       'Four established private clubs — Palm Beach Polo, The Wanderers Club, Wellington National and Binks Forest — with Wycliffe just off the southern edge; The Wellington, a 400-acre private club community with a David McLay Kidd course, is scheduled to open in 2028',
       'Wellington Regional Medical Center is a full-service hospital located directly in the community',
-      'Seasonal rental demand from the equestrian circuit is among the strongest in all of South Florida — investors take note',
-      'More land and more home for the money than any coastal market in the county — a value play with lifestyle upside',
+      'The equestrian season brings some of the strongest seasonal rental demand in South Florida, worth knowing if you plan to rent your home out',
+      'More land and more home for the money than any coastal market in the county',
       'Lion Country Safari, Wellington Environmental Preserve, and Lake Wellington Waterfront Park are all nearby outdoor options',
     ],
     keyLinks: [
@@ -743,7 +743,7 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Equestrian estates, polo acreage, golf communities, gated single-family neighborhoods' },
-      { label: 'Key advantage', value: 'Equestrian capital of the world — unmatched seasonal demand and lifestyle infrastructure' },
+      { label: 'Key advantage', value: 'Equestrian capital of the world, with a busy winter season and a town set up for horses' },
       { label: 'Best for', value: 'Equestrian show grounds and facilities, barns and paddock acreage, gated master-planned neighborhoods, extensive parks and preserve land' },
       { label: 'Standout feature', value: 'PBIEC Winter Equestrian Festival + IPC polo — 4 months of world-class events in your backyard' },
       { label: 'Equestrian Preserve', value: 'Roughly 9,000 acres of protected low-density land with 100+ miles of public and private bridle trails woven through it' },
@@ -773,30 +773,29 @@ export const cities: CommunityItem[] = [
     name: 'Boca Raton',
     type: 'City',
     region: 'Southern Palm Beach County',
-    description: 'A coastal city with beach parks, a downtown centred on Mizner Park, Florida Atlantic University, and housing ranging from condominiums to private club communities.',
+    description: 'A coastal city with beach parks, a downtown built around Mizner Park, Florida Atlantic University, and homes from condos to private club communities.',
     overview:
-      'Boca Raton covers a wide range of housing: oceanfront and downtown condominiums, canal-front homes in private club communities such as Royal Palm Yacht & Country Club, residential club communities including Boca West and Broken Sound, and inland single-family neighbourhoods. Purchase prices and recurring costs vary widely across those types, so compare specific properties with their dues, club obligations, and assessments included rather than by area label.\n\nOne thing to establish early: \'East Boca\' and \'West Boca\' are informal terms, not municipal districts. City boundaries are irregular and a Boca Raton mailing address may sit in unincorporated Palm Beach County, which differs for taxes, services, and permitting — so confirm the jurisdiction for the exact address.\n\nMizner Park anchors downtown with dining, shops, the Boca Raton Museum of Art, and an amphitheatre. Spanish River, Red Reef, and South Beach are City beach parks; parking, permits, hours, and conditions change, so check the City before visiting. Florida Atlantic University and Lynn University both sit in the city, and Boca Raton Regional Hospital, part of Baptist Health, provides 24-hour emergency services.',
-    lifestyle: 'Boca Raton has a high concentration of private clubs alongside oceanfront and Intracoastal condominiums, gated golf communities, and inland single-family neighbourhoods. A lot of organised social life runs through the private clubs — Boca West, Broken Sound, Woodfield, Addison Reserve — and membership terms differ between them, so confirm what a specific property requires. The city also has public options that need no membership: Mizner Park, the Boca Raton Museum of Art, Sugar Sand Park, the City beach parks, and university programming at FAU and Lynn. Dining is concentrated along Federal Highway, Palmetto Park Road, and downtown.',
+      'Boca Raton has many kinds of homes: condos on the ocean and downtown, canal-front homes in private club communities such as Royal Palm Yacht & Country Club, club communities like Boca West and Broken Sound, and single-family neighborhoods farther inland. Prices and ongoing costs vary a lot, so compare actual homes with their dues, club requirements and assessments included, not just by area.\n\nOne thing to know early: \'East Boca\' and \'West Boca\' are casual names, not official districts. The city lines are irregular, and a home with a Boca Raton mailing address may be in unincorporated Palm Beach County. That changes taxes, services and permits, so check the exact address.\n\nDowntown, Mizner Park has dining, shops, the Boca Raton Museum of Art and an amphitheater. Spanish River, Red Reef and South Beach are City beach parks. Parking, permits, hours and conditions change, so check with the City before you go. Florida Atlantic University and Lynn University are both in the city, and Boca Raton Regional Hospital, part of Baptist Health, offers 24-hour emergency care.',
+    lifestyle: 'Boca Raton has a lot of private clubs, along with condos on the ocean and Intracoastal, gated golf communities and inland single-family neighborhoods. Much of the social life happens at clubs such as Boca West, Broken Sound, Woodfield and Addison Reserve. Each sets its own membership terms, so check what a particular home requires. You do not need a membership to enjoy Mizner Park, the Boca Raton Museum of Art, Sugar Sand Park, the City beach parks or events at FAU and Lynn. You will find much of the dining downtown and along Federal Highway and Palmetto Park Road.',
     localLoves: [
       'Mizner Park — open-air dining, boutiques, Saturday farmers market, amphitheater events year-round',
       'Red Reef Park & Gumbo Limbo Nature Center — snorkeling reef, sea turtle rehabilitation, beachfront trails',
       'South Beach Park & Boca Inlet — South Florida\'s most underrated beach with a protected snorkeling cove',
       'Bark Beach at Spanish River Park — off-leash dog beach between lifeguard towers 18 and 20, now open seven days a week with a paid pass',
       'Boca Raton Museum of Art — permanent collection, rotating exhibitions, and an art school',
-      'The Boca Raton Resort & Club — iconic pink resort on the Intracoastal, a cultural landmark and bucket-list dinner',
-      'Caldwell Theatre Company — professional live theater in a beautifully renovated venue',
+      'The Boca Raton — iconic pink resort on the Intracoastal, a cultural landmark and bucket-list dinner',
       'Sugar Sand Park — 132 acres with tennis, splash ground, carriage house arts programs, trails',
       'Saturday Green Market at Mizner Park — local produce, flowers, artisan goods, year-round',
     ],
     subNeighborhoods: [
-      { name: 'Royal Palm Yacht & Country Club', description: 'A private club community with canal-front and Intracoastal homes, golf, and a marina. The club states membership is by invitation. Dockage, canal depth, and bridge clearance vary by address.' },
-      { name: 'Boca West', description: 'A residential private club community. The club states that membership requires owning a home in the community, and describes four golf courses, six restaurants, tennis and pickleball, and a spa and fitness centre. Home styles run from villas to estate homes.' },
-      { name: 'Broken Sound', description: 'A private club community in northern Boca. The club describes two 18-hole championship courses, tennis and pickleball, spa and fitness, and several dining venues. Housing includes estate homes and condominiums.' },
-      { name: 'Woodfield Country Club', description: 'A gated golf community with a private course and single-family homes. Confirm membership structure, whether it is required, dues, and HOA obligations from the current club and association documents.' },
-      { name: 'Addison Reserve', description: 'A gated country club community with Mediterranean-inspired architecture, golf, and club facilities. Membership requirements and dues are set by the club — request them in writing.' },
-      { name: 'Boca del Mar', description: 'An established community with canals, golf, and a mix of single-family homes, villas, and condominiums. Association obligations vary by sub-association, so check the specific one.' },
-      { name: 'Long Lake Estates', description: 'A non-gated enclave of custom estate homes on large lakefront lots.' },
-      { name: 'Bocaire Country Club', description: 'A small private golf community. Membership terms, including any cap on the roster, come from the club directly — confirm them in writing before an offer.' },
+      { name: 'Royal Palm Yacht & Country Club', description: 'A private club community with canal-front and Intracoastal homes, golf and a marina. The club says membership is by invitation. If you have a boat, check dock space, canal depth and bridge height for the exact address.' },
+      { name: 'Boca West', description: 'A private club community where, according to the club, you need to own a home there to be a member. The club lists four golf courses, six restaurants, tennis and pickleball, and a spa and fitness center. Homes run from villas to estates.' },
+      { name: 'Broken Sound', description: 'A private club community in northern Boca. The club lists two 18-hole championship courses, tennis and pickleball, spa and fitness, and several places to eat. You will find both estate homes and condos.' },
+      { name: 'Woodfield Country Club', description: 'A gated golf community with a private course and single-family homes. Read the current club and association papers to learn whether membership is required and what you would owe each year.' },
+      { name: 'Addison Reserve', description: 'A gated country club community with Mediterranean-inspired architecture, golf, and club facilities. The club sets the membership rules and dues, so ask for them in writing.' },
+      { name: 'Boca del Mar', description: 'An established community with canals, golf, and a mix of single-family homes, villas, and condominiums. Rules and fees differ from one association to the next, so check the one that covers the home you like.' },
+      { name: 'Long Lake Estates', description: 'A non-gated neighborhood of custom estate homes on large lakefront lots.' },
+      { name: 'Bocaire Country Club', description: 'A small private golf community. Before you make an offer, get the membership terms from the club in writing, including any limit on the number of members.' },
     ],
     dining: [
       'Kapow! Noodle Bar — one of Boca\'s most popular restaurants, always buzzing',
@@ -804,7 +803,7 @@ export const cities: CommunityItem[] = [
       'Trattoria Romana — Boca institution for upscale Italian, consistently strong',
       'Racks Downtown Eatery — reliable local favorite on Palmetto Park for casual fine dining',
       'The Patio — wine bar and small plates on Mizner Park\'s outdoor corridor',
-      'Boca Raton Resort & Club dining — Donna, Florie\'s, and The Yacht Club for special occasions',
+      'The Boca Raton dining — Donna, Florie\'s, and The Yacht Club for special occasions',
       'Henry\'s Restaurant — neighborhood bistro with a devoted local following',
       'Rebel House — craft cocktails and elevated comfort food on Federal Highway',
       '15 minutes north to Delray Beach — Atlantic Avenue\'s full dining and nightlife corridor',
@@ -822,7 +821,7 @@ export const cities: CommunityItem[] = [
     hospitals: [
       { name: 'Boca Raton Regional Hospital (Baptist Health)', url: 'https://www.brrh.com', note: 'Full-service hospital — centrally located in Boca Raton' },
       { name: 'West Boca Medical Center', url: 'https://www.westbocamedctr.com', note: 'Full-service — western Boca, convenient for golf community residents' },
-      { name: 'Delray Medical Center', url: 'https://www.delraymedicalctr.com', note: 'Level II trauma center — 15 minutes north in Delray Beach' },
+      { name: 'Delray Medical Center', url: 'https://www.delraymedicalctr.com', note: 'Level I trauma center — 15 minutes north in Delray Beach' },
     ],
     commuteTimes: [
       { destination: 'Delray Beach', time: '15 min' },
@@ -854,25 +853,23 @@ export const cities: CommunityItem[] = [
       { type: 'Royal Palm Yacht & CC Estates', range: '$3M – $20M+', minPrice: 3000000, propertyTypes: ['house'] },
     ],
     highlights: [
-      'Royal Palm Yacht & Country Club is a private club community with a marina; the club states membership is by invitation, and dockage varies by address',
-      'Boca West is a residential private club community — the club states membership requires owning a home there, and describes four golf courses, dining, and a spa and fitness centre',
-      'Mizner Park is an open-air mixed-use centre downtown with dining, shops, the Boca Raton Museum of Art, and an amphitheatre',
-      'Boca Raton Regional Hospital, part of Baptist Health, provides 24-hour emergency services and a broad range of specialties',
-      'The Tri-Rail station at 680 Yamato Road provides regional commuter-rail access; check the live schedule and last-mile connections',
-      'Florida Atlantic University and Lynn University both sit in the city and run year-round academic and cultural programming',
+      'Royal Palm Yacht & Country Club has a marina and, according to the club, membership by invitation. Dock space varies by address',
+      'At Boca West, the club says you need to own a home there to be a member. It lists four golf courses, dining, and a spa and fitness center',
+      'Mizner Park puts open-air dining, shops, the Boca Raton Museum of Art and an amphitheater downtown',
+      'Boca Raton Regional Hospital, part of Baptist Health, offers 24-hour emergency care and many specialties',
+      'You can catch Tri-Rail at 680 Yamato Road. Check the schedule and how you will get to and from the station',
+      'Florida Atlantic University and Lynn University are both in the city, with classes, arts and events all year',
       'Spanish River, Red Reef and South Beach are City beach parks — parking, permits, hours and conditions change, so check the City before you go',
       'School assignment is address-specific: verify current assignment for an exact address with the School District of Palm Beach County',
     ],
     keyLinks: [
       { label: 'Mizner Park', url: 'https://www.miznerpark.com', category: 'Shopping & Dining' },
       { label: 'Boca Raton Museum of Art', url: 'https://www.bocamuseum.org', category: 'Arts & Culture' },
-      { label: 'Caldwell Theatre Company', url: 'https://www.caldwelltheatre.com', category: 'Arts & Culture' },
       { label: 'Gumbo Limbo Nature Center', url: 'https://www.gumbolimbo.org', category: 'Parks & Nature' },
       { label: 'Red Reef Park', url: 'https://discover.pbcgov.org/parks/pages/RedReef.aspx', category: 'Parks & Nature' },
       { label: 'Spanish River Park', url: 'https://discover.pbcgov.org/parks/pages/SpanishRiver.aspx', category: 'Parks & Nature' },
       { label: 'Sugar Sand Park', url: 'https://discover.pbcgov.org/parks/pages/SugarSand.aspx', category: 'Parks & Nature' },
-      { label: 'Boca Raton Resort & Club', url: 'https://www.bocaresort.com', category: 'Dining & Lifestyle' },
-      { label: 'Saint Andrew\'s School', url: 'https://www.saintandrews.net', category: 'Education' },
+      { label: 'The Boca Raton', url: 'https://www.bocaresort.com', category: 'Dining & Lifestyle' },
       { label: 'Florida Atlantic University', url: 'https://www.fau.edu', category: 'Education' },
       { label: 'Boca Raton Regional Hospital', url: 'https://www.brrh.com', category: 'Healthcare' },
       { label: 'City of Boca Raton', url: 'https://www.myboca.us', category: 'City Resources' },
@@ -880,7 +877,7 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Private club estates, oceanfront condos, luxury golf communities, waterfront homes' },
-      { label: 'Key advantage', value: 'Boca\'s brand carries — consistent buyer demand, strong resale, and no shortage of prestige addresses' },
+      { label: 'Key advantage', value: 'A well-known name, with beaches, downtown dining and a wide choice of club communities' },
       { label: 'Best for', value: 'Country-club and golf communities, oceanfront and Intracoastal condos, I-95 and Tri-Rail access to Fort Lauderdale and Miami' },
       { label: 'Standout feature', value: 'Deepest concentration of private country clubs in Palm Beach County — Boca West, Broken Sound, RPYCC, Woodfield, Addison Reserve' },
     ],
@@ -910,10 +907,10 @@ export const cities: CommunityItem[] = [
       },
     ],
     region: 'Southern Palm Beach County',
-    description: 'Named "Most Fun Small City in America" — a vibrant coastal town with two miles of white-sand beach, a celebrated Atlantic Avenue dining scene, and a real estate market that draws buyers from around the world.',
+    description: 'Named "Most Fun Small City in America" — a lively coastal town with two miles of white-sand beach, the Atlantic Avenue dining scene, and buyers who come from around the world.',
     overview:
-      'Delray Beach punches well above its size. Two miles of white-sand beach, a nationally recognized downtown dining corridor, a thriving arts scene, and one of South Florida\'s most walkable city centers have earned Delray a reputation that draws full-time residents, snowbirds, and second-home buyers year after year. In 2026 the beach was voted Best Beach in Florida in USA TODAY\'s 10Best Readers\' Choice Awards — the third year in a row Delray has won it. That is a public reader vote rather than an editorial pick, and voters cited the coastline, the walkable downtown, and the community feel.\n\nAtlantic Avenue is the undisputed heart of the city — stretching from the Intracoastal to the beach and lined with acclaimed restaurants, rooftop bars, galleries, boutiques, and live music venues. The streets are busy at midnight on a Tuesday, and buzzing on weekends year-round. But Delray is not just a party town — east of I-95, established neighborhoods like The Estuary, Tropic Isle, and Gulf Stream offer waterfront living with genuine tranquility. Pineapple Grove adds an artsy north-of-downtown corridor that\'s still evolving. For buyers who want coastal lifestyle, cultural energy, and strong resale demand baked into the market, Delray Beach is difficult to beat anywhere in Palm Beach County.',
-    lifestyle: 'Delray Beach combines a walkable Atlantic Avenue downtown, beach access, and pricing below Fort Lauderdale, and its mix of strong seasonal demand plus year-round tourism produces one of the more rental-friendly profiles in South Florida. Housing ranges from downtown condos and historic cottages to gated and age-restricted communities west of I-95. The city\'s social fabric is unusually rich for a place this size — the Delray Affair, Tennis Center, Garlic Fest, First Night, and a packed arts calendar keep residents genuinely engaged. It is one of the few places in South Florida where you can walk from dinner to the beach to a gallery opening in one evening.',
+      'Delray Beach feels bigger than it is. You get two miles of white-sand beach, a nationally recognized downtown dining street, a busy arts scene, and one of South Florida\'s most walkable city centers. That is why full-time residents, snowbirds, and second-home buyers keep coming. In 2026 the beach was voted Best Beach in Florida in USA TODAY\'s 10Best Readers\' Choice Awards — the third year in a row Delray has won it. That is a public reader vote rather than an editorial pick, and voters cited the coastline, the walkable downtown, and the community feel.\n\nAtlantic Avenue is the heart of the city. It runs from the Intracoastal to the beach, lined with restaurants, rooftop bars, galleries, boutiques, and live music, and it stays busy all year. If you want something quieter, look east of I-95 at waterfront neighborhoods like The Estuary, Tropic Isle, and Gulf Stream. Pineapple Grove adds an artsy stretch just north of downtown that is still changing. If you want the beach and a lively downtown in the same place, Delray Beach belongs on your list.',
+    lifestyle: 'Delray Beach combines a walkable Atlantic Avenue downtown, beach access, and pricing below Fort Lauderdale, and seasonal demand plus year-round visitors draws many buyers who plan to rent part of the year. Check city and association rental rules first. Housing ranges from downtown condos and historic cottages to gated and age-restricted communities west of I-95. There is a lot going on for a city this size, with the Delray Affair, the Tennis Center, Garlic Fest, First Night, and a full arts calendar. It is one of the few places in South Florida where you can walk from dinner to the beach to a gallery opening in one evening.',
     localLoves: [
       'Atlantic Avenue — South Florida\'s most vibrant dining and nightlife corridor, walkable from the beach',
       'Delray Beach Municipal Beach — wide, well-maintained, and bookended by some of the best dining in the county',
@@ -955,7 +952,7 @@ export const cities: CommunityItem[] = [
       'Intracoastal kayaking and paddleboarding — multiple launch points through the city',
     ],
     hospitals: [
-      { name: 'Delray Medical Center', url: 'https://www.delraymedicalctr.com', note: 'Level II trauma center — centrally located in Delray Beach' },
+      { name: 'Delray Medical Center', url: 'https://www.delraymedicalctr.com', note: 'Level I trauma center — centrally located in Delray Beach' },
       { name: 'Boca Raton Regional Hospital (Baptist Health)', url: 'https://www.brrh.com', note: 'Full-service — 15 minutes south in Boca Raton' },
       { name: 'Bethesda Hospital East (Boynton Beach)', url: 'https://www.bethesdahealthcare.com', note: 'Full-service — 10 minutes north' },
     ],
@@ -983,7 +980,7 @@ export const cities: CommunityItem[] = [
       'Morikami Museum and Japanese Gardens is one of the most unique cultural destinations in the entire state',
       'Delray Beach Open ATP tennis tournament each February puts the city on the international sports calendar',
       'Pineapple Grove Arts District continues to evolve — strong arts community and food scene north of Atlantic Avenue',
-      'Strong short-term rental demand year-round — snowbird season, spring break, tennis tournament, and beach tourism create a deep rental pool',
+      'Snowbird season, spring break, the tennis tournament, and beach visitors bring rental interest — check city and association rules before you count on short-term rentals',
       'Brightline Boca station is 15 minutes south — Fort Lauderdale and Miami accessible without a car',
     ],
     keyLinks: [
@@ -1002,9 +999,9 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Waterfront homes, beach cottages, downtown condos, 55+ communities' },
-      { label: 'Key advantage', value: 'Atlantic Avenue lifestyle is genuinely unique — walkable, energetic, and steps from one of the county\'s best beaches' },
+      { label: 'Key advantage', value: 'Atlantic Avenue is walkable, full of energy, and steps from one of the county\'s best beaches' },
       { label: 'Best for', value: 'Walkable Atlantic Avenue downtown, beach access, rental-permissive condo buildings, gated and age-restricted communities west of I-95' },
-      { label: 'Standout feature', value: 'Named "Most Fun Small City in America" — the only Palm Beach County market where nightlife and beach access are equally weighted buyer draws' },
+      { label: 'Standout feature', value: 'Named "Most Fun Small City in America" — you can enjoy a night out and a day at the beach in the same neighborhood' },
     ],
     hasMembershipCommunities: false,
     popularNeighborhoods: ['Tropic Isle', 'Pineapple Grove', 'The Estuary', 'Gulf Stream', 'Lake Ida', 'Country Club Acres', 'High Point'],
@@ -1036,15 +1033,15 @@ export const cities: CommunityItem[] = [
       {
         date: '2025-09-30',
         headline: 'Boynton Beach CRA highlights its redevelopment work',
-        take: 'The CRA\'s projects include The Pierce, Heart of Boynton, the Cottage District, small-business grants and the free Coastal Cruiser. Eastern Boynton is the biggest redevelopment story in south county right now. If you buy early, you are buying into where the neighborhood is headed, not just what is there today.',
+        take: 'The CRA\'s projects include The Pierce, Heart of Boynton, the Cottage District, small-business grants and the free Coastal Cruiser. Eastern Boynton is the biggest redevelopment story in south county right now. If you are looking there, ask what is planned near the home and what is already built.',
         source: { name: 'Boynton Beach CRA', url: 'https://boyntonbeachcra.com/about-bbcra/annual-reports' },
       },
     ],
     region: 'Southern Palm Beach County',
     description: 'A fast-evolving coastal city with direct Atlantic inlet access, a redeveloping downtown, and a large number of 55+ communities.',
     overview:
-      'Boynton Beach is one of the most underrated markets in Palm Beach County — and savvy buyers are noticing. Sandwiched between Delray Beach to the north and Boca Raton to the south, it offers Intracoastal and ocean access, a revitalized downtown corridor, and home prices that still trail its neighbors by a meaningful margin. That gap is closing.\n\nThe Town Square redevelopment project has transformed the city center — new City Hall, a boutique hotel, restaurants, and public gathering space have replaced what was a tired civic core. The marina district along the Intracoastal draws boaters and waterfront buyers. Quantum Lakes and Indian Spring anchor the 55+ and golf community segments. For buyers who want coastal Palm Beach County living without paying Boca or Delray prices, Boynton Beach keeps delivering. And for investors, the combination of year-round rental demand, proximity to Brightline (via Boca station), and continued redevelopment momentum makes it one of the stronger value plays in the southern county.',
-    lifestyle: 'Boynton Beach offers age-restricted and gated communities with resort amenities at accessible price points, Intracoastal and inlet access without full waterfront premiums, and a value gap against Delray and Boca that has been narrowing. The dining scene spans an unusually wide range of cuisines for a city this size, including Caribbean and Latin American kitchens along the Federal Highway and Congress corridors. Green Cay Wetlands and Wakodahatchee are two of the best birding destinations in the state — both within Boynton Beach city limits. The lifestyle here is relaxed, outdoor-oriented, and increasingly well-served by retail and dining.',
+      'Boynton Beach is easy to overlook, and it deserves a look. Sitting between Delray Beach and Boca Raton, it offers Intracoastal and ocean access, a revitalized downtown corridor, and home prices that are often lower than its neighbors\'.\n\nThe Town Square project has remade the city center, with a new City Hall, a boutique hotel, restaurants, and public gathering space. The marina district along the Intracoastal draws boaters and waterfront buyers. Quantum Lakes and Indian Spring anchor the 55+ and golf community segments. If you want coastal Palm Beach County living without Boca or Delray prices, start here. If you plan to rent the home out, you have year-round visitors, Brightline nearby at the Boca station, and ongoing redevelopment, but check the rental rules before you buy.',
+    lifestyle: 'Boynton Beach offers age-restricted and gated communities with resort amenities at accessible price points, Intracoastal and inlet access without paying full waterfront prices, and often more home for the money than Delray or Boca. The dining scene spans an unusually wide range of cuisines for a city this size, including Caribbean and Latin American kitchens along the Federal Highway and Congress corridors. Green Cay Wetlands and Wakodahatchee are two of the best birding destinations in the state — both within Boynton Beach city limits. The lifestyle here is relaxed, outdoor-oriented, and increasingly well-served by retail and dining.',
     localLoves: [
       'Boynton Beach Inlet Park — fishing pier, boat ramp, and direct Atlantic Ocean access',
       'Wakodahatchee Wetlands — 3-mile elevated boardwalk through a stunning freshwater marsh, world-class birding',
@@ -1060,9 +1057,9 @@ export const cities: CommunityItem[] = [
       { name: 'Quantum Lakes', description: 'A well-maintained gated community with single-family homes and townhomes on scenic lakefront lots — one of Boynton\'s most consistent and popular non-55+ communities.' },
       { name: 'Indian Spring Country Club', description: 'A large 55+ golf community with two championship courses, multiple home styles from villas to estate homes, and one of the most active social calendars of any community in the southern county.' },
       { name: 'Valencia Bay', description: 'A premier GL Homes 55+ active adult community with resort-level amenities, a full clubhouse, pools, pickleball, and beautifully designed newer homes on lakefront lots.' },
-      { name: 'Leisureville', description: 'An affordable and established 55+ community that has been a Boynton Beach staple for decades — low HOA, active residents, and a friendly neighborhood feel close to shopping and the beach.' },
+      { name: 'Leisureville', description: 'A long-established 55+ community that has been part of Boynton Beach for decades, close to shopping and the beach. Ask the association what its fee covers.' },
       { name: 'Boynton Beach Marina District', description: 'The emerging waterfront corridor along the Intracoastal — a mix of condo buildings, townhomes, and dining with direct marina access, with Town Square redevelopment ongoing nearby.' },
-      { name: 'Hunters Run Country Club', description: 'A well-established 55+ golf community with 54 holes of golf across three courses, a full country club lifestyle, and a long-tenured membership base that values consistency and value.' },
+      { name: 'Hunters Run Country Club', description: 'A well-established 55+ golf community with 54 holes of golf across three courses, and full country club life. Ask about membership requirements before you buy.' },
     ],
     dining: [
       'Benvenuto — longtime waterfront fine dining on the Intracoastal, a Boynton institution',
@@ -1087,7 +1084,7 @@ export const cities: CommunityItem[] = [
     hospitals: [
       { name: 'Bethesda Hospital East', url: 'https://www.bethesdahealthcare.com', note: 'Full-service hospital — centrally located in Boynton Beach' },
       { name: 'Bethesda Hospital West', url: 'https://www.bethesdahealthcare.com', note: 'Full-service — western Boynton, convenient for inland communities' },
-      { name: 'Delray Medical Center', url: 'https://www.delraymedicalctr.com', note: 'Level II trauma center — 10 minutes north in Delray Beach' },
+      { name: 'Delray Medical Center', url: 'https://www.delraymedicalctr.com', note: 'Level I trauma center — 10 minutes north in Delray Beach' },
     ],
     commuteTimes: [
       { destination: 'Delray Beach', time: '10 min' },
@@ -1130,7 +1127,7 @@ export const cities: CommunityItem[] = [
       { label: 'Schoolhouse Children\'s Museum', url: 'https://www.schoolhousemuseum.org', category: 'Arts & Culture' },
     ],
     quickFacts: [
-      { label: 'Market focus', value: '55+ golf communities, waterfront condos, single-family value plays, marina district investment' },
+      { label: 'Market focus', value: '55+ golf communities, waterfront condos, single-family homes, and the marina district' },
       { label: 'Key advantage', value: 'Close to Boca Raton and Delray Beach amenities, with a redeveloping downtown of its own' },
       { label: 'Best for', value: 'Intracoastal and inlet boating access, gated and age-restricted communities, condos and single-family homes below coastal-premium pricing' },
       { label: 'Standout feature', value: 'Wakodahatchee Wetlands — one of the most extraordinary urban nature experiences in all of Florida, right in the city' },
@@ -1179,8 +1176,8 @@ export const cities: CommunityItem[] = [
     metaTitle: 'Lake Worth Beach, FL Homes | 15 Minutes to West Palm Beach',
     metaDescription: 'An artsy, walkable Lake Worth Beach, FL, 15 minutes from West Palm Beach — free public beach, historic bungalows, and real estate value hard to find elsewhere.',
     overview:
-      'Lake Worth Beach is the counter-culture cousin of the Palm Beach County real estate market — and buyers who find it tend to love it. This compact coastal city sits between West Palm Beach to the north and Boynton Beach to the south, with the Lake Worth Lagoon (Intracoastal) to the east and a genuine free public beach on the Atlantic barrier island. It is one of the few places in the county where character, walkability, and value still co-exist.\n\nThe downtown corridor along Lake Avenue and J Street is unlike anything else in the area — independent restaurants, art galleries, vintage shops, dive bars with live music, murals everywhere, and a street festival calendar that runs year-round. The housing stock leans historic: Mediterranean Revival cottages, CBS bungalows from the 1930s–1960s, Craftsman homes, and a growing wave of thoughtful renovations that are beginning to push values meaningfully upward. For buyers who value personality over polish — and are willing to be early in a market with real momentum — Lake Worth Beach is one of the most compelling value plays in Palm Beach County.',
-    lifestyle: 'Lake Worth Beach draws a creative, independent crowd: artists, musicians, entrepreneurs, and buyers who are specifically seeking an alternative to the manicured communities that dominate the rest of the county. It also draws value-focused buyers priced out of West Palm Beach, Delray, or Boynton who want beach access and a walkable downtown at a material discount. The city\'s arts calendar is genuinely packed — the Lake Worth Street Painting Festival, monthly art walks, Friday Fest, live music every weekend. The beach is free, the pier is public, and the vibe is entirely its own. Neighboring Palm Beach Island is one bridge away. West Palm Beach is a 15-minute drive.',
+      'Lake Worth Beach is the artsy, do-your-own-thing side of Palm Beach County, and people who find it tend to love it. This compact coastal city sits between West Palm Beach to the north and Boynton Beach to the south, with the Lake Worth Lagoon (Intracoastal) to the east and a free public beach on the Atlantic barrier island. It is one of the few places in the county where you can still find character and walkability without the highest prices.\n\nThe downtown corridor along Lake Avenue and J Street is unlike anything else in the area — independent restaurants, art galleries, vintage shops, dive bars with live music, murals everywhere, and a street festival calendar that runs year-round. The housing stock leans historic: Mediterranean Revival cottages, CBS bungalows from the 1930s–1960s, Craftsman homes, and more and more thoughtful renovations. With homes this old, condition varies a lot, so look closely at the roof, plumbing, and wiring. If you like personality more than polish, you will want to see it.',
+    lifestyle: 'Lake Worth Beach draws a creative, independent crowd: artists, musicians, entrepreneurs, and people who want something different from the manicured communities in much of the county. It also draws buyers priced out of West Palm Beach, Delray, or Boynton who still want the beach and a walkable downtown. The arts calendar is full: the Lake Worth Street Painting Festival, monthly art walks, Friday Fest, live music every weekend. The beach is free, the pier is public, and the town has a feel all its own. Palm Beach Island is one bridge away. West Palm Beach is a 15-minute drive.',
     localLoves: [
       'Lake Worth Beach Municipal Beach — one of the only free public beaches in Palm Beach County, with a historic casino building, pier, and pool',
       'Lake Worth Street Painting Festival — one of the nation\'s top street art festivals, drawing artists from around the world each February',
@@ -1193,9 +1190,9 @@ export const cities: CommunityItem[] = [
     ],
     subNeighborhoods: [
       { name: 'Downtown / Cottage District', description: 'The walkable heart of Lake Worth Beach — eclectic bungalows, art studios, independent businesses, and direct access to Lake Avenue. The city\'s most distinctive residential character.' },
-      { name: 'East Lake Worth (Barrier Island)', description: 'Across the bridge on the Atlantic barrier island — condos, cottages, and duplexes within walking distance of the beach. The best-value beachside real estate in southern Palm Beach County.' },
+      { name: 'East Lake Worth (Barrier Island)', description: 'Across the bridge on the Atlantic barrier island — condos, cottages, and duplexes within walking distance of the beach, and worth comparing if you want to live near the sand.' },
       { name: 'Tropical Ridge', description: 'An established residential neighborhood just west of downtown with mid-century homes, mature landscaping, and strong renovation potential at accessible prices.' },
-      { name: 'North Lake Worth', description: 'A transitional area north of downtown with an improving trajectory — bungalows and cottages at some of the lowest entry points in the city, ideal for early buyers and investors.' },
+      { name: 'North Lake Worth', description: 'North of downtown, with bungalows and cottages at some of the lowest starting prices in the city. Visit a few blocks at different times of day, since they can feel quite different.' },
     ],
     dining: [
       'Brogues Downunder — beloved downtown bar and restaurant with an authentic Australian vibe and local following',
@@ -1218,8 +1215,8 @@ export const cities: CommunityItem[] = [
       'Fishing the Intracoastal — snook, redfish, and tarpon throughout the lagoon year-round',
     ],
     hospitals: [
-      { name: 'JFK Medical Center', url: 'https://www.jfkmc.com', note: 'Full-service hospital — 10 minutes west in Atlantis' },
-      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Level II trauma center — 15 minutes north in West Palm Beach' },
+      { name: 'HCA Florida JFK Hospital', url: 'https://www.jfkmc.com', note: 'Full-service hospital — 10 minutes west in Atlantis' },
+      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Level I trauma center — 15 minutes north in West Palm Beach' },
       { name: 'Bethesda Hospital East', url: 'https://www.bethesdahealthcare.com', note: 'Full-service — 15 minutes south in Boynton Beach' },
     ],
     commuteTimes: [
@@ -1244,7 +1241,7 @@ export const cities: CommunityItem[] = [
       'Palm Beach Island is one bridge away — Worth Avenue, The Breakers, and the full Palm Beach dining and social scene',
       'John Prince Park is a 726-acre recreational anchor within the city — trails, tennis, disc golf, and fishing lakes',
       'Historic housing stock is being renovated throughout the city',
-      'JFK Medical Center in adjacent Atlantis provides full-service hospital access 10 minutes west',
+      'HCA Florida JFK Hospital in adjacent Atlantis provides full-service hospital access 10 minutes west',
     ],
     keyLinks: [
       { label: 'Lake Worth Beach Municipal Beach', url: 'https://www.lakeworth.org/beach', category: 'Parks & Recreation' },
@@ -1252,14 +1249,14 @@ export const cities: CommunityItem[] = [
       { label: 'John Prince Park', url: 'https://discover.pbcgov.org/parks/pages/JohnPrince.aspx', category: 'Parks & Recreation' },
       { label: 'Lake Worth Lagoon Program', url: 'https://discover.pbcgov.org/erm/pages/lake-worth-lagoon.aspx', category: 'Parks & Nature' },
       { label: 'Snook Islands Natural Area', url: 'https://discover.pbcgov.org/parks/pages/SnookIslands.aspx', category: 'Parks & Nature' },
-      { label: 'JFK Medical Center', url: 'https://www.jfkmc.com', category: 'Healthcare' },
+      { label: 'HCA Florida JFK Hospital', url: 'https://www.jfkmc.com', category: 'Healthcare' },
       { label: 'City of Lake Worth Beach', url: 'https://www.lakeworth.org', category: 'City Resources' },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Historic bungalows, barrier island condos, arts district value plays, creative community' },
       { label: 'Key advantage', value: 'Free public beach, walkable eclectic downtown, and one bridge to Palm Beach Island — at the most accessible price point on the southern Palm Beach County coast' },
       { label: 'Best for', value: 'Historic 1920s architecture, walkable downtown arts and music district, beach access, lower price points than Delray or West Palm Beach' },
-      { label: 'Standout feature', value: 'The most authentic arts-and-culture downtown in Palm Beach County — independent, eclectic, and impossible to replicate' },
+      { label: 'Standout feature', value: 'The most authentic arts-and-culture downtown in Palm Beach County — independent, colorful, and very much its own' },
     ],
     hasMembershipCommunities: false,
     popularNeighborhoods: ['Downtown / Cottage District', 'East Lake Worth (Barrier Island)', 'Tropical Ridge', 'North Lake Worth'],
@@ -1302,7 +1299,7 @@ export const cities: CommunityItem[] = [
       },
       {
         heading: 'The Crestwood Boulevard corridor',
-        body: "Crestwood Boulevard runs north from Southern Boulevard along the Village's west side. The communities along it are separate places: the established Crestwood neighborhood, Madison Green beside Madison Green Country Club, Saratoga at Royal Palm, and BellaSera at 980 Crestwood Boulevard North, which Lennar announced as a gated, master-planned community. BellaSera is Lennar's name for the plat the county records as Crestwood North.",
+        body: "Crestwood Boulevard runs north from Southern Boulevard along the Village's west side. The communities along it are separate places: the established Crestwood neighborhood, Madison Green beside Madison Green Country Club, Saratoga at Royal Palm, and BellaSera at 980 Crestwood Boulevard North, which Lennar announced as a gated, master-planned community. You may also see it listed as Crestwood North, the name the county uses for it.",
       },
       {
         heading: 'Planned communities',
@@ -1312,7 +1309,7 @@ export const cities: CommunityItem[] = [
     lifestyle: "Royal Palm Beach is a parks-and-driveways village: mornings on the Commons Park loop, Saturdays at the Green Market, pizza or a steak at a neighborhood restaurant, and a car for every errand. It offers space and range that coastal Palm Beach County rarely does, and it asks you to accept an inland, car-based routine in exchange.",
     localLoves: [
       "Commons Park & Sporting Center at 11600 Poinciana Boulevard: a 19-acre lake, about three miles of paved trail, a kayak launch, a splash fountain, two disc golf courses and a dog park",
-      "The Saturday Green Market at Village Hall, in season, run by a private events company",
+      "The Saturday Green Market at Village Hall, in season",
       "Veterans Park beside Village Hall, with a waterfall, an amphitheater and a cafe",
       "The county's 772-acre Royal Palm Beach Pines Natural Area, with four hiking trails, open sunrise to sunset",
       "Preservation Park, 82.7 acres, with pickleball courts and a skate arena",
@@ -1329,7 +1326,7 @@ export const cities: CommunityItem[] = [
       },
       {
         "name": "Counterpoint Estates",
-        "description": "South-central Village between Southern and Okeechobee Boulevards, platted in fourteen sections from 1977 to 1993, with operetta-named streets."
+        "description": "South-central Village between Southern and Okeechobee Boulevards, laid out in fourteen sections from 1977 to 1993, with streets named for operettas."
       },
       {
         "name": "Crestwood (Units 1-4)",
@@ -1345,7 +1342,7 @@ export const cities: CommunityItem[] = [
       },
       {
         "name": "BellaSera",
-        "description": "Lennar's gated, master-planned community at 980 Crestwood Boulevard North, recorded by the county as Crestwood North. The Village's planning records show 385 single-family homes on about 154 acres."
+        "description": "Lennar's gated, master-planned community at 980 Crestwood Boulevard North, also listed as Crestwood North. Village plans show 385 single-family homes on about 154 acres."
       },
       {
         "name": "PortoSol",
@@ -1353,7 +1350,7 @@ export const cities: CommunityItem[] = [
       },
       {
         "name": "Anthony Groves (Victoria Grove)",
-        "description": "Early-2000s homes along Southern Boulevard in the southeast Village. The recorded plat is Anthony Groves and the street is Victoria Grove Boulevard."
+        "description": "Early-2000s homes along Southern Boulevard in the southeast Village. You may see it called Anthony Groves or Victoria Grove, after its street, Victoria Grove Boulevard."
       },
       {
         "name": "Bella Terra",
@@ -1373,7 +1370,7 @@ export const cities: CommunityItem[] = [
       "Preservation Park: pickleball, a skate arena and a soccer complex",
       "Homeplace Park: kayak launch, fishing dock and dog park",
       "Lindsay Ewing Park: the Village's cricket fields",
-      "Madison Green Country Club: golf, open to the public per its own site",
+      "Madison Green Country Club: golf, and the club says it is open to the public",
       "Calypso Bay Waterpark, inside the county's Seminole Palms Park: a seasonal waterpark"
     ],
     popularNeighborhoods: ['The Willows', 'La Mancha', 'Counterpoint Estates', 'Madison Green', 'PortoSol', 'BellaSera'],
@@ -1457,8 +1454,8 @@ export const cities: CommunityItem[] = [
       ],
     },
     overview:
-      'Palm Beach is not a market — it is an institution. This 14-mile barrier island has been a landmark address for over a century. Oceanfront estates with direct Atlantic frontage. Ocean-to-lake properties that span the full width of the island. Historic Mediterranean Revival architecture designed by Addison Mizner. Worth Avenue — one of the world\'s great luxury shopping streets, in the same tier as Rodeo Drive and Fifth Avenue.\n\nThe private clubs — The Breakers, Bath & Tennis Club, Everglades Club, Sailfish Club, and Mar-a-Lago — define the social fabric here in a way that is entirely unique to Palm Beach. Membership in these institutions is its own currency. The real estate market operates on its own logic: inventory is scarce by design, off-market transactions are common, and prices reflect not just the property but the address. Inventory is limited and off-market transactions are common, so representation and access matter more here than in a typical search. That is where our team can help.',
-    lifestyle: 'Palm Beach is a global luxury market, routinely compared against Greenwich, Beverly Hills, and Aspen by buyers shopping at the highest price tier. What distinguishes the island is its inventory: landmarked historic estates, oceanfront and lakefront parcels that cannot be replicated, and a level of privacy that comes from strict zoning and limited land. The pace here is deliberately unhurried. Worth Avenue on a Tuesday morning. Lunch at Café Boulud. A round at The Breakers. Sunday brunch at Taboo. The lifestyle is refined, private, and insulated from the noise of the mainland in a way that cannot be replicated. Even West Palm Beach — three minutes across the Intracoastal — feels like a different world.',
+      'Palm Beach is like nowhere else in the county. This 14-mile barrier island has been a landmark address for over a century. You will find oceanfront estates with direct Atlantic frontage. Ocean-to-lake properties that span the full width of the island. Historic Mediterranean Revival architecture designed by Addison Mizner. Worth Avenue — one of the world\'s great luxury shopping streets, in the same tier as Rodeo Drive and Fifth Avenue.\n\nThe private clubs — The Breakers, Bath & Tennis Club, Everglades Club, Sailfish Club, and Mar-a-Lago — shape much of social life here, and club membership is its own process, separate from buying a home. Few homes come up, some sell without ever being publicly listed, and you pay for the address as well as the property. It helps to have someone watching for you, and that is where our team can help.',
+    lifestyle: 'Buyers at the top of the market often compare Palm Beach with Greenwich, Beverly Hills, and Aspen. What sets the island apart is what you can buy here: landmarked historic estates, ocean and lake frontage, and privacy that comes from strict zoning and limited land. The pace is unhurried. Worth Avenue on a Tuesday morning. Lunch at Café Boulud. A round at The Breakers. Sunday brunch at Taboo. Life here is polished and private. Even West Palm Beach, three minutes across the Intracoastal, feels like a different world.',
     localLoves: [
       'Worth Avenue — four blocks of Hermès, Gucci, Cartier, independent galleries, and acclaimed dining',
       'The Breakers — one of the great historic resort hotels in America, open to members and guests year-round',
@@ -1474,8 +1471,8 @@ export const cities: CommunityItem[] = [
       { name: 'Estate Section', description: 'Oceanfront and ocean-to-lake estates on the island\'s widest lots, Addison Mizner and John Volk historic architecture, and the highest concentration of landmark properties in the county.' },
       { name: 'North End', description: 'A quieter, more residential stretch of the island with larger lots, mature landscaping, and a privacy-first character favored by long-term island residents.' },
       { name: 'Midtown', description: 'Between Worth Avenue and the Estate Section — a mix of luxury condos, renovated single-family homes, and one of the most walkable stretches of the island.' },
-      { name: 'Manalapan', description: 'Just south of Palm Beach — an ultra-exclusive incorporated town with some of the most significant oceanfront and lakefront estate properties on the entire barrier island. Limited inventory, extreme privacy.' },
-      { name: 'El Brillo / El Vedado', description: 'Quiet mid-island streets with historic single-family homes, generous setbacks, and a residential character that longtime owners fiercely protect.' },
+      { name: 'Manalapan', description: 'Just south of Palm Beach — a very private incorporated town with some of the most significant oceanfront and lakefront estate properties on the entire barrier island. Limited inventory, extreme privacy.' },
+      { name: 'El Brillo / El Vedado', description: 'Quiet mid-island streets with historic single-family homes, generous setbacks, and a quiet, residential feel that longtime owners care about.' },
     ],
     dining: [
       'Café Boulud — Daniel Boulud\'s acclaimed restaurant inside The Brazilian Court, the finest dining on the island',
@@ -1498,8 +1495,8 @@ export const cities: CommunityItem[] = [
       'Bradley Park & Phipps Park — island green spaces for walking, tennis, and community events',
     ],
     hospitals: [
-      { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Level II trauma center — 5 minutes across the Middle Bridge in West Palm Beach' },
-      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Full-service — downtown West Palm Beach, 5–7 minutes via bridge' },
+      { name: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', note: 'Hospital — 5 minutes across the Middle Bridge in West Palm Beach' },
+      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Level I trauma center — West Palm Beach, 5–7 minutes via bridge' },
       { name: 'Cleveland Clinic — Palm Beach', url: 'https://my.clevelandclinic.org', note: 'Outpatient specialty care — West Palm Beach' },
     ],
     commuteTimes: [
@@ -1523,8 +1520,8 @@ export const cities: CommunityItem[] = [
       'The Breakers, Bath & Tennis Club, Everglades Club, and Sailfish Club define a private social world found nowhere else in Florida',
       'Ocean-to-lake lot configurations on the Estate Section are unique in all of the United States — direct Atlantic frontage with Intracoastal access on the same parcel',
       'Addison Mizner\'s Mediterranean Revival architecture gives the island a historic character unlike any other Florida destination',
-      'The island\'s 14-mile length and strict zoning ensure density never increases — scarcity is permanent and structural',
-      'Off-market transactions are common at the highest price points — relationships and local knowledge determine access',
+      'The island is 14 miles long with strict zoning, so there is little room to add homes',
+      'At the highest prices, some homes sell without a public listing, so local relationships help',
       'DJT Airport is 10–12 minutes away — one of the easiest major-airport commutes of any ultra-luxury market in the country',
     ],
     keyLinks: [
@@ -1536,15 +1533,14 @@ export const cities: CommunityItem[] = [
       { label: 'Flagler Museum (Whitehall)', url: 'https://www.flaglermuseum.us', category: 'Arts & Culture' },
       { label: 'Palm Beach Par 3 Golf Course', url: 'https://www.palmbeachpar3.com', category: 'Golf & Recreation' },
       { label: 'Palm Beach Bicycle Trail', url: 'https://www.townofpalmbeach.com', category: 'Parks & Recreation' },
-      { label: 'Palm Beach Day Academy', url: 'https://www.pbday.org', category: 'Education' },
       { label: 'Good Samaritan Medical Center', url: 'https://www.goodsamaritanmc.com', category: 'Healthcare' },
       { label: 'Town of Palm Beach — Official Site', url: 'https://www.townofpalmbeach.com', category: 'City Resources' },
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Ocean-to-lake estates, historic landmark homes, ultra-luxury condos, barrier island exclusivity' },
-      { label: 'Key advantage', value: 'Permanent scarcity — the island cannot grow, density is fixed, and prestige compounds over time' },
+      { label: 'Key advantage', value: 'The island cannot grow, so homes here are always in limited supply' },
       { label: 'Best for', value: 'Oceanfront and lakefront estates, landmarked historic architecture, Worth Avenue, private clubs, the highest price tier in Palm Beach County' },
-      { label: 'Standout feature', value: 'The only market in Florida where the address itself is the asset — Worth Avenue, the private clubs, and the Estate Section are globally recognized' },
+      { label: 'Standout feature', value: 'The address itself carries weight — Worth Avenue, the private clubs, and the Estate Section are known around the world' },
     ],
     hasMembershipCommunities: true,
     popularNeighborhoods: ['Estate Section', 'In-Town', 'North End', 'Midtown', 'Manalapan', 'El Brillo Way'],
@@ -1576,11 +1572,11 @@ export const cities: CommunityItem[] = [
     name: 'Loxahatchee',
     type: 'City',
     region: 'Western Palm Beach County',
-    description: 'Wide-open acreage, horse-friendly zoning, and a rural Florida lifestyle with no HOA — minutes from Wellington\'s equestrian world and the western county\'s expanding amenities.',
+    description: 'Wide-open acreage, horse-friendly zoning, and rural Florida living, mostly without HOAs — minutes from Wellington\'s equestrian world and more shopping and services out west.',
     metaTitle: 'Loxahatchee, FL Real Estate | Palm Beach County Acreage & Land',
-    metaDescription: 'Loxahatchee is a rural, horse-friendly part of Palm Beach County, FL — wide-open acreage, no HOA, and land minutes from Wellington\'s equestrian world.',
+    metaDescription: 'Loxahatchee is a rural, horse-friendly part of Palm Beach County, FL — wide-open acreage, few HOAs, and land minutes from Wellington\'s equestrian world.',
     overview:
-      'Loxahatchee is the rural counterpoint to the rest of Palm Beach County — a place where multi-acre parcels, horse barns, and unpaved driveways coexist with proximity to Wellington, Royal Palm Beach, and every county amenity. The community is unincorporated, mostly HOA-free, and zoned for residential agricultural use, meaning buyers can bring horses, keep goats, build a barn, or simply spread out on a few acres of high-and-dry Florida land without asking permission from a community association.\n\nThe Loxahatchee area has been steadily gaining value as Palm Beach County\'s western edge develops — new commercial corridors, improved road infrastructure, and the overflow of buyers from Wellington and Royal Palm Beach who want more land at a better price point. For buyers who specifically want space — a five-acre spread with a separate guest cottage, an equestrian property with a regulation dressage arena, or simply a half-acre to plant a garden and park three vehicles — Loxahatchee delivers what the rest of the county cannot. The Arthur R. Marshall Loxahatchee National Wildlife Refuge borders the community\'s eastern edge, giving residents 147,000 acres of protected Everglades headwaters as a backyard wilderness.',
+      'Loxahatchee is the country side of Palm Beach County. Think multi-acre lots, horse barns, and unpaved driveways, with Wellington and Royal Palm Beach close by. The community is unincorporated, mostly HOA-free, and zoned for residential agricultural use, meaning buyers can bring horses, keep goats, build a barn, or simply spread out on a few acres without asking a community association. County rules still apply, and drainage differs from lot to lot, so ask how a property handles heavy rain.\n\nThe western county is growing, with new shopping areas, road work, and buyers from Wellington and Royal Palm Beach looking for more land for the money. If what you want is space — a five-acre spread with a separate guest cottage, an equestrian property with a regulation dressage arena, or simply a half-acre to plant a garden and park three vehicles — Loxahatchee delivers what the rest of the county cannot. The Arthur R. Marshall Loxahatchee National Wildlife Refuge borders the community\'s eastern edge, giving residents 147,000 acres of protected Everglades headwaters as a backyard wilderness.',
     // The page's biggest search demand by a distance is people asking which
     // county Loxahatchee is in — roughly 320 impressions a month across
     // "what county is loxahatchee fl in", "loxahatchee fl county" and
@@ -1638,7 +1634,7 @@ export const cities: CommunityItem[] = [
         a: 'On most parcels, yes. Residential-agricultural zoning throughout much of the area permits horses and other livestock, along with barns and outbuildings, subject to Palm Beach County rules on parcel size and setbacks. This is the practical reason Loxahatchee acreage trades at a fraction of comparable equestrian property in Wellington, fifteen minutes south.',
       },
     ],
-    lifestyle: 'Loxahatchee is defined by land and zoning rather than amenities: parcels commonly start at 1.25 acres, agricultural and equestrian zoning permits barns, livestock, coops, and outbuildings, and most properties sit outside any HOA. It offers equestrian acreage at a fraction of Wellington pricing, room for gardens and workshops, and land in the path of western county growth. The lifestyle is decidedly low-key and self-directed — neighbors wave from trucks, local feed stores are still part of daily commerce, and the evening quiet is genuine. Wellington\'s polo season, Royal Palm Beach\'s parks, and Lion Country Safari are all within 15 minutes.',
+    lifestyle: 'Loxahatchee is defined by land and zoning rather than amenities: parcels commonly start at 1.25 acres, agricultural and equestrian zoning permits barns, livestock, coops, and outbuildings, and most properties sit outside any HOA. It offers equestrian acreage at a fraction of Wellington pricing, room for gardens and workshops, and more shops arriving as the western county grows. Life is low-key and on your own terms: neighbors wave from trucks, feed stores are still part of the week, and evenings are quiet. Wellington\'s polo season, Royal Palm Beach\'s parks, and Lion Country Safari are all within 15 minutes.',
     localLoves: [
       'Arthur R. Marshall Loxahatchee National Wildlife Refuge — 147,000 acres of Everglades headwaters with hiking, kayaking, and exceptional birding',
       'Wellington\'s International Polo Club — world-class polo season January–April, 15 minutes away',
@@ -1673,7 +1669,7 @@ export const cities: CommunityItem[] = [
     ],
     hospitals: [
       { name: 'Wellington Regional Medical Center', url: 'https://www.wellingtonregional.com', note: 'Full-service hospital — 20 minutes south in Wellington' },
-      { name: 'JFK Medical Center', url: 'https://www.jfkmc.com', note: 'Full-service — 25 minutes east in Atlantis' },
+      { name: 'HCA Florida JFK Hospital', url: 'https://www.jfkmc.com', note: 'Full-service — 25 minutes east in Atlantis' },
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service — 30 minutes northeast' },
     ],
     commuteTimes: [
@@ -1695,7 +1691,7 @@ export const cities: CommunityItem[] = [
       'Arthur R. Marshall Loxahatchee National Wildlife Refuge borders the eastern edge — 147,000 acres of Everglades headwaters as your backyard',
       'Wellington\'s equestrian world is 15 minutes away — International Polo Club and Palm Beach International Equestrian Center are world-class venues',
       'One of the last large rural communities in Palm Beach County at accessible price points — acreage here is genuinely scarce elsewhere in the county',
-      'Western county growth trajectory is real — infrastructure investment and population growth are pushing values upward steadily',
+      'The western county is growing — ask what roads and development are planned near any property you like',
       'Lion Country Safari — one of South Florida\'s most unique family attractions, 10 minutes east',
       'Dark skies, quiet roads, and a genuine rural character that the rest of Palm Beach County has long since lost',
       'Flexible zoning supports small agricultural operations, hobby farms, and multi-structure compounds on the same parcel',
@@ -1714,7 +1710,7 @@ export const cities: CommunityItem[] = [
       { label: 'Market focus', value: 'Residential-agricultural acreage, horse properties, hobby farms, no-HOA rural estates' },
       { label: 'Key advantage', value: 'The most land for the price in Palm Beach County — no HOA, horse-friendly zoning, and Wellington 15 minutes away' },
       { label: 'Best for', value: 'Acreage parcels from 1.25 acres, agricultural and equestrian zoning, non-HOA properties, outbuilding flexibility and lot privacy' },
-      { label: 'Standout feature', value: 'Residential-agricultural zoning means you can have a horse barn, vegetable farm, RV, and guesthouse on the same parcel — impossible anywhere else in the county' },
+      { label: 'Standout feature', value: 'Residential-agricultural zoning means you can have a horse barn, vegetable farm, RV, and guesthouse on the same parcel, subject to county rules for that lot' },
     ],
     hasMembershipCommunities: false,
     popularNeighborhoods: ['The Acreage', 'Loxahatchee Groves', 'Southern Reaches'],
@@ -1733,12 +1729,12 @@ export const cities: CommunityItem[] = [
     name: 'Juno Beach',
     type: 'City',
     region: 'Northern Palm Beach County',
-    description: 'A pristine, low-density barrier island town with some of the most beautiful uncrowded beaches in Florida — home to the world-renowned Loggerhead Marinelife Center and a coastal lifestyle that feels like it belongs to a different era.',
+    description: 'A pristine, low-density barrier island town with beautiful, uncrowded beaches — home to the well-known Loggerhead Marinelife Center and a slower, old-Florida pace.',
     metaTitle: 'Juno Beach, FL Real Estate | Oceanfront & Island Homes',
     metaDescription: 'Juno Beach, FL real estate — oceanfront condos and island homes near the Loggerhead Marinelife Center, in one of Florida\'s most pristine, low-density beach towns.',
     overview:
-      'Juno Beach is one of the best-kept secrets in Palm Beach County. This small incorporated town sits on a barrier island between Jupiter to the north and Singer Island to the south — quiet, residential, and defined by the kind of natural beauty that most of coastal Florida lost decades ago. The beaches here are wide, clean, and uncrowded. The sea turtle nesting season from May through October is one of the most extraordinary natural events on the entire Florida coast. The Loggerhead Marinelife Center — one of the leading sea turtle rehabilitation hospitals in the world — calls Juno Beach home, and residents take genuine pride in that identity.\n\nThe real estate market reflects the town\'s character: low-density, limited inventory, and strong demand from buyers who specifically want to escape the density of Jupiter, Palm Beach Gardens, and Singer Island without sacrificing access to them. Condos with ocean views, single-family homes on quiet streets within walking distance of the water, and rare oceanfront estate properties make up the market. What Juno Beach offers that its neighbors cannot — complete quiet, extraordinary nature, and a community identity built around the beach and the sea turtles rather than nightlife or commerce. DiVosta released floorplans and pricing for The Dunes at Juno Beach in October 2026: three-story luxury townhomes with private elevators, with the Marlow from $1,549,990, the Saltwater from $1,675,990, and the Oakshore from $1,725,990.',
-    lifestyle: 'Juno Beach is a small, low-density coastal town with uncrowded public beach access, oceanfront and Intracoastal condominiums, and no nightlife district. A large share of the housing stock is seasonal and second-home ownership. The social calendar here is organic — sunset walks, turtle walks in season, the Juno Beach Pier, morning coffee at a handful of local spots. It is a community that rewards the buyer who values quality over flash, and nature over nightlife. Everything else — Jupiter, Palm Beach Gardens, DJT Airport — is minutes away.',
+      'Juno Beach is small, quiet, and easy to fall for. This incorporated town sits on a barrier island between Jupiter to the north and Singer Island to the south — quiet, residential, and still full of the natural beauty much of coastal Florida has lost. The beaches here are wide, clean, and uncrowded. The sea turtle nesting season from May through October is something special to live alongside. The Loggerhead Marinelife Center — one of the leading sea turtle rehabilitation hospitals in the world — calls Juno Beach home, and residents take genuine pride in that identity.\n\nNot many homes come up, and many buyers want more breathing room than Jupiter, Palm Beach Gardens, or Singer Island while staying close to all three. Condos with ocean views, single-family homes on quiet streets within walking distance of the water, and rare oceanfront estate properties make up the market. People choose Juno Beach for the quiet, the nature, and a town that revolves around the beach and the sea turtles more than nightlife or shopping. DiVosta released floorplans and pricing for The Dunes at Juno Beach in October 2026: three-story luxury townhomes with private elevators, with the Marlow from $1,549,990, the Saltwater from $1,675,990, and the Oakshore from $1,725,990.',
+    lifestyle: 'Juno Beach is a small, low-density coastal town with uncrowded public beach access, oceanfront and Intracoastal condominiums, and no nightlife district. A large share of the housing stock is seasonal and second-home ownership. Days here are simple: sunset walks, turtle walks in season, the Juno Beach Pier, morning coffee at a handful of local spots. If you would pick nature over nightlife, you will feel at home. Everything else — Jupiter, Palm Beach Gardens, DJT Airport — is minutes away.',
     localLoves: [
       'Loggerhead Marinelife Center — world-class sea turtle hospital and research facility, open to the public year-round',
       'Sea turtle nesting season (May–October) — one of the most active loggerhead nesting beaches in the world',
@@ -1754,7 +1750,7 @@ export const cities: CommunityItem[] = [
       { name: 'Juno Landing', description: 'A quiet Intracoastal-adjacent neighborhood with canal access and a relaxed boating lifestyle. Popular with buyers who want water access on both sides of the island.' },
       { name: 'Ocean Trace', description: 'A small condo community directly on the ocean, with beachfront access in northern Palm Beach County.' },
       { name: 'Seminole Landing', description: 'An ultra-private estate enclave north of Juno Beach town center — large oceanfront and ocean-view lots with strict privacy and very limited turnover.' },
-      { name: 'Juno Beach Oceanfront (A1A corridor)', description: 'The stretch of A1A through town with a mix of older oceanfront homes and small condo buildings — ground zero for buyers seeking direct Atlantic access at prices below Jupiter Island and Palm Beach.' },
+      { name: 'Juno Beach Oceanfront (A1A corridor)', description: 'The stretch of A1A through town with a mix of older oceanfront homes and small condo buildings — a place to look if you want to be right on the Atlantic at prices below Jupiter Island and Palm Beach.' },
     ],
     dining: [
       'Juno Beach Fish House — casual waterfront seafood, local favorite for fresh catches and relaxed atmosphere',
@@ -1776,7 +1772,7 @@ export const cities: CommunityItem[] = [
       'Sunrise walks on the beach during turtle nesting season — a Juno Beach experience unlike anything else in Florida',
     ],
     hospitals: [
-      { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Top-rated — 10 minutes north in Jupiter, ranked top 10% nationally' },
+      { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Full-service hospital — 10 minutes north in Jupiter' },
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service — 15 minutes west via PGA Blvd' },
     ],
     commuteTimes: [
@@ -1794,13 +1790,13 @@ export const cities: CommunityItem[] = [
     ],
     highlights: [
       'Loggerhead Marinelife Center is one of the world\'s leading sea turtle hospitals — Juno Beach has one of the most active loggerhead nesting beaches on the planet',
-      'Genuinely uncrowded beaches — low-density zoning and limited commercial development keep the town quiet in a way that simply cannot be replicated in larger markets',
+      'Genuinely uncrowded beaches — low-density zoning and limited commercial development keep the town quiet',
       'John D. MacArthur Beach State Park delivers pristine natural beach and snorkeling minutes from residential Juno Beach',
       'Every major Palm Beach Gardens and Jupiter amenity is 10–15 minutes away — the quiet of Juno Beach does not mean giving up access',
       'DJT Airport is 20 minutes — one of the best airport commutes of any barrier island address in the county',
       'Jupiter Medical Center — one of the top-rated hospitals in Palm Beach County — is 10 minutes north',
-      'Inventory is structurally limited — Juno Beach is built out and the town has resisted higher density, so listings are relatively few',
-      'Sea turtle nesting season (May–October) is a genuine community event — residents take turtle walks, volunteer at Loggerhead, and celebrate the nesting season as a defining part of island identity',
+      'Juno Beach is built out and the town has resisted higher density, so there are relatively few homes for sale',
+      'Sea turtle nesting season (May–October) is a genuine community event — residents take turtle walks, volunteer at Loggerhead, and look forward to nesting season every year',
     ],
     keyLinks: [
       { label: 'Loggerhead Marinelife Center', url: 'https://marinelife.org', category: 'Parks & Nature' },
@@ -1810,17 +1806,16 @@ export const cities: CommunityItem[] = [
       { label: 'Guanabanas Restaurant', url: 'https://www.guanabanas.com', category: 'Dining' },
       { label: 'Square Grouper Tiki Bar', url: 'https://www.squaregrouper.net', category: 'Dining' },
       { label: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', category: 'Healthcare' },
-      { label: 'The Benjamin School', url: 'https://www.thebenjaminschool.org', category: 'Education' },
-      { label: 'Town of Juno Beach — Official Site', url: 'https://www.jupiter.fl.us', category: 'City Resources' },
+      { label: 'Town of Juno Beach — Official Site', url: 'https://www.juno-beach.fl.us', category: 'City Resources' },
     ],
     faqs: [
       {
         q: "Is Juno Beach part of Jupiter or North Palm Beach?",
-        a: "No. The Town of Juno Beach has been a separate municipality since 1953. It shares the 33408 ZIP code with North Palm Beach, which is why addresses get mixed up. On the Palm Beach County Property Appraiser's site its municipality code is 28.",
+        a: "No. The Town of Juno Beach has been its own town since 1953. It shares the 33408 ZIP code with North Palm Beach, which is why addresses get mixed up. To check a home, look it up on the Palm Beach County Property Appraiser's site, where Juno Beach is municipality code 28.",
       },
       {
         q: "Is Juno Isles in Juno Beach?",
-        a: "No, despite the name. Nearly all of Juno Isles' parcels are in unincorporated Palm Beach County with a North Palm Beach mailing address: 343 of 348 Property Appraiser records carry the unincorporated code, 00. Check the parcel record for any specific home.",
+        a: "No, despite the name. Nearly all of Juno Isles is in unincorporated Palm Beach County with a North Palm Beach mailing address: 343 of 348 county property records show it that way. Check the parcel record for any specific home.",
       },
       {
         q: "What are Juno Beach's sea turtle lighting rules?",
@@ -1833,7 +1828,7 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Oceanfront condos, single-family beach homes, rare estate properties — all low-density' },
-      { label: 'Key advantage', value: 'The quietest, most natural barrier island in northern Palm Beach County — and it can never be overdeveloped' },
+      { label: 'Key advantage', value: 'The quietest, most natural barrier island in northern Palm Beach County — with a town that has resisted higher density' },
       { label: 'Best for', value: 'Uncrowded public beach access, oceanfront and Intracoastal condos, conservation land and the Juno Beach Pier, no nightlife district' },
       { label: 'Standout feature', value: 'Loggerhead Marinelife Center + active sea turtle nesting — the only place in Palm Beach County where the sea turtles are a genuine community identity' },
     ],
@@ -1863,10 +1858,10 @@ export const cities: CommunityItem[] = [
     name: 'North Palm Beach',
     type: 'City',
     region: 'Northern Palm Beach County',
-    description: 'A charming waterfront village with a private marina, renovated country club, Intracoastal dining, and a low-density old-Florida character that buyers increasingly can\'t find anywhere else in Palm Beach County.',
+    description: 'A charming waterfront village with a private marina, renovated country club, Intracoastal dining, and a low-key, old-Florida feel that is getting harder to find in Palm Beach County.',
     overview:
-      'North Palm Beach is one of the most underappreciated villages in Palm Beach County. Tucked between Palm Beach Gardens to the north and Lake Park to the south, it sits directly on the Intracoastal Waterway with its own village marina, a Village-owned country club, and a waterfront setting that feels different from the planned communities dominating the rest of the county.\n\nThe village was incorporated in 1956 and built with a deliberate character — low-density, waterfront-focused, and community-oriented. Those values are written into the zoning and the culture. The North Palm Beach Country Club reopened after a full renovation with a new Jack Nicklaus–designed Signature golf course, new clubhouse, and resort-style pool — one of the best municipal club facilities in South Florida at resident rates. The village marina on the Intracoastal gives residents direct boating access to the Atlantic in minutes. Waterfront dining along Prosperity Farms Road and US-1 puts some of the county\'s best casual restaurants within walking distance. For buyers who want authenticity over amenity packages, and water access without paying Jupiter Island prices, North Palm Beach consistently delivers.',
-    lifestyle: 'North Palm Beach is a village of established neighborhoods, where canal-front and Intracoastal frontage and dockage vary widely by property. The village owns and operates its own golf course and country club, and President Donald J. Trump International Airport (DJT) serves the area. The village character here is genuine — it has not been engineered by a developer. That\'s rare, and buyers who discover it tend to stay.',
+      'North Palm Beach is a village many buyers overlook. Tucked between Palm Beach Gardens to the north and Lake Park to the south, it sits directly on the Intracoastal Waterway with its own village marina, a Village-owned country club, and a waterfront setting that feels different from the planned communities dominating the rest of the county.\n\nThe village was incorporated in 1956 and has stayed low-density, waterfront-focused, and neighborly. The North Palm Beach Country Club reopened after a full renovation with a new Jack Nicklaus–designed Signature golf course, new clubhouse, and resort-style pool — one of the best municipal club facilities in South Florida at resident rates. The village marina on the Intracoastal gives residents direct boating access to the Atlantic in minutes. Waterfront dining along Prosperity Farms Road and US-1 puts some of the county\'s best casual restaurants within walking distance. If you care more about an established neighborhood and time on the water than a long list of community amenities, without Jupiter Island prices, take a look here.',
+    lifestyle: 'North Palm Beach is a village of established neighborhoods, where canal-front and Intracoastal frontage and dockage vary widely by property. The village owns and operates its own golf course and country club, and President Donald J. Trump International Airport (DJT) serves the area. It feels like a real town more than a packaged development, and that is a big part of why people like it.',
     localLoves: [
       'North Palm Beach Country Club — Village-owned, with a Nicklaus Design course open to public play, a tennis center and a pool with membership categories',
       'Anchorage Park marina — walk-up kayak launch for anyone; the trailered boat ramp and boat storage are for residents with a permit',
@@ -1880,8 +1875,8 @@ export const cities: CommunityItem[] = [
     subNeighborhoods: [
       { name: 'Old Port Cove', description: 'A distinctive Intracoastal community anchored by a full-service marina — waterfront condos, townhomes, and single-family homes with private dock access and a quiet boating community feel.' },
       { name: 'Prosperity Farms', description: 'The established residential backbone of the village — tree-lined streets, mid-century and ranch-style homes on generous lots, and a community character that has been quietly appreciated for decades.' },
-      { name: 'Harbour Isles / Waterway', description: 'Canal-front homes with private docks directly off the Intracoastal — canal frontage with direct Intracoastal access — confirm dock rights, canal depth and bridge clearance for the specific address.' },
-      { name: 'North Palm Beach Country Club Area', description: 'Single-family homes near the Village-owned country club with golf course, lake, and preserve views — homes near the club (confirm which lots adjoin the course, and that the address is inside the Village).' },
+      { name: 'Harbour Isles / Waterway', description: 'Canal-front homes with private docks directly off the Intracoastal — ask about dock rights, canal depth and bridge clearance for the specific address.' },
+      { name: 'North Palm Beach Country Club Area', description: 'Single-family homes near the Village-owned country club with golf course, lake, and preserve views — ask which lots actually border the course, and check that the address is inside the Village.' },
       { name: 'Village of North Palm Beach Condos', description: 'A mix of smaller condo buildings concentrated near the village center and Intracoastal — confirm any rental restrictions with the association.' },
     ],
     dining: [
@@ -1894,7 +1889,7 @@ export const cities: CommunityItem[] = [
       'Farmers market at Village Green Park — local produce and artisan vendors on seasonal weekends',
     ],
     outdoorActivities: [
-      'North Palm Beach Country Club — Village-owned, with public golf, a tennis center and a pool; memberships have resident and nonresident categories (we found no pickleball at the club)',
+      'North Palm Beach Country Club — Village-owned, with public golf, a tennis center and a pool; memberships have resident and nonresident categories (if pickleball matters to you, ask the club what it offers)',
       'Anchorage Park — fishing piers, courts, playground and a kayak launch; open to the public, with a resident-permit boat ramp',
       'Anchorage Park marina — resident-restricted ramp and boat storage; commercial marinas offer slips',
       'John D. MacArthur Beach State Park — natural beach, kayaking and nature trails; an entrance fee applies',
@@ -1906,7 +1901,7 @@ export const cities: CommunityItem[] = [
     hospitals: [
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service hospital in Palm Beach Gardens' },
       { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Hospital in Jupiter' },
-      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Full-service hospital in West Palm Beach' },
+      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Level I trauma center in West Palm Beach' },
     ],
     commuteTimes: [
       { destination: 'Palm Beach Gardens', time: '10 min' },
@@ -1926,8 +1921,8 @@ export const cities: CommunityItem[] = [
     highlights: [
       'North Palm Beach Country Club is Village-owned, with a Nicklaus Design course open to public play',
       'Village marina on the Intracoastal gives residents direct Atlantic Ocean access — one of the most practical boating setups in the county',
-      'Low-density, incorporated village with 13,000 residents — zoning protects the character and no developer can change it',
-      'President Donald J. Trump International Airport (DJT) serves the area; test your own route',
+      'Low-density, incorporated village with 13,000 residents — zoning helps protect its character',
+      'President Donald J. Trump International Airport (DJT) serves the area — drive your own route to check the time',
       'Parks, a library and a Village-owned club give the Village its own local gathering places',
       'Atlantic beaches at MacArthur Beach State Park and Juno Beach are nearby, outside the Village',
       'Inventory in the village can be limited at any given time',
@@ -1941,7 +1936,6 @@ export const cities: CommunityItem[] = [
       { label: 'Waterway Café', url: 'https://www.waterwaycafe.com', category: 'Dining' },
       { label: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', category: 'Healthcare' },
       { label: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', category: 'Healthcare' },
-      { label: 'The Benjamin School', url: 'https://www.thebenjaminschool.org', category: 'Education' },
       { label: 'Village of North Palm Beach — Official Site', url: 'https://www.village-npb.org', category: 'City Resources' },
     ],
     faqs: [
@@ -1964,7 +1958,7 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Waterfront single-family homes, canal estates, Intracoastal condos, country club neighborhood' },
-      { label: 'Key advantage', value: 'Incorporated village with permanent low-density zoning — the character cannot be developed away' },
+      { label: 'Key advantage', value: 'Its own incorporated village, with low-density zoning that helps keep its character' },
       { label: 'Best for', value: 'Canal-front and Intracoastal dockage, village-owned golf course and country club, mid-century housing stock, many non-HOA neighborhoods' },
       { label: 'Standout feature', value: 'Public golf, a tennis center and a pool at the Village-owned North Palm Beach Country Club, with resident and nonresident membership categories' },
     ],
@@ -1996,27 +1990,27 @@ export const cities: CommunityItem[] = [
     region: 'Northern Palm Beach County',
     description: 'A small coastal village where the Loxahatchee River meets the Intracoastal — peaceful waterfront living with Jupiter as your backyard and Martin County just across the bridge.',
     overview:
-      'Tequesta is one of the most quietly coveted addresses in northern Palm Beach County. This small incorporated village sits at the very top of the county, where the Loxahatchee River flows through a canopy of oaks and palms before meeting the Indian River Lagoon. There are no high-rises, no nightlife corridors, no crowds — just a deeply residential character built on the water, the trees, and the kind of neighborhood calm that buyers drive thirty minutes to find and then never leave.\n\nThe real estate market here reflects exactly what the village is: scarce, steady, and sought after. Riverfront homes with private docks. Canal homes with direct Loxahatchee or Intracoastal access. Single-family streets where neighbors know each other. New construction is rare in Tequesta, which makes The Reserve at Tequesta notable: a DiVosta townhome community inside the village limits. Tequesta Country Club gives residents a private golf and social option without leaving the village. Jupiter is three minutes south — Harborside Place, Maltz Theatre, downtown Jupiter dining, PGA Boulevard, and the beach at Carlin Park are all within easy reach. But from inside Tequesta, none of that bustle intrudes. It is a rare place: intimate, water-oriented, and genuinely peaceful — in the best possible corner of Palm Beach County.',
-    lifestyle: 'Tequesta is a compact village of roughly two square miles with far less commercial density than Jupiter to the south. The draw is waterfront: Loxahatchee River and Intracoastal frontage with dockage, manatee and wildlife access from private docks, kayak and paddleboard launches, and beach access minutes away. The lifestyle here runs on the water — morning paddleboard sessions on the river, evening walks on the Intracoastal, weekends on the boat. The social fabric is organic and local. Everything else — dining, shopping, medical, airport — is minutes away in Jupiter. But you come home to quiet.',
+      'Tequesta is one of those places people are glad they found. This small incorporated village sits at the very top of the county, where the Loxahatchee River flows through a canopy of oaks and palms before meeting the Indian River Lagoon. There are no high-rises, no nightlife corridors, no crowds. It is a place to live, shaped by the water, the trees, and calm neighborhood streets.\n\nNot many homes come up for sale here. You will find riverfront homes with private docks. canal homes with direct Loxahatchee or Intracoastal access, and single-family streets where neighbors know each other. New construction is rare in Tequesta, which makes The Reserve at Tequesta notable: a DiVosta townhome community inside the village limits. Tequesta Country Club gives residents a private golf and social option without leaving the village. Jupiter is three minutes south — Harbourside Place, Maltz Theatre, downtown Jupiter dining, PGA Boulevard, and the beach at Carlin Park are all within easy reach. Then you come home to a small, peaceful village on the water.',
+    lifestyle: 'Tequesta is a compact village of roughly two square miles with far less commercial density than Jupiter to the south. The draw is waterfront: Loxahatchee River and Intracoastal frontage with dockage, manatee and wildlife access from private docks, kayak and paddleboard launches, and beach access minutes away. The lifestyle here runs on the water — morning paddleboard sessions on the river, evening walks on the Intracoastal, weekends on the boat. Life here feels local and easygoing. Everything else — dining, shopping, medical, airport — is minutes away in Jupiter. But you come home to quiet.',
     localLoves: [
       'Loxahatchee River — kayaking, paddleboarding, and one of the best manatee habitats in South Florida',
       'Indian River Lagoon (Intracoastal) — waterfront walks, private docks, and exceptional birding',
       'Tequesta Country Club — private golf, pool, tennis, and dining within the village',
-      'Harborside Place (Jupiter) — waterfront dining, live music, and the Jupiter Inlet just 3 minutes south',
+      'Harbourside Place (Jupiter) — waterfront dining, live music, and the Jupiter Inlet just 3 minutes south',
       'Maltz Jupiter Theatre — one of South Florida\'s premier professional theatre companies',
       'Carlin Park (Jupiter) — beach, tennis, picnic pavilions, and the pier, 5 minutes away',
       'Jonathan Dickinson State Park — 11,500 acres of riverway and wilderness, 10 minutes north in Martin County',
       'Jupiter Inlet Colony — quiet oceanfront neighborhood and a natural beach just a few minutes away',
     ],
     subNeighborhoods: [
-      { name: 'Riverside Drive Corridor', description: 'The most sought-after addresses in Tequesta — single-family homes directly on the Loxahatchee River with private docks, mature landscaping, and extraordinary privacy.' },
+      { name: 'Riverside Drive Corridor', description: 'The addresses many buyers ask about first — single-family homes directly on the Loxahatchee River with private docks, mature landscaping, and extraordinary privacy.' },
       { name: 'Tequesta Country Club Area', description: 'Established homes surrounding the private country club — golf course views, tree-canopied streets, and a genuine neighborhood feel within walking distance of the club.' },
       { name: 'Intracoastal Frontage', description: 'Waterfront homes on the Indian River Lagoon with Intracoastal access, boat lifts, and open water views across to Jupiter Island.' },
       { name: 'Country Club Drive / Village Interior', description: 'Quiet residential streets with mid-century and updated single-family homes — generally the lower end of the Tequesta price range, away from the waterfront.' },
     ],
     dining: [
-      'Harborside Place (Jupiter) — waterfront dining with multiple restaurants steps from the marina, 3 min',
-      'U-Tiki Beach — casual waterfront dining on the Loxahatchee River at Harborside',
+      'Harbourside Place (Jupiter) — waterfront dining with multiple restaurants steps from the marina, 3 min',
+      'U-Tiki Beach — casual waterfront dining on the Loxahatchee River at Harbourside',
       'Guanabanas — beloved Jupiter waterfront restaurant with gardens and live music',
       'Dive Bar Jupiter — local favorite for casual waterfront drinks and bites',
       'Sinclairs Ocean Grill — classic Jupiter waterfront dining with long-standing local following',
@@ -2040,7 +2034,7 @@ export const cities: CommunityItem[] = [
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service — 20 min south' },
     ],
     commuteTimes: [
-      { destination: 'Downtown Jupiter / Harborside Place', time: '3–5 min' },
+      { destination: 'Downtown Jupiter / Harbourside Place', time: '3–5 min' },
       { destination: 'Jupiter Beach', time: '8 min' },
       { destination: 'Palm Beach Gardens', time: '20 min' },
       { destination: 'DJT Airport', time: '30 min' },
@@ -2056,7 +2050,7 @@ export const cities: CommunityItem[] = [
       'The Loxahatchee River runs directly through the village — private riverfront dock access and manatee sightings year-round',
       'No high-rises, no commercial strips, and no crowds — Tequesta has consciously preserved its low-density village character',
       'Jonathan Dickinson State Park is 10 minutes north — 11,500 acres of protected Florida wilderness with kayak eco-tours',
-      'Harborside Place, downtown Jupiter dining, and the beach at Carlin Park are all 5 minutes away',
+      'Harbourside Place, downtown Jupiter dining, and the beach at Carlin Park are all 5 minutes away',
       'Martin County border location gives residents access to two county park systems without the density of either county seat',
       'Tequesta Country Club provides private golf, pool, and dining within village limits',
       'A small market within village limits, so the number of available listings is typically limited',
@@ -2066,7 +2060,7 @@ export const cities: CommunityItem[] = [
       { label: 'Jonathan Dickinson State Park', url: 'https://www.floridastateparks.org/parks-and-trails/jonathan-dickinson-state-park', category: 'Parks & Nature' },
       { label: 'Carlin Park (Jupiter)', url: 'https://discover.pbcgov.org/parks/pages/carlin.aspx', category: 'Parks & Nature' },
       { label: 'Tequesta Country Club', url: 'https://www.tequestacountryclub.com', category: 'Golf & Recreation' },
-      { label: 'Harborside Place', url: 'https://www.harborsideplace.com', category: 'Dining & Entertainment' },
+      { label: 'Harbourside Place', url: 'https://www.harboursideplace.com', category: 'Dining & Entertainment' },
       { label: 'Maltz Jupiter Theatre', url: 'https://www.jupitertheatre.org', category: 'Arts & Culture' },
       { label: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', category: 'Healthcare' },
       { label: 'Village of Tequesta — Official Site', url: 'https://www.tequesta.org', category: 'City Resources' },
@@ -2099,7 +2093,7 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Riverfront homes, Intracoastal waterfront, quiet single-family residential' },
-      { label: 'Key advantage', value: 'The Loxahatchee River in your backyard and no high-rises — ever' },
+      { label: 'Key advantage', value: 'The Loxahatchee River close to home and a village without high-rises' },
       { label: 'Best for', value: 'Loxahatchee River and Intracoastal dockage, golf-community homes, compact two-square-mile village' },
       { label: 'Standout feature', value: 'Manatee sightings from the dock — one of the most biodiverse freshwater/saltwater transition zones on the entire Florida coast' },
     ],
@@ -2114,23 +2108,23 @@ export const cities: CommunityItem[] = [
     name: 'Port St. Lucie',
     type: 'City',
     region: 'Treasure Coast',
-    description: 'Florida\'s fastest-growing large city — a sprawling Treasure Coast community with golf, waterways, professional spring training, and rapidly expanding amenities at price points Palm Beach County can no longer offer.',
+    description: 'Florida\'s fastest-growing large city — a sprawling Treasure Coast community with golf, waterways, professional spring training, and rapidly expanding amenities with more home for the money than much of Palm Beach County.',
     overview:
-      'Port St. Lucie has become one of the most closely watched real estate markets in South Florida — and for good reason. This city of 250,000+ residents sits in St. Lucie County, one hour north of West Palm Beach, and has spent the last decade attracting buyers who have been priced out of Palm Beach County while still wanting Florida sunshine, warm winters, and an active outdoor lifestyle.\n\nThe city is anchored by the North Fork of the St. Lucie River and Tradition — one of Florida\'s most successful New Urbanist master-planned communities, with its own vibrant downtown, hospital, and events calendar. Two MLB spring training facilities call Port St. Lucie home: Clover Park (New York Mets) and Roger Dean Chevrolet Stadium is nearby in Jupiter. PGA Golf Club, a world-class public facility with three championship courses, sits within city limits. The Savannas Preserve State Park and miles of navigable waterways give outdoor enthusiasts exceptional access.\n\nFor buyers comparing Palm Beach County and the Treasure Coast: Port St. Lucie generally offers more square footage per dollar and a different property-tax picture, in a city still in its growth phase. Compare specific properties and run the tax estimate for your own ownership scenario, since millage rates and exemptions differ by county and by buyer.',
-    lifestyle: 'Port St. Lucie offers golf, new construction, and larger lots without South Florida price premiums — the core reason it is one of Florida\'s fastest-growing cities. Inventory is heavily weighted toward new and near-new single-family homes and master-planned communities such as Tradition and St. Lucie West, at price points well below Palm Beach and Martin County. The social calendar centers around spring training baseball, the Port St. Lucie Botanical Gardens, the Sunrise Theatre downtown, and a growing restaurant and retail scene in Tradition. It is not yet as polished as Palm Beach County — but the gap is narrowing by the year.',
+      'A lot of buyers are looking north to Port St. Lucie, and it is easy to see why. This city of 250,000+ residents sits in St. Lucie County, one hour north of West Palm Beach, and has spent the last decade attracting buyers who have been priced out of Palm Beach County while still wanting Florida sunshine, warm winters, and an active outdoor lifestyle.\n\nThe city is anchored by the North Fork of the St. Lucie River and Tradition — one of Florida\'s most successful New Urbanist master-planned communities, with its own vibrant downtown, hospital, and events calendar. Baseball fans get spring training with the New York Mets at Clover Park, and Roger Dean Chevrolet Stadium is nearby in Jupiter. PGA Golf Club, a world-class public facility with three championship courses, sits within city limits. The Savannas Preserve State Park and miles of navigable waterways give outdoor enthusiasts exceptional access.\n\nFor buyers comparing Palm Beach County and the Treasure Coast: Port St. Lucie generally offers more square footage per dollar and a different property-tax picture, in a city that is still growing. Run the tax estimate for any home you like, because tax rates and exemptions differ by county and by owner.',
+    lifestyle: 'Port St. Lucie offers golf, new construction, and larger lots without South Florida price premiums, a big reason it is one of Florida\'s fastest-growing cities. Much of what is for sale is new or nearly new single-family homes and master-planned communities such as Tradition and St. Lucie West, at price points well below Palm Beach and Martin County. The social calendar centers around spring training baseball, the Port St. Lucie Botanical Gardens, the Sunrise Theatre downtown, and a growing restaurant and retail scene in Tradition. It is not as polished as Palm Beach County, so spend a day here and see how it feels.',
     localLoves: [
       'Tradition Town Center — New Urbanist planned community with its own walkable downtown, restaurants, farmer\'s market, and events',
       'Clover Park — spring training home of the New York Mets, with affordable tickets and an intimate fan experience',
       'PGA Golf Club — three championship courses open to the public, rated among the top public golf facilities in Florida',
       'Savannas Preserve State Park — 6,000 acres of primitive Florida scrub, wetlands, and paddling trails through the heart of the city',
       'St. Lucie River North Fork — a navigable, scenic river with excellent fishing and paddling from city access points',
-      'Port St. Lucie Botanical Gardens — 20-acre tropical garden, a quiet gem within the city',
+      'Port St. Lucie Botanical Gardens — a quiet 20-acre tropical garden right in the city',
       'Stuart Waterfront (20 min north) — one of Florida\'s most authentic downtowns with restaurants, art, and Manatee Pocket marina access',
       'Jensen Beach and Hutchinson Island beaches — 20 minutes east for Atlantic and Indian River Lagoon access',
     ],
     subNeighborhoods: [
       { name: 'Tradition', description: 'Port St. Lucie\'s largest New Urbanist master-planned community — with its own town center, hospital, and events calendar.' },
-      { name: 'PGA Village', description: 'Golf-centric community surrounding the PGA Golf Club — gated neighborhoods with course views, active lifestyle amenities, and a strong demand base from golf enthusiasts nationwide.' },
+      { name: 'PGA Village', description: 'Golf-centric community surrounding the PGA Golf Club — gated neighborhoods with course views, active lifestyle amenities, and plenty of interest from golfers around the country.' },
       { name: 'East Port St. Lucie', description: 'Established residential neighborhoods east of US-1 with Intracoastal and river access — older housing stock and canal homes with waterfront access.' },
       { name: 'West Port St. Lucie / Torino', description: 'Growing western corridor with newer construction, larger lots, and a range of price points.' },
       { name: 'Riverland', description: 'Active adult community built around the concept of a "City of Wellbeing" — resort-style amenities, wellness programming, and a 55+ lifestyle that has drawn national attention.' },
@@ -2182,10 +2176,10 @@ export const cities: CommunityItem[] = [
       'Tradition is one of Florida\'s most successful New Urbanist communities — a city within a city with its own downtown, hospital, and events calendar',
       'PGA Golf Club offers three championship public golf courses — among the best public golf facilities in the entire state of Florida',
       'Savannas Preserve State Park is 6,000 acres of pristine Florida habitat within city limits — kayaking, paddling, and extraordinary wildlife access',
-      'Cleveland Clinic Tradition Hospital puts world-class healthcare within the planned community footprint',
+      'Cleveland Clinic Tradition Hospital puts a full hospital right inside the Tradition community',
       'Clover Park brings New York Mets spring training to Port St. Lucie every February — intimate venue with affordable tickets',
-      'Price points are 20–40% below comparable Palm Beach County properties — the value gap is significant and draws serious relocation buyers',
-      'Among the fastest-growing cities in Florida — infrastructure and amenities are expanding in step with population',
+      'Price points are 20–40% below comparable Palm Beach County properties — one big reason people relocate here',
+      'Among the fastest-growing cities in Florida — new roads, shops and amenities keep arriving as more people do',
       'St. Lucie River and Indian River Lagoon access gives residents some of the best inshore fishing and paddling on the east coast',
     ],
     keyLinks: [
@@ -2208,7 +2202,7 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'New construction, golf communities, active adult, waterfront canal homes, Tradition' },
-      { label: 'Key advantage', value: '20–40% below Palm Beach County pricing with a similar Florida lifestyle — and a growth trajectory that rewards early buyers' },
+      { label: 'Key advantage', value: '20–40% below Palm Beach County pricing with a similar Florida lifestyle' },
       { label: 'Best for', value: 'New construction and master-planned communities, golf courses, larger lots, price points below Palm Beach and Martin County' },
       { label: 'Standout feature', value: 'Three championship public golf courses at PGA Golf Club — the best-value public golf facility in South Florida' },
     ],
@@ -2229,19 +2223,19 @@ export const cities: CommunityItem[] = [
     name: 'Stuart',
     type: 'City',
     region: 'Treasure Coast',
-    description: 'The "Sailfish Capital of the World" — a charming Treasure Coast city with a nationally recognized historic downtown, world-class sportfishing, waterfront dining, and a real-town character that separates it from every other South Florida community.',
+    description: 'The "Sailfish Capital of the World" — a charming Treasure Coast city with a nationally recognized historic downtown, world-class sportfishing, waterfront dining, and the feel of a real hometown.',
     overview:
-      'Stuart is, by almost any measure, one of the most underrated small cities in Florida. It sits at the mouth of the St. Lucie River on the Treasure Coast — where the river meets the Indian River Lagoon and flows east to the Atlantic through the St. Lucie Inlet. The fishing is legendary: sailfish, snook, redfish, tarpon, and dolphin, within 20 minutes of the downtown marina. The downtown itself is an architectural gem — Osceola Street\'s preserved 1920s and 1930s storefronts house acclaimed restaurants, art galleries, live music venues, and a farmers market that draws from across Martin and St. Lucie counties.\n\nMartin County, where Stuart sits, is one of the few remaining counties in South Florida that has actively resisted the high-density development that transformed its neighbors. The result is a community that feels preserved — lower building heights, smaller crowds, quieter roads, and a real-town character that is genuinely rare south of Orlando. For buyers who want proximity to Palm Beach County\'s amenities but a lifestyle that feels nothing like suburban South Florida, Stuart is the answer. It is 45 minutes to Palm Beach Gardens, 30 minutes to Jupiter — close enough to access everything, far enough to feel entirely apart.',
-    lifestyle: 'Stuart draws buyers who have made a specific quality-of-life choice: real character over manufactured luxury, fishing over nightlife, a known-your-neighbor downtown over a gated community. The draws are concrete: a preserved historic downtown that is genuinely walkable, dock-distance access to one of the most productive inshore and offshore fisheries on the east coast, and waterfront and canal-front homes on the St. Lucie River and Indian River Lagoon. Those attributes — a preserved downtown, extensive water access, and proximity to Palm Beach County — are a specific combination worth weighing against what else is on your list.',
+      'Stuart is a small city with a lot going for it. It sits at the mouth of the St. Lucie River on the Treasure Coast — where the river meets the Indian River Lagoon and flows east to the Atlantic through the St. Lucie Inlet. The fishing is legendary: sailfish, snook, redfish, tarpon, and dolphin, within 20 minutes of the downtown marina. Downtown is a treat to walk, with preserved 1920s and 1930s storefronts on Osceola Street holding well-loved restaurants, art galleries, live music venues, and a farmers market that draws from across Martin and St. Lucie counties.\n\nMartin County, where Stuart sits, is one of the few counties in South Florida that has pushed back on the dense development you see elsewhere. You feel it in the lower buildings, smaller crowds and quieter roads. If you like being near Palm Beach County but want something that feels nothing like the suburbs, take a close look at Stuart. It is 45 minutes to Palm Beach Gardens, 30 minutes to Jupiter — close enough for a day out, far enough to feel like its own place.',
+    lifestyle: 'People tend to choose Stuart for its character: fishing over nightlife, and a downtown where you get to know your neighbors. You get a historic downtown you can walk, some of the best inshore and offshore fishing on the east coast close to the dock, and waterfront and canal-front homes on the St. Lucie River and Indian River Lagoon. That mix of old downtown, water and Palm Beach County nearby is worth weighing against the rest of your list.',
     localLoves: [
       'Osceola Street Historic Downtown — one of Florida\'s most intact and beloved small-city downtowns, with acclaimed restaurants, galleries, live music, and zero chain stores',
-      'Manatee Pocket (Port Salerno) — Stuart\'s secret harbor with charter fishing, waterfront dining, and the most authentic fishing village atmosphere on the Treasure Coast',
+      'Manatee Pocket (Port Salerno) — a harbor just south of town with charter fishing, waterfront dining, and the most authentic fishing village atmosphere on the Treasure Coast',
       'St. Lucie Inlet — direct Atlantic Ocean access in minutes, world-class offshore fishing for sailfish, mahi, and wahoo',
       'Indian River Lagoon — the most biodiverse estuary in North America, accessible by kayak and boat throughout the county',
       'Sailfish Flats — winter sailfish season (November–April) draws anglers from around the world, 20 minutes offshore',
       'Stuart Farmers Market (Flagler Place) — weekly Sunday morning market, one of the best in the region',
       'Lyric Theatre — historic 1926 theater in the heart of downtown, live performances year-round',
-      'Bathtub Beach (Hutchinson Island) — a rare natural tidal pool beach accessible by bridge, beloved by locals and families',
+      'Bathtub Beach (Hutchinson Island) — a rare natural tidal pool beach accessible by bridge and a local favorite',
     ],
     subNeighborhoods: [
       { name: 'Historic Downtown Stuart', description: 'The walkable heart of the city — preserved 1920s–1930s architecture, Osceola Street restaurants and galleries, the Lyric Theatre, and waterfront park access. The most distinctive urban character in Martin County.' },
@@ -2296,10 +2290,10 @@ export const cities: CommunityItem[] = [
     highlights: [
       'Osceola Street Historic Downtown is one of the most authentic and beloved small-city downtowns in all of Florida — preserved architecture, zero chain stores, acclaimed local dining',
       'The "Sailfish Capital of the World" — winter sailfish season November–April draws anglers from around the world, with the fishery 20 minutes from the downtown marina',
-      'Served by the Martin County School District — verify current assignment for a specific address with the district',
-      'Martin County\'s growth restrictions are legally protected and politically durable — the low-density, small-town character here is not going to change',
+      'School assignments go by address, so ask the Martin County School District about any home you are considering',
+      'Martin County has long had firm limits on growth, which is a big part of the low-density, small-town feel',
       'Cleveland Clinic operates two full-service hospitals in Stuart — among the best hospital access of any small city in Florida',
-      'Bathtub Beach on Hutchinson Island is one of the most extraordinary natural beach experiences in Florida — a protected tidal pool accessible by bridge',
+      'Bathtub Beach on Hutchinson Island is a memorable Florida beach with a protected tidal pool you can reach by bridge',
       'The Indian River Lagoon provides access to the most biodiverse estuary in North America — kayaking, paddleboarding, and fishing directly from the community',
       '45 minutes to Palm Beach Gardens, 30 minutes to Jupiter — close enough to access all Palm Beach County amenities, far enough to feel like a world apart',
     ],
@@ -2324,7 +2318,7 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Historic downtown homes, waterfront estates, Hutchinson Island oceanfront, Manatee Pocket waterfront' },
-      { label: 'Key advantage', value: 'A preserved historic downtown, world-class inshore and offshore fishing, and growth restrictions that protect the low-density character' },
+      { label: 'Key advantage', value: 'A preserved historic downtown, world-class inshore and offshore fishing, and county growth limits that help keep it low-key' },
       { label: 'Best for', value: 'Fishing and boating with river and inlet access, historic downtown housing, and waterfront homes with dockage' },
       { label: 'Standout feature', value: 'Osceola Street Historic Downtown — one of the most intact and beloved small-city downtowns in Florida, with restaurants, galleries, and live music that rival cities five times the size' },
     ],
@@ -2349,10 +2343,10 @@ export const cities: CommunityItem[] = [
       },
     ],
     region: 'Western Palm Beach County',
-    description: 'Florida\'s newest incorporated city — a Minto master-planned community in western Palm Beach County with new construction homes, resort-style amenities, and price points that no longer exist closer to the coast.',
+    description: 'Florida\'s newest incorporated city — a Minto master-planned community in western Palm Beach County with new construction homes, resort-style amenities, and prices that are hard to find closer to the coast.',
     overview:
-      'Westlake is one of the most closely watched new communities in Florida — incorporated as a city in 2016 and built from the ground up by Minto Communities on 3,800 acres in western Palm Beach County. It sits between Wellington and Loxahatchee, designed to eventually house 15,000+ homes across a range of product types, with a town center, retail, schools, parks, and every amenity being developed in phases.\n\nThe pitch is straightforward: new construction quality, resort-style community amenities, and Palm Beach County access at price points that the coastal and mid-county markets can no longer deliver. Westlake Adventure Park — a 20-acre recreational facility with a lazy river, splash pad, tennis courts, and event lawn — anchors the community\'s lifestyle offering. Tamarind Cove, the community\'s waterfront feature, adds a lake and boating element that most western county communities lack. Westlake has been delivering homes since 2018 and continues to build out in phases. Confirm the current HOA and CDD obligations for a specific address — early-phase and later-phase sections can differ.',
-    lifestyle: 'Westlake is an all-new-construction market: modern floor plans and resort amenities at pricing below Palm Beach Gardens and Wellington, in an early-phase master-planned community. Build-out is still in progress, so the amenities, retail, and road network described in marketing may arrive on a different schedule than expected — check what is actually delivered today. The lifestyle is activity-oriented and community-focused — the Adventure Park, farmers market events, and planned town center are the social anchors. Wellington and Royal Palm Beach provide dining and shopping within 10–15 minutes. The commute to the coast is real, but for buyers prioritizing space, newness, and value, Westlake makes the trade explicitly and without apology.',
+      'Westlake is a brand-new town, incorporated as a city in 2016 and built from the ground up by Minto Communities on 3,800 acres in western Palm Beach County. It sits between Wellington and Loxahatchee, and planned for 15,000+ homes of different styles, with a town center, shops, schools and parks arriving in phases.\n\nThe appeal is simple: a new home, resort-style amenities and a Palm Beach County address for less than you would likely pay closer to the coast. Westlake Adventure Park — a 20-acre recreational facility with a lazy river, splash pad, tennis courts, and event lawn — is where a lot of community life happens. Tamarind Cove, the community\'s waterfront feature, adds a lake and boating element that most western county communities lack. Westlake has been delivering homes since 2018 and continues to build out in phases. Ask what association and district charges come with any address you like, since older and newer sections can differ.',
+    lifestyle: 'Homes in Westlake are new, with modern floor plans and prices below Palm Beach Gardens and Wellington. The town is still being built, so shops, roads and amenities you see advertised may arrive later than you expect. Check what is open today. Life here tends to be active and neighborly, around the Adventure Park, farmers market events and the planned town center. Wellington and Royal Palm Beach provide dining and shopping within 10–15 minutes. The commute to the coast is real, so decide whether more space and a newer home are worth the drive to you.',
     localLoves: [
       'Westlake Adventure Park — 20-acre recreational complex with lazy river, splash pad, sports courts, and event lawn',
       'Tamarind Cove — community waterfront with kayaking, paddleboarding, and lakeside gathering areas',
@@ -2366,7 +2360,7 @@ export const cities: CommunityItem[] = [
     subNeighborhoods: [
       { name: 'Hammock Cove', description: 'Westlake\'s most established phase — single-family homes with mature landscaping for a new community, consistent streetscapes, and proximity to the Adventure Park.' },
       { name: 'Meadow Cove', description: 'Mid-phase single-family neighborhood with a range of floor plans and lot configurations, positioned adjacent to the community park.' },
-      { name: 'Tamarind Cove', description: 'The community\'s waterfront-adjacent section — homes nearest the lake amenity and the planned town center footprint, commanding a premium within the Westlake market.' },
+      { name: 'Tamarind Cove', description: 'The community\'s waterfront-adjacent section — homes nearest the lake amenity and the planned town center footprint, and they usually cost more than homes elsewhere in Westlake.' },
       { name: 'Future Phases (North / West)', description: 'Westlake\'s build-out continues to add new phases. What is built today and what is planned are different things — confirm which amenities and retail are actually open.' },
     ],
     dining: [
@@ -2387,7 +2381,7 @@ export const cities: CommunityItem[] = [
     ],
     hospitals: [
       { name: 'Wellington Regional Medical Center', url: 'https://www.wellingtonregional.com', note: 'Full-service hospital — 15 minutes south in Wellington' },
-      { name: 'JFK Medical Center', url: 'https://www.jfkmc.com', note: 'Full-service — 25 min east in Atlantis' },
+      { name: 'HCA Florida JFK Hospital', url: 'https://www.jfkmc.com', note: 'Full-service — 25 min east in Atlantis' },
     ],
     commuteTimes: [
       { destination: 'Wellington', time: '15 min' },
@@ -2405,11 +2399,11 @@ export const cities: CommunityItem[] = [
     ],
     highlights: [
       'Florida\'s newest incorporated city — every home in Westlake was built after 2018, with modern construction standards throughout',
-      'Westlake Adventure Park is a 20-acre resort-style recreational complex within the community — among the best community amenity packages in western Palm Beach County',
-      'Minto Communities brings institutional master-planning expertise — phased build-out, consistent streetscapes, and long-term infrastructure investment',
-      'Wellington International Polo Club is 15 minutes away — world-class equestrian sports accessible from a value-priced new construction neighborhood',
-      'Price points are 20–35% below comparable new construction in Palm Beach Gardens or Wellington — the value gap is real and documented',
-      'Loxahatchee National Wildlife Refuge and Lion Country Safari bracket the community on the west — extraordinary natural access from a suburban setting',
+      'Westlake Adventure Park is a 20-acre resort-style recreational complex within the community — a big amenity to have this close to home in western Palm Beach County',
+      'Minto Communities planned the town as a whole and is building it in phases, so streets have a consistent look',
+      'Wellington International Polo Club is 15 minutes away — a fun winter outing when you want to watch some of the best horses and riders around',
+      'Price points are 20–35% below comparable new construction in Palm Beach Gardens or Wellington — a difference worth comparing home by home',
+      'Loxahatchee National Wildlife Refuge and Lion Country Safari bracket the community on the west — lots of nature close to a suburban neighborhood',
       'Amenities and infrastructure are being delivered in phases — confirm what is open before relying on it',
     ],
     keyLinks: [
@@ -2429,7 +2423,7 @@ export const cities: CommunityItem[] = [
       { label: 'Market focus', value: 'New construction single-family, master-planned community, resort-style amenities' },
       { label: 'Key advantage', value: 'Brand-new homes with resort amenities at 20–35% below comparable coastal and mid-county new construction pricing' },
       { label: 'Best for', value: 'All-new construction, resort amenities including the Adventure Park, modern floor plans, pricing below Wellington and Palm Beach Gardens' },
-      { label: 'Standout feature', value: 'Westlake Adventure Park — a 20-acre resort-style recreational complex that most $1M+ communities in the county can\'t match' },
+      { label: 'Standout feature', value: 'Westlake Adventure Park — a 20-acre resort-style recreational complex that stands out even next to many $1M+ communities in the county' },
     ],
     hasMembershipCommunities: false,
     popularNeighborhoods: ['Hammock Cove', 'Meadow Cove', 'Tamarind Cove'],
@@ -2450,13 +2444,13 @@ export const cities: CommunityItem[] = [
     name: 'Singer Island',
     type: 'City',
     region: 'Palm Beach County Barrier Island',
-    description: 'A pristine Atlantic barrier island with high-rise oceanfront condos, uncrowded beaches, world-famous Blue Heron Bridge diving, and a quiet residential character sitting directly north of Palm Beach Gardens.',
+    description: 'An Atlantic barrier island with high-rise oceanfront condos, uncrowded beaches, world-famous Blue Heron Bridge diving, and a quiet residential character sitting directly north of Palm Beach Gardens.',
     overview:
-      'Singer Island is the barrier island community that serious Palm Beach County buyers eventually discover — and rarely leave. Technically part of the City of Riviera Beach, this narrow strip of land between the Atlantic Ocean and the Lake Worth Lagoon (Intracoastal) has developed its own distinct identity: high-rise oceanfront condos with direct beach access, a quiet residential pace, and a natural environment that has been better preserved than most of the county\'s coastline.\n\nThe oceanfront here is lined with towers ranging from 1970s-era buildings to newer luxury high-rises — all with Atlantic views and direct beach access. The western (Intracoastal) side offers waterfront single-family homes and townhomes. Phil Foster Park and Blue Heron Bridge have made Singer Island internationally known among divers and snorkelers — the shallow reef under the bridge is rated one of the top shore diving sites in the world. John D. MacArthur Beach State Park, at the island\'s northern end, is one of Florida\'s finest undeveloped barrier island nature preserves, with pristine swimming, snorkeling, and kayaking.\n\nFor buyers seeking oceanfront living north of Palm Beach with a more residential pace — fewer tourists, lower density, and authentic beach community character — Singer Island is the answer. Palm Beach Gardens is minutes away across the bridges; DJT Airport is 20 minutes.',
-    lifestyle: 'Singer Island is a barrier island where the ocean is a daily feature rather than a weekend destination. Inventory is predominantly oceanfront and Intracoastal condominium towers, and buildable land on a barrier island is structurally scarce. The Blue Heron Bridge — regularly ranked among the best shore dives in the world — MacArthur Beach State Park, and Peanut Island are all within minutes. The social life is community-centered — beach walks, sunset gatherings at the waterfront parks, the Blue Heron Bridge dive scene, and easy access to Palm Beach Gardens\' restaurants and shopping. It is a quieter version of the island lifestyle than Palm Beach itself, but the ocean is just as blue.',
+      'Singer Island is where you go when you want the ocean to be part of every day. This narrow strip between the Atlantic and the Lake Worth Lagoon (Intracoastal) is part of the City of Riviera Beach, but it has a feel all its own: high-rise oceanfront condos with direct beach access, a quiet residential pace, and more natural shoreline than much of the county\'s coast.\n\nThe oceanfront here is lined with towers ranging from 1970s-era buildings to newer luxury high-rises — all with Atlantic views and direct beach access. The western (Intracoastal) side offers waterfront single-family homes and townhomes. Phil Foster Park and Blue Heron Bridge have made Singer Island internationally known among divers and snorkelers — the shallow reef under the bridge is rated one of the top shore diving sites in the world. John D. MacArthur Beach State Park, at the island\'s northern end, is one of Florida\'s finest undeveloped barrier island nature preserves, with pristine swimming, snorkeling, and kayaking.\n\nIf you want to live on the ocean north of Palm Beach, with fewer tourists and an easy beach-town pace, put Singer Island on your list. Palm Beach Gardens is minutes away across the bridges; DJT Airport is 20 minutes.',
+    lifestyle: 'Singer Island is a barrier island where the ocean is a daily feature rather than a weekend destination. Most of what is for sale is in oceanfront and Intracoastal condo towers, and there is little open land left to build on. The Blue Heron Bridge — regularly ranked among the best shore dives in the world — MacArthur Beach State Park, and Peanut Island are all within minutes. Days here tend to be about beach walks, sunset gatherings at the waterfront parks, the Blue Heron Bridge dive scene, and easy access to Palm Beach Gardens\' restaurants and shopping. It is a quieter kind of island life than Palm Beach, and the ocean is just as blue.',
     localLoves: [
       'Blue Heron Bridge at Phil Foster Park — rated one of the top shore dive sites in the world, directly accessible from the island',
-      'John D. MacArthur Beach State Park — 760 acres of pristine barrier island at the northern tip, with snorkeling, kayaking, and one of the most beautiful undeveloped beaches in South Florida',
+      'John D. MacArthur Beach State Park — 760 acres of natural barrier island at the northern tip, with snorkeling, kayaking, and one of the most beautiful undeveloped beaches in South Florida',
       'Singer Island City Beach (Riviera Beach Municipal Beach) — wide, well-maintained Atlantic beach with parking and facilities',
       'Intracoastal waterfront walks — the west side of the island offers calm lagoon views and spectacular sunsets',
       'Palm Beach Gardens dining (15 min via Blue Heron Bridge) — PGA Commons, Legacy Place, Midtown corridor',
@@ -2467,7 +2461,7 @@ export const cities: CommunityItem[] = [
     subNeighborhoods: [
       { name: 'Oceanfront Tower Corridor', description: 'The Atlantic-facing stretch of Singer Island — high-rise condos from the 1970s through today, all with ocean views and direct beach access. The core of the Singer Island real estate market.' },
       { name: 'Intracoastal / West Side', description: 'Waterfront single-family homes and townhomes on the Lake Worth Lagoon side — private docks, calm water, and sunset views across to Palm Beach Gardens.' },
-      { name: 'MacArthur Park Area (North End)', description: 'The quietest stretch of the island, adjacent to the state park — lower-density condos, strong natural surroundings, and a nature-forward residential character.' },
+      { name: 'MacArthur Park Area (North End)', description: 'The quietest stretch of the island, adjacent to the state park — lower-density condos, strong natural surroundings, and a setting where nature is right outside.' },
     ],
     // Checked 2026-09-26 on each venue's own site where it has one (Two Drunken
     // Goats has none; its address is from directory listings). Replaces a list
@@ -2491,7 +2485,7 @@ export const cities: CommunityItem[] = [
     ],
     hospitals: [
       { name: 'Palm Beach Gardens Medical Center', url: 'https://www.pbgmc.com', note: 'Full-service hospital — 15 minutes west via Blue Heron Bridge' },
-      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Level II trauma center — West Palm Beach, 20 min south' },
+      { name: 'St. Mary\'s Medical Center', url: 'https://www.stmarysmc.com', note: 'Level I trauma center — West Palm Beach, 20 min south' },
       { name: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', note: 'Top-rated regional — 20 min north' },
     ],
     commuteTimes: [
@@ -2515,13 +2509,13 @@ export const cities: CommunityItem[] = [
     },
     highlights: [
       'Blue Heron Bridge at Phil Foster Park — rated one of the top shore dive sites in the entire world, accessible by foot from the island',
-      'John D. MacArthur Beach State Park is one of the finest undeveloped barrier island nature preserves in Florida — 760 acres of pristine beach, mangroves, and reef',
+      'John D. MacArthur Beach State Park is one of the finest undeveloped barrier island nature preserves in Florida — 760 acres of beach, mangroves and reef',
       'Oceanfront condos with direct Atlantic beach access at price points significantly below Palm Beach Island and Boca Raton oceanfront',
-      'Low-density island character — the northern half of the island borders state park land, ensuring the view and pace never changes',
+      'Low-density island character — state park land at the north end keeps that stretch quiet and natural',
       'DJT Airport is 20 minutes away — one of the most accessible oceanfront addresses relative to the airport in Palm Beach County',
       'Palm Beach Gardens\' full dining and retail corridor is 15 minutes across the Blue Heron Bridge',
-      'Peanut Island Park and the Intracoastal provide exceptional boating, snorkeling, and fishing without leaving the immediate area',
-      'One of the few oceanfront barrier islands in Palm Beach County where buyers can still find value — relative to Boca or Palm Beach, the gap remains significant',
+      'Peanut Island Park and the Intracoastal give you boating, snorkeling and fishing close to home',
+      'One of the few oceanfront barrier islands in Palm Beach County where your money can go noticeably further than in Boca or Palm Beach',
     ],
     keyLinks: [
       { label: 'Phil Foster Park / Blue Heron Bridge', url: 'https://discover.pbcgov.org/parks/pages/PhilFoster.aspx', category: 'Parks & Recreation' },
@@ -2566,24 +2560,24 @@ export const cities: CommunityItem[] = [
     name: 'Hobe Sound',
     type: 'City',
     region: 'Treasure Coast',
-    description: 'A quiet, nature-rich Martin County community between Jupiter and Stuart — with Jonathan Dickinson State Park, Blowing Rocks Preserve, and a deliberately preserved, low-density character that old Florida buyers have treasured for decades.',
+    description: 'A quiet, nature-rich Martin County community between Jupiter and Stuart — with Jonathan Dickinson State Park, Blowing Rocks Preserve, and a low-key, Old Florida feel that people here work to keep.',
     overview:
-      'Hobe Sound occupies a rare position on the Florida coast: a community that has intentionally stayed small. Sitting between Jupiter to the south and Stuart to the north, this unincorporated Martin County community is defined by what it is not — not dense, not commercial, not developed beyond what its residents want it to be. Martin County\'s growth management regulations, among the strictest in the state, have preserved the character here in a way that makes Hobe Sound feel like the Florida that existed before the interstates arrived.\n\nJonathan Dickinson State Park — 11,500 acres of river, scrub, and wetland — begins at the community\'s western edge. Hobe Sound National Wildlife Refuge protects nearly 1,000 acres of barrier island and Intracoastal habitat to the east. Blowing Rocks Preserve, one of The Nature Conservancy\'s most significant Florida properties, sits just south on Jupiter Island, preserving the largest Anastasia limestone outcropping on the Atlantic coast and creating a beach experience found nowhere else in the state. Between these protected areas, Hobe Sound is a community of estate homes on the mainland, beach cottages on the barrier island, equestrian properties in the rural interior, and a local downtown of independent shops and restaurants that has the character of a Florida town from another era.',
-    lifestyle: 'What Hobe Sound offers is low density and protected land: Jonathan Dickinson State Park, the Hobe Sound National Wildlife Refuge, and Blowing Rocks Preserve wrap the community, and much of the surrounding acreage cannot be developed. Housing runs from modest mainland cottages and gated golf communities to oceanfront estates on Jupiter Island. Jupiter is 10 minutes south for every amenity. The peace here is not accidental — it is protected by statute and fiercely defended by the people who live here.',
+      'Hobe Sound has stayed small on purpose. Sitting between Jupiter to the south and Stuart to the north, this unincorporated Martin County community is not crowded and not very commercial. Martin County\'s growth rules, among the strictest in the state, have helped it still feel like the Florida of years ago.\n\nJonathan Dickinson State Park — 11,500 acres of river, scrub, and wetland — begins at the community\'s western edge. Hobe Sound National Wildlife Refuge protects nearly 1,000 acres of barrier island and Intracoastal habitat to the east. Blowing Rocks Preserve, one of The Nature Conservancy\'s most significant Florida properties, sits just south on Jupiter Island, preserving the largest Anastasia limestone outcropping on the Atlantic coast and making for a beach unlike the ones you are used to. Between these protected areas, Hobe Sound is a community of estate homes on the mainland, beach cottages on the barrier island, equestrian properties in the rural interior, and a local downtown of independent shops and restaurants that has the character of a Florida town from another era.',
+    lifestyle: 'What you get in Hobe Sound is room to breathe and protected land: Jonathan Dickinson State Park, the Hobe Sound National Wildlife Refuge, and Blowing Rocks Preserve wrap the community, and much of the surrounding acreage cannot be developed. Housing runs from modest mainland cottages and gated golf communities to oceanfront estates on Jupiter Island. Jupiter is 10 minutes south for every amenity. The quiet here is no accident, and the people who live here care a lot about keeping it.',
     localLoves: [
       'Jonathan Dickinson State Park — 11,500 acres of Florida wilderness with kayak eco-tours, camping, fishing, and some of the most pristine river scenery in the state',
       'Blowing Rocks Preserve (Jupiter Island) — a Nature Conservancy preserve protecting the state\'s largest Anastasia limestone rock formation, extraordinary beach and snorkeling access',
       'Hobe Sound National Wildlife Refuge — 1,091 acres of protected barrier island and Intracoastal habitat with rare sea turtle nesting beaches',
       'Hobe Sound Beach — a quiet, natural barrier island beach with sea turtle nesting in season',
       'Bridge Road shops and restaurants — the community\'s small independent downtown strip with a genuine local character',
-      'Florida East Coast Railway history — Hobe Sound\'s original character was shaped by Flagler\'s railroad era and the wealthy families who wintered here',
+      'Florida East Coast Railway history — Hobe Sound\'s early days were shaped by Flagler\'s railroad era and the wealthy families who wintered here',
       'Peck Lake Park — a mile of boardwalk through pine flatwoods, baygall, oak hammock and mangrove to an observation deck on the Indian River Lagoon, free and open sunrise to sunset',
       'Dark skies and natural silence — one of the least light-polluted communities in South Florida',
       'Jupiter (10 min south) — full access to Jupiter\'s dining, marina, medical, and shopping without living there',
     ],
     subNeighborhoods: [
-      { name: 'Hobe Sound Barrier Island (A1A)', description: 'The oceanfront and Intracoastal strip along the barrier island — beach cottages, older estates, and a quiet residential character bookended by the wildlife refuge and Blowing Rocks. Some of the most sought-after and least-available real estate on the Treasure Coast.' },
-      { name: 'Gomez Grant / North Dixie Highway', description: 'The mainland residential core — established neighborhoods with mature trees, a mix of mid-century homes and newer construction, and the community\'s most accessible price points.' },
+      { name: 'Hobe Sound Barrier Island (A1A)', description: 'The oceanfront and Intracoastal strip along the barrier island — beach cottages, older estates, and a quiet residential character bookended by the wildlife refuge and Blowing Rocks. Homes here are much sought after and do not come up often.' },
+      { name: 'Gomez Grant / North Dixie Highway', description: 'The mainland residential core — established neighborhoods with mature trees, a mix of mid-century homes and newer construction, and usually the community\'s lower prices.' },
       { name: 'Lost Lake / Equestrian Interior', description: 'Rural and semi-rural properties in the community\'s western reaches — equestrian tracts, acreage properties, and the most privacy available in this part of Martin County.' },
     ],
     dining: [
@@ -2591,13 +2585,13 @@ export const cities: CommunityItem[] = [
       'Harry & the Natives — a community landmark for breakfast and lunch, pure Old Florida character',
       'Whalers — waterfront dining and bar with a relaxed local following',
       'Bridge Road Shoppes — small cluster of independent restaurants and cafés in the downtown strip',
-      'Jupiter (10 min south) — Guanabanas, Harborside Place, Sinclairs, and the full Jupiter dining scene',
+      'Jupiter (10 min south) — Guanabanas, Harbourside Place, Sinclairs, and the full Jupiter dining scene',
       'Stuart (20 min north) — The Gafford, Osceola Street Café, and Stuart\'s acclaimed downtown dining',
     ],
     outdoorActivities: [
       'Jonathan Dickinson State Park — kayak the Loxahatchee River, camp under the stars, spot manatees and river otters',
       'Hobe Sound National Wildlife Refuge — sea turtle nesting beach walks May–October, birding, natural beach access',
-      'Blowing Rocks Preserve — tide pool exploring, snorkeling the rocky reef, and one of Florida\'s most extraordinary beach landscapes',
+      'Blowing Rocks Preserve — tide pool exploring, snorkeling the rocky reef, and a rocky shoreline that is unusual for Florida',
       'Hobe Sound Beach — quiet barrier island beach with sea turtle nesting and no commercial development',
       'Intracoastal fishing and paddling — snook, redfish, and tarpon in the Indian River Lagoon year-round',
       'Equestrian riding — interior acreage properties with access to Florida trail corridors',
@@ -2624,17 +2618,16 @@ export const cities: CommunityItem[] = [
     ],
     highlights: [
       'Jonathan Dickinson State Park — 11,500 acres of protected Florida wilderness begins at the community\'s edge, with kayaking, camping, and rare river ecology',
-      'Martin County\'s strict growth management laws are legally protected — the low-density, small-town character here is structurally preserved, not just hoped for',
-      'Blowing Rocks Preserve is one of The Nature Conservancy\'s flagship Florida properties — a beach and snorkeling experience that cannot be replicated anywhere else in South Florida',
+      'Martin County\'s strict growth management laws are legally protected — a big reason the town still feels small and uncrowded',
+      'Blowing Rocks Preserve is one of The Nature Conservancy\'s flagship Florida properties — with a beach and snorkeling that are hard to match in South Florida',
       'Hobe Sound National Wildlife Refuge protects nearly 1,000 acres of barrier island habitat including some of the most active sea turtle nesting beaches on the Atlantic coast',
-      'Jupiter is 10 minutes south — every amenity, medical, and dining option accessible without sacrificing the Hobe Sound pace',
-      'One of the darkest and quietest communities in South Florida — genuine natural silence within 45 minutes of West Palm Beach',
+      'Jupiter is 10 minutes south — every amenity, medical, and dining option accessible and you can still come home to the Hobe Sound pace',
+      'One of the darkest and quietest communities in South Florida — real quiet within 45 minutes of West Palm Beach',
     ],
     keyLinks: [
       { label: 'Jonathan Dickinson State Park', url: 'https://www.floridastateparks.org/parks-and-trails/jonathan-dickinson-state-park', category: 'Parks & Nature' },
       { label: 'Hobe Sound National Wildlife Refuge', url: 'https://www.fws.gov/refuge/hobe-sound', category: 'Parks & Nature' },
       { label: 'Blowing Rocks Preserve', url: 'https://www.nature.org/en-us/get-involved/how-to-help/places-we-protect/blowing-rocks-preserve', category: 'Parks & Nature' },
-      { label: 'The Pine School', url: 'https://www.thepineschool.org', category: 'Education' },
       { label: 'Martin County Schools', url: 'https://www.martinschools.org', category: 'Education' },
       { label: 'Jupiter Medical Center', url: 'https://www.jupitermed.com', category: 'Healthcare' },
       { label: 'Martin County Government', url: 'https://www.martin.fl.us', category: 'City Resources' },
@@ -2648,9 +2641,9 @@ export const cities: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Market focus', value: 'Barrier island cottages and estates, mainland single-family, equestrian acreage' },
-      { label: 'Key advantage', value: 'The most preserved, nature-rich coastal community in South Florida — legally protected low-density character, and extensive state park and refuge land' },
+      { label: 'Key advantage', value: 'A nature-rich, low-density coastal community surrounded by state park and refuge land' },
       { label: 'Best for', value: 'State park, refuge and preserve land, Old Florida architecture, gated golf communities, and Jupiter Island oceanfront estates' },
-      { label: 'Standout feature', value: 'Blowing Rocks Preserve and Jonathan Dickinson State Park — two of Florida\'s most extraordinary natural sites flank the community on both sides' },
+      { label: 'Standout feature', value: 'Blowing Rocks Preserve and Jonathan Dickinson State Park — two wonderful natural places right at your doorstep' },
     ],
     hasMembershipCommunities: false,
     popularNeighborhoods: ['Hobe Sound Barrier Island', 'Gomez Grant', 'Lost Lake / Equestrian Interior'],
@@ -2673,15 +2666,14 @@ export const cities: CommunityItem[] = [
     region: 'Treasure Coast',
     description: 'A water-oriented Martin County community along the South Fork of the St. Lucie River — known for gated waterfront communities with private dockage, and a setting that blends suburban ease with genuine Florida nature.',
     overview:
-      'Palm City sits in one of Martin County\'s most desirable corridors — west of Stuart along I-95 and the South Fork of the St. Lucie River, with quick access north to Port St. Lucie and south toward Jupiter. While Stuart gets the attention for its historic downtown and fishing culture, Palm City has quietly become the county\'s preferred address for buyers who prioritize lot size and waterfront living over downtown walkability.\n\nThe community is defined by the South Fork — a navigable, scenic river that winds through the county\'s landscape and gives Palm City its most distinctive real estate: gated communities with boat docks, riverfront estates on private coves, and newer construction neighborhoods set back from the water at accessible prices. Harbour Ridge Yacht & Country Club, one of the Treasure Coast\'s most acclaimed private clubs, anchors the luxury market here. Crane Creek Country Club, Cobblestone Country Club, and a series of well-regarded gated communities round out the offering at multiple price points.\n\nBuyers choosing Palm City over Palm Beach Gardens typically cite the lower density and the ability to buy significantly more home for the same dollar.',
-    lifestyle: 'Palm City draws a deliberate buyer — someone who has considered their options across the Treasure Coast and Palm Beach County and made a specific quality-of-life choice. The draws are South Fork riverfront and canal-front homes with dockage, gated golf and country-club communities, multi-acre equestrian parcels in Palm City Farms, and direct I-95 and Turnpike access without downtown Stuart traffic. Housing is more established and lower-density than neighboring Port St. Lucie. The social anchors are the private clubs, the river, and the community events calendar.',
+      'Palm City sits in one of Martin County\'s most desirable corridors — west of Stuart along I-95 and the South Fork of the St. Lucie River, with quick access north to Port St. Lucie and south toward Jupiter. Stuart gets the attention for its historic downtown and fishing. Palm City is where many buyers look when a bigger lot and life on the water matter more than walking to dinner.\n\nThe South Fork, a scenic river you can boat, shapes much of the real estate here: gated communities with boat docks, riverfront estates on private coves, and newer neighborhoods set back from the water at friendlier prices. Harbour Ridge Yacht & Country Club, one of the Treasure Coast\'s most acclaimed private clubs, is the best-known address at the upper end. Crane Creek Country Club, Cobblestone Country Club, and a series of well-regarded gated communities give you choices at several price points.\n\nCompared with Palm Beach Gardens, you can expect more breathing room and often a lot more home for the money.',
+    lifestyle: 'People choose Palm City for South Fork riverfront and canal-front homes with dockage, gated golf and country-club communities, multi-acre equestrian parcels in Palm City Farms, and easy access to I-95 and the Turnpike without downtown Stuart traffic. Housing is more established and lower-density than neighboring Port St. Lucie. The social anchors are the private clubs, the river, and the community events calendar.',
     localLoves: [
       'South Fork of the St. Lucie River — navigable, scenic, and one of the best fishing and paddling waterways on the Treasure Coast',
       'Harbour Ridge Yacht & Country Club — one of Florida\'s most acclaimed private equity clubs, with two golf courses, a marina, tennis, and extensive amenity programming',
       'Leighton Park — community waterfront park with boat ramp, fishing pier, and picnic areas',
       'Oak Park and other nature reserves — Martin County maintains extensive greenway connections through Palm City',
       'Stuart waterfront (10 min east) — Osceola Street, Manatee Pocket, the full Stuart downtown dining and marina scene',
-      'Great Wolf Lodge (nearby I-95 corridor) — an indoor water park resort drawing visitors from across South Florida',
       'Indian River Lagoon access — estuary paddling and fishing throughout the river system',
       'Walmart, Publix, Target, and full retail corridors along SW Martin Highway',
     ],
@@ -2689,7 +2681,7 @@ export const cities: CommunityItem[] = [
       { name: 'Harbour Ridge Yacht & Country Club', description: 'A private equity club on the St. Lucie River with two Arnold Palmer–designed golf courses, a full-service marina, tennis, croquet, and an active social calendar. Membership required, equity buy-in.' },
       { name: 'Cobblestone Country Club', description: 'An established gated golf community with mature landscaping, a well-maintained course, and consistent resale demand for country club amenities at approachable price points.' },
       { name: 'Crane Creek Country Club', description: 'One of Palm City\'s earlier and more established communities — golf, pool, and clubhouse in a quieter setting with a loyal long-term resident base.' },
-      { name: 'Riverfront / Non-Gated Estates', description: 'Custom waterfront estates on the South Fork and its tributaries — private docks, deep-water access, and a more individual residential character than the managed communities.' },
+      { name: 'Riverfront / Non-Gated Estates', description: 'Custom waterfront estates on the South Fork and its tributaries — private docks, deep-water access, and more individuality than you will find in the gated communities.' },
       { name: 'Clubhouse Pointe / Newer Communities', description: 'Newer construction neighborhoods in Palm City\'s western reaches — larger lots and a range of price points.' },
     ],
     dining: [
@@ -2731,14 +2723,14 @@ export const cities: CommunityItem[] = [
       { type: 'Harbour Ridge (Equity Club)', range: '$600K – $3M+', minPrice: 600000, amenities: ['sa_rapb_membership_required'] },
     ],
     highlights: [
-      'Served by the Martin County School District — verify current assignment for a specific address with the district',
-      'Harbour Ridge Yacht & Country Club is one of the Treasure Coast\'s most acclaimed private equity clubs — two Arnold Palmer golf courses, a full marina, and an exceptional amenity program',
-      'South Fork St. Lucie River access gives Palm City a boating lifestyle that most inland communities at this price point cannot offer',
-      'Martin County\'s growth management regulations preserve the community\'s density and character — this is not a community that will densify over time',
-      'Cleveland Clinic\'s two full-service hospitals in Stuart provide world-class healthcare 10–15 minutes from Palm City addresses',
+      'School assignments go by address, so ask the Martin County School District about any home you are considering',
+      'Harbour Ridge Yacht & Country Club is one of the Treasure Coast\'s most acclaimed private equity clubs — two Arnold Palmer golf courses, a full marina, and a long list of amenities',
+      'South Fork St. Lucie River access lets many Palm City owners boat from home, which is hard to find inland at this price',
+      'Martin County\'s growth rules help keep the area low-density',
+      'Cleveland Clinic\'s two full-service hospitals in Stuart are 10–15 minutes from Palm City',
       'I-95 access at Exit 101 makes Palm City one of the most commutable of the Treasure Coast communities — 45 minutes to Palm Beach Gardens, 50 minutes to DJT airport',
       'Price points are 25–40% below comparable waterfront and golf communities in Palm Beach Gardens or Jupiter',
-      'The South Fork provides direct navigation to the St. Lucie Inlet and Atlantic Ocean for serious boaters',
+      'The South Fork provides direct navigation to the St. Lucie Inlet and Atlantic Ocean for boaters who like to head offshore',
     ],
     keyLinks: [
       { label: 'Harbour Ridge Yacht & Country Club', url: 'https://www.harbourridge.com', category: 'Golf & Recreation' },
@@ -2776,7 +2768,7 @@ export const cities: CommunityItem[] = [
     metaTitle: 'Port Salerno, FL Homes for Sale | DO Homes Group',
     metaDescription: 'Port Salerno, FL homes for sale on the Manatee Pocket — a waterfront fishing village with charter boats, waterfront dining, and affordable Intracoastal real estate.',
     overview:
-      'Port Salerno is a community that rewards buyers who find it. Sitting on the Manatee Pocket — a protected harbor fed by the South Fork of the St. Lucie River — this unincorporated community south of Stuart is the Treasure Coast\'s most authentic fishing village. Charter boats line the docks. Waterfront restaurants have been feeding anglers and locals for decades. The pace is unhurried, the character is genuine, and the real estate offers Intracoastal waterfront access at prices that comparable properties in Jupiter or Juno Beach stopped offering years ago.\n\nPort Salerno is technically an unincorporated community within Martin County, but it has a clear identity and a distinct address. The Manatee Pocket is one of the best-protected natural harbors on the Treasure Coast — deep enough for sport fishing boats, calm enough for kayaks, and lined with a waterfront commercial strip that includes some of the region\'s most beloved seafood restaurants. Waterfront and canal homes here give buyers private dock access to the Pocket, the Indian River Lagoon, and the Atlantic Ocean through the St. Lucie Inlet with minimal offshore miles.\n\nPort Salerno keeps a clear identity of its own, though much of it shares the 34997 ZIP code with Stuart and it\'s unincorporated Martin County rather than a standalone municipality — a detail that trips up out-of-town buyers Googling whether Port Salerno is "a real city." What matters more than the technicality is the market itself: waterfront and canal-front inventory here has historically lagged well behind comparable Stuart, Jupiter, and Juno Beach pricing, giving buyers a longer runway before Port Salerno catches up to its neighbors.\n\nFor buyers who want the Treasure Coast waterfront lifestyle at the most accessible price point — with Stuart\'s acclaimed downtown 10 minutes north and Jupiter 30 minutes south — Port Salerno is one of the region\'s best-kept real estate opportunities.',
+      'Port Salerno is a real fishing village, and it feels like one. Sitting on the Manatee Pocket — a protected harbor fed by the South Fork of the St. Lucie River — this unincorporated community sits just south of Stuart. Charter boats line the docks. Waterfront restaurants have been feeding anglers and locals for decades. The pace is unhurried, and waterfront here usually costs much less than in Jupiter or Juno Beach.\n\nPort Salerno is technically an unincorporated community within Martin County, but it has a clear identity and a distinct address. The Manatee Pocket is one of the best-protected natural harbors on the Treasure Coast — deep enough for sport fishing boats, calm enough for kayaks, and lined with a waterfront commercial strip that includes some of the region\'s most beloved seafood restaurants. Waterfront and canal homes here give buyers private dock access to the Pocket, the Indian River Lagoon, and the Atlantic Ocean through the St. Lucie Inlet with minimal offshore miles.\n\nOut-of-town buyers often ask whether Port Salerno is \"a real city.\" It is its own place, but it is part of unincorporated Martin County, and much of it shares the 34997 ZIP code with Stuart. What may matter more to you is that waterfront and canal homes here have historically sold for well below similar ones in Stuart, Jupiter and Juno Beach.\n\nFor buyers who want the Treasure Coast waterfront lifestyle at the most accessible price point — with Stuart\'s downtown 10 minutes north and Jupiter 30 minutes south — Port Salerno is well worth a visit.',
     // Port Salerno's head term is an entity/tourism SERP: knowledge panel, AI
     // Overview, PAA and carousels, with the blue links going to Wikipedia and the
     // county tourism board. Competing brokerages were being cited in the AI
@@ -2785,11 +2777,11 @@ export const cities: CommunityItem[] = [
     placeNotes: [
       {
         heading: "Where is Port Salerno, and what county is it in?",
-        body: "Port Salerno is in Martin County, Florida, on the Treasure Coast. It sits on the Manatee Pocket, a protected natural harbor fed by the South Fork of the St. Lucie River, immediately south of Stuart and north of Hobe Sound. It is unincorporated — a Census-Designated Place rather than an incorporated town — so there is no city hall, no mayor and no municipal police department. Property taxes, permitting, land use decisions and law enforcement all run through Martin County and the Martin County Sheriff's Office. The 2020 census counted 10,401 residents.",
+        body: "Port Salerno is in Martin County, Florida, on the Treasure Coast. It sits on the Manatee Pocket, a protected natural harbor fed by the South Fork of the St. Lucie River, immediately south of Stuart and north of Hobe Sound. It is unincorporated, not a town with its own government, so there is no city hall, no mayor and no municipal police department. Property taxes, permits, zoning and law enforcement all run through Martin County and the Martin County Sheriff's Office. The 2020 census counted 10,401 residents.",
       },
       {
         heading: "Is Port Salerno part of Stuart?",
-        body: "No — but the mail says otherwise, which is why the question comes up constantly. Port Salerno is unincorporated Martin County and sits outside the City of Stuart's limits, yet much of it shares the 34997 ZIP code with Stuart, so listings and mail routinely read Stuart, FL 34997 for a home that is squarely in Port Salerno. A mailing address does not establish city limits, millage, utilities or permitting authority. The distinction is worth money: an unincorporated parcel pays no City of Stuart millage, paying lighter county Municipal Service Taxing Units for fire, parks and stormwater instead — a thinner bundle of services for a lower total rate. Verify the line items for any specific parcel with the Martin County Property Appraiser.",
+        body: "No — but the mail says otherwise, which is why the question comes up constantly. Port Salerno is unincorporated Martin County and sits outside the City of Stuart's limits, yet much of it shares the 34997 ZIP code with Stuart, so listings and mail routinely read Stuart, FL 34997 for a home that is squarely in Port Salerno. A mailing address does not tell you the city limits, tax rate, utilities or who issues permits. It can matter to your wallet: a home outside the city pays no City of Stuart property tax and pays county charges for services such as fire, parks and stormwater instead, usually for a lower total rate and fewer services. Check the tax bill for any home with the Martin County Property Appraiser.",
         links: [
           { label: "Port Salerno vs Stuart", href: "/blog/port-salerno-vs-stuart" },
           { label: "Waterfront buyer's guide", href: "/blog/waterfront-homes-port-salerno-buyers-guide" },
@@ -2807,11 +2799,11 @@ export const cities: CommunityItem[] = [
     faqs: [
       {
         q: "What county is Port Salerno, FL in?",
-        a: "Port Salerno is in Martin County, Florida, on the Treasure Coast, immediately south of Stuart. It is unincorporated, so Martin County handles property taxes, permitting, schools and law enforcement directly — there is no separate city government.",
+        a: "Port Salerno is in Martin County, Florida, on the Treasure Coast, immediately south of Stuart. It is unincorporated, so Martin County handles property taxes, permits, schools and law enforcement. There is no separate city government.",
       },
       {
         q: "Is Port Salerno part of Stuart, FL?",
-        a: "No. Port Salerno is unincorporated Martin County and lies outside the City of Stuart's limits. The confusion comes from the mail: much of Port Salerno shares the 34997 ZIP code with Stuart, so listings often show a Stuart address on a Port Salerno home. The address does not determine city limits, millage, utilities or permitting authority.",
+        a: "No. Port Salerno is unincorporated Martin County and lies outside the City of Stuart's limits. The confusion comes from the mail: much of Port Salerno shares the 34997 ZIP code with Stuart, so listings often show a Stuart address on a Port Salerno home. The mailing address does not tell you the city limits, tax rate, utilities or who issues permits.",
       },
       {
         q: "What is Port Salerno known for?",
@@ -2823,14 +2815,14 @@ export const cities: CommunityItem[] = [
       },
       {
         q: "When was Port Salerno founded?",
-        a: "There is no clean answer. The community's own site and most regional sources give 1894, while other references place the settlement in the 1920s. The firmest documentary markers are the hand-dug opening of the St. Lucie Inlet in 1892 and a Salerno post office operating from 1909.",
+        a: "It depends on whom you ask. The community's own site and most regional sources say 1894, while others say the 1920s. The clearest milestones are the hand-dug opening of the St. Lucie Inlet in 1892 and a Salerno post office operating from 1909.",
       },
       {
         q: "Is Port Salerno a good place to live?",
         a: "It suits people who want the water to be the point — dock access, a short run to the inlet and an unpolished village character — and it remains one of the more affordable ways to own Intracoastal-access property in the region. The trade-offs are real: the housing stock is older, a good deal of it is on septic rather than sewer, and there is no walkable downtown of its own. Stuart, ten minutes north, supplies that.",
       },
     ],
-    lifestyle: 'Port Salerno is built around a working commercial fishing harbor at the Manatee Pocket, with year-round dockage, quick inlet access, and canal-front homes at prices that no comparable waterfront to the south can match. The housing stock is largely older cottages, single-family homes, and condominiums, and the Old Florida architecture and harbor character are increasingly rare in the region. The social life centers on the water — fishing tournaments, the waterfront restaurant circuit, the charter boat community, and the organic neighborhood gatherings that develop in communities with genuine character.',
+    lifestyle: 'Port Salerno is built around a working commercial fishing harbor at the Manatee Pocket, with year-round dockage, quick inlet access, and canal-front homes that usually cost less than waterfront farther south. The housing stock is largely older cottages, single-family homes, and condominiums, and the Old Florida look and harbor feel are getting harder to find. The social life centers on the water — fishing tournaments, the waterfront restaurant circuit, the charter boat community, and neighbors who get together without much planning.',
     localLoves: [
       'Manatee Pocket — one of the best-protected natural harbors on the east coast, lined with charter boats, waterfront restaurants, and a genuine fishing village atmosphere',
       'Waterfront dining circuit — a cluster of beloved seafood restaurants and waterfront bars that draw from across the Treasure Coast',
@@ -2842,9 +2834,9 @@ export const cities: CommunityItem[] = [
       'Authentic Florida character — no chain restaurants on the Pocket waterfront, just the real thing',
     ],
     subNeighborhoods: [
-      { name: 'Manatee Pocket Waterfront', description: 'The heart of Port Salerno — homes and docks directly on the Pocket, the charter boat marina district, and the waterfront restaurant strip. The most sought-after and most authentic addresses in the community.' },
+      { name: 'Manatee Pocket Waterfront', description: 'The heart of Port Salerno — homes and docks directly on the Pocket, the charter boat marina district, and the waterfront restaurant strip. These are the closest addresses to the water.' },
       { name: 'Salerno Road / US-1 Corridor', description: 'The community\'s mainland residential core — established homes, cottages, and modest single-family properties within 5 minutes of the Pocket waterfront.' },
-      { name: 'Canal & Intracoastal Homes', description: 'Canal-front homes off the Manatee Pocket with private docks and navigable water access to the Lagoon and Inlet — the sweet spot of the Port Salerno market for value-focused boaters.' },
+      { name: 'Canal & Intracoastal Homes', description: 'Canal-front homes off the Manatee Pocket with private docks and navigable water access to the Lagoon and Inlet — a good place to look if you want a boat at home without paying top price.' },
     ],
     dining: [
       'Shrimper\'s Waterfront Grill — longtime Manatee Pocket institution with fresh local seafood and waterfront views',
@@ -2887,11 +2879,11 @@ export const cities: CommunityItem[] = [
       'Manatee Pocket is one of the best-protected natural harbors on the east coast — charter boats, waterfront restaurants, and direct Atlantic access through the St. Lucie Inlet',
       'Canal and waterfront homes here have Intracoastal access — confirm dock rights, depth and bridge clearance by address',
       "The waterfront restaurant row on the Manatee Pocket — Shrimper's and Sailor's Return among them — is a working-harbor dining scene rather than a themed one",
-      'Port Salerno students are served by the Martin County School District — verify assignment by address',
-      'Cleveland Clinic\'s Martin County hospitals are 10–15 minutes north in Stuart — world-class healthcare accessible from a value-priced waterfront community',
+      'School assignments go by address, so ask the Martin County School District about any home you are considering',
+      'Cleveland Clinic\'s Martin County hospitals are 10–15 minutes north in Stuart — an easy drive when you need them',
       'Stuart\'s acclaimed historic downtown is 10 minutes north — Osceola Street dining, galleries, the Lyric Theatre, and the full Stuart social scene',
       'The St. Lucie Inlet puts blue water and sailfish within 20 miles of the Pocket docks — one of the most accessible offshore fisheries on the Florida east coast',
-      'Authentic Old Florida fishing village character that is genuinely disappearing everywhere else in South Florida',
+      'An Old Florida fishing village feel that is getting hard to find in South Florida',
     ],
     keyLinks: [
       { label: "Conchy Joe's Seafood (Jensen Beach)", url: 'https://www.conchyjoes.com', category: 'Dining' },
@@ -2905,7 +2897,7 @@ export const cities: CommunityItem[] = [
       { label: 'Market focus', value: 'Canal homes with docks, Manatee Pocket waterfront, authentic Old Florida waterfront village' },
       { label: 'Key advantage', value: 'The best-value Intracoastal waterfront on the Treasure Coast — Manatee Pocket dock access at prices that disappeared from Palm Beach County years ago' },
       { label: 'Best for', value: 'Working-waterfront setting at Manatee Pocket, canal-front homes with dockage, Old Florida architecture, lower-priced Martin County waterfront' },
-      { label: 'Standout feature', value: 'The Manatee Pocket — a natural harbor with charter boats, beloved waterfront seafood restaurants, and direct access to the Atlantic through one of Florida\'s most pristine inlets' },
+      { label: 'Standout feature', value: 'The Manatee Pocket — a natural harbor with charter boats, beloved waterfront seafood restaurants, and direct access to the Atlantic through the St. Lucie Inlet' },
     ],
     hasMembershipCommunities: false,
     popularNeighborhoods: ['Manatee Pocket Waterfront', 'Canal Homes', 'Salerno Road Corridor'],
@@ -2936,24 +2928,24 @@ export const cities: CommunityItem[] = [
     metaTitle: 'Ocean Ridge, FL Homes for Sale & Town Guide',
     metaDescription: "Ocean Ridge homes and condos for sale, plus a town guide: where the town limits run, beach access points, services, and how a 33435 address differs from Boynton Beach.",
     overview:
-      "Ocean Ridge is a town of about 635 acres that sits entirely on the barrier island, with the Atlantic on the east and the Intracoastal on the west. It runs from the county parkland at the Boynton Inlet south to Briny Breezes, and it has no commercial or industrial land: the town's comprehensive plan allows residential and recreational uses only, with single-family density capped at three homes per acre. The 2020 Census counted 1,557 housing units, a mix of single-family homes on streets such as Old Ocean Boulevard, Eleuthera Drive and Tropical Drive and condominiums along North Ocean Boulevard (A1A).\n\nThe town was created in 1931 as the Town of Boynton Beach and later took the name Ocean Ridge. Its addresses read Ocean Ridge, FL 33435, but that ZIP mostly covers the City of Boynton Beach on the mainland, so the ZIP alone does not tell you which town a home is in; the Property Appraiser's parcel record does. Ocean Ridge has its own police department and contracts fire rescue with Boynton Beach. Groceries, dining and I-95 are a short drive west over the Ocean Avenue bridge.",
+      "Ocean Ridge is a town of about 635 acres that sits entirely on the barrier island, with the Atlantic on the east and the Intracoastal on the west. It runs from the county parkland at the Boynton Inlet south to Briny Breezes, and it has no commercial or industrial land. The town's long-range plan allows only homes and recreation, with no more than three single-family homes per acre. The 2020 Census counted 1,557 housing units, a mix of single-family homes on streets such as Old Ocean Boulevard, Eleuthera Drive and Tropical Drive and condominiums along North Ocean Boulevard (A1A).\n\nThe town was created in 1931 as the Town of Boynton Beach and later took the name Ocean Ridge. Its addresses read Ocean Ridge, FL 33435, but that ZIP mostly covers the City of Boynton Beach on the mainland, so the ZIP alone does not tell you which town a home is in. The Property Appraiser's record for the home does. Ocean Ridge has its own police department, and Boynton Beach provides fire rescue under contract. Groceries, dining and I-95 are a short drive west over the Ocean Avenue bridge.",
     lifestyle: "The beach is the center of daily life. The town counts ten public beach access points: three parks and seven street ends at Sailfish Lane, Beachway Drive and Porter, Thompson, Corrine, Anna and Edith streets. Ocean Inlet Park at the north end and Ocean Ridge Hammock Park are Palm Beach County parks, and Boynton Beach Oceanfront Park, inside the town, is owned by the City of Boynton Beach. The town and county also share two natural areas, including a mangrove preserve on the Intracoastal side. Sea turtles nest on this beach, and the town code includes a sea turtle lighting ordinance for beachfront properties.",
     faqs: [
       {
         q: "Is Ocean Ridge part of Boynton Beach?",
-        a: "No. Ocean Ridge is a separate town on the barrier island with its own government and police department. It shares the 33435 ZIP code with the City of Boynton Beach on the mainland, which is why the two get confused. On the Palm Beach County Property Appraiser's site, the first two digits of a parcel number give the municipality: 46 is Ocean Ridge.",
+        a: "No. Ocean Ridge is a separate town on the barrier island with its own government and police department. It shares the 33435 ZIP code with the City of Boynton Beach on the mainland, which is why the two get confused. To check a home, look it up on the Palm Beach County Property Appraiser's site. A parcel number that starts with 46 is in Ocean Ridge.",
       },
       {
         q: "Where does Ocean Ridge begin and end along A1A?",
-        a: "The north end is the county parkland at the Boynton Inlet, which is not inside the town. To the south the town meets Briny Breezes at about 5000 North Ocean Boulevard; county address records place roughly 5001 to 6970 North Ocean Boulevard in Ocean Ridge. South of Briny Breezes the road continues into Gulf Stream. Check the parcel record for any address near a boundary.",
+        a: "The north end is the county parkland at the Boynton Inlet, which is not inside the town. To the south the town meets Briny Breezes at about 5000 North Ocean Boulevard; roughly 5001 to 6970 North Ocean Boulevard is in Ocean Ridge. South of Briny Breezes the road continues into Gulf Stream. For any address near the line, check the Property Appraiser's record.",
       },
       {
         q: "Is there any commercial development in Ocean Ridge?",
-        a: "No. The town's comprehensive plan has no commercial or industrial land use designations, only residential and recreational ones. Single-family areas are capped at three units per acre and multifamily at ten.",
+        a: "No. The town's long-range plan has no commercial or industrial land, only homes and recreation. Single-family areas are limited to three homes per acre, and condo and multifamily areas to ten.",
       },
       {
         q: "Where are the public beach accesses in Ocean Ridge?",
-        a: "The town's comprehensive plan lists ten: Ocean Inlet Park, Ocean Ridge Hammock Park and Boynton Beach Oceanfront Park, plus street-end accesses at Sailfish Lane, Beachway Drive and Porter, Thompson, Corrine, Anna and Edith streets. Parking rules differ by access, so check the posted signs.",
+        a: "The town lists ten: Ocean Inlet Park, Ocean Ridge Hammock Park and Boynton Beach Oceanfront Park, plus street-end accesses at Sailfish Lane, Beachway Drive and Porter, Thompson, Corrine, Anna and Edith streets. Parking rules differ by access, so check the posted signs.",
       },
       {
         q: "Who provides police and fire service in Ocean Ridge?",
@@ -2983,24 +2975,24 @@ export const cities: CommunityItem[] = [
     metaTitle: 'Manalapan, FL Homes & Town Guide',
     metaDescription: "Manalapan, FL town guide: which streets are inside the town limits, how it differs from Lantana, services, recent sales, and what oceanfront buyers check.",
     overview:
-      "Manalapan is a town of less than half a square mile of land, with 306 housing units in the 2020 Census. It was incorporated in 1931 and comes in two pieces that connect only by water. The first is a strip of South Ocean Boulevard (A1A) between the Lantana public beach and the South Lake Worth (Boynton) Inlet, with the ocean on one side and the Lake Worth Lagoon on the other; most of the town's oceanfront estates sit here, between roughly 100 and 4020 South Ocean Boulevard. The second is the southern third of Hypoluxo Island, which the town shares with Lantana: Lands End Road, Audubon Causeway, Spoonbill and Curlew roads and the Point Manalapan plats.\n\nThe town runs its own police department and water utility, and Palm Beach County Fire Rescue serves it from Station 38. Its zoning is almost entirely single-family residential, with one commercial district for the resort at 100 South Ocean Boulevard. Addresses read Manalapan, FL 33462, a ZIP shared with Lantana, Hypoluxo, Atlantis and unincorporated county land. The Manalapan-Lantana line runs through the middle of Lands End Road, so check the parcel record on any Hypoluxo Island home.",
-    listingsNote: "Our MLS search feed currently files Manalapan's listings under Lantana, the neighboring town that shares its 33462 ZIP and Hypoluxo Island, and it has no field that separates the two towns. A search box here would either come up empty or mix in Lantana homes, so we leave it out. Ask us for the current Manalapan listings and we will send them, checked against the town limits.",
+      "Manalapan is a town of less than half a square mile of land, with 306 housing units in the 2020 Census. It was incorporated in 1931 and comes in two pieces that connect only by water. The first is a strip of South Ocean Boulevard (A1A) between the Lantana public beach and the South Lake Worth (Boynton) Inlet, with the ocean on one side and the Lake Worth Lagoon on the other; most of the town's oceanfront estates sit here, between roughly 100 and 4020 South Ocean Boulevard. The second is the southern third of Hypoluxo Island, which the town shares with Lantana: Lands End Road, Audubon Causeway, Spoonbill and Curlew roads and the Point Manalapan area.\n\nThe town runs its own police department and water utility, and Palm Beach County Fire Rescue serves it from Station 38. Its zoning is almost entirely single-family residential, with one commercial district for the resort at 100 South Ocean Boulevard. Addresses read Manalapan, FL 33462, a ZIP shared with Lantana, Hypoluxo, Atlantis and unincorporated county land. The Manalapan-Lantana line runs through the middle of Lands End Road, so check the Property Appraiser's record for any Hypoluxo Island home.",
+    listingsNote: "Our listing search currently files Manalapan homes under Lantana, the neighboring town that shares the 33462 ZIP and Hypoluxo Island, and it cannot tell the two apart. A search box here would either come up empty or mix in Lantana homes, so we leave it out. Ask us for the current Manalapan listings and we will send them, checked against the town limits.",
     faqs: [
       {
         q: "Is Manalapan part of Lantana?",
-        a: "No. Manalapan is a separate town incorporated in 1931. It shares the 33462 ZIP code and Hypoluxo Island with the Town of Lantana, and the line between them runs through the middle of Lands End Road, where neighboring houses can sit in different towns. Atlantic Drive and Marbella Lane on the island are in Lantana. On the Property Appraiser's site the first two digits of a parcel number give the municipality: 42 is Manalapan, 40 is Lantana.",
+        a: "No. Manalapan is a separate town incorporated in 1931. It shares the 33462 ZIP code and Hypoluxo Island with the Town of Lantana, and the line between them runs through the middle of Lands End Road, where neighboring houses can sit in different towns. Atlantic Drive and Marbella Lane on the island are in Lantana. To check a home, look up its parcel number on the Property Appraiser's site: numbers starting with 42 are Manalapan and 40 are Lantana.",
       },
       {
         q: "Which streets are in the Town of Manalapan?",
-        a: "On the ocean strip, South Ocean Boulevard from about 100 to 4020, plus Ocean Lane and Evans Lane. On Hypoluxo Island, the southern part of Lands End Road, Paslay Place, Little Pond Road, Loggerhead Lane, Churchill Way, Audubon Causeway, Curlew Road and Spoonbill Road. These come from county address records and the town's zoning map; confirm any single address with its parcel record.",
+        a: "On the ocean strip, South Ocean Boulevard from about 100 to 4020, plus Ocean Lane and Evans Lane. On Hypoluxo Island, the southern part of Lands End Road, Paslay Place, Little Pond Road, Loggerhead Lane, Churchill Way, Audubon Causeway, Curlew Road and Spoonbill Road. Before you rely on any one address, check it on the Property Appraiser's site.",
       },
       {
         q: "Why is there no live listings search for Manalapan?",
-        a: "Our MLS search feed files current Manalapan listings under Lantana and gives no field that tells the two towns apart. A search would either show nothing or mix in Lantana homes. We would rather tell you that than show a wrong list, so ask us and we will send the current Manalapan listings.",
+        a: "Our listing search files Manalapan homes under Lantana and cannot tell the two towns apart. A search would either show nothing or mix in Lantana homes. We would rather tell you that than show a wrong list, so ask us and we will send the current Manalapan listings.",
       },
       {
         q: "What should an oceanfront buyer in Manalapan check?",
-        a: "The parcel record (to confirm the town), the FEMA flood zone, where the property sits relative to Florida's Coastal Construction Control Line, any dune, seawall or dock permits on file, and the town's beach alerts, which it posts on its website after storms. A current survey ties these together.",
+        a: "Start with the Property Appraiser's record to confirm the town. Then look at the FEMA flood zone, whether the home sits seaward of Florida's Coastal Construction Control Line (which affects what you can build), any dune, seawall or dock permits on file, and the beach alerts the town posts on its website after storms. A current survey ties these together.",
       },
       {
         q: "Who provides police and fire service in Manalapan?",

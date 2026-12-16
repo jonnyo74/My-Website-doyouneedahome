@@ -49,7 +49,7 @@ const RESEARCH: { title: string; href: string; text: string; more?: { label: str
   {
     title: 'Neighborhood guides',
     href: '/communities',
-    text: 'Maps from recorded plats, county sales and listings matched to each neighborhood, not just the city.',
+    text: 'Maps, county sales and listings matched to each neighborhood, not just the city.',
     more: [
       { label: 'PGA National', href: '/communities/pga-national' },
       { label: 'Avenir', href: '/communities/avenir' },
@@ -171,8 +171,8 @@ export default function Home() {
                 Find Your Home<br />in Palm Beach County
               </h1>
               <p className="max-w-xl text-lg leading-8 text-white/80">
-                Christine Dekant &amp; John Oliver — local REALTORS® helping buyers and sellers
-                across Palm Beach County and the Treasure Coast.
+                We&apos;re Christine Dekant and John Oliver, local REALTORS®. Buying or selling in Palm
+                Beach County or on the Treasure Coast? Tell us your plans and we&apos;ll talk them through.
               </p>
               {/* The search box. Until December 2026 this was a bare widget div
                   with no script behind it, so the hero showed no search at all. */}
@@ -239,7 +239,7 @@ export default function Home() {
             <CtaCard
               eyebrow="Buying"
               title="Find Your Dream Home"
-              body="Browse all active MLS listings across Palm Beach County and the Treasure Coast."
+              body="Search homes for sale across Palm Beach County and the Treasure Coast. When one catches your eye, Christine or John can help you size it up."
               href={SEARCH_URL}
               external
               cta="Search Listings"
@@ -256,7 +256,7 @@ export default function Home() {
             <CtaCard
               eyebrow="Valuation"
               title="Get a Free Home Valuation"
-              body="Find out what your home is worth in today's market with a personalized analysis."
+              body="Wondering what your home is worth in today's market? Tell us about it and we'll put together a personal analysis."
               href="/sell#valuation"
               cta="Request Valuation"
               accent="blue"
@@ -300,7 +300,7 @@ export default function Home() {
                 Featured Master Communities
               </h2>
               <p className="max-w-2xl leading-7 text-slate-600">
-                Maps, neighborhoods, club details, live listings and recent sales for each community.
+                See the maps, neighborhoods, club details, live listings and recent sales. Then ask us how one compares with another.
               </p>
             </div>
             <Link href="/communities" className="text-sm font-semibold text-gold-600 transition hover:text-gold-700">
@@ -496,9 +496,9 @@ export default function Home() {
                 <h2 className="font-serif text-3xl font-semibold text-slate-900">Meet the Team</h2>
               </div>
               <p className="leading-7 text-slate-600">
-                Christine Dekant and John Oliver are licensed REALTORS® with Premier Brokers International,
-                serving Palm Beach County with local expertise, direct communication, and a proven record
-                of getting results.
+                We&apos;re Christine Dekant and John Oliver, licensed REALTORS® with Premier Brokers
+                International. Christine has served residential clients in Palm Beach County since 2012, and
+                John has lived here since June 2007. Buying or selling, you can talk with either of us directly.
               </p>
               <Link
                 href="/team"
@@ -614,7 +614,8 @@ export default function Home() {
               Ready to Make Your Move?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-white">
-              Call us at (561) 783-7733 or send a message — we respond the same day.
+              Buying, selling or still deciding? Call us at (561) 783-7733 or send a message. We respond
+              the same day.
             </p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <a
