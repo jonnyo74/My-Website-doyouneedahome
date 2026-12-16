@@ -634,6 +634,25 @@ describe('estates hub: phone cards and the shared status line', async () => {
     const select = between(html, /<select/, '</select>')
     for (const v of ['name-asc', 'name-desc', 'medianAcres-asc', 'medianAcres-desc', 'vacant-asc', 'vacant-desc']) assert.match(select, new RegExp(`value="${v}"`))
   })
+
+  it('the phone sort control points at the card list it reorders', () => {
+    const html = render()
+    const controls = /<select[^>]*aria-controls="([^"]+)"/.exec(html)?.[1]
+    assert.ok(controls, 'the select has aria-controls')
+    const cardsId = /<ul[^>]*\bid="([^"]+)"[^>]*data-estates-cards/.exec(html)?.[1]
+    assert.equal(controls, cardsId)
+  })
+})
+
+describe('estates hub page copy', () => {
+  const hub = readFileSync(new URL('../../components/estates/EstatesHub.tsx', import.meta.url), 'utf8')
+  it('counts the lifestyle categories with numberWord, not a hard-coded word', () => {
+    assert.match(hub, /numberWord\(LIFESTYLES\.length\)/)
+    assert.doesNotMatch(hub, /\b(six|seven|eight) kinds\b|the same (six|seven|eight)\b/i)
+  })
+  it('no longer tells phone visitors to scroll the table sideways (they get cards)', () => {
+    assert.doesNotMatch(hub, /scroll sideways/i)
+  })
 })
 
 describe('estates hub: one listing read per row (cards and table share it)', () => {

@@ -146,6 +146,7 @@ export default function EstatesTable({
   const onSort = (key: SortKey) => setSort((s) => (s?.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }))
   const ordered = sort ? sortRows(rows, sort.key, sort.dir) : rows
   const statusId = useId()
+  const cardsId = useId()
   const toggles = availableToggles(rows.map((r) => r.keys))
   const shown = rows.filter((r) => matches(r.keys, filters))
   const active = filters.lifestyles.length > 0 || toggles.some((t) => filters[t.key] !== undefined)
@@ -233,7 +234,7 @@ export default function EstatesTable({
           <select
             value={sortValue}
             onChange={(e) => onSortMenu(e.target.value)}
-            aria-controls={statusId}
+            aria-controls={cardsId}
             className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
           >
             {SORT_OPTIONS.map((o) => (
@@ -244,7 +245,7 @@ export default function EstatesTable({
           </select>
         </label>
       </div>
-      <ul data-estates-cards="" aria-label="Estate and acreage communities" className="mt-4 flex flex-col gap-4 sm:hidden">
+      <ul id={cardsId} data-estates-cards="" aria-label="Estate and acreage communities" className="mt-4 flex flex-col gap-4 sm:hidden">
         {ordered.map((r) => (
           <li key={r.slug} data-card={r.slug} hidden={!matches(r.keys, filters)}>
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
