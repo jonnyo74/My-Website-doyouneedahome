@@ -240,6 +240,10 @@ export default function AvenirLanding() {
               <Link key={n.key} href={n.page!} className={`mr-4 ${textLink}`}>{n.name}</Link>
             ))}
           </p>
+          <p className="mt-2 text-sm leading-7 text-slate-700">
+            Avenir lies west of Bay Hill Drive. The guard-gated{' '}
+            <Link href="/communities/bay-hill-estates" className={textLink}>Bay Hill Estates</Link>, a separate community, has its gate on that road.
+          </p>
           <nav id="av-jump-links" aria-label="On this page" className="mt-10 border-t border-slate-200 pt-5">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700">
               {JUMP.map(([href, label]) => (

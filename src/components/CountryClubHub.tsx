@@ -341,6 +341,11 @@ export default function CountryClubHub() {
             Boating is the priority? See{' '}
             <Link href="/communities-with-kayak-launches" className={textLink}>communities with their own water access</Link>.
           </p>
+          <p className="mt-3 text-sm leading-7 text-slate-600">
+            Want a larger lot more than a club membership? Compare{' '}
+            <Link href="/palm-beach-county-estates-and-acreage" className={textLink}>Palm Beach County estate and acreage communities</Link>,
+            including large-lot golf communities and acreage with no golf at all.
+          </p>
         </div>
       </section>
 

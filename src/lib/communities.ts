@@ -102,7 +102,7 @@ export interface CommunityItem {
    * group; any linked slug left out shows under "More neighborhoods". Groups
    * are only for cities with enough guides to need them.
    */
-  neighborhoodGroups?: Array<{ label: string; slugs: string[] }>
+  neighborhoodGroups?: Array<{ label: string; slugs: string[]; more?: { label: string; href: string } }>
   priceRanges?: Array<{ type: string; range: string; minPrice?: number; maxPrice?: number; amenities?: string[]; propertyTypes?: string[] }>
   /** Optional one-line editorial note under the price ranges, with one contextual link. */
   priceNote?: { lead: string; linkText: string; tail: string; href: string }
@@ -413,11 +413,12 @@ export const cities: CommunityItem[] = [
       { destination: 'Brightline Station (WPB)', time: '18 min' },
       { destination: 'Miami', time: '1 hr 15 min' },
     ],
-    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'sandalwood-estates', 'garden-lakes'],
+    linkedNeighborhoods: ['pga-national', 'ballen-isles', 'frenchmans-creek', 'eastpointe', 'avenir', 'mirasol', 'alton', 'artistry', 'panther-national', 'old-palm', 'sandalwood-estates', 'garden-lakes', 'steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates', 'rustic-lakes'],
     neighborhoodGroups: [
       { label: 'Planned communities', slugs: ['pga-national', 'avenir', 'alton', 'artistry'] },
       { label: 'Country clubs and private golf', slugs: ['ballen-isles', 'frenchmans-creek', 'eastpointe', 'mirasol', 'old-palm', 'panther-national'] },
       { label: 'Townhome communities', slugs: ['sandalwood-estates', 'garden-lakes'] },
+      { label: 'Estates and acreage', slugs: ['steeplechase', 'horseshoe-acres', 'bay-hill-estates', 'preserve-at-bay-hill-estates', 'rustic-lakes'], more: { label: 'Compare all estate and acreage communities', href: '/palm-beach-county-estates-and-acreage' } },
     ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$450K – $750K', minPrice: 450000, maxPrice: 750000, propertyTypes: ['condo', 'townhouse'] },
@@ -4408,6 +4409,84 @@ export const neighborhoods: CommunityItem[] = [
     ],
   },
   {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/steeplechase.ts; facts in src/lib/estates/facts.ts.
+    slug: 'steeplechase',
+    name: 'Steeplechase',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A guard-gated neighborhood of lots of about an acre in the City of Palm Beach Gardens, bounded by Northlake Boulevard, Bee Line Highway and North Haverhill Road.',
+    overview:
+      'Steeplechase is a guard-gated neighborhood of single-family homes on lots of about an acre in the City of Palm Beach Gardens. Its roads belong to a neighborhood improvement district so the property owners association can gate them.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes on lots of about an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/horseshoeAcres.ts; facts in src/lib/estates/facts.ts.
+    slug: 'horseshoe-acres',
+    name: 'Horseshoe Acres',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'An established neighborhood of single-family homes, most on lots of more than an acre, in the City of Palm Beach Gardens, on Northlake Boulevard beside Steeplechase.',
+    overview:
+      'Horseshoe Acres is an established neighborhood of single-family homes, most on lots of more than an acre, in the City of Palm Beach Gardens, with homes recorded from the 1970s to the 2020s.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes, most on lots of more than an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/bayHillEstates.ts; facts in src/lib/estates/facts.ts.
+    // Phases I and 3 of the PUD; The Preserve (Phase II) has its own plat, association and page.
+    slug: 'bay-hill-estates',
+    name: 'Bay Hill Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A guard-gated community of single-family homes on lots of about an acre in the City of Palm Beach Gardens, with a West Palm Beach mailing address, off Northlake Boulevard.',
+    overview:
+      'Bay Hill Estates is a guard-gated community of single-family homes on lots of about an acre in the City of Palm Beach Gardens, with a West Palm Beach mailing address. A golf course runs through it and is being rebuilt.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes on lots of about an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/preserveAtBayHillEstates.ts; facts in src/lib/estates/facts.ts.
+    // Phase II of the Bay Hill Estates PUD, with its own plat, association and page.
+    slug: 'preserve-at-bay-hill-estates',
+    name: 'The Preserve at Bay Hill Estates',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A community of single-family homes built from 2008 to 2016 on lots of about half an acre in the City of Palm Beach Gardens, with a West Palm Beach mailing address.',
+    overview:
+      'The Preserve at Bay Hill Estates is a community of single-family homes built from 2008 to 2016 on lots of about half an acre in the City of Palm Beach Gardens, next to Bay Hill Estates, on its own plat with its own homeowners association.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes on lots of about half an acre' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },
+    ],
+  },
+  {
+    // Estates & acreage batch 1 (2026-12-15). Rendered by LocalGuideLanding from
+    // src/lib/localGuides/rusticLakes.ts; facts in src/lib/estates/facts.ts.
+    // No recorded plat: its outline is drawn from county parcel records.
+    slug: 'rustic-lakes',
+    name: 'Rustic Lakes',
+    type: 'Neighborhood',
+    region: 'Palm Beach Gardens',
+    description: 'A neighborhood of single-family homes on lots of about five acres in the City of Palm Beach Gardens, with a West Palm Beach mailing address, just south of Northlake Boulevard.',
+    overview:
+      'Rustic Lakes is a neighborhood of single-family homes on lots of about five acres in the City of Palm Beach Gardens, with a West Palm Beach mailing address. The City zones it in agricultural districts where a private stable is a permitted use.',
+    quickFacts: [
+      { label: 'Homes', value: 'Single-family homes on lots of about five acres' },
+      { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },
+    ],
+  },
+  {
     slug: 'harbour-isles',
     name: 'Harbour Isles',
     type: 'Neighborhood',
@@ -5437,14 +5516,15 @@ export function getLinkedNeighborhoods(city: CommunityItem): CommunityItem[] {
  * neighborhoods no group names come last under "More neighborhoods". Null when
  * the city has no groups, so the page keeps its single list.
  */
-export function getNeighborhoodGroups(city: CommunityItem): Array<{ label: string; items: CommunityItem[] }> | null {
+export function getNeighborhoodGroups(city: CommunityItem): Array<{ label: string; items: CommunityItem[]; more?: { label: string; href: string } }> | null {
   if (!city.neighborhoodGroups?.length) return null
   const linked = getLinkedNeighborhoods(city)
   const bySlug = new Map(linked.map((n) => [n.slug, n]))
   const placed = new Set<string>()
-  const groups = city.neighborhoodGroups
+  const groups: Array<{ label: string; items: CommunityItem[]; more?: { label: string; href: string } }> = city.neighborhoodGroups
     .map((g) => ({
       label: g.label,
+      more: g.more,
       items: g.slugs.flatMap((slug) => {
         const n = bySlug.get(slug)
         if (!n || placed.has(slug)) return []

@@ -16,7 +16,7 @@ import ReviewedBy from '@/components/clubCommunity/ReviewedBy'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import { HistoricListings, HistoricSold } from '@/components/historicWpb/HistoricListings'
 import { btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, td, textLink, th, wrap } from '@/components/clubCommunity/ui'
-import { scopeFullSearchUrl, scopeSearch } from '@/lib/abacoaScopes'
+import { scopeFullSearchUrl, scopeSearch, type AbacoaScope } from '@/lib/abacoaScopes'
 import type { LeadMagnetSelection } from '@/lib/leadMagnets'
 import { isNoLinkUrl } from '@/lib/outbound'
 import type { GuidePhoto, GuideSection, LocalGuide } from '@/lib/localGuides/types'
@@ -73,6 +73,9 @@ export default function LocalGuideLanding({
   const page = `${SITE_URL}${path}`
   const district = guide.historicDistrict
   const fullSearch = listings.scope ? scopeFullSearchUrl(listings.scope) : null
+  const land = district ? undefined : guide.land
+  // One Ylopo script for the page, and only where a section still uses the results widget.
+  const ylopoCity = [listings.scope, land?.scope].find((sc) => sc && !sc.paged)?.locations[0].city
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
   const jumpId = `${slug}-jump-links`
   const parent = guide.breadcrumbParent === undefined ? { label: guide.cityName, href: `/communities/${guide.citySlug}` } : guide.breadcrumbParent
@@ -89,9 +92,13 @@ export default function LocalGuideLanding({
   const restOfIntro = more.join(' ')
   const nearby = district ? nearbyDistricts(district) : []
 
+  const navOf = (s: GuideSection): [string, string][] => (s.nav ? [[`#${s.id}`, s.nav]] : [])
   const jump: [string, string][] = [
     ['#listings', `${listings.noun === 'condos' ? 'Condos' : 'Homes'} for sale`],
-    ...guide.sections.filter((s) => s.nav).map((s) => [`#${s.id}`, s.nav!] as [string, string]),
+    // In page order: land sits after the first content section.
+    ...guide.sections.slice(0, 1).flatMap(navOf),
+    ...(land ? [['#land', 'Land & homesites'] as [string, string]] : []),
+    ...guide.sections.slice(1).flatMap(navOf),
     ['#sold', 'Recently sold'],
     ['#sellers', 'Selling'],
     ['#schools-education', 'Schools'],
@@ -207,7 +214,7 @@ export default function LocalGuideLanding({
               </h2>
             </div>
             {fullSearch ? (
-              <ExtLink href={fullSearch} {...ext} data-track="view-all" className={`text-sm ${textLink}`}>View All Listings →</ExtLink>
+              <ExtLink href={fullSearch} {...ext} data-track="view-all" className={`text-sm ${textLink}`}>{viewAllLabel(listings.scope!)}</ExtLink>
             ) : (
               <Link href={`${HUB}#listings`} className={`text-sm ${textLink}`}>All historic district listings →</Link>
             )}
@@ -238,9 +245,9 @@ export default function LocalGuideLanding({
               />
             ) : listings.scope && (
               <>
-                <YlopoInit city={listings.scope.locations[0].city} />
+                {ylopoCity && <YlopoInit city={ylopoCity} />}
                 <AbacoaListings slug={slug} scope={listings.scope} areaNote={listings.areaNote} noun={listings.noun}>
-                  <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(listings.scope))} />
+                  {!listings.scope.paged && <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(listings.scope))} />}
                 </AbacoaListings>
               </>
             )}
@@ -276,7 +283,10 @@ export default function LocalGuideLanding({
         </div>
       )}
 
-      {guide.sections.map((s, i) => <Section key={s.id} s={s} guide={guide} shaded={i % 2 === 0} />)}
+      {guide.sections.slice(0, 1).map((s) => <Section key={s.id} s={s} guide={guide} shaded />)}
+      {land && <LandSection guide={guide} land={land} />}
+      {/* With a land section between, the shading shifts by one so neighbours still alternate. */}
+      {guide.sections.slice(1).map((s, i) => <Section key={s.id} s={s} guide={guide} shaded={(i + 1 + (land ? 1 : 0)) % 2 === 0} />)}
 
       {district ? (
         <section id="sold" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="sold-heading">
@@ -407,6 +417,44 @@ export default function LocalGuideLanding({
   )
 }
 
+/** "View All Listings", or, where the full search opens more than the community, what it does open. */
+function viewAllLabel(scope: AbacoaScope): string {
+  return scope.fullSearchCovers ? `Search ${scope.fullSearchCovers} together →` : 'View All Listings →'
+}
+
+/** The land section's full-search link names what it opens: land, not "all listings". */
+function landViewAllLabel(land: NonNullable<LocalGuide['land']>): string {
+  return land.scope.fullSearchCovers ? viewAllLabel(land.scope) : `See all ${land.noun} for sale →`
+}
+
+/**
+ * Active vacant land (guide.land): after the first content section, never ahead of
+ * the active homes, always ahead of Recently Sold. Empty, AbacoaListings shows the
+ * listing-alert request.
+ */
+function LandSection({ guide, land }: { guide: LocalGuide; land: NonNullable<LocalGuide['land']> }) {
+  const fullSearch = scopeFullSearchUrl(land.scope)
+  return (
+    <section id="land" className={`scroll-mt-24 ${section}`} aria-labelledby="land-heading">
+      <div className={wrap}>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className={eyebrow}>Live MLS feed · Active</p>
+            <h2 id="land-heading" className={h2}>{guide.name} Land and Homesites for Sale</h2>
+          </div>
+          <ExtLink href={fullSearch} {...ext} data-track="view-all-land" className={`text-sm ${textLink}`}>{landViewAllLabel(land)}</ExtLink>
+        </div>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{land.intro}</p>
+        <div className="mt-6">
+          <AbacoaListings slug={land.scope.slug} scope={land.scope} areaNote={guide.listings.areaNote} noun={land.noun}>
+            {!land.scope.paged && <div className="YLOPO_resultsWidget overflow-hidden rounded-2xl" data-search={JSON.stringify(scopeSearch(land.scope))} />}
+          </AbacoaListings>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /** Quick facts and the in-page links. */
 function Overview({ guide, jump, jumpId }: { guide: LocalGuide; jump: [string, string][]; jumpId: string }) {
   return (
@@ -470,6 +518,25 @@ function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; sha
               </li>
             ))}
           </ul>
+        )}
+        {s.panels && (
+          <div className="mt-8 space-y-3">
+            {s.panels.map((p) => (
+              <details key={p.title} className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+                <summary className="cursor-pointer list-none font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">{p.title}</summary>
+                {p.paragraphs?.map((t) => <p key={t} className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{t}</p>)}
+                {p.points && (
+                  <ul className="mt-4 space-y-3">
+                    {p.points.map((pt) => (
+                      <li key={pt.title} className="text-sm leading-7 text-slate-700">
+                        <span className="font-semibold text-slate-900">{pt.title}.</span> {pt.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </details>
+            ))}
+          </div>
         )}
         {s.photos && (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

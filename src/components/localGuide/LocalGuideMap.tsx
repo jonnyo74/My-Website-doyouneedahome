@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css'
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import type { GuideMapData } from '@/lib/localGuides/types'
+import { zoneStyle } from '@/lib/localGuides/zoneStyle'
 
 const Canvas = dynamic(() => import('./LocalGuideMapCanvas'), { ssr: false })
 
@@ -37,12 +38,15 @@ export default function LocalGuideMap({ data }: { data: GuideMapData }) {
       <figcaption className="px-4 py-3 text-xs leading-5 text-slate-600">
         {data.zones?.length ? (
           <ul className="mb-2 flex flex-col gap-1">
-            {data.zones.map((z) => (
-              <li key={z.label} className="flex items-center gap-2">
-                <span aria-hidden="true" className="inline-block h-3 w-5 shrink-0 rounded-sm border border-dashed" style={{ borderColor: '#b4413a', backgroundColor: z.tone === 'strong' ? 'rgba(180,65,58,0.36)' : 'rgba(180,65,58,0.2)' }} />
-                {z.label}
-              </li>
-            ))}
+            {data.zones.map((z) => {
+              const style = zoneStyle(z.tone)
+              return (
+                <li key={z.label} className="flex items-center gap-2">
+                  <span aria-hidden="true" className="inline-block h-3 w-5 shrink-0 rounded-sm border border-dashed" style={{ borderColor: style.swatchBorder, backgroundColor: style.swatchFill }} />
+                  {z.label}
+                </li>
+              )
+            })}
           </ul>
         ) : null}
         {data.caption}

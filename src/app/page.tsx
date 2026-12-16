@@ -63,6 +63,11 @@ const RESEARCH: { title: string; href: string; text: string; more?: { label: str
     text: 'Which club communities require membership, what golf and boating come with them, home types and what to ask.',
   },
   {
+    title: 'Estates and acreage compared',
+    href: '/palm-beach-county-estates-and-acreage',
+    text: 'Lot sizes, gates, golf and what to ask before you buy, side by side for Palm Beach County estate and acreage communities.',
+  },
+  {
     title: 'Sun & Shade Analyzer',
     href: '/sun-shade',
     text: 'See how sun and shadow move across a property through the day and the seasons before you buy.',

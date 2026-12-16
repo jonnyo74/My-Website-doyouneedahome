@@ -6,6 +6,8 @@ import { agents } from '@/lib/agents'
 import { publishedLeadMagnets } from '@/lib/leadMagnets'
 import { SITE_URL } from '@/lib/site'
 import { HUB_PATH, REVIEWED as CLUBS_REVIEWED } from '@/lib/countryClubs'
+import { HUB_PATH as ESTATES_HUB_PATH } from '@/lib/estates/hub'
+import { comparisonPath, publishedComparisons } from '@/lib/estates/comparisons'
 import { discoverImageUrls } from '@/lib/discoverPhotos'
 import { PRESS_KIT_READY } from '@/lib/press/pressKit'
 import { DATA as PRIVATE_SCHOOLS } from '@/lib/privateSchools'
@@ -18,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/communities`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE}/buy`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}${HUB_PATH}`, lastModified: CLUBS_REVIEWED.factsIso, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE}${ESTATES_HUB_PATH}`, lastModified: '2026-12-15', changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE}/private-schools`, lastModified: PRIVATE_SCHOOLS.verifiedOn, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/sell`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/team`, changeFrequency: 'monthly', priority: 0.7 },
@@ -90,6 +93,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
+  // Estates comparisons: only published ones (batch 1); any other slug 404s.
+  const estateComparisonPages: MetadataRoute.Sitemap = publishedComparisons().map((c) => ({
+    url: `${BASE}${comparisonPath(c.slug)}`,
+    lastModified: '2026-12-15',
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }))
+
   const listingPages: MetadataRoute.Sitemap = listings
     .filter((l) => l.status !== 'Sold')
     .map((l) => ({
@@ -100,6 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
+    ...estateComparisonPages,
     ...leadMagnetPages,
     ...agentPages,
     ...cityPages,

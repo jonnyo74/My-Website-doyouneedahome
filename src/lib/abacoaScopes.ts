@@ -69,6 +69,28 @@ export interface AbacoaScope {
    * hidden on the page. The full-search link cannot apply it.
    */
   within?: [number, number][]
+  /**
+   * With `within`: a row with no usable map position fails the line instead of
+   * passing on its name alone. For scopes whose names cannot place a row by
+   * themselves (estates: Bay Hill Estates and The Preserve share their names).
+   * Unset, the line behaves as before.
+   */
+  requirePosition?: boolean
+  /**
+   * Read the listings in bounded provider pages (readScopePages) and draw the
+   * cards on the page, instead of handing one page to Ylopo's results widget.
+   * For scopes whose names also return a neighbour's homes, which the line then
+   * hides: on a single page the neighbour could fill every card slot and leave
+   * the page empty while homes exist. Unset, the page uses the results widget
+   * and its one-page probe exactly as before.
+   */
+  paged?: boolean
+  /**
+   * When the full search opens more than this scope (names shared with a
+   * neighbour; the search site cannot apply `within`), the visitor-facing name of
+   * what it does open. Links to it are labelled with this, never with `name` alone.
+   */
+  fullSearchCovers?: string
   status: ScopeStatus
   /** What was checked, and what is still open. Surfaced in the validation matrix. */
   evidence: string[]
@@ -272,8 +294,18 @@ export function getAbacoaScope(slug: string): AbacoaScope | undefined {
 // ── Provider requests ─────────────────────────────────────────────────────
 
 export const CARD_LIMIT = 6
-/** The listings API returns at most ten rows per page whatever `limit` says. */
+/**
+ * Rows per provider page for paged reads. Re-tested 2026-12-15: the listings API
+ * honours `limit` up to 100 (limit 50 returned 13 and 36 rows, limit 100 returned
+ * 100) and answers any larger limit with 10 rows (101, 150 and 200 all gave 10).
+ * Page n holds rows (n - 1) × limit + 1 onward, and a page past the end is empty.
+ */
 export const PROVIDER_PAGE_SIZE = 10
+/**
+ * Most provider pages a paged scope reads, widget and count alike: at most
+ * MAX_SCOPE_PAGES × PROVIDER_PAGE_SIZE rows, then the read stops.
+ */
+export const MAX_SCOPE_PAGES = 5
 
 /**
  * The widget's `data-search` payload. There is deliberately no `minPrice`: the
@@ -316,17 +348,46 @@ export function scopeProbeUrl(scope: AbacoaScope, callback: string): string {
   )
 }
 
+/** One page of a paged read: the widget's search plus a page number, ten rows a page. */
+export function scopePageSearch(scope: AbacoaScope, page: number): Record<string, unknown> {
+  return { ...scopeSearch(scope, PROVIDER_PAGE_SIZE), page }
+}
+
+/** JSONP url for one page of a paged read. */
+export function scopePageUrl(scope: AbacoaScope, page: number, callback: string): string {
+  return (
+    'https://portal.ylopo.com/api/1.0/listings?partyWebsite=search.doyouneedahome.com' +
+    `&s=${encodeURIComponent(JSON.stringify(scopePageSearch(scope, page)))}&callback=${encodeURIComponent(callback)}`
+  )
+}
+
 // ── Membership and eligibility (pure; used by the probe and the tests) ───────
 
 export interface ProviderListing {
   /** Ylopo's own listing id: the number in each widget card's /search/detail/<id> link. */
   id?: number | string
   mlsNumber?: string
-  address?: { city?: string; stateOrProvince?: string; mlsLatitude?: string | number | null; mlsLongitude?: string | number | null }
+  address?: {
+    city?: string
+    stateOrProvince?: string
+    mlsLatitude?: string | number | null
+    mlsLongitude?: string | number | null
+    fullStreetAddress?: string
+    postalCode?: string
+  }
   addressStandard?: { neighborhoodName?: string; communityName?: string; latitude?: string | number | null; longitude?: string | number | null }
   listingAttribute?: { subdivisionInfo?: string[] }
-  listingStatus?: { displayStatus?: string; ylopoStatus?: string }
+  listingStatus?: { displayStatus?: string; ylopoStatus?: string; isComingSoonStatus?: boolean }
   listingPropertyType?: { displayPropertyType?: string }
+  // Card fields, read only where the page draws its own cards (paged scopes).
+  price?: string | number | null
+  bedrooms?: number | null
+  bathrooms?: number | null
+  livingAreaSqFt?: string | number | null
+  lotSizeAcres?: string | number | null
+  mainPhoto?: string | null
+  mainPhotoLarge?: string | null
+  listingOfficeName?: string | null
 }
 
 export const normalizeName = (v: string | undefined | null): string =>
@@ -361,12 +422,16 @@ export function inRing(point: [number, number], ring: [number, number][]): boole
   return inside
 }
 
-/** False only when the scope has a line and the row's position is known to be outside it. */
+/**
+ * False when the scope has a line and the row's position is known to be outside
+ * it, or (only with `requirePosition`) when the row has no usable position.
+ */
 export function insideLine(listing: ProviderListing, scope: AbacoaScope): boolean {
   if (!scope.within) return true
   const lng = Number(listing.addressStandard?.longitude || listing.address?.mlsLongitude)
   const lat = Number(listing.addressStandard?.latitude || listing.address?.mlsLatitude)
-  return !lng || !lat || inRing([lng, lat], scope.within)
+  if (!lng || !lat) return !scope.requirePosition
+  return inRing([lng, lat], scope.within)
 }
 
 const INELIGIBLE_TYPE = /rental|lease|land|vacant|commercial|business/i
@@ -380,8 +445,45 @@ export function isEligibleType(listing: ProviderListing): boolean {
   return !INELIGIBLE_TYPE.test(listing.listingPropertyType?.displayPropertyType ?? '')
 }
 
+/** A card field the feed sent empty: null, blank or zero. Absent (undefined) is not empty. */
+const sentEmpty = (v: string | number | null | undefined): boolean => v !== undefined && (v === null || v === '' || Number(v) === 0)
+
 /**
- * What the cards should be: in scope, strictly Active, an eligible type, one
+ * A vacant lot the feed files under a home type. The feed sends bedrooms and
+ * living area on card rows, and a house has a living area; when both are sent
+ * and both are empty, the row is a lot. (8288 Man O War Road, Steeplechase,
+ * 2026-12-15: B26067768 "Residential", 0 bedrooms, no living area, the same lot
+ * listed again as Land.) A row without those fields (a trimmed fixture row) is
+ * judged by its type alone, as before; one empty field alone (a studio's 0
+ * bedrooms) is not enough.
+ */
+export function isLotFiledAsHome(listing: ProviderListing): boolean {
+  return sentEmpty(listing.bedrooms) && sentEmpty(listing.livingAreaSqFt)
+}
+
+const LAND_TYPE = /land|vacant/i
+const NOT_RESIDENTIAL_LAND = /rental|lease|commercial|business/i
+
+/** A scope that asks the provider for land and nothing else (a "Land & homesites" widget). */
+export const isLandScope = (scope: AbacoaScope): boolean =>
+  Boolean(scope.propertyTypes?.length) && scope.propertyTypes!.every((t) => t === 'land')
+
+/**
+ * The type rule for a scope's cards. A land scope takes residential land rows
+ * ("Land", "Land & Docks") and nothing else; every other scope takes
+ * isEligibleType, which never admits land, and drops a lot filed under a home
+ * type (isLotFiledAsHome). So a lot can never be a card in a homes section, and a
+ * home never a card in a land section.
+ */
+export function isEligibleFor(listing: ProviderListing, scope: AbacoaScope): boolean {
+  if (!isLandScope(scope)) return isEligibleType(listing) && !isLotFiledAsHome(listing)
+  const type = listing.listingPropertyType?.displayPropertyType ?? ''
+  return LAND_TYPE.test(type) && !NOT_RESIDENTIAL_LAND.test(type)
+}
+
+/**
+ * What the cards should be: in scope, strictly Active, an eligible type for the
+ * scope (land for a land scope, never land otherwise: isEligibleFor), one
  * row per MLS number (aliases overlap), and only then cut to the card limit, so
  * a filtered-out row can never use up a slot.
  */
@@ -389,7 +491,7 @@ export function selectCards(listings: ProviderListing[], scope: AbacoaScope, lim
   const seen = new Set<string>()
   const out: ProviderListing[] = []
   for (const l of listings) {
-    if (!inScope(l, scope) || !insideLine(l, scope) || !isStrictActive(l) || !isEligibleType(l)) continue
+    if (!inScope(l, scope) || !insideLine(l, scope) || !isStrictActive(l) || !isEligibleFor(l, scope)) continue
     const id = l.mlsNumber ?? ''
     if (id && seen.has(id)) continue
     seen.add(id)
@@ -429,4 +531,91 @@ export function classifyProbe(
   // Ylopo's widget cannot filter by status, so the page hides these cards itself.
   const hiddenIds = rows.filter((r) => (!isStrictActive(r) || !insideLine(r, scope)) && r.id != null).map((r) => String(r.id))
   return { state: 'results', total: inside.length, active, comingSoon, hiddenIds }
+}
+
+// ── Bounded paging (opt-in: AbacoaScope.paged) ─────────────────────────────
+
+/**
+ * Visitor copy for a paged scope whose feed did not load (AbacoaListings'
+ * NoListings). It says what happened and what to do, with none of the
+ * "could not confirm" wording the site's copy rules ban, and a land section
+ * speaks of land and its own noun ("lots"), never of homes. Widget (unpaged)
+ * pages keep their original wording; this is not used for them.
+ */
+export function pagedUnavailableCopy(scope: AbacoaScope, noun: string): { heading: string; body: string; button: string } {
+  const what = isLandScope(scope) ? `${scope.name} land listings` : `${scope.name} listings`
+  const search = scope.fullSearchCovers
+    ? `The search below opens ${scope.fullSearchCovers} together, because they share listing names.`
+    : `The ${scope.name} search below uses the same area.`
+  return {
+    heading: `${what} are temporarily unavailable`,
+    body:
+      `The current ${what} did not load just now, so we are not showing a count. This can happen with a content blocker or a slow connection. ` +
+      `${search} Try again shortly, or ask us and we will send you the ${noun} for sale today.`,
+    button: scope.fullSearchCovers ? `Search ${scope.fullSearchCovers} together →` : `Open the ${scope.name} search →`,
+  }
+}
+
+/** One provider page: the parsed JSONP body, or the reason there is none. */
+export type PageAnswer = { raw: unknown; failure?: undefined } | { raw?: undefined; failure: 'error' | 'timeout' }
+
+export type PagedOutcome =
+  /**
+   * Cards to draw, newest listed first, at most CARD_LIMIT. `count` is what the
+   * page may say it found: always `cards.length`, so the count and the cards
+   * cannot disagree. `partial`: a later page failed after these were found.
+   */
+  | { state: 'results'; cards: ProviderListing[]; count: number; comingSoon: number; pagesRead: number; partial: boolean }
+  /** Every page read answered and none held an active row for the scope. */
+  | { state: 'empty'; comingSoon: number; pagesRead: number }
+  /** A page failed, or carried rows outside the scope's names, before any card was found. */
+  | { state: 'unavailable'; reason: 'error' | 'timeout' | 'out-of-scope' | 'malformed'; pagesRead: number }
+
+/**
+ * The paged read behind a paged scope's cards and its count (one computation,
+ * so the two cannot disagree). Asks the provider for page 1, 2, ... and stops at
+ * the first of: CARD_LIMIT cards found; a short page (the provider has no more
+ * rows); a page with nothing new (the provider repeating itself); MAX_SCOPE_PAGES
+ * pages. A row is a card when it is under one of the scope's names, inside its
+ * line, an eligible type for the scope (isEligibleFor) and strictly Active, once
+ * per MLS number. The empty state is claimed only after a clean read; a failed
+ * or out-of-scope page with no cards yet is 'unavailable'.
+ */
+export async function readScopePages(
+  scope: AbacoaScope,
+  fetchPage: (page: number) => Promise<PageAnswer>,
+): Promise<PagedOutcome> {
+  const cards: ProviderListing[] = []
+  const seen = new Set<string>()
+  let comingSoon = 0
+  let pagesRead = 0
+  const stop = (reason: 'error' | 'timeout' | 'out-of-scope' | 'malformed'): PagedOutcome =>
+    cards.length
+      ? { state: 'results', cards, count: cards.length, comingSoon, pagesRead, partial: true }
+      : { state: 'unavailable', reason, pagesRead }
+
+  for (let page = 1; page <= MAX_SCOPE_PAGES; page++) {
+    const answer = await fetchPage(page)
+    if (answer.failure) return stop(answer.failure)
+    if (!Array.isArray(answer.raw)) return stop('malformed')
+    pagesRead++
+    const rows = answer.raw as ProviderListing[]
+    // A provider that falls back to "nearby" results: nothing on this page is used.
+    if (rows.some((r) => !inScope(r, scope))) return stop('out-of-scope')
+    let fresh = 0
+    for (const r of rows) {
+      const key = String(r.mlsNumber ?? r.id ?? '')
+      if (key && seen.has(key)) continue
+      if (key) seen.add(key)
+      fresh++
+      if (!insideLine(r, scope) || !isEligibleFor(r, scope)) continue
+      // Some feeds file Coming Soon as Active with a flag: counted, never a card.
+      if (r.listingStatus?.displayStatus === 'Coming Soon' || r.listingStatus?.isComingSoonStatus) comingSoon++
+      else if (isStrictActive(r) && cards.length < CARD_LIMIT) cards.push(r)
+    }
+    if (cards.length >= CARD_LIMIT || rows.length < PROVIDER_PAGE_SIZE || fresh === 0) break
+  }
+  return cards.length
+    ? { state: 'results', cards, count: cards.length, comingSoon, pagesRead, partial: false }
+    : { state: 'empty', comingSoon, pagesRead }
 }

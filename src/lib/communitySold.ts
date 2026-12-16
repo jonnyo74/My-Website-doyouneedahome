@@ -50,6 +50,8 @@ export interface SoldConfig {
    * MLS can reach past the line a page describes.
    */
   within?: [number, number][]
+  /** With `within`: drop a row with no usable position instead of passing it. Unset, behaves as before. */
+  requirePosition?: boolean
   /** Pages of 50 provider rows to read for `locations`, newest first. Defaults to 1. */
   pages?: number
   /**
@@ -59,6 +61,12 @@ export interface SoldConfig {
   sweep?: { locations: ScopeLocation[]; pages: number }
   /** The full-search page with the same filters, sorted by closing date. */
   fullSearchUrl: string
+  /**
+   * When the full search opens more than this community (names shared with a
+   * neighbour, which the search site cannot separate), the visitor-facing name of
+   * what it opens. The section's link is labelled with this instead of "View All".
+   */
+  fullSearchCovers?: string
   /**
    * Lowest sale price shown. Sent to the provider and checked again on the sale
    * price itself, since the provider may filter on the list price.
@@ -132,7 +140,9 @@ export function acceptSold(row: SoldRowLike, cfg: SoldConfig, today: string): bo
 
   if (cfg.within) {
     const point = rowPoint(row)
-    if (point && !inRing(point, cfg.within)) return false
+    if (!point) {
+      if (cfg.requirePosition) return false
+    } else if (!inRing(point, cfg.within)) return false
   }
 
   const named = cfg.nameScope ? inScope(row as unknown as ProviderListing, cfg.nameScope) : null

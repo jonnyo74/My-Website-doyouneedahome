@@ -62,6 +62,8 @@ export interface GuideSection {
   title: string
   paragraphs?: string[]
   points?: { title: string; text: string }[]
+  /** Reference material in tap-to-open panels, after the section's points. Closed by default. */
+  panels?: { title: string; paragraphs?: string[]; points?: { title: string; text: string }[] }[]
   table?: { label: string; head: string[]; rows: string[][]; note?: string }
   photos?: GuidePhoto[]
   directory?: GuideDirectory
@@ -82,7 +84,11 @@ export type LngLat = [number, number]
 export interface GuideMapZone {
   label: string
   rings: LngLat[][]
-  tone: 'light' | 'strong'
+  /**
+   * 'light' and 'strong' draw the airport-noise style (muted red). 'context' is a
+   * neutral slate for a neighbouring place that carries no warning. See zoneStyle.ts.
+   */
+  tone: 'light' | 'strong' | 'context'
 }
 
 export interface GuideMapData {
@@ -143,6 +149,18 @@ export interface LocalGuide {
     /** Shown with name-scoped listings. District guides keep it as a record of scope; the footnote under their listings already says it. */
     areaNote: string
     intro: string
+  }
+  /**
+   * Active vacant land: a second listings section (id="land", "Land & homesites")
+   * after the first content section and before Recently Sold. Its scope asks for
+   * land only and shares the homes scope's names and `within` ring (estates:
+   * ESTATE_SCOPES[slug].land). Empty, it shows the listing-alert request.
+   */
+  land?: {
+    scope: AbacoaScope
+    intro: string
+    /** "lots", "homesites" */
+    noun: string
   }
   /** Extra full-search links that keep the community filter. */
   searches?: GuideLink[]
