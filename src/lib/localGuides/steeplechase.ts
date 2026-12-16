@@ -59,6 +59,7 @@ export const STEEPLECHASE: LocalGuide = {
     caption: 'Steeplechase from above, in the southern part of the community.',
     credit: 'Aerial: Palm Beach County, 2026',
   },
+  factsBelowListings: true,
   quickFacts: [...estateQuickFacts(SLUG), estateJurisdictionRow(SLUG)],
   listings: {
     scope: SCOPES.homes,

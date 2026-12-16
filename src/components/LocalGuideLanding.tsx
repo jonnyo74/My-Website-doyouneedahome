@@ -19,6 +19,7 @@ import { btnOutline, btnPrimary, card, eyebrow, h2, lead, section, summaryCls, t
 import { scopeFullSearchUrl, scopeSearch, type AbacoaScope } from '@/lib/abacoaScopes'
 import type { LeadMagnetSelection } from '@/lib/leadMagnets'
 import { isNoLinkUrl } from '@/lib/outbound'
+import { valuationLabel } from '@/lib/localGuides/valuationLabel'
 import type { GuidePhoto, GuideSection, LocalGuide } from '@/lib/localGuides/types'
 import { SITE_URL } from '@/lib/site'
 import { DISTRICTS } from '@/lib/historicWpb/content'
@@ -171,12 +172,22 @@ export default function LocalGuideLanding({
           ) : (
             <>
               <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-700">{guide.intro}</p>
+              {guide.heroFacts && guide.heroFacts.length > 0 && (
+                <dl className="mt-6 grid max-w-3xl grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
+                  {guide.heroFacts.map((f) => (
+                    <div key={f.label}>
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{f.label}</dt>
+                      <dd className="mt-0.5 text-sm font-semibold leading-6 text-slate-900">{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
                 <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
                 {guide.heroInquiry
                   ? <InquiryLink type={guide.heroInquiry.type} className={btnOutline}>{guide.heroInquiry.label}</InquiryLink>
-                  : <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>}
+                  : <InquiryLink type="home-valuation" className={btnOutline}>{valuationLabel(name)}</InquiryLink>}
               </div>
               {!guide.factsBelowListings && <Overview guide={guide} jump={jump} jumpId={jumpId} />}
             </>
@@ -255,7 +266,7 @@ export default function LocalGuideLanding({
           {restOfIntro && <p className="max-w-3xl text-lg leading-8 text-slate-700">{restOfIntro}</p>}
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <InquiryLink type="private-showing" className={btnOutline}>Request a showing</InquiryLink>
-            <InquiryLink type="home-valuation" className={btnOutline}>What is my {name} home worth?</InquiryLink>
+            <InquiryLink type="home-valuation" className={btnOutline}>{valuationLabel(name)}</InquiryLink>
           </div>
           <div className="pb-10">
             <Overview guide={guide} jump={jump} jumpId={jumpId} />
@@ -366,7 +377,7 @@ export default function LocalGuideLanding({
         <div className={wrap}>
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="authors-heading" className={h2}>Local guidance from DO Homes Group</h2>
-          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} compareLink={Boolean(guide.club)} clubNote={!district && !guide.residentAuthor} /></div>
+          <div className="mt-5"><ReviewedBy community={name} reviewed={guide.reviewedLabel} authorNote={guide.authorNote} compareLink={Boolean(guide.club)} clubNote={!district && !guide.residentAuthor} /></div>
         </div>
       </section>
 

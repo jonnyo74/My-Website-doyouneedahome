@@ -63,6 +63,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     caption: 'The Preserve at Bay Hill Estates from above.',
     credit: 'Aerial: Palm Beach County, 2026',
   },
+  factsBelowListings: true,
   quickFacts: [...estateQuickFacts(SLUG), estateJurisdictionRow(SLUG)],
   listings: {
     scope: SCOPES.homes,

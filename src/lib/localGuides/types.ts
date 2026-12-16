@@ -127,6 +127,13 @@ export interface LocalGuide {
   meta: { title: string; description: string }
   dateModified: string
   reviewedLabel: string
+  /** One line about the author, printed in small type beside the review date. Leave out for none. */
+  authorNote?: string
+  /**
+   * A compact facts strip in the hero, under the intro and above the buttons: 2 to 4
+   * short pairs, two columns on a phone and four from `sm`. Leave out for none.
+   */
+  heroFacts?: { label: string; value: string }[]
   hero: GuidePhoto
   quickFacts: { label: string; value: string }[]
   /**

@@ -60,6 +60,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
     caption: 'Horseshoe Acres from above.',
     credit: 'Aerial: Palm Beach County, 2026',
   },
+  factsBelowListings: true,
   quickFacts: [...estateQuickFacts(SLUG), estateJurisdictionRow(SLUG)],
   listings: {
     scope: SCOPES.homes,

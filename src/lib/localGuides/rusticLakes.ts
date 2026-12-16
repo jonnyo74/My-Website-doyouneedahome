@@ -73,6 +73,7 @@ export const RUSTIC_LAKES: LocalGuide = {
     caption: 'Rustic Lakes from above, in the northern part of the community.',
     credit: 'Aerial: Palm Beach County, 2026',
   },
+  factsBelowListings: true,
   quickFacts: [...estateQuickFacts(SLUG), estateJurisdictionRow(SLUG)],
   listings: {
     scope: SCOPES.homes,
