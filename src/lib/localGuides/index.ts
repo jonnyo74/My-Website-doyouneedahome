@@ -8,6 +8,7 @@ import { CENTRAL_PARK } from './centralPark.ts'
 import { DELAIRE } from './delaire.ts'
 import { EL_CID } from './elCid.ts'
 import { FLAMINGO_PARK } from './flamingoPark.ts'
+import { GARDEN_LAKES } from './gardenLakes.ts'
 import { GRANDVIEW_HEIGHTS } from './grandviewHeights.ts'
 import { HARBOUR_ISLES } from './harbourIsles.ts'
 import { HISTORIC_NORTHWEST } from './historicNorthwest.ts'
@@ -26,6 +27,7 @@ import { PROSPECT_SOUTHLAND } from './prospectSouthland.ts'
 import { ROYAL_PALM } from './royalPalm.ts'
 import { RUSTIC_LAKES } from './rusticLakes.ts'
 import { SEAGATE } from './seagate.ts'
+import { SANDALWOOD_ESTATES } from './sandalwoodEstates.ts'
 import { SEA_OATS } from './seaOats.ts'
 import { SEVEN_BRIDGES } from './sevenBridges.ts'
 import { STEEPLECHASE } from './steeplechase.ts'
@@ -53,6 +55,10 @@ export const LOCAL_GUIDES: LocalGuide[] = [
   BOYNTON_GARDENS,
   // Estates & acreage batch 1 (2026-12-15): fact-table quick facts, plat-line scopes, land widget.
   STEEPLECHASE, HORSESHOE_ACRES, BAY_HILL_ESTATES, PRESERVE_AT_BAY_HILL_ESTATES, RUSTIC_LAKES,
+  // Palm Beach Gardens (2026-12-15): 364 townhomes on one plat, plat-line scope.
+  SANDALWOOD_ESTATES,
+  // Palm Beach Gardens (2026-12-15): 584 townhomes, written by a resident owner; draft with review TODOs.
+  GARDEN_LAKES,
 ]
 
 export function getLocalGuide(slug: string): LocalGuide | undefined {

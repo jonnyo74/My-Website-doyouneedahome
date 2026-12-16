@@ -28,6 +28,10 @@ const JOBS = [
   { slug: 'bay-hill-estates', bbox: '-80.22918,26.78673,-80.22013,26.79133' },
   { slug: 'preserve-at-bay-hill-estates', bbox: '-80.21973,26.78969,-80.21369,26.79276' },
   { slug: 'rustic-lakes', bbox: '-80.22101,26.80588,-80.21296,26.80998' },
+  // The 364-townhome plat, Burns Road along the north and the hospital campus at the northwest.
+  { slug: 'sandalwood-estates', bbox: '-80.08947,26.82442,-80.07481,26.83192' },
+  // The 584 townhomes, framed on MLS rooftop positions with padding (no recorded plat line pulled yet).
+  { slug: 'garden-lakes', bbox: '-80.1150,26.8405,-80.1035,26.8465' },
 ]
 
 async function exportAerial(bbox) {

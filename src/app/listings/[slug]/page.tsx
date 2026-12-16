@@ -3,12 +3,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { bedsLabel, bedsUnit, getListingBySlug, getListingPaths, priceDisplay, showsOpenHouse, showsPriceReduced, statusBadgeClasses, type ListingAgentInfo } from '@/lib/listings'
+import { bedsLabel, bedsUnit, getListingBySlug, getListingPaths, priceDisplay, showsNewListing, showsOpenHouse, showsPriceReduced, statusBadgeClasses, type ListingAgentInfo } from '@/lib/listings'
 import { getCommunityBySlug } from '@/lib/communities'
 import OpenHouseBanner from './OpenHouseBanner'
 import ListingVideo from './ListingVideo'
 import YlopoInit from '@/components/YlopoInit'
 import ListingSunShade from '@/components/ListingSunShade'
+import SandalwoodMap from '@/components/SandalwoodMap'
+import FadeGallery from '@/components/FadeGallery'
 import YlopoResultsWidget from '@/components/YlopoResultsWidget'
 import { SITE_URL } from '@/lib/site'
 
@@ -116,7 +118,10 @@ export default async function ListingPage({ params }: Props) {
   // Coming Soon listings have no MLS number yet, so anything that would quote
   // one drops the reference instead of emailing us "MLS# undefined".
   const mlsRef = listing.mlsNumber ? ` (MLS# ${listing.mlsNumber})` : ''
-  const priceBand = listing.price ? comparableBand(listing.price) : null
+  // The comparables tile and the nearby-homes feed both search single-family
+  // houses from $400K up, so a townhome has nothing honest to point at there.
+  const showsHouseComparables = listing.propertyType === 'Single-Family Residence'
+  const priceBand = listing.price && showsHouseComparables ? comparableBand(listing.price) : null
   const isComingSoon = listing.status === 'Coming Soon'
   const nearbyScope = listing.subdivision ?? listing.city
 
@@ -207,6 +212,11 @@ export default async function ListingPage({ params }: Props) {
                 <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${statusBadgeClasses(listing.status, 'solid')}`}>
                   {listing.status}
                 </span>
+                {showsNewListing(listing) && (
+                  <span className="inline-flex items-center rounded-full bg-red-600/95 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+                    New Listing
+                  </span>
+                )}
                 {showsPriceReduced(listing) && (
                   <span className="inline-flex items-center rounded-full bg-gold-500/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                     Price Reduced
@@ -286,6 +296,11 @@ export default async function ListingPage({ params }: Props) {
                   <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${statusBadgeClasses(listing.status, 'soft')}`}>
                     {listing.status}
                   </span>
+                  {showsNewListing(listing) && (
+                    <span className="inline-flex items-center rounded-full bg-red-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-red-700">
+                      New Listing
+                    </span>
+                  )}
                   {showsPriceReduced(listing) && (
                     <span className="inline-flex items-center rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold-700">
                       Price Reduced
@@ -425,7 +440,7 @@ export default async function ListingPage({ params }: Props) {
               <div>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
-                    Photos{listing.photos.length > 0 ? ` (${listing.photos.length + (heroPhoto ? 1 : 0)})` : ''}
+                    Photos{listing.photos.length > 0 ? ` (${listing.photos.length + (listing.photosLower?.photos.length ?? 0) + (heroPhoto ? 1 : 0)})` : ''}
                   </p>
                   {listing.virtualTourUrl && (
                     <ExtLink
@@ -439,7 +454,9 @@ export default async function ListingPage({ params }: Props) {
                   )}
                 </div>
 
-                {listing.photos.length > 0 ? (
+                {listing.photos.length > 0 && listing.galleryStyle === 'fade-3' ? (
+                  <FadeGallery photos={listing.photos} label={`${listing.address} photos`} />
+                ) : listing.photos.length > 0 ? (
                   <>
                     {/* Bento grid — first 5 photos */}
                     <div className="hidden overflow-hidden rounded-2xl md:grid md:h-[460px] md:grid-cols-3 md:grid-rows-2 md:gap-1.5">
@@ -819,6 +836,50 @@ export default async function ListingPage({ params }: Props) {
                 </div>
               )}
 
+              {/* Neighborhood map — static SVG from county GIS, drawn per community */}
+              {listing.neighborhoodMap === 'sandalwood-estates' && (
+                <div>
+                  <h2 className="font-serif text-2xl font-semibold text-slate-900">The Neighborhood</h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">
+                    Sandalwood Estates is 364 townhomes around Sandalwood Circle, with Burns Road along the north side and
+                    Alternate A1A a short way west. The court and playground sit in the green space at the center of the loop.
+                  </p>
+                  <div className="mt-5">
+                    <SandalwoodMap />
+                  </div>
+                  <p className="mt-4 text-sm">
+                    <Link href="/communities/sandalwood-estates" className="font-semibold text-gold-700 underline-offset-4 hover:underline">
+                      Read the Sandalwood Estates neighborhood guide
+                    </Link>
+                    <span className="text-slate-500">: sales since 2024, how the HOA and roofs work, rules and flood zone.</span>
+                  </p>
+                </div>
+              )}
+
+              {/* Second gallery, after the location section */}
+              {listing.photosLower && listing.photosLower.photos.length > 0 && (
+                <div>
+                  <h2 className="font-serif text-2xl font-semibold text-slate-900">{listing.photosLower.heading}</h2>
+                  {listing.photosLower.intro && (
+                    <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">{listing.photosLower.intro}</p>
+                  )}
+                  {listing.galleryStyle === 'fade-3' ? (
+                    <div className="mt-5">
+                      <FadeGallery photos={listing.photosLower.photos} label={listing.photosLower.heading} />
+                    </div>
+                  ) : (
+                  <div className="mt-5 grid grid-cols-2 gap-1.5 overflow-hidden rounded-2xl sm:grid-cols-3 lg:grid-cols-4">
+                    {listing.photosLower.photos.map((photo) => (
+                      <ExtLink key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-105" />
+                      </ExtLink>
+                    ))}
+                  </div>
+                  )}
+                </div>
+              )}
+
               {/* Assigned schools */}
               {listing.assignedSchools && listing.assignedSchools.length > 0 && (
                 <div>
@@ -920,39 +981,41 @@ export default async function ListingPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Other homes for sale nearby (live MLS feed) */}
-              <div>
-                <h2 className="font-serif text-2xl font-semibold text-slate-900">
-                  Other Homes for Sale in {nearbyScope}
-                </h2>
-                <p className="mt-2 text-sm text-slate-500">
-                  Live MLS data, updated daily.
-                  {listing.subdivision ? ` Everything currently on the market inside ${listing.subdivision}.` : ''}
-                </p>
-                <div className="mt-5">
-                  <YlopoInit city={listing.city} />
-                  <YlopoResultsWidget
-                    city={listing.city}
-                    neighborhood={listing.subdivision}
-                    minPrice={400000}
-                    propertyTypes={['house']}
-                    limit={6}
-                  />
+              {/* Other homes for sale nearby (live MLS feed) — house listings only. */}
+              {showsHouseComparables && (
+                <div>
+                  <h2 className="font-serif text-2xl font-semibold text-slate-900">
+                    Other Homes for Sale in {nearbyScope}
+                  </h2>
+                  <p className="mt-2 text-sm text-slate-500">
+                    Live MLS data, updated daily.
+                    {listing.subdivision ? ` Everything currently on the market inside ${listing.subdivision}.` : ''}
+                  </p>
+                  <div className="mt-5">
+                    <YlopoInit city={listing.city} />
+                    <YlopoResultsWidget
+                      city={listing.city}
+                      neighborhood={listing.subdivision}
+                      minPrice={400000}
+                      propertyTypes={['house']}
+                      limit={6}
+                    />
+                  </div>
+                  {/* A subdivision feed can legitimately come back empty, and the
+                      widget renders nothing rather than saying so — this keeps an
+                      exit to the wider market either way. */}
+                  {listing.subdivision && (
+                    <ExtLink
+                      href={searchUrl(listing.city)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex text-sm font-semibold text-gold-600 transition hover:text-gold-700"
+                    >
+                      See everything for sale in {listing.city} →
+                    </ExtLink>
+                  )}
                 </div>
-                {/* A subdivision feed can legitimately come back empty, and the
-                    widget renders nothing rather than saying so — this keeps an
-                    exit to the wider market either way. */}
-                {listing.subdivision && (
-                  <ExtLink
-                    href={searchUrl(listing.city)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex text-sm font-semibold text-gold-600 transition hover:text-gold-700"
-                  >
-                    See everything for sale in {listing.city} →
-                  </ExtLink>
-                )}
-              </div>
+              )}
 
               {/* Agents */}
               <div className="space-y-5">

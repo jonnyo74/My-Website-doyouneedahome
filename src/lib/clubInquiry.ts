@@ -162,6 +162,12 @@ export const CLUB_INQUIRY_TYPES = {
     tag: 'Condo Checklist Request',
     placeholder: 'The building, village or unit you are looking at.',
   },
+  'hoa-breakdown': {
+    label: 'Get My Plain-English HOA Breakdown',
+    crmLabel: 'HOA Breakdown',
+    tag: 'HOA Breakdown Request',
+    placeholder: 'The home you are weighing, or whether you own here or are thinking of buying, and your timing.',
+  },
   'home-valuation': {
     label: 'Request a Home Valuation',
     crmLabel: 'Home Valuation (Owner)',

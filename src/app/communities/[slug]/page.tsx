@@ -386,7 +386,8 @@ export async function generateMetadata({ params }: Props) {
   if (guide) {
     const url = `/communities/${slug}`
     const { title, description } = guide.meta
-    const image = { url: guide.hero.src, width: guide.hero.width, height: guide.hero.height, alt: guide.hero.alt }
+    // A placeholder hero is not an image: leave the social card to the site default.
+    const image = guide.hero.placeholder ? null : { url: guide.hero.src, width: guide.hero.width, height: guide.hero.height, alt: guide.hero.alt }
     return {
       title,
       description,
@@ -395,8 +396,8 @@ export async function generateMetadata({ params }: Props) {
         'lead-magnet-selection': selectMagnetForCommunity(community, guide.citySlug),
         'last-modified': guide.dateModified,
       },
-      openGraph: { title, description, url: `${SITE_URL}${url}`, images: [image] },
-      twitter: { card: 'summary_large_image' as const, title, description, images: [image.url] },
+      openGraph: { title, description, url: `${SITE_URL}${url}`, ...(image && { images: [image] }) },
+      twitter: { card: 'summary_large_image' as const, title, description, ...(image && { images: [image.url] }) },
     }
   }
   const preview = previewImage(community, slug)

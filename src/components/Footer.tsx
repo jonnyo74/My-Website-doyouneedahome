@@ -80,7 +80,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-2">
               {pageLinks.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href} className="text-sm transition hover:text-white">
+                  <Link href={href} prefetch={false} className="text-sm transition hover:text-white">
                     {label}
                   </Link>
                 </li>

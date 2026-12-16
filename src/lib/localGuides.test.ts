@@ -19,7 +19,8 @@ const CITY: Record<string, string> = {
   'historic-northwest': 'West Palm Beach', 'northwood-harbor': 'West Palm Beach', 'west-northwood': 'West Palm Beach', vedado: 'West Palm Beach',
   'jupiter-yacht-club': 'Jupiter', 'delaire-country-club': 'Delray Beach', 'seven-bridges': 'Delray Beach', seagate: 'Delray Beach',
   'jupiter-island': 'Jupiter Island|Hobe Sound',
-  'harbour-isles': 'West Palm Beach', 'boynton-gardens': 'Boynton Beach',
+  'harbour-isles': 'West Palm Beach', 'boynton-gardens': 'Boynton Beach', 'sandalwood-estates': 'Palm Beach Gardens',
+  'garden-lakes': 'Palm Beach Gardens',
   // Estates & acreage batch 1 (2026-12-15).
   steeplechase: 'Palm Beach Gardens', 'horseshoe-acres': 'Palm Beach Gardens',
   // Mailing city West Palm Beach (ZIP 33412); the provider files both under either city.
@@ -84,7 +85,7 @@ test('inRing tells inside from outside', () => {
 test('images exist, are credited, and carry no placeholder text', () => {
   for (const g of LOCAL_GUIDES) {
     for (const p of [g.hero, ...g.sections.flatMap((s) => s.photos ?? [])]) {
-      assert.ok(existsSync(`public${p.src}`), p.src)
+      if (!p.placeholder) assert.ok(existsSync(`public${p.src}`), p.src)
       assert.ok(p.alt && p.credit)
     }
     assert.doesNotMatch(JSON.stringify(g), /"PENDING"|unconfirmed|could not verify/i)

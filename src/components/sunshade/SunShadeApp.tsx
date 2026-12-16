@@ -10,18 +10,16 @@ import SeasonalComparison from './SeasonalComparison'
 import TimeSlider from './TimeSlider'
 import {
   DISCLAIMER,
-  FEATURE_FETCH_RADIUS_M,
   FLORIDA_BOUNDS,
   FLORIDA_TIMEZONE,
   MAX_SHADOW_BUILDINGS,
 } from '@/lib/sunshade/config'
 import { estimateExposure } from '@/lib/sunshade/exposure'
+import { featuresUrl, parcelUrl } from '@/lib/sunshade/endpoints'
 import {
-  bboxAround,
   findContainingBuilding,
   findNearestBuilding,
   haversineM,
-  quantiseBBox,
   ringCentroid,
 } from '@/lib/sunshade/geo'
 import { buildHeightIndex } from '@/lib/sunshade/heights'
@@ -90,9 +88,8 @@ interface ParcelData {
  * body itself triggering a cascade of renders.
  */
 async function fetchFeatures(lat: number, lng: number): Promise<FeatureData> {
-  const bbox = quantiseBBox(bboxAround(lat, lng, FEATURE_FETCH_RADIUS_M))
   try {
-    const data = await fetch(`/api/sunshade/features?bbox=${bbox.join(',')}`).then((r) => r.json())
+    const data = await fetch(featuresUrl(lat, lng)).then((r) => r.json())
     return {
       buildings: data.buildings ?? [],
       pools: data.pools ?? [],
@@ -118,10 +115,8 @@ async function fetchFeatures(lat: number, lng: number): Promise<FeatureData> {
  * estimate for the subject building, and the lot outline used for yard sampling.
  */
 async function fetchParcel(lat: number, lng: number, query = ''): Promise<ParcelData> {
-  const params = new URLSearchParams({ lat: String(lat), lng: String(lng) })
-  if (query) params.set('q', query)
   try {
-    const data = await fetch(`/api/sunshade/parcel?${params.toString()}`).then((r) => r.json())
+    const data = await fetch(parcelUrl(lat, lng, query)).then((r) => r.json())
     return {
       parcel: data.parcel ?? null,
       parcelRing: data.ring ?? null,

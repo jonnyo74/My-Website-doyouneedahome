@@ -54,8 +54,11 @@ export default function AddressSearch({
   const inputRef = useRef<HTMLInputElement>(null)
   const abortRef = useRef<AbortController | null>(null)
   /** Set while a selection is being applied, so the effect below does not
-   *  immediately re-query for the text we just put in the box. */
-  const suppressRef = useRef(false)
+   *  immediately re-query for the text we just put in the box. It also starts
+   *  set when the box is pre-filled from a shared link: that text is a finished
+   *  answer, not a half-typed query, and suggesting against it cost a request
+   *  and popped a dropdown over the map on every shared link. */
+  const suppressRef = useRef(initialQuery.trim().length > 0)
 
   useEffect(() => {
     if (suppressRef.current) {
