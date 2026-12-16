@@ -12,9 +12,10 @@
 
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { register } from 'node:module'
 import { describe, it } from 'node:test'
 import before from './fixtures/factTokens.before.json' with { type: 'json' }
-import { getLocalGuide } from '../localGuides/index.ts'
+import { getLocalGuide, LOCAL_GUIDES } from '../localGuides/index.ts'
 import type { LocalGuide } from '../localGuides/types.ts'
 import { valuationLabel } from '../localGuides/valuationLabel.ts'
 import {
@@ -234,5 +235,46 @@ describe('the copy rules catch what they should (synthetic guide)', () => {
     assert.match(editorialViolations(make({ faqs: faqs(9) }), 10).join('\n'), /9 FAQs; the page had 10/)
     assert.deepEqual(editorialViolations(make({ faqs: faqs(6) }), 9), [])
     assert.deepEqual(editorialViolations(make({ faqs: faqs(10) }), 16), [])
+  })
+})
+
+// ── "What to check" heading (ruling R11) ─────────────────────────────────────
+// GuidePoints is .tsx: the test hooks resolve `@/` and transpile TSX
+// (scripts/test-alias-hooks.mjs), as in table.test.ts.
+register('../../../scripts/test-alias-hooks.mjs', import.meta.url)
+
+describe('pointsHeading: a small heading above a section’s points', async () => {
+  const React = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const { default: GuidePoints } = await import('../../components/localGuide/GuidePoints.tsx')
+  const points = [{ title: 'Septic', text: 'Permit and service history.' }]
+  const render = (heading?: string) => renderToStaticMarkup(React.createElement(GuidePoints, { points, heading }))
+
+  it('without a heading, renders exactly the markup every guide had before', () => {
+    assert.equal(
+      render(),
+      '<ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3"><li class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card"><h3 class="font-serif text-lg font-semibold text-slate-900">Septic</h3><p class="mt-2 text-sm leading-7 text-slate-600">Permit and service history.</p></li></ul>',
+    )
+  })
+  it('with a heading, puts it directly above the cards and steps the card titles down a level', () => {
+    const html = render('What to check')
+    assert.match(html, /^<h3 class="[^"]*">What to check<\/h3><ul class="mt-4 grid/)
+    assert.match(html, /<h4 class="font-serif text-lg font-semibold text-slate-900">Septic<\/h4>/)
+    assert.doesNotMatch(html.slice(html.indexOf('<ul')), /<h3/)
+  })
+  it('the guide template renders section points through GuidePoints with the section’s heading', () => {
+    const src = readFileSync(new URL('../../components/LocalGuideLanding.tsx', import.meta.url), 'utf8')
+    assert.match(src, /<GuidePoints points=\{s\.points\} heading=\{s\.pointsHeading\} \/>/)
+  })
+  it('no guide outside EDITED sets a heading yet', () => {
+    const others = LOCAL_GUIDES.filter((g) => !EDITED.has(g.slug)).flatMap((g) => g.sections.filter((s) => s.pointsHeading).map((s) => `${g.slug}#${s.id}`))
+    assert.deepEqual(others, [])
+  })
+  // Task C of the accuracy plan sets "What to check" on the estate guides; this
+  // check is skipped until that task sets the values and removes the skip.
+  it('the estate guides head every section’s points "What to check"', { skip: 'pointsHeading is set on the guides in Task C' }, () => {
+    for (const slug of ESTATE_GUIDE_SLUGS) {
+      for (const s of guide(slug).sections.filter((x) => x.points?.length)) assert.equal(s.pointsHeading, 'What to check', `${slug}: ${s.id}`)
+    }
   })
 })

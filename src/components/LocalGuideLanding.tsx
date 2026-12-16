@@ -9,6 +9,7 @@ import CommunitySoldSection from '@/components/CommunitySoldSection'
 import LeadMagnetCTA from '@/components/leadMagnet/LeadMagnetCTA'
 import LocalGuideMap from '@/components/localGuide/LocalGuideMap'
 import GuideDirectory from '@/components/localGuide/GuideDirectory'
+import GuidePoints from '@/components/localGuide/GuidePoints'
 import ClubMembershipCta from '@/components/clubCommunity/ClubMembershipCta'
 import ClubInquiry from '@/components/clubCommunity/ClubInquiry'
 import InquiryLink from '@/components/clubCommunity/InquiryLink'
@@ -500,16 +501,7 @@ function Section({ s, guide, shaded }: { s: GuideSection; guide: LocalGuide; sha
             {s.table.note && <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">{s.table.note}</p>}
           </div>
         )}
-        {s.points && (
-          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {s.points.map((p) => (
-              <li key={p.title} className={card}>
-                <h3 className="font-serif text-lg font-semibold text-slate-900">{p.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        )}
+        {s.points && <GuidePoints points={s.points} heading={s.pointsHeading} />}
         {s.panels && (
           <div className="mt-8 space-y-3">
             {s.panels.map((p) => (
