@@ -83,7 +83,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   eyebrow: 'Palm Beach Gardens estate homes',
   h1: 'Bay Hill Estates Homes for Sale in Palm Beach Gardens',
   intro:
-    'Bay Hill Estates is a guard-gated Palm Beach Gardens community where nearly every homesite is about an acre, with room to spread out. A golf course running through it is being rebuilt as Triple Stick Golf Club. Of the 297 homesites, 254 have homes built from 1984 to 2024. Most of the others sit in Pod 3, the newest section, with no homes yet.',
+    'Bay Hill Estates is a guard-gated Palm Beach Gardens community where nearly every homesite is about an acre, with room to spread out. A golf course running through it is being rebuilt as Triple Stick Golf Club. Of the 297 homesites, 254 have homes built from 1984 to 2024. Most of the others sit in Pod 3, the newest section, where the City approved a new layout in 2025 and no homes stand yet.',
   meta: {
     title: 'Bay Hill Estates Homes for Sale, Palm Beach Gardens | Guide',
     description:

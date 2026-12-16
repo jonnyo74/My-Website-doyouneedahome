@@ -166,7 +166,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'What the land allows',
       title: 'Golf, horses and what to ask',
       paragraphs: [
-        'There is a golf-course parcel of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. The Preserve’s recorded declaration is plain about golf: owning a home here, or belonging to the association, does not by itself give you any right to use the golf and sports properties it names. It also warns that views can change as trees grow and course features change. Ask what the parcel is used for, and ask any club that uses it about membership terms.',
+        'There is a golf-course parcel of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. The Preserve’s recorded declaration is plain about golf: owning a home here, or belonging to the association, does not by itself give you a vested right or easement to use the golf and sports properties it names. It also warns that views can change as trees grow and course features change. Ask what the parcel is used for, and ask any club that uses it about membership terms.',
         'The declaration lets owners keep up to three domestic pets, as County rules allow, and no animals may be raised, bred or kept for commercial purposes. Thinking about horses or anything larger? The neighborhood is a planned unit development, and the City’s approval for it governs what is allowed, so ask the City about that approval, and ask the association.',
       ],
       panels: [
@@ -236,7 +236,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Our checklist',
       title: 'Newer homes, and what to check',
       paragraphs: [
-        'Built between 2008 and 2016, these homes are newer than many, but still old enough to ask what has been replaced. Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning.',
+        'Built between 2008 and 2016, these homes are old enough to ask what has been replaced. Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning.',
         'Walk the back of the lot, too. Is it water, the wetland tract or another house? A survey shows where the lot lines, easements and setbacks fall before you plan a pool, summer kitchen or addition, and the association can tell you what it allows.',
       ],
       links: [{ label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' }],
@@ -293,7 +293,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is there a golf course in The Preserve?',
-      a: 'There is a golf-course parcel of about 12 acres inside the neighborhood, held by a separate owner, and no Preserve lot touches it. The Preserve’s declaration says owning a home here does not by itself give you any right to use the golf and sports properties it names. Ask the club about any membership terms.',
+      a: 'There is a golf-course parcel of about 12 acres inside the neighborhood, held by a separate owner, and no Preserve lot touches it. The Preserve’s declaration says owning a home here does not by itself give you a vested right or easement to use the golf and sports properties it names. Ask the club about any membership terms.',
     },
     {
       q: 'Can I keep horses in The Preserve?',

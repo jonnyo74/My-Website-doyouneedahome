@@ -463,9 +463,9 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
   it('The Preserve states its golf clause no stronger than §11.1 (no vested right, not "no right"; final wave I-1)', () => {
     for (const s of strings(pre())) assert.doesNotMatch(s, /gives (you )?no right/i, s)
     const text = strings(pre()).join('\n')
-    assert.match(text, /does not by itself give you any right to use the golf and sports properties it names/)
+    assert.match(text, /does not by itself give you a vested right or easement to use the golf and sports properties it names/)
     const faq = pre().faqs.find((f) => /golf course/i.test(f.q))!
-    assert.match(faq.a, /does not by itself give you any right to use the golf and sports properties it names/)
+    assert.match(faq.a, /does not by itself give you a vested right or easement to use the golf and sports properties it names/)
   })
 
   it('mention Avenir only as a nearby development, through its page here', () => {

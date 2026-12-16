@@ -544,7 +544,7 @@ describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
     }
     const bp = mainProse(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!)
     assert.match(bp, /each with its own plats, association and recorded declaration/)
-    assert.match(bp, /does not by itself give any right to use the golf and sports properties it names/)
+    assert.match(bp, /gives no vested right or easement over the golf and sports properties it names/)
     assert.match(mainProse(getComparison('steeplechase-vs-bay-hill-estates')!), /approved a new layout for that section: 34 homesites, each at least an acre/)
   })
 

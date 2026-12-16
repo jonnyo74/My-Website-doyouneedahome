@@ -428,7 +428,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `In Bay Hill Estates, ${BAY_HILL_GOLF_LOTS} of the ${B.lots} lots sit against the golf land. The course is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club. On ${OPERATOR_CHECKED}, the operator’s page gave late fall 2026 as the course’s opening and 2028 as the year the clubhouse is anticipated.`,
           'The operator says nothing about homeowners, so ask the club and the association the same thing: does owning a home bring any right, priority or obligation to join? Then check on a current survey where the lot meets the golf land, and ask how the holes and paths will run beside it.',
-          'No course runs through The Preserve. There is one golf-course parcel of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for. The Preserve’s 2008 declaration says owning a home there does not by itself give any right to use the golf and sports properties it names, so if golf matters to you, ask the club directly. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
+          'No course runs through The Preserve. There is one golf-course parcel of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for. The Preserve’s 2008 declaration says owning a home there gives no vested right or easement over the golf and sports properties it names, so if golf matters to you, ask the club directly. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
         ],
         records: [
           'Golf frontage is counted from county parcel lines.',
@@ -561,7 +561,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Beside them, golf is a question instead',
         paragraphs: [
           `Bay Hill Estates, next to Rustic Lakes, is not on this list: a golf course is being rebuilt through it, and the operator’s page, checked ${OPERATOR_CHECKED}, says it opens in late fall 2026. Whether homeowners must, may or may not join is a question to put to the club and the association before you buy.`,
-          'The Preserve at Bay Hill Estates is not on it either: there is a golf-course parcel inside its outline, held by a separate owner. Its 2008 declaration says owning a home there does not by itself give any right to use the golf and sports properties it names, so if golf matters to you, ask the club.',
+          'The Preserve at Bay Hill Estates is not on it either: there is a golf-course parcel inside its outline, held by a separate owner. Its 2008 declaration says owning a home there gives no vested right or easement over the golf and sports properties it names, so if golf matters to you, ask the club.',
         ],
         records: [OPERATOR_RECORD],
         links: [link('bay-hill-estates'), link('preserve-at-bay-hill-estates')],
