@@ -75,13 +75,25 @@ describe('estateQuickFacts', () => {
     }
   })
 
-  it('states the zoning as a listed use, never as a ban', () => {
+  it('states the zoning in plain words, never as a ban, and carries the conditions where a stable is allowed (C3 round 1)', () => {
     for (const slug of RE_PAGES) {
       const horses = estateQuickFacts(slug).find((r) => r.label === 'Horses')!
-      assert.match(horses.value, /not a listed use/)
+      assert.equal(horses.value, 'A private stable is not among the uses its zoning lists')
       assert.doesNotMatch(horses.value, OVERREACH)
     }
-    assert.match(estateQuickFacts('rustic-lakes').find((r) => r.label === 'Horses')!.value, /permitted use/)
+    assert.equal(estateQuickFacts('rustic-lakes').find((r) => r.label === 'Horses')!.value, 'A private stable is allowed with conditions')
+  })
+
+  it('gives Pod 3 no platting year, which no source records (ruling V4)', () => {
+    for (const s of strings(getLocalGuide('bay-hill-estates'))) assert.doesNotMatch(s, /platted (as lots )?in 2005|were platted in 2005/i, s)
+  })
+
+  it('Bay Hill: no claim the course is a construction site today, and no septic assumed (C2 re-review A, B)', () => {
+    for (const s of strings(getLocalGuide('bay-hill-estates'))) {
+      assert.doesNotMatch(s, /construction site/i, s)
+      assert.doesNotMatch(s, /\bseptic records\b/i, s)
+    }
+    assert.ok(strings(getLocalGuide('bay-hill-estates')).some((s) => /any septic or wastewater records for the house/.test(s)))
   })
 
   it('carries the year of an old fact in the copy (the City’s 2017 sewer slide)', () => {

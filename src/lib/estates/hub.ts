@@ -43,7 +43,7 @@ export const LIFESTYLES: { key: Lifestyle; label: string; blurb: string }[] = [
   {
     key: 'large-lot-golf',
     label: 'Large-lot golf communities',
-    blurb: 'A golf course inside the community and a yard of half an acre or more. The course in Bay Hill Estates is being rebuilt; its operator’s page, checked December 16, 2026, says it opens in late fall 2026. Golf membership is separate from the house, so ask whether joining is required, optional or not offered for the address.',
+    blurb: 'A golf course inside the community and a median lot of half an acre or more. The course in Bay Hill Estates is being rebuilt; its operator’s page, checked December 16, 2026, says it opens in late fall 2026. Buying a home there does not by itself make you a member, so ask whether joining is required, optional or not offered for the address.',
   },
   {
     key: 'established-acreage',

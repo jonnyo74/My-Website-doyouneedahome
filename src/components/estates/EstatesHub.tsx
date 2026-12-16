@@ -193,7 +193,7 @@ export default function EstatesHub() {
             <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
               Lot sizes and vacant lots: Palm Beach County Property Appraiser parcel records ({RECORDS}). Horses: the
               City of Palm Beach Gardens use table for each zoning district, not a promise about any one lot. Water:
-              utility service records and maps. Listing counts are read live from the MLS feed with the same rules as
+              utility service records and maps, and Health Department records. Listing counts are read live from the MLS feed with the same rules as
               each community’s page. Each source is listed at the bottom of the page.
             </p>
           </details>

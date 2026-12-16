@@ -503,7 +503,36 @@ describe('final fix wave (ruling R30)', () => {
   })
 })
 
+/** A stable sentence is exempt from the conditions rule only when the negation governs the verb (C3 round 1). */
+const NEGATED_STABLE = /\b(does not|doesn't|doesn’t|neither|never|not)\b[^.]*\b(allow|permit)|ruled out/i
+
 describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
+  it('exempts only stable sentences whose negation governs the verb', () => {
+    assert.ok(NEGATED_STABLE.test('Neither community’s zoning allows a private stable.'))
+    assert.ok(NEGATED_STABLE.test('Steeplechase’s zoning does not allow a private stable.'))
+    assert.ok(NEGATED_STABLE.test('so a private stable is ruled out here too'))
+    assert.ok(!NEGATED_STABLE.test('Rustic Lakes allows a private stable, which is not a commercial barn'))
+    assert.ok(!NEGATED_STABLE.test('The zoning permits a private stable, though not every lot has room'))
+  })
+
+  it('round 1: Pod 3 has no platting year, and the reviewer’s wording lands', () => {
+    for (const c of publishedComparisons()) for (const s of strings(c)) assert.doesNotMatch(s, /platted (as lots )?in 2005/i, `${c.slug}: ${s}`)
+    const t = publishedComparisons().find((c) => c.theme === 'no-mandatory-golf')!
+    const all = mainProse(t)
+    assert.match(t.takeaways[0].text, /A community is listed only when no golf course lies inside it, even one with optional membership\./)
+    assert.match(all, /If you are considering one of those, find out the club’s terms for joining before you make an offer\./)
+    assert.match(all, /the most land of the three, with a median lot of about five acres/)
+    assert.doesNotMatch(all, /real acreage/i)
+    for (const c of publishedComparisons()) {
+      assert.doesNotMatch(mainProse(c), /gives no right to use the golf/, c.slug)
+      assert.doesNotMatch(mainProse(c), /before you count on it\./, c.slug)
+    }
+    const bp = mainProse(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!)
+    assert.match(bp, /each with its own plats, association and recorded declaration/)
+    assert.match(bp, /does not by itself give any right to use the golf property/)
+    assert.match(mainProse(getComparison('steeplechase-vs-bay-hill-estates')!), /approved a new layout for that section: 34 homesites, each at least an acre/)
+  })
+
   it('each comparison says which community might suit whom, one card per compared community, in order', () => {
     for (const c of publishedComparisons()) {
       assert.deepEqual(c.suits?.map((x) => x.slug), comparedSlugs(c), c.slug)
@@ -550,7 +579,7 @@ describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
       const main = mainProse(c)
       assert.doesNotMatch(main, /listed use|Residential Estate|room for a stable/i, c.slug)
       for (const x of sentencesOf(main)) {
-        if (/private stable/i.test(x) && /\b(permits?|permitted|allows?|allowed)\b/i.test(x) && !/\b(not|neither|never)\b|ruled out/i.test(x)) {
+        if (/private stable/i.test(x) && /\b(permits?|permitted|allows?|allowed)\b/i.test(x) && !NEGATED_STABLE.test(x)) {
           assert.match(x, /condition/i, `${c.slug}: ${x}`)
         }
       }
@@ -573,7 +602,8 @@ describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
     const t = theme()
     const text = mainProse(t)
     assert.doesNotMatch(text, /golf club attached|keeps a community off|optional membership still keeps|no rebuild to wait on|Settle that question|this first group/i)
-    assert.match(t.takeaways[0].text, /No golf course inside the community\. A course with optional membership still counts as a course\./)
+    // Round 1 (reviewer minor 11) replaces the carried takeaway wording.
+    assert.match(t.takeaways[0].text, /A community is listed only when no golf course lies inside it, even one with optional membership\./)
     assert.ok(!t.sections.some((s) => /where membership is required/i.test(s.heading)))
   })
 

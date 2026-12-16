@@ -118,9 +118,9 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
       const f = renderable(c, 'equestrian')
       if (!f) return []
       const value = {
-        allowed: 'A private stable is a permitted use in its zoning district',
+        allowed: 'A private stable is allowed with conditions',
         restricted: 'Horses allowed with restrictions; ask for the rules',
-        'not-allowed': 'A private stable is not a listed use in its zoning district',
+        'not-allowed': 'A private stable is not among the uses its zoning lists',
       }[f.value]
       return [{ label: 'Horses', value }]
     }

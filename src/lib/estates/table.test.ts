@@ -536,6 +536,9 @@ describe('estates hub: shared cache and blurbs', () => {
     assert.equal(GATED_ESTATE_MIN_MEDIAN_ACRES, 1)
     assert.match(blurb('established-acreage'), new RegExp(`\\b${ESTABLISHED_MAX_FIRST_BUILT} or earlier\\b`))
     assert.match(blurb('established-acreage'), /median lot of half an acre or more/)
+    // C3 round 1: the golf blurb states the median-lot rule and that buying is not joining.
+    assert.match(blurb('large-lot-golf'), /a median lot of half an acre or more/)
+    assert.match(blurb('large-lot-golf'), /Buying a home there does not by itself make you a member, so ask whether joining is required, optional or not offered for the address\./)
     assert.doesNotMatch(blurb('established-acreage'), /about an acre/)
     assert.match(blurb('gated-estate'), /median lot is an acre or more/)
     assert.equal(NEWER_MIN_FIRST_BUILT, 2000)

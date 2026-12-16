@@ -207,6 +207,7 @@ describe('hub and comparison main copy (municipal terms)', () => {
     for (const t of c.takeaways) assert.ok(text.includes(t.text))
     for (const x of c.suits ?? []) assert.ok(text.includes(x.text))
     for (const r of c.sections.flatMap((s) => s.records ?? [])) assert.ok(!text.includes(r), r)
+    for (const n of c.sections.flatMap((s) => s.links ?? []).map((l) => l.note).filter(Boolean)) assert.ok(text.includes(n!), n)
   })
   it('municipalViolations flags a code section in main copy', () => {
     assert.match(municipalViolations(['Under Sec. 78-159 a stable is allowed.']).join('\n'), /municipal term/)

@@ -187,7 +187,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         slug: 'bay-hill-estates',
-        text: `Bay Hill Estates might suit you if you like the idea of golf beside the lot: ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots touch the golf land, and the course is being rebuilt. Its lots are very even, half of them between ${B.p25} and ${B.p75} acres. Membership is a separate matter, so ask the club and the association before you count on it.`,
+        text: `Bay Hill Estates might suit you if you like the idea of golf beside the lot: ${BAY_HILL_GOLF_LOTS} of its ${B.lots} lots touch the golf land, and the course is being rebuilt. Its lots are very even, half of them between ${B.p25} and ${B.p75} acres. Membership is a separate matter, so ask the club and the association before you count on joining.`,
       },
     ],
     sections: [
@@ -220,7 +220,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `You will not feel much difference in lot size. Steeplechase’s ${S.lots} lots have a median of ${S.median} acres and Bay Hill Estates’ ${B.lots} lots a median of ${B.median} acre. Compare the house, where it sits and, in Bay Hill, whether it touches the course.`,
           `Both have older and newer homes side by side, built from ${S.from} to ${S.to} in Steeplechase and ${B.from} to ${B.to} in Bay Hill Estates. You can renovate, buy something newer or, where a lot is for sale and approved for a home, build. Whichever you choose, ask what building rules each association’s documents set, and check the septic system first.`,
-          `Thinking of building? By county records, Steeplechase has ${S.vacant} lots with no recorded home. Bay Hill Estates has ${B.vacant}, and ${BAY_HILL_NEW_SECTION_VACANT} of those are in its newest section, held by one developer and its principals since 2023. That land was platted as lots in 2005; in July 2025 the City approved a new layout for it of 34 homesites, each at least an acre, with a planned water and sewer system. A new plat must be approved there before any building permit. Outside that section, ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} lots have no recorded home. None of this means a lot is for sale or ready to build on, so check the land listings and ask what approvals a lot needs.`,
+          `Thinking of building? By county records, Steeplechase has ${S.vacant} lots with no recorded home. Bay Hill Estates has ${B.vacant}, and ${BAY_HILL_NEW_SECTION_VACANT} of those are in its newest section, held by one developer and its principals since 2023. Those lots are already platted, but none of them has a home. In July 2025 the City approved a new layout for that section: 34 homesites, each at least an acre, with a planned water and sewer system. A new plat must be approved there before any building permit. Outside that section, ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} lots have no recorded home. None of this means a lot is for sale or ready to build on, so check the land listings and ask what approvals a lot needs.`,
         ],
       },
       {
@@ -406,7 +406,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Two neighborhoods, two associations',
         paragraphs: [
-          'The City and County treat The Preserve as the second phase of the development Bay Hill Estates began. For you as a buyer, they are separate neighborhoods, each with its own plat, association and recorded declaration, and no lot belongs to both. They are not entirely independent, though: The Preserve’s 2008 declaration has its owners pay a share of the Bay Hill association’s costs for general common areas.',
+          'The City and County treat The Preserve as the second phase of the development Bay Hill Estates began. For you as a buyer, they are separate neighborhoods, each with its own plats, association and recorded declaration, and no lot belongs to both. They are not entirely independent, though: The Preserve’s 2008 declaration has its owners pay a share of the Bay Hill association’s costs for general common areas.',
           'Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas, and every record owner of a lot subject to the declaration is a member. The Preserve at Bay Hill Estates Homeowners Association, Inc. holds The Preserve’s common areas. Both are professionally managed. Ask both associations how The Preserve’s share of those Bay Hill costs is billed today, and read the documents for the lot you want.',
         ],
         records: [
@@ -420,7 +420,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `The Preserve’s ${P.lots} lots have a median of ${P.median} acre, with half between ${P.p25} and ${P.p75} and the largest at ${P.max} acres. It suits you if you want a yard without an acre to look after. Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75} and the largest at ${B.max} acres.`,
           `In The Preserve the houses were all built between ${P.from} and ${P.to}. In Bay Hill they span ${B.from} to ${B.to}, so you can choose between an older house to renovate and a newer one.`,
-          `Only Bay Hill Estates has lots without a home. It has ${B.vacant}, and ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023. That section was platted as lots in 2005; in July 2025 the City approved a new layout of 34 homesites there, each at least an acre, and a new plat must be approved before any building permit. That does not make any lot for sale or ready to build on, so ask what will be built, and when. All ${P.lots} homesites in The Preserve have homes.`,
+          `Only Bay Hill Estates has lots without a home. It has ${B.vacant}, and ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023. Its lots are already on a recorded plat, and none of them has a home. In July 2025 the City approved a new layout of 34 homesites there, each at least an acre, and a new plat must be approved before any building permit. That does not make any lot for sale or ready to build on, so ask what will be built, and when. All ${P.lots} homesites in The Preserve have homes.`,
         ],
       },
       {
@@ -428,7 +428,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `In Bay Hill Estates, ${BAY_HILL_GOLF_LOTS} of the ${B.lots} lots sit against the golf land. The course is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club. On ${OPERATOR_CHECKED}, the operator’s page gave late fall 2026 as the course’s opening and 2028 as the year the clubhouse is anticipated.`,
           'The operator says nothing about homeowners, so ask the club and the association the same thing: does owning a home bring any right, priority or obligation to join? Then check on a current survey where the lot meets the golf land, and ask how the holes and paths will run beside it.',
-          'No course runs through The Preserve. There is one golf-course parcel of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for. The Preserve’s 2008 declaration says owning a home there gives no right to use the golf property, so if golf matters to you, ask the club directly. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
+          'No course runs through The Preserve. There is one golf-course parcel of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for. The Preserve’s 2008 declaration says owning a home there does not by itself give any right to use the golf property, so if golf matters to you, ask the club directly. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
         ],
         records: [
           'Golf frontage is counted from county parcel lines.',
@@ -496,7 +496,7 @@ export const COMPARISONS: Comparison[] = [
     takeaways: [
       {
         title: 'What gets a community on this list',
-        text: `No golf course inside the community. A course with optional membership still counts as a course. The county’s parcel records show none inside any of these ${numberWord(NO_GOLF_MEMBERS.length)}.`,
+        text: `A community is listed only when no golf course lies inside it, even one with optional membership. The county’s parcel records show none inside any of these ${numberWord(NO_GOLF_MEMBERS.length)}.`,
       },
       {
         title: 'Golf as a question, next door',
@@ -518,7 +518,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         slug: 'rustic-lakes',
-        text: 'Rustic Lakes might suit you if you want real acreage, about five acres a lot, or hope to keep your own horses: its zoning allows a private stable under certain conditions. Ask for the well, utility and septic records for any home.',
+        text: 'Rustic Lakes might suit you if you want the most land of the three, with a median lot of about five acres, or hope to keep your own horses: its zoning allows a private stable under certain conditions. Ask for the well, utility and septic records for any home.',
       },
     ],
     sections: [
@@ -526,7 +526,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'What “without an on-site golf course” means here',
         paragraphs: [
           'We list a community here only when the county’s parcel records show no golf course inside it.',
-          'Where a course lies inside the community, it stays off the list, whatever the club’s terms for joining. Where you are weighing one, settle those terms before you make an offer.',
+          'Where a course lies inside the community, it stays off the list, whatever the club’s rules. If you are considering one of those, find out the club’s terms for joining before you make an offer.',
           'With no golf course inside, there is no course inside the community to back up to. A lot on the edge can still border a neighbor’s land, so look at what lies behind it. Any recorded documents still govern the lot, so ask whether a club membership, social membership or other charge comes with it.',
         ],
         records: [
@@ -561,7 +561,7 @@ export const COMPARISONS: Comparison[] = [
         heading: 'Beside them, golf is a question instead',
         paragraphs: [
           `Bay Hill Estates, next to Rustic Lakes, is not on this list: a golf course is being rebuilt through it, and the operator’s page, checked ${OPERATOR_CHECKED}, says it opens in late fall 2026. Whether homeowners must, may or may not join is a question to put to the club and the association before you buy.`,
-          'The Preserve at Bay Hill Estates is not on it either: there is a golf-course parcel inside its outline, held by a separate owner. Its 2008 declaration says owning a home there gives no right to use the golf property, so if golf matters to you, ask the club.',
+          'The Preserve at Bay Hill Estates is not on it either: there is a golf-course parcel inside its outline, held by a separate owner. Its 2008 declaration says owning a home there does not by itself give any right to use the golf property, so if golf matters to you, ask the club.',
         ],
         records: [OPERATOR_RECORD],
         links: [link('bay-hill-estates'), link('preserve-at-bay-hill-estates')],

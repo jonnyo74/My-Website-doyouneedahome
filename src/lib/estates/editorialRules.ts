@@ -260,7 +260,7 @@ export function comparisonCopy(c: Comparison): string[] {
     c.intro,
     ...c.takeaways.flatMap((t) => [t.title, t.text]),
     ...(c.suits ?? []).map((x) => x.text),
-    ...c.sections.flatMap((s) => [s.heading, ...s.paragraphs]),
+    ...c.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.links ?? []).map((l) => l.note ?? '')]),
   ]
 }
 

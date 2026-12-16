@@ -12,7 +12,7 @@
 // vacant). Tract R of Plat 2 (10.42 acres) is a tract inside the Pod 3 site plan, not
 // a homesite; the build script excludes it (NOT_HOMESITES). The Pod 3 owner is "one
 // developer and its principals"; no person or company is named for it (ruling R26).
-// Pod 3's 34 lots were platted in 2005; the 2025 approval re-lays them out, so the
+// Pod 3's 34 lots are already platted (no recording year is sourced, ruling V4); the 2025 approval re-lays them out, so the
 // page never calls them new or additional homesites, never implies they are for sale
 // one by one, and keeps the new-plat condition. No recorded document annexes Pod 3 to
 // the Bay Hill declaration by name, so that is a buyer question.
@@ -207,7 +207,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       title: 'Triple Stick Golf Club: a course being rebuilt',
       paragraphs: [
         'Golf is part of the landscape here: 194 of the 297 homesites touch the course land. That course is being rebuilt. The county’s 2026 aerial photos show bare, re-graded ground, so go and see for yourself what sits behind a home today.',
-        'The new course will be Triple Stick Golf Club, a private club with limited membership run by PGA National Members Club: 18 holes, par 70, designed by Love Golf Design. The operator’s page, checked December 16, 2026, says the course opens in late fall 2026 and that the clubhouse opening is anticipated in 2028, and it does not describe the course as open. Until then, it is a construction site.',
+        'The new course will be Triple Stick Golf Club, a private club with limited membership run by PGA National Members Club: 18 holes, par 70, designed by Love Golf Design. The operator’s page, checked December 16, 2026, says the course opens in late fall 2026 and that the clubhouse opening is anticipated in 2028, and it does not describe the course as open.',
         'The City has approved the course renovation. A change to the clubhouse plans was still in the City’s review as of December 15, 2026.',
       ],
       pointsHeading: 'What to check',
@@ -294,7 +294,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'The newest section',
       title: 'Room to grow: the approved plan for Pod 3',
       paragraphs: [
-        'Bay Hill Estates still has room to grow. Its newest section, known as Pod 3, was platted as lots in 2005, but no homes were built there. In July 2025, Palm Beach Gardens approved a new layout for that land: 34 single-family homesites, each at least an acre.',
+        'Bay Hill Estates still has room to grow. Its newest section, known as Pod 3, was already platted as lots, but no homes were built there. In July 2025, Palm Beach Gardens approved a new layout for that land: 34 single-family homesites, each at least an acre.',
         'Approved is not the same as built. No homes stand there yet, and the City requires a new plat, the recorded map of the lots, before any building permit for a house. The section has been held by one developer and its principals since 2023, so ask us what, if anything, is being offered there and when.',
         'The Pod 3 plan also includes preserve areas, a playground and pavilions, an emergency gate at 120th Avenue North, and a sewer system planned for Pod 3 only.',
       ],
@@ -307,7 +307,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
         {
           title: HOW_WE_KNOW,
           paragraphs: [
-            'The section is recorded as Stonewal Estates PUD Plat 3A, platted in 2005 (Plat Book 105, Page 57). On July 10, 2025, the City approved a revised site plan for Pod 3 in Resolution 46, 2025: 34 single-family sites on about 83 acres, with reconfigured lots, realigned roads, an upland preserve and a wetland preserve, an emergency entrance gate at 120th Avenue North, a playground, pavilions, and a mail kiosk or individual delivery.',
+            'The section is recorded as Stonewal Estates PUD Plat 3A (Plat Book 105, Page 57). On July 10, 2025, the City approved a revised site plan for Pod 3 in Resolution 46, 2025: 34 single-family sites on about 83 acres, with reconfigured lots, realigned roads, an upland preserve and a wetland preserve, an emergency entrance gate at 120th Avenue North, a playground, pavilions, and a mail kiosk or individual delivery.',
             'Pod 3’s approved standards apply to Pod 3 only: lots of at least 1 acre and at least 100 feet wide, lot coverage of up to 35%, and homes of up to 3 stories and 36 feet. In Pod 3, front setbacks are 25 feet, side setbacks the greater of 7.5 feet or 10% of the lot width, corner setbacks 20 feet and rear setbacks 10 feet.',
             'Pod 3 also has its own design guidelines, the Bayhill Estates Phase 3 Design Guidelines, with review by an architectural review committee. In Pod 3, homes of 5,000 square feet or more under air need NFPA 13D fire sprinklers, and the City requires a new plat for Pod 3 before any vertical building permit. The approved plans show a lift station and a force main for Pod 3 only.',
             'The association’s 2016 declaration defines its first phase as Plats 1 and 2 (§1.8, OR 28674/157). It lets other land join by a 60 percent vote of the members (§6.3, OR 28674/168), and calls for a separate sub-association for land outside the first phase (§6.1). Recorded documents that name Plat 3A include a 2003 easement and restrictive covenant deed (OR 14815/1057) and a 2008 covenant not to convey (OR 22826/818). None of the recorded documents cited here annexes Plat 3A to the declaration by name.',
@@ -374,14 +374,14 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Our checklist',
       title: 'What to check before you make an offer',
       paragraphs: [
-        'You have real choices here: an older house to renovate or a newer one. If a lot without a home does come up for sale, ask what design review and approvals apply before you plan a house. Whichever way you lean, read the declaration, building rules and the City’s approval for the development, ask for the septic records and, for many homesites, find out where the course runs.',
+        'You have real choices here: an older house to renovate or a newer one. If a lot without a home does come up for sale, ask what design review and approvals apply before you plan a house. Whichever way you lean, read the declaration, building rules and the City’s approval for the development, ask for any septic or wastewater records for the house and, for many homesites, find out where the course runs.',
         'On a house, ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. A survey shows where the lot lines, easements and setbacks fall, and where the lot meets the golf land. Curious about Pod 3? Ask whether its new plat has been approved, which design guidelines apply, and whether the sprinkler rule affects the house you have in mind.',
       ],
       pointsHeading: 'What to check',
       points: [
         { title: 'The declaration', text: 'The recorded covenants and every amendment, for building, outbuildings, animals, rentals and vehicles, and the architectural guidelines the association applies today.' },
         { title: 'The course', text: 'Where the rebuilt course runs beside the lot, and the club’s answer on any right, priority or obligation to join.' },
-        { title: 'The house', text: 'Permits, septic records, roof, windows, air conditioning and a full inspection.' },
+        { title: 'The house', text: 'Permits, any septic or wastewater records, roof, windows, air conditioning and a full inspection.' },
       ],
       links: [{ label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' }],
     },
@@ -411,7 +411,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     ],
     points: [
       { title: 'The lot', text: 'Acreage, whether it touches the golf land, any water or preserve behind it, and a current survey.' },
-      { title: 'Documents', text: 'Permits, septic records, a wind mitigation report and the association’s documents.' },
+      { title: 'Documents', text: 'Permits, any septic or wastewater records for the house, a wind mitigation report and the association’s documents.' },
       { title: 'Updates', text: 'Roof, impact windows and doors, air conditioning, kitchen and baths, with dates.' },
       { title: 'Comparable sales', text: 'Sales from inside Bay Hill Estates, adjusted for the lot, the course, age and condition.' },
     ],
@@ -475,7 +475,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'What is Pod 3 in Bay Hill Estates?',
-      a: 'Pod 3 is the newest section of Bay Hill Estates. Its land was platted as lots in 2005, but no homes were built. In July 2025 the City approved a new layout for it: 34 single-family homesites, each at least an acre. The City requires a new plat before any building permit for a house there. One developer and its principals have held the section since 2023, and whether its homesites will come under the Bay Hill declaration is a question to ask.',
+      a: 'Pod 3 is the newest section of Bay Hill Estates. Its land was already platted as lots, but no homes were built there. In July 2025 the City approved a new layout for it: 34 single-family homesites, each at least an acre. The City requires a new plat before any building permit for a house there. One developer and its principals have held the section since 2023, and whether its homesites will come under the Bay Hill declaration is a question to ask.',
     },
     {
       q: 'Can I build a new home in Bay Hill Estates?',
