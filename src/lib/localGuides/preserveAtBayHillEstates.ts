@@ -25,7 +25,8 @@
 import { BAY_HILL_ESTATES_BOUNDARY } from '../estates/geometry/bay-hill-estates.ts'
 import { PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY } from '../estates/geometry/preserve-at-bay-hill-estates.ts'
 import { RUSTIC_LAKES_BOUNDARY } from '../estates/geometry/rustic-lakes.ts'
-import { HUB_PATH } from '../estates/hub.ts'
+import { getEstate } from '../estates/facts.ts'
+import { HUB_PATH, lifestyleLabel } from '../estates/hub.ts'
 import { estateFactSources, estateJurisdictionRow, estateQuickFacts } from '../estates/quickFacts.ts'
 import { ESTATE_SCOPES } from '../estates/scopes.ts'
 import { SOURCES } from '../estates/sources.ts'
@@ -34,6 +35,11 @@ import type { LocalGuide } from './types.ts'
 
 const SLUG = 'preserve-at-bay-hill-estates'
 const SCOPES = ESTATE_SCOPES[SLUG]
+const ESTATE = getEstate(SLUG)!
+/** Hub category names, quoted: they are names, read mid-sentence. */
+const CATEGORIES = ESTATE.lifestyles.map((l) => `“${lifestyleLabel(l.key)}”`)
+
+const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`)
 
 export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   slug: SLUG,
@@ -90,7 +96,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
         'These are roomy houses. A typical home has about 4,100 square feet of living area, and you will find both one-story and two-story homes.',
         'Lots are about half an acre, roughly half what you would get next door in Bay Hill Estates. Before you picture a pool or an outdoor kitchen, check the survey and the association’s rules.',
         'Because the houses were built within a few years of each other, look closely at updates, condition and what you see out back.',
-        'Our estates and acreage hub puts The Preserve beside Bay Hill Estates and the other estate communities in our guides.',
+        `On our estates and acreage hub, The Preserve is listed under ${list(CATEGORIES)}, beside Bay Hill Estates and the other estate communities in our guides.`,
       ],
       points: [
         { title: 'Living area', text: 'About 2,839 to 6,680 square feet, with a median of about 4,100.' },

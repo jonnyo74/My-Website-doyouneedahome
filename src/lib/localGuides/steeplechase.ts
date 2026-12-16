@@ -188,7 +188,7 @@ export const STEEPLECHASE: LocalGuide = {
       links: [
         { label: 'BallenIsles membership guide', href: '/communities/ballen-isles' },
         { label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: 'Acreage near Northlake Boulevard where a private stable is a listed use' },
-        { label: 'Estates without mandatory golf membership', href: `${HUB_PATH}/estates-without-mandatory-golf-membership` },
+        { label: 'Estates without an on-site golf course', href: `${HUB_PATH}/estates-without-mandatory-golf-membership` },
       ],
     },
     {

@@ -232,7 +232,7 @@ export const RUSTIC_LAKES: LocalGuide = {
         'Bay Hill Estates, next door, is guard-gated on lots with a median of 1.00 acre, and a golf course is being rebuilt through it. The Preserve at Bay Hill Estates, also next door, has lots with a median of 0.54 acre and homes from 2008 to 2016. Further east, Horseshoe Acres and Steeplechase sit on lots of about an acre in the RE district, where a private stable is not a listed use.',
       ],
       links: [
-        { label: 'Estates without mandatory golf membership', href: `${HUB_PATH}/estates-without-mandatory-golf-membership` },
+        { label: 'Estates without an on-site golf course', href: `${HUB_PATH}/estates-without-mandatory-golf-membership` },
         { label: 'All estate and acreage communities', href: HUB_PATH },
       ],
     },

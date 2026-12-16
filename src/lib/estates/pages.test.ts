@@ -219,12 +219,8 @@ describe('flagship pages', () => {
 
   it('quote the hub category names mid-sentence', () => {
     for (const slug of PAGES) {
-      // Only The Preserve's facts support no hub category; it alone has no category line.
-      if (getEstate(slug)!.lifestyles.length === 0) {
-        assert.equal(slug, 'preserve-at-bay-hill-estates', `${slug} is the only page allowed no hub category`)
-        assert.ok(!strings(guide(slug)).some((s) => s.startsWith('On our estates and acreage hub')), `${slug}: no category line`)
-        continue
-      }
+      // Every flagship now has a category (Task 2: The Preserve is "Newer homes on half-acre-plus lots").
+      assert.ok(getEstate(slug)!.lifestyles.length > 0, `${slug} has a hub category`)
       const line = strings(guide(slug)).find((s) => s.startsWith('On our estates and acreage hub'))
       assert.ok(line, `${slug} category line`)
       for (const l of getEstate(slug)!.lifestyles) assert.ok(line.includes(`“${lifestyleLabel(l.key)}”`), `${slug}: ${line}`)

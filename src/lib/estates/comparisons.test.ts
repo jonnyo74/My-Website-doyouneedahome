@@ -144,21 +144,51 @@ describe('head-to-heads', () => {
   })
 })
 
-describe('theme 9: estates without mandatory golf membership (ruling R22)', () => {
-  it('every member has a sourced golf requirement of none or optional', () => {
+describe('theme 9: estates without an on-site golf course (Task 2; was ruling R22)', () => {
+  it('every member has a sourced golf requirement of none (no course inside its outline)', () => {
     for (const s of theme().members!) {
       const golf = renderable(getEstate(s)!, 'golf')
       assert.ok(golf, `${s} has a renderable golf fact`)
-      assert.ok(golf.value.requirement === 'none' || golf.value.requirement === 'optional', `${s}: ${golf.value.requirement}`)
+      assert.equal(golf.value.requirement, 'none', s)
     }
   })
 
-  it('lists every row that qualifies, and no other', () => {
-    const qualifying = ESTATES.filter((c) => {
-      const r = renderable(c, 'golf')?.value.requirement
-      return r === 'none' || r === 'optional'
-    }).map((c) => c.slug)
-    assert.deepEqual([...theme().members!].sort(), qualifying.sort())
+  it('members are exactly the flagship rows whose golf requirement is none, in hub order', () => {
+    const qualifying = ESTATES.filter((c) => c.kind === 'flagship' && renderable(c, 'golf')?.value.requirement === 'none').map((c) => c.slug)
+    assert.deepEqual(theme().members, qualifying)
+    assert.deepEqual(theme().members, ['steeplechase', 'horseshoe-acres', 'rustic-lakes'])
+  })
+
+  it('no member has a course: an optional-membership course does not qualify', () => {
+    for (const s of theme().members!) {
+      const g = renderable(getEstate(s)!, 'golf')!.value
+      assert.equal(g.course, undefined, s)
+      assert.notEqual(g.requirement, 'optional', s)
+    }
+  })
+
+  it('title, h1 and meta say "Without an On-Site Golf Course"; the slug is unchanged', () => {
+    const t = theme()
+    assert.equal(t.slug, 'estates-without-mandatory-golf-membership')
+    assert.equal(t.title, 'Estates Without an On-Site Golf Course')
+    assert.equal(t.h1, 'Palm Beach County Estates Without an On-Site Golf Course')
+    assert.equal(t.meta.title, 'Palm Beach County Estates Without an On-Site Golf Course')
+    assert.match(t.meta.description, /no golf course inside|on-site golf course/i)
+  })
+
+  it('no "mandatory golf" wording in the theme, in any link label to it, or in the guide links', () => {
+    for (const x of strings(theme())) assert.doesNotMatch(x, /mandatory golf/i, x)
+    const toTheme = (links: { label: string; href: string }[]) => links.filter((l) => l.href === comparisonPath(THEME))
+    for (const c of COMPARISONS) {
+      for (const l of toTheme(c.sections.flatMap((s) => s.links ?? []))) assert.equal(l.label, 'Estates without an on-site golf course', c.slug)
+    }
+    for (const slug of ['steeplechase', 'rustic-lakes', 'bay-hill-estates']) {
+      const g = guide(slug)
+      const links = toTheme(g.sections.flatMap((s) => s.links ?? []))
+      assert.ok(links.length > 0, `${slug} links the golf theme`)
+      for (const l of links) assert.equal(l.label, 'Estates without an on-site golf course', slug)
+      for (const x of strings(g)) assert.doesNotMatch(x, /mandatory golf/i, `${slug}: ${x}`)
+    }
   })
 
   it('Bay Hill Estates, The Preserve and required-membership clubs are not members', () => {

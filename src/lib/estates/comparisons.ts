@@ -1,5 +1,6 @@
 // Estates & acreage comparisons, at /palm-beach-county-estates-and-acreage/<slug>.
-// Batch 1: three head-to-heads and theme 9 (estates without mandatory golf membership).
+// Batch 1: three head-to-heads and theme 9 (estates without an on-site golf course;
+// the slug keeps its original wording).
 //
 // RULES FOR THIS FILE
 //  * Every claim comes from docs/estates-acreage-research.md or the fact table
@@ -21,15 +22,16 @@
 //    Steeplechase and Bay Hill Estates are called gated. Pre-2020 facts carry their
 //    year. Rustic Lakes figures read "about". The City's PUD name for Bay Hill and
 //    The Preserve together stays out; The Preserve's plat name appears as on its page.
-//  * Theme 9 members (ruling R22): only rows whose golf fact has a sourced
-//    requirement of 'none' or 'optional'. 'none' is worded "no golf course inside
-//    the community", never "no membership required".
+//  * Theme 9 members (Task 2, replacing ruling R22): exactly the flagship rows whose
+//    golf fact has a sourced requirement of 'none', no course inside the outline. A
+//    course with optional membership is still a course, so it is not a member. 'none'
+//    is worded "no golf course inside the community", never "no membership required".
 //
 // Addition to the plan's interface: `sources` (the source ids the narrative draws on,
 // beyond the table's own cells) and optional `links` on a section.
 
 import { HUB_PATH as CLUBS_HUB_PATH } from '../countryClubs.ts'
-import { getEstate, renderable, type EstateCommunity, type EstateFacts } from './facts.ts'
+import { ESTATES, getEstate, renderable, type EstateCommunity, type EstateFacts } from './facts.ts'
 import { HUB_PATH } from './hub.ts'
 import { estateFactRows, estateJurisdictionRow } from './quickFacts.ts'
 import type { SourceId } from './sources.ts'
@@ -112,8 +114,8 @@ const HUB_LINK = { label: 'All estate and acreage communities', href: HUB_PATH }
 // ── Theme 9 ──────────────────────────────────────────────────────────────────
 const NO_GOLF_SLUG = 'estates-without-mandatory-golf-membership'
 
-/** Rows whose golf fact has a sourced requirement of 'none' or 'optional' (ruling R22), in hub order. */
-const NO_GOLF_MEMBERS = ['steeplechase', 'horseshoe-acres', 'rustic-lakes']
+/** Flagship rows with no golf course inside: a sourced golf requirement of 'none', in hub order. */
+const NO_GOLF_MEMBERS = ESTATES.filter((c) => c.kind === 'flagship' && renderable(c, 'golf')?.value.requirement === 'none').map((c) => c.slug)
 
 const bears = getEstate('bears-club')
 
@@ -316,7 +318,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           'Each guide shows what it is like there, the map, the homes and land for sale now and recent sales. The estates hub puts both beside the other estate communities we cover.',
         ],
-        links: [link('steeplechase'), link('horseshoe-acres'), HUB_LINK, { label: 'Steeplechase vs Bay Hill Estates', href: comparisonPath('steeplechase-vs-bay-hill-estates') }, { label: 'Estates without mandatory golf membership', href: comparisonPath(NO_GOLF_SLUG) }],
+        links: [link('steeplechase'), link('horseshoe-acres'), HUB_LINK, { label: 'Steeplechase vs Bay Hill Estates', href: comparisonPath('steeplechase-vs-bay-hill-estates') }, { label: 'Estates without an on-site golf course', href: comparisonPath(NO_GOLF_SLUG) }],
       },
     ],
     sources: ['pao-parcels', 'pbc-plats', 'oppaga-snid', 'pbg-snid', 'pbg-hoa-list', 'pbg-zoning-map', 'pbg-code-78-159', 'sua-lcrr', 'flwmi', 'pbc-roads', 'osrm'],
@@ -431,18 +433,18 @@ export const COMPARISONS: Comparison[] = [
     a: NO_GOLF_MEMBERS[0],
     theme: 'no-mandatory-golf',
     members: NO_GOLF_MEMBERS,
-    title: 'Estates Without Mandatory Golf Membership',
-    h1: 'Palm Beach County Estates Without Mandatory Golf Membership',
+    title: 'Estates Without an On-Site Golf Course',
+    h1: 'Palm Beach County Estates Without an On-Site Golf Course',
     meta: {
-      title: 'Palm Beach County Estates Without Mandatory Golf Membership',
+      title: 'Palm Beach County Estates Without an On-Site Golf Course',
       description:
-        'Large-lot Palm Beach Gardens communities with no golf course inside: Steeplechase, Horseshoe Acres and Rustic Lakes compared, and where golf is a question.',
+        'Large-lot Palm Beach Gardens communities with no on-site golf course: Steeplechase, Horseshoe Acres and Rustic Lakes compared, and where golf is a question.',
     },
     intro: `Want land without a golf club attached to the neighborhood? Of the communities on our estates and acreage hub, ${NO_GOLF_MEMBERS.length} have no golf course inside the community: ${list(NO_GOLF_MEMBERS.map((s) => fx(s).name))}. They feel quite different from one another, from a guard gate and lots of about an acre to lots of about five acres where a private stable is permitted. Here is who each one suits, and where golf is still a question to ask.`,
     takeaways: [
       {
         title: 'What gets a community on this list',
-        text: 'Either there is no golf course inside the community, or there is one and its membership is published as optional. All three here have no course inside.',
+        text: 'There is no golf course inside the community; a course with optional membership still keeps a community off. All three here have no course inside.',
       },
       {
         title: 'Three ways to live on land',
@@ -459,10 +461,10 @@ export const COMPARISONS: Comparison[] = [
     ],
     sections: [
       {
-        heading: 'What “without mandatory golf membership” means here',
+        heading: 'What “without an on-site golf course” means here',
         paragraphs: [
-          'We list a community here only when there is no golf course inside it, or when a course’s membership is published as optional. None of the communities in this first group falls in the second case.',
-          'Where membership is required, or where a course lies inside and the terms for homeowners are not published, the community stays off the list. Settle that question before you make an offer.',
+          'We list a community here only when there is no golf course inside it.',
+          'Where a course lies inside, the community stays off the list, whether membership is required, optional or not published for homeowners. Settle that question before you make an offer.',
           'With no golf course inside, there is no course to back up to and no rebuild to wait on. The association’s documents still govern the lot, so ask whether any club membership, social membership or other charge comes with it.',
         ],
         records: [

@@ -5,7 +5,7 @@ import { btnGhostDark, btnOutline, btnPrimary, card, eyebrow, h2, lead, section,
 import EstatesShortlistInquiry from '@/components/estates/EstatesShortlistInquiry'
 import EstatesTable from '@/components/estates/EstatesTable'
 import { HUB_PATH as CLUBS_HUB_PATH } from '@/lib/countryClubs'
-import { HUB_ASK_ID, HUB_LEAD_NAME, HUB_PATH, LIFESTYLES } from '@/lib/estates/hub'
+import { HUB_ASK_ID, HUB_LEAD_NAME, HUB_PATH, LIFESTYLES, numberWord } from '@/lib/estates/hub'
 import { comparisonPath, publishedComparisons } from '@/lib/estates/comparisons'
 import { COLUMNS, hubRows, hubSourceGroups, rowsIn } from '@/lib/estates/table'
 import { SITE_URL } from '@/lib/site'
@@ -22,6 +22,10 @@ const REVIEWED = { text: 'December 15, 2026', iso: '2026-12-15' }
 const RECORDS = 'December 14, 2026'
 
 const PAGE = `${SITE_URL}${HUB_PATH}`
+
+/** How many lifestyle categories there are, in words: the heading and the filter note count them. */
+const CATEGORY_COUNT = numberWord(LIFESTYLES.length)
+const KINDS = `${CATEGORY_COUNT.charAt(0).toUpperCase()}${CATEGORY_COUNT.slice(1)} kinds of estate living`
 
 const STARTS: { want: string; text: string; slugs: string[] }[] = [
   {
@@ -57,7 +61,7 @@ const STARTS: { want: string; text: string; slugs: string[] }[] = [
 ]
 
 const JUMP: [string, string][] = [
-  ['#lifestyles', 'Six kinds of estate living'],
+  ['#lifestyles', KINDS],
   ['#start', 'Where to start'],
   ['#compare', 'Comparison table'],
   ['#more', 'More to compare'],
@@ -137,14 +141,14 @@ export default function EstatesHub() {
         </div>
       </section>
 
-      {/* The six categories */}
+      {/* The lifestyle categories */}
       <section id="lifestyles" className={`scroll-mt-24 ${section}`} aria-labelledby="ea-lifestyles">
         <div className={wrap}>
           <p className={eyebrow}>Start here</p>
-          <h2 id="ea-lifestyles" className={h2}>Six kinds of estate living</h2>
+          <h2 id="ea-lifestyles" className={h2}>{KINDS}</h2>
           <p className={lead}>
             Start with how you want to live. Many communities fit more than one of these, and the table below filters
-            on the same six.
+            on the same {CATEGORY_COUNT}.
           </p>
           <details className="group mt-4">
             <summary className={summaryCls}>How a community gets into a category</summary>
@@ -214,9 +218,8 @@ export default function EstatesHub() {
           <p className={eyebrow}>Side by side</p>
           <h2 id="ea-compare" className={h2}>Gates, golf, horses, lots, water and listings</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Tick what matters to you and the table keeps only the communities that match all of it. Scroll sideways on
-            a phone. Where you see “Ask us”, the answer depends on the home you are considering; tap it to send us the
-            question.
+            Tick what matters to you and the table keeps only the communities that match all of it.
+            Where you see “Ask us”, the answer depends on the home you are considering; tap it to send us the question.
           </p>
           <div className="mt-6">
             <EstatesTable rows={rows} columns={COLUMNS} />

@@ -18,7 +18,7 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 /** A count in words up to ten, as a numeral above. */
 export const numberWord = (n: number) => WORDS[n] ?? String(n)
 
-export type Lifestyle = 'rural-acreage' | 'gated-estate' | 'equestrian' | 'large-lot-golf' | 'established-acreage' | 'land-custom'
+export type Lifestyle = 'rural-acreage' | 'gated-estate' | 'equestrian' | 'large-lot-golf' | 'established-acreage' | 'newer-large-lot' | 'land-custom'
 
 /** Labels are fixed by the plan; they become `Lifestyle: <label>` CRM tags. Keep them stable. */
 export const LIFESTYLES: { key: Lifestyle; label: string; blurb: string }[] = [
@@ -48,6 +48,12 @@ export const LIFESTYLES: { key: Lifestyle; label: string; blurb: string }[] = [
     label: 'Established residential acreage',
     // The rule (facts.ts deriveLifestyles): oldest recorded home built in or before 1990, median lot of half an acre or more.
     blurb: 'Settled neighborhoods where homes from different decades sit side by side. The oldest were built in 1990 or earlier, with a median lot of half an acre or more.',
+  },
+  {
+    key: 'newer-large-lot',
+    label: 'Newer homes on half-acre-plus lots',
+    // The rule (facts.ts deriveLifestyles): oldest recorded home built in 2000 or later, median lot of half an acre or more.
+    blurb: 'Neighborhoods where even the oldest recorded home was built in 2000 or later, with a median lot of half an acre or more.',
   },
   {
     key: 'land-custom',

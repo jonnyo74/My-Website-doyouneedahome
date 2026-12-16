@@ -167,7 +167,8 @@ export function filterKeys(c: EstateCommunity): FilterKeys {
   const gate = renderable(c, 'gate')?.value
   const associationFact = renderable(c, 'association')
   const association = associationFact?.value.type
-  const golf = renderable(c, 'golf')?.value.requirement
+  const golfFact = renderable(c, 'golf')
+  const golf = golfFact?.value.requirement
   const equestrian = renderable(c, 'equestrian')?.value
   const water = renderable(c, 'water')?.value
   return {
@@ -178,6 +179,9 @@ export function filterKeys(c: EstateCommunity): FilterKeys {
     // 'none' is no course inside the community: no golf membership to require.
     // A course with no published terms (Bay Hill Estates) is neither.
     ...(golf && { golfRequired: golf === 'required' }),
+    // Any golf fact says whether a course lies inside: every requirement but 'none'
+    // (Bay Hill's course with no published terms included). No golf fact, no key.
+    ...(golfFact && { onSiteCourse: golfFact.value.requirement !== 'none' }),
     ...(equestrian && { equestrian: equestrian !== 'not-allowed' }),
     // Wells and public water together (Rustic Lakes) are neither "public water" nor "wells".
     ...(water && water !== 'mixed' && { publicWater: water === 'public' }),

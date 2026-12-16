@@ -159,6 +159,8 @@ export { LAND_CUSTOM_MIN_VACANT }
 export const RURAL_MIN_MEDIAN_ACRES = 2
 /** established-acreage: the oldest recorded home was built in or before this year. */
 export const ESTABLISHED_MAX_FIRST_BUILT = 1990
+/** newer-large-lot: the oldest recorded home was built in or after this year. */
+export const NEWER_MIN_FIRST_BUILT = 2000
 /** large-lot-golf, and the floor for any acreage category: median lot of at least this many acres. */
 export const LARGE_LOT_MIN_MEDIAN_ACRES = 0.5
 /** gated-estate: a guard or gate fact and a median lot of at least this many acres. */
@@ -174,6 +176,7 @@ export const GATED_ESTATE_MIN_MEDIAN_ACRES = 1
  *                        a golf fact that names a course qualifies only with its status recorded
  *                        (open, under construction or planned), so copy can say which
  *   established-acreage  oldest home ≤ ESTABLISHED_MAX_FIRST_BUILT and median ≥ LARGE_LOT_MIN_MEDIAN_ACRES
+ *   newer-large-lot      oldest home ≥ NEWER_MIN_FIRST_BUILT and median ≥ LARGE_LOT_MIN_MEDIAN_ACRES
  *   land-custom          lots without a recorded home ≥ LAND_CUSTOM_MIN_VACANT, or a custom-build fact
  */
 export function deriveLifestyles(f: EstateFacts): EstateCommunity['lifestyles'] {
@@ -185,6 +188,7 @@ export function deriveLifestyles(f: EstateFacts): EstateCommunity['lifestyles'] 
   const golfStated = f.golf && f.golf.value.requirement !== 'none' && (!f.golf.value.course || f.golf.value.status)
   if (golfStated && median >= LARGE_LOT_MIN_MEDIAN_ACRES) out.push({ key: 'large-lot-golf', because: 'golf' })
   if (f.yearBuilt && f.yearBuilt.value.min <= ESTABLISHED_MAX_FIRST_BUILT && median >= LARGE_LOT_MIN_MEDIAN_ACRES) out.push({ key: 'established-acreage', because: 'yearBuilt' })
+  if (f.yearBuilt && f.yearBuilt.value.min >= NEWER_MIN_FIRST_BUILT && median >= LARGE_LOT_MIN_MEDIAN_ACRES) out.push({ key: 'newer-large-lot', because: 'yearBuilt' })
   if (f.customBuild?.value === true) out.push({ key: 'land-custom', because: 'customBuild' })
   else if ((f.lots?.value.vacant ?? 0) >= LAND_CUSTOM_MIN_VACANT) out.push({ key: 'land-custom', because: 'lots' })
   return out
@@ -352,8 +356,8 @@ const FLAGSHIPS: EstateCommunity[] = [
     name: 'The Preserve at Bay Hill Estates',
     mailingCity: 'West Palm Beach',
     zip: '33412',
-    // No gate fact, no course tied to it by a primary source, no vacant lots, and homes
-    // from 2008 on: no category applies. No equestrian fact: the City and the County treat
+    // No gate fact, no course tied to it by a primary source and no vacant lots. Homes
+    // from 2008 on, on a median lot of 0.54 acre: newer-large-lot. No equestrian fact: the City and the County treat
     // it as Phase II of the Bay Hill Estates PUD (own plat, PB 110/16; own association),
     // whose approval governs uses.
     facts: {

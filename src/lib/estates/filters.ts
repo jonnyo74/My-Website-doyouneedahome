@@ -14,6 +14,7 @@ export type Filters = {
   gated?: boolean
   association?: 'mandatory' | 'voluntary' | 'none'
   golfRequired?: boolean
+  onSiteCourse?: boolean
   equestrian?: boolean
   publicWater?: boolean
 }
@@ -26,6 +27,8 @@ export interface FilterKeys {
   hasAssociation?: boolean
   association?: 'mandatory' | 'voluntary' | 'none'
   golfRequired?: boolean
+  /** A golf course lies inside the community's outline: requirement other than 'none'. Absent with no golf fact. */
+  onSiteCourse?: boolean
   equestrian?: boolean
   publicWater?: boolean
 }
@@ -47,13 +50,13 @@ export const TOGGLES: { id: string; label: string; key: ToggleKey; set: Partial<
   { id: 'association-voluntary', label: 'Voluntary association', key: 'association', set: { association: 'voluntary' } },
   { id: 'association-none', label: 'No association', key: 'association', set: { association: 'none' } },
   { id: 'golf-required', label: 'Golf membership required', key: 'golfRequired', set: { golfRequired: true } },
-  { id: 'golf-not-required', label: 'No mandatory golf membership', key: 'golfRequired', set: { golfRequired: false } },
+  { id: 'no-onsite-course', label: 'No on-site golf course', key: 'onSiteCourse', set: { onSiteCourse: false } },
   { id: 'stable', label: 'Private stable permitted', key: 'equestrian', set: { equestrian: true } },
   { id: 'public-water', label: 'Public water', key: 'publicWater', set: { publicWater: true } },
   { id: 'wells', label: 'Private wells', key: 'publicWater', set: { publicWater: false } },
 ]
 
-const TOGGLE_KEYS: ToggleKey[] = ['gated', 'association', 'golfRequired', 'equestrian', 'publicWater']
+const TOGGLE_KEYS: ToggleKey[] = ['gated', 'association', 'golfRequired', 'onSiteCourse', 'equestrian', 'publicWater']
 
 /** AND across every filter set: each ticked lifestyle, and each toggle's exact value. */
 export function matches(k: FilterKeys, f: Filters): boolean {

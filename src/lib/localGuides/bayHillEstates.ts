@@ -361,7 +361,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
         { label: 'Horseshoe Acres', href: '/communities/horseshoe-acres', note: 'Larger lots beside Steeplechase' },
         { label: 'Steeplechase vs Bay Hill Estates', href: `${HUB_PATH}/steeplechase-vs-bay-hill-estates` },
         { label: 'Bay Hill Estates vs The Preserve at Bay Hill Estates', href: COMPARE_PRESERVE },
-        { label: 'Estates without mandatory golf membership', href: `${HUB_PATH}/estates-without-mandatory-golf-membership` },
+        { label: 'Estates without an on-site golf course', href: `${HUB_PATH}/estates-without-mandatory-golf-membership` },
         { label: 'All estate and acreage communities', href: HUB_PATH },
       ],
     },

@@ -3,12 +3,13 @@
 // with no source shows "Ask us" and never a blank, "unknown" or "unconfirmed".
 
 import assert from 'node:assert/strict'
+import { register } from 'node:module'
 import { describe, it } from 'node:test'
 import fixture from '../../../scripts/fixtures/estates-ylopo-2026-12-15.json' with { type: 'json' }
 import { CARD_LIMIT, MAX_SCOPE_PAGES, readScopePages, type PagedOutcome, type ProviderListing } from '../abacoaScopes.ts'
 import { countText } from './counts.ts'
 import { ESTATES, getEstate, type EstateCommunity } from './facts.ts'
-import { ESTABLISHED_MAX_FIRST_BUILT, GATED_ESTATE_MIN_MEDIAN_ACRES, LAND_CUSTOM_MIN_VACANT, LARGE_LOT_MIN_MEDIAN_ACRES } from './facts.ts'
+import { ESTABLISHED_MAX_FIRST_BUILT, GATED_ESTATE_MIN_MEDIAN_ACRES, LAND_CUSTOM_MIN_VACANT, LARGE_LOT_MIN_MEDIAN_ACRES, NEWER_MIN_FIRST_BUILT } from './facts.ts'
 import { LIFESTYLES, numberWord, type Lifestyle } from './hub.ts'
 import { createReadQueue } from './readQueue.ts'
 import { sortRows, type SortKey } from './sort.ts'
@@ -86,29 +87,57 @@ describe('estates hub table: filterRows', () => {
   it('toggles are ANDed with the lifestyles and with each other', () => {
     assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: ['established-acreage'], gated: true })), ['bay-hill-estates', 'steeplechase'])
     assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: [], gated: true, publicWater: true })), ['bay-hill-estates', 'steeplechase'])
-    assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: ['land-custom'], golfRequired: false })), ['rustic-lakes', 'steeplechase'])
+    assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: ['land-custom'], onSiteCourse: false })), ['rustic-lakes', 'steeplechase'])
   })
 
-  it('The Preserve (no category) drops out as soon as any lifestyle is ticked', () => {
-    for (const l of LIFESTYLES) {
+  it('The Preserve is in newer-large-lot only: it drops out as soon as any other lifestyle is ticked', () => {
+    assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: ['newer-large-lot'] })), ['preserve-at-bay-hill-estates'])
+    for (const l of LIFESTYLES.filter((l) => l.key !== 'newer-large-lot')) {
       assert.ok(!filterRows(ESTATES, { lifestyles: [l.key] }).some((r) => r.slug === 'preserve-at-bay-hill-estates'), l.key)
     }
   })
 
   it('a row missing the fact matches neither side of a filter on it', () => {
-    // Horseshoe Acres has no gate fact; Bay Hill Estates has a course with no published requirement.
+    // Horseshoe Acres has no gate fact; Bay Hill Estates has a course with no published requirement;
+    // The Preserve has no golf fact, so it is neither "on-site course" nor "no on-site course".
     assert.ok(!filterRows(ESTATES, { lifestyles: [], gated: true }).some((r) => r.slug === 'horseshoe-acres'))
     assert.ok(!filterRows(ESTATES, { lifestyles: [], gated: false }).some((r) => r.slug === 'horseshoe-acres'))
     assert.ok(!filterRows(ESTATES, { lifestyles: [], golfRequired: true }).some((r) => r.slug === 'bay-hill-estates'))
     assert.ok(!filterRows(ESTATES, { lifestyles: [], golfRequired: false }).some((r) => r.slug === 'bay-hill-estates'))
+    assert.ok(!filterRows(ESTATES, { lifestyles: [], onSiteCourse: true }).some((r) => r.slug === 'preserve-at-bay-hill-estates'))
+    assert.ok(!filterRows(ESTATES, { lifestyles: [], onSiteCourse: false }).some((r) => r.slug === 'preserve-at-bay-hill-estates'))
+    assert.equal(filterKeys(est('preserve-at-bay-hill-estates')).onSiteCourse, undefined)
     // Rustic Lakes is wells and public water: neither "public water" nor "wells".
     assert.ok(!filterRows(ESTATES, { lifestyles: [], publicWater: true }).some((r) => r.slug === 'rustic-lakes'))
     assert.ok(!filterRows(ESTATES, { lifestyles: [], publicWater: false }).some((r) => r.slug === 'rustic-lakes'))
   })
 
-  it('golf membership: required is The Bear’s Club; not required is the communities with no course inside', () => {
+  it('golf: membership required is The Bear’s Club; no on-site course is the communities with no course inside', () => {
     assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: [], golfRequired: true })), ['bears-club'])
-    assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: [], golfRequired: false })), ['horseshoe-acres', 'rustic-lakes', 'steeplechase'])
+    assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: [], onSiteCourse: false })), ['horseshoe-acres', 'rustic-lakes', 'steeplechase'])
+    assert.deepEqual(slugs(filterRows(ESTATES, { lifestyles: [], onSiteCourse: true })), ['bay-hill-estates', 'bears-club'])
+  })
+
+  it('the no-onsite-course toggle excludes every row with a course, whatever its membership terms', () => {
+    const t = TOGGLES.find((t) => t.id === 'no-onsite-course')!
+    assert.deepEqual(t, { id: 'no-onsite-course', label: 'No on-site golf course', key: 'onSiteCourse', set: { onSiteCourse: false } })
+    const kept = filterRows(ESTATES, { lifestyles: [], ...t.set })
+    for (const c of ESTATES) {
+      const g = c.facts.golf?.value
+      if (g && g.requirement !== 'none') assert.ok(!kept.includes(c), `${c.slug} has a course`)
+    }
+    for (const c of kept) assert.equal(c.facts.golf?.value.requirement, 'none', c.slug)
+    // A synthetic optional-membership course is a course: excluded.
+    const c = est('horseshoe-acres')
+    const optional: EstateCommunity = { ...c, facts: { ...c.facts, golf: { value: { requirement: 'optional' }, source: 'pao-parcels', asOf: '2026-12-14' } } }
+    assert.equal(filterKeys(optional).onSiteCourse, true)
+    assert.deepEqual(filterRows([optional], { lifestyles: [], ...t.set }), [])
+  })
+
+  it('golf toggles: "Golf membership required" unchanged; no "mandatory golf" label anywhere', () => {
+    assert.deepEqual(TOGGLES.find((t) => t.id === 'golf-required'), { id: 'golf-required', label: 'Golf membership required', key: 'golfRequired', set: { golfRequired: true } })
+    assert.ok(!TOGGLES.some((t) => t.id === 'golf-not-required'))
+    for (const t of TOGGLES) assert.doesNotMatch(t.label, /mandatory golf/i, t.id)
   })
 
   it('equestrian + large-lot golf matches nothing on batch-1 data (Review Focus 5)', () => {
@@ -138,7 +167,7 @@ describe('estates hub table: toggles', () => {
 
   it('on batch-1 data: gate, both golf sides, stable and public water render; no association toggle', () => {
     const shown = availableToggles(hubRows().map((r) => r.keys)).map((t) => t.id)
-    assert.deepEqual(shown.sort(), ['gated', 'golf-not-required', 'golf-required', 'public-water', 'stable'].sort())
+    assert.deepEqual(shown.sort(), ['gated', 'golf-required', 'no-onsite-course', 'public-water', 'stable'].sort())
     // Ruling R27: only Bay Hill Estates has a sourced type (2002 articles); a toggle would
     // imply the other associations are not mandatory.
     assert.ok(!shown.some((id) => id.startsWith('association')), 'not every association row has a sourced type')
@@ -494,6 +523,9 @@ describe('estates hub: shared cache and blurbs', () => {
     assert.match(blurb('established-acreage'), /median lot of half an acre or more/)
     assert.doesNotMatch(blurb('established-acreage'), /about an acre/)
     assert.match(blurb('gated-estate'), /median lot is an acre or more/)
+    assert.equal(NEWER_MIN_FIRST_BUILT, 2000)
+    assert.match(blurb('newer-large-lot'), new RegExp(`\\b${NEWER_MIN_FIRST_BUILT} or later\\b`))
+    assert.match(blurb('newer-large-lot'), /median lot of half an acre or more/)
   })
 
   it('the land-custom blurb takes its threshold from LAND_CUSTOM_MIN_VACANT and the build’s wording (R30)', () => {
@@ -504,5 +536,113 @@ describe('estates hub: shared cache and blurbs', () => {
     assert.equal(numberWord(1), 'one')
     assert.equal(numberWord(10), 'ten')
     assert.equal(numberWord(12), '12')
+  })
+})
+
+// ── Phone cards (Task 2) ─────────────────────────────────────────────────────
+// The client table is .tsx: the test hooks resolve `@/` and transpile TSX
+// (scripts/test-alias-hooks.mjs). Effects never run in a static render, so no
+// listing read is made and nothing touches the network.
+register('../../../scripts/test-alias-hooks.mjs', import.meta.url)
+
+describe('estates hub: phone cards and the shared status line', async () => {
+  const React = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const { default: EstatesTable } = await import('../../components/estates/EstatesTable.tsx')
+  const rows = hubRows()
+  const render = (initialFilters?: Filters) => renderToStaticMarkup(React.createElement(EstatesTable, { rows, columns: COLUMNS, initialFilters }))
+  const decode = (h: string) => h.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  const between = (html: string, open: RegExp, close: string) => {
+    const m = open.exec(html)
+    assert.ok(m, `no match for ${open}`)
+    const start = m.index
+    return html.slice(start, html.indexOf(close, start) + close.length)
+  }
+  const cardsOf = (html: string) => between(html, /<ul[^>]*data-estates-cards/, '</ul>')
+  const tableOf = (html: string) => between(html, /<table/, '</table>')
+  const cardItems = (html: string) => [...cardsOf(html).matchAll(/<li data-card="([^"]+)"([^>]*)>/g)].map((m) => ({ slug: m[1], hidden: /\bhidden\b/.test(m[2]) }))
+
+  it('renders a card list below sm and the table from sm up, both with every row name', () => {
+    const html = render()
+    const cards = cardsOf(html)
+    const table = tableOf(html)
+    const classes = (tag: string) => (/^<[a-z]+[^>]*\bclass="([^"]*)"/.exec(tag)?.[1] ?? '').split(/\s+/)
+    assert.ok(classes(cards).includes('sm:hidden'), 'cards hide from sm up')
+    assert.ok(classes(table).includes('hidden') && classes(table).includes('sm:table'), 'table hidden below sm, a table from sm up')
+    for (const r of rows) {
+      assert.ok(decode(cards).includes(r.name), `card: ${r.name}`)
+      assert.ok(decode(table).includes(r.name), `table: ${r.name}`)
+    }
+    assert.deepEqual(cardItems(html).map((c) => c.slug), rows.map((r) => r.slug))
+  })
+
+  it('each card shows name, city, lifestyles, then every column as label: value from the same cell() text', () => {
+    const html = decode(render())
+    const cards = cardsOf(html)
+    for (const r of rows) {
+      const card = between(cards, new RegExp(`<li data-card="${r.slug}"`), '</li>')
+      const at = (s: string) => {
+        const i = card.indexOf(s)
+        assert.ok(i >= 0, `${r.slug}: missing ${s}`)
+        return i
+      }
+      let last = at(r.name)
+      const step = (s: string) => {
+        const i = card.indexOf(s, last)
+        assert.ok(i > last, `${r.slug}: ${s} out of order`)
+        last = i
+      }
+      step(r.place)
+      for (const l of r.keys.lifestyles) step(LIFESTYLES.find((x) => x.key === l)!.label)
+      for (const c of COLUMNS) {
+        step(`${c.label}`)
+        const cellText = r.cells[c.key]
+        // Links and "Ask us" render as links; the listings cell as its two links before any count arrives.
+        const shown = c.key === 'listings' && r.scopes ? 'Homes for sale' : cellText.links?.length ? cellText.links[0].label : cellText.text
+        step(shown)
+      }
+    }
+  })
+
+  it('no filter: every card and row visible, no reset button', () => {
+    const html = render()
+    assert.ok(cardItems(html).every((c) => !c.hidden))
+    assert.match(decode(html), new RegExp(`Showing ${rows.length} of ${rows.length} communities`))
+    assert.doesNotMatch(html, /Reset filters/)
+  })
+
+  it('when filters hide rows: "Showing 3 of 6 communities" with a reset button, and cards hidden like the table rows', () => {
+    assert.equal(rows.length, 6)
+    const html = render({ lifestyles: [], onSiteCourse: false })
+    assert.match(decode(html), /Showing 3 of 6 communities/)
+    assert.match(html, /<button[^>]*>Reset filters<\/button>/)
+    assert.equal((html.match(/Reset filters/g) ?? []).length, 1, 'one reset button, not two side by side')
+    const expected = ['steeplechase', 'horseshoe-acres', 'rustic-lakes']
+    assert.deepEqual(cardItems(html).filter((c) => !c.hidden).map((c) => c.slug), expected)
+    const visibleTableRows = [...tableOf(html).matchAll(/<tr data-row="([^"]+)"([^>]*)>/g)].filter((m) => !/\bhidden\b/.test(m[2])).map((m) => m[1])
+    assert.deepEqual(visibleTableRows, expected)
+  })
+
+  it('nothing matches: the no-match line and a single reset button', () => {
+    const html = render({ lifestyles: ['equestrian', 'large-lot-golf'] })
+    assert.match(decode(html), new RegExp(NO_MATCH))
+    assert.equal((html.match(/Reset filters/g) ?? []).length, 1)
+  })
+
+  it('the phone sort control offers the same sorts as the table headers', () => {
+    const html = render()
+    const select = between(html, /<select/, '</select>')
+    for (const v of ['name-asc', 'name-desc', 'medianAcres-asc', 'medianAcres-desc', 'vacant-asc', 'vacant-desc']) assert.match(select, new RegExp(`value="${v}"`))
+  })
+})
+
+describe('estates hub: one listing read per row (cards and table share it)', () => {
+  it('the reads are made once, in EstatesTable, and the count view itself reads nothing', () => {
+    const counts = readFileSync(new URL('../../components/estates/ListingCounts.tsx', import.meta.url), 'utf8')
+    const table = readFileSync(new URL('../../components/estates/EstatesTable.tsx', import.meta.url), 'utf8')
+    assert.equal((counts.match(/\benqueue\(/g) ?? []).length, 1, 'one enqueue call site, in useListingCounts')
+    assert.match(counts, /export function useListingCounts\(/)
+    assert.equal((table.match(/\buseListingCounts\(/g) ?? []).length, 1, 'called once, for all rows')
+    assert.doesNotMatch(table, /createReadQueue|readPaged/)
   })
 })
