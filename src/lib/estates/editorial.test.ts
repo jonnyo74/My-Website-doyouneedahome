@@ -32,8 +32,8 @@ import {
   textViolations,
 } from './editorialRules.ts'
 
-/** Page keys whose copy has passed the accuracy pass. Task C adds all ten. */
-export const EDITED = new Set<string>([])
+/** Page keys whose copy has passed the accuracy pass. Task C1 adds three guides; C2 the rest. */
+export const EDITED = new Set<string>(['steeplechase', 'horseshoe-acres', 'rustic-lakes'])
 
 const FIXTURE = before as { faqCounts: Record<string, number>; tokens: Record<string, string[]> }
 const guide = (slug: string): LocalGuide => {
@@ -106,14 +106,14 @@ describe('factTokens', () => {
   })
 })
 
-// The hero facts and the author line go onto the five guides in Task C of the
-// accuracy plan, so their checks are skipped until that task sets the values and
-// removes the skip. factsBelowListings is already set on all five.
-const PAGE_OPT_INS = { skip: 'heroFacts and authorNote are set on the guides in Task C' }
+// The hero facts and the author line go onto each guide when Task C of the accuracy
+// plan lands its fixes (its slug joins EDITED); until then the check is skipped for
+// that guide. factsBelowListings is already set on all five.
+const PAGE_OPT_INS = (slug: string) => (EDITED.has(slug) ? {} : { skip: 'heroFacts and authorNote are set on the guide in Task C' })
 
 describe('estate guides: template opt-ins', () => {
   for (const slug of ESTATE_GUIDE_SLUGS) {
-    it(`${slug}: 2 to 4 hero facts, each value 40 characters or fewer`, PAGE_OPT_INS, () => {
+    it(`${slug}: 2 to 4 hero facts, each value 40 characters or fewer`, PAGE_OPT_INS(slug), () => {
       const facts = guide(slug).heroFacts
       assert.ok(facts, `${slug} has no heroFacts`)
       assert.ok(facts.length >= 2 && facts.length <= 4, `${slug} has ${facts.length} hero facts`)
@@ -125,7 +125,7 @@ describe('estate guides: template opt-ins', () => {
     it(`${slug}: quick facts follow the listings`, () => {
       assert.equal(guide(slug).factsBelowListings, true)
     })
-    it(`${slug}: carries the author line`, PAGE_OPT_INS, () => {
+    it(`${slug}: carries the author line`, PAGE_OPT_INS(slug), () => {
       assert.equal(guide(slug).authorNote, AUTHOR_NOTE)
     })
   }
@@ -270,10 +270,12 @@ describe('pointsHeading: a small heading above a section’s points', async () =
     const others = LOCAL_GUIDES.filter((g) => !EDITED.has(g.slug)).flatMap((g) => g.sections.filter((s) => s.pointsHeading).map((s) => `${g.slug}#${s.id}`))
     assert.deepEqual(others, [])
   })
-  // Task C of the accuracy plan sets "What to check" on the estate guides; this
-  // check is skipped until that task sets the values and removes the skip.
-  it('the estate guides head every section’s points "What to check"', { skip: 'pointsHeading is set on the guides in Task C' }, () => {
-    for (const slug of ESTATE_GUIDE_SLUGS) {
+  // Task C of the accuracy plan sets "What to check" on each estate guide as it joins
+  // EDITED; the guides not yet in EDITED are checked by the test above (no heading).
+  it('the estate guides in EDITED head every section’s points "What to check"', () => {
+    const edited = ESTATE_GUIDE_SLUGS.filter((slug) => EDITED.has(slug))
+    assert.ok(edited.length > 0, 'no estate guide is in EDITED')
+    for (const slug of edited) {
       for (const s of guide(slug).sections.filter((x) => x.points?.length)) assert.equal(s.pointsHeading, 'What to check', `${slug}: ${s.id}`)
     }
   })
