@@ -109,7 +109,7 @@ export const RUSTIC_LAKES: LocalGuide = {
         'This is a neighborhood built around land. From above you see houses on large, open lots, long driveways, ponds, stands of woods and straight, rural-feeling roads. Daily life here comes with more ground to look after than a typical subdivision.',
         'The typical lot is about five acres. By the county’s figures, half of them fall between 4.21 and 5.00 acres, the smallest is 2.00 acres and the largest 11.35. Think about what you would do with that much ground, and also who will mow it, fence it and keep the drainage working.',
         'The houses were not built all at once. They date from 1973 to 2019, so you might tour a 1970s house you can make your own one day and a much newer one the next. County records show a home on about 59 of the roughly 68 lots, and about 9 with no recorded home.',
-        `On our estates and acreage hub, Rustic Lakes is listed under ${list(CATEGORIES)}.`,
+        `On our estates and acreage hub, Rustic Lakes is listed under ${list(CATEGORIES)}. A category is a starting point for comparing, not a sign that any lot is for sale.`,
       ],
       panels: [
         {
@@ -130,7 +130,7 @@ export const RUSTIC_LAKES: LocalGuide = {
       eyebrow: 'Horses',
       title: 'Thinking about bringing your horses?',
       paragraphs: [
-        'Rustic Lakes is worth exploring. The City’s agricultural zoning here allows a private stable for your own horses, as an addition to a single-family home with 12 stalls or fewer.',
+        'Rustic Lakes is worth exploring. The City’s agricultural zoning here allows a private stable for your own horses under certain conditions, including that it be an addition to a single-family home with 12 stalls or fewer.',
         'The zoning is only part of the answer, and a big lot alone does not settle it. Deed restrictions or covenants recorded against a property can limit animals, barns and fences further. Ask for them before you count on keeping horses on a particular lot.',
         'Boarding or training other people’s horses is a bigger step with its own rules, including lot size and road frontage. If that is your plan, tell us early so you only spend time on land that could work.',
       ],
@@ -175,7 +175,7 @@ export const RUSTIC_LAKES: LocalGuide = {
       eyebrow: 'The story so far',
       title: 'How Rustic Lakes grew, one house at a time',
       paragraphs: [
-        'Rustic Lakes was never laid out on a recorded plat, unlike its neighbors Bay Hill Estates and The Preserve. The county still describes its lots by an unrecorded layout, named in the “How we know” panel under “Living in Rustic Lakes”. The earliest recorded home dates to 1973, and building carried on, house by house, through 2019.',
+        'Rustic Lakes was never laid out on a recorded plat, unlike its neighbors Bay Hill Estates and The Preserve. The county still describes its lots by an older layout that was never recorded. The earliest recorded home dates to 1973, and building carried on, house by house, through 2019.',
         'A newer chapter came in October 2017, when the City of Palm Beach Gardens held a town hall on annexing Rustic Lakes along with Bay Hill Estates and The Preserve. One question residents raised tells you a lot about the place: could they keep their horses, goats and pigs? Today every lot is inside the city.',
       ],
     },
@@ -283,7 +283,7 @@ export const RUSTIC_LAKES: LocalGuide = {
     },
     {
       q: 'Can I keep horses in Rustic Lakes?',
-      a: 'The zoning allows it, with conditions. Rustic Lakes’ agricultural zoning allows a private stable for your own horses, with 12 stalls or fewer, as an addition to a single-family home. Individual property restrictions still matter, so ask for any recorded deed restrictions on the lot you like.',
+      a: 'Yes, within the City’s conditions: Rustic Lakes’ agricultural zoning allows a private stable for your own horses, with 12 stalls or fewer, as an addition to a single-family home. Individual property restrictions still matter, so ask for any recorded deed restrictions on the lot you like.',
     },
     {
       q: 'Is Rustic Lakes in Palm Beach Gardens or West Palm Beach?',
@@ -291,7 +291,7 @@ export const RUSTIC_LAKES: LocalGuide = {
     },
     {
       q: 'Is Rustic Lakes on public water and sewer?',
-      a: 'It depends on the property. Health Department records show some homes on private wells and some on public water, and the City’s 2017 review showed the area on wells and septic. Ask for the water and septic records for the home you are considering.',
+      a: 'For water, it depends on the property. Health Department records show some homes on private wells and some on public water, and the City’s 2017 review showed the area on wells and septic. Ask for the water and septic records for the home you are considering.',
     },
     {
       q: 'Is there a golf course in Rustic Lakes?',

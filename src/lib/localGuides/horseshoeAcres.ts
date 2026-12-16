@@ -94,7 +94,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
       title: 'Big lots, with homes from 1971 on',
       paragraphs: [
         'From above, Horseshoe Acres looks open and green: tree-lined lots, curving roads and a canal winding through. Land is the draw here. Half of the lots fall between 1.11 and 1.42 acres, and the median is 1.27 acres. The smallest is 0.97 acre and the largest 3.19 acres.',
-        'The houses span a long stretch of time: the oldest recorded home dates to 1971 and the newest to 2025, so a house from the 1970s shares the neighborhood with one from the 2020s. You might weigh an older house you would update against a newer one.',
+        'The houses span a long stretch of time, so a house from the 1970s shares the neighborhood with one from the 2020s. You might weigh an older house you would update against a newer one.',
         'There are 152 homesites, and 150 have a home. With only 2 lots with no recorded home, you will mostly be shopping for existing houses.',
         `On our estates and acreage hub, Horseshoe Acres is listed under ${list(CATEGORIES)}.`,
       ],
@@ -116,7 +116,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
       eyebrow: 'How it came together',
       title: 'An early start beside Northlake Boulevard',
       paragraphs: [
-        'The oldest homes in the county’s records here date to 1971. Of the five Northlake Boulevard estate communities in our guides, that is the earliest start.',
+        'The oldest home in the county’s records here dates to 1971. Of the five Northlake Boulevard estate communities in our guides, that is the earliest start.',
         'The neighborhood comes in two parts, the original Horseshoe Acres and a Shenandoah Addition, and its homes were built across more than fifty years. That is why you can find more than one era of Florida house here.',
       ],
     },
@@ -190,7 +190,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
       eyebrow: 'Utilities',
       title: 'Public water, and septic to check home by home',
       paragraphs: [
-        'Horseshoe Acres is served by Seacoast Utility Authority for public water. Sewer is the question to settle for each house. Ask whether the home uses septic, when the system was last serviced and for the permit, and have it inspected.',
+        'Horseshoe Acres is served by Seacoast Utility Authority for public water. Health Department records hold septic permits for part of the neighborhood and no sewer connection record. Ask whether the home uses septic, when the system was last serviced and for the permit, and have it inspected.',
       ],
       pointsHeading: 'What to check',
       points: [

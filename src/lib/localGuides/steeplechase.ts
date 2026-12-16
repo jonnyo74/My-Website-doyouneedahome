@@ -180,7 +180,7 @@ export const STEEPLECHASE: LocalGuide = {
       paragraphs: [
         'There is no golf course inside the community. If a golf club is part of the plan, our BallenIsles guide explains how membership works at one of the club communities in Palm Beach Gardens.',
         'If you are hoping to keep horses at home, know this before you fall for a property: the City zones Steeplechase for residential estates, and a private stable is not one of the listed uses there.',
-        'If a home has an existing barn, paddock or stalls, ask the City about its status before you count on using it, and read the association’s recorded covenants. If keeping horses matters to you, look at Rustic Lakes, where the City’s zoning allows a private stable for your own horses, with 12 stalls or fewer, as an addition to a home; any recorded restrictions on the lot still apply.',
+        'If a home has an existing barn, paddock or stalls, ask the City about its status before you count on using it, and ask for any covenants the association has recorded. If keeping horses matters to you, look at Rustic Lakes, where the City’s zoning allows a private stable for your own horses, with 12 stalls or fewer, as an addition to a home; any recorded restrictions on the lot still apply.',
       ],
       panels: [
         {
@@ -227,7 +227,7 @@ export const STEEPLECHASE: LocalGuide = {
       eyebrow: 'Utilities',
       title: 'Public water, and septic to check home by home',
       paragraphs: [
-        'Steeplechase is served by Seacoast Utility Authority for public water. Sewer is the question to settle for each house. If you have never owned a septic system, do not let it worry you: ask whether the home uses one, when it was last serviced and for the permit, and have it inspected.',
+        'Steeplechase is served by Seacoast Utility Authority for public water. Health Department records hold septic permits for part of the neighborhood and no sewer connection record. If you have never owned a septic system, do not let it worry you: ask whether the home uses one, when it was last serviced and for the permit, and have it inspected.',
       ],
       pointsHeading: 'What to check',
       points: [
@@ -249,10 +249,10 @@ export const STEEPLECHASE: LocalGuide = {
       id: 'buying',
       nav: 'Buying tips',
       eyebrow: 'Read before you offer',
-      title: 'Update it, buy newer or start fresh',
+      title: 'Update it, replace it or buy newer',
       paragraphs: [
         'With homes recorded from 1981 to 2025 on lots of about an acre, compare what you would be taking on. An older one may give you room to make it yours. A newer one may save you the work. Whichever you choose, check the association’s building rules, the City’s zoning and, if the home uses septic, the condition of the system before you plan changes.',
-        'Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. Get a survey too. On a lot this size it shows where the lot lines, easements and setbacks fall, which matters if you are picturing a pool, guest house or addition.',
+        'Ask for permits on the roof, windows and any additions, a wind mitigation report and the age of the air conditioning. Get a survey too. On a lot this size it shows where the lot lines, easements and setbacks fall, which matters if you are picturing a pool, guest house or addition. Thinking of replacing the house? Ask the association and the City what approvals that would need before you make an offer.',
       ],
       links: [
         { label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' },
@@ -314,7 +314,7 @@ export const STEEPLECHASE: LocalGuide = {
     },
     {
       q: 'Can I keep horses in Steeplechase?',
-      a: 'Do not count on it. The City zones Steeplechase for residential estates, and a private stable is not a listed use there. For a home with an existing barn, ask the City about its status, and check the association’s covenants.',
+      a: 'Do not count on it. The City zones Steeplechase for residential estates, and a private stable is not a listed use there. For a home with an existing barn, ask the City about its status, and ask for any covenants the association has recorded.',
     },
     {
       q: 'Is Steeplechase in Palm Beach Gardens?',
