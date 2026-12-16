@@ -789,7 +789,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       },
       {
         q: 'Does it list membership fees?',
-        a: 'No. The club does not publish them on the pages we read, and we do not repeat unconfirmed figures. The guide lists the questions to ask club management.',
+        a: 'No. The club does not publish them on the pages we read, and we do not repeat secondhand figures. The guide lists the questions to ask club management.',
       },
       {
         q: 'How current is it?',

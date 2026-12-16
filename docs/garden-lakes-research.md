@@ -1,68 +1,59 @@
-# Garden Lakes (Palm Beach Gardens 33418), build notes and review TODOs
+# Garden Lakes (Palm Beach Gardens 33418): research and editorial notes (private)
 
-Built 2026-12-15 on `feat/garden-lakes`. Page: `/communities/garden-lakes`, rendered by the shared
-`LocalGuideLanding` template from `lib/localGuides/gardenLakes.ts`, written in John's first-person
-voice (he owns and lives in Garden Lakes). Draft for review: **do not merge until every TODO below is
-resolved**, because John's standing rule is no "unconfirmed" copy on live pages.
+Page: `/communities/garden-lakes`, `src/lib/localGuides/gardenLakes.ts`. Rewritten 2026-12-16
+under `docs/editorial-standards.md`, in the team voice. It is the editorial benchmark.
 
-## Source of every fact on the page
+## What went wrong before (2026-12-15)
 
-All community facts are from the Garden Lakes Homeowners Association, Inc. documents John holds
-(declaration, rules, 2025 reserve study component list, 2025-26 budget, proposed 2026-27 budget).
-Listings and sales come from the MLS feed.
+A draft labelled "do not merge until every TODO is resolved" was merged (PR #299). The template
+rendered `[TODO]` text and photo placeholder boxes as designed, the guide test explicitly
+allowed placeholders, and nothing checked copy before a build. Fixed by: removing placeholder
+support from the template, and `scripts/check-editorial.mjs`, which now fails the build.
+
+## Sources
+
+| Fact | Source |
+|---|---|
+| 584 townhomes; all year built 1978; City of Palm Beach Gardens | Palm Beach County parcel layer (`Parcels_and_Property_Details_WebMercator`), 2026-12-16 |
+| Living area, bedrooms, baths, stories | Property Appraiser parcel pages, all 584 tallied 2026-12-16 |
+| Plat "Garden Lakes & Garden Square Shops"; shopping center 10911 N Military Trl, built 1979 | Same parcel layer |
+| 20 warranty-deed sales Dec 2025 onward, $349,000 to $450,000, middle $412,000 | Same parcel layer (`SALE_DATE`, `PRICE`, instrument WD, over $100,000) |
+| Association, insurance split, rules, leasing, amenities | Garden Lakes HOA documents John holds: declaration, rules, 2025 reserve study component list, 2025-26 budget, proposed 2026-27 budget |
+| Publix, CVS, mall, park, roads | OpenStreetMap |
+| Drive distances and times | OSRM routing, no traffic |
+| City incorporated 1959 | Already published on the city page |
+| John: PBC since June 2007, Garden Lakes since April 2009 | John |
+
+## Kept off the page on purpose
+
+- Dues, application fee and tenant deposit amounts (house rule).
+- Reserve funding percentage, special-assessment recommendations, reserve balances,
+  delinquencies, board names, conflict-of-interest forms, audit letters, the owner tracker
+  (these feed the gated HOA breakdown).
+- School names and assignments.
 
 ## MLS scope (probed 2026-12-15)
 
 Community "Garden Lakes" and subdivision "Garden Lakes", both pinned to Palm Beach Gardens:
-4 active and 31 sold rows together, every one ZIP 33418 on a numbered Lane street. Both names are
-kept (the subdivision name alone missed rows). No boundary line is applied.
+4 active and 31 sold rows together, every one ZIP 33418 on a numbered Lane street.
 
-## Left off the public page on purpose (they power the gated HOA breakdown)
+## Questions for John (each would improve the page; none is published until answered)
 
-Reserve funding percentage, special-assessment recommendations, reserve balances, delinquency or
-collections figures, board names, conflict-of-interest forms, audit letters, anything from the owner
-tracker. The page only says the fee includes "reserves" as a line item.
+1. What made you choose Garden Lakes in 2009, and why have you stayed?
+2. Where do you actually go in the neighborhood: a walking loop, the courts, a favorite spot by a lake?
+3. How do you use your courtyard?
+4. What has visibly improved since 2009 (roofs, paint, paving, playground, landscaping)?
+5. How noticeable is I-95 noise, and in which parts of the community?
+6. How long is purchase approval taking lately, and when does the welcome meeting happen?
+7. How is parking in the evenings and in season, and where do guests go?
+8. Anything that surprises new neighbors?
+9. Do you want the HOA management company name and phone published?
+10. Photos: a lake with the footbridge, a courtyard, the courts or playground, and a street view.
+    None are in `Doyouneedphotos` yet.
 
-## Lead capture
+## Please confirm as a resident
 
-New inquiry type `hoa-breakdown` ("Get My Plain-English HOA Breakdown") in `lib/clubInquiry.ts`.
-It goes through the existing form to `/api/contact-requests` and Follow Up Boss with the tag
-"HOA Breakdown Request" and the classification "Garden Lakes — HOA Breakdown". It is offered by
-name only (`BY_NAME_ONLY` in `ClubInquiry.tsx`), so no other page's topic menu changes. Never tested
-against live FUB; send one test submission after merge, then delete the test contact.
-
-## Placeholders
-
-`GuidePhoto.placeholder` (new, in `localGuides/types.ts`) renders a dashed, labeled block instead of
-an image, and drops the photo from the page's structured data and social card. The hero and three
-gallery slots use it. Replace each with a real photo (and remove `placeholder: true`) when supplied.
-
-## TODO list (every visible `[TODO` marker in the page copy)
-
-1. **Year built** (living section). Verify on the Palm Beach County Property Appraiser.
-2. **Municipality** (living section). Confirm on the PAO record (code 52 is the City of Palm Beach Gardens).
-3. **2026-27 budget adopted?** and which fee year is current (HOA fee section, first FAQ). Fee year labels
-   are 2025-26 ($654.45/quarter) and 2026-27 budget ($664.45/quarter).
-4. **Approval timeline** in business days (buying section, FAQ).
-5. **Application fee and documents** the purchase application asks for (buying section).
-6. **Welcome meeting timing** relative to closing (buying section).
-7. **Sales summary** for the sold widget note: count, price range, median days on market, from the MLS.
-8. **Drive times**: The Gardens Mall, I-95, PGA Boulevard, the beaches (location section). Measure or pull;
-   none were filled in.
-9. **Management company** name, phone and hours, if wanted (last FAQ).
-10. **Photos**: hero plus three gallery slots (lakes and footbridge; courtyard or balcony; courts or playground).
-11. **School assignments**: not on the page. The standard links-only schools block renders; by site rule no
-    school names or assignments are added.
-
-## Claims to double-check as a resident
-
-- "There is no community pool" is stated as fact (FAQ and the living section). It rests on the 2025
-  reserve study component list, which has no pool.
-- "Affordable" is in the intro because the brief asked for it. There is no price comparison on the page.
-- The HOA management office address (11511 Garden Lakes Circle) is published.
-
-## Layout note
-
-The brief listed Listings as section 8. The site's permanent rule (`docs/community-page-standard.md`,
-2026-12-12) puts the active listings directly under the hero on every community page, guarded by
-`scripts/listing-placement.test.mjs`, so the template keeps them there.
+- The first-person line "Here is the part I think matters most" (insurance) was removed: it was
+  drafted for you, not quoted from you.
+- Which fee year is current, for the gated breakdown (2025-26 adopted, 2026-27 proposed).
+- "No community pool" rests on the reserve study component list.

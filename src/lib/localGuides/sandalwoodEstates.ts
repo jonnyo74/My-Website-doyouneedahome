@@ -200,8 +200,8 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
       eyebrow: 'Living here',
       title: 'The association, its rules and the monthly cost',
       paragraphs: [
-        'The association’s 2026/2027 budget sets the assessment at $248 a month per unit. Its 2026 financials also show special assessments collected across the community, so ask in writing what they covered and whether anything is still owed on the unit you are buying.',
-        'A sale needs the association’s approval: the application is $100 per adult applicant plus a background check, and the review can take up to 30 days, so build that into your timeline. Leases need a 365-day minimum, one lease a year, and no short-term rentals.',
+        'Every owner pays a monthly association assessment, so ask for the current amount and the budget. The association’s 2026 financials also show special assessments collected across the community, so ask in writing what they covered and whether anything is still owed on the unit you are buying.',
+        'A sale needs the association’s approval: there is an application for each adult applicant plus a background check, and the review can take up to 30 days, so build that into your timeline. Leases need a 365-day minimum, one lease a year, and no short-term rentals.',
         'Under the association’s rules a unit may have up to two cats or dogs, each no more than 40 pounds, and dogs are not walked on the community grass beyond the courtyards. Boats, RVs and trailers are not allowed, and children under 12 on the playground equipment are to be supervised by an adult.',
       ],
       points: [
@@ -264,7 +264,7 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
     { q: 'Are the townhomes all the same size?', a: 'Every one of the 43 MLS sales since February 2024 was the same plan: two bedrooms, two and a half baths and 1,236 square feet over two floors. Confirm the plan for a specific unit.' },
     { q: 'What do Sandalwood Estates townhomes sell for?', a: 'The MLS feed shows 43 sales from $260,000 to $389,000 between February 2024 and December 2026. The median was $347,000 in 2024, $340,000 in 2025 and $333,250 in 2026 through December 11.' },
     { q: 'What does the HOA cover?', a: 'The association owns and maintains the common property, and under a 2019 amendment it handles roof, mansard and air-conditioning-enclosure maintenance and replacement across each building, with the cost shared equally by the owners. Owners keep up the exterior walls and courtyard fence and insure their own unit. Ask for the current documents and budget.' },
-    { q: 'How much are the HOA fees?', a: 'The association’s 2026/2027 budget sets the assessment at $248 a month per unit. Ask what any special assessment covered and whether anything is still owed.' },
+    { q: 'How much are the HOA fees?', a: 'There is a monthly assessment set in the association’s budget. Ask for the current amount, what any special assessment covered and whether anything is still owed.' },
     { q: 'Can I rent my unit?', a: 'The association’s rules require a 365-day minimum lease, allow one lease a year and do not allow short-term rentals. Sales and leases need the association’s approval.' },
     { q: 'Are pets allowed?', a: 'Up to two cats or dogs per unit, each no more than 40 pounds, under the association’s rules. Check the current rules before you buy.' },
     { q: 'Is Sandalwood Estates in a flood zone?', a: 'FEMA maps the plat almost entirely in Zone X, minimal flood hazard, with a small part in the shaded X zone. Ask the seller for any claims history and price flood coverage with your other policies.' },

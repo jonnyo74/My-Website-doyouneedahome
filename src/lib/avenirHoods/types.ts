@@ -22,8 +22,8 @@ export interface Collection {
   name: string
   /** Sizes, bedrooms, stories, garage, as the builder states them. */
   detail: string
-  /** current: builder shows it for sale now. historical: sold out or retired. unconfirmed: cannot tell. */
-  status: 'Current' | 'Historical' | 'Unconfirmed'
+  /** current: builder shows it for sale now. historical: sold out or retired. Ask the builder: check what is offered today. */
+  status: 'Current' | 'Historical' | 'Ask the builder'
   confidence: Confidence
   url?: string
 }
@@ -65,7 +65,7 @@ export interface HoodPage {
   versus: Block[]
   homes: { intro: string; collections: Collection[]; styles: string; lots: string; features: string; officialLinks: { label: string; url: string }[] }
   amenities: { intro: string; items: Amenity[] }
-  costs: { intro: string; rows: CostRow[]; lotNote?: string; extra: Block[]; /** Filled from avenirCosts.ts when the page is built; never written in a module. */ hoaMonthly?: number; hoaAsOf?: string; clubhouseCharged?: boolean }
+  costs: { intro: string; rows: CostRow[]; lotNote?: string; extra: Block[]; /** Filled from avenirCosts.ts when the page is built. */ clubhouseCharged?: boolean }
   /** Set when a builder is still selling here. Omit for a built-out neighborhood. */
   newConstruction?: { intro: string; points: Block[] }
   seller: { intro: string; points: Block[] }

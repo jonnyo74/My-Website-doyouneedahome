@@ -25,14 +25,14 @@ export const WATERMARK: HoodPage = {
     { label: 'Homesites', value: '70-foot homesites, per the developer in 2020. Check the survey for lot size', confidence: 'Reported' },
     { label: 'Gated', value: '{{bldg:watermark}}', confidence: 'Open' },
     { label: 'Age restriction', value: '{{bldage:watermark}}', confidence: 'Open' },
-    { label: 'Monthly HOA', value: '{{hoa:watermark}} on a 2026 listing. Confirm with the association', confidence: 'Reported' },
-    { label: 'Yearly CDD', value: '{{cdd:watermark:0}}, {{fy}}. Includes the clubhouse lines', confidence: 'Verified' },
+    { label: 'HOA', value: 'Yes, through the neighborhood’s own association. Ask for the current budget and what it covers', confidence: 'Reported' },
+    { label: 'District (CDD) charge', value: 'Billed by the District on the property tax bill ({{fy}} budget). Ask for the amount on the specific lot', confidence: 'Verified' },
     { label: 'Clubhouse', value: 'Pays the District’s Avenir Clubhouse assessment (Blue Heron). Ask whether Great Egret access is included', confidence: 'Verified' },
     { label: 'Market', value: 'Resale. The builder is no longer selling here', confidence: 'Open' },
   ],
   about: [
     'Watermark is one of two Toll Brothers neighborhoods that opened in Avenir in 2020, and it is the one with the larger homes. Toll’s plans here ran about 3,450 to 4,000 square feet at launch, on 70-foot homesites, with one- and two-story designs. There are only 98 homes, so a handful come up for sale in a year and each one is worth looking at closely.',
-    'The number that separates Watermark from similar-looking neighborhoods is the yearly District charge. For {{fy}} the Community Development District bills about {{cdda:watermark}} a year on a Watermark home, and that is before the HOA. It is slightly higher than Windgate’s ({{cdda:windgate}}) and La Terre’s ({{cdda:la-terre}}) because Watermark carries more debt service. That charge shows up on your November tax bill, so a lender counts it as a housing cost. Build it into your payment, not just the list price.',
+    'The number that separates Watermark from similar-looking neighborhoods is the yearly District charge. The Community Development District bills a yearly charge on each Watermark home, before the HOA. It is slightly higher than Windgate’s and La Terre’s because Watermark carries more debt service. That charge shows up on your November tax bill, so a lender counts it as a housing cost. Build it into your payment, not just the list price.',
     'Watermark pays into the Avenir Clubhouse, the District-run Blue Heron Clubhouse, through that same assessment, so residents are on the District’s list for it. No clubhouse, pool or court belongs to Watermark alone. Whether Watermark residents can use the new Great Egret Clubhouse in the west of Avenir is not clear, so ask before you assume it.',
     'Because the builder is no longer selling here, buying in Watermark means buying resale. The MLS files these homes inconsistently, and some are listed only under the generic Avenir plat instead of the Watermark name. The live feed below shows the homes the MLS names for Watermark, and the full Avenir search shows the rest. If you are watching this neighborhood, call us and we will search by street so none is missed.',
   ],
@@ -43,7 +43,7 @@ export const WATERMARK: HoodPage = {
     },
     {
       heading: 'Watermark or La Terre',
-      body: 'La Terre is K. Hovnanian’s 92-home neighborhood, with plans that the builder’s marketing put at roughly 2,500 to over 4,000 square feet. The yearly District charge is close ({{cdda:la-terre}} against Watermark’s {{cdda:watermark}}). Compare the specific plan and lot, not the neighborhood name.',
+      body: 'La Terre is K. Hovnanian’s 92-home neighborhood, with plans that the builder’s marketing put at roughly 2,500 to over 4,000 square feet. The two yearly District charges are close. Compare the specific plan and lot, not the neighborhood name.',
     },
     {
       heading: 'Watermark or Avondale',
@@ -84,14 +84,14 @@ export const WATERMARK: HoodPage = {
     intro:
       'Plan on three yearly costs beyond the mortgage: the HOA, the District charge on your tax bill, and the usual property tax and insurance. The District charge comes straight from the District’s budget. Confirm the HOA with the association.',
     rows: [
-      { label: 'HOA dues', amount: '{{hoa:watermark}} a month ({{hoayr:watermark}} a year)', period: 'per month', note: 'From a 2026 listing. Confirm the current amount and what it covers with the association.', confidence: 'Reported' },
-      { label: 'Community Development District (CDD), gross', amount: '{{cdd:watermark:0}}', period: 'per year', note: '{{fy}} final budget, parcel A-1. Includes the Avenir Clubhouse operation and debt lines. On the November tax bill.', confidence: 'Verified' },
+      { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Reported' },
+      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. Includes the Avenir Clubhouse lines and debt service. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Get a quote on the specific home before you contract. Age, roof and wind mitigation drive the price.', confidence: 'Open' },
       { label: 'Landscaping and internet', amount: 'Ask the association', period: 'varies', note: 'Ask whether yard care and bulk services are in the HOA.', confidence: 'Open' },
     ],
     extra: [
-      { heading: 'Why the District charge is high here', body: 'About {{debt:watermark:0}} of the {{fy}} charge is debt service on District bonds, and the Avenir Clubhouse operating and debt lines are on top of that. The District sets the charge each year, so the figure moves. Ask whether the seller has prepaid any of the bond principal.' },
+      { heading: 'Why the District charge is high here', body: 'Much of the {{fy}} charge is debt service on District bonds, and the Avenir Clubhouse operating and debt lines are on top of that. The District sets the charge each year, so the figure moves. Ask whether the seller has prepaid any of the bond principal.' },
     ],
   },
   seller: {
@@ -131,8 +131,8 @@ export const WATERMARK: HoodPage = {
     { q: 'Who built Watermark?', a: 'Toll Brothers. Avenir’s developer named Toll in its September 2020 announcement of the model homes.' },
     { q: 'How many homes are in Watermark?', a: '98 single-family homes, which matches the District’s unit count for parcel A-1.' },
     { q: 'How big are the homes?', a: 'About 3,447 to 3,998 square feet in the original designs, one and two stories. Resale listings use their own measurements, so confirm the heated area on each home.' },
-    { q: 'What is the CDD?', a: '{{cdd:watermark:0}} a year for {{fy}}, which includes the Avenir Clubhouse lines and debt service. It is on the November tax bill.' },
-    { q: 'What is the HOA?', a: 'A 2026 listing shows {{hoa:watermark}} a month. Confirm the current amount and what it covers with the association.' },
+    { q: 'What is the CDD?', a: 'Yes. It is on the November tax bill and includes debt service and the Avenir Clubhouse lines. Check the tax bill or the {{fy}} District budget for the amount on a specific home.' },
+    { q: 'What is the HOA?', a: 'The neighborhood has its own association. Ask it for the current budget, what the dues cover and whether a special assessment is pending.' },
     { q: 'Is Watermark gated?', a: 'Brokers describe it as gated. Confirm the entry and any staffing with the association before you rely on it.' },
     { q: 'Is Watermark 55 and over?', a: 'It is not marketed as an age-restricted neighborhood. See Regency at Avenir or Esprit for Avenir’s 55-plus neighborhoods.' },
     { q: 'Can Watermark residents use the Avenir clubhouses?', a: 'Watermark pays the District’s Avenir Clubhouse (Blue Heron) assessment. Great Egret access is not clear, so ask in writing.' },

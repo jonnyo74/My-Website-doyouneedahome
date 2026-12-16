@@ -4526,16 +4526,16 @@ export const neighborhoods: CommunityItem[] = [
     region: 'Palm Beach Gardens',
     // The page is a source-backed local guide (lib/localGuides/gardenLakes); this
     // entry feeds the directory, the city page and the sitemap.
-    metaTitle: 'Garden Lakes Palm Beach Gardens Townhomes | HOA Fees & Rules',
+    metaTitle: 'Garden Lakes Townhomes for Sale, Palm Beach Gardens',
     metaDescription:
-      'Garden Lakes townhomes for sale in Palm Beach Gardens 33418: 584 fee-simple homes, HOA fees, what the master insurance covers, buying approval and leasing rules.',
-    dateModified: '2026-12-15',
-    description: 'A community of 584 fee-simple townhomes in Palm Beach Gardens, in four-unit buildings with private courtyards.',
+      'Explore Garden Lakes in Palm Beach Gardens: 584 townhomes with private courtyards, lakes and courts, plus homes for sale and local insight from a resident Realtor.',
+    dateModified: '2026-12-16',
+    description: 'An established neighborhood of 584 townhomes in Palm Beach Gardens, each with its own private courtyard, set among lakes near PGA Boulevard and Military Trail.',
     overview:
-      'Garden Lakes is 584 fee-simple townhomes in Palm Beach Gardens, in four-unit buildings with a private courtyard at each home. The association carries the master property insurance on the roof and structure, and every sale needs association approval.',
+      'Garden Lakes is an established neighborhood of 584 townhomes in Palm Beach Gardens, built in 1978. Every home has a private courtyard, and lakes, courts and a playground are right outside. John Oliver of DO Homes Group has lived here since April 2009.',
     quickFacts: [
       { label: 'Townhomes', value: '584, in four-unit buildings' },
-      { label: 'HOA fee', value: '$654.45 a quarter (2025–26)' },
+      { label: 'Built', value: '1978' },
       { label: 'ZIP', value: '33418' },
     ],
   },

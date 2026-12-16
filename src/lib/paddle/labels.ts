@@ -7,7 +7,7 @@ export const KIND_LABEL: Record<LaunchSite['kind'], string> = {
   hand: 'Hand launch',
   ramp: 'Ramp + paddle access',
   'water-only': 'Paddle-in only',
-  unconfirmed: 'Confirm before you drive',
+  'call-first': 'Confirm before you drive',
 }
 
 export const SOURCING_LABEL: Record<LaunchSite['sourcing'], string> = {

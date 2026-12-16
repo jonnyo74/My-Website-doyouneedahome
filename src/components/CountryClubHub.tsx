@@ -389,7 +389,7 @@ export default function CountryClubHub() {
           <p className={eyebrow}>Research and sources</p>
           <h2 id="cc-sources" className={h2}>Where these facts come from</h2>
           <details className="group mt-5">
-            <summary className={summaryCls}>Sources and what we could not confirm</summary>
+            <summary className={summaryCls}>Sources and questions to ask</summary>
             <div className="mt-6">
               <SourceRegister
                 groups={CLUBS.map((c) => ({

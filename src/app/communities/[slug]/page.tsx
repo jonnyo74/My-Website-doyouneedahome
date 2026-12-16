@@ -386,8 +386,7 @@ export async function generateMetadata({ params }: Props) {
   if (guide) {
     const url = `/communities/${slug}`
     const { title, description } = guide.meta
-    // A placeholder hero is not an image: leave the social card to the site default.
-    const image = guide.hero.placeholder ? null : { url: guide.hero.src, width: guide.hero.width, height: guide.hero.height, alt: guide.hero.alt }
+    const image = { url: guide.hero.src, width: guide.hero.width, height: guide.hero.height, alt: guide.hero.alt }
     return {
       title,
       description,

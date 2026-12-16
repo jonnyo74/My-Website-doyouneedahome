@@ -226,7 +226,7 @@ export const COURSES: Course[] = [
     card: URLS.medalCard,
     story: [
       'The longest of the three and the one built for scoring: par 72 and just over 7,000 yards from the back tees, with five sets of tees plus combinations.',
-      'The course is older than the club’s 2017 date; other sources give 1985 for construction and report a later redesign whose scope we could not confirm. The club’s brochure says it hosted the 2019 Florida Amateur.',
+      'The course is older than the club’s 2017 date; other sources give 1985 for construction and report a later redesign, so ask the club what that work covered. The club’s brochure says it hosted the 2019 Florida Amateur.',
     ],
   },
   {

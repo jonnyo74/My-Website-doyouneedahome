@@ -1,5 +1,7 @@
 # Country club community pages: playbook
 
+> **Copy follows [editorial-standards.md](editorial-standards.md).** Where this document and that one differ on voice or wording, that one wins.
+
 > **Listings come first.** Directly under the hero, before any editorial: see [community-page-standard.md](community-page-standard.md).
 
 Admirals Cove (`/communities/admirals-cove`, rebuilt 2026-11-24) is the template for

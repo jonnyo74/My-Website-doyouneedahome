@@ -23,7 +23,7 @@ export const ORCHID_ISLES: HoodPage = {
     { label: 'GL Homes', value: '4,400 to over 7,000 A/C sq ft, with homes announced from $2.5 million. An interest list is open', confidence: 'Verified' },
     { label: 'DiVosta', value: 'Homes of 3,200 sq ft and up, with starting prices published from $1,874,990', confidence: 'Reported' },
     { label: 'Gated', value: '{{bldg:orchid-isles}}', confidence: 'Open' },
-    { label: 'Yearly CDD', value: '{{cdd:orchid-isles:0}} gross, {{fy}} (parcel A-18)', confidence: 'Verified' },
+    { label: 'District (CDD) charge', value: 'Billed by the District on the property tax bill ({{fy}} budget). Ask for the amount on the specific lot', confidence: 'Verified' },
     { label: 'HOA', value: 'Not yet published. Ask each builder', confidence: 'Open' },
     { label: 'Sales status', value: 'Planned and early stage. Builder sales status changes, so ask us for the current position', confidence: 'Open' },
     { label: 'Resale', value: 'None yet. Resale appears only after homes are built and sold. The recently sold list on this page updates itself', confidence: 'Verified' },
@@ -52,8 +52,8 @@ export const ORCHID_ISLES: HoodPage = {
     intro:
       'Nothing on this list is a final price or a final plan. It is what each builder has announced so far, and neither has released a full plan list with prices yet.',
     collections: [
-      { name: 'GL Homes collection', detail: 'Described as 42 contemporary estate residences on 80 ft homesites, about 4,400 to over 7,000 A/C sq ft, from $2.5 million. Plan names not yet published. 12-ft ceilings, butler pantries and custom closets are mentioned.', status: 'Unconfirmed', confidence: 'Verified', url: 'https://avenirpbg.com/builders/gl-homes-orchid-isles/' },
-      { name: 'DiVosta collection', detail: 'Described as 62 estate homesites on 80 ft lots, four plans, 3 to 5 bedrooms, 3-car garages, from 3,200 sq ft. Only Barbados is named so far (3,786 sq ft, 4 bed, 4.5 bath, per a listing site)', status: 'Unconfirmed', confidence: 'Reported', url: 'https://www.divosta.com/orchidisles' },
+      { name: 'GL Homes collection', detail: 'Described as 42 contemporary estate residences on 80 ft homesites, about 4,400 to over 7,000 A/C sq ft, from $2.5 million. Plan names not yet published. 12-ft ceilings, butler pantries and custom closets are mentioned.', status: 'Ask the builder', confidence: 'Verified', url: 'https://avenirpbg.com/builders/gl-homes-orchid-isles/' },
+      { name: 'DiVosta collection', detail: 'Described as 62 estate homesites on 80 ft lots, four plans, 3 to 5 bedrooms, 3-car garages, from 3,200 sq ft. Only Barbados is named so far (3,786 sq ft, 4 bed, 4.5 bath, per a listing site)', status: 'Ask the builder', confidence: 'Reported', url: 'https://www.divosta.com/orchidisles' },
     ],
     styles: 'Not yet published for either collection. Ask for elevations by homesite.',
     lots: 'Both builders say 80-foot lots. DiVosta says most lots have preserve or lake views. Which lots carry a premium has not been published.',
@@ -78,8 +78,8 @@ export const ORCHID_ISLES: HoodPage = {
     intro:
       'The yearly District charge is the one firm figure today. The HOA is not yet published, and property tax and insurance will depend on the home you buy and its price.',
     rows: [
-      { label: 'HOA dues', amount: 'Not yet published', period: 'per month', note: 'Ask each builder whether there is one association or two and what it covers.', confidence: 'Open' },
-      { label: 'Community Development District (CDD), gross', amount: '{{cdd:orchid-isles:0}}', period: 'per year', note: '{{fy}}, parcel A-18. No separate clubhouse operations line is shown for this parcel, so ask what clubhouse access includes. On the November tax bill.', confidence: 'Verified' },
+      { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Open' },
+      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. Appears on the November tax bill and includes debt service that pays off over time.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025 on the value after purchase, before exemptions. District charges are separate.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Cannot be quoted until a home exists. Ask what the builder’s plans assume.', confidence: 'Open' },
       { label: 'Builder premiums and upgrades', amount: 'Not yet published', period: 'one time', note: 'Ask for a written total that includes lot, options and design selections.', confidence: 'Open' },
@@ -132,7 +132,7 @@ export const ORCHID_ISLES: HoodPage = {
     { q: 'How many homes are there?', a: 'The District budget counts 104 units. The City’s 2023 site plan approved 101. We use 104.' },
     { q: 'Is it gated?', a: 'DiVosta calls it a gated enclave. GL Homes does not say. Ask whether there is one gate for the whole pod.' },
     { q: 'What is the HOA?', a: 'Not published. Ask each builder.' },
-    { q: 'What is the CDD?', a: '{{cdd:orchid-isles:0}} a year gross for {{fy}} on parcel A-18.' },
+    { q: 'What is the CDD?', a: 'Yes. The District bills it on the property tax bill, and it includes debt that pays down over time. The {{fy}} District budget lists each lot type; ask us, or check the tax bill, for the amount on a specific home.' },
     { q: 'Why are some details missing?', a: 'Because the builders have not published them yet. A page that guessed at a lot split or an HOA would be less useful than one that tells you what to ask.' },
   ],
   sources: [
@@ -140,7 +140,7 @@ export const ORCHID_ISLES: HoodPage = {
     { label: 'Avenir: GL Homes at Orchid Isles', url: 'https://avenirpbg.com/builders/gl-homes-orchid-isles/', used: '“Coming soon,” size range, general broker disclaimer' },
     { label: 'DiVosta: Orchid Isles', url: 'https://www.divosta.com/orchidisles', used: 'DiVosta page exists. Body text was not readable in our fetch' },
     { label: 'DiVosta release, April 2026 (reprint)', url: 'https://gotowncrier.com/2026/04/divosta-homes-announces-new-orchid-isles-at-avenir-residential-community/', used: '62 homesites, 80 ft lots, plan sizes. Secondary reprint of a builder release' },
-    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Parcel A-18, 104 units, {{cdd:orchid-isles:0}}' },
+    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Parcel A-18, 104 units, and its assessment' },
     { label: 'City of Palm Beach Gardens: Projects', url: 'https://www.pbgfl.gov/650/Projects-Under-Construction', used: 'Pod 18 site plan, 101 homes, Resolution 49, 2023; Kenco amendment, Resolution 10, 2025' },
   ],
   notVerified: [

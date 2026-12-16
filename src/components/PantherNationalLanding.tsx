@@ -550,17 +550,8 @@ export default function PantherNationalLanding() {
             ))}
           </dl>
 
-          <h3 className="mt-10 font-serif text-xl font-semibold text-slate-900">Avenir CDD assessments for Panther National parcels</h3>
-          <p className="mt-1 text-sm text-slate-600">{CDD.year}, per unit, from the district’s final budget.</p>
-          <ul className="mt-4 grid gap-4 md:grid-cols-3">
-            {CDD.rows.map((r) => (
-              <li key={r.parcel} className={card}>
-                <p className="text-sm font-semibold text-slate-900">{r.parcel}</p>
-                <p className="mt-2 font-serif text-2xl font-semibold text-slate-900">{r.total}<span className="text-sm font-normal text-slate-500"> a year</span></p>
-                <p className="mt-1 text-xs leading-5 text-slate-600">Operations {r.om} + 2021 bond debt {r.debt}</p>
-              </li>
-            ))}
-          </ul>
+          <h3 className="mt-10 font-serif text-xl font-semibold text-slate-900">Avenir District assessments for Panther National parcels</h3>
+          <p className="mt-1 text-sm text-slate-600">{CDD.year} District budget. Billed separately for {CDD.parcels.join('; ')}.</p>
           <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-600">{CDD.note}</p>
 
           <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_minmax(0,22rem)] lg:items-start">

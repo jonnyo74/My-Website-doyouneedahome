@@ -17,7 +17,7 @@ export type LaunchKind =
   /** Reachable only by water — a destination, not a put-in. */
   | 'water-only'
   /** Built or permitted but not confirmed open, or an informal unimproved spot. */
-  | 'unconfirmed'
+  | 'call-first'
 
 /** Whether the water at a site leads anywhere. */
 export type RouteOut =

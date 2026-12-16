@@ -17,12 +17,6 @@ export interface GuidePhoto {
   credit: string
   /** CSS object-position for the wide hero crop, e.g. 'center 65%'. Default is centered. */
   position?: string
-  /**
-   * A labeled stand-in while the owner's own photo is still to come. Rendered as a
-   * visible placeholder block, never an image; `src` is not read, and the page leaves
-   * the photo out of its structured data and social card.
-   */
-  placeholder?: boolean
 }
 
 export interface GuideLink {
@@ -107,6 +101,8 @@ export interface GuideMapData {
 export interface LocalGuide {
   slug: string
   name: string
+  /** One of our agents owns here, so the page does not claim no association affiliation. */
+  residentAuthor?: boolean
   /** A country club page: adds the membership request type and the club comparison link. */
   club?: boolean
   /** The /communities/{citySlug} page this one belongs to. */

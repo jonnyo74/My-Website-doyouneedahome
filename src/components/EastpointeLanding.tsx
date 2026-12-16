@@ -678,7 +678,7 @@ export default function EastpointeLanding() {
             </div>
           </details>
           <details className="group mt-5">
-            <summary className={summaryCls}>Sources and what we could not verify</summary>
+            <summary className={summaryCls}>Sources and questions to ask</summary>
             <div className="mt-7">
               <SourceRegister groups={SOURCES} notVerified={NOT_VERIFIED} reviewed={REVIEWED.facts} recordsDate={REVIEWED.records} />
             </div>

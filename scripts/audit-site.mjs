@@ -27,7 +27,7 @@ import { join } from 'node:path'
 const args = process.argv.slice(2)
 const outIdx = args.indexOf('--out')
 const outDir = outIdx >= 0 ? args[outIdx + 1] : null
-const base = (args.find((a, i) => !a.startsWith('--') && i !== outIdx + 1) ?? 'https://www.doyouneedahome.com').replace(/\/$/, '')
+const base = (args.find((a, i) => !a.startsWith('--') && (outIdx < 0 || i !== outIdx + 1)) ?? 'https://www.doyouneedahome.com').replace(/\/$/, '')
 const PROD = 'https://www.doyouneedahome.com'
 const CONCURRENCY = 6
 const UA = 'dynah-site-audit/1.0'

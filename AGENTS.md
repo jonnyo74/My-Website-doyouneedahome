@@ -4,6 +4,14 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+# Editorial standard: read before writing any public copy
+
+`docs/editorial-standards.md` governs every word a visitor can read: community, city, comparison, lifestyle, history, club, condo, waterfront, acreage, buyer, seller, FAQ, landing and home pages, blog articles and generated content. Read it before creating or revising any of them, and run its pre-publication checklist before shipping.
+
+The short version: write for someone considering living there, in the warm team voice of John Oliver and Christine Dekant. Keep the research but put technical detail in supporting sections. Never publish dues, fee, assessment or membership dollar amounts, placeholders, internal notes or "could not verify" wording. Never invent facts or experiences. A draft with open questions stays on its branch; the questions go in `docs/`, not on the page.
+
+Track editorial passes in `docs/editorial-rollout.md`.
+
 # Community pages: listings first
 
 Every community and neighborhood page must prioritize the primary active Homes for Sale IDX widget immediately following the introductory content. Community-specific editorial sections may vary, but extensive content must not bury the primary listing widget. Recently Sold Homes widgets may appear farther down the page.

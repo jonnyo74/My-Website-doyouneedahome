@@ -167,7 +167,7 @@ export const LOCATION_PARAS: string[] = [
 export const COSTS: { title: string; body: string }[] = [
   {
     title: 'Homeowners association',
-    body: 'Artistry has an HOA, and the dues are the main recurring community cost. NewHomeSource shows the builder’s dues for current Artistry homes at $522 a month as of December 2026. Other listing sites show different amounts, which can reflect different years, so treat that as a reference point and ask the association for the current budget and for what the dues include.',
+    body: 'Artistry has an HOA, and the dues are the main recurring community cost. Published figures differ from site to site, which can reflect different years, so ask the association for the current budget and for what the dues include.',
   },
   {
     title: 'What the dues cover',
@@ -350,7 +350,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Does Artistry have an HOA?',
-    a: 'Yes. Kolter describes the clubhouse, manned gate and front and back yard lawn maintenance as part of the community’s low fees. NewHomeSource lists the builder’s dues at $522 a month as of December 2026. Confirm the current amount and what it includes with the association.',
+    a: 'Yes. Kolter describes the clubhouse, manned gate and front and back yard lawn maintenance as part of the community’s low fees. Ask the association for the current amount and what it includes.',
   },
   {
     q: 'Does Artistry have a CDD assessment?',

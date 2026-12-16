@@ -32,7 +32,7 @@ export const metadata: Metadata = {
  */
 function launchJsonLd() {
   const listed = launches.filter(
-    (site) => site.kind !== 'water-only' && site.kind !== 'unconfirmed'
+    (site) => site.kind !== 'water-only' && site.kind !== 'call-first'
   )
   return {
     '@context': 'https://schema.org',

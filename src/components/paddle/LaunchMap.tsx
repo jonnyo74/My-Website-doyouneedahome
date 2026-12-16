@@ -33,13 +33,13 @@ const KIND_FILL: Record<LaunchSite['kind'], string> = {
   hand: '#1A79B8',
   ramp: '#0E4A82',
   'water-only': '#2A8630',
-  unconfirmed: '#8A6E33',
+  'call-first': '#8A6E33',
 }
 
 function markerHtml(site: LaunchSite, selected: boolean): string {
   const fill = KIND_FILL[site.kind]
   const ring = selected ? 'box-shadow:0 0 0 5px rgba(26,121,184,0.35);' : ''
-  const dashed = site.kind === 'unconfirmed' || site.kind === 'water-only'
+  const dashed = site.kind === 'call-first' || site.kind === 'water-only'
   return `<span style="
     display:flex;align-items:center;justify-content:center;
     width:30px;height:30px;border-radius:9999px;

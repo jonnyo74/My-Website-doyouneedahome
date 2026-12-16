@@ -598,8 +598,8 @@ export default function SkywardStreetPage() {
                   <NumberRow label="Lot" value="0.1802 acres" note="lakefront" />
                   <NumberRow label="Built" value="2021" note="GL Homes · Sumatra Select, Bali Collection" />
                   <NumberRow label="Taxes (2025)" value="$17,787" note="reflects the sellers' homestead exemption" />
-                  <NumberRow label="HOA" value="$720 / month" note="billed quarterly at $2,160" />
-                  <NumberRow label="Capital Contribution" value="$4,320" note="buyer pays at closing — two quarterly assessments" />
+                  <NumberRow label="HOA" value="Billed quarterly" note="ask for the current amount" />
+                  <NumberRow label="Capital Contribution" value="Due at closing" note="paid by the buyer" />
                 </dl>
               </div>
             </Reveal>

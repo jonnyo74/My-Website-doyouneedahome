@@ -1,5 +1,7 @@
 # Master-planned community framework
 
+> **Copy follows [editorial-standards.md](editorial-standards.md).** Where this document and that one differ on voice or wording, that one wins.
+
 > **Listings come first.** Directly under the hero, before any editorial: see [community-page-standard.md](community-page-standard.md).
 
 How the PGA National hub and its 42 neighborhood pages are built, written so the

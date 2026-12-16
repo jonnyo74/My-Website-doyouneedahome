@@ -1,0 +1,44 @@
+# Editorial rollout tracker
+
+Standard: [editorial-standards.md](editorial-standards.md). Update this file in the same change
+that edits a page. Re-measure with `npm run audit:editorial -- <url> --out <dir>`.
+
+## Batches
+
+| # | Batch | Status | Notes |
+|---|---|---|---|
+| 0 | Sitewide critical fixes, standard, build guard | Done 2026-12-16 | Branch `feat/editorial-standard`; live once merged |
+| 1 | Garden Lakes (benchmark) | Done 2026-12-16 | Awaiting John's observations and photos (`garden-lakes-research.md`) |
+| 2 | Estates and acreage: hub, 5 guides, comparisons | **Next** | Heaviest records jargon on the site: Bay Hill Estates, The Preserve, comparisons |
+| 3 | Homepage and city pages | Not started | |
+| 4 | Recently rebuilt luxury pages (Seven Bridges, Seagate, Delaire, Jupiter Yacht Club, Harbour Isles, Sandalwood, Boynton Gardens) | Not started | Records jargon |
+| 5 | Golf and country club pages | Not started | Also: Avenir pages read thin on costs after figures came out; give them a voice pass |
+| 6 | PGA National hub and neighborhoods | Not started | |
+| 7 | Abacoa hub and villages | Not started | |
+| 8 | Historic West Palm Beach guides | Not started | |
+| 9 | Waterfront communities | Not started | |
+| 10 | Remaining community pages | Not started | |
+| 11 | Evergreen resources | Not started | |
+| 12 | Older blog articles needing material improvement | Not started | Do not rewrite strong, search-performing articles |
+
+## Audit 2026-12-16 (392 pages in the sitemap)
+
+| Finding | Priority | Before | After |
+|---|---|---|---|
+| Pages with placeholders, TODOs or "could not verify" wording | Critical | 21 | 0 |
+| Pages with HOA, assessment or membership dollar amounts | Critical | about 30 real (the first scan counted 67, including look-alikes such as median sale prices) | 0 |
+| Pages using records-office language heavily | High | 15 pages with two or more terms | unchanged |
+| Pages with 15 or more em dashes | Medium | 85 | largely unchanged |
+| Pages carrying "hidden gem" (mostly article titles and links to them) | Medium | 99 | unchanged; titles that rank are kept |
+| Long paragraphs shared between pages; stale or missing review dates | Medium | see `audit:site` (P2) | unchanged |
+| Title or description outside the usual length | Low | 105 | unchanged |
+
+`audit:site` after the change: 0 P0, 0 P1. The doubled-word hits are headings running into body
+text, not real typos.
+
+## Grades (editorial judgement, not a measurement)
+
+| | Before | After |
+|---|---|---|
+| Garden Lakes | F (unfinished notes and boxes live) | B+ (needs John's own observations and photos) |
+| Site as a whole | C (deep research, stiff voice, some leaks) | C+ (leaks fixed; voice work is ahead) |
