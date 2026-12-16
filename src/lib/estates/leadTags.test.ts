@@ -5,6 +5,7 @@
 // come from the data, never from the post.
 
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { ESTATES } from './facts.ts'
 import { HUB_LEAD_NAME, LIFESTYLES } from './hub.ts'
@@ -54,6 +55,17 @@ describe('estateInterestAnswers', () => {
     const clubs = ESTATES.filter((c) => c.kind === 'club').map((c) => c.slug)
     assert.ok(clubs.length > 0, 'the hub has at least one club row')
     assert.deepEqual(tags(HUB_LEAD_NAME, { communities: clubs.join(',') }), [])
+  })
+
+  it('keeps a static name list equal to the fact table, so the contact route never loads facts.ts (R30)', () => {
+    assert.deepEqual(
+      TAGGED_COMMUNITIES,
+      ESTATES.filter((c) => c.kind === 'flagship' && c.batch === 1).map((c) => ({ slug: c.slug, name: c.name })),
+    )
+    const src = readFileSync(new URL('./leadTags.ts', import.meta.url), 'utf8')
+    assert.doesNotMatch(src, /from '\.\/facts(\.ts)?'/)
+    // hub.ts stays self-contained, so LIFESTYLES adds nothing heavy to the route.
+    assert.doesNotMatch(readFileSync(new URL('./hub.ts', import.meta.url), 'utf8'), /^import /m)
   })
 
   it('ignores unknown slugs, unknown keys, HTML and prototype names (Review Focus 4)', () => {
