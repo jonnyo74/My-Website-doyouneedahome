@@ -139,7 +139,7 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
         },
       ],
       table: {
-        label: 'Sandalwood Estates in county records',
+        label: 'Sandalwood Estates at a glance',
         head: ['Court', 'Townhomes', 'House numbers'],
         rows: COURTS.map((c) => [...c]),
         note: 'Palm Beach County Property Appraiser parcel data and recorded plat, December 2026.',
@@ -202,10 +202,10 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
     {
       id: 'map',
       nav: 'Map',
-      eyebrow: 'The plat',
+      eyebrow: 'The layout',
       title: 'Where Sandalwood Estates sits',
       paragraphs: [
-        'Burns Road runs along the north edge and Alternate A1A is about half a mile west. The Palm Beach Gardens Medical Center campus sits at the northwest corner, and the community court and playground are near the middle. The outline on the map is the recorded plat.',
+        'Burns Road runs along the north edge and Alternate A1A is about half a mile west. The Palm Beach Gardens Medical Center campus sits at the northwest corner, and the community court and playground are near the middle. The outline on the map shows the community.',
       ],
       map: true,
     },
@@ -276,7 +276,7 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
     { label: 'Pros and cons of living in Palm Beach Gardens', href: '/blog/pros-and-cons-of-living-in-palm-beach-gardens-florida' },
   ],
   faqs: [
-    { q: 'How many townhomes are in Sandalwood Estates?', a: 'County records show 364 townhomes, all built in 1977, plus two common areas owned by the association.' },
+    { q: 'How many townhomes are in Sandalwood Estates?', a: 'There are 364 townhomes, all built in 1977, plus two common areas owned by the association.' },
     { q: 'Are the townhomes all the same size?', a: 'Every one of the 43 MLS sales since February 2024 was the same plan: two bedrooms, two and a half baths and 1,236 square feet over two floors. Confirm the plan for a specific unit.' },
     { q: 'What do Sandalwood Estates townhomes sell for?', a: 'The MLS feed shows 43 sales from $260,000 to $389,000 between February 2024 and December 2026. The middle price was $347,000 in 2024, $340,000 in 2025 and $333,250 in 2026 through December 11.' },
     { q: 'What does the HOA cover?', a: 'The association owns and maintains the common property, and under a 2019 amendment it handles roof, mansard and air-conditioning-enclosure maintenance and replacement across each building, with the cost shared equally by the owners. Owners keep up the exterior walls and courtyard fence and insure their own unit. Ask for the current documents and budget.' },
@@ -298,13 +298,13 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
   disclaimer:
     'Counts, years and flood zones are from public records retrieved December 2026. Sale figures are from the MLS feed and cover closed sales through December 11, 2026. Distances are straight line, and the court, playground and hospital positions on the map are approximate. Association rules, assessments and approval requirements are set by the association and its recorded documents; review the current documents for the unit you are considering.',
   map: {
-    description: 'Map of the Sandalwood Estates plat boundary in Palm Beach Gardens, with the hospital campus and the community court and playground',
-    caption: 'The outline is the recorded Sandalwood Estates plat. Marker positions are approximate.',
+    description: 'Map of the Sandalwood Estates boundary in Palm Beach Gardens, with the hospital campus and the community court and playground',
+    caption: 'The outline shows Sandalwood Estates. Marker positions are approximate.',
     attribution: 'Boundary: Palm Beach County recorded plats',
     boundary: [SANDALWOOD_ESTATES_BOUNDARY],
     points: [
       { label: 'Palm Beach Gardens Medical Center', detail: '3360 Burns Road', position: [-80.086185, 26.829152], showLabel: true },
-      { label: 'Court and playground', detail: 'Near the middle of the plat', position: [-80.082376, 26.828446], showLabel: true },
+      { label: 'Court and playground', detail: 'Near the middle of the community', position: [-80.082376, 26.828446], showLabel: true },
     ],
   },
 }

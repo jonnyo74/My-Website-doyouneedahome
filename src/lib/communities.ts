@@ -1295,7 +1295,7 @@ export const cities: CommunityItem[] = [
       },
       {
         heading: 'Established central communities',
-        body: "The Willows, La Mancha and Counterpoint Estates sit in the middle of the Village, near Village Hall, Veterans Park and the Saturday Green Market. County parcel records show homes in The Willows from the early 1970s and in La Mancha and Counterpoint Estates from the mid-1970s through the early 1990s. Each has parks on its own streets.",
+        body: "The Willows, La Mancha and Counterpoint Estates sit in the middle of the Village, near Village Hall, Veterans Park and the Saturday Green Market. Homes in The Willows date from the early 1970s and in La Mancha and Counterpoint Estates from the mid-1970s through the early 1990s. Each has parks on its own streets.",
       },
       {
         heading: 'The Crestwood Boulevard corridor',
@@ -1318,7 +1318,7 @@ export const cities: CommunityItem[] = [
     subNeighborhoods: [
       {
         "name": "The Willows",
-        "description": "Central Village around Royal Palm Beach and Okeechobee Boulevards, with bird-named streets. County records show homes from the early 1970s."
+        "description": "Central Village around Royal Palm Beach and Okeechobee Boulevards, with bird-named streets. Homes date from the early 1970s."
       },
       {
         "name": "La Mancha",
@@ -1815,7 +1815,7 @@ export const cities: CommunityItem[] = [
       },
       {
         q: "Is Juno Isles in Juno Beach?",
-        a: "No, despite the name. Nearly all of Juno Isles is in unincorporated Palm Beach County with a North Palm Beach mailing address: 343 of 348 county property records show it that way. Check the parcel record for any specific home.",
+        a: "No, despite the name. Nearly all of Juno Isles is in unincorporated Palm Beach County with a North Palm Beach mailing address: 343 of 348 county property records show it that way. Check the address with the Property Appraiser for any specific home.",
       },
       {
         q: "What are Juno Beach's sea turtle lighting rules?",
@@ -1945,7 +1945,7 @@ export const cities: CommunityItem[] = [
       },
       {
         q: "Does a North Palm Beach address mean the home is in the Village?",
-        a: "Not always. The 33408 ZIP code is shared with Juno Beach, and some neighborhoods with a North Palm Beach mailing address are in unincorporated Palm Beach County: Property Appraiser records for Lost Tree's platted parcels and for nearly all of Juno Isles carry the unincorporated code, 00, rather than the Village's 68. Check the parcel record for any specific home.",
+        a: "Not always. The 33408 ZIP code is shared with Juno Beach, and some neighborhoods with a North Palm Beach mailing address are in unincorporated Palm Beach County: Property Appraiser records for Lost Tree's platted parcels and for nearly all of Juno Isles carry the unincorporated code, 00, rather than the Village's 68. Check the address with the Property Appraiser for any specific home.",
       },
       {
         q: "Is the North Palm Beach Country Club private?",
@@ -3121,7 +3121,7 @@ export const neighborhoods: CommunityItem[] = [
     metaDescription: 'Jupiter Country Club homes for sale, community map, carriage homes, golf course renovation, membership fees, HOA fees and recent sales.',
     description: 'A gated Jupiter community of single-family homes and condominiums with an 18-hole golf course at a private club operated by Invited.',
     overview:
-      'Jupiter Country Club is a gated golf community in the Town of Jupiter. Palm Beach County parcel records read in December 2026 show 407 single-family and 149 condominium parcels in its subdivisions. The association website names the Jupiter Country Club homeowners association and separate condominium associations, so ask which ones cover the home you are considering. The club, operated by Invited, has an 18-hole, par-72 course that measures 7,257 yards from the back tees. The club says the course is being reimagined in a multi-year project led by Agustín Pizá and Aspen Golf Construction. A May 2026 announcement scheduled work on the second nine holes for 2027, so ask which holes are open before you plan around golf. Club membership is required with ownership, as confirmed by John Oliver of DO Homes Group on December 4, 2026. Club pages list Full Golf, Associate Golf and Social memberships. Before you buy, ask the club what the requirement means for the specific home and what happens to the membership on resale, and get the answers in writing.',
+      'Jupiter Country Club is a gated golf community in the Town of Jupiter. As of December 2026 there are 407 single-family and 149 condominium parcels in its subdivisions. The association website names the Jupiter Country Club homeowners association and separate condominium associations, so ask which ones cover the home you are considering. The club, operated by Invited, has an 18-hole, par-72 course that measures 7,257 yards from the back tees. The club says the course is being reimagined in a multi-year project led by Agustín Pizá and Aspen Golf Construction. A May 2026 announcement scheduled work on the second nine holes for 2027, so ask which holes are open before you plan around golf. Club membership is required with ownership, as confirmed by John Oliver of DO Homes Group on December 4, 2026. Club pages list Full Golf, Associate Golf and Social memberships. Before you buy, ask the club what the requirement means for the specific home and what happens to the membership on resale, and get the answers in writing.',
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes and condominiums' },
       { label: 'Golf', value: '18 holes, par 72, being reimagined in a multi-year project led by Agustín Pizá' },
@@ -4503,7 +4503,7 @@ export const neighborhoods: CommunityItem[] = [
     dateModified: '2026-12-15',
     description: 'A community of 364 two-story townhomes built in 1977 on numbered courts off Burns Road in Palm Beach Gardens.',
     overview:
-      'Sandalwood Estates is a community of 364 townhomes in the City of Palm Beach Gardens, all built in 1977 on one recorded plat. Recent sales have been a single two-bedroom, two-and-a-half-bath plan of 1,236 square feet, and the homeowners association owns the common property and handles roof work across each building.',
+      'Sandalwood Estates is a community of 364 townhomes in the City of Palm Beach Gardens, all built in 1977. Recent sales have been a single two-bedroom, two-and-a-half-bath plan of 1,236 square feet, and the homeowners association owns the common property and handles roof work across each building.',
     quickFacts: [
       { label: 'Townhomes', value: '364, on 15 numbered courts' },
       { label: 'Built', value: '1977' },
@@ -4818,7 +4818,7 @@ export const neighborhoods: CommunityItem[] = [
     region: 'Boynton Beach',
     description: 'A community of 38 townhouses and 7 single-family homes on the north side of West Boynton Beach Boulevard, in unincorporated Palm Beach County.',
     overview:
-      'Boynton Gardens is a recorded community of 38 townhouses and 7 single-family homes built from 1998 to 2002, in unincorporated Palm Beach County with a Boynton Beach mailing address.',
+      'Boynton Gardens is a community of 38 townhouses and 7 single-family homes built from 1998 to 2002, in unincorporated Palm Beach County with a Boynton Beach mailing address.',
     quickFacts: [
       { label: 'Homes', value: '38 townhouses, 7 single-family' },
       { label: 'Jurisdiction', value: 'Unincorporated Palm Beach County' },
@@ -4840,7 +4840,7 @@ export const neighborhoods: CommunityItem[] = [
     metaDescription:
       'Explore Admirals Cove in Jupiter, Florida. Discover waterfront estates, Golf Village homes, club membership requirements, marina access, ownership costs and current homes for sale with DO Homes Group.',
     description:
-      'A gated club community in Jupiter with 864 residences (county parcel records) in two parts: the East Side on the Intracoastal, with canal-front houses and a private marina, and Golf Village across Alternate A1A. 45 holes of golf.',
+      'A gated club community in Jupiter with 864 residences in two parts: the East Side on the Intracoastal, with canal-front houses and a private marina, and Golf Village across Alternate A1A. 45 holes of golf.',
     overview:
       'Admirals Cove is a gated country club community in the Town of Jupiter. The East Side runs from Alternate A1A to the Intracoastal Waterway, with canals behind most of its houses, the main clubhouse, a private marina and four condominium associations. Golf Village, west of Alternate A1A, is houses and townhomes around three nine-hole courses. The Club at Admirals Cove has 45 holes of golf and has been owned by its members since 1999. The club and the property owners associations are separate organizations.',
     quickFacts: [

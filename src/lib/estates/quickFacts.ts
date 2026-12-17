@@ -74,7 +74,7 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
       const about = v.approximate ? 'About ' : ''
       // `vacant` is the build's: a lot with no recorded year built (ruling R30).
       const counted = v.uncounted ? plural(v.homes, 'single-family home', 'single-family homes') + ` (${v.uncounted} not counted)` : plural(v.homes, 'home', 'homes')
-      const homes = `${counted}${v.vacant ? ` and ${plural(v.vacant, 'lot', 'lots')} with no recorded home` : ''}`
+      const homes = `${counted}${v.vacant ? ` and ${plural(v.vacant, 'lot', 'lots')} with no home` : ''}`
       const span = v.minAcres !== undefined ? `${acres(v.minAcres)} to ${acres(v.maxAcres)} overall` : `up to ${acres(v.maxAcres)}`
       return [
         { label: 'Homes', value: `${about}${homes}` },

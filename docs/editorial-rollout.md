@@ -18,8 +18,8 @@ that edits a page. Re-measure with `npm run audit:editorial -- <url> --out <dir>
 | 8 | Historic West Palm Beach hub and 15 district guides | Done 2026-12-17, live | Records-office wording cut; review rules unchanged. Confirm Manly or Manley spelling, Old Northwood build dates and Mediterranean count |
 | 9 | Waterfront: Jupiter Inlet Colony, Jupiter Island, Sea Oats, Manalapan, Ocean Ridge, Royal Palm Yacht and Country Club, Bay Colony | Done 2026-12-17, live | Records-office wording cut; one assessment amount removed. Confirm Colony home count and Sea Oats amendment date |
 | 10 | Remaining community pages: Avenir and its 11 neighborhoods, Alton, Artistry, Sonoma Isles, Broken Sound, Boca West, Woodfield, Lotus, Prado | Done 2026-12-17, live | Records-office wording cut. Confirm Esprit and Orchid Isles home counts, Regency gate staffing, Boca West village count. Downtown West Palm Beach was left unchanged |
-| 11 | Evergreen resources: buy, sell, team, Canada sellers, buyer guides, market reports, relocation guide, kayak maps, community index | **Done 2026-12-17**, awaiting merge | Light edits only. Confirm team claims (response times, years, review rating) and school and hospital lines in the relocation guide. Private schools, testimonials, press and legal pages left alone |
-| 12 | Older blog articles needing material improvement | **Next** | Do not rewrite strong, search-performing articles |
+| 11 | Evergreen resources: buy, sell, team, Canada sellers, buyer guides, market reports, relocation guide, kayak maps, community index | Done 2026-12-17, live | Light edits only. Confirm team claims (response times, years, review rating) and school and hospital lines in the relocation guide. Private schools, testimonials, press and legal pages left alone |
+| 12 | Older blog: "hidden gem" removed, records wording cleared; leftover records wording on 2024-25 community pages fixed | **Done 2026-12-17**, awaiting merge | Articles not rewritten. Watch search traffic on the retitled Local Favorites articles. Full fact audits of the remaining city blog sets are separate work |
 
 ## Audit 2026-12-16 (392 pages in the sitemap)
 

@@ -165,11 +165,11 @@ export default function ComparisonPage({ c }: { c: Comparison }) {
             Where you see “Ask us”, that is a question worth asking about the community or the home you like; tap it
             and it takes you to the form below.
           </p>
-          <ScrollTable label={`${c.title}: side-by-side records`} className="mt-6">
+          <ScrollTable label={`${c.title}: side by side`} className="mt-6">
             <table className="w-full min-w-[36rem] border-collapse">
               <thead className="border-b border-slate-200 bg-white">
                 <tr>
-                  <th scope="col" className={`${th} sticky left-0 z-10 w-32 bg-white sm:w-44`}><span className="sr-only">Record</span></th>
+                  <th scope="col" className={`${th} sticky left-0 z-10 w-32 bg-white sm:w-44`}><span className="sr-only">Detail</span></th>
                   {table.communities.map((x) => (
                     <th key={x.slug} scope="col" className={th}>
                       <Link href={x.href} className={`${textLink} normal-case tracking-normal`}>{x.name}</Link>

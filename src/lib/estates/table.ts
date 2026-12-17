@@ -128,7 +128,7 @@ export function cell(c: EstateCommunity, column: ColumnKey): Cell {
       if (!lots || n === undefined) return ASK
       const about = lots.value.approximate ? 'About ' : ''
       const note = n > 0 && lots.value.vacantNote ? `; ${lots.value.vacantNote}` : ''
-      const text = n === 0 ? 'Every lot has a recorded home' : `${about}${n} ${n === 1 ? 'lot' : 'lots'} with no recorded home${note}`
+      const text = n === 0 ? 'Every lot has a home' : `${about}${n} ${n === 1 ? 'lot' : 'lots'} with no home${note}`
       return { text: `${text}${dated(lots.asOf)}`, askUs: false, source: lots.source }
     }
 

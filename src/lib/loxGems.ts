@@ -3,9 +3,9 @@
 // Kept in a data file so a test can guard the wording: no canals, fishing, paddling, night-sky or
 // informal-access language, and nothing that reads as a document or association reference.
 
-export const GEM_TEST_HEADING = 'The Loxahatchee Hidden-Gem Test'
+export const GEM_TEST_HEADING = 'The Loxahatchee Local-Favorite Test'
 export const GEM_TEST_HEADING_ID = 'the-loxahatchee-hidden-gem-test'
-export const GEM_TEST_INTRO = 'A Loxahatchee hidden gem is usually one of three things:'
+export const GEM_TEST_INTRO = 'A Loxahatchee local favorite is usually one of three things:'
 
 export const GEM_TEST_ITEMS: ReadonlyArray<{ title: string; text: string }> = [
   { title: 'A small place with a big sense of space', text: 'Trails, boardwalks, wetlands, pines, and quiet green space.' },

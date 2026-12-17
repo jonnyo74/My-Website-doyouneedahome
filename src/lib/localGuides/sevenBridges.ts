@@ -93,7 +93,7 @@ export const SEVEN_BRIDGES: LocalGuide = {
     scope: SEVEN_BRIDGES_SCOPE,
     noun: 'homes',
     areaNote:
-      'These are Delray Beach listings the MLS files under Seven Bridges or its county plat names. The Bridges, Boca Bridges and the Lotus communities are left out.',
+      'These are Delray Beach listings the MLS files under Seven Bridges or its section names. The Bridges, Boca Bridges and the Lotus communities are left out.',
     intro: 'Homes for sale in Seven Bridges right now, newest first, at every price.',
   },
   searches: [{ label: 'Single-family homes', href: search(['house']) }],
@@ -162,9 +162,9 @@ export const SEVEN_BRIDGES: LocalGuide = {
         note: 'Sizes are GL Homes’ own plan figures. Living area means air-conditioned space, measured from the outside of the exterior walls.',
       },
       points: [
-        { title: 'Most common sizes', text: 'Many homes are close in size to the Summit, Somerset, Vizcaya, Anabelle, Colonnade Grande and Palazzo plans, with 62 homes at the Anabelle’s size alone. County records do not name the plan, so confirm it for any home you like.' },
-        { title: 'One story', text: 'If you want to skip the stairs, county records show 207 one-story homes, from the 2,450 sq ft Summit up to the Empire collection’s Versailles, Windsor and Belvedere.' },
-        { title: 'Largest homes', text: 'The Palazzo and Vanderbilt run past 7,500 sq ft of living area. County records show 52 homes at that size or larger.' },
+        { title: 'Most common sizes', text: 'Many homes are close in size to the Summit, Somerset, Vizcaya, Anabelle, Colonnade Grande and Palazzo plans, with 62 homes at the Anabelle’s size alone. The plan is not identified for each home, so confirm it for any home you like.' },
+        { title: 'One story', text: 'If you want to skip the stairs, there are 207 one-story homes, from the 2,450 sq ft Summit up to the Empire collection’s Versailles, Windsor and Belvedere.' },
+        { title: 'Largest homes', text: 'The Palazzo and Vanderbilt run past 7,500 sq ft of living area. There are 52 homes at that size or larger.' },
         { title: 'Lot widths', text: 'A typical lot is about 55 feet wide in the zero-lot-line sections and 78 to 100 feet in the estate sections. Ask for the survey.' },
       ],
       panels: [
@@ -214,7 +214,7 @@ export const SEVEN_BRIDGES: LocalGuide = {
       ],
       points: [
         { title: 'Tennis', text: 'Twelve Har-Tru clay courts and one hard court.' },
-        { title: 'Pickleball', text: 'Courts added in 2025, according to county records. Ask how many and how to book one.' },
+        { title: 'Pickleball', text: 'Courts added in 2025. Ask how many and how to book one.' },
         { title: 'Pools', text: 'A resort pool, a lap pool, a spa and a children’s water play area.' },
         { title: 'Indoor', text: 'GL built a fitness center, group fitness studio, indoor sports court, card and game rooms and a children’s room. Ask what each is used for today.' },
         { title: 'Outdoors', text: 'A full basketball court, playground, open field and party pavilion.' },
@@ -328,7 +328,7 @@ export const SEVEN_BRIDGES: LocalGuide = {
   ],
   faqs: [
     { q: 'Is Seven Bridges in the City of Delray Beach?', a: 'No. It has a Delray Beach mailing address, but it is outside the city limits, in unincorporated Palm Beach County. The county handles permits and zoning.' },
-    { q: 'How many homes are in Seven Bridges?', a: 'County records show 701 single-family homes, built from 2015 to 2020.' },
+    { q: 'How many homes are in Seven Bridges?', a: 'There are 701 single-family homes, built from 2015 to 2020.' },
     { q: 'Is Seven Bridges the same as The Bridges or Boca Bridges?', a: 'No. All three were built by GL Homes, but each is a separate community with its own homeowners association. The Bridges is across Lyons Road; Boca Bridges is directly south.' },
     { q: 'Does Seven Bridges have a golf course?', a: 'No. Its amenities are the clubhouse, pools, tennis, pickleball and sports courts.' },
     { q: 'Is Seven Bridges in the Agricultural Reserve?', a: 'Yes. The homes are the built part of a plan that keeps at least 60 percent of its land as preserve. That preserved land is elsewhere in the Reserve.' },
@@ -348,7 +348,7 @@ export const SEVEN_BRIDGES: LocalGuide = {
     'DO Homes Group is not GL Homes or the Seven Bridges Homeowners Association. Counts come from Palm Beach County records, retrieved December 2026; floor plan figures are the builder’s published figures. Association rules, fees and amenities change; confirm everything with the association before you sign.',
   map: {
     description: 'Map of Seven Bridges between Lyons Road and State Road 7 with its outline, clubhouse and two entrances',
-    caption: 'The outline follows the county’s records for the community. Entrance positions are approximate. Tap a point for its name.',
+    caption: 'The outline shows the community. Entrance positions are approximate. Tap a point for its name.',
     attribution: 'Palm Beach County parcel and plat records; points from the county aerial',
     boundary: [SEVEN_BRIDGES_BOUNDARY],
     points: [

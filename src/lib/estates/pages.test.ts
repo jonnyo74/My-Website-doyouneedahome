@@ -330,8 +330,7 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     // The county plat name belongs to The Preserve. It appears only where the page says so.
     const allowed = [
       'The Preserve is one recorded plat, Bayhill Estates PUD, at Plat Book 110, Page 16.',
-      'The outline is the recorded Bayhill Estates PUD plat, which is The Preserve.',
-      'Palm Beach County recorded plats: Bayhill Estates PUD, Plat Book 110, Page 16',
+            'Palm Beach County recorded plats: Bayhill Estates PUD, Plat Book 110, Page 16',
     ]
     for (const s of strings(bay())) assert.doesNotMatch(s, /Bayhill Estates PUD/i, s)
     // The page's own copy; the scope objects carry internal evidence notes that never render.
@@ -496,8 +495,8 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
 
   it('states the corrected counts: 297 homesites, 254 homes, 43 vacant, 1.36 acres at most', () => {
     const text = copy(bay()).join('\n')
-    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 (vacant|with no recorded home)/, /43 with no recorded home/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
-    assert.equal(bay().quickFacts.find((r) => r.label === 'Homes')?.value, '254 homes and 43 lots with no recorded home')
+    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 (vacant|with no home|without one)/, /43 (with no home|without one)/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
+    assert.equal(bay().quickFacts.find((r) => r.label === 'Homes')?.value, '254 homes and 43 lots with no home')
     assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /0\.99 to 1\.36 overall/)
   })
 
@@ -590,7 +589,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
     assert.match(text, /mail kiosk or individual delivery/)
     for (const sentence of copy(g).flatMap(sentences)) if (/35%/.test(sentence)) assert.match(sentence, /up to 35%/, sentence)
     assert.match(text, /recorded the development as inside the county utility’s service area/)
-    assert.match(g.land!.intro, /on the county roll as of December 14, 2026/)
+    assert.match(g.land!.intro, /As of December 14, 2026/)
     for (const f of g.faqs.filter((x) => /43 vacant/.test(x.a))) assert.match(f.a, /on the county roll as of December 14, 2026/, f.q)
     assert.match(g.meta.description, /297 homesites of about an acre/)
   })
@@ -682,7 +681,7 @@ describe('Rustic Lakes (Task 7)', () => {
         if (/\b(4|four)\b(?!\.\d)[^.]*\bvacant\b|\bvacant\b[^.]*\b(4|four)\b(?!\.\d)/i.test(sentence)) assert.match(sentence, /land[- ]use/i, sentence)
       }
     }
-    assert.equal(rl().quickFacts.find((r) => r.label === 'Homes')?.value, 'About 59 homes and 9 lots with no recorded home')
+    assert.equal(rl().quickFacts.find((r) => r.label === 'Homes')?.value, 'About 59 homes and 9 lots with no home')
   })
 
   it('never calls Rustic Lakes gated', () => {
@@ -871,8 +870,8 @@ describe('final fix wave (ruling R30)', () => {
   })
 
   it('quick facts state homes and lots with no recorded home, never "vacant lots"', () => {
-    assert.equal(estateQuickFacts('steeplechase').find((r) => r.label === 'Homes')?.value, '314 homes and 10 lots with no recorded home')
-    assert.equal(estateQuickFacts('horseshoe-acres').find((r) => r.label === 'Homes')?.value, '150 homes and 2 lots with no recorded home')
+    assert.equal(estateQuickFacts('steeplechase').find((r) => r.label === 'Homes')?.value, '314 homes and 10 lots with no home')
+    assert.equal(estateQuickFacts('horseshoe-acres').find((r) => r.label === 'Homes')?.value, '150 homes and 2 lots with no home')
     assert.equal(estateQuickFacts('preserve-at-bay-hill-estates').find((r) => r.label === 'Homes')?.value, '194 homes')
     for (const c of ESTATES) for (const r of estateQuickFacts(c)) assert.doesNotMatch(r.value, /vacant|county roll/i, `${c.slug}: ${r.value}`)
   })

@@ -117,7 +117,7 @@ export const BOYNTON_GARDENS: LocalGuide = {
       eyebrow: 'How it came together',
       title: 'An old name on a newer neighborhood',
       paragraphs: [
-        'The name Boynton Gardens is older than the homes. It belonged to a much larger county plat whose numbered tracts still show up in the descriptions of land nearby. The community you see today took that name when it was mapped out again.',
+        'The name Boynton Gardens is older than the homes. It belonged to a much larger county subdivision whose numbered tracts still show up in the descriptions of land nearby. The community you see today took that name when it was mapped out again.',
         'Building ran from 1998 to 2002. In November 2002, the streets, parking, drainage, recreation area and landscaping were handed to the Boynton Gardens Homeowners Association.',
       ],
       panels: [
@@ -142,7 +142,7 @@ export const BOYNTON_GARDENS: LocalGuide = {
       nav: 'Map',
       eyebrow: 'Location',
       title: 'Where Boynton Gardens sits',
-      paragraphs: ['You will find it on the north side of West Boynton Beach Boulevard, about half a mile west of Military Trail in a straight line. The outline on the map is the recorded plat.'],
+      paragraphs: ['You will find it on the north side of West Boynton Beach Boulevard, about half a mile west of Military Trail in a straight line. The outline on the map shows the community.'],
       map: true,
     },
     {
@@ -207,11 +207,11 @@ export const BOYNTON_GARDENS: LocalGuide = {
   ],
   faqs: [
     { q: 'Is Boynton Gardens in the City of Boynton Beach?', a: 'No. It is in unincorporated Palm Beach County with a Boynton Beach mailing address, so zoning, permits and law enforcement run through the county.' },
-    { q: 'How many homes are in Boynton Gardens?', a: 'County records show 45: 38 townhouses on Boynton Gardens Drive and Way, and 7 single-family homes on Boynton Gardens Lane.' },
+    { q: 'How many homes are in Boynton Gardens?', a: 'There are 45: 38 townhouses on Boynton Gardens Drive and Way, and 7 single-family homes on Boynton Gardens Lane.' },
     { q: 'When were the homes built?', a: 'From 1998 to 2002. Six townhouses date from 1998 and the rest of the community from 2001 and 2002.' },
     { q: 'Is there a homeowners association?', a: 'Yes. The Boynton Gardens Homeowners Association owns the private streets and the parking, water management and recreation tracts. Ask for its budget, rules and current assessment before you make an offer.' },
     { q: 'What flood zone is Boynton Gardens in?', a: 'FEMA maps the whole community in Zone X, minimal flood hazard.' },
-    { q: 'Is Boynton Gardens the same as Boynton Beach Gardens?', a: 'If you searched for Boynton Beach Gardens, this is the place. The recorded community is Boynton Gardens; there is no subdivision called Boynton Beach Gardens.' },
+    { q: 'Is Boynton Gardens the same as Boynton Beach Gardens?', a: 'If you searched for Boynton Beach Gardens, this is the place. The community is named Boynton Gardens; there is no subdivision called Boynton Beach Gardens.' },
   ],
   sources: [
     { label: 'Palm Beach County recorded plats: Boynton Gardens Replat, Plat Book 77, Page 181', url: 'https://services1.arcgis.com/ZWOoUZbtaYePLlPw/ArcGIS/rest/services/Plats/FeatureServer/0' },
@@ -222,8 +222,8 @@ export const BOYNTON_GARDENS: LocalGuide = {
   disclaimer:
     'Counts, years, lot sizes and flood zone are from public records retrieved December 2026. Distances are straight line. Association rules and assessments are set by the association and its recorded documents; review them for the home you are considering.',
   map: {
-    description: 'Map of the Boynton Gardens plat boundary on West Boynton Beach Boulevard',
-    caption: 'The outline is the recorded Boynton Gardens Replat.',
+    description: 'Map of the Boynton Gardens boundary on West Boynton Beach Boulevard',
+    caption: 'The outline shows Boynton Gardens.',
     attribution: 'Boundary: Palm Beach County recorded plats',
     boundary: [BOYNTON_GARDENS_BOUNDARY],
   },

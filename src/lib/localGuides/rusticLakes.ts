@@ -93,7 +93,7 @@ export const RUSTIC_LAKES: LocalGuide = {
   land: {
     scope: SCOPES.land,
     noun: 'lots',
-    intro: 'Land listed for sale in Rustic Lakes. County records show a home on about 59 of the roughly 68 lots; a lot with no recorded home is not necessarily for sale, so ask us to watch for listings.',
+    intro: 'Land listed for sale in Rustic Lakes. There is a home on about 59 of the roughly 68 lots; a lot with no recorded home is not necessarily for sale, so ask us to watch for listings.',
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',
@@ -107,7 +107,7 @@ export const RUSTIC_LAKES: LocalGuide = {
       paragraphs: [
         'This is a neighborhood built around land. From above you see houses on large, open lots, long driveways, ponds, stands of woods and straight, rural-feeling roads. Daily life here comes with more ground to look after than a typical subdivision.',
         'The typical lot is about five acres. By the county’s figures, half of them fall between 4.21 and 5.00 acres, the smallest is 2.00 acres and the largest 11.35. Think about what you would do with that much ground, and also who will mow it, fence it and keep the drainage working.',
-        'The houses were not built all at once. They date from 1973 to 2019, so you might tour a 1970s house you can make your own one day and a much newer one the next. County records show a home on about 59 of the roughly 68 lots, and about 9 with no recorded home.',
+        'The houses were not built all at once. They date from 1973 to 2019, so you might tour a 1970s house you can make your own one day and a much newer one the next. There is a home on about 59 of the roughly 68 lots, and about 9 with no recorded home.',
         `On our estates and acreage hub, Rustic Lakes is listed under ${list(CATEGORIES)}. A category is a starting point for comparing, not a sign that any lot is for sale.`,
       ],
       panels: [
