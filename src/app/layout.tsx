@@ -3,9 +3,12 @@ import { Playfair_Display, Inter } from 'next/font/google'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/Header'
+import { getNavCommunities } from '@/lib/navCommunities'
 import Footer from '@/components/Footer'
 import SiteChrome from '@/components/SiteChrome'
 import SiteLeadMagnets from '@/components/leadMagnet/SiteLeadMagnets'
+import LeadMagnetProvider from '@/components/leadMagnet/LeadMagnetProvider'
+import { clientLeadMagnets } from '@/lib/leadMagnets'
 import ContactClickTracker from '@/components/ContactClickTracker'
 import SchoolsClickTracker from '@/components/SchoolsClickTracker'
 import ThirdPartyFrameTitles from '@/components/ThirdPartyFrameTitles'
@@ -54,9 +57,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const nav = getNavCommunities()
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex min-w-0 flex-col bg-white">
+        {/* Lead-magnet card data for the pop-up, sticky bar and CTAs. */}
+        <LeadMagnetProvider magnets={clientLeadMagnets()}>
         {/* Bypass block (WCAG 2.4.1). Off-screen until focused, then the
             first thing a keyboard user lands on. tabIndex on <main> is what
             actually moves focus — without it the browser only scrolls. */}
@@ -69,7 +75,7 @@ export default function RootLayout({
         {/* Standalone listing microsites carry their own chrome — SiteChrome
             hides the site Header/Footer there and renders them everywhere else. */}
         <SiteChrome>
-          <Header />
+          <Header communityGroups={nav.groups} treasureCoastCities={nav.treasureCoast} />
         </SiteChrome>
         {/* The site's single <main> landmark. Pages render their own
             sections inside it rather than each declaring a <main>, so the
@@ -87,6 +93,7 @@ export default function RootLayout({
         <MetaPixel />
         <AttributionCapture />
         <Analytics />
+        </LeadMagnetProvider>
       </body>
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-24154P036M"

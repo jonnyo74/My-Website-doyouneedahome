@@ -15,7 +15,9 @@
 // routed onto a page, never appears in the sitemap, and its landing page 404s
 // in production (it still renders in `next dev` so the flow can be tested).
 // That is how a magnet whose content is not yet verified gets built without
-// shipping placeholder numbers.
+// shipping placeholder numbers. The switch itself is MAGNET_PUBLISHED in
+// leadMagnetKeys.ts, along with each key and landing-page path. That file is the
+// part the browser loads; this one stays on the server (see LeadMagnetProvider).
 //
 // Monthly market-report update checklist lives in MARKET-REPORTS.md.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -23,24 +25,17 @@
 import relocationGuide from '@/content/relocation-guide.json'
 import condoDueDiligence from '@/content/condo-due-diligence.json'
 
-export type LeadMagnetKey =
-  | 'palm-beach-county-market-report'
-  | 'martin-county-market-report'
-  | 'st-lucie-county-market-report'
-  | 'relocation-decision-guide'
-  | 'condo-due-diligence'
-  | 'bears-club-buyer-guide'
-  | 'trump-national-jupiter-guide'
-  | 'old-palm-guide'
+import {
+  MAGNET_LANDING_PAGES,
+  MAGNET_PUBLISHED,
+  keysForSelection,
+  type LeadMagnetKey,
+  type LeadMagnetSelection,
+} from './leadMagnetKeys'
 
-/**
- * What a CTA or the sitewide layer decided to offer. Everything resolves to
- * exactly one magnet except 'martin-and-palm-beach-county', which offers a pair
- * side by side and lets the visitor pick. It exists for Jupiter Island only: the
- * town is in Martin County, but the site files it as a Jupiter neighborhood.
- */
-export type LeadMagnetSelection = LeadMagnetKey | MultiMagnetSelection
-export type MultiMagnetSelection = 'martin-and-palm-beach-county'
+// Re-exported so server code keeps importing everything from one place.
+export { isLeadMagnetKey, isLeadMagnetSelection } from './leadMagnetKeys'
+export type { LeadMagnetKey, LeadMagnetSelection, MultiMagnetSelection } from './leadMagnetKeys'
 
 export interface ReportStat {
   value: string
@@ -174,7 +169,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     coverAlt:
       'Cover of the Palm Beach County Market Report, October 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
     crmTag: 'Lead Magnet - Palm Beach County Market Report',
-    landingPage: '/palm-beach-county-market-report',
+    landingPage: MAGNET_LANDING_PAGES['palm-beach-county-market-report'],
     ctaEyebrow: `Free — ${COUNTY_REPORT_DATA_MONTH} Palm Beach County Numbers`,
     ctaHeadline: 'What Palm Beach County Homes Actually Sold For',
     ctaDescription:
@@ -268,7 +263,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/contact?from=palm-beach-county-market-report#contact-form',
     },
     related: ['relocation-decision-guide', 'condo-due-diligence'],
-    published: true,
+    published: MAGNET_PUBLISHED['palm-beach-county-market-report'],
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -286,7 +281,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     coverAlt:
       'Cover of the Palm Beach County vs. the Treasure Coast 2026 Relocation Decision Guide, prepared by Christine Dekant and John Oliver of DO Homes Group',
     crmTag: 'Lead Magnet - Relocation Decision Guide',
-    landingPage: '/palm-beach-county-treasure-coast-relocation-guide',
+    landingPage: MAGNET_LANDING_PAGES['relocation-decision-guide'],
     ctaEyebrow: 'Free Relocation Decision Guide',
     ctaHeadline: 'Palm Beach County or the Treasure Coast?',
     ctaDescription: `A side-by-side comparison of ${RELOCATION_AREA_COUNT} areas we actually work in — from Boca Raton to Port St. Lucie — across ${RELOCATION_CATEGORY_COUNT} things that decide where you should live.`,
@@ -379,7 +374,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       label: 'Schedule a Relocation Consultation',
       href: '/contact?from=relocation-decision-guide#contact-form',
     },
-    published: true,
+    published: MAGNET_PUBLISHED['relocation-decision-guide'],
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -397,7 +392,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     coverAlt:
       'Cover of the Florida Condo Buyer’s Due-Diligence and Red-Flag Checklist, 2026 Edition, prepared by Christine Dekant and John Oliver of DO Homes Group',
     crmTag: 'Lead Magnet - Florida Condo Due Diligence',
-    landingPage: '/florida-condo-buyers-due-diligence-checklist',
+    landingPage: MAGNET_LANDING_PAGES['condo-due-diligence'],
     ctaEyebrow: 'Free Condo Buyer’s Checklist',
     ctaHeadline: 'Check the Building Before You Buy the Unit',
     ctaDescription: `${CONDO_SECTION_COUNT} sections of documents to request and questions to ask — reserves, assessments, milestone inspections, insurance, financing, rental rules — plus ${CONDO_RED_FLAG_COUNT} red flags worth walking away from.`,
@@ -489,7 +484,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       label: 'Ask a Condo-Building Question',
       href: '/contact?from=condo-due-diligence#contact-form',
     },
-    published: true,
+    published: MAGNET_PUBLISHED['condo-due-diligence'],
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -515,7 +510,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     coverAlt:
       'Cover of the Martin County Market Report, October 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
     crmTag: 'Lead Magnet - Martin County Market Report',
-    landingPage: '/martin-county-market-report',
+    landingPage: MAGNET_LANDING_PAGES['martin-county-market-report'],
     ctaEyebrow: `Free — ${COUNTY_REPORT_DATA_MONTH} Martin County Numbers`,
     ctaHeadline: 'Martin County Has Less for Sale Than a Year Ago',
     ctaDescription:
@@ -608,7 +603,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/contact?from=martin-county-market-report#contact-form',
     },
     related: ['relocation-decision-guide', 'condo-due-diligence'],
-    published: true,
+    published: MAGNET_PUBLISHED['martin-county-market-report'],
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -628,7 +623,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     coverAlt:
       'Cover of the St. Lucie County Market Report, October 2026, prepared by Christine Dekant and John Oliver of DO Homes Group',
     crmTag: 'Lead Magnet - St. Lucie County Market Report',
-    landingPage: '/st-lucie-county-market-report',
+    landingPage: MAGNET_LANDING_PAGES['st-lucie-county-market-report'],
     ctaEyebrow: `Free — ${COUNTY_REPORT_DATA_MONTH} St. Lucie County Numbers`,
     ctaHeadline: 'Houses Are Near Balanced. Condo Buyers Still Have Choice.',
     ctaDescription:
@@ -719,7 +714,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/contact?from=st-lucie-county-market-report#contact-form',
     },
     related: ['relocation-decision-guide', 'condo-due-diligence'],
-    published: true,
+    published: MAGNET_PUBLISHED['st-lucie-county-market-report'],
   },
   // A single-community guide. Its landing page adds the residence types and
   // membership questions from lib/bearsClub (kept out of this file so they are
@@ -737,7 +732,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     coverImageLarge: '/images/reports/bears-club-guide-cover-lg.webp',
     coverAlt: 'Cover of The Bear’s Club Buyer & Membership Guide, 2026 Edition, from DO Homes Group',
     crmTag: 'Lead Magnet - Bears Club Buyer Guide',
-    landingPage: '/bears-club-buyer-membership-guide',
+    landingPage: MAGNET_LANDING_PAGES['bears-club-buyer-guide'],
     ctaEyebrow: 'Free Buyer Guide',
     ctaHeadline: 'The Bear’s Club Buyer & Membership Guide',
     ctaDescription:
@@ -816,7 +811,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/communities/bears-club#club-inquiry',
     },
     related: ['relocation-decision-guide'],
-    published: true,
+    published: MAGNET_PUBLISHED['bears-club-buyer-guide'],
   },
   // A single-community guide. Never routed sitewide.
   'trump-national-jupiter-guide': {
@@ -832,7 +827,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     coverImageLarge: '/images/reports/trump-national-guide-cover-lg.webp',
     coverAlt: 'Cover of the Trump National Jupiter and Eagle Tree Buyer and Ownership Guide, 2026 Edition, from DO Homes Group',
     crmTag: 'Lead Magnet - Trump National Jupiter Guide',
-    landingPage: '/trump-national-jupiter-eagle-tree-buyer-guide',
+    landingPage: MAGNET_LANDING_PAGES['trump-national-jupiter-guide'],
     ctaEyebrow: 'Free Buyer Guide',
     ctaHeadline: 'Trump National Jupiter & Eagle Tree Buyer and Ownership Guide',
     ctaDescription:
@@ -899,7 +894,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/communities/trump-national-jupiter#club-inquiry',
     },
     related: ['relocation-decision-guide', 'condo-due-diligence'],
-    published: true,
+    published: MAGNET_PUBLISHED['trump-national-jupiter-guide'],
   },
   // Community buyer guide. The PDF is typeset from lib/oldPalm, the same record
   // the community page renders. Kept last so it does not enter other magnets'
@@ -917,7 +912,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     coverImageLarge: '/images/reports/old-palm-guide-cover-lg.webp',
     coverAlt: 'Cover of The Complete Old Palm Golf Club Buyer and Membership Guide by DO Homes Group',
     crmTag: 'Lead Magnet - Old Palm Buyer Guide',
-    landingPage: '/old-palm-golf-club-buyer-membership-guide',
+    landingPage: MAGNET_LANDING_PAGES['old-palm-guide'],
     ctaEyebrow: 'Free Old Palm Guide',
     ctaHeadline: 'Understand Old Palm Before You Tour It',
     ctaDescription:
@@ -972,7 +967,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       href: '/communities/old-palm#club-inquiry',
     },
     related: ['palm-beach-county-market-report', 'relocation-decision-guide'],
-    published: true,
+    published: MAGNET_PUBLISHED['old-palm-guide'],
   },
 }
 
@@ -981,35 +976,48 @@ export const allLeadMagnets: LeadMagnet[] = Object.values(leadMagnets)
 /** Every magnet that may be routed onto a page, linked, or listed in the sitemap. */
 export const publishedLeadMagnets: LeadMagnet[] = allLeadMagnets.filter((m) => m.published)
 
-/** The pairs offered by each multi-magnet selection, in picker order. */
-const multiMagnetSelections: Record<MultiMagnetSelection, LeadMagnet[]> = {
-  'martin-and-palm-beach-county': [
-    leadMagnets['martin-county-market-report'],
-    leadMagnets['palm-beach-county-market-report'],
-  ],
-}
-
-export function isLeadMagnetKey(value: string | undefined): value is LeadMagnetKey {
-  return !!value && Object.prototype.hasOwnProperty.call(leadMagnets, value)
-}
-
-/** True for any value a page may publish as its lead-magnet selection. */
-export function isLeadMagnetSelection(value: string | undefined): value is LeadMagnetSelection {
-  return (
-    isLeadMagnetKey(value) ||
-    (!!value && Object.prototype.hasOwnProperty.call(multiMagnetSelections, value))
-  )
-}
-
 export function getLeadMagnet(key: LeadMagnetKey): LeadMagnet {
   return leadMagnets[key]
 }
 
 /** Resolve a selection to the magnets it offers — one, or a pair for the picker. */
 export function magnetsForSelection(selection: LeadMagnetSelection): LeadMagnet[] {
-  return isLeadMagnetKey(selection)
-    ? [leadMagnets[selection]]
-    : multiMagnetSelections[selection].filter((m) => m.published)
+  return keysForSelection(selection).map((k) => leadMagnets[k])
+}
+
+/**
+ * Landing-page-only fields. The browser never needs them: the pop-up, sticky
+ * bar and CTAs show a magnet's card, not its landing page.
+ */
+const LANDING_ONLY = [
+  'subheadline',
+  'metaTitle',
+  'metaDescription',
+  'summary',
+  'summaryHeading',
+  'takeaways',
+  'audienceColumns',
+  'sections',
+  'faqs',
+  'internalLinks',
+  'related',
+] as const
+
+/** What the browser gets for each magnet, via LeadMagnetProvider. */
+export type ClientLeadMagnet = Omit<LeadMagnet, (typeof LANDING_ONLY)[number]>
+
+export function toClientMagnet(m: LeadMagnet): ClientLeadMagnet {
+  const copy: Record<string, unknown> = { ...m }
+  for (const field of LANDING_ONLY) delete copy[field]
+  return copy as ClientLeadMagnet
+}
+
+/** Every magnet, slimmed for the browser. Built once per request in the root layout. */
+export function clientLeadMagnets(): Record<LeadMagnetKey, ClientLeadMagnet> {
+  return Object.fromEntries(allLeadMagnets.map((m) => [m.key, toClientMagnet(m)])) as Record<
+    LeadMagnetKey,
+    ClientLeadMagnet
+  >
 }
 
 /** API path that streams the PDF (tokenized — issued by /api/leads on success). */

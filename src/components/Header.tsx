@@ -5,40 +5,12 @@ import { useState, useRef, useEffect, useId } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { cities } from '@/lib/communities'
+import type { NavCity, NavCommunityGroup } from '@/lib/navCommunities'
 
 // No location filter — a bare state=FL param breaks Ylopo's search (returns
 // zero results); omitting locations entirely falls back to the account's
 // configured default market area, which actually works.
 const SEARCH_URL = 'https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[minPrice]=400000'
-
-const treasureCoastCities = cities.filter((c) => c.region === 'Treasure Coast')
-
-const communityGroups = [
-  {
-    label: 'Palm Beach County',
-    cities: cities.filter((c) => c.region === 'Palm Beach County' || c.region === 'Barrier Island' || c.region === 'Palm Beach County Barrier Island'),
-  },
-  {
-    label: 'Northern PBC',
-    cities: cities.filter((c) => c.region === 'Northern Palm Beach County'),
-  },
-  {
-    label: 'Southern PBC',
-    cities: cities.filter((c) => c.region === 'Southern Palm Beach County'),
-  },
-  {
-    label: 'Western PBC',
-    cities: cities.filter((c) => c.region === 'Western Palm Beach County'),
-  },
-]
-
-// The mobile menu collapses everything, so Treasure Coast is just another group
-// rather than the nested flyout the desktop dropdown needs.
-const mobileCommunityGroups = [
-  ...communityGroups,
-  { label: 'Treasure Coast', cities: treasureCoastCities },
-]
 
 const sellLinks = [
   { href: '/sell', label: 'Sell Your Home' },
@@ -62,7 +34,17 @@ const blogRegions = [
 // deep-link straight to the right tab on /blog.
 const slugifyRegion = (r: string) => r.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export default function Header() {
+export default function Header({
+  communityGroups,
+  treasureCoastCities,
+}: {
+  communityGroups: NavCommunityGroup[]
+  treasureCoastCities: NavCity[]
+}) {
+  // The mobile menu collapses everything, so Treasure Coast is just another
+  // group rather than the nested flyout the desktop dropdown needs.
+  const mobileCommunityGroups = [...communityGroups, { label: 'Treasure Coast', cities: treasureCoastCities }]
+
   const [mobileOpen, setMobileOpen] = useState(false)
   // One open accordion at a time, so the menu always fits a phone screen.
   const [openSection, setOpenSection] = useState<string | null>(null)
