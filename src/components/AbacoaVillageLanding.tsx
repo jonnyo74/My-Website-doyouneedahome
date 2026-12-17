@@ -157,9 +157,9 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
             <p className={eyebrow}>Where to search</p>
             <h2 className={h2}>Search the village, not the street</h2>
             <p className="mt-3 max-w-3xl leading-8 text-slate-600">
-              The MLS files a home under its village, not its street, so Dakota Drive is not a
-              searchable area. We do not show a Dakota Drive listing feed because no filter can tell a
-              Canterbury Place townhome from a Somerset condo on the same street.
+              For-sale homes are listed by village, not by street, and Dakota Drive runs through more than
+              one. A townhome here may be part of Canterbury Place while a condo down the street is part of
+              Somerset, so start your search with the village.
             </p>
             <ul className="mt-5 flex flex-wrap gap-3">
               <li>
@@ -193,7 +193,7 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
           <div>
             <p className={eyebrow}>{scope ? 'About the village' : 'The street guide'}</p>
-            <h2 id="village-about" className={h2}>{scope ? `About ${v.name}` : 'How Dakota Drive addresses are filed'}</h2>
+            <h2 id="village-about" className={h2}>{scope ? `About ${v.name}` : 'Which village is a Dakota Drive address in?'}</h2>
             <div className="mt-5 space-y-4 leading-8 text-slate-600">
               {c.story.map((p) => (<p key={p.slice(0, 24)}>{p}</p>))}
             </div>
@@ -326,8 +326,8 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
             <p className={eyebrow}>Market context</p>
             <h2 id="village-market" className={h2}>Jupiter market context</h2>
             <p className="mt-3 max-w-3xl text-slate-600">
-              This feed reports Jupiter as a whole, not {v.name}. Use it for direction, then compare
-              recent sales inside the village. <span className="font-semibold text-slate-700"><AbacoaRetrieved /></span>.
+              These numbers cover all of Jupiter, not just {v.name}. Use them to get a feel for the
+              market, then compare recent sales inside the village. <span className="font-semibold text-slate-700"><AbacoaRetrieved /></span>.
             </p>
             <div className="mt-6 min-w-0">
               <MarketTrendsBlock
@@ -402,8 +402,8 @@ export default function AbacoaVillageLanding({ slug }: { slug: string }) {
         <div className="mx-auto max-w-4xl px-6 py-10">
           <p className="text-xs leading-6 text-slate-500">
             Details on this page were compiled in October 2026 and checked in November 2026 against the Abacoa
-            Property Owners’ Assembly, village association websites, Florida Division of Corporations and county
-            records; details taken only from listings are marked as such. Association rules, fees, amenities and
+            Property Owners’ Assembly, village association websites, Florida Division of Corporations, county
+            records and property listings. Association rules, fees, amenities and
             school assignments change often and are for information only. Verify anything that matters to
             your decision directly with the association, the school district and the Town of Jupiter.
             DO Homes Group at Premier Brokers International is committed to Equal Housing Opportunity.

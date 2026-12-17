@@ -3048,7 +3048,7 @@ export const neighborhoods: CommunityItem[] = [
       { name: 'Charleston Court', description: 'Victorian-style three-bedroom townhomes overlooking Abacoa Golf Club.' },
       { name: 'Osceola Woods', description: 'About 146 three-story townhomes near Downtown Abacoa, backing onto a nature preserve.' },
       { name: 'Tuscany', description: 'A Mediterranean-style village of 446 single-family homes and townhomes with a clubhouse and heated pool.' },
-      { name: 'Dakota Drive', description: 'A street through several villages, not a village itself. Some of its townhomes are filed under Canterbury Place.' },
+      { name: 'Dakota Drive', description: 'A street through several villages, not a village itself. Some of its townhomes are part of Canterbury Place.' },
     ],
     priceRanges: [
       { type: 'Condos & Townhomes', range: '$400K – $600K', minPrice: 400000, maxPrice: 600000, propertyTypes: ['condo', 'townhouse'] },
@@ -3059,7 +3059,6 @@ export const neighborhoods: CommunityItem[] = [
       'New Urbanist design — walkable streetscapes, front porches, and town centers built from the ground up',
       'Roger Dean Chevrolet Stadium brings MLB spring training and live events to the neighborhood',
       'Abacoa Golf Club offers a public, recently redesigned course steps from residential streets',
-      'Homes historically hold value well due to location and community design',
       'Diverse home types from condos under $400K to golf-front estates over $1.4M',
       '10 minutes to Jupiter Beach, 5 minutes to I-95, 25–30 minutes to Trump International Airport (DJT), depending on traffic',
     ],
@@ -3080,7 +3079,7 @@ export const neighborhoods: CommunityItem[] = [
     ],
     quickFacts: [
       { label: 'Home styles', value: 'Single-family homes, townhomes, condos — New Urbanist design' },
-      { label: 'Community type', value: 'PUD (Planned Unit Development) within the Town of Jupiter' },
+      { label: 'Community type', value: 'Planned community within the Town of Jupiter' },
       { label: 'Best for', value: 'Walkable town center, golf course, community pools and parks, mix of townhomes and single-family homes' },
       { label: 'Key draw', value: 'True walkable town center with Roger Dean Stadium, shops, and restaurants' },
     ],
@@ -5122,7 +5121,6 @@ export const neighborhoods: CommunityItem[] = [
       'Key West & Charleston-inspired architecture — front porches, rear-entry garages, metal roofs',
       '3–5 bedroom floor plans, many with updated interiors and private pools',
       'Walking distance to Abacoa Town Center, Roger Dean Stadium, and FAU campus',
-      'Zoned for Beacon Cove Intermediate, Eisenhower Middle, and William T. Dwyer High',
       'Homes in Mallory Creek rarely stay on the market long — limited, in-demand inventory',
     ],
     priceRanges: [

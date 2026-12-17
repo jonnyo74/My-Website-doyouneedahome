@@ -57,10 +57,10 @@ const CHECKLIST = [
 ]
 
 const HISTORY: { when: string; what: string }[] = [
-  { when: 'The land', what: 'Abacoa is a master-planned, mixed-use community of about 2,055 acres, built on land once owned by the John D. and Catherine T. MacArthur Foundation.' },
-  { when: '1995', what: 'The master plan was drawn by a team that included Calthorpe Associates, Duany Plater-Zyberk & Company and Moule & Polyzoides, following Traditional Neighborhood Development principles: a walkable town center, front-porch streets and a mix of housing types. The development’s regional-impact approval came in June of that year.' },
-  { when: '1996', what: 'The Abacoa Development Company was formed as a partnership between Cypress Realty and the MacArthur Foundation, and DiVosta took on the residential building.' },
-  { when: '1997–1998', what: 'Infrastructure construction began in January 1997. Newhaven, built by DiVosta, was the first neighborhood, with its first homes completed in 1998.' },
+  { when: 'The land', what: 'Abacoa’s roughly 2,055 acres once belonged to the John D. and Catherine T. MacArthur Foundation. It was planned as one community, with homes, shops and work places together.' },
+  { when: '1995', what: 'A design team that included Calthorpe Associates, Duany Plater-Zyberk & Company and Moule & Polyzoides drew the master plan. The idea was an old-fashioned town: a walkable center, front-porch streets and several kinds of homes.' },
+  { when: '1996', what: 'Cypress Realty and the MacArthur Foundation teamed up as the Abacoa Development Company, and DiVosta took on the home building.' },
+  { when: '1997–1998', what: 'Work on roads and utilities began in January 1997. DiVosta’s Newhaven was the first neighborhood, with its first homes finished in 1998.' },
   { when: 'The Town Center', what: 'The plan put a spring-training ballpark, now Roger Dean Chevrolet Stadium, in the Town Center, with Florida Atlantic University’s Jupiter campus across from it. Windsor Park, the last village, was built roughly 2013–2018.' },
 ]
 const HISTORY_SOURCES = [
@@ -141,7 +141,7 @@ export default function AbacoaLanding() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className={eyebrow}>Live MLS feed</p>
+              <p className={eyebrow}>For sale now</p>
               <h2 className={h2}>Active Abacoa listings</h2>
               <p className="mt-3 max-w-2xl text-slate-600">
                 Active homes for sale across Abacoa, at any price: single-family homes, townhomes and condos.
@@ -226,7 +226,7 @@ export default function AbacoaLanding() {
             </table>
           </div>
           <p className="mt-4 text-sm text-slate-600">
-            This guide covers ten neighborhoods. The Abacoa POA’s own{' '}
+            We cover ten neighborhoods here. The Abacoa POA’s{' '}
             <ExtLink href="https://www.abacoa.com/neighborhoods" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-600 hover:text-gold-700">
               neighborhood directory
             </ExtLink>{' '}
@@ -289,8 +289,7 @@ export default function AbacoaLanding() {
                 <ExtLink href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-700">{src.label}</ExtLink>
                 {i < HISTORY_SOURCES.length - 1 ? ', ' : '.'}
               </span>
-            ))}{' '}
-            Sources differ on some dates, so we have left out dates they don’t agree on.
+            ))}
           </p>
         </div>
       </section>
@@ -415,16 +414,15 @@ export default function AbacoaLanding() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 lg:grid-cols-[5fr_7fr]">
             <div>
-              <p className={eyebrow}>PUD and associations</p>
+              <p className={eyebrow}>Associations</p>
               <h2 id="abacoa-hoa" className={h2}>How Abacoa is governed</h2>
               <p className="mt-4 leading-8 text-slate-600">
-                Abacoa is a master-planned Planned Unit Development inside the Town of Jupiter. It is
-                made up of individual villages, and a village may have its own association with its own
-                rules and costs on top of the community-wide one.
+                Abacoa sits inside the Town of Jupiter and is made up of individual villages. A village
+                may have its own association, with its own rules and costs on top of the community-wide one.
               </p>
               <p className="mt-4 leading-8 text-slate-600">
-                We don’t quote fees or rules here because they change and differ by village. We’ll get
-                you the current documents for the exact home you’re considering.
+                Fees and rules change and differ by village, so we’ll get you the current documents for
+                the exact home you’re considering.
               </p>
             </div>
             <div>
@@ -448,8 +446,7 @@ export default function AbacoaLanding() {
           <p className={eyebrow}>Market context</p>
           <h2 id="abacoa-market" className={h2}>Jupiter market context</h2>
           <p className="mt-3 max-w-3xl text-slate-600">
-            The feed below reports Jupiter as a whole. It does not break out Abacoa, so read it as
-            context for the area rather than as Abacoa numbers.{' '}
+            These numbers cover all of Jupiter, not just Abacoa, so use them for the big picture.{' '}
             <span className="font-semibold text-slate-700"><AbacoaRetrieved /></span>.
           </p>
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -459,7 +456,7 @@ export default function AbacoaLanding() {
                   city={trends.city}
                   heading="Jupiter, FL market trends"
                   headingLevel="h3"
-                  caption="Live Ylopo market data for Jupiter, FL. Abacoa is not reported separately."
+                  caption="Live Ylopo market data for all of Jupiter, FL."
                   frameClassName="mt-4"
                 />
               )}
