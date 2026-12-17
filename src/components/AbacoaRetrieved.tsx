@@ -13,5 +13,5 @@ const today = () =>
 
 export default function AbacoaRetrieved() {
   const label = useSyncExternalStore(subscribe, today, () => '')
-  return <span>{label ? `Live feed retrieved ${label}` : 'Live feed'}</span>
+  return <span>{label ? `Live figures as of ${label}` : 'Live figures'}</span>
 }

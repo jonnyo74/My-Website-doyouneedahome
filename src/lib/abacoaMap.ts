@@ -103,8 +103,8 @@ function sourcesFor(slug: string, outline: boolean): MapSource[] {
   return [
     ...(poa ? [{ label: 'Abacoa POA village page', url: `${POA_DIRECTORY_URL}/${poa}` }] : []),
     outline
-      ? { label: 'Palm Beach County parcel data (plat boundary)', url: COUNTY_PARCELS }
-      : { label: 'Palm Beach County parcel data (pin location)', url: COUNTY_PARCELS },
+      ? { label: 'Palm Beach County map data (village outline)', url: COUNTY_PARCELS }
+      : { label: 'Palm Beach County map data (pin location)', url: COUNTY_PARCELS },
   ]
 }
 
@@ -123,7 +123,7 @@ const pinned: MapVillage[] = [
     name: NAMES.antigua,
     guide: true,
     position: pinsRaw['antigua-common-area'].position,
-    pinNote: 'Pin only: Antigua shares the Abacoa Town Center plat, so its edge is not drawn. The pin is the HOA’s own parcel.',
+    pinNote: 'Pin only: Antigua blends into Town Center, so we don’t draw its edge. The pin marks HOA property.',
     sources: sourcesFor('antigua', false),
   },
   {
@@ -131,7 +131,7 @@ const pinned: MapVillage[] = [
     name: NAMES.newhaven,
     guide: true,
     position: pinsRaw['newhaven-hoa-office'].position,
-    pinNote: 'Pin only: the county’s plat names cover just Newhaven’s later phases, so its edge is not drawn. The pin is the HOA office.',
+    pinNote: 'Pin only: we don’t draw Newhaven’s edge. The pin marks the HOA office.',
     sources: sourcesFor('newhaven', false),
   },
 ]
@@ -153,7 +153,7 @@ export const MAP_LANDMARKS: MapLandmark[] = (['town-center', 'roger-dean-stadium
   kind: 'landmark' as const,
   position: pinsRaw[id].position,
   note: pinsRaw[id].note,
-  sources: LANDMARK_SOURCE('Palm Beach County parcel data'),
+  sources: LANDMARK_SOURCE('Palm Beach County map data'),
 }))
 
 export const DAKOTA_RENTAL: MapLandmark = {
@@ -165,7 +165,7 @@ export const DAKOTA_RENTAL: MapLandmark = {
   note: pinsRaw['dakota-at-abacoa'].note,
   sources: [
     { label: 'Abacoa POA: Dakota at Abacoa', url: `${POA_DIRECTORY_URL}/dakota-abacoa` },
-    { label: 'Palm Beach County parcel data', url: COUNTY_PARCELS },
+    { label: 'Palm Beach County map data', url: COUNTY_PARCELS },
   ],
 }
 
