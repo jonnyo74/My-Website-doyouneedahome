@@ -741,16 +741,16 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     ctaEyebrow: 'Free Buyer Guide',
     ctaHeadline: 'The Bear’s Club Buyer & Membership Guide',
     ctaDescription:
-      'Residence types, ownership considerations, the membership questions to put to the club, dated market context and the competing communities.',
+      'The types of homes, what owning one involves, the membership questions to ask the club, recent sales and nearby communities.',
     ctaButtonLabel: 'Get the Guide',
     benefits: [
       'The residence types and how to tell them apart',
       'The membership questions to settle before your deadlines',
-      'Closed-sale context with the period and sample size stated',
+      'Recent sale prices, with the dates and number of sales',
     ],
     keyStats: [],
     subheadline:
-      'A quiet, factual starting point for buyers: what you can own, what the club decides separately, and what to verify before you sign. Independent of the club.',
+      'A plain starting point for buyers: what you can own, what the club decides separately, and what to check before you sign. Independent of the club.',
     metaTitle: 'The Bear’s Club Buyer & Membership Guide | Free PDF',
     metaDescription:
       'Free guide for The Bear’s Club in Jupiter: residence types, ownership checks, membership questions, closed-sale context and competing golf communities.',
@@ -760,8 +760,8 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     takeaways: [
       'Residence types differ in ownership form: houses, golf villa condominiums, cottage condominiums and new condominium residences.',
       'Do not assume a home carries club admission. Ask the club, in writing.',
-      'Closed sales are shown with their period and count. Estates and villas are never blended.',
-      'A due-diligence list covering documents, design review, insurance, flood zone, systems and taxes.',
+      'Recent sale prices with their dates, with estates and villas kept separate.',
+      'A checklist covering documents, design review, insurance, flood zone, home systems and taxes.',
       'Eight nearby golf communities, and who each tends to suit.',
     ],
     audienceColumns: [
@@ -789,7 +789,7 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       },
       {
         q: 'Does it list membership fees?',
-        a: 'No. The club does not publish them on the pages we read, and we do not repeat secondhand figures. The guide lists the questions to ask club management.',
+        a: 'No. Fees change, so ask club management for the current schedule. The guide lists the questions to ask.',
       },
       {
         q: 'How current is it?',
@@ -841,11 +841,11 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     benefits: [
       'The map and the three home collections',
       'Optional membership and the questions to confirm',
-      'Recent closed sales with their period and count',
+      'Recent sale prices, with the dates and number of sales',
     ],
     keyStats: [],
     subheadline:
-      'A factual starting point for buyers and owners: what the association does, what the club decides separately, and what to verify before you sign. Independent of both.',
+      'A plain starting point for buyers and owners: what the association does, what the club decides separately, and what to check before you sign. Independent of both.',
     metaTitle: 'Trump National Jupiter & Eagle Tree Buyer Guide | Free PDF',
     metaDescription:
       'Free guide to Eagle Tree at Trump National Jupiter: map, Villas, Residences and Estates, optional membership, home care, ownership costs and recent sales.',
@@ -855,9 +855,9 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
     takeaways: [
       'The Villas, Residences and Estates differ in size, lot and street.',
       'Owning a home does not include club use; membership is separate and optional.',
-      'Association services are described from its 2019 package and need current confirmation.',
-      'Closed sales are shown with their period and count; the sample is small.',
-      'No membership fee or association fee figures are printed. Ask for current schedules.',
+      'Our summary of association services comes from its 2019 package, so ask what is covered today.',
+      'Recent sale prices are shown with their dates. Only a few homes have sold, so read them with care.',
+      'Fees change, so ask us to help you get the current membership and association schedules.',
     ],
     audienceColumns: [
       {
@@ -924,17 +924,17 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       'The residential collections compared, a community map, golf and the new short course, the club rebuild, membership rules, ownership costs and the competing clubs.',
     ctaButtonLabel: 'Get the Old Palm Guide',
     benefits: [
-      'Golf, Isle, Grand and Custom Estates side by side, with county lot counts and sizes',
+      'Golf, Isle, Grand and Custom Estates side by side, with lot counts and sizes',
       'How membership has worked, and the questions that decide what a property requires',
       'The charges to budget and the documents to request before you make an offer',
     ],
     keyStats: [
       { value: '4', label: 'Estate Collections' },
-      { value: '314', label: 'County-Platted Homesites' },
+      { value: '314', label: 'Homesites' },
       { value: '10', label: 'Clubs Compared' },
     ],
     subheadline:
-      'An independent buyer’s guide to Old Palm Golf Club in Palm Beach Gardens, built from club, county and project-firm records.',
+      'Our independent buyer’s guide to Old Palm Golf Club in Palm Beach Gardens, from homes and golf to membership and ownership costs.',
     metaTitle: 'Old Palm Golf Club Buyer & Membership Guide | Free PDF',
     metaDescription:
       'Free Old Palm Golf Club guide: neighborhoods compared, community map, golf and the new short course, renovations, membership rules, ownership costs and rival clubs.',
@@ -943,19 +943,19 @@ export const leadMagnets: Record<LeadMagnetKey, LeadMagnet> = {
       'Old Palm is a member-owned golf club community where what you must join depends on the property’s history, and where homes range from quarter-acre lots to estates on an acre or more. This guide sets out the collections, the golf and practice facilities, the recent rebuilding of the club, how membership has worked under the 2010 documents, what to budget and what to verify. It contains no initiation or dues figures: ask us for the current schedule.',
     takeaways: [
       'Membership requirements vary by a property’s chain of title; confirm them for the specific address.',
-      'The county plats hold 314 residential lots; the figure 330 that circulates is a membership cap.',
+      'Old Palm has 314 home lots. The 330 you may see quoted is a cap on memberships.',
       'A new nine-hole short course and rebuilt range were celebrated in late 2026.',
-      'Club, association, district and tax charges come from different documents.',
-      'Published sizes for the lifestyle center disagree, and so do several other figures online.',
+      'Club, association, district and tax charges are separate, each with its own paperwork.',
+      'Online figures vary, including the size of the lifestyle center, so check before you rely on one.',
     ],
     audienceColumns: [
       { heading: 'If You Are Buying', points: ['Settle the membership question before the contract deadlines run.', 'Compare collections by lot, frontage and the age of major systems.', 'Add every ownership charge for the address, not the community.'] },
       { heading: 'If You Own at Old Palm', points: ['Know what happens to your membership when you sell, and by when your buyer must act.', 'Gather permits, roof, glass and generator records before listing.', 'Ask us for recent closed sales in your collection.'] },
     ],
     faqs: [
-      { q: 'Does the guide list initiation fees and dues?', a: 'No. Figures that circulate online are undated or disagree. Ask us and we will request the current schedule for the property you are considering.' },
+      { q: 'Does the guide list initiation fees and dues?', a: 'No. The figures online are often undated and do not match. Ask us and we will request the current schedule for the property you are considering.' },
       { q: 'Is it an official club publication?', a: 'No. DO Homes Group is independent of Old Palm Golf Club and its associations.' },
-      { q: 'How current is it?', a: 'Facts were checked on December 4, 2026. Membership rules summarized come from the December 2010 offering plan and bylaws, which may have been amended.' },
+      { q: 'How current is it?', a: 'Facts were checked on December 4, 2026. The membership rules we summarize come from the December 2010 offering plan and bylaws, which may have changed since.' },
     ],
     internalLinks: [
       { label: 'Old Palm Homes and Community Guide', href: '/communities/old-palm' },

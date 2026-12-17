@@ -4,7 +4,7 @@ import Link from 'next/link'
  * The link between the two paddle guides.
  *
  * They are deliberately separate pages — one answers "where can I put a boat in
- * the water" and the other "which neighbourhood should I buy in", which are
+ * the water" and the other "which neighborhood should I buy in", which are
  * different searches by different people at different stages. This card is what
  * moves a reader from the first question to the second, so it states the other
  * page's actual value rather than saying "read more".
@@ -15,7 +15,7 @@ export default function PaddleCrossLink({ to }: { to: 'launches' | 'communities'
       ? {
           href: '/communities-with-kayak-launches',
           heading: 'Which communities have their own launch?',
-          body: 'Forty-plus neighbourhoods from Tequesta to North Palm Beach with resident water access, graded by whether the water belongs to every resident or only to the waterfront lot — plus the eighteen that market “waterfront” and deliver a retention pond.',
+          body: 'Forty-plus neighborhoods from Tequesta to North Palm Beach with resident water access, graded by whether the water belongs to every resident or only to the waterfront lot — plus the eighteen that market “waterfront” and deliver a retention pond.',
           cta: 'See communities with water access',
         }
       : {

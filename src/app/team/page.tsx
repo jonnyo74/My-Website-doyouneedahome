@@ -74,9 +74,8 @@ export default function TeamPage() {
             Coast markets.
           </p>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-            As Co-Founders of DO Homes Group, DoYouNeedAHome.com, and CondoWPB.com, they combine local
-            market knowledge, practical guidance, and direct communication to help clients make informed
-            real estate decisions.
+            They are the Co-Founders of DO Homes Group, DoYouNeedAHome.com, and CondoWPB.com. What you can
+            expect from them is local knowledge, practical advice, and straight answers.
           </p>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
             Whether buying a primary residence, selling a longtime home, relocating to South Florida,
@@ -190,23 +189,21 @@ export default function TeamPage() {
             Serving Palm Beach County and Surrounding Markets
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-            Christine and John work with buyers and sellers throughout Palm Beach County and neighboring
-            South Florida and Treasure Coast communities.
+            We work with buyers and sellers throughout Palm Beach County and neighboring South Florida
+            and Treasure Coast communities.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-            Their experience spans a wide range of property types and price points, including condominiums,
-            single-family homes, waterfront properties, new construction, resale homes, relocation, and
-            investment opportunities.
+            That includes condominiums, single-family homes, waterfront properties, new construction and
+            resale homes, at a wide range of prices. We also help with relocations and investment
+            purchases.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-            Whether a client’s search begins in Palm Beach County or extends into surrounding counties,
-            Christine and John provide the same practical guidance, market insight, and direct communication
-            throughout the process.
+            If your search starts in Palm Beach County and wanders into the next county over, you get the
+            same help from us there.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-            Their approach is never one-size-fits-all. They focus on understanding each client’s priorities,
-            evaluating the available options carefully, and helping buyers and sellers make informed
-            decisions based on current market conditions and individual goals.
+            We start by listening to what matters to you, then look carefully at the options and the current
+            market with you before you decide.
           </p>
         </div>
       </section>
@@ -233,12 +230,11 @@ export default function TeamPage() {
                 Christine and John are REALTORS® with Premier Brokers International in Palm Beach Gardens.
               </p>
               <p className="text-sm leading-7 text-slate-600">
-                Their affiliation with Premier Brokers International provides the brokerage resources and
-                support behind their work as DO Homes Group while allowing clients to work directly with
-                Christine and John throughout the transaction.
+                The brokerage gives DO Homes Group its resources and support, and you still work directly with
+                Christine and John from start to finish.
               </p>
               <p className="text-sm leading-7 text-slate-600">
-                Christine has also received recognition for her production through Premier Brokers
+                Christine and John have each been recognized as Platinum Producers at Premier Brokers
                 International.
               </p>
               <div className="space-y-1 text-sm text-slate-600">
@@ -264,8 +260,8 @@ export default function TeamPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">Our Real Estate Resources</p>
           <h2 className="mt-2 font-serif text-2xl font-semibold text-slate-900">More Than a Team Website</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-            Christine and John are also the Co-Founders of two real estate resources designed to help
-            consumers better understand South Florida real estate before they buy or sell.
+            Christine and John are also the Co-Founders of two real estate sites that help people get to
+            know South Florida real estate before they buy or sell.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
             <Link
@@ -288,8 +284,7 @@ export default function TeamPage() {
             information, comparisons, market insights, and resources for condo buyers, sellers, and owners.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-            Together, the two sites reflect the same goal: giving consumers useful, practical information so
-            they can make better-informed real estate decisions.
+            Both sites have the same goal: giving you useful, practical information before you make a move.
           </p>
         </div>
       </section>

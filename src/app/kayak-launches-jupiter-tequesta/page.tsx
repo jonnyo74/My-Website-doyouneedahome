@@ -142,7 +142,7 @@ export default function KayakLaunchesPage() {
               shoulder parking and no legal shoreline access.
             </p>
             <p>
-              Two names that circulate locally and should not:{' '}
+              Three names you may hear that can mislead you:{' '}
               <strong className="text-navy-900">
                 “Riverside Drive Park” is a subdivision, not a park
               </strong>{' '}
@@ -150,13 +150,12 @@ export default function KayakLaunchesPage() {
               <strong className="text-navy-900">
                 Loxahatchee River Road is a county road, not a listed launch
               </strong>
-              : the county maintains it, and no agency inventory shows a paddle launch there. And <strong className="text-navy-900">Cato’s Bridge</strong> is a
+              : the county maintains it, and it is not listed as a paddle launch by any agency we checked. And <strong className="text-navy-900">Cato’s Bridge</strong> is a
               roadside snorkelling spot on S. Beach Road near Coral Cove, nowhere near Riverside
               Drive and not a designated launch.
             </p>
             <p>
-              Which makes the corridor a clean piece of buyer maths: on Riverside Drive, water
-              access comes with the deed or it does not come at all. The nearest public put-in to
+              So for buyers it is simple: on Riverside Drive, water access comes with the deed or it does not come at all. The nearest public put-in to
               the middle of it is <strong className="text-navy-900">Sawfish Bay Park</strong>,
               two-tenths of a mile north of Center Street on Alt A1A — under a mile from the Jupiter
               end, and a bridge crossing from the Tequesta end.
@@ -171,9 +170,9 @@ export default function KayakLaunchesPage() {
               ['Jonathan Dickinson concessions are closed as of 2026.', 'No rentals, no Loxahatchee Queen tours, no River Store. Bring your own boat, or rent upriver at Riverbend.'],
               ['Trailer parking permits differ by park.', 'Palm Beach County publishes $15 a day at Burt Reynolds and $10 at Waterway Park. Car-top boats do not need one — confirm at the pay station.'],
               ['DuBois Park parking is free today,', 'but a beach-parking fee has been floated more than once by the County. Worth re-checking each season.'],
-              ['Trapper Nelson’s operating days conflict between sources', '— the state park says Wednesday to Monday, the FDEP paddling guide says Thursday to Monday. Call the park before you commit to a seven-mile round trip.'],
-              ['Sims Creek and Jones Creek launches are designed and permitted but not confirmed open.', 'Town of Jupiter Natural Resources: (561) 741-2565.'],
-              ['“Cato’s Bridge” and Loxahatchee River Road appear in local chatter, not in any official inventory.', 'No agency publishes a sanctioned launch or legal parking at either. Treated here as unverified.'],
+              ['Check Trapper Nelson’s open days.', 'The state park says Wednesday to Monday, while the FDEP paddling guide says Thursday to Monday. Call the park before you commit to a seven-mile round trip.'],
+              ['Sims Creek and Jones Creek launches are designed and permitted but may not be open yet.', 'Ask Town of Jupiter Natural Resources first: (561) 741-2565.'],
+              ['You may hear about “Cato’s Bridge” and Loxahatchee River Road.', 'No agency lists an official launch or legal parking at either, so do not count on them.'],
             ].map(([lead, rest]) => (
               <li key={lead} className="relative pl-6">
                 <span
