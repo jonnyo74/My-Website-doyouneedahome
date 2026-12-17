@@ -63,7 +63,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
     beds: '3',
     baths: '3.5',
     garage: '3-car',
-    notes: 'The smallest of the current plans. Offered with a flex room. Builder-listed homes ran about 4,100 sq ft under roof.',
+    notes: 'The smallest of these plans. Offered with a flex room, with about 4,100 sq ft under roof.',
   },
   {
     name: 'Mondrian',
@@ -71,7 +71,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
     beds: '4',
     baths: '4',
     garage: '3-car',
-    notes: 'The only current plan documented at four bedrooms. About 5,350 sq ft under roof.',
+    notes: 'The only four-bedroom plan of the five. About 5,350 sq ft under roof.',
   },
   {
     name: 'Vasari',
@@ -95,33 +95,33 @@ export const FLOOR_PLANS: FloorPlan[] = [
     beds: '5',
     baths: '5.5',
     garage: '3-car',
-    notes: 'Five bedrooms with a den. Documented at about 6,690 sq ft under roof.',
+    notes: 'Five bedrooms with a den, and about 6,690 sq ft under roof.',
   },
 ]
 
 export const PLANS_NOTE =
-  'Earlier phases of Artistry also include smaller homes than the five plans above: MLS records for some resale homes show living areas near 2,200 to 2,400 sq ft. Resale homes can also carry options and later renovations the original plan never had, so the county record and the MLS entry for the address are the working specification.'
+  'Earlier phases of Artistry also include smaller homes, some with about 2,200 to 2,400 sq ft of living area. Resale homes can also have options and later renovations the original plan never had, so check the details for the exact address.'
 
 export const HOME_NOTES: { title: string; body: string }[] = [
   {
     title: 'Architecture',
-    body: 'Kolter markets Artistry’s homes as Palm Beach Contemporary and calls the collection “Culture.” The streets carry the same theme, named for artists: Artisan Circle, Renoir Place, Delacroix Terrace, Faberge Place, Gauguin Terrace and Warhol Terrace. MLS entries describe the architecture more loosely than the builder does, so judge the home by its elevation and floor plan, not by the style field.',
+    body: 'Kolter markets Artistry’s homes as Palm Beach Contemporary and calls the collection “Culture.” The streets carry the same theme, named for artists: Artisan Circle, Renoir Place, Delacroix Terrace, Faberge Place, Gauguin Terrace and Warhol Terrace. Listings often label the style loosely, so judge each home by its exterior and floor plan.',
   },
   {
     title: 'One story or two',
-    body: 'Both single-story and two-story homes appear in Artistry’s MLS records, and the story count differs by plan and by home. Kolter’s buyer tools include a single-story filter, but the builder does not publish which of the five plans are one story. The MLS entry for each home states the number of floors, so check it before you tour.',
+    body: 'Artistry has both single-story and two-story homes, and it differs by plan and by home. Each listing shows the number of floors, so check before you tour, or ask us to send only the one-story homes.',
   },
   {
     title: 'Outdoor living and pools',
-    body: 'Kolter describes the homesites as spacious, with room for a custom pool, an outdoor kitchen and gardens. Pool, summer kitchen and lanai configurations were options, not standards, and they vary house by house. A pool built after closing sits under the association’s architectural review, so ask for approvals and permits on any home that has one.',
+    body: 'Homesites are spacious, with room for a custom pool, an outdoor kitchen and gardens. Pool, summer kitchen and lanai configurations were options, not standards, and they vary house by house. A pool built after closing sits under the association’s architectural review, so ask for approvals and permits on any home that has one.',
   },
   {
     title: 'Garages',
-    body: 'Every plan the builder currently documents lists a three-car garage. Some earlier homes in the MLS show two-car garages. Confirm the garage count and the width of the bays if you plan to park larger vehicles.',
+    body: 'All five plans above have a three-car garage. Some earlier homes have two-car garages. Confirm the garage count and the width of the bays if you plan to park larger vehicles.',
   },
   {
     title: 'Standard and optional features',
-    body: 'Kolter’s approach is to let each buyer choose from hundreds of structural and design options, so kitchens, flooring, flex rooms and outdoor spaces differ from one Artistry home to the next. The builder’s published materials do not itemize standard ceiling heights or the window and door package, and this guide does not assume them. Impact-rated windows and doors are common in Florida new construction, but ask for the permit plans or the product approvals for the specific house.',
+    body: 'Kolter’s approach is to let each buyer choose from hundreds of structural and design options, so kitchens, flooring, flex rooms and outdoor spaces differ from one Artistry home to the next. Ask about ceiling heights and the window and door package on the home you like. Impact-rated windows and doors are common in Florida new construction, but ask for the permit plans or the product approvals for the specific house.',
   },
 ]
 
@@ -135,11 +135,11 @@ export const AMENITIES: { name: string; detail: string }[] = [
   { name: 'Tot lot', detail: 'A children’s play area.' },
   { name: 'Walkways, trails and greenspaces', detail: 'Scenic walkways and landscaped open space inside the gates.' },
   { name: 'Gatehouse', detail: 'A manned entry gate.' },
-  { name: 'Lawn maintenance', detail: 'Kolter describes front and back yard lawn maintenance as part of the community’s fees.' },
+  { name: 'Lawn maintenance', detail: 'Front and back yard lawn care is part of the community’s fees.' },
 ]
 
 export const AMENITIES_NOTE =
-  'Some listing sites also mention tennis, pickleball and a dog park. Kolter’s own clubhouse pages do not list them, so they are left out here. Ask the association for the current amenity list and rules.'
+  'Ask the association for the current amenity list and rules. If tennis, pickleball or a dog park matter to you, ask about them by name.'
 
 // ── Location ─────────────────────────────────────────────────────────────
 // Distances are the builder's, measured from its sales center at 5513 Renoir
@@ -158,8 +158,8 @@ export const DISTANCES: { place: string; miles: string }[] = [
 ]
 
 export const LOCATION_PARAS: string[] = [
-  'Artistry sits east of Florida’s Turnpike and north of PGA Boulevard in Palm Beach Gardens, in ZIP 33418. The Turnpike and I-95 are both close. Kolter places Alton Town Center just minutes from the community’s gates.',
-  'Two things are worth saying plainly. First, Artistry is a gated, car-oriented neighborhood: errands, dining and the beach are short drives, not walks, and this guide does not claim the integrated walkability of Alton itself. Second, it is not a golf community. PGA National and the golf corridor along PGA Boulevard are to the southwest, and the straight-line gap is about three miles.',
+  'Artistry sits east of Florida’s Turnpike and north of PGA Boulevard in Palm Beach Gardens, in ZIP 33418. The Turnpike and I-95 are both close. Alton Town Center is just minutes from the gates.',
+  'Two things are worth saying plainly. First, Artistry is a gated, car-oriented neighborhood: errands, dining and the beach are short drives rather than walks, so it does not live like walkable Alton. Second, it is not a golf community. PGA National and the golf corridor along PGA Boulevard are to the southwest, and the straight-line gap is about three miles.',
 ]
 
 // ── Ownership costs ──────────────────────────────────────────────────────
@@ -167,15 +167,15 @@ export const LOCATION_PARAS: string[] = [
 export const COSTS: { title: string; body: string }[] = [
   {
     title: 'Homeowners association',
-    body: 'Artistry has an HOA, and the dues are the main recurring community cost. Published figures differ from site to site, which can reflect different years, so ask the association for the current budget and for what the dues include.',
+    body: 'Artistry has an HOA, and the dues are the main recurring community cost. Ask the association for the current budget and what the dues include.',
   },
   {
     title: 'What the dues cover',
-    body: 'Kolter describes low fees, no equity membership and front and back yard lawn maintenance, along with the manned gate and the clubhouse. Whether a service such as irrigation, cable or internet is bundled depends on the association’s current contracts, so ask for the budget and the list of vendor agreements.',
+    body: 'The dues go toward the manned gate, the clubhouse and front and back yard lawn care, and there is no equity membership. Whether a service such as irrigation, cable or internet is bundled depends on the association’s current contracts, so ask for the budget and the list of vendor agreements.',
   },
   {
     title: 'CDD and special assessments',
-    body: 'Kolter’s Artistry materials describe an HOA and do not mention a Community Development District. Any CDD or other non-ad valorem assessment appears in the non-ad valorem section of the property tax bill, so look at the latest bill for the specific address and ask the association whether any special assessment has been voted.',
+    body: 'Any Community Development District or other non-ad valorem assessment shows in that section of the property tax bill, so look at the latest bill for the address. Ask the association whether any special assessment has been voted.',
   },
   {
     title: 'Rules, approvals and rentals',
@@ -274,15 +274,15 @@ export const COMPARE_NOTES: { vs: string; body: string }[] = [
 export const BUYING: { title: string; body: string }[] = [
   {
     title: 'Pick the plan before the street',
-    body: 'The five documented plans differ most in bedroom count, the den or flex room and how the main living areas meet the lanai. Decide whether you need a separate guest suite or a casita before you look at lots, because the plan limits the homesites that suit it.',
+    body: 'The five main plans differ most in bedroom count, the den or flex room and how the main living areas meet the lanai. Decide whether you need a separate guest suite or a casita before you look at lots, because the plan limits the homesites that suit it.',
   },
   {
     title: 'One story versus two',
-    body: 'A one-story home keeps everything on a single level and often gives the pool a closer relationship to the living room. A two-story home usually offers more bedrooms at a given lot size. The MLS record states the number of floors for each home.',
+    body: 'A one-story home keeps everything on a single level and often gives the pool a closer relationship to the living room. A two-story home usually offers more bedrooms at a given lot size. Each listing shows the number of floors.',
   },
   {
     title: 'Lake, interior or corner',
-    body: 'If a home faces water, the lot usually carries a premium for the view and for privacy on that side. The builder does not publish which homesites front a lake, so confirm it on the listing. Interior lots are quieter and often more affordable, and corner lots offer a larger yard but more street exposure. Ask which sides of the house face neighbors, the lake or a through street.',
+    body: 'If a home faces water, the lot usually carries a premium for the view and for privacy on that side. Not every homesite is on a lake, so check the view on each listing. Interior lots are quieter and often more affordable, and corner lots offer a larger yard but more street exposure. Ask which sides of the house face neighbors, the lake or a through street.',
   },
   {
     title: 'Sun and orientation',
@@ -322,7 +322,7 @@ export const SELLING: { title: string; body: string }[] = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Where is Artistry in Palm Beach Gardens?',
-    a: 'Artistry is in ZIP 33418, east of Florida’s Turnpike and north of PGA Boulevard in Palm Beach Gardens. Kolter lists its sales center at 5513 Renoir Place. By the builder’s measurements The Gardens Mall is about 3 miles away and the beaches are about 5 to 6 miles away.',
+    a: 'Artistry is in ZIP 33418, east of Florida’s Turnpike and north of PGA Boulevard in Palm Beach Gardens. From 5513 Renoir Place, The Gardens Mall is about 3 miles away and the beaches are about 5 to 6 miles away.',
   },
   {
     q: 'Who built Artistry?',
@@ -330,7 +330,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is Artistry a gated community?',
-    a: 'Yes. Kolter describes Artistry as gated, with a manned gatehouse.',
+    a: 'Yes. Artistry is gated, with a manned gatehouse at the entrance.',
   },
   {
     q: 'What architectural style are the homes?',
@@ -338,11 +338,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What floor plans were built in Artistry?',
-    a: 'Kolter’s five documented plans are Michelangelo (about 2,984 sq ft, 3 bedrooms), Mondrian (about 4,207 sq ft, 4 bedrooms), Vasari (about 4,376 sq ft, 5 bedrooms), Trumbull (about 4,946 to 6,482 sq ft, 5 bedrooms) and West (about 5,167 sq ft, 5 bedrooms). Earlier phases include some smaller homes as well.',
+    a: 'Kolter’s five main plans are Michelangelo (about 2,984 sq ft, 3 bedrooms), Mondrian (about 4,207 sq ft, 4 bedrooms), Vasari (about 4,376 sq ft, 5 bedrooms), Trumbull (about 4,946 to 6,482 sq ft, 5 bedrooms) and West (about 5,167 sq ft, 5 bedrooms). Earlier phases include some smaller homes as well.',
   },
   {
     q: 'Are single-story homes available in Artistry?',
-    a: 'Yes. The MLS records for Artistry include both single-story and two-story homes. Which one a given home is depends on the plan, so read the number of floors on the listing.',
+    a: 'Yes. Artistry has both single-story and two-story homes. It depends on the plan, so check the number of floors on the listing.',
   },
   {
     q: 'What amenities does Artistry offer?',
@@ -350,23 +350,23 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Does Artistry have an HOA?',
-    a: 'Yes. Kolter describes the clubhouse, manned gate and front and back yard lawn maintenance as part of the community’s low fees. Ask the association for the current amount and what it includes.',
+    a: 'Yes. The clubhouse, manned gate and front and back yard lawn care are part of the community’s fees. Ask the association for the current amount and what it includes.',
   },
   {
     q: 'Does Artistry have a CDD assessment?',
-    a: 'Kolter’s Artistry materials describe an HOA and do not mention a Community Development District. Any CDD or other non-ad valorem charge would appear on the property tax bill, so check it for the address before you commit.',
+    a: 'Artistry has an HOA. Any CDD or other non-ad valorem charge would appear on the property tax bill, so check the bill for the address before you commit.',
   },
   {
     q: 'Is golf membership required?',
-    a: 'No. Artistry is not a golf community, and Kolter describes it as having no equity membership. If you want golf, PGA National and other clubs are a short drive away.',
+    a: 'No. Artistry is not a golf community and has no equity membership. If you want golf, PGA National and other clubs are a short drive away.',
   },
   {
     q: 'Are private swimming pools available?',
-    a: 'Yes. The homesites are described as large enough for a private pool and outdoor kitchen, and some homes have one, either from the builder or added later. Confirm permits and approvals for any pool on a home you are considering.',
+    a: 'Yes. The homesites have room for a private pool and outdoor kitchen, and some homes have one, either from the builder or added later. Confirm permits and approvals for any pool on a home you are considering.',
   },
   {
     q: 'Are lakefront homes available in Artistry?',
-    a: 'The community has lakes and the clubhouse is lakeside, but the builder does not publish which homesites front the water. The MLS water-view and waterfront fields on each listing show it, and we can filter for it on request.',
+    a: 'The community has lakes and the clubhouse is lakeside, but not every home is on the water. Check the view on each listing, or ask us to send only the lake homes.',
   },
   {
     q: 'How does Artistry compare with Alton?',

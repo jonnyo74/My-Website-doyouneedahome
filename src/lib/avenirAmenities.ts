@@ -75,7 +75,7 @@ export const paysBlueHeron = (key: string) => (CLUBHOUSE_CHARGED as readonly str
 
 /** One-sentence access rule for the hub FAQ and the amenity group intro. */
 export const ACCESS_SUMMARY =
-  'Access depends on the neighborhood. Blue Heron serves the neighborhoods that pay the District’s Avenir Clubhouse assessment. Great Egret is described as serving Avenir’s western neighborhoods, and access is stated in writing only for some of them. Regency has its own clubhouse, Esprit has a private clubhouse planned, and Panther National is a separate private club. No Avenir page assumes that every resident can use both clubhouses.'
+  'Access depends on the neighborhood. Blue Heron serves the neighborhoods that pay the District’s Avenir Clubhouse assessment. Great Egret is meant for Avenir’s western neighborhoods, and only some builders say in writing that residents have access. Regency has its own clubhouse, Esprit has a private clubhouse planned, and Panther National is a separate private club. Check which ones come with the home you like.'
 
 const HUB_AMENITIES = '/communities/avenir#amenities'
 
@@ -85,13 +85,13 @@ export function blueHeronItem(key: string): AmenityItem {
   if (paysBlueHeron(key)) {
     return {
       ...base,
-      text: `${where} This parcel is on the District’s list that pays the Avenir Clubhouse assessment, which is part of the yearly charge in the cost table. Guest rules and any further fees are in the District’s fee schedule.`,
+      text: `${where} This neighborhood pays the Avenir Clubhouse assessment as part of its yearly District charge. Guest rules and any further fees are in the District’s fee schedule.`,
       scope: 'Avenir community-wide',
     }
   }
   return {
     ...base,
-    text: `${where} This parcel is not on the District’s list that pays the Avenir Clubhouse assessment, so access is not included in the yearly District charge. The District’s fee schedule offers a non-resident patron option for a fee. Ask the association what applies to a household here.`,
+    text: `${where} This neighborhood does not pay the Avenir Clubhouse assessment, so access is not included in the yearly District charge. The District offers a non-resident patron option for a fee. Ask the association what applies to a household here.`,
     scope: 'Optional or paid',
   }
 }
@@ -103,13 +103,13 @@ export function greatEgretItem(key: string): AmenityItem {
   if (a?.access === 'builder-states-access') {
     return {
       ...base,
-      text: `${lead} Access for this neighborhood is stated by its builder (${a.source}). Membership, fees and guest rules have not been published, so confirm them in writing.`,
+      text: `${lead} The builder says residents here have access. Get the membership, fee and guest rules in writing.`,
       scope: 'Avenir community-wide',
     }
   }
   return {
     ...base,
-    text: `${lead} Access for this neighborhood is not stated in the builder or developer materials. Confirm access and terms in writing before you rely on it.`,
+    text: `${lead} We have not seen the builder or developer promise access for this neighborhood, so get access and terms in writing before you count on it.`,
     scope: 'Optional or paid',
   }
 }
@@ -150,7 +150,7 @@ export const TOWN_CENTER_OPEN = TOWN_CENTER_TENANTS.filter((t) => t.status === '
 export const TOWN_CENTER_LISTED = TOWN_CENTER_TENANTS.filter((t) => t.status === 'Listed')
 
 export const TOWN_CENTER_SUMMARY =
-  'Avenir Town Center is open on Northlake Boulevard, anchored by Publix and Publix Liquors, with a pharmacy, coffee, bagels, banking, dining, personal services and more. It continues to add tenants and buildings in phases. The developer’s approvals allow about 200,000 square feet of retail and up to 1.8 million square feet of offices.'
+  'Avenir Town Center is open on Northlake Boulevard, anchored by Publix and Publix Liquors, with a pharmacy, coffee, bagels, banking, dining, personal services and more. It continues to add tenants and buildings in phases. The approved plans allow about 200,000 square feet of retail and up to 1.8 million square feet of offices.'
 
 export const TOWN_CENTER_OPEN_NAMES = TOWN_CENTER_OPEN.map((t) => t.name).join(', ')
 

@@ -20,21 +20,21 @@ export const LA_TERRE: HoodPage = {
     'K. Hovnanian’s 92-home neighborhood in Avenir: roomy single- and two-story plans built from 2022 to 2024, now a resale market with a yearly District charge to price before you bid.',
   quickFacts: [
     { label: 'Builder', value: 'K. Hovnanian Homes', confidence: 'Reported' },
-    { label: 'Homes', value: '92 single-family homes (District parcel A-2)', confidence: 'Verified' },
-    { label: 'Home sizes', value: 'About 2,528 to 4,124 sq ft, up to five bedrooms, single and two stories (builder marketing, 2022)', confidence: 'Reported' },
-    { label: 'Built', value: 'Built roughly 2022 to 2024, per listings', confidence: 'Reported' },
+    { label: 'Homes', value: '92 single-family homes', confidence: 'Verified' },
+    { label: 'Home sizes', value: 'About 2,528 to 4,124 sq ft, up to five bedrooms, single and two stories', confidence: 'Reported' },
+    { label: 'Built', value: 'Roughly 2022 to 2024', confidence: 'Reported' },
     { label: 'Gated', value: '{{bldg:la-terre}}', confidence: 'Open' },
     { label: 'Age restriction', value: '{{bldage:la-terre}}', confidence: 'Open' },
     { label: 'HOA', value: 'Yes, through the neighborhood’s own association. Ask for the current budget and what it covers', confidence: 'Reported' },
     { label: 'District (CDD) charge', value: 'Billed by the District on the property tax bill ({{fy}} budget). Ask for the amount on the specific lot', confidence: 'Verified' },
-    { label: 'Clubhouse', value: 'Pays the District’s Avenir Clubhouse assessment (Blue Heron). Ask whether Great Egret access is included', confidence: 'Verified' },
+    { label: 'Clubhouse', value: 'Homes pay the Avenir Clubhouse (Blue Heron) assessment. Ask whether Great Egret access is included', confidence: 'Verified' },
     { label: 'Market', value: 'Resale. The builder is no longer selling here', confidence: 'Open' },
   ],
   about: [
     'La Terre is a boutique neighborhood of 92 homes by K. Hovnanian, among the larger-plan neighborhoods in Avenir. The builder’s marketing put the plans at roughly 2,500 to just over 4,000 square feet with up to five bedrooms, and the homes were built from about 2022 to 2024, so most are newer than the Toll neighborhoods nearby. In a neighborhood this small, a few homes sell each year.',
-    'Price the carrying cost before you fall for a kitchen. The Community Development District bills a yearly charge on each La Terre home. It appears on the November tax bill and includes the Avenir Clubhouse lines. The HOA is the other number. Listings do not agree on it, so ask for the current assessment and what it includes in writing.',
-    'La Terre pays the District’s Avenir Clubhouse (Blue Heron) assessment, so its residents are on that list. No clubhouse, pool or court belongs to La Terre alone. Whether La Terre can use the newer Great Egret Clubhouse is not clear, so ask before you assume it.',
-    'The builder is no longer selling here, so a purchase here is a resale purchase. The MLS names this neighborhood in several spellings, and a few homes sit only under the generic Avenir plat. The live feed shows the homes the MLS names for La Terre, and the full Avenir search shows the rest. Most La Terre homes are findable by name, which makes it easier to follow than Watermark or Windgate.',
+    'Price the carrying cost before you fall for a kitchen. The Community Development District bills a yearly charge on each La Terre home. It appears on the November tax bill and includes the Avenir Clubhouse lines. The HOA is the other number. Listings show different amounts, so ask for the current assessment and what it includes in writing.',
+    'La Terre homes pay the Avenir Clubhouse (Blue Heron) assessment as part of the District charge. No clubhouse, pool or court belongs to La Terre alone. Whether La Terre can use the newer Great Egret Clubhouse is not clear, so ask before you assume it.',
+    'The builder is no longer selling here, so a purchase here is a resale purchase. Most La Terre homes are listed by name, which makes it easier to follow than Watermark or Windgate. A few are listed only under “Avenir,” so check the full Avenir search too.',
   ],
   versus: [
     {
@@ -52,36 +52,36 @@ export const LA_TERRE: HoodPage = {
   ],
   homes: {
     intro:
-      'K. Hovnanian’s plan list is not published here, so this section gives the range from the builder’s 2022 marketing and leaves plan names out rather than guess them.',
+      'K. Hovnanian built single- and two-story plans here. Sizes below are the range the builder advertised in 2022.',
     collections: [
       {
         name: 'Past builder collection: K. Hovnanian designs',
-        detail: 'Single and two stories, up to five bedrooms, about 2,528 to 4,124 sq ft per builder marketing in 2022. Plan names not published',
+        detail: 'Single and two stories, up to five bedrooms, about 2,528 to 4,124 sq ft',
         status: 'Historical',
         confidence: 'Reported',
       },
     ],
-    styles: 'Named elevations are not published for La Terre. Ask the listing agent which Hovnanian plan a home is and look up that plan’s original floor plan before you tour.',
-    lots: 'Lot size is not published. Check the survey on any home you pursue.',
-    features: 'Hovnanian’s feature list is not published. For any home you are serious about, ask for the original plan and the seller’s wind-mitigation and roof reports, because those drive insurance pricing.',
-    officialLinks: [{ label: 'Avenir CDD {{fy}} budget (parcel A-2, “LaTerre”)', url: D }],
+    styles: 'Ask the listing agent which Hovnanian plan a home is and look up that plan’s original floor plan before you tour.',
+    lots: 'Check the survey on any home you like to see the lot size and what sits around it.',
+    features: 'For any home you are serious about, ask for the original plan and the seller’s wind-mitigation and roof reports, because those drive insurance pricing.',
+    officialLinks: [{ label: 'Avenir CDD {{fy}} budget', url: D }],
   },
   amenities: {
     intro:
-      'La Terre has no clubhouse or pool of its own. Residents are assessed for the District’s Avenir Clubhouse, so that is the facility tied to the home.',
+      'La Terre has no clubhouse or pool of its own. Homeowners pay toward the Avenir Clubhouse, so that is the one tied to your home.',
     items: [
       { name: 'Gated entry', text: 'Builder marketing and brokers describe La Terre as gated. Confirm the gate and any staffing with the association before you buy.', scope: 'Neighborhood only', status: 'Confirm' },
       ...sharedAmenityItems('la-terre'),
       { name: 'Working farm, dog park and trails', text: 'Avenir-wide features listed with the clubhouses.', scope: 'Avenir community-wide' },
-      { name: 'Guest rules and resident fees', text: 'The District publishes a fee schedule for the clubhouse. Ask what the HOA adds on top.', scope: 'Not included', status: 'Confirm' },
+      { name: 'Guest rules and resident fees', text: 'The clubhouse has its own guest rules and fee schedule. Ask what the HOA adds on top.', scope: 'Not included', status: 'Confirm' },
     ],
   },
   costs: {
     intro:
-      'Plan on three yearly costs beyond the mortgage: the HOA, the District charge on your tax bill, and property tax and insurance. The District charge comes straight from the District’s budget. Confirm the HOA with the association.',
+      'Plan on three yearly costs beyond the mortgage: the HOA, the District charge on your tax bill, and property tax and insurance. Check the District charge on the tax bill and confirm the HOA with the association.',
     rows: [
       { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Reported' },
-      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. Includes the Avenir Clubhouse lines and debt service. On the November tax bill.', confidence: 'Verified' },
+      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} rates. Includes the Avenir Clubhouse lines and debt service. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Get a quote on the specific home before you contract.', confidence: 'Open' },
       { label: 'Landscaping and internet', amount: 'Ask the association', period: 'varies', note: 'Ask whether yard care and bulk services are in the HOA.', confidence: 'Open' },
@@ -109,7 +109,7 @@ export const LA_TERRE: HoodPage = {
       ['$2.1M and up', 2100000, undefined],
     ],
     note:
-      'This feed shows homes the MLS names for La Terre. A few homes filed only under the generic Avenir plat appear on the full Avenir search.',
+      'These are homes listed for sale in La Terre. A few are listed only under “Avenir,” so check the full Avenir search too.',
   },
   similar: [
     { key: 'watermark', why: 'Toll’s larger-plan neighborhood with a similar yearly District charge.' },
@@ -124,15 +124,15 @@ export const LA_TERRE: HoodPage = {
     { href: '/blog/palm-beach-gardens-vs-nearby-cities', label: 'Palm Beach Gardens versus nearby cities', text: 'How the city compares with its neighbors.' },
   ],
   faqs: [
-    { q: 'Who built La Terre?', a: 'K. Hovnanian Homes. Trade press reported its purchase of the land in 2020.' },
-    { q: 'How many homes are in La Terre?', a: '92 single-family homes, which matches the District’s unit count for parcel A-2.' },
-    { q: 'How big are the homes?', a: 'Builder marketing put them at about 2,528 to 4,124 square feet with up to five bedrooms. Confirm the heated area on each listing.' },
-    { q: 'What is the CDD?', a: 'Yes. It is on the November tax bill and includes debt service and the Avenir Clubhouse lines. Check the tax bill or the {{fy}} District budget for the amount on a specific home.' },
+    { q: 'Who built La Terre?', a: 'K. Hovnanian Homes, which bought the land in 2020.' },
+    { q: 'How many homes are in La Terre?', a: '92 single-family homes.' },
+    { q: 'How big are the homes?', a: 'The builder advertised them at about 2,528 to 4,124 square feet with up to five bedrooms. Confirm the heated area on each listing.' },
+    { q: 'What is the CDD?', a: 'Yes. It is on the November tax bill and includes debt service and the Avenir Clubhouse lines. Check the tax bill, or ask us, for the amount on a specific home.' },
     { q: 'What is the HOA?', a: 'The neighborhood has its own association. Ask it for the current budget, what the dues cover and whether a special assessment is pending.' },
     { q: 'Is La Terre gated?', a: 'Builder marketing and brokers describe it as gated. Confirm the entry and any staffing with the association.' },
     { q: 'Is La Terre 55 and over?', a: 'It is not marketed as an age-restricted neighborhood. See Regency at Avenir or Esprit for Avenir’s 55-plus neighborhoods.' },
-    { q: 'Can La Terre residents use the Avenir clubhouses?', a: 'La Terre pays the District’s Avenir Clubhouse (Blue Heron) assessment. Great Egret access is not clear, so ask in writing.' },
-    { q: 'How many La Terre homes are for sale?', a: 'It changes, so this page does not print a number. The live feed shows the homes the MLS names for La Terre.' },
+    { q: 'Can La Terre residents use the Avenir clubhouses?', a: 'La Terre homes pay the Avenir Clubhouse (Blue Heron) assessment. Great Egret access is not clear, so ask in writing.' },
+    { q: 'How many La Terre homes are for sale?', a: 'It changes, so this page does not print a number. The live listings on this page show what is on the market now.' },
   ],
   sources: [
     { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Parcel A-2 (LaTerre) 92 units, assessment and clubhouse lines' },

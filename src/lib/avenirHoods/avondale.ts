@@ -17,9 +17,9 @@ export const AVONDALE: HoodPage = {
   lede:
     'The most attainable new-construction neighborhood in Avenir: a gated community of 390 single-family homes by DiVosta, with a deep resale market and the builder still selling.',
   quickFacts: [
-    { label: 'Builder', value: 'DiVosta Homes (a PulteGroup brand). City approvals name Pulte Home Company', confidence: 'Verified' },
-    { label: 'Pods and City record', value: 'Pods 6, 7 and 8. 390 single-family lots approved June 4, 2020; models amended January 13, 2022', confidence: 'Verified' },
-    { label: 'Homes', value: '390 single-family homes. District parcels A-6 (245), A-7 (47) and A-8 (98)', confidence: 'Verified' },
+    { label: 'Builder', value: 'DiVosta Homes (a PulteGroup brand)', confidence: 'Verified' },
+    { label: 'Approved', value: '390 single-family lots, June 2020', confidence: 'Verified' },
+    { label: 'Homes', value: '390 single-family homes', confidence: 'Verified' },
     { label: 'Plans', value: 'Ten on DiVosta’s page: seven one-story and three two-story, about 2,019 to 2,894 sq ft', confidence: 'Verified' },
     { label: 'Series', value: '{{bldp:avondale}} (DiVosta starting-from figures, which change)', confidence: 'Verified' },
     { label: 'Lots', value: 'No zero-lot-line homes (DiVosta). Listings show 50 and 70 ft lots; ask for the lot map', confidence: 'Reported' },
@@ -32,9 +32,9 @@ export const AVONDALE: HoodPage = {
   ],
   about: [
     'Avondale is where many buyers start in Avenir. DiVosta builds it in two series, Classic and Estate, and most plans are one story. Builder starting prices are among the lowest in Avenir for neighborhoods open to all ages, and the neighborhood has one of the deepest sold records in Avenir, which the recently sold list below draws on.',
-    'It is also a neighborhood where the details are worth checking. DiVosta’s page says “no CDD debt,” while the District’s budget shows a yearly charge on Avondale parcels that includes debt service. The District’s budget is the document that produces the tax bill, so that is the figure to plan around. That charge, plus an HOA, is why a monthly payment here is higher than the price alone suggests.',
-    'Avondale has no private clubhouse of its own. DiVosta’s amenity list is Avenir’s clubhouse: resort pool, tennis, pickleball, fitness, event hall and trails. The District budget includes Avondale parcels in the Avenir Clubhouse assessment, which is consistent with that.',
-    'Because the builder is still selling and homes are resold at the same time, the useful question is not whether to buy new or resale. It is which one fits your timing and your budget at a given moment. The MLS shows builder inventory and resale homes in the same price band here, which makes the comparison practical.',
+    'It is also a neighborhood where the details are worth checking. DiVosta’s page says “no CDD debt,” but Avondale homes do pay a yearly District charge on the tax bill, and it includes debt payments. Plan around that figure. That charge, plus an HOA, is why a monthly payment here is higher than the price alone suggests.',
+    'Avondale has no private clubhouse of its own. DiVosta’s amenity list is Avenir’s clubhouse: resort pool, tennis, pickleball, fitness, event hall and trails. Avondale homes pay the Avenir Clubhouse assessment as part of the District charge.',
+    'Because the builder is still selling and homes are resold at the same time, the useful question is not whether to buy new or resale. It is which one fits your timing and your budget at a given moment. Builder homes and resales often sit in the same price range here, so you can compare them directly.',
   ],
   versus: [
     {
@@ -64,14 +64,14 @@ export const AVONDALE: HoodPage = {
       { name: 'Stellar (Estate)', detail: '1 story, 3 bed, 2 to 3-car, 2,523+ sq ft. From $975,990', status: 'Current', confidence: 'Verified', url: D },
       { name: 'Reverence (Estate)', detail: '1 story, 3 bed, 2-car, 2,669+ sq ft. From $996,990', status: 'Current', confidence: 'Verified', url: D },
       { name: 'Renown (Estate)', detail: '1 story, 3 bed, 3-car, 2,808+ sq ft. From $1,036,990', status: 'Current', confidence: 'Verified', url: `${D}/renown-695010` },
-      { name: 'Millstone', detail: 'Named in DiVosta’s feature text but not in its current plan list. Some listings mention up to 3,427 sq ft; confirm with the builder whether it is still offered', status: 'Ask the builder', confidence: 'Open' },
+      { name: 'Millstone', detail: 'DiVosta mentions it but does not include it in the current plan list. Some listings mention up to 3,427 sq ft; confirm with the builder whether it is still offered', status: 'Ask the builder', confidence: 'Open' },
     ],
     styles:
-      'DiVosta’s plan galleries show exterior codes (CO, CR, FM and MD) without style names. It lists stucco exteriors and concrete roof tile, with metal-roof accents on modern elevations. Ask the sales team which elevations a given homesite allows.',
+      'DiVosta lists stucco exteriors and concrete roof tile, with metal-roof accents on modern elevations. Ask the sales team which elevations a given homesite allows.',
     lots:
       'DiVosta says no zero-lot-line homes, and shows lake views and a “conservation view” homesite. Listings mention 50 and 70 ft lots, so ask for the lot map. Ask the builder for the premium on a lake or preserve homesite.',
     features:
-      'On a plan page DiVosta lists steel-reinforced concrete block construction, engineered trusses with hurricane tie-downs, impact-resistant windows and doors, 10-foot-8-inch ceilings on one-story plans, KitchenAid appliances, a tankless water heater and a transferable limited warranty. Those lines are merged across plan variants, so ask for the spec sheet for your plan.',
+      'On a plan page DiVosta lists steel-reinforced concrete block construction, engineered trusses with hurricane tie-downs, impact-resistant windows and doors, 10-foot-8-inch ceilings on one-story plans, KitchenAid appliances, a tankless water heater and a transferable limited warranty. Features can differ from plan to plan, so ask for the spec sheet for yours.',
     officialLinks: [
       { label: 'DiVosta: Avondale at Avenir', url: D },
       { label: 'Renown plan', url: `${D}/renown-695010` },
@@ -84,7 +84,7 @@ export const AVONDALE: HoodPage = {
       { name: 'Gated entry', text: 'DiVosta calls Avondale a gated new community. Ask whether it is guarded or keypad-only.', scope: 'Neighborhood only', status: 'Confirm' },
       ...sharedAmenityItems('avondale'),
       { name: 'Working farm, dog park and trails', text: 'Avenir-wide features listed with the clubhouse.', scope: 'Avenir community-wide' },
-      { name: 'Clubhouse dues and guest rules', text: 'The District publishes a fee schedule. Avondale parcels pay the clubhouse lines through the District, so ask what else residents pay.', scope: 'Not included', status: 'Confirm' },
+      { name: 'Clubhouse dues and guest rules', text: 'Avondale homes pay toward the clubhouse through the District charge, so ask what else residents pay and how guests work.', scope: 'Not included', status: 'Confirm' },
     ],
   },
   costs: {
@@ -92,15 +92,15 @@ export const AVONDALE: HoodPage = {
       'Avondale’s monthly cost is higher than its price suggests, mostly because of the district charge. Ask the association to confirm the HOA figure.',
     rows: [
       { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Reported' },
-      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. Includes the Avenir Clubhouse lines and debt service. On the November tax bill.', confidence: 'Verified' },
+      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} rates. Includes the Avenir Clubhouse lines and debt service. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Ask for quotes on the specific plan. New one-story block homes with impact glass price differently from older ones.', confidence: 'Open' },
       { label: 'Landscaping and internet', amount: 'Varies', period: 'varies', note: 'Ask whether yard maintenance and bulk services are in the HOA.', confidence: 'Open' },
       { label: 'Builder premiums', amount: 'Lot, options and design studio', period: 'one time', note: 'Ask the builder for lot and option pricing.', confidence: 'Open' },
     ],
-    lotNote: 'Parcel A-6 is billed differently from parcels A-7 and A-8. Find out which parcel a specific lot is on.',
+    lotNote: 'The District charge is not the same on every Avondale lot, so check the amount for the one you like.',
     extra: [
-      { heading: '“No CDD debt” and the budget', body: 'DiVosta’s page lists “no CDD debt.” The District’s {{fy}} budget includes debt service and clubhouse debt on Avondale parcels. If you are quoted both, ask the builder to explain the difference in writing.' },
+      { heading: 'About “no CDD debt”', body: 'DiVosta’s page lists “no CDD debt,” but Avondale’s {{fy}} District charge includes debt payments, some of them for the clubhouse. If you are quoted both, ask the builder to explain the difference in writing.' },
     ],
   },
   newConstruction: {
@@ -133,7 +133,7 @@ export const AVONDALE: HoodPage = {
       ['$1.3M and up', 1300000, undefined],
     ],
     note:
-      'This feed shows homes the MLS lists in Avondale. A few homes filed only under “Avenir” appear on the full Avenir search.',
+      'These are homes listed for sale in Avondale. A few are listed only under “Avenir,” so check the full Avenir search too.',
   },
   similar: [
     { key: 'apex', why: 'Larger GL Homes plans and a lower District charge.' },
@@ -148,10 +148,10 @@ export const AVONDALE: HoodPage = {
   ],
   faqs: [
     { q: 'Who builds Avondale?', a: 'DiVosta Homes, a PulteGroup brand. The City’s approvals name Pulte Home Company.' },
-    { q: 'How many homes are in Avondale?', a: '390 single-family homes across Pods 6, 7 and 8. The District counts 245, 47 and 98 by parcel.' },
+    { q: 'How many homes are in Avondale?', a: '390 single-family homes across Pods 6, 7 and 8.' },
     { q: 'What does a new home cost?', a: 'DiVosta lists {{bldp:avondale}} before lot and options.' },
-    { q: 'What is the CDD?', a: 'Yes. It is on the November tax bill and includes debt service and the Avenir Clubhouse lines. Check the tax bill or the {{fy}} District budget for the amount on a specific home.' },
-    { q: 'DiVosta says “no CDD debt.” Is that right?', a: 'The District’s budget shows debt service for Avondale parcels. Use the budget and ask the builder to reconcile its page with it.' },
+    { q: 'What is the CDD?', a: 'Yes. It is on the November tax bill and includes debt service and the Avenir Clubhouse lines. Check the tax bill, or ask us, for the amount on a specific home.' },
+    { q: 'DiVosta says “no CDD debt.” Is that right?', a: 'Avondale homes do pay debt as part of the yearly District charge. Plan on the amount on the tax bill, and ask the builder to explain its wording in writing.' },
     { q: 'What is the HOA?', a: 'The neighborhood has its own association. Ask it for the current budget, what the dues cover and whether a special assessment is pending.' },
     { q: 'Is Avondale 55 and over?', a: 'No. It is not age restricted. See Regency at Avenir or Esprit for 55-plus neighborhoods.' },
     { q: 'Should I buy new or resale?', a: 'Both are available. We compare an actual builder quote with resale sales of the same plan before you decide.' },

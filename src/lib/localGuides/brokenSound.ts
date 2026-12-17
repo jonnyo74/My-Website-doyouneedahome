@@ -81,7 +81,7 @@ export const BROKEN_SOUND: LocalGuide = {
   listings: {
     scope: BROKEN_SOUND_SCOPE,
     noun: 'homes',
-    areaNote: 'Listings the MLS files under Broken Sound or one of its village names with a Boca Raton address. Office buildings and the rental communities that share the name are left out.',
+    areaNote: 'Homes for sale across Broken Sound and its villages. Office buildings and the rental communities that share the name are left out.',
     intro: 'Homes, townhomes and golf villas currently listed inside Broken Sound, newest first. There is no minimum price on this search.',
   },
   searches: [
@@ -110,7 +110,7 @@ export const BROKEN_SOUND: LocalGuide = {
       directory: {
         noun: 'village',
         entries: villageEntries('Boca Raton', BROKEN_SOUND_VILLAGES),
-        note: 'Home counts and years are from county parcel records; settings are read from the club’s community map and vary from lot to lot. A village without a search link is filed in the MLS under names it shares with other homes, so use the full Broken Sound search and check the address.',
+        note: 'Views and settings vary from lot to lot. Some villages do not have their own search link, so use the full Broken Sound search and check the address.',
       },
     },
     {
@@ -162,7 +162,7 @@ export const BROKEN_SOUND: LocalGuide = {
       eyebrow: 'Required with your home',
       title: 'How membership works',
       paragraphs: [
-        'Under the club’s General Rules, anyone who buys a Broken Sound residence must become a member, apply, and pay a capital contribution. You then choose a category. Ask the club for its current Bylaws and Rules before you contract.',
+        'Anyone who buys a Broken Sound residence must become a member, apply, and pay a capital contribution. You then choose a category. Ask the club for its current Bylaws and Rules before you sign a contract.',
       ],
       points: [
         { title: 'Categories', text: 'Sports is the minimum for new buyers and includes racquets and limited play on the Club Course. New (Club) Course adds priority golf there plus summer play on the Old Course; Old Course covers both courses. An older Social category is closed to new members.' },
@@ -270,7 +270,7 @@ export const BROKEN_SOUND: LocalGuide = {
     { label: 'Palm Beach County and Treasure Coast relocation guide', href: '/palm-beach-county-treasure-coast-relocation-guide' },
   ],
   faqs: [
-    { q: 'Is club membership required to buy in Broken Sound?', a: 'Yes. The club’s General Rules require a purchaser of a Broken Sound residence to become a member and pay a capital contribution. Sports is the minimum category for new buyers.' },
+    { q: 'Is club membership required to buy in Broken Sound?', a: 'Yes. Anyone who buys a Broken Sound residence must become a member and pay a capital contribution. Sports is the minimum category for new buyers.' },
     { q: 'Do I have to buy a golf membership?', a: 'No. The Sports category meets the requirement and allows limited rounds on the Club Course. Golf categories add more access and have had waiting lists.' },
     { q: 'How many villages are there?', a: 'Twenty-eight, from golf villa condominiums to custom estate homes.' },
     { q: 'Is Broken Sound in the City of Boca Raton?', a: 'Yes. The residential villages are inside city limits.' },
@@ -287,10 +287,10 @@ export const BROKEN_SOUND: LocalGuide = {
     { label: 'Florida DEP recognition of Broken Sound Club recycling', url: 'https://floridadep.gov/sites/default/files/BrokenSound_0.pdf' },
   ],
   disclaimer:
-    'DO Homes Group is not the Broken Sound Club and does not sell memberships. Counts come from county records and the club, retrieved December 2026. Membership terms, fees, rules and court or venue counts change; confirm everything with the club and associations before you sign.',
+    'DO Homes Group is not the Broken Sound Club and does not sell memberships. Facts were checked December 2026. Membership terms, fees, rules and court or venue counts change; confirm everything with the club and associations before you sign.',
   map: {
     description: 'Map of Broken Sound in Boca Raton with its 28 villages, clubhouse, gates and the separate Old Course',
-    caption: 'Approximate outline drawn around the residential parcels. Gate positions are approximate. Tap a point for its name.',
+    caption: 'The outline and gate positions are approximate. Tap a point for its name.',
     attribution: 'Palm Beach County parcel records; gates from OpenStreetMap',
     boundary: BROKEN_SOUND_BOUNDARY,
     points: [

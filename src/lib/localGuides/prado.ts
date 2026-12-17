@@ -67,7 +67,7 @@ export const PRADO: LocalGuide = {
   listings: {
     scope: PRADO_SCOPE,
     noun: 'homes',
-    areaNote: 'These are single-family listings the MLS files under Prado or Pennock Preserve with a Jupiter address.',
+    areaNote: 'Single-family homes for sale in the Prado at Pennock Preserve.',
     intro: 'Homes currently listed in Pennock Preserve. With 127 homes, only a few are usually for sale at once, so set an alert if the right one is not here yet.',
   },
   sold: {
@@ -86,8 +86,8 @@ export const PRADO: LocalGuide = {
       eyebrow: 'The houses',
       title: 'Large homes on large lots',
       paragraphs: [
-        'County records show finished areas from about 2,660 to 7,240 square feet, with a median near 5,000. There are 79 one-story and 48 two-story homes, and 119 of the 127 have pools. Standard Pacific of Florida developed the community; CalAtlantic and Lennar followed as successors, so you will see more than one builder name attached to it.',
-        'Lakes, marsh and preserve tracts are platted into the community, but not every lot faces them. Stand in the back yard before you decide what the view is worth.',
+        'Homes run from about 2,660 to 7,240 square feet of finished space, and the middle of the range is near 5,000. There are 79 one-story and 48 two-story homes, and 119 of the 127 have pools. Standard Pacific of Florida developed the community; CalAtlantic and Lennar followed as successors, so you will see more than one builder name attached to it.',
+        'Lakes, marsh and preserve are part of the community, but not every lot faces them. Stand in the back yard before you decide what the view is worth.',
       ],
       photos: [
         { src: '/images/prado/prado-pool-lawn.webp', width: 1600, height: 1200, alt: 'Pool and spa with lounge chairs beside a Prado model home, preserve beyond', caption: 'Model home pool, January 2019', credit: 'Photo by John Oliver' },
@@ -105,7 +105,7 @@ export const PRADO: LocalGuide = {
       ],
       points: [
         { title: 'Your lot is yours to keep', text: 'Owners maintain their own lawns and landscaping, so budget for yard, pool and exterior care on a lot of this size.' },
-        { title: 'Leasing', text: 'The declaration allows whole-home leases with association approval, no more than two in 12 months.' },
+        { title: 'Leasing', text: 'The community rules allow whole-home leases with association approval, no more than two in 12 months.' },
         { title: 'Water and pools', text: 'No swimming or boating in the lakes and no above-ground pools. Up to three pets.' },
         { title: 'Fees and transfer costs', text: 'Ask for the current assessment, any transfer or capital fee and the approval timeline before you write an offer.' },
       ],
@@ -130,7 +130,7 @@ export const PRADO: LocalGuide = {
       title: 'County, flood, insurance and schools',
       points: [
         { title: 'Martin County', text: 'Permits, property taxes and homestead filings go through Martin County, not Palm Beach County.' },
-        { title: 'Flood', text: 'The county’s FEMA layer shows the lots in Zone X, minimal flood hazard. Lenders and insurers still make their own determination.' },
+        { title: 'Flood', text: 'The lots are mapped in FEMA Zone X, minimal flood hazard. Lenders and insurers still make their own determination.' },
         { title: 'Insurance', text: 'Roof, impact openings and age of systems drive the quote. The oldest homes are now past ten years.' },
         { title: 'Schools', text: 'Martin County school zones apply. Confirm the assignment for the address and school year with the district.' },
         { title: 'Lot and preserve edges', text: 'Read the survey for preserve, wetland and lake maintenance easements before planning a fence, pool or addition.' },
@@ -190,10 +190,10 @@ export const PRADO: LocalGuide = {
     { label: 'Pennock Preserve declaration', url: 'https://www.grsmgt.com/wp-content/uploads/2022/04/PENNOCK-PRESERVE-Declaration-OCR.pdf' },
   ],
   disclaimer:
-    'Counts, sizes and flood mapping come from county records retrieved December 2026. Association rules and assessments change; review current documents, survey and title for the home you are considering.',
+    'Counts, sizes and flood mapping were checked December 2026. Association rules and assessments change; review current documents, survey and title for the home you are considering.',
   map: {
-    description: 'Map of the Pennock Preserve plat outline and streets in Martin County near Jupiter',
-    caption: 'Approximate outline of the recorded plats, with community streets.',
+    description: 'Map of the Pennock Preserve outline and streets in Martin County near Jupiter',
+    caption: 'Approximate community outline, with its streets.',
     attribution: 'Martin County GIS; Grassy Hollow from OpenStreetMap',
     boundary: PRADO_BOUNDARY,
     lines: PRADO_STREETS,

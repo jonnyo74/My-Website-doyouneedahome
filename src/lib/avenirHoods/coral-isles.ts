@@ -18,8 +18,8 @@ export const CORAL_ISLES: HoodPage = {
     'Kenco’s gated estate neighborhood of quarter-acre homesites, in what the builder calls its final lot release. Few homes, large plans and the highest prices among the Avenir neighborhoods covered here.',
   quickFacts: [
     { label: 'Builder', value: 'Kenco Communities', confidence: 'Verified' },
-    { label: 'Pod and City record', value: 'Pod 4. Models approved by the City on September 19, 2019', confidence: 'Verified' },
-    { label: 'Planned homes', value: 'About 107 planned; the county shows 108 lots', confidence: 'Reported' },
+    { label: 'Approved', value: 'Model homes approved September 2019', confidence: 'Verified' },
+    { label: 'Planned homes', value: 'About 107 planned, on 108 lots', confidence: 'Reported' },
     { label: 'Home types', value: 'Single-family estates, one and two stories, about 3,000 to over 6,000 A/C sq ft', confidence: 'Verified' },
     { label: 'Plans', value: 'Seven on the builder’s page, from 3,247 A/C sq ft (Antigua) to 6,034 (Dominica Grande)', confidence: 'Verified' },
     { label: 'Lots', value: 'Quarter-acre homesites. Lot widths vary; ask for the lot map', confidence: 'Verified' },
@@ -33,8 +33,8 @@ export const CORAL_ISLES: HoodPage = {
   about: [
     'Coral Isles is the small, expensive corner of Avenir. It is a gated enclave of roughly a hundred homes on quarter-acre lots, and Kenco is the builder. The scale is the point: seven large plans, most of them three- and four-car garages, with a few homesites on the lake.',
     'Kenco’s own page promotes a “Grand Closeout - Final Lot Release.” That tells you where the neighborhood is in its life. Most homes are built and lived in, the builder is selling what remains, and over time the market here becomes a resale market. Both exist, and they are priced differently, so it pays to look at them together.',
-    'The MLS record shows why one number cannot describe this place. Sale prices spread widely, and a good share of the homes for sale at any time are builder homes. A lakefront lot, a pool and a plan of 5,000 square feet or more are different purchases from a smaller plan on an interior lot.',
-    'Coral Isles also carries a heavier district charge than most of its Avenir neighbors, because its parcel pays toward the Avenir Clubhouse. We break that out below; read it before you compare monthly payments with Apex or Avondale.',
+    'One price cannot describe this place. Sale prices spread widely, and a good share of the homes for sale at any time are builder homes. A lakefront lot, a pool and a plan of 5,000 square feet or more are different purchases from a smaller plan on an interior lot.',
+    'Coral Isles also carries a heavier district charge than most of its Avenir neighbors, because homes here pay toward the Avenir Clubhouse. We explain that below; read it before you compare monthly payments with Apex or Avondale.',
   ],
   versus: [
     {
@@ -61,12 +61,12 @@ export const CORAL_ISLES: HoodPage = {
       { name: 'Dominica', detail: '2 stories, 5 bed / 6.5 bath, 3-car, 5,322 A/C sq ft (6,774 total), loft and club room', status: 'Current', confidence: 'Verified', url: `${K}/dominica-model-photo-gallery/` },
       { name: 'Cozumel Grande', detail: '2 stories, 5 bed / 5.5 bath, 3-car, 5,815 A/C sq ft (7,094 total), den, loft and club room', status: 'Current', confidence: 'Verified', url: `${K}/cozumel-grande/` },
       { name: 'Dominica Grande', detail: '2 stories, 5 bed / 6 baths plus two half baths, 3-car, 6,034 A/C sq ft (7,858 total), loft, club room and covered balcony', status: 'Current', confidence: 'Verified', url: `${K}/dominica-grande/` },
-      { name: 'Barbados V', detail: 'Appears in some resale listings but is not on the builder’s current plan list. Likely an earlier plan', status: 'Ask the builder', confidence: 'Open' },
+      { name: 'Barbados V', detail: 'Shows up in some resale listings. It is likely an earlier plan and is not one the builder lists today', status: 'Ask the builder', confidence: 'Open' },
     ],
     styles:
-      'Kenco’s page does not name its architectural styles. Photo names mention coastal, coastal modern and contemporary, and the Golden Cay is described as contemporary Florida. A buyer who cares about the elevation should ask the sales team which are available on the lot.',
+      'You will see coastal, coastal modern and contemporary looks, and the Golden Cay is described as contemporary Florida. If the exterior style matters to you, ask the sales team which ones are available on your lot.',
     lots:
-      'Homesites are quarter-acre. Kenco advertises “Best Lakefront Lots Available Now” in the closeout. Ask the builder for the premium on a specific water-view homesite; a few listings describe a true quarter-acre corner water lot. Lot widths vary, so ask for the lot map.',
+      'Homesites are quarter-acre. Kenco advertises “Best Lakefront Lots Available Now” in the closeout. Ask the builder for the premium on a specific water-view homesite. Lot widths vary, so ask for the lot map.',
     features:
       'Kenco’s broker page lists smooth walls and ceilings, free-standing tubs, frameless shower doors, 42-inch cabinetry and quartz and granite counters. Ask for the structural specification, including roof, window and wall construction, before you contract.',
     officialLinks: [
@@ -87,10 +87,10 @@ export const CORAL_ISLES: HoodPage = {
   },
   costs: {
     intro:
-      'Coral Isles costs more to own than the price suggests because its yearly district charge is higher than Apex’s. The district charge below comes from the District’s published budget. Ask the association for the HOA budget, and remember insurance depends on the house.',
+      'Coral Isles costs more to own than the price suggests because its yearly district charge is higher than Apex’s. That charge is on your tax bill. Ask the association for the HOA budget, and remember insurance depends on the house.',
     rows: [
       { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Open' },
-      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. Includes the Avenir Clubhouse lines and debt service. On the November tax bill.', confidence: 'Verified' },
+      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} rates. Includes the Avenir Clubhouse lines and debt service. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions. District charges are separate.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Quote it for the specific house, especially a lake lot with a pool.', confidence: 'Open' },
       { label: 'Landscaping and pool service', amount: 'Varies', period: 'varies', note: 'On a quarter-acre lot this is a real line. Ask what the HOA covers before you budget.', confidence: 'Open' },
@@ -98,7 +98,7 @@ export const CORAL_ISLES: HoodPage = {
     ],
     extra: [
       { heading: 'The district charge is not a surprise if you read it', body: 'It is billed with property tax in November. If a listing’s tax figure is low, ask whether it includes the district assessment. Many do not.' },
-      { heading: 'Why Coral Isles pays more than Apex', body: 'Its parcel is on the list that pays the Avenir Clubhouse operations and debt lines. Apex’s is not.' },
+      { heading: 'Why Coral Isles pays more than Apex', body: 'Coral Isles homes help pay for running the Avenir Clubhouse and paying off its debt. Apex homes do not.' },
     ],
   },
   newConstruction: {
@@ -130,7 +130,7 @@ export const CORAL_ISLES: HoodPage = {
       ['$3M and up', 3000000, undefined],
     ],
     note:
-      'This feed shows homes the MLS lists in Coral Isles. About half of Coral Isles listings are filed under a shared Avenir plat name and appear on the full Avenir search instead, so check both before you conclude nothing is available.',
+      'These are homes listed for sale in Coral Isles. About half of Coral Isles listings show up only under “Avenir,” so check the full Avenir search too before you decide nothing is available.',
   },
   similar: [
     { key: 'apex', why: 'More plans and inventory from GL Homes, at a lower entry price.' },
@@ -144,12 +144,12 @@ export const CORAL_ISLES: HoodPage = {
     { href: '/communities/old-palm', label: 'Old Palm', text: 'A gated golf community with homes at this price level.' },
   ],
   faqs: [
-    { q: 'Who builds Coral Isles?', a: 'Kenco Communities. Its page for Avenir lists seven plans and a closeout of final lots. The City’s 2019 approval for Pod 4 names Kenco Communities at Avenir, LLC.' },
+    { q: 'Who builds Coral Isles?', a: 'Kenco Communities. Its page for Avenir lists seven plans and a closeout of final lots.' },
     { q: 'How big are the lots?', a: 'Kenco describes quarter-acre homesites. Widths vary by homesite, so ask for the lot map.' },
-    { q: 'How many homes will there be?', a: 'Roughly 107 homes were planned, and the county shows 108 lots. Kenco’s pages differ on how many estate plans it offers, so ask the sales team which are still available.' },
+    { q: 'How many homes will there be?', a: 'Roughly 107 homes were planned, on 108 lots. Ask the sales team which plans are still available.' },
     { q: 'What does it cost to buy in Coral Isles?', a: 'Kenco says {{bldp:coral-isles}}. What actually sells depends on plan size, lot and pool, and the closed sales on this page show recent results.' },
     { q: 'What is the HOA?', a: 'The neighborhood has its own association. Ask it for the current budget, what the dues cover and whether a special assessment is pending.' },
-    { q: 'What is the CDD in Coral Isles?', a: 'Yes. It is on the November tax bill and includes debt service and the Avenir Clubhouse lines. Check the tax bill or the {{fy}} District budget for the amount on a specific home.' },
+    { q: 'What is the CDD in Coral Isles?', a: 'Yes. It is on the November tax bill and includes debt service and the Avenir Clubhouse lines. Check the tax bill, or ask us, for the amount on a specific home.' },
     { q: 'Is Kenco still selling?', a: 'Yes. Kenco is promoting a “Grand Closeout - Final Lot Release” and keeps a quick-occupancy list. Availability can change quickly, so ask us to confirm before relying on it.' },
     { q: 'Should I bring my agent to the sales gallery?', a: 'Register with us before your first visit. We confirm the builder’s cooperation terms directly.' },
   ],

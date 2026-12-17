@@ -174,7 +174,7 @@ export default function AltonLanding() {
           <p className={eyebrow}>Live MLS feed</p>
           <h2 id="alton-listings" className={h2}>Homes for Sale in Alton</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Limited to the names the MLS uses for Alton, in Palm Beach Gardens. Listings update from the MLS each time the page opens.
+            Single-family homes and townhomes for sale in Alton right now. The list updates each time the page opens.
           </p>
           <YlopoInit city="Palm Beach Gardens" />
           <ul className="mt-6 flex flex-wrap gap-3">
@@ -251,7 +251,7 @@ export default function AltonLanding() {
             <AltonMapLazy description={mapDescription()} />
             <figcaption className="sr-only">{mapDescription()}</figcaption>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-700" aria-label="Map key">
-              <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm border-2 border-report-gold bg-report-gold/40" />Residential plat (tap for streets and home types)</li>
+              <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm border-2 border-report-gold bg-report-gold/40" />Residential section (tap for streets and home types)</li>
               <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-[#a56bb5]/60" />Alton Town Center parcels</li>
               <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-[#1f7a74]/70" />The Club at Alton parcel</li>
               <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-[#3b82c4]/60" />Lake</li>
@@ -259,9 +259,9 @@ export default function AltonLanding() {
             </ul>
           </figure>
           <div className="mt-8">
-            <ScrollTable label="Alton residential plats">
+            <ScrollTable label="Alton residential sections">
               <table className="min-w-[720px] w-full divide-y divide-slate-200 text-left">
-                <thead className="bg-slate-50"><tr><th className={th}>Plat</th><th className={th}>Home types</th><th className={th}>Main streets</th><th className={th}>Notes</th></tr></thead>
+                <thead className="bg-slate-50"><tr><th className={th}>Section</th><th className={th}>Home types</th><th className={th}>Main streets</th><th className={th}>Notes</th></tr></thead>
                 <tbody className="divide-y divide-slate-100">
                   {PLAT_SECTIONS.map((p) => (
                     <tr key={p.key}><td className={`${td} font-semibold text-slate-900`}>{p.name}</td><td className={td}>{p.homes}</td><td className={td}>{p.streets}</td><td className={td}>{p.note}</td></tr>
@@ -273,7 +273,7 @@ export default function AltonLanding() {
           <details className="group mt-6">
             <summary className={summaryCls}>Map data and basemap credits</summary>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-              Plat, Town Center and club outlines, roads and lakes come from Palm Beach County GIS. Basemap tiles are © OpenStreetMap contributors.
+              Section, Town Center and club outlines, roads and lakes come from Palm Beach County GIS. Basemap tiles are © OpenStreetMap contributors.
               Outlines are approximate and show no gate, school zone or association boundary for any address.
             </p>
           </details>
@@ -410,8 +410,8 @@ export default function AltonLanding() {
           <p className={eyebrow}>Ownership</p>
           <h2 id="alton-costs" className={h2}>What it costs to own in Alton</h2>
           <p className={lead}>
-            Dues, assessments and rules differ by home type and change over time, so this page does not publish a number that would go stale.
-            Ask for the current figures and documents for the specific home.
+            Dues, assessments and rules differ by home type and change over time. Ask us for the current figures and documents for the
+            home you like.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {COSTS.map((c) => (

@@ -78,7 +78,7 @@ export const WOODFIELD: LocalGuide = {
   listings: {
     scope: WOODFIELD_SCOPE,
     noun: 'homes',
-    areaNote: 'Listings the MLS files under Woodfield Country Club or one of its neighborhood names with a Boca Raton address. Woodfield Hunt Club and Carriage Homes are separate and are left out.',
+    areaNote: 'Homes for sale across Woodfield Country Club and its neighborhoods. Woodfield Hunt Club and Carriage Homes are separate communities and are left out.',
     intro: 'Homes and townhomes currently listed inside Woodfield Country Club, newest first. There is no minimum price on this search.',
   },
   searches: [
@@ -106,7 +106,7 @@ export const WOODFIELD: LocalGuide = {
       directory: {
         noun: 'neighborhood',
         entries: villageEntries('Boca Raton', WOODFIELD_VILLAGES),
-        note: 'Home counts and years are from county tax records and a title company’s neighborhood summaries; settings are read from the club’s community map and vary from lot to lot. Where a neighborhood has no search link, use the full Woodfield search and check the address.',
+        note: 'Views and settings vary from lot to lot. Where a neighborhood has no search link, use the full Woodfield search and check the address.',
       },
     },
     {
@@ -115,12 +115,12 @@ export const WOODFIELD: LocalGuide = {
       eyebrow: 'The course',
       title: '18 holes, rebuilt in 2020',
       paragraphs: [
-        'Joe Lee designed the original course. Bob Cupp redesigned it in 2002, and Kipp Schulties carried out a full redesign in 2020 with new tees, larger greens, new drainage and irrigation, and a 12th hole moved away from the Turnpike. The club lists 7,200 yards from the back tee and an island green at the 17th.',
+        'Joe Lee designed the original course. Bob Cupp redesigned it in 2002, and Kipp Schulties carried out a full redesign in 2020 with new tees, larger greens, new drainage and irrigation, and a 12th hole moved away from the Turnpike. It plays 7,200 yards from the back tee, with an island green at the 17th.',
       ],
       points: [
         { title: 'Practice', text: 'Driving range with Toptracer, instruction, clinics and junior golf.' },
         { title: 'Access by category', text: 'How often and when you can play depends on your membership category and the season.' },
-        { title: 'Full golf was listed as sold out', text: 'In December 2026 the club’s membership page said Full Equity (golf) membership was sold out. Ask where the golf waiting list stands for the date you plan to close.' },
+        { title: 'Full golf was listed as sold out', text: 'Full Equity (golf) membership was sold out in December 2026. Ask where the golf waiting list stands for the date you plan to close.' },
       ],
       links: [{ label: 'Woodfield golf (club site)', href: 'https://woodfield.org/Sports/Golf' }],
     },
@@ -131,9 +131,9 @@ export const WOODFIELD: LocalGuide = {
       title: 'What the club includes',
       points: [
         { title: 'Dining', text: 'The Grille, Primrose, O Bar, poolside Waterside, Sandwedges, a smoothie bar and a seasonal food truck.' },
-        { title: 'Fitness', text: 'The Cascades fitness complex, listed at 38,000 square feet, with a Pilates studio and group classes.' },
+        { title: 'Fitness', text: 'The Cascades fitness complex, about 38,000 square feet, with a Pilates studio and group classes.' },
         { title: 'Spa and salon', text: 'Massage, facials, body treatments, hair and nails.' },
-        { title: 'Aquatics', text: 'A heated lagoon pool listed at 12,000 square feet, a lap pool and a children’s water playground.' },
+        { title: 'Aquatics', text: 'A heated lagoon pool of about 12,000 square feet, a lap pool and a children’s water playground.' },
         { title: 'Racquets', text: 'Lit tennis courts and eight pickleball courts. Ask for booking rules.' },
         { title: 'Family and social', text: 'A children’s clubhouse, teen game room, camps, playgrounds, card rooms and a year-round calendar.' },
       ],
@@ -150,9 +150,9 @@ export const WOODFIELD: LocalGuide = {
       points: [
         { title: 'Full Equity', text: 'Golf, tennis and social privileges. The number is capped.' },
         { title: 'Standard Equity', text: 'Tennis, social and limited golf. Both categories include dining, fitness, pickleball and the pools.' },
-        { title: 'Transferability', text: 'The club says a buyer can bypass the golf waiting list by buying a home whose seller has Transferability. Ask whether this seller has it, and confirm the terms with the Membership Office.' },
+        { title: 'Transferability', text: 'A buyer can bypass the golf waiting list by buying a home whose seller has Transferability. Ask whether this seller has it, and confirm the terms with the Membership Office.' },
         { title: 'At closing', text: 'Plan for the equity contribution, initiation and prorated dues.' },
-        { title: 'When you sell', text: 'The club’s 2024-25 member FAQ described only a partial return of equity on a sale, and a Full member whose buyer does not take golf could wait on a list while dues continued. Ask for the current terms in writing.' },
+        { title: 'When you sell', text: 'As of 2024-25, only part of the equity came back on a sale, and a Full member whose buyer did not take golf could wait on a list while dues continued. Ask for the current terms in writing.' },
         { title: 'Ask for in writing', text: 'Open categories, waiting list position, contribution, initiation, dues, assessments, food and beverage minimum and cart fees.' },
       ],
       membershipCta: true,
@@ -188,7 +188,7 @@ export const WOODFIELD: LocalGuide = {
         { title: 'Master association', text: 'Gates, common areas, architectural review and a capital contribution at sale.' },
         { title: 'Neighborhood association', text: 'Its own dues, reserves, capital contribution and rules. Ask what it maintains.' },
         { title: 'Sales approval', text: 'The neighborhood and then the master association approve a purchase. Apply well ahead of closing.' },
-        { title: 'Leasing', text: 'Master rules amended in 2022 limit leases to 6 to 12 months, once in any 12, and neighborhoods can be stricter. Read the recorded documents.' },
+        { title: 'Leasing', text: 'Master rules amended in 2022 limit leases to 6 to 12 months, once in any 12, and neighborhoods can be stricter. Read the documents for the address.' },
         { title: 'Pets', text: 'Some neighborhoods limit pets by number, size or breed. Read the rules for the address.' },
       ],
     },
@@ -198,7 +198,7 @@ export const WOODFIELD: LocalGuide = {
       eyebrow: 'Background',
       title: 'Built in stages from the late 1980s',
       paragraphs: [
-        'The master declaration was recorded in 1986. County tax records show the neighborhoods filling in from 1987 in the Hamptons through about 2000, with rebuilt and infill homes since. The community is known for brick streets and English village, Tuscan and Key West influences.',
+        'Woodfield got its start in 1986. The first homes went up in the Hamptons in 1987, and the neighborhoods filled in through about 2000, with new and rebuilt homes since. The community is known for brick streets and English village, Tuscan and Key West influences.',
         'The age range matters to a buyer: an updated 1990s home and a recent rebuild can sit on the same street.',
       ],
     },
@@ -220,7 +220,7 @@ export const WOODFIELD: LocalGuide = {
         { title: 'Openings and insurance', text: 'Impact windows and roof age move the premium. Get a quote and a wind-mitigation report early.' },
         { title: 'Permits', text: 'Woodfield is inside the City of Boca Raton. Check permits for additions, kitchens, pools and enclosures with the City for the specific address, and ask whether older work was permitted before annexation.' },
         { title: 'Outlook', text: 'Golf, lake and interior lots differ. Stand in the back yard before you price the view.' },
-        { title: 'Estoppels', text: 'Get the club statement and both association estoppels before closing.' },
+        { title: 'Estoppels', text: 'Before closing, get the club statement and an estoppel letter (what is owed on the home) from both associations.' },
         { title: 'Sun and shade', text: 'Lanai and pool exposure depend on which way the home faces.' },
       ],
       links: [
@@ -265,11 +265,11 @@ export const WOODFIELD: LocalGuide = {
     { label: 'Palm Beach County and Treasure Coast relocation guide', href: '/palm-beach-county-treasure-coast-relocation-guide' },
   ],
   faqs: [
-    { q: 'Is membership required at Woodfield Country Club?', a: 'Yes, for Woodfield Boca Raton. The club says every buyer becomes a member. Hunt Club and Carriage Homes owners are offered a one-year trial.' },
-    { q: 'Do I have to join as a golf member?', a: 'No. Standard Equity covers tennis, social and a limited number of golf uses. Full Equity adds full golf, and the club listed it as sold out in December 2026.' },
+    { q: 'Is membership required at Woodfield Country Club?', a: 'Yes, for Woodfield Boca Raton. Every buyer becomes a member. Hunt Club and Carriage Homes owners are offered a one-year trial.' },
+    { q: 'Do I have to join as a golf member?', a: 'No. Standard Equity covers tennis, social and a limited number of golf uses. Full Equity adds full golf, and it was sold out in December 2026.' },
     { q: 'How many neighborhoods are there?', a: 'Twenty, from townhomes at Cambridge Park to estate homes.' },
     { q: 'Is Woodfield Hunt Club the same community?', a: 'No. Hunt Club and its Carriage Homes are south of Yamato Road with their own associations and membership terms.' },
-    { q: 'Is Woodfield in the City of Boca Raton?', a: 'Yes. The county property appraiser lists Woodfield parcels in the City of Boca Raton. Confirm any specific address on the appraiser’s property search.' },
+    { q: 'Is Woodfield in the City of Boca Raton?', a: 'Yes. Woodfield is inside the City of Boca Raton. You can confirm any address on the county property appraiser’s search.' },
   ],
   sources: [
     { label: 'Woodfield Country Club: Membership', url: 'https://woodfield.org/Membership' },
@@ -283,10 +283,10 @@ export const WOODFIELD: LocalGuide = {
     { label: 'City of Boca Raton: building permit and code violation search', url: 'https://www.myboca.us/1570/Building-Permit-Code-Violation-Search-In' },
   ],
   disclaimer:
-    'DO Homes Group is not Woodfield Country Club and does not sell memberships. Facts were retrieved December 2026. Membership categories, waiting lists, fees and rules change; confirm everything with the club and both associations before you sign.',
+    'DO Homes Group is not Woodfield Country Club and does not sell memberships. Facts were checked December 2026. Membership categories, waiting lists, fees and rules change; confirm everything with the club and both associations before you sign.',
   map: {
     description: 'Map of Woodfield Country Club in Boca Raton with its 20 neighborhoods, clubhouse and entrances',
-    caption: 'Approximate outline drawn around the residential parcels. Entrance positions are approximate. Tap a point for its name.',
+    caption: 'The outline and entrance positions are approximate. Tap a point for its name.',
     attribution: 'Palm Beach County parcel records; entrances from OpenStreetMap',
     boundary: WOODFIELD_BOUNDARY,
     points: [

@@ -73,5 +73,5 @@ export function mapBounds(): Bounds {
 export const MAP_HEADING = 'Map of Alton'
 
 export function mapDescription(): string {
-  return `Map of Alton in Palm Beach Gardens, Florida, between Donald Ross Road and Hood Road, east of Interstate 95. It outlines the four recorded residential plats, The Club at Alton parcel on Alton Road, the Alton Town Center commercial parcels on Donald Ross Road, lakes, and the main roads. Each outline opens a short description.`
+  return `Map of Alton in Palm Beach Gardens, Florida, between Donald Ross Road and Hood Road, east of Interstate 95. It outlines the four residential sections, The Club at Alton parcel on Alton Road, the Alton Town Center commercial parcels on Donald Ross Road, lakes, and the main roads. Each outline opens a short description.`
 }

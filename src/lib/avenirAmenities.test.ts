@@ -58,7 +58,7 @@ describe('access is never assumed', () => {
     for (const h of HOODS) {
       const i = blueHeronItem(h.key)
       if (paysBlueHeron(h.key)) assert.match(i.text, /pays the Avenir Clubhouse assessment/)
-      else assert.match(i.text, /not on the District’s list/)
+      else assert.match(i.text, /does not pay the Avenir Clubhouse assessment/)
       assert.notEqual(i.scope === 'Avenir community-wide', !paysBlueHeron(h.key))
     }
   })
@@ -67,8 +67,8 @@ describe('access is never assumed', () => {
       const a = GREAT_EGRET_ACCESS[h.key]
       assert.ok(a, `${h.key} needs an access entry`)
       const t = greatEgretItem(h.key).text
-      if (a.access === 'builder-states-access') { assert.ok(a.source.length > 0); assert.match(t, /stated by its builder/) }
-      else assert.match(t, /not stated in the builder or developer materials/)
+      if (a.access === 'builder-states-access') { assert.ok(a.source.length > 0); assert.match(t, /builder says residents here have access/) }
+      else assert.match(t, /not seen the builder or developer promise access/)
     }
   })
   it('never claims every resident has both clubhouses', () => {

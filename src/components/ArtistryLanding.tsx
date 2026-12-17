@@ -212,8 +212,7 @@ export default function ArtistryLanding() {
           <p className={eyebrow}>Live MLS feed</p>
           <h2 id="artistry-listings" className={h2}>Homes for Sale in Artistry</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Every home below is filed in the MLS under an Artistry name, and listings from other communities with similar
-            names are left out. The feed updates each time the page opens.
+            These are the homes for sale in Artistry right now. The list updates each time the page opens.
           </p>
           <YlopoInit city={NAME} />
           <ExtLink href={homesUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all Artistry homes in the full search →</ExtLink>
@@ -242,8 +241,8 @@ export default function ArtistryLanding() {
             </p>
             <p>
               Kolter Homes designed the homes in a Palm Beach Contemporary style and let each buyer choose from hundreds of
-              structural and finish options, so two homes on the same street can feel quite different inside. The homesites are
-              described as spacious enough for a private pool, an outdoor kitchen and gardens, and the streets are named for
+              structural and finish options, so two homes on the same street can feel quite different inside. The homesites have
+              room for a private pool, an outdoor kitchen and gardens, and the streets are named for
               artists, from Artisan Circle to Renoir Place and Warhol Terrace.
             </p>
             <p>
@@ -263,7 +262,7 @@ export default function ArtistryLanding() {
         id="sold"
         headingId="artistry-sold"
         sellHref="#selling"
-        scopeNote="Closings entered in the MLS on Artistry’s six streets. New homes sold directly by the builder outside the MLS may not appear."
+        scopeNote="Recent sales on Artistry’s six streets. Some homes sold new by the builder may not appear."
       />
 
       {/* Floor plans and architecture */}
@@ -272,7 +271,7 @@ export default function ArtistryLanding() {
           <p className={eyebrow}>Architecture and floor plans</p>
           <h2 id="artistry-homes" className={h2}>The Homes of Artistry</h2>
           <p className={lead}>
-            Kolter’s Culture collection comes in five documented plans. They share a contemporary look and a three-car
+            Kolter’s Culture collection comes in five main plans. They share a contemporary look and a three-car
             garage, and differ in size, bedroom count and the way the living areas meet the outdoors.
           </p>
 
@@ -411,7 +410,7 @@ export default function ArtistryLanding() {
               </table>
             </ScrollTable>
             <p className="mt-3 text-xs leading-6 text-slate-600">
-              Distances are Kolter Homes’ measurements from its Artistry sales center. Your route and drive time will vary.
+              Approximate distances from 5513 Renoir Place in Artistry. Your route and drive time will vary.
             </p>
           </div>
         </div>
