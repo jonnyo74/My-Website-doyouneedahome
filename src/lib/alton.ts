@@ -113,13 +113,13 @@ export interface PlatSection {
   note: string
 }
 export const PLAT_SECTIONS: PlatSection[] = [
-  { key: 'plat-1', name: 'Plat 1 (“Alton Neighborhood 1”)', homes: 'Single-family homes and townhomes', streets: 'Faulkner Terrace, Hobbes Way, Faraday Way, Edison Place, Franklin Place, Dickens Terrace, Curie Place', note: 'The only plat that mixes both home types, near the middle of the neighborhood.' },
-  { key: 'plat-2', name: 'Plat 2 (“Alton Neighborhood 2”)', homes: 'Single-family homes', streets: 'Bernoulli Way, Grandiflora Road, parts of Alton Road', note: 'Detached homes along the east side.' },
-  { key: 'plat-3', name: 'Plat 3 (“Alton Neighborhood 3”)', homes: 'Single-family homes', streets: 'Machiavelli Way, Dumont Road, Mendel Lane, parts of Alton Road', note: 'Detached homes in the west and southwest.' },
-  { key: 'plat-4', name: 'Plat 4 (“Alton Neighborhood 4”)', homes: 'Townhomes', streets: 'Machiavelli Way, Sagan Lane, Beckman Terrace, Watts Terrace, Gross Pointe Drive', note: 'The largest townhome area, including a second phase along Beckman Terrace and Gross Pointe Drive.' },
+  { key: 'plat-1', name: 'Plat 1', homes: 'Single-family homes and townhomes', streets: 'Faulkner Terrace, Hobbes Way, Faraday Way, Edison Place, Franklin Place, Dickens Terrace, Curie Place', note: 'The only section that mixes both home types, near the middle of the neighborhood.' },
+  { key: 'plat-2', name: 'Plat 2', homes: 'Single-family homes', streets: 'Bernoulli Way, Grandiflora Road, parts of Alton Road', note: 'Detached homes along the east side.' },
+  { key: 'plat-3', name: 'Plat 3', homes: 'Single-family homes', streets: 'Machiavelli Way, Dumont Road, Mendel Lane, parts of Alton Road', note: 'Detached homes in the west and southwest.' },
+  { key: 'plat-4', name: 'Plat 4', homes: 'Townhomes', streets: 'Machiavelli Way, Sagan Lane, Beckman Terrace, Watts Terrace, Gross Pointe Drive', note: 'The largest townhome area, including a second phase along Beckman Terrace and Gross Pointe Drive.' },
 ]
 export const MAP_NOTE =
-  'The four outlines are the four residential plats recorded with Palm Beach County and used by the MLS as “Alton Neighborhood 1” through “4”. They are legal sections, not marketing neighborhoods with their own names, so they are labeled as plats. Outlines come from county parcel records and are approximate.'
+  'The map shows Alton’s four residential sections, labeled Plat 1 to Plat 4, with the streets in each. The outlines are approximate.'
 
 // ── Housing ──────────────────────────────────────────────────────────────────
 export const HOUSING = {
@@ -133,9 +133,9 @@ export const HOUSING = {
     { k: 'Garage', sf: 'Mostly three-car', th: 'Two-car' },
     { k: 'Lot', sf: 'Compact; typically well under a quarter acre', th: 'Attached; no yard of your own beyond a patio or balcony' },
     { k: 'Private pool', sf: 'Some homes have one; ask whether the lot and the association allow adding one', th: 'Not typical; residents use The Club at Alton pool' },
-    { k: 'Plats', sf: 'Plats 1, 2 and 3', th: 'Plats 1 and 4' },
+    { k: 'Map sections', sf: 'Plats 1, 2 and 3', th: 'Plats 1 and 4' },
   ],
-  sizeNote: 'Ranges describe homes that have sold or been listed through the MLS and are for orientation only. Confirm square footage, bedroom count and lot details from the county record and the listing for any specific home.',
+  sizeNote: 'These ranges are a general guide. Confirm the square footage, bedroom count and lot details for any specific home.',
   styles:
     'Architecture is contemporary Florida with clean rooflines and stucco exteriors, built in a handful of floor plans repeated through the neighborhood. Because plans repeat, two homes of similar size on different streets can feel very different: the lot, the direction it faces, the pool and the interior upgrades do most of the work.',
   singleFamily:
@@ -147,7 +147,7 @@ export const HOUSING = {
 // ── The Club ─────────────────────────────────────────────────────────────────
 export const CLUB = {
   intro:
-    'The Club at Alton is the neighborhood’s residents’ club, on Alton Road at the center of the homes. County records show the property is owned by the Alton Recreation Association, Inc., so access is tied to owning a home in Alton rather than to a separate club purchase.',
+    'The Club at Alton is the neighborhood’s residents’ club, on Alton Road at the center of the homes. The Alton Recreation Association, Inc. owns it, so access comes with owning a home in Alton. There is no separate club to buy into.',
   amenities: [
     { t: 'Resort-style pool', d: 'A community pool with a spa, used for lap swimming and family time.' },
     { t: 'Fitness center', d: 'A residents’ gym with cardio and weights.' },
@@ -157,7 +157,7 @@ export const CLUB = {
     { t: 'Dog park', d: 'A dog park for residents’ pets.' },
   ],
   access:
-    'Amenities are listed from what the MLS reports for homes in Alton and what the builder described when it sold the neighborhood. Programming, hours, guest rules and which facilities are open change, so confirm the current details, and the fee that supports them, with the Alton Property Owners Association before you rely on any of it.',
+    'Programming, hours, guest rules and which facilities are open change, so confirm the current details, and the fee that supports them, with the Alton Property Owners Association before you rely on any of it.',
 } as const
 
 // ── Town Center ──────────────────────────────────────────────────────────────
@@ -166,7 +166,7 @@ export const TOWN_CENTER = {
   directory: 'https://www.altontowncenter.com/directory',
   site: 'https://www.altontowncenter.com/',
   intro:
-    'Alton Town Center runs along Donald Ross Road at the north end of the neighborhood. County records place the center’s commercial parcels directly beside the residential streets, which is what makes Alton different from communities where the nearest grocery store means getting on a main road.',
+    'Alton Town Center runs along Donald Ross Road at the north end of the neighborhood. The shops sit right beside the residential streets, which sets Alton apart from communities where the nearest grocery store means getting on a main road.',
   tenants: ['Publix', 'Home Depot', 'LA Fitness', 'PetSmart', 'Panera Bread', 'Starbucks', 'Chipotle'],
   walk:
     'Alton Road has a marked bike lane and sidewalks line the neighborhood streets, so a short bike ride or walk to the Town Center is realistic from many homes. How easy it is depends on the street: homes on the north side are closest and homes near Hood Road are farthest. Try the route once from the front door of any home you are serious about.',
@@ -186,7 +186,7 @@ export const LOCATION_NOTE =
 
 // ── Ownership costs ──────────────────────────────────────────────────────────
 export const COSTS: { t: string; d: string }[] = [
-  { t: 'Association', d: 'Alton Property Owners Association, Inc. is the master association. The City of Palm Beach Gardens lists it in its homeowners-association registry, with its management company. Ask for the current dues, what they cover and the association’s budget for the specific home.' },
+  { t: 'Association', d: 'Alton Property Owners Association, Inc. is the master association. Ask for the current dues, what they cover and the association’s budget for the specific home.' },
   { t: 'Townhome and single-family differences', d: 'Townhomes and detached homes can carry different dues and different maintenance responsibilities, such as exterior maintenance, roofs and landscaping. Do not assume one home’s fee applies to another type.' },
   { t: 'Club and amenities', d: 'The Club at Alton is owned by the Alton Recreation Association. Ask whether club costs are part of the dues or billed separately.' },
   { t: 'Landscaping and exteriors', d: 'Ask what the association maintains and what you maintain, and what approvals you need to change paint, doors, landscaping or fences.' },
@@ -203,7 +203,7 @@ export const COST_LINKS = {
 
 // ── Buying and selling ───────────────────────────────────────────────────────
 export const BUYER_POINTS: { t: string; d: string }[] = [
-  { t: 'Single-family or townhome', d: 'Decide how much space, yard and garage you need and how much maintenance you want. The two types sit in different plats and live differently.' },
+  { t: 'Single-family or townhome', d: 'Decide how much space, yard and garage you need and how much maintenance you want. The two types are mostly in different parts of the neighborhood and live differently.' },
   { t: 'Lot position and orientation', d: 'Corner lots, homes backing onto green space and homes facing the street feel different. Check which way the back of the home faces for sun and for pool use.' },
   { t: 'Privacy and outdoor living', d: 'Compact lots mean neighbors are near. Look at fences, landscaping, upstairs windows and how the patio or pool sits.' },
   { t: 'Distance to the club and Town Center', d: 'Homes toward the north are closest to Town Center, homes toward the middle to the club. Walk it.' },
@@ -237,7 +237,7 @@ export const COMPARE: CompareRow[] = [
   { name: 'Abacoa', href: '/communities/abacoa', homes: 'Villages of single-family homes, townhomes and condos', amenities: 'Parks and trails; amenities vary by village', walkability: 'Walkable Town Center with shops, restaurants, the ballpark and FAU nearby', design: 'Traditional-neighborhood master plan with a town center and front-porch streets', ownership: 'Master association plus village associations' },
   { name: 'Avenir', href: '/communities/avenir', homes: 'Many neighborhoods from townhomes to estate homes, plus 55+ and golf', amenities: 'Clubhouses, pools and paths; varies by neighborhood', walkability: 'Mostly car-oriented; Town Center is part of the plan', design: 'Very large multi-builder master plan', ownership: 'Master association, neighborhood associations and a CDD' },
   { name: 'PGA National', href: '/communities/pga-national', homes: 'Single-family homes, villas, townhomes and condos in many neighborhoods', amenities: 'Golf, resort, racquet and fitness facilities', walkability: 'Largely car-oriented inside the gates', design: 'Established golf and resort community', ownership: 'Master association plus neighborhood associations; club memberships separate' },
-  { name: 'Artistry (Alton Parcel G)', homes: 'Contemporary single-family homes, west of I-95', amenities: 'Described by its builder as gated', walkability: 'Not the same as Alton: it sits west of the interstate', design: 'Separate Kolter community within the same planned development', ownership: 'Its own association; confirm terms with the builder' },
+  { name: 'Artistry (Alton Parcel G)', homes: 'Contemporary single-family homes, west of I-95', amenities: 'Gated', walkability: 'Not the same as Alton: it sits west of the interstate', design: 'Separate Kolter community within the same planned development', ownership: 'Its own association; ask about its terms' },
   { name: 'Evergrene', external: 'https://www.evergrene.com/', homes: 'Townhomes and single-family homes', amenities: 'Clubhouse with pool, fitness and courts; no golf', walkability: 'Mostly car-oriented', design: 'Gated community around lakes and preserve', ownership: 'Association dues and rules' },
 ]
 
@@ -256,12 +256,12 @@ export const FAQS: { q: string; a: string }[] = [
   { q: 'Where is Alton in Palm Beach Gardens?', a: 'Alton is in the northern part of Palm Beach Gardens, east of I-95, between Donald Ross Road on the north and Hood Road on the south. Alton Road connects the two. Jupiter’s research campuses and Abacoa are just north, across Donald Ross Road.' },
   { q: 'What types of homes are available in Alton?', a: 'Detached single-family homes and three-story townhomes. Single-family homes are mostly two-story with four or five bedrooms and mostly three-car garages; townhomes typically have three or four bedrooms and two-car garages. Most homes were built from about 2016 onward.' },
   { q: 'Who built Alton?', a: 'Kolter Homes built the residential neighborhood. Kolter has announced that its Alton sales are complete, so homes now sell as resales.' },
-  { q: 'Is Alton a gated community?', a: 'Alton is not marketed as a gated community, and neighborhood streets are open. A different Kolter community, Artistry, sits on a nearby parcel west of I-95 and is described as gated. Do not mix the two up.' },
-  { q: 'What amenities are at The Club at Alton?', a: 'The MLS and the builder’s marketing describe a resort-style pool and spa, a fitness center, a clubhouse and community room, tennis, pickleball and basketball courts, a playground and a dog park. Confirm current offerings, hours and guest rules with the association.' },
+  { q: 'Is Alton a gated community?', a: 'No. Alton’s neighborhood streets are open. A different Kolter community, Artistry, sits nearby on the west side of I-95 and is gated, so do not mix the two up.' },
+  { q: 'What amenities are at The Club at Alton?', a: 'The Club has a resort-style pool and spa, a fitness center, a clubhouse and community room, tennis, pickleball and basketball courts, a playground and a dog park. Confirm current offerings, hours and guest rules with the association.' },
   { q: 'Can residents walk to Alton Town Center?', a: 'Many homes are a short walk or bike ride from the Town Center, with sidewalks on neighborhood streets and a marked bike lane on Alton Road. Distance depends on the street, so try the route from any home you are considering.' },
-  { q: 'Does Alton have an HOA?', a: 'Yes. Alton Property Owners Association, Inc. is the master association and is listed in the City’s registry. A separate recreation association owns The Club at Alton. Dues vary by home type, so request the current figure and what it covers for the specific home.' },
-  { q: 'Does Alton have a CDD assessment?', a: 'Check the property’s tax bill for non-ad valorem assessments, which is where a special district would appear. Do not rely on a listing alone; ask the title company or the Property Appraiser for the exact parcel.' },
-  { q: 'Are townhomes available in Alton?', a: 'Yes. Townhomes are in Plat 1 and Plat 4. They are three stories with two-car garages. You can search them on their own.' },
+  { q: 'Does Alton have an HOA?', a: 'Yes. Alton Property Owners Association, Inc. is the master association. A separate recreation association owns The Club at Alton. Dues vary by home type, so request the current figure and what it covers for the specific home.' },
+  { q: 'Does Alton have a CDD assessment?', a: 'A Community Development District charge would show on the property’s tax bill under non-ad valorem assessments, so check it for the home you want. Do not rely on a listing alone; ask the title company or the Property Appraiser for the exact parcel.' },
+  { q: 'Are townhomes available in Alton?', a: 'Yes. Townhomes are in the sections marked Plat 1 and Plat 4 on our map. They are three stories with two-car garages. You can search them on their own.' },
   { q: 'Can Alton homes have private swimming pools?', a: 'Some single-family homes have private pools. Townhomes generally do not. Whether a pool can be added to a given lot is an association-approval and lot-size question, so ask before assuming.' },
   { q: 'What should buyers know before purchasing in Alton?', a: 'Decide between a townhome and a single-family home, check lot position and orientation, walk to the club and Town Center, read the association documents and budget, confirm any non-ad valorem assessments and get an insurance quote for the exact address.' },
   { q: 'How can homeowners find their Alton home’s current value?', a: 'Compare against recent sales of the same home type, size, lot and condition, and against what is for sale now. We provide a valuation based on those comparisons.' },

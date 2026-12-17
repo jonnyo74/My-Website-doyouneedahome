@@ -207,7 +207,7 @@ export default function AvenirLanding() {
               <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
                 Avenir is {NEIGHBORHOODS.length} separate neighborhoods under one master plan, each with its own builder,
                 price range, fees and amenities. This guide maps them, compares what each costs to own, and shows what is
-                for sale. Fees and assessments carry their source and effective date, and listings and recent sales update live from the MLS.
+                for sale. Listings and recent sales update live from the MLS.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <a href="#listings" className={btnPrimary}>Search Avenir Homes</a>
@@ -250,9 +250,8 @@ export default function AvenirLanding() {
           <p className={eyebrow}>Live MLS feed</p>
           <h2 id="av-listings" className={h2}>Homes for Sale in Avenir</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Limited to the names the MLS uses for Avenir neighborhoods. The MLS feed mixes resale homes and builder
-            inventory, and the feed gives us no way to separate them, so there is no new-construction-only or
-            resale-only search here. Ask us and we will sort it for a specific neighborhood.
+            Homes for sale across Avenir’s neighborhoods, with resales and builder homes shown together. Want only one
+            or the other? Ask us and we will sort it for a specific neighborhood.
           </p>
           <YlopoInit city="Palm Beach Gardens" />
           <ul className="mt-6 flex flex-wrap gap-3">
@@ -314,7 +313,7 @@ export default function AvenirLanding() {
           <p className={eyebrow}>Neighborhood directory</p>
           <h2 id="av-hoods" className={h2}>Every Avenir neighborhood at a glance</h2>
           <p className={lead}>
-            Lot counts come from county plat records. Prices are builder starting prices or listing prices, and they change often.
+            Prices are builder starting prices or listing prices, and they change often.
           </p>
 
           {/* Featured: Panther National */}
@@ -360,7 +359,7 @@ export default function AvenirLanding() {
                           <h4 className="font-serif text-xl font-semibold text-slate-900"><HoodName n={n} /></h4>
                           <Pill cls={n.status === 'approved' ? DEV_CLS.Approved : n.status === 'selling' ? DEV_CLS['Under construction'] : DEV_CLS.Open}>{STATUS_LABELS[n.status]}</Pill>
                         </div>
-                        <p className="mt-1 text-xs text-slate-600">{n.pods}{c ? ` · ${c.lots} platted lots` : ''}</p>
+                        <p className="mt-1 text-xs text-slate-600">{n.pods}{c ? ` · ${c.lots} lots` : ''}</p>
                         <p className="mt-3 text-sm leading-6 text-slate-700">{n.note}</p>
                         <dl className="mt-4 space-y-1.5 text-sm leading-6">
                           <div><dt className="inline font-semibold text-slate-900">Builder: </dt><dd className="inline text-slate-700">{builderLine(n)}</dd></div>
@@ -470,10 +469,8 @@ export default function AvenirLanding() {
           </div>
 
           <p className="mt-8 max-w-3xl text-sm leading-7 text-slate-700">
-            The amount for each neighborhood and lot type is in the{' '}
-            <ExtLink href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</ExtLink> for {CDD_FY}, and the tax bill shows what a specific home pays. The budget prints parcels A-17 (144 units)
-            and A-19 (149 units) without a name. Those counts match the City’s approved Lumiere (144 lots) and Le Rivage (149 lots),
-            so the match is very likely, but no District document prints the names.
+            The current amount for each neighborhood and lot type is in the{' '}
+            <ExtLink href={URLS.cddBudget} {...ext} className={textLink}>Avenir CDD final budget</ExtLink> for {CDD_FY}, and the tax bill shows what a specific home pays.
           </p>
         </div>
       </section>

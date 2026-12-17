@@ -83,7 +83,7 @@ export const LOTUS: LocalGuide = {
   listings: {
     scope: LOTUS_SCOPE,
     noun: 'homes',
-    areaNote: 'Listings filed under Lotus or its recorded plat names with a Boca Raton address. Lotus Palm and Lotus Edge are not included.',
+    areaNote: 'Homes for sale in the original Lotus. Lotus Palm and Lotus Edge are not included.',
     intro: 'Homes currently listed in the original Lotus, newest first. There is no minimum price on this search.',
   },
   searches: [
@@ -113,10 +113,10 @@ export const LOTUS: LocalGuide = {
         rows: [
           ['Homes', '804', '525', 'About 650 planned'],
           ['Built', '2018 to 2024', '2023 to 2025', 'From 2024'],
-          ['Clubhouse', 'Its own, opened by 2022', 'Its own', 'Its own, opened in 2026; the builder states 39,000 total sq ft'],
+          ['Clubhouse', 'Its own, opened by 2022', 'Its own', 'Its own, opened in 2026; 39,000 total sq ft'],
           ['How you buy', 'Resale', 'Resale; check GL Homes for any builder homes', 'Check GL Homes for builder availability, or resale'],
         ],
-        note: 'Home counts for Lotus and Lotus Palm are county parcel records; the Lotus Edge count and clubhouse size come from published marketing.',
+        note: 'Lotus Edge figures are the builder’s plans and can change.',
       },
       links: [
         { label: 'GL Homes: Lotus Edge', href: 'https://www.glhomes.com/lotus-edge/' },
@@ -137,7 +137,7 @@ export const LOTUS: LocalGuide = {
         rows: LOTUS_MODELS.map((m) => [
           m.name, m.collection, m.beds, m.baths, m.livingSqft.toLocaleString('en-US'), `${m.garage}-car`, String(m.stories), m.elevations, m.options ?? '—',
         ]),
-        note: 'Builder plan figures as reproduced by brokerage floor-plan pages, checked December 2026. Total area under roof runs about 2,675 to 5,299 sq ft in Fiji and 3,736 to 6,736 in Bali. County lot widths are mostly about 50 or 62 feet; model availability by lot varies. Ask for the plan and survey for any home you are considering.',
+        note: 'Sizes are the builder’s plan figures. Total area under roof runs about 2,675 to 5,299 sq ft in Fiji and 3,736 to 6,736 in Bali. Lots are mostly about 50 or 62 feet wide, and not every model fits every lot. Ask for the plan and survey for any home you are considering.',
       },
     },
     {
@@ -196,7 +196,7 @@ export const LOTUS: LocalGuide = {
         { title: 'At closing', text: 'The buyer pays a capital contribution of two quarterly assessments.' },
         { title: 'Approval', text: 'Every sale and lease needs an application and a certificate of approval.' },
         { title: 'Exterior changes', text: 'The architectural committee approves them, including pools and screens.' },
-        { title: 'Leasing and pets', text: 'The recorded rules set a seven-month minimum lease, one lease in any 12 months, whole home only. Household pets are allowed; pit bull types, Rottweilers, Presa Canarios and dogs classed as dangerous are not. Check for later amendments.' },
+        { title: 'Leasing and pets', text: 'The association rules set a seven-month minimum lease, one lease in any 12 months, whole home only. Household pets are allowed; pit bull types, Rottweilers, Presa Canarios and dogs classed as dangerous are not. Check for later amendments.' },
         { title: 'Documents', text: 'Read the declaration, rules, budget, reserves and any special assessment during your inspection period.' },
       ],
       links: [{ label: 'Lotus association management page', href: 'https://www.grsmgt.com/association/lotus-hoa/' }],
@@ -205,24 +205,24 @@ export const LOTUS: LocalGuide = {
       id: 'map',
       nav: 'Map',
       eyebrow: 'Community map',
-      title: 'Plats, gate and clubhouse',
+      title: 'Gate, clubhouse and streets',
       paragraphs: ['Lotus runs east from Lyons Road toward Florida’s Turnpike, north of Clint Moore Road. The gate is just inside the Lyons Road entrance and the clubhouse is toward the east end. Delray Marketplace is a few minutes north.'],
       map: true,
-      table: {
-        label: 'Lotus recorded plats',
-        head: ['Bridges South plat', 'Homes', 'Some of its streets'],
-        rows: [
-          ['One', '184', 'Rainstream Rd, Skyward St, Aquavera Way'],
-          ['Two', '28', 'Pagoda Palms Dr, Rainstream Rd'],
-          ['Three', '116', 'Apple Falls Ln, Sea Blossom Way'],
-          ['Four', '0', 'Entry road and clubhouse tract'],
-          ['Five', '119', 'Wandering Wave Ave, Dream Falls St'],
-          ['Six', '205', 'Sparkling River Rd, Oceanus Dr'],
-          ['Six, Replat 1', '5', 'Sparkling River Rd'],
-          ['Seven', '147', 'Rainbow Falls Trl, Watersprite Lakes Rd'],
-        ],
-        note: 'County parcel counts: 804 homes. Lake and interior position varies lot by lot; check the survey.',
-      },
+      panels: [
+        {
+          title: 'Recorded plat names (Bridges South)',
+          points: [
+            { title: 'Plat One', text: '184 homes: Rainstream Rd, Skyward St, Aquavera Way.' },
+            { title: 'Plat Two', text: '28 homes: Pagoda Palms Dr, Rainstream Rd.' },
+            { title: 'Plat Three', text: '116 homes: Apple Falls Ln, Sea Blossom Way.' },
+            { title: 'Plat Four', text: 'Entry road and clubhouse tract.' },
+            { title: 'Plat Five', text: '119 homes: Wandering Wave Ave, Dream Falls St.' },
+            { title: 'Plat Six', text: '205 homes: Sparkling River Rd, Oceanus Dr.' },
+            { title: 'Plat Six, Replat 1', text: '5 homes: Sparkling River Rd.' },
+            { title: 'Plat Seven', text: '147 homes: Rainbow Falls Trl, Watersprite Lakes Rd.' },
+          ],
+        },
+      ],
     },
     {
       id: 'buying',
@@ -249,9 +249,9 @@ export const LOTUS: LocalGuide = {
       id: 'history',
       nav: 'History',
       eyebrow: 'Background',
-      title: 'The Bridges South plats',
+      title: 'From Bridges South to Lotus',
       paragraphs: [
-        'GL Homes opened Lotus model sales around the start of 2019 on land platted as Bridges South within the Bridges Mizner planned development, which is why so many listings carry that name. Construction ran through 2024. Lotus sits in unincorporated Palm Beach County, so county rules and permits apply, not the City of Boca Raton’s.',
+        'GL Homes opened Lotus model sales around the start of 2019 on land known as Bridges South, which is why some listings still carry that name. Construction ran through 2024. Lotus sits in unincorporated Palm Beach County, so county rules and permits apply, not the City of Boca Raton’s.',
       ],
     },
   ],
@@ -263,7 +263,7 @@ export const LOTUS: LocalGuide = {
       { title: 'Homesite', text: 'Lake or interior, lot size and which way the back faces.' },
       { title: 'Upgrades', text: 'Pool, summer kitchen, generator, impact glass, floors, closets and garage, with dates and permits.' },
       { title: 'Builder competition', text: 'Price against what a buyer would spend to add the same things to a new home.' },
-      { title: 'Comparable sales', text: 'Pull sales by address and plat, not by the word Lotus, which misses homes filed under plat names.' },
+      { title: 'Comparable sales', text: 'Compare sales by address, not only by the word Lotus, which can miss homes listed under the older Bridges South name.' },
       { title: 'Active competition', text: 'Study the listings above that share your model or lot type.' },
     ],
   },
@@ -280,9 +280,9 @@ export const LOTUS: LocalGuide = {
     { q: 'Does Lotus have a golf course?', a: 'No. Lotus is built around its clubhouse, pools, indoor sports court, tennis and pickleball. There is no golf membership.' },
     { q: 'Is Lotus a 55+ community?', a: 'No. It is not age-restricted.' },
     { q: 'Is Lotus the same as Lotus Palm or Lotus Edge?', a: 'No. They are three separate GL Homes communities with their own gates, clubhouses and associations.' },
-    { q: 'Why does a search for “Lotus” miss some homes?', a: 'Many listings carry the recorded plat name, Bridges Mizner PUD Bridges South, sometimes cut off partway. The search on this page includes the spellings we have found.' },
+    { q: 'Why does a search for “Lotus” miss some homes?', a: 'Some listings use an older name for the land, Bridges South, instead of Lotus. The search on this page includes the versions we have found.' },
     { q: 'What does the HOA fee cover?', a: 'The gate, common areas, clubhouse, social programming and lawn maintenance for each home. Buyers also pay a capital contribution at closing. Confirm current amounts with the association.' },
-    { q: 'Can I rent out a Lotus home?', a: 'Yes, with association approval. The recorded rules require a lease of at least seven months and allow one lease in any 12 months.' },
+    { q: 'Can I rent out a Lotus home?', a: 'Yes, with association approval. The rules require a lease of at least seven months and allow one lease in any 12 months.' },
     { q: 'Is Lotus inside the City of Boca Raton?', a: 'No. It is in unincorporated Palm Beach County with a Boca Raton mailing address.' },
   ],
   sources: [
@@ -293,10 +293,10 @@ export const LOTUS: LocalGuide = {
     { label: 'GL Homes: Lotus Edge', url: 'https://www.glhomes.com/lotus-edge/' },
   ],
   disclaimer:
-    'DO Homes Group is not GL Homes or the Lotus association. Facts were retrieved December 2026. Plans, amenities, fees and rules change; confirm them for the home with the association and the county before you sign.',
+    'DO Homes Group is not GL Homes or the Lotus association. Facts were checked December 2026. Plans, amenities, fees and rules change; confirm them for the home with the association and the county before you sign.',
   map: {
     description: 'Map of the original Lotus community in west Boca Raton with its gate and clubhouse',
-    caption: 'Outline drawn around the eight recorded Bridges South plats. Gate and clubhouse positions are approximate.',
+    caption: 'The outline, gate and clubhouse positions are approximate.',
     attribution: 'Palm Beach County parcel records',
     boundary: LOTUS_BOUNDARY,
     points: [

@@ -212,7 +212,7 @@ export const BROKEN_SOUND_VILLAGES: VillageRecord[] = [
     type: 'Single-family',
     homes: 18,
     built: '1993 to 1995',
-    note: 'Custom estate homes, 4 to 6 bedrooms, on large lots west of centre.',
+    note: 'Custom estate homes, 4 to 6 bedrooms, on large lots just west of the center of the community.',
     plats: ["VINTAGE ISLE"],
   },
   {

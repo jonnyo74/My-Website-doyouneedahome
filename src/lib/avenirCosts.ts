@@ -38,7 +38,7 @@ export const CDD: Record<string, string[]> = {
   longview: ['Parcel A-10'],
   'stone-gate': ['Parcel A-11'],
   'lake-ridge': ['Parcel A-21'],
-  essex: ['Townhome parcel (CDD “SF Villas” line)'],
+  essex: ['Townhomes'],
   lumiere: ['Parcel A-17 (144 homes, Pod 17)'],
   'le-rivage': ['Parcel A-19 (149 homes, Pod 19)'],
 }

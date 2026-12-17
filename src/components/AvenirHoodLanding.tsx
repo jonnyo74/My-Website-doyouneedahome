@@ -235,9 +235,9 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <dl className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-card">
               {county && (
                 <div className="grid gap-1 px-5 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">Platted lots</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">Homesites</dt>
                   <dd className="text-sm leading-6 text-slate-800">
-                    {nf(county.lots)} platted lots.
+                    {nf(county.lots)} homesites.
                   </dd>
                 </div>
               )}
@@ -249,7 +249,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               ))}
               <div className="grid gap-1 px-5 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">Status</dt>
-                <dd className="text-sm leading-6 text-slate-800">{STATUS_LABELS[reg.status]} · {reg.pods}</dd>
+                <dd className="text-sm leading-6 text-slate-800">{STATUS_LABELS[reg.status]}</dd>
               </div>
             </dl>
           </div>
@@ -261,7 +261,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
         <div className={wrap}>
           <p className={eyebrow}>Map</p>
           <h2 id="ah-map" className={h2}>Where {page.name} sits inside Avenir</h2>
-          <p className={lead}>The highlighted outline is the set of county parcels recorded under this neighborhood’s plat. Its neighbors are shown for context, and the ones with their own page are links.</p>
+          <p className={lead}>The highlighted outline shows {page.name}. You can see its neighbors too, and the ones with their own page are links.</p>
           <div className="mt-8"><AvenirMapSection id="avenir-map" focus={page.key} headingLevel={3} /></div>
         </div>
       </section>
@@ -337,7 +337,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
             <>
               <h3 className={`mt-10 ${h3}`}>The District (CDD) charge, {CDD_YEAR.fy}</h3>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">
-                The District bills these separately: {lotTypes.join('; ')}. It appears on the property tax bill and includes debt service{page.costs.clubhouseCharged ? ' and the Avenir Clubhouse lines' : ''}. Find the current amount for a specific lot on its tax bill or in the{' '}
+                {lotTypes.every((t) => t.endsWith('ft lots')) ? `The amount differs for ${lotTypes.join(', ')}. ` : ''}It appears on the property tax bill and includes debt service{page.costs.clubhouseCharged ? ' and the Avenir Clubhouse lines' : ''}. Find the current amount for a specific lot on its tax bill or in the{' '}
                 <ExtLink href={CDD_YEAR.sourceUrl} {...ext} className={textLink}>{CDD_YEAR.sourceLabel}</ExtLink>, published {CDD_YEAR.published}.
               </p>
               {page.costs.lotNote && <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">{page.costs.lotNote}</p>}
@@ -420,7 +420,7 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
           <h2 id="ah-sell" className="mt-2 font-serif text-3xl font-semibold leading-tight sm:text-4xl">What Is Your {page.name} Home Worth?</h2>
           <p className="mt-4 max-w-3xl leading-8 text-white/90">Recent closings are the comparison a buyer will use on your price. A valuation for your {page.name} home reads them against your plan, lot, finishes and timing, not against a neighborhood average.</p>
           {page.listings.scope && sellerCarry.length > 0 && (
-            <p className="mt-4 max-w-3xl leading-8 text-white/90">Buyers in {page.name} also add up the yearly carry before they bid: {sellerCarry.join(', ')}. Expect those costs to sit next to your price, so we line them up with the builder’s before you list.</p>
+            <p className="mt-4 max-w-3xl leading-8 text-white/90">Buyers in {page.name} also add up the yearly carry before they bid: {sellerCarry.join(', ')}. Expect those costs to sit next to your price, so we lay them out clearly before you list.</p>
           )}
           <p className="mt-4 max-w-3xl leading-8 text-white/90">{page.seller.intro}</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">

@@ -15,10 +15,9 @@ export const ORCHID_ISLES: HoodPage = {
   lede:
     'A planned estate neighborhood of about 104 homesites in Avenir, still in its early stages. Two builders have announced homes here, and several key details are still to come.',
   quickFacts: [
-    { label: 'Location and plat', value: 'Pod 18, plat book 136, pages 184 to 191. Same parcel as District parcel A-18', confidence: 'Verified' },
-    { label: 'Lots', value: '104 units in the District budget. The City’s 2023 site plan approved 101 homes', confidence: 'Verified' },
+    { label: 'Lots', value: 'About 104 homesites. The City’s 2023 site plan approved 101 homes', confidence: 'Verified' },
     { label: 'Builders announced', value: 'GL Homes (42 homes) and DiVosta, each with its own announcement', confidence: 'Verified' },
-    { label: 'How lots split', value: '42 plus 62 equals 104, which suggests two sections. Ask which builder holds which homesite', confidence: 'Open' },
+    { label: 'How lots split', value: 'GL Homes announced 42 homes and DiVosta 62 homesites. Ask which builder has which homesite', confidence: 'Open' },
     { label: 'Lot width', value: '80 feet, per both builders’ announcements', confidence: 'Reported' },
     { label: 'GL Homes', value: '4,400 to over 7,000 A/C sq ft, with homes announced from $2.5 million. An interest list is open', confidence: 'Verified' },
     { label: 'DiVosta', value: 'Homes of 3,200 sq ft and up, with starting prices published from $1,874,990', confidence: 'Reported' },
@@ -30,18 +29,18 @@ export const ORCHID_ISLES: HoodPage = {
   ],
   about: [
     'Orchid Isles is the Avenir neighborhood with the most still to be settled, which is why it has its own page. Buyers are being invited to join interest lists and look at pricing, and several of the questions that decide a purchase have not been answered publicly yet.',
-    'What is settled: it is Pod 18 in the Avenir plan, platted as one neighborhood with a City-approved site plan, a single District parcel and about 104 homesites. Two builders have announced homes here. GL Homes announced a collection of 42 estate residences with an open interest list, and DiVosta has its own Orchid Isles page describing 62 homesites. Forty-two and sixty-two make 104, so the likely picture is two builders sharing one neighborhood. Ask which builder holds which homesite before you rely on that.',
+    'What is settled: the City has approved a site plan for this neighborhood, with about 104 homesites. Two builders have announced homes here. GL Homes announced a collection of 42 estate residences with an open interest list, and DiVosta has its own Orchid Isles page describing 62 homesites. Together that adds up to 104, so it looks like two builders sharing one neighborhood. Ask which builder has a homesite before you count on it.',
     'The two announcements describe different homes. GL Homes talks about 4,400 to more than 7,000 square feet starting at $2.5 million. DiVosta talks about 3,200 square feet and up, with published starting prices from $1,874,990 and in the low $2 millions. Both describe 80-foot lots. That is a large spread inside one neighborhood, so ask which section a given homesite is in before you compare anything.',
-    'Several things are not yet available: an HOA figure, a confirmed gate arrangement, a lot map by builder, and builder terms for outside agents. The list near the bottom of this page is what we would ask each builder before you commit time or a deposit. Working with your own agent from the first visit matters here more than anywhere, because the usual rules have not been published.',
+    'Several things are not yet available: an HOA figure, a confirmed gate arrangement, a lot map by builder, and builder rules for buyers’ agents. Ask each builder about these before you put down a deposit. It helps to have your own agent with you from the first visit, and we are glad to do that for you.',
   ],
   versus: [
     {
       heading: 'Orchid Isles or Coral Isles',
-      body: 'Coral Isles is largely built, with resale sales on record. Orchid Isles is still planned, so there are no completed homes or sales yet. If you want to see actual completed homes and what they sold for at this price level, Coral Isles is where that evidence is.',
+      body: 'Coral Isles is largely built, with resale sales on record. Orchid Isles is still planned, so there are no finished homes or sales yet. If you want to walk through finished homes and see what they sold for at this price level, look at Coral Isles.',
     },
     {
       heading: 'Orchid Isles or Apex',
-      body: 'Apex has GL Homes plans with posted prices, built homes and resale. Orchid Isles is a GL Homes announcement with an interest list. If you like the builder and want to see their work, Apex is where to see their work.',
+      body: 'Apex has GL Homes plans with posted prices, built homes and resale. Orchid Isles is a GL Homes announcement with an interest list. If you like the builder, Apex is where to see their work in person.',
     },
     {
       heading: 'Orchid Isles or Panther National',
@@ -57,7 +56,7 @@ export const ORCHID_ISLES: HoodPage = {
     ],
     styles: 'Not yet published for either collection. Ask for elevations by homesite.',
     lots: 'Both builders say 80-foot lots. DiVosta says most lots have preserve or lake views. Which lots carry a premium has not been published.',
-    features: 'GL Homes mentions 12-foot ceilings, custom closets and butler pantries. DiVosta has not published a feature list yet, so ask for one.',
+    features: 'GL Homes mentions 12-foot ceilings, custom closets and butler pantries. Ask DiVosta for its feature list.',
     officialLinks: [
       { label: 'DiVosta: Orchid Isles', url: 'https://www.divosta.com/orchidisles' },
       { label: 'Avenir: GL Homes at Orchid Isles', url: 'https://avenirpbg.com/builders/gl-homes-orchid-isles/' },
@@ -70,33 +69,33 @@ export const ORCHID_ISLES: HoodPage = {
     items: [
       { name: 'Gated entry', text: 'DiVosta calls it an exclusive gated enclave. GL Homes does not say, and it is not yet clear whether one gate serves both sections.', scope: 'Neighborhood only', status: 'Confirm' },
       ...sharedAmenityItems('orchid-isles'),
-      { name: 'Avenir community amenities', text: 'DiVosta says residents use Avenir’s community-wide clubhouse. The District budget for this parcel does not show a clubhouse operations line, so confirm exactly what access applies and what it costs.', scope: 'Avenir community-wide', status: 'Confirm' },
+      { name: 'Avenir community amenities', text: 'DiVosta says residents use Avenir’s community-wide clubhouse. The yearly District charge here does not appear to include clubhouse operations, so confirm what access you would have and what it costs.', scope: 'Avenir community-wide', status: 'Confirm' },
       { name: 'Golf', text: 'Panther National and Sand Hill Crane are inside Avenir. Panther needs its own membership.', scope: 'Optional or paid' },
     ],
   },
   costs: {
     intro:
-      'The yearly District charge is the one firm figure today. The HOA is not yet published, and property tax and insurance will depend on the home you buy and its price.',
+      'The yearly District charge is the one firm cost today. The HOA has not been announced, and property tax and insurance will depend on the home you buy and its price.',
     rows: [
       { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Open' },
-      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. Appears on the November tax bill and includes debt service that pays off over time.', confidence: 'Verified' },
+      { label: 'Community Development District (CDD)', amount: 'See the tax bill', period: 'per year', note: 'On the November tax bill ({{fy}} budget). Includes debt that pays down over time.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025 on the value after purchase, before exemptions. District charges are separate.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Cannot be quoted until a home exists. Ask what the builder’s plans assume.', confidence: 'Open' },
       { label: 'Builder premiums and upgrades', amount: 'Not yet published', period: 'one time', note: 'Ask for a written total that includes lot, options and design selections.', confidence: 'Open' },
     ],
     extra: [
-      { heading: 'A caution on the CDD number', body: 'A District budget can change between years. This is the projected gross figure for {{fy}}, before any early-payment discount.' },
+      { heading: 'A caution on the CDD number', body: 'The District charge can change from year to year. The {{fy}} figure is the amount before any early-payment discount.' },
     ],
   },
   newConstruction: {
     intro:
-      'This is the one Avenir neighborhood where you can still shape what you ask before anyone has sold you anything. Use that.',
+      'Orchid Isles is early enough that you can ask your questions before you commit to anything. Take advantage of that.',
     points: [
-      { heading: 'Contact us before the first visit', body: 'GL Homes’ own broker page says the client and the agent register together on the first visit. DiVosta’s terms for outside agents have not been published. Avenir’s site also carries a general line that no broker is authorized to make representations about the project. Registration, timing and who gets credit for a buyer all need to be settled before you walk in.' },
+      { heading: 'Contact us before the first visit', body: 'GL Homes asks buyers and their agent to register together on the first visit. Ask DiVosta about its rules too. It is easiest to settle registration before you walk in.' },
       { heading: 'Do not rely on a price list', body: 'Prices on this page are builder announcements and published starting figures. An interest list is not a contract, and a starting price does not include the homesite.' },
-      { heading: 'Ask which section you are buying in', body: 'The two builders describe different homes and prices. A homesite’s builder decides the plan list, the price and the schedule.' },
-      { heading: 'Ask for the gate and the HOA in writing', body: 'Neither has been published yet. If the sections have separate associations, the cost and the rules can differ.' },
-      { heading: 'Timeline', body: 'Sales-start dates have not been confirmed. GL Homes has an interest list open and DiVosta has announced homes. Ask for the actual sequence of lot release, contract and construction.' },
+      { heading: 'Ask which section you are buying in', body: 'The two builders describe different homes and prices. Whichever builder has your homesite decides the plans, price and schedule.' },
+      { heading: 'Ask for the gate and the HOA in writing', body: 'Neither has been announced. If the two sections have separate associations, the costs and rules can differ.' },
+      { heading: 'Timeline', body: 'Ask when sales start. GL Homes has an interest list open and DiVosta has announced homes. Ask for the actual sequence of lot release, contract and construction.' },
     ],
   },
   seller: {
@@ -112,7 +111,7 @@ export const ORCHID_ISLES: HoodPage = {
     scope: null,
     bands: [],
     note:
-      'There are no MLS listings for Orchid Isles yet, so there is no feed to show here. Ask us to watch for new homes, or browse the full Avenir search.',
+      'No Orchid Isles homes are listed for sale yet. Ask us to watch for new homes, or browse the full Avenir search.',
   },
   similar: [
     { key: 'coral-isles', why: 'The nearest established estate neighborhood, with sales to study.' },
@@ -126,21 +125,21 @@ export const ORCHID_ISLES: HoodPage = {
     { href: '/communities/pga-national', label: 'PGA National', text: 'Established golf communities for comparison.' },
   ],
   faqs: [
-    { q: 'Who is building Orchid Isles?', a: 'Two builders have announced homes: GL Homes, with 42 homes, and DiVosta, which has its own Orchid Isles page. The lots likely divide between them, but the split has not been published, so ask which builder holds a homesite.' },
-    { q: 'Is Orchid Isles for sale?', a: 'Not as completed homes. It is a planned neighborhood, GL Homes has an interest list open and DiVosta has a community page. Builder sales status changes, so ask us for the current position. The listing and sold lists on this page update themselves.' },
+    { q: 'Who is building Orchid Isles?', a: 'Two builders have announced homes: GL Homes, with 42 homes, and DiVosta, which has its own Orchid Isles page. The homesites likely divide between them, so ask which builder has the one you like.' },
+    { q: 'Is Orchid Isles for sale?', a: 'Not as completed homes. It is a planned neighborhood, GL Homes has an interest list open and DiVosta has a community page. Builder sales status changes, so ask us for the current position.' },
     { q: 'How much will homes cost?', a: 'GL Homes says homes start at $2.5 million. DiVosta has published starting prices from $1,874,990 and in the low $2 millions. These are starting prices that depend on the homesite.' },
-    { q: 'How many homes are there?', a: 'The District budget counts 104 units. The City’s 2023 site plan approved 101. We use 104.' },
+    { q: 'How many homes are there?', a: 'About 104. The City’s 2023 site plan approved 101 homes, so ask for the current count.' },
     { q: 'Is it gated?', a: 'DiVosta calls it a gated enclave. GL Homes does not say. Ask whether there is one gate for the whole pod.' },
-    { q: 'What is the HOA?', a: 'Not published. Ask each builder.' },
-    { q: 'What is the CDD?', a: 'Yes. The District bills it on the property tax bill, and it includes debt that pays down over time. The {{fy}} District budget lists each lot type; ask us, or check the tax bill, for the amount on a specific home.' },
-    { q: 'Why are some details missing?', a: 'Because the builders have not published them yet. A page that guessed at a lot split or an HOA would be less useful than one that tells you what to ask.' },
+    { q: 'What is the HOA?', a: 'It has not been announced. Ask each builder.' },
+    { q: 'What is the CDD?', a: 'It is the yearly District charge on your property tax bill, and it includes debt that pays down over time. For the amount on a specific home, ask us or check the tax bill.' },
+    { q: 'Why are some details missing?', a: 'The builders have not announced them yet. We would rather tell you what to ask than guess.' },
   ],
   sources: [
     { label: 'GL Homes release, Nov 2, 2026', url: 'https://www.prweb.com/releases/gl-homes-introduces-orchid-isles-its-newest-luxury-community-at-avenir-in-palm-beach-gardens-302924583.html', used: '42 homes, 80 ft lots, 4,400 to over 7,000 sq ft, from $2.5 million, VIP list' },
     { label: 'Avenir: GL Homes at Orchid Isles', url: 'https://avenirpbg.com/builders/gl-homes-orchid-isles/', used: '“Coming soon,” size range, general broker disclaimer' },
-    { label: 'DiVosta: Orchid Isles', url: 'https://www.divosta.com/orchidisles', used: 'DiVosta page exists. Body text was not readable in our fetch' },
-    { label: 'DiVosta release, April 2026 (reprint)', url: 'https://gotowncrier.com/2026/04/divosta-homes-announces-new-orchid-isles-at-avenir-residential-community/', used: '62 homesites, 80 ft lots, plan sizes. Secondary reprint of a builder release' },
-    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Parcel A-18, 104 units, and its assessment' },
+    { label: 'DiVosta: Orchid Isles', url: 'https://www.divosta.com/orchidisles', used: 'DiVosta’s Orchid Isles community page' },
+    { label: 'DiVosta release, April 2026 (reprint)', url: 'https://gotowncrier.com/2026/04/divosta-homes-announces-new-orchid-isles-at-avenir-residential-community/', used: '62 homesites, 80 ft lots, plan sizes. Reprint of a builder release' },
+    { label: 'Avenir CDD {{fy}} budget', url: '{{cddurl}}', used: 'Orchid Isles homesite count and District charge' },
     { label: 'City of Palm Beach Gardens: Projects', url: 'https://www.pbgfl.gov/650/Projects-Under-Construction', used: 'Pod 18 site plan, 101 homes, Resolution 49, 2023; Kenco amendment, Resolution 10, 2025' },
   ],
   notVerified: [

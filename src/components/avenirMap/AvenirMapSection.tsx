@@ -17,9 +17,9 @@ const KEY: [string, string][] = [
   ['rounded-full border-[3px] border-report-gold bg-report-gold/40', 'Neighborhood with its own page (star label; tap to open)'],
   ['rounded-full border-2 border-report-gold bg-report-gold/40', 'Neighborhood outline: active construction or largely built out (not a link)'],
   ['rounded-full border-2 border-dashed border-[#8a6e33] bg-[#e7d9b5]/60', 'Neighborhood approved but with no sales found'],
-  ['bg-[#3f7d4e]/50', 'Golf course parcel'],
+  ['bg-[#3f7d4e]/50', 'Golf course'],
   ['bg-[#9bbf8a]/50', 'City-owned or park-use land (county land-use code; not a conservation survey)'],
-  ['bg-[#a56bb5]/50', 'Commercial parcels (open Town Center, Health Park, Parcel D)'],
+  ['bg-[#a56bb5]/50', 'Commercial sites (open Town Center, Health Park, Parcel D)'],
   ['bg-[#3b82c4]/60', 'Lake or canal'],
 ]
 
@@ -32,8 +32,8 @@ export default function AvenirMapSection({ id = 'avenir-map', focus, headingLeve
     <div id={id} className="scroll-mt-24" role="group" aria-labelledby={headingId}>
       <Heading id={headingId} className="font-serif text-2xl font-semibold text-slate-900">{focus ? `Map of ${MAP_HOODS.find((h) => h.key === focus)?.name ?? ""} inside Avenir` : MAP_HEADING}</Heading>
       <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-        Each outline is the set of Palm Beach County parcels recorded under that neighborhood’s plat. Neighborhoods that are
-        approved but not yet platted are not drawn, because no recorded boundary exists yet.
+        Each outline shows one neighborhood. Some approved neighborhoods do not have set boundaries yet, so they are
+        not drawn.
       </p>
       <figure className="mt-4">
         <AvenirMapLazy description={description} focus={focus} />
@@ -43,7 +43,7 @@ export default function AvenirMapSection({ id = 'avenir-map', focus, headingLeve
             <li key={text} className="flex items-center gap-2"><Swatch cls={cls} />{text}</li>
           ))}
           <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-3.5 w-3.5 rounded-full border-2 border-navy-950 bg-white" />Road crossing with Northlake Boulevard</li>
-          <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-navy-950" />Named county parcel (Blue Heron and Great Egret clubhouses, school, commercial)</li>
+          <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-navy-950" />Key sites (Blue Heron and Great Egret clubhouses, school, commercial)</li>
         </ul>
         <p className="mt-2 text-xs text-slate-600 sm:hidden">On a small screen some names appear only when you zoom in. Tap any gold area for its name and status, or use the list below.</p>
       </figure>
@@ -63,7 +63,7 @@ export default function AvenirMapSection({ id = 'avenir-map', focus, headingLeve
           ))}
         </ul>
         <p className="mt-3 text-slate-600">
-          Approved, not yet platted, so not drawn: {UNPLATTED.map((n) => `${n.name} (${n.pods})`).join('; ')}.
+          Approved, with no set boundary yet, so not drawn: {UNPLATTED.map((n) => `${n.name} (${n.pods})`).join('; ')}.
         </p>
       </details>
 

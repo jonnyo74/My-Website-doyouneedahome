@@ -159,7 +159,7 @@ export default function SonomaIslesLanding() {
           <p className={eyebrow}>Live MLS feed</p>
           <h2 id="sonoma-listings" className={h2}>Homes for Sale in Sonoma Isles</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Limited to the names the MLS uses for Sonoma Isles, in Jupiter. Listings update from the MLS each time the page opens.
+            Homes for sale in Sonoma Isles right now. The list updates each time the page opens.
           </p>
           <YlopoInit city="Jupiter" />
           <ul className="mt-6 flex flex-wrap gap-3">
@@ -214,7 +214,7 @@ export default function SonomaIslesLanding() {
             <SonomaIslesMapLazy description={mapDescription()} />
             <figcaption className="sr-only">{mapDescription()}</figcaption>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-700" aria-label="Map key">
-              <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm border-2 border-report-gold bg-report-gold/40" />Residential plat (tap for streets and lot count)</li>
+              <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm border-2 border-report-gold bg-report-gold/40" />Residential section (tap for streets and lot count)</li>
               <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-[#1f7a74]/70" />Clubhouse and amenity center</li>
               <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-4 w-8 rounded-sm bg-[#3b82c4]/60" />Lake</li>
               <li className="flex items-center gap-2"><span aria-hidden="true" className="inline-block h-3.5 w-3.5 rounded-full border-2 border-navy-950 bg-white" />Gate on Sonoma Isles Boulevard</li>
@@ -222,9 +222,9 @@ export default function SonomaIslesLanding() {
             </ul>
           </figure>
           <div className="mt-8">
-            <ScrollTable label="Sonoma Isles residential plats">
+            <ScrollTable label="Sonoma Isles residential sections">
               <table className="min-w-[720px] w-full divide-y divide-slate-200 text-left">
-                <thead className="bg-slate-50"><tr><th className={th}>Plat</th><th className={th}>Lots</th><th className={th}>Streets</th><th className={th}>Notes</th></tr></thead>
+                <thead className="bg-slate-50"><tr><th className={th}>Section</th><th className={th}>Lots</th><th className={th}>Streets</th><th className={th}>Notes</th></tr></thead>
                 <tbody className="divide-y divide-slate-100">
                   {PLAT_SECTIONS.map((p) => (
                     <tr key={p.key}><td className={`${td} font-semibold text-slate-900`}>{p.name}</td><td className={td}>{p.lots}</td><td className={td}>{p.streets}</td><td className={td}>{p.note}</td></tr>
@@ -236,7 +236,7 @@ export default function SonomaIslesLanding() {
           <details className="group mt-6">
             <summary className={summaryCls}>Map data and basemap credits</summary>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-              Plat outlines, roads and lakes come from Palm Beach County GIS (parcels, centerlines and water bodies). The gate position is from
+              Section outlines, roads and lakes come from Palm Beach County GIS. The gate position is from
               OpenStreetMap. Basemap tiles are © OpenStreetMap contributors. Outlines are approximate and show no school zone or association
               boundary for any address.
             </p>
@@ -251,7 +251,7 @@ export default function SonomaIslesLanding() {
           <h2 id="sonoma-homes" className={h2}>Homes, architecture and floor plans</h2>
           <p className={lead}>{HOMES.intro}</p>
           <div className="mt-8">
-            <ScrollTable label="Sonoma Isles floor plans from the builder">
+            <ScrollTable label="Sonoma Isles floor plans">
               <table className="min-w-[960px] w-full divide-y divide-slate-200 text-left">
                 <thead className="bg-slate-50">
                   <tr><th className={th}>Floor plan</th><th className={th}>Living area</th><th className={th}>Bedrooms</th><th className={th}>Baths</th><th className={th}>Garage</th><th className={th}>Stories</th><th className={th}>Builder’s features</th></tr>

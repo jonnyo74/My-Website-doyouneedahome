@@ -22,8 +22,8 @@ export const ESPRIT: HoodPage = {
     'Kolter’s newer gated 55-plus neighborhood of 491 planned homes, with a planned private clubhouse. A new-construction neighborhood first, with resale following as homes close.',
   quickFacts: [
     { label: 'Builder', value: 'Kolter Homes', confidence: 'Verified' },
-    { label: 'Pod and City record', value: 'Pod 16. Approved by the City in July 2023 for 491 age-restricted single-family homes', confidence: 'Verified' },
-    { label: 'Homes', value: '491 planned per the City approval. The Community Development District’s budget counts 470, so ask the builder for the final count', confidence: 'Verified' },
+    { label: 'Approved', value: 'July 2023, for 491 age-restricted single-family homes', confidence: 'Verified' },
+    { label: 'Homes', value: '491 planned. You may also see 470, so ask the builder for the final count', confidence: 'Verified' },
     { label: 'Age rule', value: '{{bldage:esprit}}', confidence: 'Open' },
     { label: 'Plans', value: 'Eight, 1,911 to 2,776 sq ft living area, 2 to 3 bedrooms with options up to 6, per Kolter', confidence: 'Verified' },
     { label: 'Builder prices', value: '{{bldp:esprit}}, on Kolter’s plan pages', confidence: 'Verified' },
@@ -70,7 +70,7 @@ export const ESPRIT: HoodPage = {
     styles:
       'Kolter describes contemporary architecture and says each plan has three exterior choices. Ask for the style names and elevations when you tour.',
     lots:
-      'The District budget shows 50 ft, 60 ft and 75 ft lot classes, with 184, 284 and 2 lots. Ask which lot width a plan sits on, since Kolter’s plan pages say homesites may carry an additional cost not included in the base price.',
+      'Lots are 50, 60 and 75 feet wide: 184, 284 and 2 of them. Ask which lot width a plan sits on, since Kolter’s plan pages say homesites may carry an additional cost not included in the base price.',
     features:
       'Kolter mentions open floor plans, upgraded ceiling heights, landscaped yards and hundreds of options for outdoor living and design, and lists 33 to 37 structural options on the Jordan and Sophia plans. Ask for the full standard-features list in writing.',
     officialLinks: [
@@ -94,7 +94,7 @@ export const ESPRIT: HoodPage = {
       'Esprit’s yearly District charge is well above Regency’s and L’Ambiance’s. The HOA figure comes from recent listings, and the planned clubhouse means it could change when the clubhouse opens.',
     rows: [
       { label: 'HOA dues', amount: 'Set in the association budget', period: 'per month', note: 'Ask for the current budget, what the dues cover and whether a special assessment is pending.', confidence: 'Reported' },
-      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} District budget. No Avenir Clubhouse charge. On the November tax bill.', confidence: 'Verified' },
+      { label: 'Community Development District (CDD)', amount: 'Set in the District budget', period: 'per year', note: '{{fy}} rates. No Avenir Clubhouse charge. On the November tax bill.', confidence: 'Verified' },
       { label: 'Property tax', amount: 'About 1.79% of assessed value', period: 'per year', note: 'Millage 17.8608 for 2025, applied to the value after purchase, before exemptions.', confidence: 'Verified' },
       { label: 'Homeowners insurance', amount: 'Varies', period: 'varies', note: 'Quote for the specific plan.', confidence: 'Open' },
       { label: 'Builder premiums', amount: 'Homesite and options', period: 'one time', note: 'Kolter says homesites may carry an additional cost not in the base price.', confidence: 'Reported' },
@@ -132,7 +132,7 @@ export const ESPRIT: HoodPage = {
       ['$1.3M and up', 1300000, undefined],
     ],
     note:
-      'This feed shows homes the MLS lists under Esprit. A few homes filed under “Avenir” appear on the full Avenir search. Builder homes not yet in the MLS appear only on Kolter’s site.',
+      'These are homes listed for sale in Esprit. A few are listed under “Avenir,” so check the full Avenir search too. Some builder homes appear only on Kolter’s site.',
   },
   similar: [
     { key: 'regency', why: 'Toll’s gated 55+ neighborhood with an established clubhouse and resale record.' },
@@ -146,12 +146,12 @@ export const ESPRIT: HoodPage = {
     { href: '/communities/alton', label: 'Alton', text: 'The neighboring master-planned community.' },
   ],
   faqs: [
-    { q: 'Is Esprit a 55-plus community?', a: 'Kolter describes it as a gated 55+ active-adult community and the City approved it as age-restricted. The exact occupancy rule is in the recorded declaration, so ask for it before you contract.' },
-    { q: 'How many homes are planned?', a: '491 per the City approval. The District budget counts 470, so confirm the final count with Kolter.' },
+    { q: 'Is Esprit a 55-plus community?', a: 'Yes. It is a gated 55+ active-adult community, approved as age-restricted. The exact occupancy rule is in the recorded declaration, so ask for it before you contract.' },
+    { q: 'How many homes are planned?', a: '491. You may also see 470, so confirm the final count with Kolter.' },
     { q: 'When does the clubhouse open?', a: 'Esprit’s private clubhouse is planned, and Kolter describes about 31,000 sq ft with a restaurant, fitness, spa and pool. Ask Kolter for the current opening timeline and any HOA change.' },
     { q: 'How much do homes cost?', a: 'Kolter lists {{bldp:esprit}}. Prices change often, so check the builder’s plan pages for current figures.' },
     { q: 'What is the HOA?', a: 'The neighborhood has its own association. Ask it for the current budget, what the dues cover and whether a special assessment is pending.' },
-    { q: 'What is the CDD?', a: 'Yes. The District bills it on the property tax bill, and it includes debt that pays down over time. The {{fy}} District budget lists each lot type; ask us, or check the tax bill, for the amount on a specific home.' },
+    { q: 'What is the CDD?', a: 'Yes. The District bills it on the property tax bill, and it includes debt that pays down over time. The amount depends on lot width, so ask us, or check the tax bill, for a specific home.' },
     { q: 'Esprit or Regency?', a: 'Regency’s clubhouse is established and it has more resale history. Esprit is newer, with a planned private clubhouse. The Regency page compares them in detail.' },
     { q: 'Are there resale homes?', a: 'Very few so far, so compare builder offers with care.' },
   ],

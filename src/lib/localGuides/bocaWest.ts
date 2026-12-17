@@ -77,7 +77,7 @@ export const BOCA_WEST: LocalGuide = {
   listings: {
     scope: BOCA_WEST_SCOPE,
     noun: 'homes',
-    areaNote: 'Listings the MLS files under Boca West or one of its village names with a Boca Raton address. Neighboring communities are left out.',
+    areaNote: 'Homes for sale across Boca West and its villages. Neighboring communities are left out.',
     intro: 'Condos, villas, townhomes and houses currently listed inside Boca West, newest first. There is no minimum price on this search.',
   },
   searches: [
@@ -101,12 +101,12 @@ export const BOCA_WEST: LocalGuide = {
       eyebrow: 'Village directory',
       title: 'The villages of Boca West',
       paragraphs: [
-        'The master association’s directory names 38 villages. Several are run by more than one association, so its representative list counts 56 residential associations, and the club’s own material refers to 55 villages. Start by deciding between a condo, a townhome or villa, and a single-family house, then search within the villages that fit.',
+        'Boca West has 38 named villages, and several have more than one association, so you may also see a higher village count. Start by deciding between a condo, a townhome or villa, and a single-family house, then search within the villages that fit.',
       ],
       directory: {
         noun: 'village',
         entries: villageEntries('Boca Raton', BOCA_WEST_VILLAGES),
-        note: 'Home counts are from county parcel records, using the master association’s unit count where two units are combined; years and ownership form are from county records. Styles and settings come from the on-site brokerage’s village pages; views vary by unit and lot. Some “townhome” villages are legally condominiums. Where no village search is linked, use the full Boca West search and check the address.',
+        note: 'Views vary by unit and lot. Some “townhome” villages are legally condominiums, which changes what you own and insure. Where no village search is linked, use the full Boca West search and check the address.',
       },
     },
     {
@@ -115,7 +115,7 @@ export const BOCA_WEST: LocalGuide = {
       eyebrow: 'The courses',
       title: 'Four courses, redesigned over time',
       paragraphs: [
-        'The club credits its four courses to Arnold Palmer, Jim Fazio and Pete Dye. Golf on this land goes back to the late 1960s, when Arvida built it for guests of the Boca Raton hotel.',
+        'The four courses carry the names of Arnold Palmer, Jim Fazio and Pete Dye. Golf on this land goes back to the late 1960s, when Arvida built it for guests of the Boca Raton hotel.',
       ],
       table: {
         label: 'Boca West golf courses',
@@ -153,7 +153,7 @@ export const BOCA_WEST: LocalGuide = {
       eyebrow: 'Required with your home',
       title: 'How membership works',
       paragraphs: [
-        'Membership is required to own in Boca West, with a sponsor, an application and approval by the club’s Board of Governors. Club membership materials describe Social as the required base, with Racquet and Golf added to it; confirm the current categories with the club.',
+        'Membership is required to own in Boca West, with a sponsor, an application and approval by the club’s Board of Governors. Social is the required base, and you can add Racquet or Golf to it. Confirm the current categories with the club.',
       ],
       points: [
         { title: 'Three separate obligations', text: 'The club, the master association and your village association each set their own terms. Read all three.' },
@@ -273,10 +273,10 @@ export const BOCA_WEST: LocalGuide = {
     { label: 'Palm Beach County property and parcel records', url: 'https://www.pbcpao.gov/' },
   ],
   disclaimer:
-    'DO Homes Group is not Boca West Country Club and does not sell memberships. Counts come from county records and the associations, retrieved December 2026. Membership terms, fees, rules and facilities change; confirm everything with the club and associations before you sign.',
+    'DO Homes Group is not Boca West Country Club and does not sell memberships. Facts were checked December 2026. Membership terms, fees, rules and facilities change; confirm everything with the club and associations before you sign.',
   map: {
     description: 'Map of Boca West west of Boca Raton with its villages, clubhouse and entrances',
-    caption: 'Approximate outline drawn around the recorded plats. Entrance positions are approximate. Tap a point for its name.',
+    caption: 'The outline and entrance positions are approximate. Tap a point for its name.',
     attribution: 'Palm Beach County parcel records',
     boundary: BOCA_WEST_BOUNDARY,
     points: [

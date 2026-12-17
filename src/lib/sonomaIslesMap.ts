@@ -67,7 +67,7 @@ export function mapBounds(): Bounds {
 export const MAP_HEADING = 'Map of Sonoma Isles'
 
 export function mapDescription(): string {
-  return 'Map of Sonoma Isles in Jupiter, Florida, north of Indiantown Road beside the Jupiter Country Club Grand Clubhouse and west of Florida\'s Turnpike and Interstate 95. It outlines the four recorded residential plats, the amenity center, the lakes and the nearby highways. Each plat outline opens a short description.'
+  return 'Map of Sonoma Isles in Jupiter, Florida, north of Indiantown Road beside the Jupiter Country Club Grand Clubhouse and west of Florida\'s Turnpike and Interstate 95. It outlines the four residential sections, the amenity center, the lakes and the nearby highways. Each section outline opens a short description.'
 }
 
 /** 300 Marsala Court, county parcel owned by Jupiter Country Club CC LLC (land use "golf course"): its Grand Clubhouse, a separate community. */
