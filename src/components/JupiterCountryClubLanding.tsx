@@ -126,7 +126,7 @@ const bullets = (items: string[], cls = 'text-slate-700') => (
 const money = (v: number | null) => (v == null ? 'Too few sales' : `$${v.toLocaleString('en-US')}`)
 
 const MARKET_ROWS: [string, (s: (typeof MARKET)['all']) => string][] = [
-  ['Active listings on the date read', (s) => String(s.active)],
+  ['Active listings', (s) => String(s.active)],
   ['Closed sales in the period', (s) => String(s.sold)],
   ['Median sold price', (s) => money(s.medianSoldPrice)],
   ['Sold price range', (s) => (s.lowSoldPrice && s.highSoldPrice ? `${money(s.lowSoldPrice)} to ${money(s.highSoldPrice)}` : 'No sales')],
@@ -249,8 +249,8 @@ export default function JupiterCountryClubLanding() {
           <p className={eyebrow}>Live MLS feed · Active listings · This community only</p>
           <h2 id="jcc-listings" className={h2}>Jupiter Country Club homes for sale</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Active listings on the community’s recorded plats, at every price. Up to six show here; the full search
-            has all of them. Sonoma Isles, across Indiantown Road, and other Jupiter neighborhoods are left out.
+            Homes for sale inside Jupiter Country Club, at every price. Up to six show here, and the full search has
+            all of them. Sonoma Isles, across Indiantown Road, is a separate community and is not included.
           </p>
           <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Jupiter Country Club listings in the full search →
@@ -335,8 +335,8 @@ export default function JupiterCountryClubLanding() {
           <p className={eyebrow}>Community map and street guide</p>
           <h2 id="jcc-map" className={h2}>Jupiter Country Club community map</h2>
           <p className={lead}>
-            The gate, both clubhouse buildings, golf practice ground, pools, courts, lakes and every residential
-            street, drawn from county records. Numbered markers match the amenity cards further down.
+            Find the gate, both clubhouse buildings, the golf practice ground, pools, courts, lakes and every
+            residential street. Numbered markers match the amenity cards further down.
           </p>
           <figure className="mt-8">
             <MapViewer
@@ -346,16 +346,15 @@ export default function JupiterCountryClubLanding() {
               alt="Map of Jupiter Country Club showing the Cortona Boulevard gatehouse, the Grand Clubhouse and golf practice ground north of Indiantown Road, the Sports Club, pools, tennis and pickleball courts, condominiums on Tresana Boulevard, the single-family streets, golf land, lakes and the canal"
             />
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
-              Our own map, drawn from Palm Beach County parcel, water and road data ({REVIEWED.records}); facilities
-              located on the county’s 2026 aerial. Not a survey or an official club map. The course routing is being
-              changed, so holes are not numbered.
+              Our own map, made from county data ({REVIEWED.records}). It is not a survey or an official club map. The
+              course is being changed, so holes are not numbered.
             </figcaption>
             <p className="sr-only">{MAP_DESCRIPTION}</p>
           </figure>
 
           <h3 className={`mt-12 ${h3}`}>Street guide</h3>
           <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-            Homes, county living area in square feet and year built, by street. Streets are listed by number of homes.
+            Home sizes and years built, street by street. The streets with the most homes come first.
           </p>
           <ScrollTable label="Jupiter Country Club streets, home types, sizes and years built" className="mt-5">
             <table className="w-full min-w-[56rem]">
@@ -383,8 +382,8 @@ export default function JupiterCountryClubLanding() {
             </table>
           </ScrollTable>
           <p className="mt-3 text-xs leading-6 text-slate-500">
-            Living area is the Property Appraiser’s figure and is missing for a few condominium units. A street name
-            does not tell you a lot’s view; check the address.
+            A few condominiums have no living area listed. A street name does not tell you a lot’s view, so check the
+            address.
           </p>
         </div>
       </section>
@@ -434,7 +433,7 @@ export default function JupiterCountryClubLanding() {
           <p className="mt-4 max-w-3xl leading-8 text-white/90">
             An 18-hole, par-72 championship-length course that winds between the residential streets and lakes. Toll
             Brothers built and marketed it as a Greg Norman design; the club is now reimagining it. Yardage and
-            ratings below are what the club listed on {REVIEWED.facts}, and may change as holes reopen.
+            ratings below are the club’s figures as of {REVIEWED.facts}, and may change as holes reopen.
           </p>
           <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {GOLF_STATS.map((g) => (
@@ -469,7 +468,7 @@ export default function JupiterCountryClubLanding() {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm leading-7 text-slate-700"><span className="font-semibold">Not published: </span>{RENOVATION.notPublished}</p>
+            <p className="mt-6 text-sm leading-7 text-slate-700"><span className="font-semibold">Ask the club about: </span>{RENOVATION.notPublished}</p>
             <p className="mt-2 text-sm leading-7 text-slate-700">{RENOVATION.caution}</p>
             <InquiryLink type="membership-fees" className={`mt-5 ${btnOutline}`}>Ask about golf access during the work</InquiryLink>
           </div>
@@ -512,7 +511,7 @@ export default function JupiterCountryClubLanding() {
             </table>
           </ScrollTable>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
-            Read from the club’s membership page on {REVIEWED.facts}. Pricing, availability and policies are subject
+            From the club’s membership page, as of {REVIEWED.facts}. Pricing, availability and policies are subject
             to change, and guest fees and restrictions may apply.
           </p>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600"><span className="font-semibold text-slate-900">Invited network: </span>{NETWORK_NOTE}</p>
@@ -610,7 +609,7 @@ export default function JupiterCountryClubLanding() {
           <p className={eyebrow}>Market snapshot · {MARKET.periodLong}</p>
           <h2 id="jcc-market" className={h2}>Jupiter Country Club real estate market</h2>
           <p className={lead}>
-            Community listings and sales only, not Jupiter citywide figures. Read on {MARKET.retrievedLong}.
+            These numbers cover this community only, not all of Jupiter. They are as of {MARKET.retrievedLong}.
           </p>
           <ScrollTable label="Jupiter Country Club market snapshot by home type" className="mt-6">
             <table className="w-full min-w-[40rem]">
@@ -631,9 +630,9 @@ export default function JupiterCountryClubLanding() {
             </table>
           </ScrollTable>
           <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
-            Source: calculated by DO Homes Group from MLS data in our search feed; not a published MLS statistic.
-            Off-market sales are not included. These are small samples, and a different mix of homes can move a median
-            sharply. Medians are left out below {MARKET.minForMedian} sales. Deemed reliable, not guaranteed.
+            We worked these out from MLS listings, so they are not an official MLS report. Private sales are not
+            included. With this few sales, a different mix of homes can move a median a lot, and we leave it out below{' '}
+            {MARKET.minForMedian} sales. Deemed reliable, not guaranteed.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <InquiryLink type="recent-sales" className={btnPrimary}>{LABELS['recent-sales']}</InquiryLink>
@@ -732,8 +731,8 @@ export default function JupiterCountryClubLanding() {
                 </table>
               </ScrollTable>
               <p className="mt-3 text-xs leading-6 text-slate-500">
-                Approximate, from the Cortona Boulevard gate, routed on OpenStreetMap data without traffic. Drive your
-                own routes at the hours you would use them.
+                Approximate, from the Cortona Boulevard gate, without traffic. Drive your own routes at the hours you
+                would use them.
               </p>
             </div>
             <div className="space-y-5">
@@ -822,8 +821,8 @@ export default function JupiterCountryClubLanding() {
           <p className={eyebrow}>Research and sources</p>
           <h2 id="jcc-sources" className={h2}>Where this page’s facts come from</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Last verified {REVIEWED.facts} against the club’s public pages, the announcements and developer material
-            named below and county records. Listings and sales come from the MLS.
+            Last checked {REVIEWED.facts} against the club’s pages, the announcements and developer material named
+            below, and county records. Listings and sales come from the MLS.
           </p>
           <details className="group mt-5">
             <summary className={summaryCls}>Sources and questions to ask</summary>

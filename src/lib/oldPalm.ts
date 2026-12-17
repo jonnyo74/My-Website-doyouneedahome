@@ -28,7 +28,7 @@ export const REVIEWED = {
 export const META = {
   title: 'Old Palm Golf Club Homes for Sale & Community Guide',
   description:
-    'Old Palm Golf Club in Palm Beach Gardens: homes for sale, a county-record community map, Raymond Floyd golf, the new short course, membership rules and costs.',
+    'Old Palm Golf Club in Palm Beach Gardens: homes for sale, a community map, Raymond Floyd golf, the new short course, membership rules and costs.',
 }
 
 export const H1 = 'Old Palm Golf Club Homes for Sale & Luxury Community Guide'
@@ -69,8 +69,8 @@ export const INTRO =
 
 export const QUICK_FACTS: { label: string; value: string }[] = [
   { label: 'Location', value: 'Palm Beach Gardens 33418: north of PGA Boulevard, east of the Turnpike' },
-  { label: 'Size', value: 'About 650 acres (club); 651 in the community district’s founding ordinance' },
-  { label: 'Homesites', value: `${mapData.homeLots} on the county plats, including ${COTTAGE_LOTS} golf-cottage lots` },
+  { label: 'Size', value: 'About 650 acres' },
+  { label: 'Homesites', value: `${mapData.homeLots}, including ${COTTAGE_LOTS} golf-cottage homesites` },
   { label: 'Course designer', value: 'Raymond Floyd' },
   { label: 'Golf', value: '18 holes, par 72, plus a 19th “bye hole”' },
   { label: 'Short course', value: 'The Preserve: nine-hole walkable par 3, celebrated as new in late 2026' },
@@ -79,14 +79,14 @@ export const QUICK_FACTS: { label: string; value: string }[] = [
   { label: 'Lifestyle center', value: 'Fitness, spa and pools; published sizes differ' },
 ]
 
-export const COUNT_NOTE = `We counted ${mapData.homeLots} residential lots in Palm Beach County’s Old Palm plats on ${REVIEWED.facts}. The club’s About page also says 314 estate homes; its real estate page says “fewer than 325”. The figure 330 that circulates is the cap on equity memberships, not a count of homes.`
+export const COUNT_NOTE = `There are ${mapData.homeLots} homesites in Old Palm. The club’s website says 314 estate homes on one page and “fewer than 325” on another. You may also see the number 330. That is the cap on equity memberships, not a count of homes.`
 
 // ── History ──────────────────────────────────────────────────────────────
 
 export const HISTORY: { when: string; what: string }[] = [
   { when: 'August 2002', what: 'Golf trade press reports a new private club in Palm Beach Gardens, designed by Raymond Floyd, with WCI Communities developing.' },
   { when: 'December 2002', what: 'The City creates the Old Palm Community Development District by ordinance.' },
-  { when: '2004', what: 'The course and community are open. We rely on secondary golf references for the year.' },
+  { when: '2004', what: 'The course and community are open.' },
   { when: '2007', what: 'The club reports Audubon International Gold Signature certification.' },
   { when: 'September 2010', what: 'The club and remaining land are sold to a group of investors. A new offering plan follows that December, with a membership requirement tied to purchases after September 2, 2010.' },
   { when: '2012', what: 'Greens, including the practice holes and the bye hole, are regrassed with TifEagle Bermuda; the course reopens that November.' },
@@ -110,12 +110,12 @@ export const TEES = [
   { tee: 'Blue/Silver', yards: '5,526' },
 ]
 
-export const TEE_NOTE = 'Yardages and par 72 as the club publishes them. Third-party listings give a different back-tee yardage and differing ratings and slopes, so we print no rating or slope. Ask for the current scorecard.'
+export const TEE_NOTE = 'Yardages and par 72 come from the club. Other golf websites show different back-tee, rating and slope numbers, so ask for the current scorecard.'
 
 export const GOLF_POINTS: { name: string; detail: string }[] = [
   { name: 'The designer', detail: 'Raymond Floyd, a four-time major champion, designed the course. The club describes Floyd as living in the community and serving as honorary chairman.' },
   { name: 'The 19th “bye hole”', detail: 'An extra par 3 of 99 yards, played to an island green beside the clubhouse. It is a hole to settle a match that finished level, or to add one last shot. It does not count in the 18-hole score.' },
-  { name: 'Water and sand', detail: 'Lakes come into play across much of the property, which county water mapping and the aerial show clearly. Look at the club’s hole-by-hole tour before judging a particular homesite’s view of play.' },
+  { name: 'Water and sand', detail: 'Lakes come into play across much of the property. Look at the club’s hole-by-hole tour before judging a particular homesite’s view of play.' },
   { name: 'Environment', detail: 'The club reports Audubon International Gold Signature certification and says about 98% of its irrigation water is reclaimed.' },
   { name: 'Instruction', detail: 'PGA teaching professionals work from the Golf Studio. Ask for current lesson, fitting and clinic offerings.' },
 ]
@@ -123,14 +123,14 @@ export const GOLF_POINTS: { name: string; detail: string }[] = [
 export const GOLF_POLICIES: { name: string; detail: string }[] = [
   { name: 'Caddies and walking', detail: 'The December 2010 golf rules encourage walking and require unaccompanied guests to take a caddie. Ask for the current caddie requirement.' },
   { name: 'Carts', detail: 'The 2010 plan allowed for carts, including club-approved private carts for residents. Confirm today’s cart and trail rules.' },
-  { name: 'Tee times', detail: 'Older club material described play without tee times. The 2010 plan also reserved the right to require reservations. We found no current written policy, so do not buy on the assumption that you can walk up at any hour.' },
+  { name: 'Tee times', detail: 'Older club material described play without tee times. The 2010 plan also reserved the right to require reservations. Ask for today’s written policy before you count on walking up at any hour.' },
   { name: 'Guests', detail: 'Guest play is allowed under the 2010 plan, accompanied unless the club permits otherwise. Frequency limits and fees need the current rules.' },
 ]
 
 export const SHORT_COURSE = {
   dated: 'December 2, 2026',
   lead:
-    'On December 2, 2026, land planner Cotleur & Hearing reported that the club had recently celebrated opening a new nine-hole short course designed by Beau Welling Design. The club calls it The Preserve: a walkable par-3 nine with short-course practice areas.',
+    'The club recently celebrated a new nine-hole short course designed by Beau Welling Design. It is called The Preserve: a walkable par-3 nine with its own practice areas.',
   changed: [
     'A new walkable nine-hole par-3 course',
     'A rebuilt driving range with new target areas',
@@ -140,13 +140,13 @@ export const SHORT_COURSE = {
   before:
     'Before this project the club described a 33-acre Golf Studio with a double-ended, double-tier range, a short-game area, three full-length practice holes (a par 3, a par 4 and a par 5) and video and putting analysis tools.',
   unknown:
-    'We found no exact opening date, no scorecard or hole yardages for the new nine, and no statement on whether the three full-length practice holes remain. Do not assume the old and new layouts both exist today.',
+    'Ask the club for the scorecard on the new nine and whether the three full-length practice holes are still there. Do not assume the old and new layouts both exist today.',
 }
 
 // ── Capital program ──────────────────────────────────────────────────────
 
 export const CAPITAL_NOTE =
-  'Executive recruitment material for the club has been reported to put recent capital work at about 55 million dollars, covering the clubhouse, course renovation and lifestyle center. We saw that figure only secondhand, so ask the club before relying on it. No source we read places the 2026 short course and range project inside it.'
+  'Recent work on the clubhouse, golf course and lifestyle center has been reported at about 55 million dollars. That figure is secondhand, so ask the club before you rely on it, and ask whether the 2026 short course and range are part of it.'
 
 export const IMPROVEMENTS: { name: string; detail: string; who: string }[] = [
   { name: 'Clubhouse renovation and expansion', detail: 'The builder describes about 45,000 square feet of work. Lounges were modified and bar and dining space expanded. Interiors by J. Banks Design.', who: 'Hedrick Brothers, CAA ICON, J. Banks' },
@@ -157,7 +157,7 @@ export const IMPROVEMENTS: { name: string; detail: string; who: string }[] = [
   { name: 'Short course and practice range (2026)', detail: 'The newest phase, described above.', who: 'Cotleur & Hearing' },
 ]
 
-export const DESIGN_TEAM = 'Project firms named in published material include Peacock + Lewis (architect), Gilbane (general contractor on the club work per CAA ICON), Hedrick Brothers Construction, J. Banks Design Group, Cotleur & Hearing and Flynn Engineering. We did not find dated completion records for each phase.'
+export const DESIGN_TEAM = 'Project firms named in published material include Peacock + Lewis (architect), Gilbane (general contractor on the club work per CAA ICON), Hedrick Brothers Construction, J. Banks Design Group, Cotleur & Hearing and Flynn Engineering. If the timing of a phase matters to you, ask the club when it was finished.'
 
 // ── Lifestyle and dining ─────────────────────────────────────────────────
 
@@ -195,7 +195,7 @@ export const POOLS_CASITAS =
   'The club describes a Bistro family pool with whirlpool and a separate adult lap pool. It also offers four guest casita suites near the Bistro pool and clubhouse. The casitas are club lodging: they are not homes for sale and are not counted in the home figures on this page.'
 
 export const NOT_ADVERTISED =
-  'Some older listings and brochures mention beach club access. We did not find it among the amenities in current club material, so we do not offer it as a benefit. We also found no tennis or pickleball facility. Ask the club directly if either matters to you.'
+  'Some older listings and brochures mention beach club access. Current club material does not list it, so we do not offer it as a benefit. It does not list tennis or pickleball either. Ask the club directly if either matters to you.'
 
 // ── Collections ──────────────────────────────────────────────────────────
 
@@ -214,7 +214,7 @@ export interface Collection {
 
 const acres = (key: CollectionKey) => {
   const a = data(key).acres
-  return `${a.min.toFixed(2)} to ${a.max.toFixed(2)} acres (median ${a.median.toFixed(2)})`
+  return `${a.min.toFixed(2)} to ${a.max.toFixed(2)} acres (typical ${a.median.toFixed(2)})`
 }
 const streets = (key: CollectionKey) => data(key).streets.map((s) => s.name).join(', ')
 const base = (key: CollectionKey) => ({ key, id: `${key}-estates`, lots: data(key).lots, streets: streets(key), countyAcres: acres(key) })
@@ -224,7 +224,7 @@ export const COLLECTIONS: Collection[] = [
     ...base('golf'),
     name: 'Golf Estates',
     clubSays: '3 to 5 bedrooms, about 4,000 to 5,000 square feet, about a quarter acre',
-    about: 'The most compact estate lots in Old Palm. A builder, Courchene, is documented as having built a Carlisle model here.',
+    about: 'The most compact estate lots in Old Palm. The builder Courchene has built a Carlisle model here.',
     photo: PHOTOS.golf,
     check: ['What the rear of the lot faces: fairway, water, another home', 'Pool and patio size within the setbacks', 'Which maintenance is covered by dues and which is yours', 'Age of roof, systems and pool equipment'],
   },
@@ -257,16 +257,16 @@ export const COLLECTIONS: Collection[] = [
 ]
 
 export const COTTAGES =
-  `The ${COTTAGE_LOTS} lots on Palma Drive, beside the clubhouse, are what we identify as the golf cottages. The 2010 plan puts golf cottages under a separate Club Use Agreement and does not treat that arrangement as an equity membership. Ownership and club rights for any cottage need to be read from its own documents. Golf cottages are not the club’s guest casitas.`
+  `The ${COTTAGE_LOTS} homesites on Palma Drive, beside the clubhouse, are the golf cottages as we understand the layout. The 2010 plan puts golf cottages under a separate Club Use Agreement and does not treat that arrangement as an equity membership. Ownership and club rights for any cottage need to be read from its own documents. Golf cottages are not the club’s guest casitas.`
 
 export const STREET_METHOD =
-  'The county records streets and lot sizes, not collection names. We matched streets to collections from county lot sizes and an older community site plan. Confirm the collection for any address.'
+  'We matched streets to collections using lot sizes and an older community site plan. Confirm the collection for any address.'
 
 const SETTING: Record<string, string> = {
   'Plantation Way': 'Southeast of the Central Boulevard gatehouse',
   'Palma Drive': 'Beside the clubhouse and the bye hole',
   'Charisma Way': 'Custom lots of about an acre',
-  'Tillinghast Circle': 'The largest group of acre lots; the county’s largest Old Palm lot is here',
+  'Tillinghast Circle': 'The largest group of acre lots; including the largest lot in Old Palm',
 }
 
 export const STREETS = mapData.collections.flatMap((c) =>
@@ -296,7 +296,7 @@ export const MEMBERSHIP_DATE = 'December 2010'
 
 export const MEMBERSHIP_RULES: { q: string; a: string }[] = [
   { q: 'Is the club member-owned?', a: 'Yes. It is organized as an equity club, a Florida not-for-profit, and planning material dates member control to October 2019.' },
-  { q: 'Is membership required?', a: 'It depends on the property’s chain of title. Under the 2010 plan, anyone who bought from the developer company, or from someone who bought from it after September 2, 2010, must take a Premier membership by closing and keep it while they own. Other owners may join but were not required to. Later amendments may have changed this.' },
+  { q: 'Is membership required?', a: 'It depends on the home’s ownership history. Under the 2010 plan, anyone who bought from the developer company, or from someone who bought from it after September 2, 2010, must take a Premier membership by closing and keep it while they own. Other owners may join but were not required to. Later amendments may have changed this.' },
   { q: 'What categories existed?', a: 'Premier for property owners; Signature for non-owners; and a Select category limited to 21 non-owners. Equity memberships were capped at 330. Ask which categories are offered today.' },
   { q: 'Do I need approval?', a: 'Membership is by invitation and sponsorship. The 2010 plan required property buyers to apply and pay, and treated their approval differently from non-owners. Confirm today’s process and timing.' },
   { q: 'Does membership transfer with the home?', a: 'Memberships are resigned back to the club, not sold privately. The 2010 plan let a seller’s membership be reissued to the buyer, outside the waiting list, if the buyer applied within set deadlines before closing. An owner who is required to be a member keeps paying until a buyer joins.' },
@@ -308,8 +308,8 @@ export const MEMBERSHIP_RULES: { q: string; a: string }[] = [
 export const LAYERS: { name: string; what: string }[] = [
   { name: 'Club membership', what: 'Initiation, dues, capital charges and minimums under the club’s current plan and bylaws.' },
   { name: 'Old Palm Foundation (master association)', what: 'Assessments, covenants, architectural review and access rules under the recorded declaration.' },
-  { name: 'Any neighborhood or collection charges', what: 'We found no separate sub-association. Confirm with an estoppel letter for the address.' },
-  { name: 'Old Palm Community Development District', what: 'A public district created in 2002. Its assessments appear on the property tax bill; its 2024 audit shows 2019 refunding bonds due May 2035.' },
+  { name: 'Any neighborhood or collection charges', what: 'We know of no separate neighborhood association. Confirm with an estoppel letter, the association’s statement of what is owed, for the address.' },
+  { name: 'Old Palm Community Development District', what: 'A public district created in 2002. Its assessments appear on the property tax bill; bonds refinanced in 2019 run to May 2035.' },
   { name: 'Northern Palm Beach County Improvement District', what: 'A second district assessment referenced in the club plan. Check the tax bill.' },
   { name: 'Property taxes', what: 'Estimate on your purchase price and homestead status, not the seller’s bill.' },
 ]
@@ -320,7 +320,7 @@ export const FEE_NOTE =
 // ── Due diligence and cost ───────────────────────────────────────────────
 
 export const DUE_DILIGENCE: { group: string; items: string[] }[] = [
-  { group: 'Club and community', items: ['Whether this property carries a membership requirement, shown from its deed history', 'Current membership plan, bylaws, rules, availability and billing start', 'Foundation estoppel letter, budget, reserves and any special assessment', 'District assessments and bond balance for the parcel', 'Architectural review rules, renovation limits and construction hours'] },
+  { group: 'Club and community', items: ['Whether this property carries a membership requirement, shown from its deed history', 'Current membership plan, bylaws, rules, availability and billing start', 'Foundation estoppel letter, budget, reserves and any special assessment', 'District assessments and bond balance for the home', 'Architectural review rules, renovation limits and construction hours'] },
   { group: 'The house', items: ['Roof age and remaining life, and what your insurer will accept', 'Impact windows and doors; wind mitigation and four-point reports', 'Generator, fuel source, transfer equipment and permits', 'Flood zone, elevation certificate and drainage', 'Pool, spa, summer kitchen, elevator and smart-home condition', 'Open or expired permits and unpermitted living area'] },
   { group: 'Running the estate', items: ['Landscaping, pool and pest contracts, and what dues already cover', 'Estate manager or home-watch cover for seasonal ownership', 'Staff and vendor access through the gate', 'Utility, irrigation and maintenance history for a house this size'] },
 ]
@@ -377,7 +377,7 @@ export const WHY_OLD_PALM: string[] = [
 export const WHY_NOT: string[] = [
   'No marina or dockage: boaters should compare Admirals Cove or Frenchman’s Creek.',
   'One course, where BallenIsles, Mirasol and Frenchman’s Creek offer two or three.',
-  'We found no current beach club or racquet program.',
+  'Current club material shows no beach club or racquet program.',
 ]
 
 // ── FAQs ─────────────────────────────────────────────────────────────────
@@ -388,22 +388,22 @@ export const FAQS: { q: string; a: string; specific?: boolean }[] = [
   { q: 'Who designed the Old Palm golf course?', a: 'Raymond Floyd.' },
   { q: 'What is the 19th hole at Old Palm?', a: 'A 99-yard par-3 “bye hole” to an island green beside the clubhouse, played as an extra hole after the round.' },
   { q: 'Has the new short course opened?', a: 'Yes. Cotleur & Hearing reported on December 2, 2026 that the club had recently celebrated opening the new nine-hole short course by Beau Welling Design. Ask the club for current hours and any limits.' },
-  { q: 'Is the original Golf Studio still there?', a: 'The Golf Studio remains part of the practice program and the range around it was rebuilt in 2026. We found no statement on whether the three full-length practice holes it was known for still exist.' },
-  { q: 'How much was spent on the renovation?', a: 'About 55 million dollars has been reported from club recruitment material that we could not open ourselves. No source we read includes the 2026 short course and range project in it.' },
+  { q: 'Is the original Golf Studio still there?', a: 'The Golf Studio remains part of the practice program and the range around it was rebuilt in 2026. Ask the club whether the three full-length practice holes it was known for are still there.' },
+  { q: 'How much was spent on the renovation?', a: 'About 55 million dollars has been reported, but the figure is secondhand, so ask the club. Ask too whether the 2026 short course and range are part of it.' },
   { q: 'Is Old Palm member-owned?', a: 'Yes. It is an equity club, with member control dated to October 2019 in club planning material.' },
   { q: 'Is membership an equity membership?', a: 'The 2010 plan sets up equity memberships, with refunds paid only after a membership is reissued. Confirm the current terms and what part of any payment is refundable.' },
-  { q: 'Is golf membership mandatory at Old Palm?', a: 'It depends on the property. Under the 2010 plan, buyers in a chain that bought from the developer company after September 2, 2010 must hold a Premier membership. Other properties may differ, and the rules may have been amended.', specific: true },
+  { q: 'Is golf membership mandatory at Old Palm?', a: 'It depends on the property. Under the 2010 plan, anyone who bought from the developer company, or from someone who bought from it after September 2, 2010, must hold a Premier membership. Other properties may differ, and the rules may have been amended.', specific: true },
   { q: 'Does the membership transfer with the property?', a: 'Not automatically. The 2010 plan routes it through the club, with a way for a buyer to receive the seller’s membership if deadlines are met.', specific: true },
   { q: 'What are the initiation fees?', a: 'Request the current schedule. We do not repeat undated figures from other websites.' },
   { q: 'What are the annual dues?', a: 'Request the current dues, capital charges and minimums, and ask when billing begins for your purchase.' },
   { q: 'What are the HOA fees?', a: 'The master association is the Old Palm Foundation. The assessment is confirmed for an address by an estoppel letter and the current budget.', specific: true },
   { q: 'Is there a CDD assessment?', a: 'Yes, the community lies in the Old Palm Community Development District. The amount and any remaining bond debt are read from the parcel’s tax bill.', specific: true },
-  { q: 'How many homes are in Old Palm?', a: `We count ${mapData.homeLots} residential lots on the county plats, including ${COTTAGE_LOTS} golf-cottage lots. The club also gives 314 in one place and “fewer than 325” in another.` },
+  { q: 'How many homes are in Old Palm?', a: `There are ${mapData.homeLots} homesites, including ${COTTAGE_LOTS} golf-cottage homesites. The club’s website says 314 estate homes on one page and “fewer than 325” on another.` },
   { q: 'What neighborhoods are in Old Palm?', a: 'Golf Estates, Isle Estates, Grand Estates and Custom Estates, plus a small group of golf cottages on Palma Drive.' },
   { q: 'What is the difference between Golf Estates and Grand Estates?', a: 'Mainly scale. The club describes Golf Estates as about 4,000 to 5,000 square feet on about a quarter acre, and Grand Estates as about 4,800 to 7,000 on about half an acre.' },
-  { q: 'How large are Custom Estates homesites?', a: `In county records the lots on the custom streets run ${data('custom').acres.min.toFixed(2)} to ${data('custom').acres.max.toFixed(2)} acres, with a median of ${data('custom').acres.median.toFixed(2)}.` },
+  { q: 'How large are Custom Estates homesites?', a: `Lots on the Custom Estates streets run ${data('custom').acres.min.toFixed(2)} to ${data('custom').acres.max.toFixed(2)} acres, with a typical lot of ${data('custom').acres.median.toFixed(2)}.` },
   { q: 'What lifestyle amenities are there?', a: 'A lifestyle center with fitness, Pilates, group classes and a spa and salon, an adult lap pool, a family pool at the Bistro, clubhouse and casual dining and a children’s playroom and playground.' },
-  { q: 'Does Old Palm have a beach club?', a: 'We found none in current club material. Do not rely on older listings that mention one.' },
+  { q: 'Does Old Palm have a beach club?', a: 'Current club material does not list one. Do not rely on older listings that mention one.' },
   { q: 'Are there guest accommodations?', a: 'The club describes four guest casita suites. Ask who may book them and on what terms.' },
   { q: 'Old Palm or Panther National?', a: 'Panther National is newer, with a Nicklaus and Justin Thomas course, new construction and some amenities still planned. Old Palm is established, with finished homes, a completed clubhouse and lifestyle program and its own new short course.' },
   { q: 'Old Palm or The Bear’s Club?', a: 'Both pair 18 holes with a nine-hole par 3. The Bear’s Club is a Jack Nicklaus club in Jupiter with non-equity membership; Old Palm is a member-owned equity club in Palm Beach Gardens.' },
@@ -415,7 +415,7 @@ export const FAQS: { q: string; a: string; specific?: boolean }[] = [
 // ── Missing photography (also drives the report) ─────────────────────────
 
 export const PHOTO_NOTE =
-  'Photos of the community here are county aerial imagery, because we do not yet hold licensed ground photography of it. We do not use AI-made images of real facilities.'
+  'The community views here are aerial photos from Palm Beach County while we gather ground photos. We do not use AI-made images of real facilities.'
 
 // ── Sources ──────────────────────────────────────────────────────────────
 

@@ -94,13 +94,13 @@ const FORM_LABELS: Partial<Record<ClubInquiryType, string>> = {
 /** Searches the MLS feed cannot filter reliably, so they go to a person. */
 const BY_HAND: { title: string; body: string }[] = [
   { title: 'Golf course homes', body: 'Golf-view fields are entered unevenly, so we match frontage address by address, and tell you which course and hole.' },
-  { title: 'Lakefront homes', body: 'The feed mixes lake, canal and pond views. We check the lot against the county map.' },
-  { title: 'Renovated homes', body: 'No field says what was redone or whether it was permitted. We read the listing and the permit history.' },
+  { title: 'Lakefront homes', body: 'Listings mix up lake, canal and pond views. We check the lot on the map.' },
+  { title: 'Renovated homes', body: 'Listings rarely say what was redone or whether it was permitted. We read the listing and the permit history.' },
 ]
 
 const LEGEND: { swatch: React.CSSProperties; label: string }[] = [
   { swatch: { background: '#F1DFAE', border: '1px solid #B8975A' }, label: 'Single-family lots' },
-  { swatch: { background: '#E6B8A2', border: '1px solid #A8664A' }, label: 'Attached homes (county: townhouse)' },
+  { swatch: { background: '#E6B8A2', border: '1px solid #A8664A' }, label: 'Attached homes' },
   { swatch: { background: '#C9B8DC', border: '1px solid #6B4E96' }, label: 'Briarwood and Pinewood condominiums' },
   { swatch: { background: '#BFD0EA', border: '1px solid #3F5C99' }, label: 'Reserve at Eastpointe homesites' },
   { swatch: { background: '#CFE2BF' }, label: 'Golf course land' },
@@ -289,7 +289,7 @@ export default function EastpointeLanding() {
       {/* Recent sales */}
       <section id="sales" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="ep-sales">
         <div className={wrap}>
-          <p className={eyebrow}>Closed sales · same search area</p>
+          <p className={eyebrow}>Closed sales</p>
           <h2 id="ep-sales" className={h2}>Recently sold in Eastpointe</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
             The newest MLS closings, updated live. Prices run from condominiums to new construction, so compare
@@ -339,7 +339,7 @@ export default function EastpointeLanding() {
           <p className={eyebrow}>36 private holes</p>
           <h2 id="ep-golf" className={h2}>The East and West golf courses</h2>
           <p className={lead}>
-            Two Fazio-credited courses that were once two separate clubs. The East was restored in 2025.
+            Two courses with Fazio designs that were once two separate clubs. The East was restored in 2025.
           </p>
           <ScrollTable label="East and West courses compared" className="mt-7">
             <table className="w-full [&_td]:px-3 [&_th]:px-3 sm:[&_td]:px-5 sm:[&_th]:px-5">
@@ -398,7 +398,7 @@ export default function EastpointeLanding() {
       {/* Map */}
       <section id="map" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="ep-map">
         <div className={wrap}>
-          <p className={eyebrow}>County parcel records</p>
+          <p className={eyebrow}>Find your way around</p>
           <h2 id="ep-map" className={h2}>Eastpointe community map</h2>
           <figure className="mt-7">
             {/* A scrollable region must be keyboard-focusable (WCAG 2.1.1). */}
@@ -436,7 +436,7 @@ export default function EastpointeLanding() {
             <h3 className="font-serif text-xl font-semibold text-slate-900">The map in words</h3>
             <p id="ep-map-text" className="mt-3 text-sm leading-7 text-slate-600">{MAP_DESCRIPTION}</p>
             <p className="mt-3 text-xs leading-5 text-slate-500">
-              Drawn from Palm Beach County parcel, water and road data retrieved {REVIEWED.records}. Course labels
+              Map drawn from Palm Beach County maps, {REVIEWED.records}. Course labels
               and clubhouse pins are approximate. Entrances are where community streets meet the perimeter roads;
               the map does not show which are staffed or resident-only. It is not a survey.
             </p>
@@ -444,8 +444,8 @@ export default function EastpointeLanding() {
 
           <h3 className={`mt-14 ${h3}`}>How the residential sections differ</h3>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Eastpointe does not market named villages the way newer clubs do. These groupings follow the recorded
-            plats and streets, not official neighborhood boundaries.
+            Eastpointe does not market named villages the way newer clubs do. These are our own
+            groupings by street, not official neighborhood boundaries.
           </p>
           <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {AREAS.map((a) => (
@@ -613,8 +613,8 @@ export default function EastpointeLanding() {
           <h3 className={`mt-12 ${h3}`}>Eastpointe versus PGA National</h3>
           <p className="mt-3 max-w-3xl leading-8 text-slate-600">{COMPARE_PGA}</p>
           <p className="mt-4 max-w-3xl text-xs leading-6 text-slate-500">
-            Linked clubs use the facts on their own guides on this site. Old Marsh and Frenchman’s Reserve do not
-            have guides here yet. Membership rules marked as reported have not been confirmed with those clubs.
+            See the linked guides for more on those clubs. Old Marsh and Frenchman’s Reserve do not
+            have guides here yet. Where a membership rule is marked as reported, check it with the club.
           </p>
           <InquiryLink type="club-options" className={`mt-6 ${btnPrimary}`}>{COMPARE_LABEL}</InquiryLink>
         </div>

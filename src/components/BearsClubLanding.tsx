@@ -243,8 +243,8 @@ export default function BearsClubLanding() {
           <p className={eyebrow}>Live MLS feed</p>
           <h2 id="bc-listings" className={h2}>The Bear’s Club homes for sale</h2>
           <p className={lead}>
-            Active MLS listings under the names agents use for The Bear’s Club, including new and pre-construction
-            homes. Read the remarks to see which is which.
+            Here is what is for sale in The Bear’s Club right now, including new and pre-construction homes. Check the
+            listing notes to see which is which.
           </p>
           <YlopoInit city={NAME} />
           <ul className="mt-6 flex flex-wrap gap-3">
@@ -256,8 +256,8 @@ export default function BearsClubLanding() {
             ))}
           </ul>
           <p className="mt-3 text-xs leading-5 text-slate-600">
-            The villa and cottage links use the MLS plat names; a unit filed only under the community name shows in
-            “All listings”. Price links include every home type.
+            A villa or cottage may show up only under “All listings”, so look there too. Price links include every home
+            type.
           </p>
           <div className="mt-8">
             <BearsClubListings>
@@ -300,8 +300,7 @@ export default function BearsClubLanding() {
           <p className={eyebrow}>Residential collections</p>
           <h2 id="bc-collections" className={h2}>Estates, golf villas, cottages and what is new</h2>
           <p className={lead}>
-            Counts come from county parcel records read {REVIEWED.facts}, not from the original development plan, which
-            changed several times before the town.
+            Choose by how much house and yard you want to look after. Home counts are as of {REVIEWED.facts}.
           </p>
           <ul className="mt-8 grid gap-5 lg:grid-cols-2">
             {COLLECTIONS.map((c) => (
@@ -352,8 +351,7 @@ export default function BearsClubLanding() {
                 {MAP_SUMMARY.map((s) => <li key={s} className="flex gap-3">{bullet}<span>{s}</span></li>)}
               </ul>
               <p className="mt-4 text-xs leading-6 text-slate-600">
-                County records show about {data.golfAcres} acres in the parcels recorded as golf course. Preserve, lakes
-                and common land are held separately.
+                The golf course itself covers about {data.golfAcres} acres. Preserve, lakes and common land are separate.
               </p>
             </div>
           </div>
@@ -371,8 +369,7 @@ export default function BearsClubLanding() {
                 <h3 className="font-serif text-xl font-semibold text-slate-900">{s.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-slate-700">{STREET_NOTES[s.name]?.homes}</p>
                 <p className="mt-2 text-xs text-slate-600">
-                  Addresses {s.from} to {s.to} ·{' '}
-                  {s.condos > 0 ? `${s.condos} condominium units` : `${s.houses} houses${s.vacant ? `, ${s.vacant} vacant lots` : ''}`}
+                  {s.condos > 0 ? `${s.condos} condominiums` : `${s.houses} houses${s.vacant ? ` and ${s.vacant} open lots` : ''}`}
                   {s.lotAcres && ` · lots ${s.lotAcres.min.toFixed(2)} to ${s.lotAcres.max.toFixed(2)} acres`}
                 </p>
                 <p className="mt-3 text-sm leading-7 text-slate-600">{STREET_NOTES[s.name]?.notes}</p>
@@ -392,7 +389,7 @@ export default function BearsClubLanding() {
           </h2>
           <p className="mt-4 max-w-3xl leading-8 text-white/90">
             Native pines and palmettos, sand, wetlands and a great deal of bunkering. The club leads with golf, not
-            resort programming. Where sources disagree, both figures are shown.
+            resort programming.
           </p>
           <ScrollTable label="The Bear’s Club golf facts" className="mt-8">
             {/* On a phone the source sits under the detail, so nothing scrolls sideways. */}
@@ -475,7 +472,7 @@ export default function BearsClubLanding() {
       <section id="clubhouse" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="bc-clubhouse">
         <div className={wrap}>
           <p className={eyebrow}>Clubhouse and amenities</p>
-          <h2 id="bc-clubhouse" className={h2}>What is there, from sources we can name</h2>
+          <h2 id="bc-clubhouse" className={h2}>The clubhouse and life around it</h2>
           <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {AMENITIES.map((a) => (
               <li key={a.title} className={card}>
@@ -494,9 +491,9 @@ export default function BearsClubLanding() {
           <p className={eyebrow}>Market, closed sales only</p>
           <h2 id="bc-market" className={h2}>What has sold in The Bear’s Club</h2>
           <p className={lead}>
-            MLS closings as read {day(data.retrieved)}: {data.sales[0].homes} homes in the last {data.sales[0].months} months
-            and {data.sales[1].homes} in the last {data.sales[1].months}, plus {data.sales[1].homesites} vacant homesite
-            {data.sales[1].homesites === 1 ? '' : 's'} not included in the home figures. Prices are MLS sold prices.
+            As of {day(data.retrieved)}, {data.sales[0].homes} homes had sold in the last {data.sales[0].months} months
+            and {data.sales[1].homes} in the last {data.sales[1].months}. We count land separately: {data.sales[1].homesites}{' '}
+            vacant homesite{data.sales[1].homesites === 1 ? '' : 's'} also sold.
           </p>
           <ScrollTable label="Closed home sales by residence type" className="mt-6">
             <table className="w-full min-w-[40rem]">
@@ -520,8 +517,8 @@ export default function BearsClubLanding() {
             </table>
           </ScrollTable>
           <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-600">
-            The 36-month window includes the 24-month one. A few MLS sold prices differ from the county record; those
-            cards below say so. Past sales do not predict the value of any property.
+            The 36 months include the latest 24. Where a sold price differs from the county’s record, we say so on that
+            home below. Past sales do not predict the value of any property.
           </p>
           <dl className="mt-8 grid gap-x-8 gap-y-5 md:grid-cols-2">
             {MARKET_NOTES.map((m) => (

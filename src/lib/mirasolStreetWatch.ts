@@ -96,11 +96,11 @@ export const EDITIONS: Edition[] = [
     comparisons: [
       {
         title: 'Porto Vecchio: same size, same setting, very different prices',
-        body: 'Four 3,034 square foot, two-story homes beside water sold between August 2025 and October 2026, from $1,925,450 to $2,900,000. Records that match on size and setting still leave a gap of close to $1 million. Condition, updates, the width of the view and timing have to be compared house by house before any of them is treated as comparable to yours.',
+        body: 'Four 3,034 square foot, two-story homes beside water sold between August 2025 and October 2026, from $1,925,450 to $2,900,000. Homes that match on size and setting still show a gap of close to $1 million. Condition, updates, the width of the view and timing have to be compared house by house before any of them is treated as comparable to yours.',
       },
       {
         title: 'Playa Rienta: the largest lot was not the highest price',
-        body: 'The 0.49 acre lot at 135, with a one-story home of 5,876 square feet, sold for $5,000,000 in August 2025. The 0.33 acre lot at 122, also one story at 5,585 square feet and measured beside Sunset hole 13, sold for $6,325,000 ten months later. With four sales and different dates, lot area alone does not explain the difference; exposure and condition need to be checked.',
+        body: 'The 0.49 acre lot at 135, with a one-story home of 5,876 square feet, sold for $5,000,000 in August 2025. The 0.33 acre lot at 122, also one story at 5,585 square feet and next to Sunset hole 13, sold for $6,325,000 ten months later. With four sales and different dates, lot area alone does not explain the difference; exposure and condition need to be checked.',
       },
     ],
   },

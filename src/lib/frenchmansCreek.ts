@@ -91,11 +91,11 @@ export interface Fact {
 export const QUICK_FACTS: Fact[] = [
   { label: 'Homes', value: 'City of Palm Beach Gardens, ZIP 33410. Club address 13495 Tournament Drive', source: 'Club; county parcel records' },
   { label: 'Beach Club', value: '400 Celestial Way, Juno Beach: a separate oceanfront property, not inside the residential gates', source: 'Club (Beach Club page); county parcel records' },
-  { label: 'Size', value: `About 700 acres, planned for about 600 home sites. County records show ${COUNTS.homes} homes and ${COUNTS.vacant} vacant parcels in the community plats`, source: 'Club (history); county parcel records' },
+  { label: 'Size', value: `About 700 acres, planned for about 600 home sites. There are ${COUNTS.homes} homes and ${COUNTS.vacant} vacant lots`, source: 'Club (history); county parcel records' },
   { label: 'Home types', value: 'Townhomes, villas, patio homes and custom estates, some on navigable water', source: 'Club (Real Estate page and services sheet)' },
   { label: 'Golf', value: 'Two 18-hole courses, North and South', source: 'Club (Golf page)' },
   { label: 'Membership', value: 'Mandatory for residents. An equity fee is paid when a home is purchased; the members own and operate the club', source: 'Club (Membership page)' },
-  { label: 'Associations', value: 'The club says the community and amenities are organized under a single homeowner’s association', source: 'Club (Real Estate page)' },
+  { label: 'Associations', value: 'One homeowner’s association covers the community and its amenities', source: 'Club (Real Estate page)' },
   { label: 'History', value: 'Developed from 1977; the Juno Beach oceanfront property was acquired and the Beach Club built in 1986', source: 'Club (history page)' },
 ]
 
@@ -103,18 +103,17 @@ export const QUICK_FACTS: Fact[] = [
 
 export const GOLF_TABLE: { row: string; north: string; south: string }[] = [
   { row: 'Holes', north: '18, par 72', south: '18' },
-  { row: 'How the club describes it', north: 'Designed by Jim Fazio, with more pine trees than palms, and creeks', south: 'A Robert Cupp showpiece: tree-lined, with strategic water' },
+  { row: 'Character', north: 'Designed by Jim Fazio, with more pine trees than palms, and creeks', south: 'A Robert Cupp showpiece: tree-lined, with strategic water' },
   { row: 'Original design (about 1973)', north: 'Gardner Dickinson, with Bob Cupp', south: 'Gardner Dickinson, with Bob Cupp' },
   { row: 'Later architect work', north: 'Totally reconstructed by Jim Fazio, completed 2004', south: 'Further work credited to Bob Cupp and Gus Grantham in 2001; the par-3 9th reworked by Fry/Straka in 2026' },
   { row: 'Fairways and roughs', north: 'SeaIsle 1 seashore paspalum', south: 'Celebration bermudagrass' },
-  { row: 'Approaches', north: 'Platinum paspalum', south: 'Not stated separately' },
+  { row: 'Approaches', north: 'Platinum paspalum', south: 'Ask the club' },
   { row: 'Greens', north: 'TifEagle', south: 'TifEagle' },
 ]
 
 export const GOLF_NOTES: string[] = [
-  'Turf as described in a golf maintenance job posting for the club dated December 1, 2026.',
-  'The same posting says renovations to both courses are proposed for 2028 and 2029, subject to member approval. Ask where that vote stands before you buy: it can affect both play and assessments.',
-  'The driving range and an expanded short-game area were rebuilt in 2026, along with the South Course 9th hole beside the new clubhouse (The Golf Wire, September 15, 2026).',
+  'Renovations to both courses are proposed for 2028 and 2029, subject to member approval. Ask where that vote stands before you buy: it can affect both play and assessments.',
+  'The driving range and an expanded short-game area were rebuilt in 2026, along with the South Course 9th hole beside the new clubhouse.',
 ]
 
 // ── Clubhouse and Beach Club ──────────────────────────────────────────────
@@ -122,15 +121,15 @@ export const GOLF_NOTES: string[] = [
 export const CLUBHOUSE_POINTS: { title: string; body: string }[] = [
   { title: 'Completed February 2026', body: 'A two-level, British Regency-style main clubhouse by Peacock + Lewis, built by Proctor Construction, replacing the former building.' },
   { title: 'Golf Inc. first place', body: 'Golf Inc. magazine awarded it first place for New Clubhouse in its 2026 Clubhouse of the Year competition.' },
-  { title: 'Dining and club life', body: 'The architect describes a 480-seat main dining room. The club lists 26 Har-Tru and stadium courts for tennis, pickleball and creek ball, two bocce courts, a 24/7 fitness center, a spa and salon, and a dog park.' },
+  { title: 'Dining and club life', body: 'The main dining room seats 480. There are also 26 Har-Tru and stadium courts for tennis, pickleball and creek ball, two bocce courts, a 24/7 fitness center, a spa and salon, and a dog park.' },
   { title: 'The project amount', body: 'When members voted to proceed, the club announced the project in February 2022 at $74 million. That is the announced figure, not a final cost.' },
 ]
 
 export const BEACH_POINTS: { title: string; body: string }[] = [
-  { title: 'The setting', body: 'Oceanfront at 400 Celestial Way in Juno Beach. The club says a private section of the beach is reserved for members and their families.' },
+  { title: 'The setting', body: 'Oceanfront at 400 Celestial Way in Juno Beach. A private section of the beach is reserved for members and their families.' },
   { title: 'Pools and dining', body: 'A heated outdoor pool, a children’s swimming area and a private restaurant serving seafood, local dishes and seaside drinks.' },
-  { title: 'Beach service', body: 'A club services sheet dated September 7, 2023 lists the beach, pool, lockers, showers, towels, chairs, umbrellas, sunscreen, valet and Wi-Fi as included in annual dues.' },
-  { title: 'Getting there and guests', body: 'It is a separate drive from home. The club mentions transportation, and its 2023 sheet lists airport and local transportation as an extra-fee association service. No current shuttle schedule or guest policy is published: ask us to confirm both.' },
+  { title: 'Beach service', body: 'The beach, pool, lockers, showers, towels, chairs, umbrellas, sunscreen, valet and Wi-Fi were included in annual dues on the club’s September 2023 services sheet.' },
+  { title: 'Getting there and guests', body: 'It is a separate drive from home. The club mentions transportation, and in 2023 airport and local transportation was an extra-fee association service. Ask us to check the current shuttle schedule and guest rules.' },
 ]
 
 // ── Map, home types and lots ──────────────────────────────────────────────
@@ -140,19 +139,19 @@ export const MAP_DESCRIPTION = `Frenchman’s Creek sits in Palm Beach Gardens o
 export const HOME_TYPES: { type: string; known: string; care: string; check: string }[] = [
   {
     type: 'Townhomes',
-    known: `The county classifies ${COUNTS.townhomes} parcels as townhouses, in the plats around Parc Drive near the Donald Ross Road entrance.`,
-    care: 'The 2023 services sheet puts exterior painting (every six years, trim every three), yard landscaping, fencing, irrigation, and driveway and gutter pressure cleaning in the association fee.',
+    known: `There are ${COUNTS.townhomes} townhomes around Parc Drive, near the Donald Ross Road entrance.`,
+    care: 'On the 2023 services sheet, the association fee covered exterior painting (every six years, trim every three), yard landscaping, fencing, irrigation, and driveway and gutter pressure cleaning.',
     check: 'Shared walls, garage and guest parking, and how close Donald Ross Road is.',
   },
   {
     type: 'Villas',
-    known: 'A club home type. County records list these as single-family homes, so confirm which type an address is billed as.',
+    known: 'A club home type. The tax roll lists villas as single-family homes, so confirm which type an address is billed as.',
     care: 'The same exterior and yard care as townhomes, per the 2023 sheet.',
     check: 'Side-yard width, the fee class on the estoppel, and what exterior changes need approval.',
   },
   {
     type: 'Patio homes',
-    known: 'A club home type, also recorded by the county as single-family.',
+    known: 'A club home type, also listed as single-family on the tax roll.',
     care: 'The same exterior and yard care as townhomes, per the 2023 sheet.',
     check: 'Distance to the neighbors’ windows and pool, and the next scheduled repaint.',
   },
@@ -174,10 +173,10 @@ export const LOT_CHECKS: { item: string; look: string }[] = [
 ]
 
 export const DOCK_CHECKS: { item: string; why: string }[] = [
-  { item: 'Dock rights', why: 'Confirm from the survey, deed, plat and association rules what you may build or keep at this address, and whether an existing dock and lift were permitted.' },
-  { item: 'Fixed bridge', why: 'For most canal homes the way out passes under Prosperity Farms Road. The national bridge inventory records that span (structure 934135, built 1981) with no navigation clearance. Have a marine contractor measure clearance at high water.' },
+  { item: 'Dock rights', why: 'Confirm from the survey, deed, recorded plan and association rules what you may build or keep at this address, and whether an existing dock and lift were permitted.' },
+  { item: 'Fixed bridge', why: 'For most canal homes the way out passes under Prosperity Farms Road. The national bridge list gives no boat clearance for that bridge, built in 1981. Have a marine contractor measure clearance at high water.' },
   { item: 'Seawall', why: 'Get its age, material, permits and an inspection. Ask whether the owner or the association pays to repair or replace it.' },
-  { item: 'Depth', why: 'Sound the water at the dock and along the canal at low tide. No public record we found guarantees a depth.' },
+  { item: 'Depth', why: 'Sound the water at the dock and along the canal at low tide. Do not count on a published depth.' },
   { item: 'Boat size', why: 'Match length, beam, draft and height to the lot’s frontage, setbacks, the canal width and the turn out.' },
   { item: 'Route to the Intracoastal', why: 'Once in the Intracoastal, north toward Jupiter Inlet passes the Donald Ross Road drawbridge (35 feet closed). South toward Lake Worth Inlet passes the PGA Boulevard (24 feet) and US 1 Parker (25 feet) drawbridges.' },
 ]
@@ -209,7 +208,7 @@ export const COSTS: { group: string; items: { name: string; how: string }[] }[] 
     items: [
       { name: 'Club equity fee', how: 'Paid when a home is purchased. The club says it includes a contribution to the Capital Reserve Fund.' },
       { name: 'Other capital charges', how: 'Ask whether the association or club collects a separate capital contribution at closing.' },
-      { name: 'Prorations and transfer charges', how: 'Dues, fees and any balances, as the estoppel certificate states them.' },
+      { name: 'Prorations and transfer charges', how: 'Dues, fees and any balances, as the estoppel letter shows them.' },
     ],
   },
   {
@@ -258,22 +257,22 @@ export const INCLUDED_IN_DUES: { area: string; items: string }[] = [
 // ── Compare ───────────────────────────────────────────────────────────────
 
 export const COMPARE: { name: string; href: string; where: string; golf: string; water: string; membership: string; note: string }[] = [
-  { name: 'Admirals Cove', href: '/communities/admirals-cove', where: 'Jupiter', golf: '45 holes', water: 'Canals and a club marina; the run to Jupiter Inlet passes two drawbridges', membership: 'Required (confirmed by John Oliver, December 4, 2026); member-owned equity club', note: 'Look here first if the boat leads the decision.' },
-  { name: 'BallenIsles', href: '/communities/ballen-isles', where: 'Palm Beach Gardens', golf: '54 holes on three courses', water: 'Lake settings; boating is not part of our guide', membership: 'Mandatory equity membership, in four categories', note: 'Look here if you want a choice of membership categories.' },
-  { name: 'Mirasol', href: '/communities/mirasol', where: 'Palm Beach Gardens', golf: 'Two 18-hole courses, by Tom Fazio and Arthur Hills', water: 'Lake and preserve settings; boating is not part of our guide', membership: 'Mandatory; Golf, Sports or Social, tied to the home', note: 'Look here if you want a smaller commitment than full golf, on a home that carries it.' },
-  { name: 'Old Palm', href: '/communities/old-palm', where: 'Palm Beach Gardens', golf: 'Raymond Floyd 18, a bye hole and a new nine-hole par 3', water: 'Lake settings; boating is not part of our guide', membership: 'Member-owned equity club; whether it is required depends on the property', note: 'Look here if you want an estate setting built around one course.' },
+  { name: 'Admirals Cove', href: '/communities/admirals-cove', where: 'Jupiter', golf: '45 holes', water: 'Canals and a club marina; the run to Jupiter Inlet passes two drawbridges', membership: 'Required; member-owned equity club', note: 'Look here first if the boat leads the decision.' },
+  { name: 'BallenIsles', href: '/communities/ballen-isles', where: 'Palm Beach Gardens', golf: '54 holes on three courses', water: 'Lake settings', membership: 'Mandatory equity membership, in four categories', note: 'Look here if you want a choice of membership categories.' },
+  { name: 'Mirasol', href: '/communities/mirasol', where: 'Palm Beach Gardens', golf: 'Two 18-hole courses, by Tom Fazio and Arthur Hills', water: 'Lake and preserve settings', membership: 'Mandatory; Golf, Sports or Social, tied to the home', note: 'Look here if you want a smaller commitment than full golf, on a home that carries it.' },
+  { name: 'Old Palm', href: '/communities/old-palm', where: 'Palm Beach Gardens', golf: 'Raymond Floyd 18, a bye hole and a new nine-hole par 3', water: 'Lake settings', membership: 'Member-owned equity club; whether it is required depends on the property', note: 'Look here if you want an estate setting built around one course.' },
 ]
 
 // ── FAQs ──────────────────────────────────────────────────────────────────
 
 export const FAQS: { q: string; a: string }[] = [
-  { q: 'Is club membership mandatory at Frenchman’s Creek?', a: 'Yes. The club says country club membership is mandatory for community residents, with an equity fee paid when a home is purchased, then annual club dues and POA maintenance fees.' },
+  { q: 'Is club membership mandatory at Frenchman’s Creek?', a: 'Yes. Country club membership is mandatory for community residents, with an equity fee paid when a home is purchased, then annual club dues and POA maintenance fees.' },
   { q: 'Where is the Beach Club?', a: 'At 400 Celestial Way in Juno Beach, on the ocean. The homes and golf are in Palm Beach Gardens, so the beach is a separate trip.' },
   { q: 'What does membership cost today?', a: 'The club does not publish a fee schedule. Ask us and we will request the current one, and the figures for the address you are considering.' },
   { q: 'How are the two golf courses different?', a: 'The North was reconstructed by Jim Fazio in 2004 and is grassed in seashore paspalum on fairways and roughs. The South, which the club credits to Robert Cupp, uses Celebration bermudagrass. Both have TifEagle greens.' },
   { q: 'Can I keep a boat behind the house?', a: 'Only some homes have navigable water, and most of those reach the Intracoastal under a road bridge. Confirm dock rights, seawall, depth and bridge clearance for the exact address.' },
   { q: 'Is Frenchman’s Creek the same as Frenchman’s Reserve or Frenchman’s Harbor?', a: 'No. They are separate communities nearby. The listings and sales on this page are limited to Frenchman’s Creek.' },
-  { q: 'Is there a staffed gate?', a: 'The club’s 2023 services sheet lists 24-hour gate security with a full-time paramedic, perimeter fencing, a waterway patrol and alarm monitoring in the association fee.' },
+  { q: 'Is there a staffed gate?', a: 'Yes. On the club’s 2023 services sheet, the association fee covered 24-hour gate security with a full-time paramedic, perimeter fencing, a waterway patrol and alarm monitoring.' },
   { q: 'How do showings work?', a: 'Send us the addresses and the days that suit you. We arrange the appointments and gate entry, and can put your membership and fee questions to the club first.' },
 ]
 

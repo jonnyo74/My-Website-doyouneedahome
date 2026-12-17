@@ -34,7 +34,7 @@ export const SITE_PLAN_DATE = 'November 23, 2026'
 export const META = {
   title: 'Panther National Homes & Homesites for Sale | DO Homes Group',
   description:
-    'Panther National in Palm Beach Gardens: homes and homesites for sale, a county-record lot map, developer starting prices, club status and ownership costs.',
+    'Panther National in Palm Beach Gardens: homes and homesites for sale, a lot map, developer starting prices, club status and ownership costs.',
 }
 
 export const PHOTO_DIR = '/images/panther-national'
@@ -147,7 +147,7 @@ export const MAP_SUMMARY: string[] = [
   'The two staffed gatehouses are the South Gatehouse at 10391 Panther National Boulevard and the East Gatehouse at 10991 Panther National Boulevard, near Coconut Boulevard.',
   `Bernina Drive and Bernina Court run along the southwest side of the course. ${golf.lots} lots there are Golf Estates on the outer row, and Lake Estates lots face the water on the course side.`,
   `Monte Rosa Drive and Monte Rosa Court sit at the northeast. Most of their lots are Lake Estates; the ${preserve.lots} Preserve Estates lots line the north edge, next to city-owned preserve land.`,
-  `${UNASSIGNED_LOTS} of the ${mapData.homeLots} platted house lots, mostly in the northwest and inside the southwest loop, are not assigned to a setting on the developer’s plan, so ask us about availability and timing for those lots.`,
+  `${UNASSIGNED_LOTS} of the ${mapData.homeLots} house lots, mostly in the northwest and inside the southwest loop, are not labeled Lake, Preserve or Golf on the developer’s plan, so ask us about availability and timing for those lots.`,
   'The 18-hole course fills the middle. The practice area is on its west side; the nine-hole short course and putting course are at the east end; Red Door 14 is by the 14th green. The clubhouse site is just north of Panther National Boulevard and the Lifestyle Club and Racquet Center site just south of it.',
 ]
 
@@ -184,7 +184,7 @@ export const WAYS = [
     key: 'homesite',
     name: 'A custom homesite',
     source: 'Developer or MLS',
-    tour: 'The lot itself and its surroundings. Walk it with the plat and survey in hand.',
+    tour: 'The lot itself and its surroundings. Walk it with the survey in hand.',
     included: 'Land. Design, permits and construction are separate unless a contract says otherwise.',
     timing: 'Design and build time depend on your team. Request the current deadlines to start and finish building.',
     check: [
@@ -215,23 +215,23 @@ export const ESTATE_PLANS = [
 export type Status = 'Open' | 'Confirm' | 'Planned'
 
 export const AMENITIES: { name: string; status: Status; detail: string }[] = [
-  { name: '18-hole championship course (Jack Nicklaus and Justin Thomas)', status: 'Open', detail: 'The developer lists it at 4,492 to 7,864 yards.' },
+  { name: '18-hole championship course (Jack Nicklaus and Justin Thomas)', status: 'Open', detail: 'Plays from 4,492 to 7,864 yards.' },
   { name: 'Nine-hole par-3 short course', status: 'Open', detail: 'Holes of 90 to 150 yards; open to members, family and accompanied guests.' },
   { name: 'Putting course', status: 'Open', detail: 'Nearly one acre.' },
   { name: 'Practice facilities', status: 'Open', detail: 'Driving range, short game area and AimPoint putting green.' },
-  { name: 'Range House dining', status: 'Open', detail: 'Described by the developer as serving breakfast and an all-day menu, with a full bar.' },
-  { name: 'Red Door 14, at the 14th green', status: 'Open', detail: 'Listed hours 10 a.m. to 5 p.m. during course hours.' },
+  { name: 'Range House dining', status: 'Open', detail: 'Serves breakfast and an all-day menu, with a full bar.' },
+  { name: 'Red Door 14, at the 14th green', status: 'Open', detail: 'Open 10 a.m. to 5 p.m. during course hours.' },
   { name: 'South and East gatehouses', status: 'Open', detail: 'Staffed 24 hours, with rover patrols.' },
-  { name: 'Pickleball courts', status: 'Confirm', detail: 'The developer describes pickleball open play, while the full Racquet Center is a planned phase. Ask what is playable today.' },
+  { name: 'Pickleball courts', status: 'Confirm', detail: 'Pickleball open play is offered, while the full Racquet Center is still planned. Ask what is playable today.' },
   { name: 'Racquet Center: tennis, pickleball and padel', status: 'Planned', detail: 'Planned as part of the next phase of development. No opening date has been announced.' },
   { name: 'Clubhouse, about 60,000 sq ft', status: 'Planned', detail: 'Planned main clubhouse with a restaurant and bar, golf shop, grab-and-go market, fitness center and locker rooms. The developer has given a projected opening but does not guarantee it, so ask us for the current schedule.' },
   { name: 'Lifestyle Club: pools, hot tub and cabanas', status: 'Planned', detail: 'Planned. The developer describes it as forthcoming and has not announced an opening date.' },
   { name: 'Spa and wellness center', status: 'Planned', detail: 'Planned as part of the next phase. No opening date has been announced.' },
-  { name: 'Kids’ playground and preserve trails', status: 'Confirm', detail: 'The developer lists a playground and more than 10 miles of trails in the surrounding preserve. Ask what is open and how residents reach it.' },
+  { name: 'Kids’ playground and preserve trails', status: 'Confirm', detail: 'A playground and more than 10 miles of trails in the surrounding preserve are listed. Ask what is open and how residents reach it.' },
 ]
 
 export const OWNERSHIP =
-  'Ohana Real Estate Investors announced on July 23, 2026 that it had acquired Panther National from Centaur (Palm Beach) Owner LLC. County records show a warranty deed dated July 10, 2026 to PN Owner LLC for $191,196,670.'
+  'Ohana Real Estate Investors announced on July 23, 2026 that it had acquired Panther National.'
 
 // ── Membership ───────────────────────────────────────────────────────────
 
@@ -254,14 +254,14 @@ export const MEMBERSHIP_NOTE =
 export const CDD = {
   year: `Fiscal year ${CDD_YEAR.fyShort.replace('FY ', '')} (October 1, 2026 to September 30, 2027)`,
   parcels: CDD_DATA['panther-national'],
-  note: 'The District bills each parcel a yearly amount for operations and debt service. Which one applies to a lot, and any bond debt already paid off, shows on that parcel’s tax bill.',
+  note: 'The District bills each property a yearly amount for operations and debt service, and it differs by area and lot size. The property’s tax bill shows which one applies and any bond debt already paid off.',
 }
 
 export const COSTS = [
   { name: 'Club initiation or deposit', how: 'Membership is required, so budget for this. Request the current schedule, refund terms and due dates.' },
   { name: 'Club dues, minimums and assessments', how: 'Request what is billed today, what changes as amenities open and when billing starts.' },
   { name: 'HOA assessment', how: 'Request the current assessment for the address, the association budget and an estoppel letter.' },
-  { name: 'Avenir CDD assessment', how: 'Billed on the property tax bill. The district’s current amounts are in the table.' },
+  { name: 'Avenir CDD assessment', how: 'Billed on the property tax bill. Check the bill for the address or lot.' },
   { name: 'Property taxes', how: 'Estimate on your purchase price, not the seller’s or the developer’s bill. Vacant land and a finished home are assessed very differently.' },
   { name: 'Insurance and upkeep', how: 'Quote wind, flood and builder’s risk for the specific address or build. Budget pool, landscape and utilities.' },
 ]
@@ -272,7 +272,7 @@ export const CONFIRM_LIST = [
   'When do initiation, dues and any assessments begin?',
   'What happens to the membership and any money paid when you resell?',
   'The HOA’s name, current assessment, reserves and any capital contribution at closing.',
-  'The parcel’s CDD line on its tax bill, and the remaining bond balance.',
+  'The CDD line on the property’s tax bill, and the remaining bond balance.',
   'For a developer home: whether land is included, the completion date and the remedies.',
   'For a lot: builder approval, design review, setbacks and any build deadline.',
   'The view, orientation and access from the specific homesite, seen in person.',
@@ -290,11 +290,11 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Where is Panther National?',
-    a: 'In Palm Beach Gardens, ZIP 33412, inside the Avenir development. The developer gives 10391 Panther National Boulevard as its address. Home streets recorded in the county’s Panther National plats are Bernina Drive, Bernina Court, Monte Rosa Drive and Monte Rosa Court.',
+    a: 'In Palm Beach Gardens, ZIP 33412, inside the Avenir development. The developer gives 10391 Panther National Boulevard as its address. The home streets are Bernina Drive, Bernina Court, Monte Rosa Drive and Monte Rosa Court.',
   },
   {
     q: 'Are all Avenir homes part of Panther National?',
-    a: 'No. Avenir holds many separate neighborhoods. The listings on this page are limited to the names the MLS uses for Panther National, so other Avenir neighborhoods are left out.',
+    a: 'No. Avenir holds many separate neighborhoods. The listings on this page are for Panther National only.',
   },
   {
     q: 'What does it cost to buy in Panther National?',
@@ -322,7 +322,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is there a CDD fee in Panther National?',
-    a: 'Yes. The Avenir Community Development District bills a yearly assessment on each parcel, on top of club and association costs. Check the specific parcel’s tax bill.',
+    a: 'Yes. The Avenir Community Development District bills a yearly assessment on each property, on top of club and association costs. Check the tax bill for the home or lot.',
   },
   {
     q: 'Is every homesite on the water?',
@@ -363,8 +363,8 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
     items: [
       { label: 'City of Palm Beach Gardens: Approved Projects', url: URLS.cityApproved, used: 'Avenir and Panther National approvals' },
       { label: 'City of Palm Beach Gardens: Projects Under Construction', url: URLS.cityBuilding, used: 'Clubhouse, lifestyle center, Pod 12 and Pod 14 listed' },
-      { label: 'Avenir Community Development District: final budget, FY 2026/2027', url: URLS.cdd, used: 'Which parcels are assessed separately' },
-      { label: 'Palm Beach County GIS: parcels', url: URLS.parcels, used: 'Plat names, streets, lot numbers, acreage, owners and the July 2026 deed' },
+      { label: 'Avenir Community Development District: final budget, FY 2026/2027', url: URLS.cdd, used: `Which parcels are assessed separately: ${CDD_DATA['panther-national'].join('; ')}` },
+      { label: 'Palm Beach County GIS: parcels', url: URLS.parcels, used: 'Plat names, streets, lot numbers, acreage, owners, and the July 10, 2026 warranty deed from Centaur (Palm Beach) Owner LLC to PN Owner LLC for $191,196,670' },
       { label: 'Palm Beach County: 2026 aerial imagery', url: URLS.aerial, used: 'Lake outlines and a check on the clubhouse site' },
       { label: 'Palm Beach County GIS: road centerlines', url: URLS.roads, used: 'Roads on the map' },
     ],

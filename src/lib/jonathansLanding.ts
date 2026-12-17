@@ -156,13 +156,13 @@ export const URLS = {
 // ── Quick facts ──────────────────────────────────────────────────────────
 
 export const GLANCE: { label: string; value: string }[] = [
-  { label: 'Residences', value: `About ${COUNTS.poaResidences} (property owners association); ${COUNTS.countyHomes.toLocaleString('en-US')} homes in county records` },
+  { label: 'Residences', value: `About ${COUNTS.poaResidences}` },
   { label: 'Villages', value: '27, each with its own association' },
-  { label: 'Size', value: 'About 606 acres, per association documents' },
+  { label: 'Size', value: 'About 606 acres' },
   { label: 'Golf', value: 'Three courses: one inside the community, two at Old Trail' },
   { label: 'Membership', value: 'Optional. You can own here without joining the golf club' },
   { label: 'Boating', value: 'Private docks in some villages; a commercial marina on Casseekey Island Road' },
-  { label: 'Home types', value: `${COUNTS.houses} houses, ${COUNTS.townhomes} townhomes and ${COUNTS.condos} condominiums in county records` },
+  { label: 'Home types', value: `${COUNTS.houses} houses, ${COUNTS.townhomes} townhomes and ${COUNTS.condos} condominiums` },
   { label: 'Address', value: 'Jupiter, FL 33477 · unincorporated Palm Beach County' },
 ]
 
@@ -171,16 +171,16 @@ export const GLANCE: { label: string; value: string }[] = [
 export const HISTORY: { when: string; what: string }[] = [
   { when: '1696', what: 'The Quaker merchant Jonathan Dickinson is shipwrecked on this stretch of coast. The golf club ties the community’s name to him.' },
   { when: '1974', what: 'Jonathan’s Landing, Inc., formerly API of Palm Beach and a subsidiary of Alcoa Properties, holds the land, and the county approves a preliminary master plan that December.' },
-  { when: '1978', what: 'The final master plan is approved, the first plats are recorded and the original golf course, by George and Tom Fazio, opens in the community.' },
-  { when: '1982', what: 'The marina is operating. The village plats continue to be recorded through the decade.' },
+  { when: '1978', what: 'The final master plan is approved, the first village land is laid out and the original golf course, by George and Tom Fazio, opens in the community.' },
+  { when: '1982', what: 'The marina is operating. More villages take shape through the decade.' },
   { when: '1986 and 1990', what: 'Two more courses are completed at Old Trail, about 12 miles west in Martin County.' },
   { when: '2000', what: 'The Village course is adjusted.' },
-  { when: '2017', what: 'The date the club gives for Tom Fazio’s Medal course at Old Trail, reflecting later work on an older layout.' },
+  { when: '2017', what: 'The club dates Tom Fazio’s Medal course at Old Trail to this year, after later work on an older layout.' },
   { when: '2021', what: 'Gil Hanse and Jim Wagner rebuild the second Old Trail course as the Match course.' },
-  { when: '2024', what: 'The club dates Beau Welling Design’s renovation of the Village course; trade press reported the reopening in January 2025.' },
+  { when: '2024', what: 'Beau Welling Design renovates the Village course, which reopened in January 2025.' },
 ]
 
-export const HISTORY_NOTE = `Homes here were not built all at once. County records show construction from ${COUNTS.firstBuilt} to ${COUNTS.lastBuilt}, including later custom homes and replacements, so a village’s age is a guide, not a promise about any one house.`
+export const HISTORY_NOTE = `Homes here were not built all at once. They date from ${COUNTS.firstBuilt} to ${COUNTS.lastBuilt}, including later custom homes and replacements, so a village’s age is a guide, not a promise about any one house.`
 
 // ── Golf ─────────────────────────────────────────────────────────────────
 
@@ -226,7 +226,7 @@ export const COURSES: Course[] = [
     card: URLS.medalCard,
     story: [
       'The longest of the three and the one built for scoring: par 72 and just over 7,000 yards from the back tees, with five sets of tees plus combinations.',
-      'The course is older than the club’s 2017 date; other sources give 1985 for construction and report a later redesign, so ask the club what that work covered. The club’s brochure says it hosted the 2019 Florida Amateur.',
+      'The course is older than its 2017 date and has been reworked since it was built, so ask the club what that work covered. It hosted the 2019 Florida Amateur, the club says.',
     ],
   },
   {
@@ -240,8 +240,8 @@ export const COURSES: Course[] = [
     rating: '72.1 / 132 from the Plates tees (men)',
     card: URLS.matchCard,
     story: [
-      'Hanse and Wagner replaced the earlier Arthur Hills course here, breaking ground in 2021. The design is built around match play: reporting on the course describes no fixed tee boxes, with the winner of a hole choosing where the next one is played from.',
-      'The club says the course ranked fourth in Golf Digest’s Best Transformation category, which it dates 2023.',
+      'Hanse and Wagner replaced the earlier Arthur Hills course here, breaking ground in 2021. The design is built around match play: there are no fixed tee boxes, and the winner of a hole chooses where to play the next one from.',
+      'It ranked fourth in Golf Digest’s 2023 Best Transformation category, the club says.',
     ],
   },
 ]
@@ -264,14 +264,14 @@ export const MEMBERSHIP_ROWS: { benefit: string; cells: [string, string, string,
   { benefit: 'Club dining', cells: ['Yes', 'Yes', 'Yes', 'Yes'] },
   { benefit: 'Social calendar', cells: ['Ask', 'Ask', 'Ask', 'Yes'] },
   { benefit: 'Guest privileges', cells: ['Ask', 'Ask', 'Ask', 'Ask'] },
-  { benefit: 'Age limit', cells: ['None stated', 'Under 45 on the current website; older brochures say under 50', 'None stated', 'None stated'] },
+  { benefit: 'Age limit', cells: ['None stated', 'Under 45 (older brochures said under 50)', 'None stated', 'None stated'] },
 ]
 
 export const MEMBERSHIP_POINTS: { title: string; body: string }[] = [
-  { title: 'Optional with the home', body: 'The property owners association describes golf club and marina memberships as optional. Buying a home does not make you a golf member, and you do not need to be one to buy.' },
+  { title: 'Optional with the home', body: 'Golf club and marina memberships are optional. Buying a home does not make you a golf member, and you do not need to be one to buy.' },
   { title: 'A separate purchase', body: 'The club is a private, member-owned club with its own application, fees and rules. Master and village association charges are owed whether or not you join.' },
-  { title: 'Waiting lists', body: 'The club’s contact page says every membership category has a waiting list. Ask how long the list for your category is running before you plan your first season.' },
-  { title: 'Not only for residents', body: 'The club’s brochure says its categories are open to residents and non-residents, so a home here does not by itself put you ahead. Ask whether owners get any priority.' },
+  { title: 'Waiting lists', body: 'Every membership category has a waiting list, the club says. Ask how long the list for your category is running before you plan your first season.' },
+  { title: 'Not only for residents', body: 'Residents and non-residents can both join, so a home here does not by itself put you ahead. Ask whether owners get any priority.' },
 ]
 
 export const MEMBERSHIP_QUESTIONS = [
@@ -288,33 +288,33 @@ export const MEMBERSHIP_QUESTIONS = [
 // ── Boating ──────────────────────────────────────────────────────────────
 
 export const WATER_TYPES: { title: string; body: string }[] = [
-  { title: 'Salt water frontage', body: `County mapping shows about ${COUNTS.saltLots} home lots backing onto the Intracoastal or the saltwater canals. Frontage alone does not give you a dock, a right to build one or depth for your boat.` },
+  { title: 'Salt water frontage', body: `About ${COUNTS.saltLots} home lots back onto the Intracoastal or the saltwater canals. Frontage alone does not give you a dock, a right to build one or depth for your boat.` },
   { title: 'Freshwater frontage', body: 'Lakes and freshwater canals. Master rules limit these to small craft: canoes, sail, row and electric boats up to 25 feet. They do not connect you to the ocean.' },
   { title: 'A private dock with the home', body: 'The association owns the submerged land. A dock needs a pier easement and design approval, with setbacks, and its permit and condition should be checked for any home.' },
   { title: 'A village dock', body: 'The Anchorage leases docks through its association. Baytowne’s water side has deeded docks. Terms, availability and size limits differ.' },
-  { title: 'A separately owned slip', body: `County records show separate dock condominiums, including ${DATA.docks.map((d) => `${d.name} (${d.units} parcels)`).join(' and ')}. A slip there is its own purchase with its own fees, and is not part of a home unless the deed says so.` },
+  { title: 'A separately owned slip', body: `Some slips are sold as separate dock condominiums, including ${DATA.docks.map((d) => `${d.name} (${d.units} units)`).join(' and ')}. A slip there is its own purchase with its own fees, and is not part of a home unless the deed says so.` },
   { title: 'Marina storage', body: 'The commercial marina on Casseekey Island Road stores boats in a dry stack. A home here does not reserve you a space.' },
 ]
 
 export const MARINA: { label: string; value: string }[] = [
   { label: 'Operator', value: 'Loggerhead Marinas, as “Jupiter Marina”; the association calls it the JL Marina' },
   { label: 'Address', value: '3238 Casseekey Island Road, Jupiter · (561) 747-8980' },
-  { label: 'Dry storage', value: '257 dry-stack slips for boats up to 40 feet, per the operator' },
-  { label: 'Wet slips', value: 'Reported by directories; the operator page we read gives no count or size' },
-  { label: 'Services', value: 'Fuel dock, pump-out and a marine center, per the operator' },
-  { label: 'Not confirmed', value: 'Height and weight limits, rates, waiting list, lease or ownership terms' },
+  { label: 'Dry storage', value: '257 dry-stack slips for boats up to 40 feet' },
+  { label: 'Wet slips', value: 'Ask the marina how many there are and what sizes fit' },
+  { label: 'Services', value: 'Fuel dock, pump-out and a marine center' },
+  { label: 'Ask the marina about', value: 'Height and weight limits, rates, waiting list, lease or ownership terms' },
 ]
 
 export const BRIDGES: { name: string; type: string; clearance: string; opens: string }[] = [
-  { name: 'Indiantown Road (Intracoastal)', type: 'Drawbridge', clearance: 'About 35 feet closed, per NOAA', opens: 'On the hour and half hour, per federal regulation' },
-  { name: 'US-1, Jupiter Federal', type: 'Drawbridge', clearance: 'NOAA lists 38 feet; Florida DOT says up to 42', opens: 'Confirm with the bridge tender' },
+  { name: 'Indiantown Road (Intracoastal)', type: 'Drawbridge', clearance: 'About 35 feet closed', opens: 'On the hour and half hour' },
+  { name: 'US-1, Jupiter Federal', type: 'Drawbridge', clearance: '38 to 42 feet, depending on the source', opens: 'Check with the bridge tender' },
 ]
 
 export const ROUTE_NOTE =
-  'From the Intracoastal beside the community, the route runs north under the Indiantown Road bridge, into the Loxahatchee River, under the US-1 bridge and out Jupiter Inlet, a run we estimate at about three and a half statute miles. Road bridges also cross water inside the community and their clearances are not published, so whether your boat can get from a particular dock to the Intracoastal has to be checked lot by lot.'
+  'From the Intracoastal beside the community, the route runs north under the Indiantown Road bridge, into the Loxahatchee River, under the US-1 bridge and out Jupiter Inlet, about three and a half miles in all. Road bridges also cross water inside the community and their clearances are not published, so whether your boat can get from a particular dock to the Intracoastal has to be checked lot by lot.'
 
 export const INLET_NOTE =
-  'NOAA’s Coast Pilot calls Jupiter Inlet dangerous, especially for small boats not built for the open sea, with shifting shallow sandbars and strong currents, and advises local knowledge. Association guidelines describe canals dredged to about 5 feet; that is a design figure, not a present sounding.'
+  'NOAA’s Coast Pilot calls Jupiter Inlet dangerous, especially for small boats not built for the open sea, with shifting shallow sandbars and strong currents, and advises local knowledge. The canals were designed to be dredged to about 5 feet, but depths change, so have yours measured.'
 
 export const BOAT_CHECKLIST: { item: string; why: string }[] = [
   { item: 'Your boat’s numbers', why: 'Length overall, beam, draft and height with antennas down.' },
@@ -334,7 +334,7 @@ export const LIFESTYLE: { group: string; who: string; items: { title: string; bo
     group: 'With ownership (property owners association)',
     who: 'Owners, subject to association rules and registration',
     items: [
-      { title: 'South Recreation Park', body: 'Pavilions, grills, restrooms and a playground, with two lighted bocce courts nearby in the association’s amenity list.' },
+      { title: 'South Recreation Park', body: 'Pavilions, grills, restrooms and a playground, with two lighted bocce courts nearby.' },
       { title: 'Parks and pavilions', body: 'Butterfly Island, a dog park near the North Gate, three waterfront pavilions and a promenade for walkers, bikes and carts.' },
       { title: 'Small-craft racks', body: 'Kayak and paddle craft racks with limited space, registration, liability insurance and annual renewal.' },
       { title: 'Fishing and sailing', body: 'Catch-and-release fishing under association rules, and a radio-controlled sailing club.' },
@@ -346,7 +346,7 @@ export const LIFESTYLE: { group: string; who: string; items: { title: string; bo
     items: [
       { title: 'Village clubhouse and dining', body: 'The Landing, with a lakeside patio and sports bar; Pub 1696 with golf views and Sunday brunch; and Courtside Café.' },
       { title: 'Tennis and pickleball', body: '10 Har-Tru tennis courts and six pickleball courts, with clinics and competition play.' },
-      { title: 'Wellness and fitness', body: 'A wellness center with fitness equipment, classes, training, locker and steam rooms, spa and salon. The club gives different square-footage figures for it.' },
+      { title: 'Wellness and fitness', body: 'A wellness center with fitness equipment, classes, training, locker and steam rooms, spa and salon.' },
       { title: 'Golf practice and instruction', body: 'Range and short-game areas at both campuses, instruction, and dining at The Perch at Old Trail.' },
     ],
   },
@@ -355,7 +355,7 @@ export const LIFESTYLE: { group: string; who: string; items: { title: string; bo
     who: 'Your own arrangement with the operator or village',
     items: [
       { title: 'The marina', body: 'Commercially operated, with its own rates and terms. A private restaurant for residents, Out of the Blue, sits at the marina on limited days.' },
-      { title: 'Village pools', body: 'Pools belong to individual villages or homes. The association lists no community pool, and we found none in the club’s own materials.' },
+      { title: 'Village pools', body: 'Pools belong to individual villages or homes. Neither the association nor the club lists a community pool.' },
     ],
   },
 ]
@@ -386,11 +386,11 @@ export const COSTS: { group: string; owed: string; items: string[] }[] = [
 ]
 
 export const COST_NOTE =
-  'There is no single homeowners fee for Jonathan’s Landing. The master assessment is equal per home, but each of the 27 villages sets its own budget and decides what it maintains, and neither publishes figures openly. Ask for both budgets and both estoppel certificates for the address.'
+  'There is no single homeowners fee for Jonathan’s Landing. The master assessment is equal per home, but each of the 27 villages sets its own budget and decides what it maintains. Neither posts its figures publicly. Ask for both budgets and both estoppel certificates for the address.'
 
 export const MASTER_RULES: { title: string; body: string }[] = [
   { title: 'Transfer fee', body: 'An amendment recorded in November 2025 charges a transfer fee equal to four quarters of the annual master assessment, with exemptions that include inheritance, spousal transfers and recent prior owners.' },
-  { title: 'Rentals', body: 'We found no lease-term rule in the master documents we read, which is not the same as none. Village and condominium documents commonly set their own. A dock cannot be rented apart from its home.' },
+  { title: 'Rentals', body: 'Lease terms are usually set by the village or condominium, so read those documents along with the master ones. A dock cannot be rented apart from its home.' },
   { title: 'Pets', body: 'Household pets are allowed under master rules; villages set weight, number and breed limits.' },
   { title: 'Golf carts', body: 'Each cart needs yearly association and club approval, a decal and liability insurance.' },
   { title: 'Vehicles', body: 'No overnight street parking. Boats, trailers, recreational and commercial vehicles must be fully inside a garage, with limited exceptions.' },
@@ -413,7 +413,7 @@ export const CONDO_CHECKS: { item: string; why: string }[] = [
   { item: 'Special assessments', why: 'Levied, voted or being discussed, and who pays at closing.' },
   { item: 'Minutes', why: 'A year or more of board and member meetings.' },
   { item: 'Master insurance', why: 'Coverage, deductibles, windstorm and flood, and what you insure yourself.' },
-  { item: 'Flood zone and elevation', why: 'County mapping differs between villages.' },
+  { item: 'Flood zone and elevation', why: 'Flood zones differ between villages.' },
   { item: 'Rental and pet rules', why: 'Minimum terms, approval, limits.' },
   { item: 'Parking and storage', why: 'Assigned spaces, garage, cart barn, guest rules.' },
   { item: 'Elevators and common areas', why: 'Age, contracts and planned replacement.' },
@@ -424,16 +424,16 @@ export const CONDO_CHECKS: { item: string; why: string }[] = [
 // ── Comparisons ──────────────────────────────────────────────────────────
 
 export const COMPARE: { name: string; href: string; membership: string; golf: string; boating: string; homes: string; note: string }[] = [
-  { name: 'Admirals Cove', href: '/communities/admirals-cove', membership: 'Required (confirmed by John Oliver, December 4, 2026)', golf: '45 holes', boating: 'Canal homes and a private club marina', homes: 'Houses, townhomes, condominiums', note: 'More estate waterfront and a bigger club marina.' },
+  { name: 'Admirals Cove', href: '/communities/admirals-cove', membership: 'Required', golf: '45 holes', boating: 'Canal homes and a private club marina', homes: 'Houses, townhomes, condominiums', note: 'More estate waterfront and a bigger club marina.' },
   { name: 'Jupiter Country Club', href: '/communities/jupiter-country-club', membership: 'Required with ownership', golf: '18 holes', boating: 'Not a boating community', homes: 'Houses and townhomes', note: 'Newer homes inland, with a membership attached.' },
   { name: 'Frenchman’s Creek', href: '/communities/frenchmans-creek', membership: 'Mandatory', golf: '36 holes', boating: 'Some navigable lots; a marina next door', homes: 'Houses and townhomes', note: 'A full club with its own beach club, as a requirement.' },
   { name: 'The Loxahatchee Club', href: '/communities/loxahatchee-club', membership: 'Required for homeowners', golf: '18 holes', boating: 'Not a boating community', homes: 'Houses', note: 'A quieter, golf-first club.' },
-  { name: 'The Bear’s Club', href: '/communities/bears-club', membership: 'Confirm: terms not stated publicly', golf: '18 holes plus a par 3 course', boating: 'Not a boating community', homes: 'Estates and club residences', note: 'A far higher-end private golf address.' },
+  { name: 'The Bear’s Club', href: '/communities/bears-club', membership: 'Required for homeowners', golf: '18 holes plus a par 3 course', boating: 'Not a boating community', homes: 'Estates and club residences', note: 'A far higher-end private golf address.' },
   { name: 'Mirasol', href: '/communities/mirasol', membership: 'Mandatory', golf: 'Two 18-hole courses', boating: 'Not a boating community', homes: 'Houses and villas', note: 'Inland Palm Beach Gardens, membership with the home.' },
   { name: 'BallenIsles', href: '/communities/ballen-isles', membership: 'Mandatory', golf: '54 holes', boating: 'Not a boating community', homes: 'Houses, townhomes, condominiums', note: 'A large resort-style club you must join.' },
   { name: 'PGA National', href: '/communities/pga-national', membership: 'Confirm by neighborhood', golf: 'Several resort and club courses', boating: 'Not a boating community', homes: 'Houses, townhomes, condominiums', note: 'More golf and a resort, farther from the beach.' },
-  { name: 'Old Port Cove', href: '/blog/best-neighborhoods-in-north-palm-beach-florida', membership: 'No mandatory golf club found', golf: 'None found', boating: 'Commercial marina beside the condominiums', homes: 'Condominiums', note: 'Marina living without the golf.' },
-  { name: 'Jupiter Yacht Club', href: '/communities/jupiter-yacht-club', membership: 'No club requirement found', golf: 'None', boating: 'Slips bought separately', homes: 'Condominiums', note: 'Walkable Intracoastal condos near Harbourside.' },
+  { name: 'Old Port Cove', href: '/blog/best-neighborhoods-in-north-palm-beach-florida', membership: 'No required golf club that we know of', golf: 'None listed', boating: 'Commercial marina beside the condominiums', homes: 'Condominiums', note: 'Marina living without the golf.' },
+  { name: 'Jupiter Yacht Club', href: '/communities/jupiter-yacht-club', membership: 'No required club that we know of', golf: 'None', boating: 'Slips bought separately', homes: 'Condominiums', note: 'Walkable Intracoastal condos near Harbourside.' },
 ]
 
 export const COMPARE_SELF = {
@@ -472,32 +472,32 @@ export const MAP_DESCRIPTION =
 // ── FAQs ─────────────────────────────────────────────────────────────────
 
 export const FAQS: { q: string; a: string; varies?: boolean }[] = [
-  { q: 'Is golf club membership mandatory at Jonathan’s Landing?', a: 'No. The property owners association describes golf club and marina memberships as optional.' },
+  { q: 'Is golf club membership mandatory at Jonathan’s Landing?', a: 'No. Golf club and marina memberships are optional.' },
   { q: 'Can I buy a home without joining the club?', a: 'Yes. Home ownership and club membership are separate. You still pay the master and village or condominium association charges.' },
-  { q: 'How many villages are there?', a: `27. The association counts about ${COUNTS.poaResidences} residences. Its village-by-village figures add to a slightly smaller number, and county records show ${COUNTS.countyHomes.toLocaleString('en-US')} homes.` },
-  { q: 'What does membership cost?', a: 'The club does not publish current fees on its website, and we do not print old ones. Request the current membership guide and we will pursue the dated schedule for the category you want.', varies: true },
-  { q: 'Is there a golf waiting list?', a: 'The club’s contact page says all membership categories have a waiting list. Its length changes, so ask for the current figure.', varies: true },
-  { q: 'What membership categories are there?', a: 'The club says it has four. Its brochure lists Golf, Executive, Racquets and House. The current website describes Golf and Executive in detail, so confirm what is open.', varies: true },
+  { q: 'How many villages are there?', a: `There are 27 villages, with about ${COUNTS.poaResidences} residences between them.` },
+  { q: 'What does membership cost?', a: 'The club does not publish current fees on its website, and we do not print old ones. Request the current membership guide and we will ask for the dated schedule for the category you want.', varies: true },
+  { q: 'Is there a golf waiting list?', a: 'Yes. The club says all membership categories have a waiting list. Its length changes, so ask for the current figure.', varies: true },
+  { q: 'What membership categories are there?', a: 'The club has four. Its brochure lists Golf, Executive, Racquets and House. The current website describes Golf and Executive in detail, so confirm what is open.', varies: true },
   { q: 'Where are the three golf courses?', a: 'The Village course is inside Jonathan’s Landing. The Medal and Match courses are at the Old Trail campus in Martin County, about 12 miles away.' },
   { q: 'Who designed the courses?', a: 'George and Tom Fazio designed the original Village course, and Beau Welling Design renovated it. Tom Fazio is credited for the Medal course. Gil Hanse and Jim Wagner rebuilt the Match course.' },
-  { q: 'When was the Village course renovated?', a: 'The club dates the renovation 2024. Trade publications reported the reopening in January 2025.' },
+  { q: 'When was the Village course renovated?', a: 'The renovation is dated 2024, and the course reopened in January 2025.' },
   { q: 'What is special about the 17th hole?', a: 'It is a par 5 on the Village course where players take a ferry across the water.' },
   { q: 'Can I keep a boat behind my house?', a: 'At some addresses. It depends on the lot, the dock and your right to use it, depth, bridges and rules. Waterfront alone does not mean a dock or ocean access.', varies: true },
-  { q: 'Which villages have navigable water or docks?', a: 'The association describes docks or navigable water for Barrow Island, Bay Head, Baytowne’s water side, Jonathan’s Island, Passage Island, Southern Cay, The Harbour and, by lease, The Anchorage. Casseekey Island also sits on salt water. Every address still needs checking.', varies: true },
+  { q: 'Which villages have navigable water or docks?', a: 'Docks or navigable water are listed for Barrow Island, Bay Head, Baytowne’s water side, Jonathan’s Island, Passage Island, Southern Cay, The Harbour and, by lease, The Anchorage. Casseekey Island also sits on salt water. Every address still needs checking.', varies: true },
   { q: 'Does the marina have dry storage?', a: 'Yes. The operator lists 257 dry-stack slips for boats up to 40 feet, with a fuel dock and pump-out. Availability and rates come from the marina.' },
-  { q: 'Can I buy a boat slip separately?', a: 'County records show separate dock condominiums within the community, so some slips are bought and sold on their own. Rules may limit who can buy. Check the declaration for the slip.', varies: true },
+  { q: 'Can I buy a boat slip separately?', a: 'Some slips are separate dock condominiums, so they are bought and sold on their own. Rules may limit who can buy. Check the declaration for the slip.', varies: true },
   { q: 'Which villages are condominiums?', a: 'Southporte, The Anchorage, Trader’s Crossing, Waterbend and West Bay.' },
-  { q: 'Which villages are single-family?', a: 'Most of them, from Windrift and Shearwater to Barrow Island and The Harbour. Port Dickinson, Cape Pointe and Windward Village are attached homes, and county records class part of Baytowne as townhomes.' },
-  { q: 'Which villages have private docks?', a: 'The association mentions them for Barrow Island, Bay Head, Passage Island, Southern Cay, The Harbour and the water side of Baytowne, with docks near Jonathan’s Island and leased docks at The Anchorage. Not every home in those villages necessarily has one.', varies: true },
-  { q: 'What are the master association fees?', a: 'The association bills quarterly and keeps its budget behind a member login. Ask for the current figure through the estoppel certificate for the address.', varies: true },
+  { q: 'Which villages are single-family?', a: 'Most of them, from Windrift and Shearwater to Barrow Island and The Harbour. Port Dickinson, Cape Pointe and Windward Village are attached homes, and part of Baytowne is townhomes.' },
+  { q: 'Which villages have private docks?', a: 'Private docks are listed for Barrow Island, Bay Head, Passage Island, Southern Cay, The Harbour and the water side of Baytowne, with docks near Jonathan’s Island and leased docks at The Anchorage. Not every home in those villages necessarily has one.', varies: true },
+  { q: 'What are the master association fees?', a: 'The association bills quarterly and does not post its budget publicly. Ask for the current figure through the estoppel certificate for the address.', varies: true },
   { q: 'What are the village fees?', a: 'Each village or condominium sets its own, and what it covers differs widely. Ask for the budget and estoppel certificate for the specific home.', varies: true },
-  { q: 'Are there rental restrictions?', a: 'Rules are set mainly at village and condominium level, and we did not find a lease-term rule in the master documents we read. Confirm in writing for the address before you rely on rental income.', varies: true },
+  { q: 'Are there rental restrictions?', a: 'Rental rules are set mainly by each village or condominium. Confirm in writing for the address before you rely on rental income.', varies: true },
   { q: 'Are pets allowed?', a: 'Household pets are allowed under master rules, on leashes and not on Butterfly Island. Villages set their own weight, number and breed limits.', varies: true },
-  { q: 'How far is the beach?', a: 'Carlin Park, the nearest public beach we measured, is about 1.8 miles, roughly five minutes by car without traffic.' },
+  { q: 'How far is the beach?', a: 'Carlin Park beach is about 1.8 miles, roughly five minutes by car without traffic.' },
   { q: 'Are golf carts allowed?', a: 'Yes, with yearly association and club approval, a decal and liability insurance. Carts do not go to Old Trail.' },
   { q: 'How does it compare with Admirals Cove?', a: 'Admirals Cove has more canal-front estate homes, a private club marina and 45 holes. Jonathan’s Landing has a wider range of home types, a commercial marina and optional membership. Membership is required at Admirals Cove (confirmed by John Oliver, December 4, 2026); confirm the terms with its club.' },
   { q: 'How does it compare with Jupiter Country Club?', a: 'Jupiter Country Club requires membership with ownership and has one 18-hole course away from the water. At Jonathan’s Landing membership is optional and some villages are on salt water.' },
-  { q: 'Is Jonathan’s Landing in the Town of Jupiter?', a: 'The mailing address is Jupiter, but the Town of Jupiter lists the community as unincorporated Palm Beach County.' },
+  { q: 'Is Jonathan’s Landing in the Town of Jupiter?', a: 'No. The mailing address is Jupiter, but the community is in unincorporated Palm Beach County.' },
 ]
 
 // ── Sources ──────────────────────────────────────────────────────────────
@@ -551,7 +551,7 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
   {
     group: 'Public records and law',
     items: [
-      { label: 'Palm Beach County GIS: parcels, water, streets', url: URLS.pbcgis, used: 'The map, village plats, water and golf adjacency, dock parcels' },
+      { label: 'Palm Beach County GIS: parcels, water, streets', url: URLS.pbcgis, used: `The map, village boundaries, water and golf adjacency, dock parcels and the count of ${COUNTS.countyHomes.toLocaleString('en-US')} homes` },
       { label: 'Florida statewide parcel data (Department of Revenue tax roll)', url: URLS.cadastral, used: 'Construction years and living areas' },
       { label: 'Palm Beach County: FEMA flood zones layer', url: URLS.flood, used: 'Flood zone by village' },
       { label: 'Palm Beach County Property Appraiser', url: URLS.papa, used: 'Where to confirm any address' },
@@ -563,13 +563,11 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
 ]
 
 export const NOT_VERIFIED: string[] = [
-  'Every current club figure: initiation, dues, minimums, capital charges, waiting-list length, resignation and transfer terms, guest rules.',
-  'The Executive membership age limit: the current website says under 45, older brochures under 50.',
+  'Current club initiation, dues, minimums, capital charges, waiting-list length, resignation and transfer terms and guest rules.',
+  'The current age limit for Executive membership.',
   'Master and village association assessments, and what each village maintains.',
   'Village builders, construction phases, rental rules and pet limits.',
-  'Which village is the fourth townhome village in the association’s count.',
-  'Whether Southporte is 12 or 13 stories: the association’s page says both.',
   'Marina wet-slip count and sizes, dry-stack height and weight limits, rates and waiting list.',
   'Depth and bridge clearance on the canals inside the community.',
-  'The scope and date of earlier work on the Medal course, and the Golf Digest award year for the Match course.',
+  'What the earlier work on the Medal course covered.',
 ]

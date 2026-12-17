@@ -197,7 +197,7 @@ export default function PantherNationalLanding() {
             <p className="mt-5 max-w-2xl text-lg leading-8 text-white/90">
               A gated golf community inside Avenir, built around a course by Jack Nicklaus and Justin Thomas. You can
               buy a completed resale, a developer Estate Home or a homesite to build on. The golf is open; the main
-              clubhouse is scheduled for December 2027.
+              clubhouse is still to come, scheduled for December 2027.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <a href="#listings" className={btnPrimary}>See Homes &amp; Homesites</a>
@@ -232,17 +232,17 @@ export default function PantherNationalLanding() {
       {/* Listings */}
       <section id="listings" className={`scroll-mt-24 ${section}`} aria-labelledby="pn-listings">
         <div className={wrap}>
-          <p className={eyebrow}>Listings by source</p>
+          <p className={eyebrow}>For sale now</p>
           <h2 id="pn-listings" className={h2}>Homes for Sale in Panther National</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            The two live feeds below are MLS listings, limited to the names the MLS uses for Panther National, so other
-            Avenir neighborhoods are left out. The MLS is not the developer’s full availability, and some homes listed
-            are still to be built: read the remarks.
+            Here are the homes and lots listed for sale in Panther National; other Avenir neighborhoods are not
+            included. The developer may have more than you see here, and some listed homes are not built yet, so read
+            the remarks.
           </p>
           <YlopoInit city={NAME} />
 
           <div className="mt-10">
-            <p className={sourceTag}>Source: live MLS feed</p>
+            <p className={sourceTag}>From the MLS</p>
             <h3 className={`mt-3 ${h3}`}>Homes for sale</h3>
             <ExtLink href={homesUrl} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>Open all Panther National homes in the full search →</ExtLink>
             <ul className="mt-4 flex flex-wrap gap-3">
@@ -262,7 +262,7 @@ export default function PantherNationalLanding() {
           </div>
 
           <div id="homesites" className="mt-14 scroll-mt-24">
-            <p className={sourceTag}>Source: live MLS feed</p>
+            <p className={sourceTag}>From the MLS</p>
             <h3 className={`mt-3 ${h3}`}>Vacant homesites</h3>
             <ExtLink href={landUrl} {...ext} className={`mt-2 inline-block text-sm ${textLink}`}>Open all Panther National homesites in the full search →</ExtLink>
             {/* Land cards would otherwise read "Beds 0, Baths 0": keep only the price. */}
@@ -275,12 +275,11 @@ export default function PantherNationalLanding() {
 
           <div className="mt-12 rounded-3xl border-2 border-dashed border-report-gold-dark bg-amber-50/50 p-7 lg:flex lg:items-center lg:justify-between lg:gap-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-report-gold-text">Source: developer, not the MLS</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-report-gold-text">From the developer, not the MLS</p>
               <h3 className="mt-2 font-serif text-xl font-semibold text-slate-900">Developer Estate Homes and homesites</h3>
               <p className="mt-2 text-sm leading-7 text-slate-700">
-                The developer says it introduced a new collection in the fall of 2026 but publishes no lot-by-lot list.
-                The MLS feed also cannot sort out developer inventory, homes still to be built, or the Lake, Preserve
-                and Golf settings. Ask for what is available today.
+                The developer introduced a new collection in the fall of 2026, and not all of it shows in the MLS. The
+                listings also can’t be sorted by Lake, Preserve or Golf setting. Ask us what is available today.
               </p>
               <a href="#developer-prices" className={`mt-2 inline-block text-sm ${textLink}`}>See the developer’s starting prices →</a>
             </div>
@@ -295,9 +294,8 @@ export default function PantherNationalLanding() {
           <p className={eyebrow}>Map and lot guide</p>
           <h2 id="pn-map" className={h2}>Where Panther National sits inside Avenir</h2>
           <p className={lead}>
-            Lots, streets and ownership come from county records. The three settings and facility positions follow the
-            developer’s site plan, matched to county lot numbers. Dashed circles mark places not yet
-            open.
+            The three home settings and facility spots follow the developer’s site plan. Dashed circles mark places
+            not yet open.
           </p>
 
           <figure className="mx-auto mt-8 max-w-5xl">
@@ -328,8 +326,8 @@ export default function PantherNationalLanding() {
               ))}
             </ol>
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
-              Drawn from Palm Beach County parcel, road and water data, lake outlines traced from the county’s 2026
-              aerial, and the developer’s site plan. Approximate, not a survey.{' '}
+              An approximate map, not a survey. Drawn from county map data, the county’s 2026 aerial and the
+              developer’s site plan.{' '}
               <ExtLink href={MAP.src} {...ext} className={textLink}>Open the map full size ↗</ExtLink>
             </figcaption>
           </figure>
@@ -344,13 +342,13 @@ export default function PantherNationalLanding() {
             {SETTINGS.map((s) => (
               <li key={s.name} className={card}>
                 <p className="font-serif text-lg font-semibold text-slate-900">{s.name}</p>
-                <p className="text-xs text-slate-500">{s.lots} lots colored on the developer plan · {s.streets}</p>
+                <p className="text-xs text-slate-500">{s.lots} lots · {s.streets}</p>
                 <dl className="mt-3 space-y-2 text-sm leading-6">
                   {([
-                    ['County lot sizes', s.countySizes],
-                    ['Developer lists', s.developerSizes],
+                    ['Lot sizes', s.countySizes],
+                    ['Developer’s sizes', s.developerSizes],
                     ['Outlook (developer)', s.outlook],
-                    ['Straight line to clubhouse site', s.distance],
+                    ['Distance to clubhouse site (straight line)', s.distance],
                   ] as const).map(([k, v]) => (
                     <div key={k}>
                       <dt className="font-semibold text-slate-900">{k}</dt>
@@ -366,7 +364,7 @@ export default function PantherNationalLanding() {
               <caption className="sr-only">Lake, Preserve and Golf Estates: lot sizes, outlook and distance to the clubhouse site</caption>
               <thead className="bg-slate-100">
                 <tr>
-                  {['Setting', 'County lot sizes', 'Developer lists', 'Outlook (developer)', 'Straight line to clubhouse site'].map((x) => (
+                  {['Setting', 'Lot sizes', 'Developer’s sizes', 'Outlook (developer)', 'Distance to clubhouse site (straight line)'].map((x) => (
                     <th key={x} scope="col" className={th}>{x}</th>
                   ))}
                 </tr>
@@ -490,7 +488,7 @@ export default function PantherNationalLanding() {
           <p className={eyebrow}>Open and planned</p>
           <h2 id="pn-amenities" className={h2}>What is open at Panther National, and what is still coming</h2>
           <p className={lead}>
-            Planned amenities are not built yet, and their timing can move. Membership terms decide what you may use.
+            These details come from the developer. Planned amenities are not built yet, and their timing can move. Membership terms decide what you may use.
           </p>
           <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
             <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
@@ -550,8 +548,8 @@ export default function PantherNationalLanding() {
             ))}
           </dl>
 
-          <h3 className="mt-10 font-serif text-xl font-semibold text-slate-900">Avenir District assessments for Panther National parcels</h3>
-          <p className="mt-1 text-sm text-slate-600">{CDD.year} District budget. Billed separately for {CDD.parcels.join('; ')}.</p>
+          <h3 className="mt-10 font-serif text-xl font-semibold text-slate-900">Avenir District assessments in Panther National</h3>
+          <p className="mt-1 text-sm text-slate-600">{CDD.year} District budget.</p>
           <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-600">{CDD.note}</p>
 
           <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_minmax(0,22rem)] lg:items-start">
@@ -561,7 +559,7 @@ export default function PantherNationalLanding() {
                 {CONFIRM_LIST.map((q) => <li key={q}>{q}</li>)}
               </ol>
               <p className="mt-4 text-sm leading-7 text-slate-600">
-                Look up the parcel’s owner, size and tax record on the{' '}
+                Look up a property’s owner, size and tax record on the{' '}
                 <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>.
               </p>
             </div>
@@ -569,7 +567,7 @@ export default function PantherNationalLanding() {
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">One request</p>
               <p className="mt-2 font-serif text-2xl font-semibold leading-tight">Written answers for the property you are weighing</p>
               <p className="mt-3 text-sm leading-7 text-white/90">
-                Send the address or lot. We will ask for the club schedule, association figures and the parcel’s tax bill.
+                Send the address or lot. We will ask for the club schedule, association figures, and check the tax bill.
               </p>
               <div className="mt-5 flex flex-col gap-3">
                 <InquiryLink type="membership-ownership" />
@@ -588,7 +586,7 @@ export default function PantherNationalLanding() {
         headingId="pn-sales"
         sellHref="#worth"
         notes={SOLD_NOTES}
-        scopeNote="Closings entered in the MLS on Panther National’s county-recorded streets. Developer sales made outside the MLS will not appear. Vacant homesites are a separate list below, because a lot price says nothing about what a finished home sells for."
+        scopeNote="Closed MLS sales on Panther National’s streets. Developer sales made outside the MLS will not appear. Vacant homesites are a separate list below, because a lot price says nothing about what a finished home sells for."
         alsoLink={{ href: '/communities/avenir#sold', label: 'Recently sold across all of Avenir' }}
       >
         <div className="mt-12">

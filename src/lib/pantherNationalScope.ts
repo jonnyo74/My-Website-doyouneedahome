@@ -126,5 +126,5 @@ export const SOLD_NOTES: Record<string, string> = {
   B26006541:
     'The MLS gives this address as Bernina Court. County records show 10428 Bernina Drive, with a July 7, 2026 sale at the same price.',
   R11090334:
-    'The MLS remarks describe a home still to be built on a one-acre lot, and the county roll showed the lot as vacant on December 4, 2026. Do not read this as the price of a finished house.',
+    'The MLS remarks describe a home still to be built on a one-acre lot, and county records showed the lot as vacant on December 4, 2026. Do not read this as the price of a finished house.',
 }

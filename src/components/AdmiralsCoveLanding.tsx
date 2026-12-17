@@ -142,7 +142,7 @@ const bullet = <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg
 /** The eight facts a buyer wants first. The full sourced table sits in a panel below them. */
 const GLANCE: { label: string; value: string }[] = [
   { label: 'Where', value: 'Town of Jupiter · ZIP 33477 (East Side) and 33458 (Golf Village)' },
-  { label: 'Residences', value: `${COUNTS.residences} in county records (${COUNTS.east} East Side, ${COUNTS.golfVillage} Golf Village), including ${COUNTS.eastCondos} condominiums` },
+  { label: 'Residences', value: `${COUNTS.residences} homes (${COUNTS.east} East Side, ${COUNTS.golfVillage} Golf Village), including ${COUNTS.eastCondos} condominiums` },
   { label: 'On the water', value: `${COUNTS.waterLots.eastHouses} East Side house lots back onto the canals or Intracoastal` },
   { label: 'Golf', value: '45 holes: the East Course and three Golf Village nines' },
   { label: 'Marina', value: 'Private club marina for vessels up to 165 feet' },
@@ -233,7 +233,7 @@ export default function AdmiralsCoveLanding() {
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">
             {/* Residence count: county parcel records (East Side + Golf Village), vacant lots excluded. */}
-            Admirals Cove is a gated community in Jupiter with {COUNTS.residences} residences across two areas.
+            Admirals Cove is a gated community in Jupiter with {COUNTS.residences} homes across two areas.
             The East Side stretches to the Intracoastal Waterway, with canal-front homes, the main clubhouse and
             a private marina. Across Alternate A1A, Golf Village has houses and townhomes around three nine-hole
             courses. The member-owned club has 45 holes in all.
@@ -261,7 +261,7 @@ export default function AdmiralsCoveLanding() {
           <h2 id="ac-listings" className={h2}>Homes for sale in Admirals Cove</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
             Active listings inside the gates only, East Side and Golf Village, at any price. Some homes are
-            entered in more than one MLS and can appear twice; that is the feed, not two homes.
+            listed in more than one MLS, so you may see the same one twice.
           </p>
           <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Admirals Cove homes in the full search →
@@ -379,7 +379,7 @@ export default function AdmiralsCoveLanding() {
           <h2 id="ac-layout" className={h2}>East Side vs. Golf Village</h2>
           <p className={lead}>
             Alternate A1A and the railway beside it split Admirals Cove in two. The East Side holds{' '}
-            {COUNTS.east} residences and everything on the water. Golf Village holds {COUNTS.golfVillage}. They
+            {COUNTS.east} homes and everything on the water. Golf Village holds {COUNTS.golfVillage}. They
             share one club and little else: different associations, different home types and different
             prices.
           </p>
@@ -407,7 +407,7 @@ export default function AdmiralsCoveLanding() {
             </div>
             <p className="mt-2 text-xs text-slate-500 md:hidden">Swipe the map sideways to see the Intracoastal side.</p>
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
-              Drawn from Palm Beach County parcel, water and road data ({REVIEWED.records}). Boundaries are
+              Map drawn from Palm Beach County maps ({REVIEWED.records}). Boundaries are
               approximate, not a survey.
             </figcaption>
             <p className="sr-only">{MAP_DESCRIPTION}</p>

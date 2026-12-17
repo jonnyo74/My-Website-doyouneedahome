@@ -89,8 +89,8 @@ const SHOWING_LABEL = 'Arrange a Private Showing'
 const bullet = <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-report-gold" aria-hidden="true" />
 
 const SETTINGS = [
-  ['lake', 'On a mapped lake'],
-  ['golf', 'Against the golf parcel'],
+  ['lake', 'On a lake'],
+  ['golf', 'Next to golf club land'],
   ['both', 'Both'],
   ['neither', 'Neither'],
 ] as const
@@ -182,10 +182,10 @@ export default function LoxahatcheeClubLanding() {
             The Loxahatchee Club Homes for Sale
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">
-            The Loxahatchee Club is a gated golf community in Jupiter, Florida: 285 homes on 340 acres around a
-            Signature Jack Nicklaus course, as the club describes it. The course dates to the mid-1980s and
-            hosted a USGA championship in 1992. Start with what is for sale, then settle where the house sits
-            and what membership will require.
+            The Loxahatchee Club is a gated golf community in Jupiter, Florida, built around a Signature Jack
+            Nicklaus course. The club counts 285 homes on 340 acres. The course dates to the mid-1980s and
+            hosted a USGA championship in 1992. Have a look at what is for sale, then let us help you weigh
+            where a house sits and what membership will ask of you.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#listings" className={btnPrimary}>See Club Homes for Sale</a>
@@ -213,9 +213,9 @@ export default function LoxahatcheeClubLanding() {
           <p className={eyebrow}>Live MLS feed · Active listings · Club homes only</p>
           <h2 id="lc-listings" className={h2}>Homes for sale in The Loxahatchee Club</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Active listings on the club’s recorded plats, at every price. Up to six show here; the full search
-            has all of them. Stonebriar, Egret Cove, the other Maplewood neighborhoods and the town of
-            Loxahatchee are left out.
+            Homes for sale inside the club, at every price. Up to six show here; the full search has all of
+            them. Nearby Stonebriar, Egret Cove, the other Maplewood neighborhoods and the town of
+            Loxahatchee are not included.
           </p>
           <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all club listings in the full search →
@@ -345,8 +345,8 @@ export default function LoxahatcheeClubLanding() {
             </div>
             <p className="mt-2 text-xs text-slate-500 md:hidden">Swipe the map sideways to see the east side.</p>
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
-              Drawn from Palm Beach County parcel, water and road data ({REVIEWED.records}); clubhouse, pool and
-              courts located with OpenStreetMap and aerial imagery. Boundaries are approximate, not a survey.
+              An approximate map, not a survey. Drawn from county map data ({REVIEWED.records}), OpenStreetMap and
+              aerial imagery.
             </figcaption>
             <p className="sr-only">{MAP_DESCRIPTION}</p>
           </figure>
@@ -357,7 +357,7 @@ export default function LoxahatcheeClubLanding() {
               <li key={g.title} className={card}>
                 <h4 className="font-serif text-lg font-semibold text-slate-900">{g.title}</h4>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{g.look}</p>
-                <p className="mt-3 text-sm leading-6 text-slate-700"><span className="font-semibold">Verify: </span>{g.verify}</p>
+                <p className="mt-3 text-sm leading-6 text-slate-700"><span className="font-semibold">Check: </span>{g.verify}</p>
               </li>
             ))}
           </ul>
@@ -367,14 +367,14 @@ export default function LoxahatcheeClubLanding() {
             {LOT_ORIENTATION.map((o) => <li key={o} className="flex gap-3">{bullet}<span>{o}</span></li>)}
           </ul>
 
-          <h3 className={`mt-10 ${h3}`}>The streets, by what each lot touches</h3>
+          <h3 className={`mt-10 ${h3}`}>Street by street: lake and golf</h3>
           <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-            Counted from county parcel and water mapping, {REVIEWED.records}. Touching a lake or the golf parcel
-            does not promise a view. The golf parcel also holds club buildings and practice areas.
+            A lot that touches a lake or golf club land does not always have a view. The golf club’s land includes
+            buildings and practice areas too.
           </p>
           <ScrollTable label="Streets in The Loxahatchee Club by lot setting" className="mt-5">
             <table className="w-full min-w-[40rem]">
-              <caption className="sr-only">Houses on each street of The Loxahatchee Club, by whether the lot touches a lake, the golf parcel, both or neither</caption>
+              <caption className="sr-only">Houses on each street of The Loxahatchee Club, by whether the lot touches a lake, golf club land, both or neither</caption>
               <thead className="bg-slate-100">
                 <tr>
                   <th scope="col" className={th}>Street</th>
@@ -458,8 +458,8 @@ export default function LoxahatcheeClubLanding() {
           <p className={eyebrow}>Ownership costs</p>
           <h2 id="lc-costs" className={h2}>What is due at purchase, and what recurs</h2>
           <p className={lead}>
-            We print no amounts here: we have no current, dated source for them, and several depend on the house
-            or the membership type. Get each line for the address you are weighing.
+            Amounts change, and several depend on the house or the membership type, so ask for current figures.
+            Get each line below for the address you are weighing.
           </p>
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
             {COSTS.map((g) => (
@@ -499,8 +499,8 @@ export default function LoxahatcheeClubLanding() {
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">For your numbers</p>
               <p className="mt-2 font-serif text-2xl font-semibold leading-tight">Current fees, and what applies to one house</p>
               <p className="mt-3 text-sm leading-7 text-white/90">
-                Send the address and the membership you have in mind. We will pursue the current schedule, the
-                association documents and a tax estimate.
+                Send the address and the membership you have in mind. We will ask for the current schedule and the
+                association documents, and work up a tax estimate.
               </p>
               <div className="mt-5 flex flex-col gap-3">
                 <InquiryLink type="membership-fees" className={btnPrimary} />
@@ -517,7 +517,7 @@ export default function LoxahatcheeClubLanding() {
           <p className={eyebrow}>Live MLS feed · Closed sales · Club homes only</p>
           <h2 id="lc-sales" className={h2}>Recently sold in The Loxahatchee Club</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            The most recent closed sales on the club’s plats, newest first, with the sold price and date. These
+            The most recent closed sales inside the club, newest first, with the sold price and date. These
             are what homes have sold for, not what membership cost the buyer.
           </p>
           <ExtLink href={loxClubSoldSearchUrl()} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>

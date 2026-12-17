@@ -84,12 +84,12 @@ export interface Fact {
 export const QUICK_FACTS: Fact[] = [
   { label: 'Club address', value: '13535 Eastpointe Boulevard, Palm Beach Gardens, FL 33418', source: 'Club' },
   { label: 'Jurisdiction', value: 'Unincorporated Palm Beach County with a Palm Beach Gardens mailing address. Zoning is the county’s, not the city’s', source: 'Palm Beach County zoning resolution R-2019-1823 and 2026 hearing notice' },
-  { label: 'Size', value: 'A 664.63-acre planned unit development between Donald Ross Road and Hood Road, with 371.28 acres of open space', source: 'Palm Beach County zoning documents' },
-  { label: 'Residences', value: `County parcel records show ${n(COUNTS.houses)} single-family homes, ${COUNTS.townhomes} attached homes recorded as townhouses, ${COUNTS.briarwoodCondos + COUNTS.pinewoodCondos} condominium units and the ${COUNTS.reserveLots} Reserve homesites: ${n(COUNTS.residences)} in all. The association’s older figure is 875 homes, which predates the Reserve`, source: 'County parcel records; Eastlakes POA' },
+  { label: 'Size', value: 'A 664.63-acre community between Donald Ross Road and Hood Road, with 371.28 acres of open space', source: 'Palm Beach County zoning documents' },
+  { label: 'Residences', value: `${n(COUNTS.houses)} single-family homes, ${COUNTS.townhomes} attached townhomes, ${COUNTS.briarwoodCondos + COUNTS.pinewoodCondos} condominium units and the ${COUNTS.reserveLots} Reserve homesites: ${n(COUNTS.residences)} in all. An older association figure of 875 homes predates the Reserve`, source: 'County parcel records; Eastlakes POA' },
   { label: 'Golf', value: 'Two 18-hole courses. East: par 72, 7,011 yards. West: par 70, 6,068 yards', source: 'Club (Golf page)' },
   { label: 'Membership', value: 'All new homeowners are required to hold a Resident Social Membership. Full Golf is optional', source: 'Club (Memberships page)' },
   { label: 'Associations', value: 'Every owner belongs to the Eastpointe Homeowners Association, plus either a property owners association or a condominium association', source: 'Eastlakes POA (resident information)' },
-  { label: 'History', value: 'The club dates itself to 1974. The county approved the planned unit development in 1975. The two original clubs merged in 2015', source: 'Club management company; county notice; The Golf Wire, August 26, 2015' },
+  { label: 'History', value: 'The club dates itself to 1974. The county approved the community plan in 1975. The two original clubs merged in 2015', source: 'Club management company; county notice; The Golf Wire, August 26, 2015' },
   { label: 'Management', value: 'Member-owned; managed by Bobby Jones Links since November 2021', source: 'Bobby Jones Links release, November 2, 2021' },
 ]
 
@@ -107,38 +107,38 @@ export const OVERVIEW: string[] = [
 export const GOLF_TABLE: { row: string; east: string; west: string }[] = [
   { row: 'Holes and par', east: '18, par 72', west: '18, par 70' },
   { row: 'Length from the back tees', east: '7,011 yards', west: '6,068 yards' },
-  { row: 'Design credit', east: 'George and Tom Fazio on the club’s golf page; George Fazio alone on its home page', west: 'Tom Fazio' },
+  { row: 'Design credit', east: 'George Fazio; the club’s golf page also credits Tom Fazio', west: 'Tom Fazio' },
   { row: 'Opened', east: '1974', west: '1982' },
-  { row: 'Recent work', east: 'Restored in 2025: greens, bunkers and contouring, per the club', west: 'No recent renovation announced that we found' },
+  { row: 'Recent work', east: 'Restored in 2025: greens, bunkers and contouring', west: 'Ask the club what is planned' },
   { row: 'Clubhouse', east: 'Main clubhouse, 13535 Eastpointe Boulevard', west: '13462 Crosspointe Drive, beside The Pointe' },
 ]
 
 export const GOLF_NOTES: string[] = [
   'Thirty-six private holes serve a community of about 950 residences. Old Marsh and Frenchman’s Reserve, nearby, have 18 each. Two courses also mean one can close for maintenance or an event while the other stays open.',
   'The East is the longer, par-72 course. The West is nearly 1,000 yards shorter at par 70.',
-  'Golf Inc. reported in April 2025 that the driving range, main putting green and short-game areas were restored along with the East Course. The club has not named the architect or contractor for the 2025 work.',
-  'The club says both courses are certified by Audubon International.',
+  'The driving range, main putting green and short-game areas were restored along with the East Course.',
+  'Both courses are certified by Audubon International.',
 ]
 
 // ── The Pointe and club amenities ────────────────────────────────────────
 
 export const POINTE_POINTS: { title: string; body: string }[] = [
-  { title: 'A second clubhouse', body: 'The management company announced The Pointe as a $12 million addition beside the West Course, with a grand opening on June 22, 2023. Golf Inc. dates the opening to May 2023.' },
+  { title: 'A second clubhouse', body: 'The management company announced The Pointe as a $12 million addition beside the West Course. The grand opening was June 22, 2023; Golf Inc. puts the opening in May.' },
   { title: 'Pools', body: 'A heated resort-style pool area with a walk-in entry, a lap section, a hot tub and poolside food and drink service.' },
   { title: 'Fitness', body: 'A fitness center of about 8,000 square feet with Technogym equipment, group class rooms and a Pilates room.' },
   { title: 'The Bistro', body: 'A casual restaurant at The Pointe, with firepits and lounge seating outside. The main clubhouse keeps the East Dining Room and the Grille Room.' },
-  { title: 'Racquets', body: 'The club lists six Har-Tru tennis courts and six pickleball courts.' },
+  { title: 'Racquets', body: 'Six Har-Tru tennis courts and six pickleball courts.' },
   { title: 'Why it matters to a buyer', body: 'Most of the homes are forty years old, and until 2023 so were the club buildings. The Pointe is the part of the club a social member uses most, and social is the membership every new owner pays for.' },
 ]
 
 // ── Map and layout ───────────────────────────────────────────────────────
 
-export const MAP_DESCRIPTION = `Eastpointe fills the block between Donald Ross Road on the north and Hood Road on the south, from North Jog Road on the west to Florida’s Turnpike on the east, with Interstate 95 just beyond. County road data shows community streets meeting the perimeter at five points: Eastpointe Way and Cross Pointe Drive on Donald Ross Road, Eastpointe Boulevard and Briarlake Drive on Hood Road, and Rossinch Drive on North Jog Road, which serves the Reserve. The main clubhouse is on Eastpointe Boulevard in the northeast, with the East Course around it. The Pointe and the West Course clubhouse site are on Crosspointe Drive near the middle, with the West Course to the west and south. The Reserve at Eastpointe is the northwest corner, by Jog and Donald Ross roads. The Briarwood condominiums are in the southwest by Hood Road, and the Pinewood condominiums are on Touchstone Place.`
+export const MAP_DESCRIPTION = `Eastpointe fills the block between Donald Ross Road on the north and Hood Road on the south, from North Jog Road on the west to Florida’s Turnpike on the east, with Interstate 95 just beyond. There are five road entrances: Eastpointe Way and Cross Pointe Drive on Donald Ross Road, Eastpointe Boulevard and Briarlake Drive on Hood Road, and Rossinch Drive on North Jog Road, which serves the Reserve. The main clubhouse is on Eastpointe Boulevard in the northeast, with the East Course around it. The Pointe and the West Course clubhouse site are on Crosspointe Drive near the middle, with the West Course to the west and south. The Reserve at Eastpointe is the northwest corner, by Jog and Donald Ross roads. The Briarwood condominiums are in the southwest by Hood Road, and the Pinewood condominiums are on Touchstone Place.`
 
 export const AREAS: { name: string; where: string; what: string }[] = [
-  { name: 'The original north and east', where: 'Eastpointe Boulevard, Eastpointe Way, Whispering Lakes Lane, Greensview and Sand Crane drives', what: 'The earliest plats, around the main clubhouse and the East Course. Single-family homes, with golf and lake lots throughout.' },
-  { name: 'Brandon Street and Bonnette Drive', where: 'The southeast, toward Hood Road', what: 'Single-family homes with a pocket of attached homes the county records as townhouses.' },
-  { name: 'Cross Pointe and Eastpointe Pines', where: 'The middle of the community, around The Pointe', what: 'The largest single plat: single-family homes with attached villas on Cross Pointe Drive and Touchstone Place.' },
+  { name: 'The original north and east', where: 'Eastpointe Boulevard, Eastpointe Way, Whispering Lakes Lane, Greensview and Sand Crane drives', what: 'The oldest part, around the main clubhouse and the East Course. Single-family homes, with golf and lake lots throughout.' },
+  { name: 'Brandon Street and Bonnette Drive', where: 'The southeast, toward Hood Road', what: 'Single-family homes with a pocket of attached homes.' },
+  { name: 'Cross Pointe and Eastpointe Pines', where: 'The middle of the community, around The Pointe', what: 'The largest single section: single-family homes with attached villas on Cross Pointe Drive and Touchstone Place.' },
   { name: 'Touchstone Place and Oak Knoll', where: 'The south and southwest, along the West Course', what: 'Single-family homes, attached homes and the 36 Pinewood condominium units.' },
   { name: 'Briarlake', where: 'The southwest corner by Hood Road', what: `Single-family homes on Briarlake Drive and the ${COUNTS.briarwoodCondos} Briarwood condominium units, usually the lowest prices in the live listings.` },
   { name: 'Reserve at Eastpointe', where: 'The northwest corner by North Jog Road', what: `${COUNTS.reserveLots} new single-family homesites by DiVosta on former club land.` },
@@ -149,12 +149,12 @@ export const AREAS: { name: string; where: string; what: string }[] = [
 export const HOME_TYPES: { type: string; known: string; check: string }[] = [
   {
     type: 'Single-family homes',
-    known: `${n(COUNTS.houses)} in county records, outside the Reserve. Most were built from the late 1970s through the 1980s, many on a fairway or a lake.`,
+    known: `There are ${n(COUNTS.houses)} outside the Reserve. Most were built from the late 1970s through the 1980s, many on a fairway or a lake.`,
     check: 'Roof age, windows and doors, plumbing and electrical updates, and whether renovations were permitted.',
   },
   {
     type: 'Villas and attached homes',
-    known: `${COUNTS.townhomes} parcels the county records as townhouses, in several pockets. Listings often call them villas or golf villas.`,
+    known: `There are ${COUNTS.townhomes} attached homes in several pockets. Listings often call them villas or golf villas.`,
     check: 'Which association maintains the roof and exterior, and what its reserves look like.',
   },
   {
@@ -164,7 +164,7 @@ export const HOME_TYPES: { type: string; known: string; check: string }[] = [
   },
   {
     type: 'Renovated homes',
-    known: 'Many of the older homes have been rebuilt inside, to very different standards. The feed does not flag renovations reliably.',
+    known: 'Many of the older homes have been rebuilt inside, to very different standards. Listings do not always say what was redone.',
     check: 'Permits for the work, and what was not replaced: roof, windows, drain lines.',
   },
   {
@@ -180,18 +180,18 @@ export const HOME_TYPES: { type: string; known: string; check: string }[] = [
 ]
 
 export const RESERVE_POINTS: { title: string; body: string }[] = [
-  { title: 'Builder and size', body: `DiVosta, a PulteGroup brand, announced 75 single-family homes. The county plat has ${COUNTS.reserveLots} homesites, which matches.` },
-  { title: 'Where it is', body: 'The northwest corner, on Dalrada Avenue, Cedarbank Lane, Queenston Road and Rossinch Drive. It is former club land: the old west driving range and tennis complex, which the county re-designated for homes on November 25, 2019.' },
-  { title: 'Status in county records', body: `As of ${REVIEWED.records}, the county classed ${COUNTS.reserveBuilt} of the ${COUNTS.reserveLots} lots as finished single-family homes, and ${COUNTS.reserveBuilderOwned} were still owned by the builder. County records lag closings by weeks, so ask us what is available now.` },
-  { title: 'The homes', body: 'Plans of roughly 2,000 to 3,600 square feet with two to five bedrooms, on the plans a new-home listing site showed in December 2026. Confirm plans and sizes with the builder.' },
-  { title: 'Membership', body: 'The club’s rule that new owners hold a Resident Social Membership applies here too. Press coverage of the builder’s announcement said the builder pays the initiation for its buyers. Get that in the purchase contract, and ask what a resale buyer pays.' },
+  { title: 'Builder and size', body: `DiVosta, a PulteGroup brand, announced 75 single-family homes, and there are ${COUNTS.reserveLots} homesites.` },
+  { title: 'Where it is', body: 'The northwest corner, on Dalrada Avenue, Cedarbank Lane, Queenston Road and Rossinch Drive. It is former club land: the old west driving range and tennis complex, which the county approved for homes on November 25, 2019.' },
+  { title: 'How far along it is', body: `As of ${REVIEWED.records}, ${COUNTS.reserveBuilt} of the ${COUNTS.reserveLots} homes were finished and ${COUNTS.reserveBuilderOwned} lots were still owned by the builder. Closings take weeks to show up in public records, so ask us what is available now.` },
+  { title: 'The homes', body: 'Plans run roughly 2,000 to 3,600 square feet with two to five bedrooms, as listed in December 2026. Confirm plans and sizes with the builder.' },
+  { title: 'Membership', body: 'The club’s rule that new owners hold a Resident Social Membership applies here too. News coverage said the builder pays the initiation for its buyers. Get that in the purchase contract, and ask what a resale buyer pays.' },
 ]
 
 export const NEW_VS_OLD: { topic: string; reserve: string; established: string }[] = [
   { topic: 'Age', reserve: 'Built from 2025', established: 'Mostly late 1970s through the 1980s' },
   { topic: 'Construction', reserve: 'Built to the current Florida Building Code, with a new roof and systems', established: 'Varies by home. Budget for roof, windows and plumbing unless already done' },
   { topic: 'Insurance', reserve: 'Usually easier to quote', established: 'Depends on roof age and updates; quote early' },
-  { topic: 'Lot and trees', reserve: 'Lots of about 0.16 to 0.22 acre in county records; new landscaping', established: 'Lot sizes vary; mature trees, and often golf or a lake behind' },
+  { topic: 'Lot and trees', reserve: 'Lots of about 0.16 to 0.22 acre; new landscaping', established: 'Lot sizes vary; mature trees, and often golf or a lake behind' },
   { topic: 'Price', reserve: 'The top of the community’s range', established: 'A wide range. See the live listings above' },
   { topic: 'Fees', reserve: 'HOA, a property owners association and club dues; confirm each', established: 'HOA, a property owners or condominium association and club dues; confirm each' },
 ]
@@ -199,15 +199,15 @@ export const NEW_VS_OLD: { topic: string; reserve: string; established: string }
 // ── Membership and costs ─────────────────────────────────────────────────
 
 export const MEMBERSHIP_SETTLED: string[] = [
-  'The club states that all new Eastpointe homeowners are required to hold a Resident Social Membership.',
-  'A full golf membership is optional. The club lists four categories: Full Golf, Young Executive (under 40), Summer and Resident Social.',
+  'All new Eastpointe homeowners are required to hold a Resident Social Membership.',
+  'A full golf membership is optional. There are four categories: Full Golf, Young Executive (under 40), Summer and Resident Social.',
   'Full Golf and Young Executive are open to non-residents as well as residents.',
-  'The club describes itself as member-owned. Its public pages do not say whether any part of what you pay to join is refundable.',
+  'The club is member-owned. Ask whether any part of what you pay to join comes back.',
   'Every owner also belongs to the Eastpointe Homeowners Association and to a property owners or condominium association.',
 ]
 
 export const CATEGORIES: { name: string; who: string; what: string }[] = [
-  { name: 'Resident Social', who: 'Required of new homeowners', what: 'The social side of the club: The Pointe, dining and club events. A club sheet for 2025–26 also allowed limited afternoon golf at a per-round fee. Confirm what the category includes this year.' },
+  { name: 'Resident Social', who: 'Required of new homeowners', what: 'The social side of the club: The Pointe, dining and club events. In 2025–26 it also allowed limited afternoon golf at a per-round fee. Confirm what the category includes this year.' },
   { name: 'Full Golf', who: 'Optional; residents and non-residents', what: 'Both courses and practice facilities, plus everything in the social membership.' },
   { name: 'Young Executive', who: 'Optional; under 40', what: 'A golf category for members under 40.' },
   { name: 'Summer', who: 'Optional; seasonal', what: 'Summer-season access. Ask the club what it covers this year.' },
@@ -219,17 +219,17 @@ export const COSTS: { group: string; items: { name: string; how: string }[] }[] 
     items: [
       { name: 'Club initiation fee', how: 'Charged for the Resident Social Membership, and a larger one if you choose golf. Ask whether any part is refundable.' },
       { name: 'Capital contributions', how: 'Ask whether the HOA, the property owners or condominium association, or the club collects one at closing.' },
-      { name: 'Prorations and transfer charges', how: 'Dues, fees and balances, as the estoppel certificates state them. Expect one certificate per association.' },
+      { name: 'Prorations and transfer charges', how: 'Dues, fees and balances, as the estoppel letters (each association’s statement of what is owed) show them. Expect one per association.' },
     ],
   },
   {
     group: 'Recurring',
     items: [
-      { name: 'Club dues', how: 'Annual dues for your category, part of which the club labels a capital charge.' },
-      { name: 'Food and beverage minimum', how: 'The club sheets show an annual minimum and a service charge on purchases.' },
+      { name: 'Club dues', how: 'Annual dues for your category, including a capital charge.' },
+      { name: 'Food and beverage minimum', how: 'Expect an annual minimum and a service charge on purchases.' },
       { name: 'HOA fee', how: 'The Eastpointe Homeowners Association covers security, roads, lakes, drainage and the perimeter.' },
       { name: 'POA or condominium fee', how: 'A second association fee that depends on the address. Condominium fees also cover the building.' },
-      { name: 'Golf extras', how: 'If you join for golf, the club sheets add a cart or trail plan.' },
+      { name: 'Golf extras', how: 'If you join for golf, there is also a cart or trail plan.' },
     ],
   },
   {
@@ -252,7 +252,7 @@ export const ADDRESS_QUESTIONS: string[] = [
   'Is any club or association capital project planned, and how would it be paid for?',
 ]
 
-export const FEE_DISCLAIMER = `Membership fees, dues and association fees change every year, and the club does not post its schedule on its public site. We print no amounts here. Ask us and we will request the current sheet for the category and address you are considering. Structure reviewed ${REVIEWED.facts}.`
+export const FEE_DISCLAIMER = `Membership fees, dues and association fees change every year, and the club does not post its schedule on its public site. We print no amounts here. Ask us and we will request the current sheet for the category and address you are considering. Checked ${REVIEWED.facts}.`
 
 // ── Location ─────────────────────────────────────────────────────────────
 
@@ -270,29 +270,29 @@ export const DISTANCES: { place: string; miles: string }[] = [
 export const COMPARE: { name: string; href?: string; where: string; golf: string; membership: string; homes: string; note: string }[] = [
   { name: 'BallenIsles', href: '/communities/ballen-isles', where: 'Palm Beach Gardens', golf: '54 holes on three courses', membership: 'Mandatory equity membership, in several categories', homes: 'Patio, single-family, estate and coach homes', note: 'More golf and a larger club, with an equity membership required of every owner.' },
   { name: 'Mirasol', href: '/communities/mirasol', where: 'Palm Beach Gardens', golf: 'Two 18-hole courses', membership: 'Mandatory; the category is tied to the home', homes: 'About 1,170 homes in 23 neighborhoods', note: 'A membership category that comes with the address, set before you buy.' },
-  { name: 'PGA National', href: '/communities/pga-national', where: 'Palm Beach Gardens', golf: 'Resort courses; the club is open to residents and non-residents', membership: 'Not required to own a home, as far as we can confirm; check the neighborhood', homes: 'Condos, townhomes and single-family homes in dozens of neighborhoods', note: 'The choice if you do not want any required club membership.' },
+  { name: 'PGA National', href: '/communities/pga-national', where: 'Palm Beach Gardens', golf: 'Resort courses; the club is open to residents and non-residents', membership: 'Not required to own a home, as far as we know; check the neighborhood', homes: 'Condos, townhomes and single-family homes in dozens of neighborhoods', note: 'The choice if you do not want any required club membership.' },
   { name: 'Ibis', href: '/communities/ibis', where: 'West Palm Beach', golf: 'Three courses by the Nicklaus family', membership: 'Required, in one of several golf or tennis options', homes: 'See our Ibis page', note: 'More golf, in a larger community farther south and west.' },
-  { name: 'Old Marsh', where: 'Palm Beach Gardens, next door on the west', golf: '18 holes by Pete Dye', membership: 'Owners are required to apply for equity membership, per a club sheet for 2025–26', homes: 'Single-family homes only, fewer than 200', note: 'A small, golf-only club. A very different commitment from a social membership.' },
-  { name: 'Frenchman’s Reserve', where: 'Palm Beach Gardens', golf: '18 holes by Arnold Palmer', membership: 'Reported as mandatory equity membership; we have not confirmed it with the club', homes: 'Not checked for this guide', note: 'One course, east of Interstate 95 on Hood Road.' },
+  { name: 'Old Marsh', where: 'Palm Beach Gardens, next door on the west', golf: '18 holes by Pete Dye', membership: 'Owners are required to apply for equity membership, under a 2025–26 club sheet', homes: 'Single-family homes only, fewer than 200', note: 'A small, golf-only club. A very different commitment from a social membership.' },
+  { name: 'Frenchman’s Reserve', where: 'Palm Beach Gardens', golf: '18 holes by Arnold Palmer', membership: 'Reported to be a mandatory equity membership; ask the club', homes: 'Ask us', note: 'One course, east of Interstate 95 on Hood Road.' },
 ]
 
-export const COMPARE_PGA = 'Eastpointe versus PGA National comes down to the membership. At Eastpointe a new owner joins the club at the social level, and the 36 holes are private. PGA National is a much larger resort community where, as far as we can confirm, a home does not require a club membership, and its courses are shared with resort guests. Buyers who want a private club at a lower commitment tend to look at Eastpointe. Buyers who want no club obligation look at PGA National.'
+export const COMPARE_PGA = 'Eastpointe versus PGA National comes down to the membership. At Eastpointe a new owner joins the club at the social level, and the 36 holes are private. PGA National is a much larger resort community where, as far as we know, a home does not require a club membership, and its courses are shared with resort guests. Buyers who want a private club at a lower commitment tend to look at Eastpointe. Buyers who want no club obligation look at PGA National.'
 
 // ── FAQs ──────────────────────────────────────────────────────────────────
 
 export const FAQS: { q: string; a: string }[] = [
-  { q: 'Is membership mandatory in Eastpointe?', a: 'Yes, for new owners. The club states that all new Eastpointe homeowners are required to hold a Resident Social Membership. Confirm in writing that it applies to the address you are buying and what it costs this year.' },
+  { q: 'Is membership mandatory in Eastpointe?', a: 'Yes, for new owners: all new Eastpointe homeowners are required to hold a Resident Social Membership. Confirm in writing that it applies to the address you are buying and what it costs this year.' },
   { q: 'Do I have to purchase a golf membership?', a: 'No. The required category is Resident Social. Full Golf is optional, and so are the Young Executive and Summer categories.' },
   { q: 'How much does Eastpointe membership cost?', a: 'The club does not post a fee schedule on its public site, and the figures change every year, so we do not print them. Ask us and we will request the current sheet. Expect an initiation fee, annual dues with a capital portion, and a food and beverage minimum.' },
   { q: 'How many golf courses does Eastpointe have?', a: 'Two private 18-hole courses. The East is par 72 and 7,011 yards, restored in 2025. The West is par 70 and 6,068 yards, credited to Tom Fazio.' },
   { q: 'What is The Pointe?', a: 'The club’s second clubhouse, beside the West Course. It was announced as a $12 million project and had its grand opening in June 2023. It has resort-style pools, a fitness center of about 8,000 square feet, and The Bistro restaurant.' },
-  { q: 'What types of homes are available?', a: `Single-family homes, attached villas and townhomes, and condominiums in Briarwood and Pinewood. County records show about ${n(COUNTS.residences)} residences. Most date from the late 1970s and 1980s.` },
+  { q: 'What types of homes are available?', a: `Single-family homes, attached villas and townhomes, and condominiums in Briarwood and Pinewood. There are about ${n(COUNTS.residences)} homes in all. Most date from the late 1970s and 1980s.` },
   { q: 'Are there newer construction homes?', a: 'Yes, in the Reserve at Eastpointe, where DiVosta began building in 2025. Elsewhere a few older homes have been rebuilt.' },
   { q: 'What is Reserve at Eastpointe?', a: `A neighborhood of ${COUNTS.reserveLots} new single-family homesites by DiVosta in the northwest corner of the community, on land that was the club’s west driving range and tennis complex.` },
   { q: 'How much are HOA fees?', a: 'There is more than one. Every owner pays the Eastpointe Homeowners Association, plus a property owners association or a condominium association, plus club dues. Amounts differ by address and change yearly, so we confirm them for the specific home.' },
-  { q: 'Is Eastpointe gated?', a: 'Yes. The association names gates on Donald Ross Road and Hood Road, and the homeowners association is responsible for security. We have not confirmed the staffing hours at each gate.' },
-  { q: 'Can homeowners rent their properties?', a: 'The Eastpointe Homeowners Association handles lease approvals, and a condominium or property owners association may add its own limits. The rules are not published, so get the current lease rules for the address before you buy with renting in mind.' },
-  { q: 'How does Eastpointe compare with PGA National?', a: 'Eastpointe is a private club community where new owners must join at the social level. PGA National is a larger resort community where, as far as we can confirm, owning a home does not require a club membership.' },
+  { q: 'Is Eastpointe gated?', a: 'Yes, with gates on Donald Ross Road and Hood Road. The homeowners association handles security. Ask us about staffing hours at each gate.' },
+  { q: 'Can homeowners rent their properties?', a: 'The Eastpointe Homeowners Association handles lease approvals, and a condominium or property owners association may add its own limits. The rules are not posted publicly, so get the current lease rules for the address before you buy with renting in mind.' },
+  { q: 'How does Eastpointe compare with PGA National?', a: 'Eastpointe is a private club community where new owners must join at the social level. PGA National is a larger resort community where, as far as we know, owning a home does not require a club membership.' },
   { q: 'How far is Eastpointe from the beach and airport?', a: 'About 6.5 miles to Juno Beach Park and about 16 miles to Palm Beach International Airport by road, measured from the main clubhouse. Interstate 95 is about 2.5 miles away at Donald Ross Road.' },
 ]
 

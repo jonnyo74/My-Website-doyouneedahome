@@ -146,7 +146,7 @@ function EntryBody({ s }: { s: StreetEntry }) {
       {watched && (
         <p className="mt-3 text-sm">
           <a href="#street-watch" className={textLink}>
-            {watched.sales.length} recorded sales in Street Watch →
+            {watched.sales.length} sales in Street Watch →
           </a>
         </p>
       )}
@@ -159,14 +159,14 @@ function EntryBody({ s }: { s: StreetEntry }) {
   )
 }
 
-function SalesRows({ sales }: { sales: WatchSale[] }) {
+function SalesRows({ sales, street }: { sales: WatchSale[]; street: string }) {
   return (
     <>
       <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
         {sales.map((r) => (
           <li key={`${r.number}-${r.date}`} className="px-4 py-3 text-sm leading-6">
             <p className="flex flex-wrap justify-between gap-x-4">
-              <span className="font-semibold text-slate-900">Number {r.number}</span>
+              <span className="font-semibold text-slate-900">{r.number} {street}</span>
               <span className="font-semibold text-slate-900">{money(r.price)}</span>
             </p>
             <p className="text-slate-600">
@@ -300,7 +300,7 @@ export default function MirasolLanding() {
           <p className={eyebrow}>Live MLS feed · Mirasol only</p>
           <h2 id="mi-listings" className={h2}>Mirasol homes for sale now</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Active listings on Mirasol’s village streets, including those the MLS files under a village or county plat
+            Every active listing on Mirasol’s village streets, including homes listed under just a village
             name. Mirabella and other neighbors outside Mirasol’s club and association are left out.
           </p>
           <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all Mirasol homes in the full search →</ExtLink>
@@ -341,8 +341,8 @@ export default function MirasolLanding() {
           <p className={eyebrow}>{HOMES_TOTAL.toLocaleString('en-US')} homes · {STREETS.length} entries</p>
           <h2 id="mi-map" className={h2}>Mirasol street map and guide</h2>
           <p className={lead}>
-            Shaded shapes are the county’s recorded lots. Select a label to open that street’s entry. Gold marks the six
-            this guide starts with. The clubhouse pin is approximate, placed on the club’s parcel.
+            Shaded shapes are the homesites. Select a label to open that street’s entry. Gold marks the six
+            this guide starts with. The clubhouse pin is approximate.
           </p>
           <div className="mt-8">
             <MirasolMapLazy streets={mapStreets} />
@@ -375,15 +375,15 @@ export default function MirasolLanding() {
           <div id="street-guide" className="mt-14 scroll-mt-24">
             <h3 className={h3}>Which streets to tour</h3>
             <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-              Filter by what matters to you, then open a street. Distances are along county roads, not straight lines, and
-              say nothing about sidewalks or cart paths. Home sizes come from a sample of county records. Golf counts are a
-              floor: they include only lots measured close to mapped play.
+              Filter by what matters to you, then open a street. Distances follow the roads, not straight lines, and
+              say nothing about sidewalks or cart paths. Home sizes come from a sample of homes. Golf counts include only
+              lots right next to the course, so more may have a golf view.
             </p>
             <div className="mt-6">
               <StreetDirectory entries={entries} priorities={priorities} />
             </div>
             <p className="mt-4 text-xs leading-6 text-slate-500">
-              The club reports 23 neighborhoods. We list county streets, which makes {STREETS.length} entries with Vizcaya
+              The club counts 23 neighborhoods. We go street by street, which makes {STREETS.length} entries with Vizcaya
               Estates and Villa Vizcaya shown separately. Mirabella, Portofino at Mirasol and Mirasol Walk are not included.
             </p>
           </div>
@@ -391,8 +391,7 @@ export default function MirasolLanding() {
           <div id="vizcaya" className="mt-12 scroll-mt-24">
             <h3 className={h3}>Vizcaya Estates and Villa Vizcaya</h3>
             <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-              Two names that are easy to confuse, side by side near the Mirasol Way gate. County streets and home counts
-              separate them.
+              Two names that are easy to confuse, side by side near the Mirasol Way gate. Here is how they differ.
             </p>
             <ScrollTable label="Vizcaya Estates and Villa Vizcaya compared" className="mt-5">
               <table className="w-full bg-white [&_td]:!px-3 [&_th]:!px-3 sm:[&_td]:!px-5 sm:[&_th]:!px-5">
@@ -429,7 +428,7 @@ export default function MirasolLanding() {
                 ))}
               </dl>
               <p className="mt-4 text-sm leading-7 text-slate-600">
-                About {PRESERVE_ACRES} acres of mapped preserve parcels sit on the county rolls inside Mirasol’s plats; the
+                Mirasol has about {PRESERVE_ACRES} acres of mapped preserve land, and the
                 club puts total habitat and preserve at about 850 acres. Access to each facility depends on the membership
                 category.
               </p>
@@ -544,7 +543,7 @@ export default function MirasolLanding() {
               </ul>
             </div>
             <div className={card}>
-              <h3 className="font-serif text-xl font-semibold text-slate-900">What the membership office must confirm for the home</h3>
+              <h3 className="font-serif text-xl font-semibold text-slate-900">What to confirm with the membership office</h3>
               <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-700">
                 {CONFIRM.map((q) => <li key={q}>{q}</li>)}
               </ol>
@@ -634,9 +633,9 @@ export default function MirasolLanding() {
             <div id="street-watch" className="scroll-mt-24">
               <h3 className={h3}>Mirasol Street Watch</h3>
               <p className="mt-2 text-sm leading-7 text-slate-600">
-                <strong>{CURRENT.label}.</strong> Sales over $100,000 recorded {day(CURRENT.from)} to {day(CURRENT.to)} on
-                three streets, from Property Appraiser records. A recorded price can differ from a reported closing price, and
-                a deed shows nothing about condition, furnishings or what was paid to the club.
+                <strong>{CURRENT.label}.</strong> Sales over $100,000 from {day(CURRENT.from)} to {day(CURRENT.to)} on
+                three streets. Prices come from Property Appraiser deed records, so they can differ from a reported closing
+                price, and a deed shows nothing about condition, furnishings or what was paid to the club.
               </p>
               {CURRENT.comparisons.map((c) => (
                 <div key={c.title} className="mt-5 rounded-2xl border-l-4 border-report-gold bg-white p-5 shadow-card">
@@ -655,7 +654,7 @@ export default function MirasolLanding() {
                       {w.street}: {w.sales.length} sales
                     </summary>
                     <p className="mb-3 mt-3 text-sm leading-7 text-slate-700">{w.read}</p>
-                    <SalesRows sales={w.sales} />
+                    <SalesRows sales={w.sales} street={w.street} />
                     <p className="mt-3 text-sm">
                       <InquiryLink type="street-sales" address={w.street} className={textLink}>I own on {w.street}: what is comparable? →</InquiryLink>
                     </p>

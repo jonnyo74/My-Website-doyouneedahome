@@ -83,10 +83,10 @@ export const QUICK_FACTS: Fact[] = [
   { label: 'Homes', value: '82 private homes in the Eagle Tree residential community', source: 'Association; county parcel records' },
   { label: 'Collections', value: `Villas (${COUNTS.villas.count}), Residences (${COUNTS.residences.count}) and Estates (${COUNTS.estates.count} lots on Bald Eagle Drive), plus one larger lot on White Pelican Way`, source: 'Association; county parcel records' },
   { label: 'Developer', value: 'Ritz-Carlton Development Corporation, 2002 through 2006', source: 'Association' },
-  { label: 'Golf', value: '18-hole Jack Nicklaus Signature course, par 72. The club publishes 7,531 yards', source: 'Club; Nicklaus Design' },
-  { label: 'Membership', value: 'Optional. The association says homeowners are not required to join the adjoining club', source: 'Association (Golf page and information package)' },
+  { label: 'Golf', value: '18-hole Jack Nicklaus Signature course, par 72, 7,531 yards by the club’s figure', source: 'Club; Nicklaus Design' },
+  { label: 'Membership', value: 'Optional. Homeowners do not have to join the adjoining club', source: 'Association (Golf page and information package)' },
   { label: 'Home management', value: 'Residential coordinators and engineers who work for the property owners’ association', source: 'Association' },
-  { label: 'Security', value: 'Attended gate around the clock; the package describes additional gates on two of the three home streets', source: 'Association information package, 2019' },
+  { label: 'Security', value: 'Attended gate around the clock, with more gates on two of the three home streets', source: 'Association information package, 2019' },
 ]
 
 export const HERO_POINTS = [
@@ -105,14 +105,14 @@ export const HERO_POINTS = [
 export const IDENTITY: { name: string; what: string; who: string }[] = [
   { name: 'Eagle Tree', what: 'The residential community: the 82 homes, their streets, gates and association services. The association takes the name from the eagles that nest in the preserves.', who: 'Eagle Tree Property Owners’ Association' },
   { name: 'Trump National Golf Club Jupiter', what: 'The adjoining private club: golf course, practice grounds, clubhouse, dining, spa, fitness, tennis and pool.', who: 'The club, under its own membership terms' },
-  { name: 'The Ritz-Carlton Golf Club & Spa, Jupiter', what: 'The former name. Older listings, plats and articles still use it, and the town’s planning records call the project Ritz Carlton PUD.', who: 'Historic. Ritz-Carlton no longer manages the club or the homes' },
+  { name: 'The Ritz-Carlton Golf Club & Spa, Jupiter', what: 'The former name. Older listings and articles still use it.', who: 'Historic. Ritz-Carlton no longer manages the club or the homes' },
 ]
 
 export const TIMELINE: { year: string; event: string }[] = [
-  { year: '2001', event: 'The Town of Jupiter approves the planned development, about 284 acres, still carried in town records as Ritz Carlton PUD.' },
+  { year: '2001', event: 'The Town of Jupiter approves the planned community, about 284 acres.' },
   { year: '2002', event: 'The Jack Nicklaus Signature course opens in the fall. Nicklaus Design calls it the first Signature course for a Ritz-Carlton residential golf development.' },
   { year: '2002–2006', event: 'The Ritz-Carlton Development Corporation builds the homes.' },
-  { year: '2010', event: 'The town’s records show 17 condominium units changed to fee-simple home lots.' },
+  { year: '2010', event: '17 condominium units are changed into individually owned home lots.' },
   { year: '2012', event: 'Marriott Vacations Worldwide completes the sale of the golf course, clubhouse and spa formerly operated as The Ritz-Carlton Golf Club & Spa. The club has since operated as Trump National Golf Club Jupiter.' },
   { year: '2014', event: 'Ritz-Carlton management agreements with the Eagle Tree property owners’ and condominium associations end, effective September 12.' },
   { year: 'Today', event: 'The property owners’ association employs its own community management, residential coordinators and engineers.' },
@@ -130,7 +130,7 @@ export const MAP_PINS = [
   { n: 4, label: 'Practice range' },
 ]
 
-export const MAP_DESCRIPTION = `Eagle Tree is on the north side of Donald Ross Road, between Alternate A1A on the west and The Bear’s Club on the east, with Frederick Small Road along the north. You enter from Donald Ross Road at an entrance shared with The Bear’s Club and follow Trump National Boulevard north. The clubhouse, pool and tennis courts sit on Eagle Tree Terrace in the south-central part, with the practice range just north of them. Farther up, the road splits to the three home streets. White Pelican Way runs south to the Villas, which have water on both sides. Red Hawk Drive runs northeast to the Residences, bordered by lakes. Bald Eagle Drive runs due north to the Estates. A preserve separates the Villas from the Estates, and golf land surrounds all three. Condominium parcels, drawn with dashed outlines, are not among the 82 homes. Night Hawk Drive connects to Alternate A1A.`
+export const MAP_DESCRIPTION = `Eagle Tree is on the north side of Donald Ross Road, between Alternate A1A on the west and The Bear’s Club on the east, with Frederick Small Road along the north. You enter from Donald Ross Road at an entrance shared with The Bear’s Club and follow Trump National Boulevard north. The clubhouse, pool and tennis courts sit on Eagle Tree Terrace in the south-central part, with the practice range just north of them. Farther up, the road splits to the three home streets. White Pelican Way runs south to the Villas, which have water on both sides. Red Hawk Drive runs northeast to the Residences, bordered by lakes. Bald Eagle Drive runs due north to the Estates. A preserve separates the Villas from the Estates, and golf land surrounds all three. Condominiums, drawn with dashed outlines, are not among the 82 homes. Night Hawk Drive connects to Alternate A1A.`
 
 export const PROXIMITY: string[] = [
   'Villas: closest of the three to the clubhouse as the crow flies, though the drive goes around by the street.',
@@ -170,13 +170,12 @@ export const COLLECTIONS: Collection[] = [
     lots: lotLine(COUNTS.villas),
     lead: 'The smallest collection and the easiest to lock and leave. The association describes homes on lots of at least 10,000 square feet, looking across the 9th and 12th fairways.',
     points: [
-      'The county plats them separately, as Eagle Tree Villas PUD.',
       'Water runs along both sides of the street, so many rear yards face lake and golf rather than another house.',
-      'The one recorded villa sale in our window lists 4,215 sq ft, well above the published range. Measure the home you are buying, not the collection.',
+      'The one villa sale in our sales period lists 4,215 sq ft, well above the published range. Measure the home you are buying, not the collection.',
     ],
     check: [
       'Whether the home has a pool, courtyard or guest space: these vary by home and are not published for the collection.',
-      'Which side of White Pelican Way it sits on. The south end of the street borders condominium parcels.',
+      'Which side of White Pelican Way it sits on. The south end of the street borders condominiums.',
       'Garage count and guest parking.',
     ],
     images: [{ file: 'aerial-villas', alt: 'County aerial view of the Villas along White Pelican Way, with lakes on both sides and fairways beyond' }],
@@ -193,11 +192,11 @@ export const COLLECTIONS: Collection[] = [
     lead: 'The largest collection by count. The association calls them 34 unique homes with large pool areas and patios with cabanas.',
     points: [
       'Lakes border both flanks of Red Hawk Drive and the cul-de-sac at its northeast end.',
-      'Closed sales on file list roughly 4,100 to 4,350 sq ft.',
+      'Recent sales list roughly 4,100 to 4,350 sq ft.',
       'Association design rules set a minimum enclosed area of 2,600 sq ft for a one-story home and 3,200 for two stories.',
     ],
     check: [
-      'Floor plan: no official plan names are published, so compare the actual drawings and layout.',
+      'Floor plan: there are no standard plan names to go by, so compare the actual drawings and layout.',
       'Whether the cabana is a guest suite with a bath or an open pavilion.',
       'Lake bank, view corridor and which hole you see.',
     ],
@@ -209,14 +208,14 @@ export const COLLECTIONS: Collection[] = [
     name: 'The Estates',
     street: 'Bald Eagle Drive',
     count: `${COUNTS.estates.count} lots on Bald Eagle Drive`,
-    livingArea: 'The largest homes; closed sales on file list about 5,600 sq ft',
+    livingArea: 'The largest homes; recent sales list about 5,600 sq ft',
     bedrooms: 'Up to 6 (association); recent sales list 4 and 5',
     lots: lotLine(COUNTS.estates),
     lead: 'The association describes the Estates as the largest homes in the community, with four-car garages and views of the 8th and 5th fairways.',
     points: [
       'A single straight street running north from the preserve, with golf on both sides of the block.',
       'Association design rules set a minimum enclosed area of 2,600 sq ft for a one-story home and 4,000 for two stories, with a two-story, 35-foot limit and garage doors turned away from the street.',
-      `The county shows ${COUNTS.estates.count} lots on Bald Eagle Drive. One larger lot on White Pelican Way, outside the Villas plat, makes up the 82; ask the association which fee class it carries.`,
+      `There are ${COUNTS.estates.count} lots on Bald Eagle Drive. One larger lot on White Pelican Way, separate from the Villas, brings the total to 82; ask the association which fee class it carries.`,
     ],
     check: [
       'Golf frontage by hole, setbacks and where errant shots land.',
@@ -251,10 +250,10 @@ export const MARKET_ROWS: { label: string; key: 'all' | 'villas' | 'residences' 
 ]
 
 export const MARKET_NOTES: string[] = [
-  `${MARKET.all.count} closed MLS sales is a small sample. One sale moves every figure, so no appreciation rate or trend is claimed.`,
+  `${MARKET.all.count} closed MLS sales is a small sample. One sale moves every figure, so read these figures as a guide, not a trend.`,
   `By year: ${MARKET.byYear.map((y) => `${y.year}, ${y.count} ${y.count === 1 ? 'sale' : 'sales'}`).join('; ')}.`,
   'Days on market leaves out any listing entered after the home had already sold.',
-  'Private and off-market transfers may not appear. We can check county deed records for a specific home.',
+  'Private and off-market transfers may not appear. We can look up the sale history of a specific home.',
 ]
 
 /** Where a county record and an MLS entry differ, printed on that sold card. Keyed by MLS number. */
@@ -293,10 +292,10 @@ export const SERVICES: { title: string; note: string; items: string[] }[] = [
   },
   {
     title: 'Confirm before you rely on it',
-    note: 'Not settled by the material we read',
+    note: 'Questions for the association',
     items: [
       'Which of these services are offered today, and at what rate',
-      'Whether any service depends on club membership: none was stated to',
+      'Whether any service depends on club membership',
       'Response times, after-hours coverage and what a vacant-home visit checks',
       'Your insurer’s own inspection requirements for an unoccupied home',
     ],
@@ -312,10 +311,10 @@ export const GOLF_TABLE: { row: string; value: string }[] = [
   { row: 'Designer', value: 'Jack Nicklaus; a Nicklaus Signature course' },
   { row: 'Opened', value: 'Fall 2002' },
   { row: 'Holes and par', value: '18 holes, par 72' },
-  { row: 'Length', value: 'The club publishes 7,531 yards. Nicklaus Design lists 7,178 at opening, and the longest hole-by-hole figures on the club’s course tour add to less. Ask for the current scorecard' },
+  { row: 'Length', value: 'Published figures differ: the club says 7,531 yards and Nicklaus Design lists 7,178 at opening. Ask for the current scorecard' },
   { row: 'Tees', value: 'The club says five tee placements; the association says four' },
   { row: 'Features', value: 'An island green at the 11th and revetted bunkers' },
-  { row: 'Turf and environment', value: 'The club says its grasses were developed for the local climate and that the course was certified by Audubon in 2006. Current certification not confirmed' },
+  { row: 'Turf and environment', value: 'The club says its grasses were developed for the local climate and that the course was certified by Audubon in 2006. Ask whether the certification is current' },
 ]
 
 export const PRACTICE: string[] = [
@@ -350,18 +349,18 @@ export const MEMBERSHIP_OPEN: string[] = [
 ]
 
 export const RECIPROCAL: string[] = [
-  'The club advertises access for members to 18 Trump Golf properties in the United States and abroad, naming Turnberry, Doral and Bedminster among them. Other club pages count the portfolio differently.',
-  'No terms are published. Do not assume visits are unlimited or complimentary: ask which categories qualify, how to reserve, what each visit costs, whether guests may come, and which properties restrict access.',
+  'The club advertises access for members to 18 Trump Golf properties in the United States and abroad, naming Turnberry, Doral and Bedminster among them. The count varies from page to page.',
+  'Do not assume visits are unlimited or complimentary: ask which categories qualify, how to reserve, what each visit costs, whether guests may come, and which properties restrict access.',
   'Trump International Golf Club in West Palm Beach is a separate club. Membership at one is not membership at the other.',
 ]
 
 // ── Clubhouse, resort amenities, guest rooms ─────────────────────────────
 
 export const AMENITIES: { title: string; body: string }[] = [
-  { title: 'Clubhouse', body: 'A large Mediterranean-style clubhouse. The club’s own pages give 65,000 and 68,000 sq ft.' },
+  { title: 'Clubhouse', body: 'A large Mediterranean-style clubhouse of roughly 65,000 to 68,000 sq ft.' },
   { title: 'Dining', body: 'The club names The Dining Room, The Members’ Lounge, a Private Dining Room, The Men’s Grille, Nineteen and the Oasis Bar & Grill. The association also mentions The Tern for breakfast and lunch. Ask which are open now and in which season.' },
   { title: 'Pool', body: 'A resort-style pool with eight cabanas, two hot tubs, a children’s wading pool, a grill courtyard with a chef and a hammock lounge.' },
-  { title: 'Tennis', body: 'Lighted Har-Tru courts with lessons and cardio clinics in season. The club publishes no court count.' },
+  { title: 'Tennis', body: 'Lighted Har-Tru courts with lessons and cardio clinics in season. Ask how many courts there are.' },
   { title: 'Fitness', body: 'A fitness center and motion studio with trainers and classes such as barre, spin, Pilates, yoga and tai chi.' },
   { title: 'The Spa', body: 'For members: about 15,000 sq ft with ten treatment rooms including a couples suite, hair and nail salon, jacuzzis, steam and sauna.' },
   { title: 'Children', body: 'The Trumpeteers day program, Friday and Saturday kids’ nights and camps. Confirm hours and ages.' },
@@ -369,10 +368,10 @@ export const AMENITIES: { title: string; body: string }[] = [
 ]
 
 export const PICKLEBALL_NOTE =
-  'Pickleball: the club’s amenity pages we read do not list it. The town’s project list shows an approved site plan amendment adding four pickleball courts, one tennis ball court and parking changes. Approval is not construction, so ask what exists today.'
+  'Pickleball is not on the club’s amenity list. The town has approved adding four pickleball courts, one tennis ball court and parking changes. Approval is not construction, so ask what exists today.'
 
 export const GUEST_ROOMS: { title: string; body: string }[] = [
-  { title: 'Club guest villas', body: 'The club describes four guest villas of about 800 sq ft and one guest suite of about 1,777 sq ft, with views of the 18th hole, for members and their guests. Rates, minimum stays and booking priority are not published.' },
+  { title: 'Club guest villas', body: 'The club describes four guest villas of about 800 sq ft and one guest suite of about 1,777 sq ft, with views of the 18th hole, for members and their guests. Ask about rates, minimum stays and booking priority.' },
   { title: 'Eagle Tree Villas are different', body: 'The Villas on White Pelican Way are private homes you own. They are not the club’s guest villas.' },
   { title: 'Condominium and residence-club units', body: 'The project also has a condominium side, including fractional interests under its own association, now marketed as Timbers Jupiter. Neither those units nor the club’s guest rooms are counted in the 82 homes.' },
 ]
@@ -420,7 +419,7 @@ export const COSTS: { group: string; items: { name: string; how: string }[] }[] 
     group: 'The home',
     items: [
       { name: 'Property taxes', how: 'Estimate from your price: the assessment resets after a sale, and homestead rules depend on your residency.' },
-      { name: 'Insurance and flood', how: `Quote the address. The county’s flood layer places all 82 home lots in zone X, which is not a promise that a home cannot flood.` },
+      { name: 'Insurance and flood', how: `Quote the address. All 82 home lots are in FEMA flood zone X, which is not a promise that a home cannot flood.` },
       { name: 'Upkeep', how: 'Roof, windows, pool, mechanical systems, interior care and anything the association does not maintain.' },
     ],
   },
@@ -449,8 +448,8 @@ export const DUE_DILIGENCE: { item: string; ask: string }[] = [
 ]
 
 export const TOWN_FILINGS: string[] = [
-  'Under review when read on December 4, 2026: a change of land use and zoning to commercial on about 4 acres at 108 Night Hawk Drive, with a planned development amendment and site plan for a four-story office building at 110 Night Hawk Drive. Night Hawk Drive is the side that connects to Alternate A1A.',
-  'Approved: a site plan amendment at the club adding pickleball courts and changing parking.',
+  'Proposed, and under review as of December 4, 2026: changing about 4 acres at 108 Night Hawk Drive to commercial use, and a four-story office building at 110 Night Hawk Drive. Night Hawk Drive is the side that connects to Alternate A1A.',
+  'Approved, which does not mean built: adding pickleball courts at the club and changing parking.',
   'Status changes. Check the town’s project list before you sign.',
 ]
 
@@ -469,13 +468,13 @@ export interface ClubRow {
 export const COMPARE: ClubRow[] = [
   { name: 'Trump National Jupiter & Eagle Tree', where: 'Jupiter, Donald Ross Road at Alternate A1A', golf: 'Nicklaus Signature, 18 holes', membership: 'Optional for homeowners', homes: '82 homes in three collections', water: 'Lakes and preserve; no marina' },
   { name: 'The Bear’s Club', href: '/communities/bears-club', where: 'Jupiter, next door to the east', golf: 'Nicklaus: 18 holes and a nine-hole par-3', membership: 'Required with ownership; private, non-equity club', homes: 'Custom estates, golf villas and cottages', water: 'Lakes and preserve; no marina' },
-  { name: 'Admirals Cove', href: '/communities/admirals-cove', where: 'Jupiter', golf: '45 holes', membership: 'Required with ownership; member-owned equity club', homes: '893 homes by the property owners’ count', water: 'Marina, canals and Intracoastal access' },
+  { name: 'Admirals Cove', href: '/communities/admirals-cove', where: 'Jupiter', golf: '45 holes', membership: 'Required with ownership; member-owned equity club', homes: '893 homes', water: 'Marina, canals and Intracoastal access' },
   { name: 'Frenchman’s Creek', href: '/communities/frenchmans-creek', where: 'Palm Beach Gardens, across Donald Ross Road', golf: 'Two 18-hole courses', membership: 'Mandatory equity membership', homes: 'Townhomes to custom estates', water: 'Some canal homes; oceanfront Beach Club in Juno Beach' },
-  { name: 'Frenchman’s Reserve', where: 'Palm Beach Gardens, Hood Road', golf: 'Arnold Palmer Signature, 18 holes', membership: 'Equity, in full golf and social or sport forms', homes: 'Confirm by home', water: 'Inland; no marina' },
+  { name: 'Frenchman’s Reserve', where: 'Palm Beach Gardens, Hood Road', golf: 'Arnold Palmer Signature, 18 holes', membership: 'Equity, in full golf and social or sport forms', homes: 'Ask by home', water: 'Inland; no marina' },
   { name: 'Old Palm', where: 'Palm Beach Gardens, east of the Turnpike', golf: 'Raymond Floyd, 18 holes, plus a par-3 course', membership: 'Member-owned equity club. Confirm ownership terms', homes: 'Golf cottages to custom estates', water: 'Lake settings; no marina' },
   { name: 'Panther National', href: '/communities/panther-national', where: 'Palm Beach Gardens, in Avenir, farther west', golf: 'Jack Nicklaus and Justin Thomas: 18 holes and a par-3', membership: 'Required with ownership, subject to approval and fees', homes: 'New and recent contemporary homes and homesites', water: 'Inland; no marina' },
   { name: 'The Loxahatchee Club', href: '/communities/loxahatchee-club', where: 'Jupiter', golf: 'Jack Nicklaus, 18 holes', membership: 'Required with ownership', homes: 'See our guide', water: 'No marina' },
-  { name: 'Jonathan’s Landing', href: '/communities/jonathans-landing', where: 'Jupiter, near the Intracoastal', golf: 'Three courses', membership: 'Golf and marina memberships optional, per its property owners', homes: '27 villages, condominiums to estates', water: 'Marina and Intracoastal homes' },
+  { name: 'Jonathan’s Landing', href: '/communities/jonathans-landing', where: 'Jupiter, near the Intracoastal', golf: 'Three courses', membership: 'Golf and marina memberships optional', homes: '27 villages, condominiums to estates', water: 'Marina and Intracoastal homes' },
   { name: 'Jupiter Country Club', href: '/communities/jupiter-country-club', where: 'Jupiter, Indiantown Road west of the Turnpike', golf: 'One 18-hole course, now being reimagined', membership: 'Required with ownership', homes: 'Single-family homes and condominiums', water: 'No marina' },
 ]
 
@@ -523,7 +522,7 @@ export const FAQS: { q: string; a: string }[] = [
   { q: 'Is Eagle Tree the same place as Trump National Jupiter?', a: 'They are two parts of one development. Eagle Tree is the residential community of 82 homes with its own property owners’ association. Trump National Golf Club Jupiter is the adjoining private club.' },
   { q: 'Who originally developed the community?', a: 'The Ritz-Carlton Development Corporation built the homes from 2002 through 2006. The club opened as The Ritz-Carlton Golf Club & Spa, Jupiter.' },
   { q: 'Is Ritz-Carlton still involved?', a: 'No. The club changed hands in 2012, and the Ritz-Carlton management agreements with the Eagle Tree associations ended in September 2014.' },
-  { q: 'How many homes are in Eagle Tree?', a: '82 private homes, by the association’s count, which matches the county’s single-family parcels in the community.' },
+  { q: 'How many homes are in Eagle Tree?', a: 'There are 82 private homes.' },
   { q: 'What are the three home collections?', a: 'The Villas on White Pelican Way, the Residences on Red Hawk Drive and the Estates on Bald Eagle Drive.' },
   { q: 'Where are the Villas?', a: `On White Pelican Way, between two bodies of water south of the preserve. There are ${COUNTS.villas.count}, about 2,100 to 2,950 sq ft by the association’s description.` },
   { q: 'What are the Red Hawk Drive homes like?', a: `The ${COUNTS.residences.count} Residences, about 3,600 to 4,500 sq ft, mostly four or five bedrooms with a first-floor primary suite, with large pool areas and cabana patios.` },
@@ -531,16 +530,16 @@ export const FAQS: { q: string; a: string }[] = [
   { q: 'Is club membership mandatory?', a: 'No. The association states there is no requirement for a homeowner to belong to the adjoining golf club.' },
   { q: 'Can I buy a home without joining the club?', a: 'Yes. Owning a home does not by itself give you golf, dining, spa, fitness, tennis or pool use at the club. Those come with a membership the club must approve.' },
   { q: 'What membership categories are listed?', a: 'Full Golf, Junior Golf (under 40), Corporate and Social & Spa. Social & Spa includes limited golf access.' },
-  { q: 'What are the initiation fees?', a: 'The club does not publish them on its membership page, and figures posted elsewhere can be out of date. Ask us and we will help you request the current schedule. Confirm directly with the club.' },
-  { q: 'What are the annual club dues?', a: 'Also not published. Request the current dues, any capital charge, minimums and tax for the category you want.' },
-  { q: 'Is there a wait list?', a: 'No current availability or wait-list status is published. This needs direct confirmation from the club.' },
-  { q: 'What are the association fees?', a: 'They differ by collection. The schedule we found is from 2020, so we do not print it. Request the current schedule before you write an offer.' },
+  { q: 'What are the initiation fees?', a: 'The club does not post them publicly, and figures found elsewhere can be out of date. Ask us and we will help you request the current schedule. Confirm directly with the club.' },
+  { q: 'What are the annual club dues?', a: 'These are not posted publicly either. Request the current dues, any capital charge, minimums and tax for the category you want.' },
+  { q: 'Is there a wait list?', a: 'Ask the club directly. Open categories and any wait list can change.' },
+  { q: 'What are the association fees?', a: 'They differ by collection. Request the current schedule before you write an offer.' },
   { q: 'Is maintenance included?', a: 'Landscaping on home lots is maintained by the association, and its 2019 package also describes pool service, exterior inspections and garbage collection as included. Owners maintain the house itself. Confirm the current list.' },
-  { q: 'Is vacant-home management available?', a: 'The package describes vacant-home inspections for a fee, with residential coordinators and engineers who work for the association. Confirm current scope and rates.' },
+  { q: 'Is vacant-home management available?', a: 'The association’s 2019 package describes vacant-home inspections for a fee, with residential coordinators and engineers who work for the association. Confirm current scope and rates.' },
   { q: 'Who designed the golf course?', a: 'Jack Nicklaus. It is a Nicklaus Signature course that opened in fall 2002.' },
   { q: 'How long is the course?', a: 'The club publishes 7,531 yards, par 72. Other published figures are shorter, so ask for the current scorecard.' },
   { q: 'What practice facilities are there?', a: 'A learning center with a range, putting greens and a short-game area, instruction with TrackMan and video, and True Spec club fitting. Access depends on membership.' },
-  { q: 'Do members have access to other Trump golf clubs?', a: 'The club advertises member access to 18 Trump Golf properties. Eligibility, reservations, costs and guest rules are not published and need confirmation.' },
+  { q: 'Do members have access to other Trump golf clubs?', a: 'The club advertises member access to 18 Trump Golf properties. Ask about eligibility, reservations, costs and guest rules.' },
   { q: 'Are there guest accommodations?', a: 'The club describes four guest villas of about 800 sq ft and a suite of about 1,777 sq ft for members and their guests. Rates and booking rules need confirmation.' },
   { q: 'Are the Eagle Tree Villas the same as the club’s guest villas?', a: 'No. The Eagle Tree Villas are privately owned homes. The guest villas belong to the club’s accommodations, and the condominium and residence-club units are a third, separate thing.' },
   { q: 'Is there tennis and a spa?', a: 'Yes, at the club: lighted Har-Tru courts, a fitness center and motion studio, and a spa. They require a membership that includes them.' },
@@ -549,7 +548,7 @@ export const FAQS: { q: string; a: string }[] = [
   { q: 'How does it compare with The Bear’s Club?', a: 'They sit side by side and both have Nicklaus golf. Eagle Tree’s membership is optional and its homes are Ritz-Carlton-built collections with association home care; The Bear’s Club requires membership with ownership and is a golf-centered club of custom homes with its own terms.' },
   { q: 'How does it compare with Admirals Cove?', a: 'Admirals Cove is much larger, with 45 holes, a marina and canal homes. Eagle Tree is 82 homes beside one course, with no marina.' },
   { q: 'Is the community gated?', a: 'Yes. The association describes a gate attended around the clock, with further gates on two of the three home streets.' },
-  { q: 'Are the homes in a high-risk flood zone?', a: 'The county’s FEMA layer places all 82 home lots in zone X, outside the mapped high-risk area. Verify the address and get a flood quote.' },
+  { q: 'Are the homes in a high-risk flood zone?', a: 'All 82 home lots are in FEMA flood zone X, outside the mapped high-risk area. Verify the address and get a flood quote.' },
 ]
 
 // ── Sources ──────────────────────────────────────────────────────────────
@@ -583,7 +582,7 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
       { label: 'Nicklaus Design course page', url: URLS.nicklaus, used: 'Opening and original yardage' },
       { label: 'Marriott Vacations Worldwide annual report', url: URLS.sec10k, used: 'The 2012 sale' },
       { label: 'Management termination agreement (SEC exhibit)', url: URLS.secTermination, used: 'End of Ritz-Carlton management' },
-      { label: 'Town of Jupiter staff report, 2023', url: URLS.townStaffReport, used: 'Planned development history and acreage' },
+      { label: 'Town of Jupiter staff report, 2023', url: URLS.townStaffReport, used: 'Planned development history and acreage; town records call it Ritz Carlton PUD' },
       { label: 'Town of Jupiter current major projects', url: URLS.townProjects, used: 'Filed and approved changes' },
       { label: 'Timbers Jupiter', url: URLS.timbers, used: 'The residence-club side' },
     ],
@@ -591,7 +590,7 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
   {
     group: 'Maps and records',
     items: [
-      { label: 'Palm Beach County parcels', url: URLS.parcels, used: 'Home counts, lot sizes and the map' },
+      { label: 'Palm Beach County parcels', url: URLS.parcels, used: 'Home counts, lot sizes and the map; the Villas are platted separately as Eagle Tree Villas PUD' },
       { label: 'Palm Beach County water bodies', url: URLS.water, used: 'The map' },
       { label: 'Palm Beach County street centerlines', url: URLS.centerline, used: 'Street names and the map' },
       { label: 'FEMA flood hazard layer (county)', url: URLS.flood, used: 'Flood zone of home lots' },
@@ -608,6 +607,5 @@ export const NOT_VERIFIED: string[] = [
   'Reciprocal terms, guest rules and guest-room rates.',
   'The current scorecard yardage, tee count and Audubon status.',
   'Tennis court count and whether the approved pickleball courts have been built.',
-  'Official floor plan names or architect for the homes: none were found.',
-  'Spa, guest-villa and learning-center positions on the map: not pinned, because they could not be identified on the aerial.',
+  'The floor plan and architect of the particular home.',
 ]
