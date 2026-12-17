@@ -227,7 +227,7 @@ export const STREET_NOTES: Record<string, { homes: string; notes: string }> = {
   },
   'West Bear’s Club Drive': {
     homes: 'Custom houses on the 2002 addition',
-    notes: 'Smaller, more uniform lots than the original plat. Useful if you want a house with less ground to look after.',
+    notes: 'Smaller, more uniform lots than in the first section. Useful if you want a house with less ground to look after.',
   },
   'Via Del Orso': {
     homes: 'Golf villas (condominium)',

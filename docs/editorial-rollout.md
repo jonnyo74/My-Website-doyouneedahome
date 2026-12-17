@@ -10,9 +10,9 @@ that edits a page. Re-measure with `npm run audit:editorial -- <url> --out <dir>
 | 0 | Sitewide critical fixes, standard, build guard | Done 2026-12-16 | Branch `feat/editorial-standard`; live once merged |
 | 1 | Garden Lakes (benchmark) | Done 2026-12-16 | Awaiting John's observations and photos (`garden-lakes-research.md`) |
 | 2 | Estates and acreage: hub, 5 guides, 4 comparisons | Done 2026-12-16, live | Rewritten buyer-first; records detail moved to tap-to-open panels. John and Christine observations and ground photos still wanted |
-| 3 | Homepage and city pages | **Done 2026-12-16**, awaiting merge | 23 city pages, homepage, community directory. Older city claims still to verify: price-gap percentages, superlatives, Westlake age, Binks Forest access |
-| 4 | Recently rebuilt luxury pages (Seven Bridges, Seagate, Delaire, Jupiter Yacht Club, Harbour Isles, Sandalwood, Boynton Gardens) | **Next** | Records jargon |
-| 5 | Golf and country club pages | Not started | Also: Avenir pages read thin on costs after figures came out; give them a voice pass |
+| 3 | Homepage and city pages | Done 2026-12-16, live | 23 city pages, homepage, community directory. Older city claims still to verify: price-gap percentages, superlatives, Westlake age, Binks Forest access |
+| 4 | Recently rebuilt luxury pages (Seven Bridges, Seagate, Delaire, Jupiter Yacht Club, Harbour Isles, Sandalwood, Boynton Gardens) | **Done 2026-12-17**, awaiting merge | Confirm the Sandalwood roof amendment reading, JYC slip count and bridge height |
+| 5 | Golf and country club pages | **Next** | Also: Avenir pages read thin on costs after figures came out; give them a voice pass |
 | 6 | PGA National hub and neighborhoods | Not started | |
 | 7 | Abacoa hub and villages | Not started | |
 | 8 | Historic West Palm Beach guides | Not started | |

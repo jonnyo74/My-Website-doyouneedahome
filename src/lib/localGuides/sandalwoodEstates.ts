@@ -65,13 +65,13 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
   eyebrow: 'Palm Beach Gardens townhomes',
   h1: 'Sandalwood Estates Townhomes for Sale in Palm Beach Gardens',
   intro:
-    'Sandalwood Estates is a community of 364 two-story townhomes in the City of Palm Beach Gardens, all built in 1977 and all on numbered courts off Burns Road. Recent sales have been one floor plan, two bedrooms and two and a half baths, which makes the homes easy to compare.',
+    'Sandalwood Estates is 364 two-story townhomes on numbered courts off Burns Road, in the City of Palm Beach Gardens. All were built in 1977. Recent sales have been one floor plan, with two bedrooms and two and a half baths, so shopping here is refreshingly simple.',
   meta: {
     title: 'Sandalwood Estates Palm Beach Gardens Townhomes | Guide',
     description:
       'Sandalwood Estates townhomes for sale in Palm Beach Gardens: 364 units built in 1977, one floor plan, what sold since 2024, how the HOA and roofs work, and flood zones.',
   },
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-17',
   reviewedLabel: 'December 2026',
   hero: {
     src: '/images/listings/603-6th-court/01-courtyard-1.jpg',
@@ -92,7 +92,7 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
     scope: SANDALWOOD_ESTATES_SCOPE,
     noun: 'townhomes',
     areaNote:
-      'These are listings the MLS files under Sandalwood Estates in Palm Beach Gardens, kept to the recorded plat. A new listing can take a little while to reach this feed.',
+      'These are MLS listings inside Sandalwood Estates in Palm Beach Gardens. A new listing can take a little while to reach this feed.',
     intro: 'Townhomes currently listed in Sandalwood Estates. With 364 units there may be only a few for sale at a time, or none.',
   },
   searches: [
@@ -113,12 +113,12 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
     {
       id: 'homes',
       nav: 'The homes',
-      eyebrow: 'What is here',
-      title: '364 townhomes, one recorded plat',
+      eyebrow: 'The townhomes',
+      title: '364 townhomes on 15 courts',
       paragraphs: [
-        'County records show 364 townhouse parcels on one recorded plat, Sandalwood Estates (Plat Book 32, Page 167), on about 46 acres inside the City of Palm Beach Gardens. Every one was built in 1977. The recorded covenants describe each building as four townhouse units that may share walls and roofs, which would make 91 buildings.',
-        'The streets are numbered courts, 1st Court through 15th Court, and the leading digits of a house number are the court: 603 6th Court is on 6th Court, 1417 14th Court on 14th. House numbers run from 101 to 1526.',
-        'Every one of the 43 sales the MLS shows since February 2024 was the same plan: two bedrooms, two and a half baths and 1,236 square feet over two floors. Confirm the plan for any unit you are considering, but it means you are mostly comparing condition and updates, not size.',
+        'Picture small clusters of two-story townhomes, four to a building, set around parking courts. Homes have their own fenced outdoor space, and the townhome pictured here has upstairs balconies too.',
+        'Every one of the 43 sales the MLS shows since February 2024 was the same plan: two bedrooms, two and a half baths and 1,236 square feet over two floors. Confirm the plan for any home you like, but you will mostly be comparing condition and updates, not size.',
+        'Finding an address is easy. The courts run from 1st through 15th, and the first digits of the house number tell you which one: 603 is on 6th Court, 1417 is on 14th.',
       ],
       photos: [
         {
@@ -144,22 +144,37 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
         rows: COURTS.map((c) => [...c]),
         note: 'Palm Beach County Property Appraiser parcel data and recorded plat, December 2026.',
       },
+      panels: [
+        {
+          title: 'Plat and county records',
+          paragraphs: ['County records show 364 townhouse parcels on one recorded plat, Sandalwood Estates (Plat Book 32, Page 167), on about 46 acres inside the City of Palm Beach Gardens. Every one was built in 1977. The recorded covenants describe each building as four townhouse units that may share walls and roofs, which would make 91 buildings. House numbers run from 101 to 1526.'],
+        },
+      ],
     },
     {
       id: 'ownership',
       nav: 'How ownership works',
       eyebrow: 'Read before you offer',
-      title: 'Your unit, the building and the land around it',
+      title: 'What you look after, and what the association does',
       paragraphs: [
-        'Each owner holds fee simple title to a townhouse unit, and the Sandalwood Estates Homeowners Association, Inc. owns the common property: the parking areas and the land that is not built on. In the county parcel map that is two common-area parcels of about 7.8 and 23.5 acres, together roughly two-thirds of the plat, while each unit sits on its own parcel of about 1,350 square feet.',
-        'The recorded covenants make the owner responsible for the exterior walls and the courtyard fence, kept in quality condition to the association’s standard, and any change to the exterior color needs the association’s written permission. The roof is different. A December 2019 amendment, recorded January 6, 2020 (Official Records Book 31134, Page 279), took the roof out of the owner’s duties and made routine roof, mansard and air-conditioning-enclosure work, including repair and replacement, the association’s job, done across a whole building’s roof at once with the expense shared equally by the owners.',
-        'Insurance is split too. Owners insure their own unit, and the association can ask for proof of that policy. The association insures the common property and, under the covenants, acts as the owners’ agent in adjusting a casualty loss.',
+        'You own your townhome and the small lot under it. The Sandalwood Estates Homeowners Association owns the parking areas and open land, which is roughly two-thirds of the whole community.',
+        'As the owner, you keep up the exterior walls and the courtyard fence, and you need the association’s written permission to change the exterior color. The roof is different. Since a 2019 change to the covenants, the association handles roof, mansard (the sloped upper wall) and air-conditioning-enclosure work, including replacement. It is done a whole building at a time, and owners share the cost equally.',
+        'Insurance is split too. You insure your own unit, and the association can ask for proof. It insures the common property and, under the covenants, acts for owners in settling a damage claim.',
       ],
       points: [
-        { title: 'Roof history', text: 'The age of the roof on your building, any replacement or special assessment for it, and what the association has reserved for the next one.' },
-        { title: 'Your own policy', text: 'A quote for the unit before you commit. For a 1977 building, insurers commonly ask for a four-point inspection and a wind mitigation report.' },
-        { title: 'The documents', text: 'The declaration with the 2019 amendment, the rules, the current budget and the most recent financial statements.' },
-        { title: 'Shared walls', text: 'Which neighbors share your walls and roof, since roof work and some repairs are done building by building.' },
+        { title: 'Roof history', text: 'Ask how old the roof on your building is, whether there has been a replacement or special assessment, and what is saved for the next one.' },
+        { title: 'Your own policy', text: 'Get a quote before you commit. For a 1977 building, insurers commonly ask for a four-point inspection and a wind mitigation report.' },
+        { title: 'The documents', text: 'Read the declaration with the 2019 amendment, the rules, the current budget and recent financial statements.' },
+        { title: 'Shared walls', text: 'Find out which neighbors share your walls and roof, since roof work and some repairs happen building by building.' },
+      ],
+      panels: [
+        {
+          title: 'Covenant and parcel records',
+          paragraphs: [
+            'Each owner holds fee simple title to a townhouse unit on its own parcel of about 1,350 square feet. The county parcel map shows two common-area parcels of about 7.8 and 23.5 acres.',
+            'The December 2019 amendment, recorded January 6, 2020 (Official Records Book 31134, Page 279), took the roof out of the owner’s duties and made routine roof, mansard and air-conditioning-enclosure work, including repair and replacement, the association’s job, with the expense shared equally by the owners.',
+          ],
+        },
       ],
       links: [
         { label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' },
@@ -171,7 +186,7 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
       eyebrow: 'The numbers',
       title: 'Sales since 2024',
       paragraphs: [
-        'The MLS feed shows 43 closed sales in Sandalwood Estates from February 6, 2024 to December 11, 2026, from $260,000 to $389,000. Because every one was the 1,236-square-foot plan, the price per square foot is a fair way to compare. The median time from MLS listing to closing was 58 days.',
+        'From February 6, 2024 to December 11, 2026, the MLS shows 43 sales here, from $260,000 to $389,000. Since every one was the same 1,236-square-foot plan, price per square foot is a fair way to compare. The typical (median) time from listing to closing was 58 days.',
       ],
       table: {
         label: 'Closed sales by year, MLS feed',
@@ -190,7 +205,7 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
       eyebrow: 'The plat',
       title: 'Where Sandalwood Estates sits',
       paragraphs: [
-        'The outline is the recorded plat. Burns Road runs along the north edge and Alternate A1A is about half a mile west. The Palm Beach Gardens Medical Center campus is at the northwest corner, and the community court and playground are near the middle of the plat.',
+        'Burns Road runs along the north edge and Alternate A1A is about half a mile west. The Palm Beach Gardens Medical Center campus sits at the northwest corner, and the community court and playground are near the middle. The outline on the map is the recorded plat.',
       ],
       map: true,
     },
@@ -200,13 +215,13 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
       eyebrow: 'Living here',
       title: 'The association, its rules and the monthly cost',
       paragraphs: [
-        'Every owner pays a monthly association assessment, so ask for the current amount and the budget. The association’s 2026 financials also show special assessments collected across the community, so ask in writing what they covered and whether anything is still owed on the unit you are buying.',
-        'A sale needs the association’s approval: there is an application for each adult applicant plus a background check, and the review can take up to 30 days, so build that into your timeline. Leases need a 365-day minimum, one lease a year, and no short-term rentals.',
-        'Under the association’s rules a unit may have up to two cats or dogs, each no more than 40 pounds, and dogs are not walked on the community grass beyond the courtyards. Boats, RVs and trailers are not allowed, and children under 12 on the playground equipment are to be supervised by an adult.',
+        'Every owner pays a monthly association assessment, so ask for the current amount and the budget. The association’s 2026 financials also show special assessments collected across the community. Ask in writing what they covered and whether anything is still owed on the home you are buying.',
+        'Buying needs the association’s approval. Each adult applies and gets a background check, and the review can take up to 30 days, so build that into your closing date.',
+        'Have pets? You may have up to two cats or dogs, each no more than 40 pounds, and dogs are not walked on the community grass beyond the courtyards. Boats, RVs and trailers are not allowed, and children under 12 need an adult with them on the playground equipment.',
       ],
       points: [
         { title: 'Current rules', text: 'Rules and the assessment can change. Ask for the current rules, budget and any pending changes before you make an offer.' },
-        { title: 'Renting it out', text: 'A 365-day minimum and one lease a year shapes an investment plan, so check the lease terms against your numbers.' },
+        { title: 'Renting it out', text: 'Leases must run at least 365 days, one a year, with no short-term rentals. Check that against your plans before you buy.' },
       ],
     },
     {
@@ -215,9 +230,10 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
       eyebrow: 'Insurance and risk',
       title: 'Flood zone',
       paragraphs: [
-        'FEMA’s current map for the area (panel 12099C0379G, effective December 20, 2024) puts the plat almost entirely in Zone X, an area of minimal flood hazard, with a small part in the shaded X zone for the 0.2 percent annual chance of flooding. Zone X does not carry a mandatory flood-insurance requirement from a lender.',
-        'A zone is not a guarantee about a particular unit. Ask for any flood claims history, and price flood coverage alongside the wind and unit policy, because lenders and insurers will look at the specific building.',
+        'Good news here: FEMA puts almost all of Sandalwood Estates in Zone X, an area of minimal flood hazard. A small part is in the shaded X zone, which is a moderate risk. Lenders are not required to make you carry flood insurance in Zone X.',
+        'A zone is not a promise about any one home. Ask about past flood claims and price flood coverage along with your other policies.',
       ],
+      panels: [{ title: 'FEMA map details', paragraphs: ['Panel 12099C0379G, effective December 20, 2024. The shaded X zone marks a 0.2 percent annual chance of flooding.'] }],
       links: [
         { label: 'FEMA flood map for an address', href: 'https://msc.fema.gov/portal/search' },
       ],
@@ -226,10 +242,10 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
       id: 'around',
       nav: 'Getting around',
       eyebrow: 'The area',
-      title: 'Roads, services and the City',
+      title: 'Close to the roads you use every day',
       paragraphs: [
-        'Straight line from the middle of the plat, Burns Road is about two-tenths of a mile, Alternate A1A about half a mile, Interstate 95 about a mile, PGA Boulevard about 1.2 miles, Northlake Boulevard about 1.4 miles and Military Trail about 1.5 miles. The Palm Beach Gardens Medical Center, at 3360 Burns Road, is about a third of a mile away, next to the community.',
-        'Sandalwood Estates is inside the City of Palm Beach Gardens, which runs its own parks and recreation, police and municipal services. Drive the route to work, shopping and the interstate at the hour you would actually use it.',
+        'This is a handy spot. From the middle of the community, Burns Road is about two-tenths of a mile, Alternate A1A about half a mile, Interstate 95 about a mile, PGA Boulevard about 1.2 miles, Northlake Boulevard about 1.4 miles and Military Trail about 1.5 miles. The Palm Beach Gardens Medical Center is next door, about a third of a mile away.',
+        'Those are straight-line distances, so drive your own routes at the hour you would use them. You are inside the City of Palm Beach Gardens, which runs its own parks, recreation and police.',
       ],
       links: [
         { label: 'City of Palm Beach Gardens', href: 'https://www.pbgfl.gov/' },
@@ -240,7 +256,7 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
   sell: {
     title: 'Selling a Sandalwood Estates townhome',
     paragraphs: [
-      'Buyers here compare a short list of sales of the same 1,236-square-foot plan, so condition, updates and the paperwork decide a lot. An association approval step of up to 30 days is part of every sale, so a buyer who is also lining up insurance benefits from a clean, early document package.',
+      'When the homes share a floor plan, buyers notice condition, updates and paperwork. Association approval can take up to 30 days, so we like to have the documents ready early.',
     ],
     points: [
       { title: 'Association documents', text: 'Declaration and the 2019 amendment, rules, budget, financials and the current assessment, ready for the buyer and the approval application.' },
@@ -260,14 +276,14 @@ export const SANDALWOOD_ESTATES: LocalGuide = {
     { label: 'Pros and cons of living in Palm Beach Gardens', href: '/blog/pros-and-cons-of-living-in-palm-beach-gardens-florida' },
   ],
   faqs: [
-    { q: 'How many townhomes are in Sandalwood Estates?', a: 'County records show 364 townhouse parcels on one recorded plat, all built in 1977, plus two common-area parcels owned by the association.' },
+    { q: 'How many townhomes are in Sandalwood Estates?', a: 'County records show 364 townhomes, all built in 1977, plus two common areas owned by the association.' },
     { q: 'Are the townhomes all the same size?', a: 'Every one of the 43 MLS sales since February 2024 was the same plan: two bedrooms, two and a half baths and 1,236 square feet over two floors. Confirm the plan for a specific unit.' },
-    { q: 'What do Sandalwood Estates townhomes sell for?', a: 'The MLS feed shows 43 sales from $260,000 to $389,000 between February 2024 and December 2026. The median was $347,000 in 2024, $340,000 in 2025 and $333,250 in 2026 through December 11.' },
+    { q: 'What do Sandalwood Estates townhomes sell for?', a: 'The MLS feed shows 43 sales from $260,000 to $389,000 between February 2024 and December 2026. The middle price was $347,000 in 2024, $340,000 in 2025 and $333,250 in 2026 through December 11.' },
     { q: 'What does the HOA cover?', a: 'The association owns and maintains the common property, and under a 2019 amendment it handles roof, mansard and air-conditioning-enclosure maintenance and replacement across each building, with the cost shared equally by the owners. Owners keep up the exterior walls and courtyard fence and insure their own unit. Ask for the current documents and budget.' },
     { q: 'How much are the HOA fees?', a: 'There is a monthly assessment set in the association’s budget. Ask for the current amount, what any special assessment covered and whether anything is still owed.' },
     { q: 'Can I rent my unit?', a: 'The association’s rules require a 365-day minimum lease, allow one lease a year and do not allow short-term rentals. Sales and leases need the association’s approval.' },
     { q: 'Are pets allowed?', a: 'Up to two cats or dogs per unit, each no more than 40 pounds, under the association’s rules. Check the current rules before you buy.' },
-    { q: 'Is Sandalwood Estates in a flood zone?', a: 'FEMA maps the plat almost entirely in Zone X, minimal flood hazard, with a small part in the shaded X zone. Ask the seller for any claims history and price flood coverage with your other policies.' },
+    { q: 'Is Sandalwood Estates in a flood zone?', a: 'FEMA maps almost the whole community in Zone X, minimal flood hazard, with a small part in the shaded X zone. Ask the seller for any claims history and price flood coverage with your other policies.' },
   ],
   sources: [
     { label: 'Palm Beach County recorded plats: Sandalwood Estates, Plat Book 32, Page 167', url: 'https://services1.arcgis.com/ZWOoUZbtaYePLlPw/ArcGIS/rest/services/Plats/FeatureServer/0' },

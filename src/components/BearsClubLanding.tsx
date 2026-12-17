@@ -371,7 +371,7 @@ export default function BearsClubLanding() {
                 <h3 className="font-serif text-xl font-semibold text-slate-900">{s.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-slate-700">{STREET_NOTES[s.name]?.homes}</p>
                 <p className="mt-2 text-xs text-slate-600">
-                  County numbers {s.from} to {s.to} ·{' '}
+                  Addresses {s.from} to {s.to} ·{' '}
                   {s.condos > 0 ? `${s.condos} condominium units` : `${s.houses} houses${s.vacant ? `, ${s.vacant} vacant lots` : ''}`}
                   {s.lotAcres && ` · lots ${s.lotAcres.min.toFixed(2)} to ${s.lotAcres.max.toFixed(2)} acres`}
                 </p>

@@ -63,13 +63,13 @@ export const DELAIRE: LocalGuide = {
   eyebrow: 'Country club community · City of Delray Beach',
   h1: 'Delaire Country Club Homes for Sale',
   intro:
-    'Delaire is a private golf community of 326 single-family homesites around 27 holes, inside the City of Delray Beach west of Military Trail. Every owner is required to belong to the club, so weigh the house and the membership together.',
+    'Delaire is a private golf community in Delray Beach where single-family homes wrap around 27 holes, and the clubhouse, courts and pool are part of daily life. It has 326 homesites, with original homes and new custom ones side by side, on the east side of Military Trail. Every owner is required to belong to the club, so weigh the house and the membership together.',
   meta: {
     title: 'Delaire Country Club Homes for Sale | Delray Beach',
     description:
       'Delaire Country Club homes for sale in Delray Beach: live listings, recent sales, 27 holes, required membership, map and what to check before you buy.',
   },
-  dateModified: '2026-12-12',
+  dateModified: '2026-12-17',
   reviewedLabel: 'December 2026',
   hero: {
     src: '/images/delaire-country-club/delaire-country-club-aerial.jpg',
@@ -89,8 +89,8 @@ export const DELAIRE: LocalGuide = {
     scope: DELAIRE_SCOPE,
     noun: 'homes',
     areaNote:
-      'Listings the MLS files under Delaire Country Club or one of its three recorded plat names, kept to homes whose map position is inside the community. Bocaire, the Polo Club and other "Del Aire" addresses are left out.',
-    intro: 'Homes currently listed inside Delaire, newest first. There is no minimum price on this search.',
+      'These are listings the MLS files under Delaire Country Club or its plat names, located inside the community. Bocaire, the Polo Club and other "Del Aire" addresses are left out.',
+    intro: 'Homes for sale in Delaire right now, newest first, at every price.',
   },
   sold: {
     id: 'delaire-country-club',
@@ -108,26 +108,27 @@ export const DELAIRE: LocalGuide = {
       id: 'homes',
       nav: 'Homes',
       eyebrow: 'What is here',
-      title: 'Single-family homes on three plats',
+      title: 'Single-family homes, original and rebuilt',
       paragraphs: [
-        'Delaire is all single-family. County records show 326 residential lots on three recorded plats: 323 with homes and 3 vacant. There are no condominiums, villas or townhomes inside the gates.',
-        'About 230 homes are originals from 1979 to 1984. Since 2000, owners and builders have replaced roughly one home in four with a new custom house, and rebuilding continues: the newest homes on the county roll date from 2025. The club runs a builder program for approved renovations and rebuilds.',
+        'Every home here is a single-family house. There are no condos, villas or townhomes inside the gates.',
+        'As you drive around, you will see two generations side by side. About 230 homes are originals from 1979 to 1984. Since 2000, owners and builders have replaced roughly one home in four with a new custom house, and rebuilding continues, with homes as new as 2025. The club runs a builder program for approved renovations and rebuilds.',
       ],
-      table: {
-        label: 'Delaire homes by recorded plat',
-        head: ['Plat', 'Plat book / page', 'Homes', 'Vacant lots'],
-        rows: [
-          ['Del-Aire Golf Club', '35 / 1', '98', '2'],
-          ['Del-Aire Golf Club First Addition', '37 / 163', '197', '1'],
-          ['Del-Aire Golf Club Second Addition', '39 / 66', '28', '0'],
-        ],
-        note: 'Palm Beach County parcel and plat records, December 2026. The club counts 325 residences; the small difference is vacant lots and how homes are counted.',
-      },
       points: [
-        { title: 'Lot sizes', text: 'From about a fifth of an acre to nearly an acre; the median lot is about a third of an acre.' },
-        { title: 'Home sizes', text: 'County building area runs from about 2,700 to over 14,000 square feet, with a median near 4,700. The county figure can include more than living area, so compare with the MLS and a survey.' },
-        { title: 'Golf frontage', text: 'Roughly four in five lots back onto the golf course. Lake, fairway and garden outlooks differ sharply from street to street.' },
-        { title: 'Streets', text: 'Live Oak Boulevard and White Cedar Lane carry the most homes, with Cherry Laurel, Red Maple, River Birch, Silver Oak, Rose Apple, Tree Fern, Ironwood and Sweet Bay off them.' },
+        { title: 'Lot sizes', text: 'From about a fifth of an acre to nearly an acre, with the median lot about a third of an acre.' },
+        { title: 'Home sizes', text: 'County building area runs from about 2,700 to over 14,000 square feet, with a median near 4,700. That figure can include more than living space, so compare it with the listing and a survey.' },
+        { title: 'Golf frontage', text: 'Roughly four in five lots back onto the golf course. Lake, fairway and garden views differ sharply from street to street.' },
+        { title: 'Streets', text: 'Live Oak Boulevard and White Cedar Lane have the most homes, with Cherry Laurel, Red Maple, River Birch, Silver Oak, Rose Apple, Tree Fern, Ironwood and Sweet Bay off them.' },
+      ],
+      panels: [
+        {
+          title: 'Homes by recorded plat',
+          paragraphs: ['County records show 326 residential lots on three recorded plats: 323 with homes and 3 vacant. The club counts 325 residences; the small difference is vacant lots and how homes are counted. Source: Palm Beach County parcel and plat records, December 2026.'],
+          points: [
+            { title: 'Del-Aire Golf Club', text: 'Plat Book 35, page 1: 98 homes, 2 vacant lots.' },
+            { title: 'Del-Aire Golf Club First Addition', text: 'Plat Book 37, page 163: 197 homes, 1 vacant lot.' },
+            { title: 'Del-Aire Golf Club Second Addition', text: 'Plat Book 39, page 66: 28 homes, no vacant lots.' },
+          ],
+        },
       ],
       inquiry: { type: 'private-showing', label: 'Request a Private Showing' },
     },
@@ -137,13 +138,18 @@ export const DELAIRE: LocalGuide = {
       eyebrow: 'The course',
       title: 'Twenty-seven holes in three nines',
       paragraphs: [
-        'The club plays 27 holes as three nines, the Lakes, the Woods and the Hills. Joe Lee laid out the original course, which dates from 1979 on the county roll. Kipp Schulties redesigned all 27 holes in 2016, with new greens, regrassed fairways and rough, rebuilt lake banks and a revised practice area.',
-        'The club describes its golf as walk-on, without a tee-time system. Ask how that works in season before you rely on it.',
+        'With 27 holes, you can mix up your round. The three nines are the Lakes, the Woods and the Hills. Joe Lee laid out the original course, and Kipp Schulties redesigned all 27 holes in 2016, with new greens, regrassed fairways and rough, rebuilt lake banks and a revised practice area.',
+        'The club describes its golf as walk-on, without a tee-time system. Ask how that works in season before you count on it.',
       ],
       points: [
-        { title: 'Course land', text: 'The golf and club parcel covers about 208 acres and is owned by Delaire Golf Club, Inc., per the Property Appraiser.' },
         { title: 'Practice', text: 'The practice facilities were part of the 2016 work. Ask the golf shop what they include today.' },
         { title: 'Programs', text: 'Leagues, lessons and tournaments run through the golf shop.' },
+      ],
+      panels: [
+        {
+          title: 'Course land records',
+          paragraphs: ['The golf and club parcel covers about 208 acres and is owned by Delaire Golf Club, Inc., per the Property Appraiser. The county roll dates the original course to 1979.'],
+        },
       ],
     },
     {
@@ -152,8 +158,8 @@ export const DELAIRE: LocalGuide = {
       eyebrow: 'Required with your home',
       title: 'How membership works at Delaire',
       paragraphs: [
-        'The club states that all property owners are required to take part in its Resident Opportunity membership. Buying a home here means joining the club. A limited non-resident option also exists.',
-        'On family use, the club’s current wording is that families may use all facilities free of charge, subject to club rules. Older club materials described the privilege as covering a member’s parents, children and grandchildren. Ask for the current rule in writing; which relatives qualify and how guest rules work are set by the club and can change.',
+        'This is the part to understand first. The club states that all property owners are required to take part in its Resident Opportunity membership, so buying a home here means joining the club. A limited non-resident option also exists.',
+        'On family use, the club’s current wording is that families may use all facilities free of charge, subject to club rules. Older club materials described this as covering a member’s parents, children and grandchildren. Ask for the current rule in writing, because the club decides which relatives qualify and how guests work, and that can change.',
       ],
       points: [
         { title: 'Equity', text: 'Ask whether the resident membership is an equity membership today and what you receive for any capital contribution.' },
@@ -171,6 +177,9 @@ export const DELAIRE: LocalGuide = {
       nav: 'Amenities',
       eyebrow: 'Club life',
       title: 'What the club includes',
+      paragraphs: [
+        'You can fill a day here without picking up a golf club: tennis in the morning, a fitness class or a swim, then dinner at the clubhouse.',
+      ],
       points: [
         { title: 'Clubhouse', text: 'Rebuilt in 2011 and renovated again, reopening in December 2023 with a new entrance, main dining room, Grille and bar, card rooms and pro shops.' },
         { title: 'Dining', text: 'The Delaire Room, the Grille with patio and golf views, the Crown Room and the bar, plus delivery to residents through the club app.' },
@@ -187,22 +196,30 @@ export const DELAIRE: LocalGuide = {
       eyebrow: 'Background',
       title: 'From the late 1970s to member ownership',
       paragraphs: [
-        'Delaire was laid out on three recorded plats, Del-Aire Golf Club in Plat Book 35 with a First and a Second Addition after it. The club describes the land as Florida woodland before construction. The golf course and the first homes date from 1979 on the county roll, and most of the original houses were built by 1984.',
-        'The members bought the club from its original developers in the early 1980s, according to a 2019 club profile, and it has been member-owned since. The club then rebuilt rather than relocated: a new fitness and tennis center opened in October 2010, a new clubhouse followed in 2011, all 27 holes were redesigned in 2016, and a renovated clubhouse reopened in December 2023.',
+        'The club describes this land as Florida woodland before construction. The golf course and first homes date from 1979, and most of the original houses were built by 1984.',
+        'In the early 1980s the members bought the club from its original developers, according to a 2019 club profile, and they have owned it ever since. Rather than relocate, the club rebuilt where it was: a new fitness and tennis center, a new clubhouse, a redesign of all 27 holes and, most recently, a renovated clubhouse.',
       ],
       table: {
         label: 'Delaire timeline',
-        head: ['Year', 'Event', 'Source'],
+        head: ['Year', 'What happened'],
         rows: [
-          ['1979', 'Golf course and first homes (county year built)', 'Palm Beach County Property Appraiser'],
-          ['Early 1980s', 'Members buy the club from the original developers', '2019 club profile'],
-          ['2010', 'Fitness and tennis center opens', 'Club announcement'],
-          ['2011', 'New clubhouse completed', 'Club announcement'],
-          ['2016', 'Kipp Schulties redesign of all 27 holes', 'Club announcement'],
-          ['2023', 'Renovated clubhouse reopens', 'Club announcement'],
+          ['1979', 'Golf course and first homes built'],
+          ['Early 1980s', 'Members buy the club from the original developers'],
+          ['2010', 'Fitness and tennis center opens'],
+          ['2011', 'New clubhouse completed'],
+          ['2016', 'Kipp Schulties redesign of all 27 holes'],
+          ['2023', 'Renovated clubhouse reopens'],
         ],
-        note: 'Sources give the opening as both 1978 and 1979; the county records the golf course and the first homes as built in 1979.',
       },
+      panels: [
+        {
+          title: 'Records and timeline sources',
+          paragraphs: [
+            'Delaire was laid out on three recorded plats: Del-Aire Golf Club in Plat Book 35, then a First and a Second Addition.',
+            '1979 is the year built on the county roll (Palm Beach County Property Appraiser); some sources give the opening as 1978. The member purchase comes from a 2019 club profile, and the 2010 to 2023 dates from club announcements.',
+          ],
+        },
+      ],
     },
     {
       id: 'map',
@@ -210,7 +227,7 @@ export const DELAIRE: LocalGuide = {
       eyebrow: 'Community map',
       title: 'Where Delaire sits',
       paragraphs: [
-        'Delaire lies on the east side of Military Trail, north of Clint Moore Road and south of Linton Boulevard, inside the City of Delray Beach. The entrance is on Military Trail. The land across Military Trail (the Polo Club) and directly south (Bocaire) is unincorporated county, which is why addresses nearby are easy to confuse.',
+        'Delaire is on the east side of Military Trail, north of Clint Moore Road and south of Linton Boulevard, with the entrance on Military Trail. It is inside the City of Delray Beach. The Polo Club across Military Trail and Bocaire just to the south are in unincorporated county, which is why nearby addresses are easy to confuse.',
       ],
       map: true,
     },
@@ -220,12 +237,15 @@ export const DELAIRE: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'What to check on the home itself',
       points: [
-        { title: 'City, not county', text: 'Delaire is inside the City of Delray Beach. Permits, zoning (R-1-AA) and code enforcement are the City’s, and the tax bill carries City millage.' },
+        { title: 'City, not county', text: 'The City of Delray Beach handles permits, zoning and code enforcement, and the tax bill includes City property taxes.' },
         { title: 'Original or rebuilt', text: 'For a 1980s home, get the ages of the roof, air conditioning, windows, electrical panel and plumbing. For a rebuild, get the permits and final inspections.' },
-        { title: 'Flood zone', text: 'Every lot maps mainly to FEMA Zone X, minimal hazard; the higher-risk zone covers the golf course lakes. Your lender and insurer still decide per address.' },
-        { title: 'Insurance', text: 'Roof age and impact openings move the premium. Get a quote and a wind-mitigation report early.' },
-        { title: 'Outlook', text: 'Stand in the back yard. A fairway, a lake and a tee box are three different views.' },
-        { title: 'Sun and shade', text: 'Pool and lanai exposure depend on which way the home faces.' },
+        { title: 'Flood zone', text: 'Every lot is mapped mainly in FEMA Zone X, minimal hazard; the higher-risk zone covers the golf course lakes. Your lender and insurer still decide address by address.' },
+        { title: 'Insurance', text: 'Roof age and impact-rated windows and doors move the premium. Get a quote and a wind-mitigation report early.' },
+        { title: 'The view', text: 'Stand in the back yard. A fairway, a lake and a tee box are three very different views.' },
+        { title: 'Sun and shade', text: 'Which way the home faces decides how much sun your pool and patio get.' },
+      ],
+      panels: [
+        { title: 'Zoning district', paragraphs: ['The City zones Delaire R-1-AA.'] },
       ],
       links: [
         { label: 'Check sun and shade for a Delaire address', href: '/sun-shade?address=Delaire+Country+Club%2C+Delray+Beach&lat=26.4284&lng=-80.1152' },
@@ -237,7 +257,7 @@ export const DELAIRE: LocalGuide = {
       eyebrow: 'Also consider',
       title: 'Delaire and nearby club communities',
       paragraphs: [
-        'Delaire is small, single-family only and member-owned, with 27 holes for about 325 households. Bocaire, next door to the south, and the Polo Club across Military Trail are in unincorporated Palm Beach County. Boca West and Broken Sound are far larger, with condominium villages and their own membership rules.',
+        'If you want a smaller, member-owned club with only single-family homes, Delaire is worth a look: 27 holes for about 325 households. Boca West and Broken Sound are far larger, with condominium villages and their own membership rules. Bocaire, next door to the south, and the Polo Club across Military Trail are close by, in unincorporated Palm Beach County.',
       ],
       links: [
         { label: 'Broken Sound homes for sale', href: '/communities/broken-sound' },
@@ -271,7 +291,7 @@ export const DELAIRE: LocalGuide = {
     { q: 'Can my family use the club?', a: 'The club’s current policy lets members’ families use the facilities free of charge, subject to club rules. Ask the club which relatives qualify today.' },
     { q: 'Are there condos or villas in Delaire?', a: 'No. All 326 lots are single-family homesites.' },
     { q: 'How many golf holes does Delaire have?', a: 'Twenty-seven, played as three nines: the Lakes, the Woods and the Hills.' },
-    { q: 'Is Delaire in a flood zone?', a: 'The homesites map mainly to FEMA Zone X, minimal flood hazard; the higher-risk zone covers the golf course lakes. Check the address with your lender and insurer.' },
+    { q: 'Is Delaire in a flood zone?', a: 'The homesites are mapped mainly in FEMA Zone X, minimal flood hazard; the higher-risk zone covers the golf course lakes. Check the address with your lender and insurer.' },
   ],
   sources: [
     { label: 'Delaire Country Club: membership information (club website)', url: 'https://delaire.org/membership-information' },
@@ -287,7 +307,7 @@ export const DELAIRE: LocalGuide = {
     'DO Homes Group is not Delaire Country Club and does not sell memberships. Counts come from Palm Beach County records and the club, retrieved December 2026. Membership terms, family and guest rules, fees and amenity details change; confirm everything with the club and the property owners’ association before you sign.',
   map: {
     description: 'Map of Delaire Country Club in Delray Beach with the community outline, the clubhouse and the Military Trail entrance',
-    caption: 'Outline drawn around the three recorded Del-Aire plats. The entrance position is approximate. Tap a point for its name.',
+    caption: 'The outline follows the county’s records for the community. The entrance position is approximate. Tap a point for its name.',
     attribution: 'Palm Beach County parcel and plat records',
     boundary: [DELAIRE_BOUNDARY],
     points: [

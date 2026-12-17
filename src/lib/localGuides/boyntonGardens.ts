@@ -42,13 +42,13 @@ export const BOYNTON_GARDENS: LocalGuide = {
   eyebrow: 'Boynton Beach townhouses',
   h1: 'Boynton Gardens Townhouses for Sale in Boynton Beach',
   intro:
-    'Boynton Gardens is a small community of 38 townhouses and 7 single-family homes on the north side of West Boynton Beach Boulevard, built from 1998 to 2002. It sits in unincorporated Palm Beach County, not inside the City of Boynton Beach, although its mailing address says Boynton Beach.',
+    'Boynton Gardens is a small pocket of 38 townhouses and 7 single-family homes on the north side of West Boynton Beach Boulevard, built from 1998 to 2002. The mailing address says Boynton Beach, but you are actually in unincorporated Palm Beach County, outside city limits.',
   meta: {
     title: 'Boynton Gardens Townhouses for Sale | Boynton Beach Guide',
     description:
       'Boynton Gardens townhouses and homes for sale in Boynton Beach: 45 homes built 1998 to 2002, unincorporated county, private streets, flood zone and recent sales.',
   },
-  dateModified: '2026-12-14',
+  dateModified: '2026-12-17',
   reviewedLabel: 'December 2026',
   hero: {
     src: '/images/boynton-gardens/boynton-gardens-aerial.jpg',
@@ -68,8 +68,8 @@ export const BOYNTON_GARDENS: LocalGuide = {
     scope: BOYNTON_GARDENS_SCOPE,
     noun: 'homes',
     areaNote:
-      'These are listings the MLS files under Boynton Gardens, kept to the recorded plat line so homes from the older plat of the same name do not appear.',
-    intro: 'Homes currently listed in Boynton Gardens. With 45 homes, many months pass with none for sale; ask us to tell you when one lists.',
+      'These are MLS listings inside this community. An older, larger area shares the name, so we filter those homes out.',
+    intro: 'Homes currently listed in Boynton Gardens. With only 45 homes, months can pass with none for sale, so ask us to tell you when one comes up.',
   },
   searches: [
     { label: 'All Boynton Gardens homes for sale', href: guideSearchUrl('Boynton Beach', BOYNTON_GARDENS_LOCATIONS) },
@@ -88,49 +88,61 @@ export const BOYNTON_GARDENS: LocalGuide = {
     {
       id: 'homes',
       nav: 'The homes',
-      eyebrow: 'What is here',
-      title: '45 homes on one recorded plat',
+      eyebrow: 'The neighborhood',
+      title: 'A small neighborhood of 45 homes',
       paragraphs: [
-        'The community is one plat, Boynton Gardens Replat, recorded at Plat Book 77, Page 181. County records show 38 townhouses on Boynton Gardens Drive and Boynton Gardens Way and 7 detached single-family homes on Boynton Gardens Lane.',
-        'Six townhouses date from 1998. The rest of the community, including all seven houses, was built in 2001 and 2002. Most homes are owner-occupied: 36 of the 45 carry a homestead exemption.',
+        'This is a compact community, easy to get to know. Most of it is townhouses on Boynton Gardens Drive and Boynton Gardens Way. Seven detached homes on Boynton Gardens Lane are the choice if you want your own walls and a bigger lot.',
+        'Six townhouses date from 1998 and everything else was built in 2001 and 2002. Most owners live here: 36 of the 45 homes claim a homestead exemption.',
       ],
       table: {
-        label: 'Boynton Gardens in county records',
+        label: 'Homes in Boynton Gardens',
         head: ['Home type', 'Street', 'Homes', 'Built', 'Typical lot'],
         rows: [
           ['Townhouse', 'Boynton Gardens Drive', '30', '1998 to 2002', 'About 2,000 sq ft'],
           ['Townhouse', 'Boynton Gardens Way', '8', '1998 to 2002', 'About 2,000 sq ft'],
           ['Single-family', 'Boynton Gardens Lane', '7', '2001', 'About 6,100 sq ft'],
         ],
-        note: 'Lot sizes are the county’s acreage converted to square feet; end units and corner lots are larger. Palm Beach County Property Appraiser parcel data, December 2026.',
+        note: 'Lot sizes are for the land, not the living space. End units and corner lots are larger.',
       },
+      panels: [
+        {
+          title: 'Plat and county records',
+          paragraphs: ['The community is one plat, Boynton Gardens Replat, recorded at Plat Book 77, Page 181. Lot sizes are the county’s acreage converted to square feet, from Palm Beach County Property Appraiser parcel data, December 2026.'],
+        },
+      ],
     },
     {
       id: 'history',
       nav: 'History',
       eyebrow: 'How it came together',
-      title: 'An old plat name on a 2000s community',
+      title: 'An old name on a newer neighborhood',
       paragraphs: [
-        'The name is older than the homes. It comes from an earlier county plat, Boynton Gardens, in Plat Book 6, Page 32, whose numbered tracts still appear in the legal descriptions of land nearby. This community was recorded as Boynton Gardens Replat.',
-        'Building ran from 1998 to 2002, and in November 2002 the streets, parking, water management, recreation and landscape tracts were deeded to the Boynton Gardens Homeowners Association.',
+        'The name Boynton Gardens is older than the homes. It belonged to a much larger county plat whose numbered tracts still show up in the descriptions of land nearby. The community you see today took that name when it was mapped out again.',
+        'Building ran from 1998 to 2002. In November 2002, the streets, parking, drainage, recreation area and landscaping were handed to the Boynton Gardens Homeowners Association.',
+      ],
+      panels: [
+        {
+          title: 'Record references',
+          paragraphs: ['The earlier plat, Boynton Gardens, is in Plat Book 6, Page 32. This community was recorded as Boynton Gardens Replat. The streets, parking, water management, recreation and landscape tracts were deeded to the association in November 2002.'],
+        },
       ],
     },
     {
       id: 'association',
       nav: 'Association',
-      eyebrow: 'Governance',
+      eyebrow: 'Before you buy',
       title: 'Private streets and a homeowners association',
       paragraphs: [
-        'County records show the Boynton Gardens Homeowners Association as owner of the streets, a parking tract, the water management tract, a recreation area at 5549 Boynton Gardens Drive and the open space and landscape tracts. The streets are private, so their upkeep runs through the association’s budget rather than the county’s.',
-        'Before an offer, ask for the declaration, bylaws, rules and budget, the current assessment and any special assessment, what exterior items (roofs, paint, landscaping) the association handles on the townhouses, and its rules on leasing, pets and vehicles.',
+        'The streets here are private, so the association’s budget, not the county’s, pays to keep them up. The association also owns the parking tract, the drainage area, the open space and a recreation area at 5549 Boynton Gardens Drive.',
+        'Before an offer, ask for the declaration, bylaws, rules and budget, the current assessment and any special assessment, which outside items (roofs, paint, landscaping) the association handles for townhouses, and the rules on leasing, pets and vehicles.',
       ],
     },
     {
       id: 'map',
       nav: 'Map',
-      eyebrow: 'The plat',
+      eyebrow: 'Location',
       title: 'Where Boynton Gardens sits',
-      paragraphs: ['The outline is the recorded plat, on the north side of West Boynton Beach Boulevard, about half a mile west of Military Trail, straight line.'],
+      paragraphs: ['You will find it on the north side of West Boynton Beach Boulevard, about half a mile west of Military Trail in a straight line. The outline on the map is the recorded plat.'],
       map: true,
     },
     {
@@ -139,13 +151,19 @@ export const BOYNTON_GARDENS: LocalGuide = {
       eyebrow: 'Read before you offer',
       title: 'What “unincorporated” means here',
       paragraphs: [
-        'Boynton Gardens is outside the City of Boynton Beach. Every parcel’s control number begins with 00, the county’s code for unincorporated land. Zoning, building permits and code enforcement go through Palm Beach County, and the Palm Beach County Sheriff’s Office patrols the area.',
-        'Taxes follow the county’s unincorporated rates rather than the city’s, so check the current bill for the address on the Tax Collector’s site rather than estimating from a city home.',
+        'It sounds technical, but it is simple. Your county, not the City of Boynton Beach, handles zoning, building permits and code enforcement, and the Palm Beach County Sheriff’s Office patrols the area.',
+        'Property taxes follow the county’s unincorporated rates, so check the current bill for the address on the Tax Collector’s site instead of guessing from a home inside the city.',
       ],
       points: [
-        { title: 'Flood zone', text: 'FEMA’s map (panel 12099C0770F, effective October 5, 2017) puts the whole plat in Zone X, minimal flood hazard. Federal rules do not require flood insurance for a mortgage there, though a lender may ask for it and it can still be bought.' },
-        { title: 'Wind and roof', text: 'For homes built from 1998 to 2002, ask for roof age and permit, and a wind mitigation report, which affects the insurance premium.' },
-        { title: 'Shared walls', text: 'On a townhouse, ask what the association insures and maintains and what the owner does.' },
+        { title: 'Flood zone', text: 'FEMA puts the whole community in Zone X, minimal flood hazard. Federal rules do not require flood insurance for a mortgage there, though a lender may ask for it and you can still buy it.' },
+        { title: 'Wind and roof', text: 'Ask for the roof’s age and permit, and a wind mitigation report, which affects your insurance premium.' },
+        { title: 'Shared walls', text: 'On a townhouse, ask what the association insures and maintains and what you do.' },
+      ],
+      panels: [
+        {
+          title: 'County and FEMA references',
+          paragraphs: ['Every parcel’s control number begins with 00, the county’s code for unincorporated land. Flood zone: FEMA panel 12099C0770F, effective October 5, 2017.'],
+        },
       ],
       links: [
         { label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' },
@@ -157,9 +175,9 @@ export const BOYNTON_GARDENS: LocalGuide = {
       id: 'area',
       nav: 'Around it',
       eyebrow: 'Living here',
-      title: 'On West Boynton Beach Boulevard',
+      title: 'Getting around from West Boynton Beach Boulevard',
       paragraphs: [
-        'The community fronts West Boynton Beach Boulevard, one of the main east–west roads through west Boynton, with Military Trail about half a mile east, straight line. Drive the route to work and to the beach at the hour you would use it.',
+        'Your front door to everything is West Boynton Beach Boulevard, one of the main east-west roads through west Boynton, with Military Trail about half a mile east. Try the drive to work and to the beach at the hour you would make it.',
       ],
       links: [
         { label: 'What it is like living in Boynton Beach', href: '/blog/what-its-really-like-living-in-boynton-beach-florida' },
@@ -170,13 +188,13 @@ export const BOYNTON_GARDENS: LocalGuide = {
   sell: {
     title: 'Selling a Boynton Gardens home',
     paragraphs: [
-      'With 45 homes and only a few sales a year, buyers lean on the handful of recent closings here. Clear paperwork and a well-presented home make the comparison easy.',
+      'With 45 homes and only a few sales a year, buyers study the handful of recent ones closely. Clear paperwork and a well-presented home help yours stand up well.',
     ],
     points: [
       { title: 'Position', text: 'End unit or interior, what the patio backs onto, and parking.' },
       { title: 'Documents', text: 'Association budget, assessment status, rules and approval steps, and the wind mitigation report.' },
       { title: 'Updates', text: 'Roof, impact windows and doors, air conditioning, kitchen and baths, with dates.' },
-      { title: 'Comparable sales', text: 'Sales from this plat first, then nearby townhouse communities.' },
+      { title: 'Comparable sales', text: 'Sales from Boynton Gardens first, then nearby townhouse communities.' },
     ],
   },
   related: [
@@ -192,8 +210,8 @@ export const BOYNTON_GARDENS: LocalGuide = {
     { q: 'How many homes are in Boynton Gardens?', a: 'County records show 45: 38 townhouses on Boynton Gardens Drive and Way, and 7 single-family homes on Boynton Gardens Lane.' },
     { q: 'When were the homes built?', a: 'From 1998 to 2002. Six townhouses date from 1998 and the rest of the community from 2001 and 2002.' },
     { q: 'Is there a homeowners association?', a: 'Yes. The Boynton Gardens Homeowners Association owns the private streets and the parking, water management and recreation tracts. Ask for its budget, rules and current assessment before you make an offer.' },
-    { q: 'What flood zone is Boynton Gardens in?', a: 'FEMA maps the whole plat in Zone X, minimal flood hazard, on panel 12099C0770F effective October 5, 2017.' },
-    { q: 'Is this the old Boynton Beach Gardens page?', a: 'Yes. That page now points here. The recorded community is Boynton Gardens; there is no subdivision called Boynton Beach Gardens.' },
+    { q: 'What flood zone is Boynton Gardens in?', a: 'FEMA maps the whole community in Zone X, minimal flood hazard.' },
+    { q: 'Is Boynton Gardens the same as Boynton Beach Gardens?', a: 'If you searched for Boynton Beach Gardens, this is the place. The recorded community is Boynton Gardens; there is no subdivision called Boynton Beach Gardens.' },
   ],
   sources: [
     { label: 'Palm Beach County recorded plats: Boynton Gardens Replat, Plat Book 77, Page 181', url: 'https://services1.arcgis.com/ZWOoUZbtaYePLlPw/ArcGIS/rest/services/Plats/FeatureServer/0' },
