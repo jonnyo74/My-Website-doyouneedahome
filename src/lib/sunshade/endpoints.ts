@@ -15,6 +15,11 @@ export function featuresUrl(lat: number, lng: number): string {
   return `/api/sunshade/features?bbox=${bbox.join(',')}`
 }
 
+/** Pools come on their own, slower request so they never delay the shadows. */
+export function poolsUrl(lat: number, lng: number): string {
+  return `${featuresUrl(lat, lng)}&layer=pools`
+}
+
 export function parcelUrl(lat: number, lng: number, query = ''): string {
   const params = new URLSearchParams({ lat: String(lat), lng: String(lng) })
   if (query) params.set('q', query)
