@@ -48,7 +48,7 @@ export const BAY_COLONY: LocalGuide = {
   eyebrow: 'Juno Beach Intracoastal condominiums',
   h1: 'Bay Colony Condos for Sale in Juno Beach',
   intro:
-    'Bay Colony is a group of condominiums on Bay Colony Drive beside the Intracoastal Waterway, with a marina at the center. It is really three residential condominiums built across three decades, plus a marina made up of separately owned slips. Which building you buy decides your floor plan, your association, your inspection obligations and whether a boat slip is part of the deal.',
+    'Bay Colony is a group of condominiums on Bay Colony Drive beside the Intracoastal Waterway, with a marina at the center. It is really three residential condominiums built across three decades, plus a marina made up of separately owned slips. Which building you buy decides your floor plan, your association, which inspections apply and whether a boat slip is part of the deal.',
   meta: {
     title: 'Bay Colony Juno Beach Condos for Sale | Marina & Buyer Guide',
     description:
@@ -72,7 +72,7 @@ export const BAY_COLONY: LocalGuide = {
   listings: {
     scope: BAY_COLONY_SCOPE,
     noun: 'condos',
-    areaNote: 'These are listings the MLS files under Bay Colony, North Bay Colony and Juno Bay Colony in Juno Beach.',
+    areaNote: 'These listings cover Bay Colony, North Bay Colony and Juno Bay Colony in Juno Beach.',
     intro: 'Condos currently listed across all three Bay Colony condominiums. Check the address against the building table below, and read each listing for what it says about a slip.',
   },
   sold: {
@@ -92,13 +92,13 @@ export const BAY_COLONY: LocalGuide = {
       title: 'Three condominiums, one name',
       table: {
         label: 'Bay Colony condominiums compared',
-        head: ['Condominium', 'Addresses on Bay Colony Drive', 'Homes', 'Built', 'Layouts in county records'],
+        head: ['Condominium', 'Addresses on Bay Colony Drive', 'Homes', 'Built', 'Layouts'],
         rows: [
           ['Bay Colony (original)', '111–144 and 511–545 North', '36', '1987–88', '2 and 3 bedrooms, about 1,200 to 1,800 sq ft'],
           ['North Bay Colony', '211–244 North', '17', '1995', '2 and 3 bedrooms, about 1,200 to 1,540 sq ft'],
           ['Juno Bay Colony', '311–444 North and 611–1044 South', '119', '2014–16', '2 and 3 bedrooms, about 1,260 to 1,840 sq ft'],
         ],
-        note: 'Square footage is the county’s figure and varies by unit. Listings describe covered or carport parking rather than garages; confirm the spaces that convey.',
+        note: 'Square footage varies by unit. Listings show covered or carport parking rather than garages, so confirm which spaces come with the home.',
       },
     },
     {
@@ -107,7 +107,7 @@ export const BAY_COLONY: LocalGuide = {
       eyebrow: 'Boating',
       title: 'Boat slips are their own question',
       paragraphs: [
-        'The Bay Colony Marina Condominium is made up of 19 slips that county records show as separately owned parcels, and they have sold on their own. Some residential units also carry a recorded slip or lift. Many do not. Never assume a condo includes one.',
+        'The Bay Colony Marina Condominium has 19 slips, each owned separately, and they have sold on their own. Some condos also have their own slip or lift on record. Many do not. Never assume a condo includes one.',
       ],
       photos: [
         marina('1', 'Boats on lifts at the Bay Colony marina with a lawn in the foreground'),
@@ -115,7 +115,7 @@ export const BAY_COLONY: LocalGuide = {
         marina('4', 'Center-console boat raised on a lift at Bay Colony'),
       ],
       points: [
-        { title: 'What conveys', text: 'Is the slip a deeded parcel, assigned to the unit, rented, or not included at all? Get it in the contract and title work.' },
+        { title: 'What comes with the condo', text: 'Is the slip a deeded parcel, assigned to the unit, rented, or not included at all? Get it in the contract and title work.' },
         { title: 'Who may own or use it', text: 'Ask whether slip owners must be residents and how a slip can be sold or leased.' },
         { title: 'Size and lift', text: 'Confirm maximum length and beam, lift capacity, lift ownership and repair responsibility.' },
         { title: 'Route to the ocean', text: 'Check every bridge between the slip and the inlet you plan to use against your boat’s height. The route north to Jupiter Inlet passes the Donald Ross Road drawbridge.' },
@@ -136,12 +136,21 @@ export const BAY_COLONY: LocalGuide = {
       eyebrow: 'Condo due diligence',
       title: 'Building height changes the paperwork',
       paragraphs: [
-        'County records and listings describe the residential buildings as four stories. Florida’s milestone inspection and structural integrity reserve study laws turn on habitable stories, three or more as defined by the Florida Building Code, so confirm the count for the specific building with the association. Where a building qualifies, the milestone inspection is due by December 31 of the year it turns 30, measured from its certificate of occupancy (a local agency may require it at 25 years), then every 10 years. The reserve study is a separate requirement, repeated at least every 10 years; associations that existed by July 2022 generally had to complete it by December 31, 2025, or by the end of 2026 at the latest when paired with a milestone inspection. Ask for both reports and any repair plan that followed.',
+        'The residential buildings are listed as four stories. Florida requires a structural inspection, called a milestone inspection, and a reserve study for condo buildings with three or more habitable stories, so confirm the count for your building with the association. Ask for both reports and any repair plan that followed.',
+      ],
+      panels: [
+        {
+          title: 'Inspection and reserve study deadlines',
+          paragraphs: [
+            'The laws count habitable stories as defined by the Florida Building Code. Where a building qualifies, the milestone inspection is due by December 31 of the year it turns 30, measured from its certificate of occupancy (a local agency may require it at 25 years), then every 10 years.',
+            'The structural integrity reserve study is a separate requirement, repeated at least every 10 years. Associations that existed by July 2022 generally had to complete it by December 31, 2025, or by the end of 2026 at the latest when paired with a milestone inspection.',
+          ],
+        },
       ],
       points: [
         { title: 'Association documents', text: 'Declaration, rules, budget, reserves, minutes and the approval application.' },
         { title: 'Assessments', text: 'Levied, approved or being discussed, including anything for the docks or seawall.' },
-        { title: 'Insurance and flood', text: 'Master policy and wind deductible. Some Juno Bay buildings map in FEMA Zone AE; most others map outside the high-risk zones.' },
+        { title: 'Insurance and flood', text: 'Master policy and wind deductible. FEMA maps put some Juno Bay buildings in higher-risk Zone AE; most others are outside the high-risk zones.' },
         { title: 'Leasing and pets', text: 'Rules differ between the condominiums. Read the ones for your building before relying on a listing.' },
         { title: 'Amenities', text: 'Listings describe a pool, spa, clubhouse, fitness room, tennis, pickleball and bocce. Confirm which your building may use, and how entry is controlled.' },
         { title: 'Balcony exposure', text: 'Morning or afternoon sun changes how usable a balcony is.' },
@@ -169,7 +178,7 @@ export const BAY_COLONY: LocalGuide = {
     title: 'Selling at Bay Colony',
     paragraphs: ['Your competition is often another unit in the same condominium, so the details that set yours apart need to be clear.'],
     points: [
-      { title: 'Say what conveys', text: 'Slip, lift and parking, with the documents to back it.' },
+      { title: 'Say what comes with it', text: 'Slip, lift and parking, with the documents to back it.' },
       { title: 'Inspection and reserves', text: 'Have the milestone report, reserve study and assessment status ready.' },
       { title: 'The view', text: 'Photograph the actual outlook from the balcony at the right time of day.' },
       { title: 'Updates', text: 'Impact glass, air conditioning, kitchen and baths, with dates.' },
@@ -184,7 +193,7 @@ export const BAY_COLONY: LocalGuide = {
     { label: 'Juno Beach compared with nearby towns', href: '/blog/juno-beach-vs-nearby-cities' },
   ],
   faqs: [
-    { q: 'Does every Bay Colony condo come with a boat slip?', a: 'No. Slips are separately owned or recorded with particular units. Confirm what conveys for each listing.' },
+    { q: 'Does every Bay Colony condo come with a boat slip?', a: 'No. Slips are separately owned or go with particular units. Confirm what comes with each listing.' },
     { q: 'How are the three Bay Colony condominiums different?', a: 'The original buildings date to 1987–88, North Bay Colony to 1995 and Juno Bay Colony to 2014–16. Each has its own documents and rules.' },
     { q: 'Do the milestone inspection rules apply?', a: 'They apply to condominium buildings of three or more habitable stories. These are described as four-story buildings, but confirm the habitable-story count, inspection status and reserve study for the specific building with its association.' },
     { q: 'Is Bay Colony oceanfront?', a: 'No. It is on the Intracoastal side of Juno Beach.' },

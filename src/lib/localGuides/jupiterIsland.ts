@@ -66,7 +66,7 @@ export const JUPITER_ISLAND: LocalGuide = {
   eyebrow: 'Town of Jupiter Island · Martin County',
   h1: 'Jupiter Island Homes for Sale',
   intro:
-    'The Town of Jupiter Island is a Martin County municipality of about 500 single-family homes on a barrier island between the Atlantic and the Intracoastal, from the Palm Beach County line north toward St. Lucie Inlet. It is a separate town from Jupiter, Jupiter Inlet Colony and mainland Hobe Sound, with its own building department and its own beach district.',
+    'The Town of Jupiter Island is a Martin County town of about 500 single-family homes on a barrier island between the Atlantic and the Intracoastal, from the Palm Beach County line north toward St. Lucie Inlet. It is a separate town from Jupiter, Jupiter Inlet Colony and mainland Hobe Sound, with its own building department and its own beach district.',
   meta: {
     title: 'Jupiter Island Homes for Sale | Town of Jupiter Island, FL',
     description:
@@ -93,7 +93,7 @@ export const JUPITER_ISLAND: LocalGuide = {
     scope: JUPITER_ISLAND_SCOPE,
     noun: 'homes',
     areaNote:
-      'Listings inside the Town of Jupiter Island only, checked against the Town line. Mainland Hobe Sound, Jupiter Inlet Colony and the Beach Road condominiums south of the county line are left out, whatever the listing calls itself.',
+      'Listings inside the Town of Jupiter Island only, checked against the Town line. Mainland Hobe Sound, Jupiter Inlet Colony and the Beach Road condominiums south of the county line are left out, even if a listing uses the Jupiter Island name.',
     intro: 'Homes listed inside the Town of Jupiter Island, newest first. There is no minimum price on this search.',
   },
   sold: {
@@ -114,7 +114,7 @@ export const JUPITER_ISLAND: LocalGuide = {
       eyebrow: 'Start here',
       title: 'Jupiter Island is its own town',
       paragraphs: [
-        'Three things share the name. The barrier island runs from Jupiter Inlet north to St. Lucie Inlet. The Town of Jupiter Island covers only the middle of it, in Martin County, from the county line north for about nine miles. And the Town of Jupiter is a different municipality in Palm Beach County, on the mainland across the inlet.',
+        'Three things share the name. The barrier island runs from Jupiter Inlet north to St. Lucie Inlet. The Town of Jupiter Island covers only the middle of it, in Martin County, from the county line north for about nine miles. And the Town of Jupiter is a different town in Palm Beach County, on the mainland across the inlet.',
       ],
       table: {
         label: 'Places that share the Jupiter Island name',
@@ -127,7 +127,7 @@ export const JUPITER_ISLAND: LocalGuide = {
           ['Town of Jupiter', 'Palm Beach', 'Separate town on the mainland; none of it is on the island'],
           ['North end of the island', 'Martin', 'Unincorporated Martin County and state land toward St. Lucie Inlet'],
         ],
-        note: 'Most Town homes have a Hobe Sound 33455 mailing address. A listing that says “Jupiter Island” may be outside the Town; check the county parcel record.',
+        note: 'Most Town homes have a Hobe Sound 33455 mailing address. A listing that says “Jupiter Island” may be outside the Town, so check the county property record.',
       },
       links: [{ label: 'Jupiter Inlet Colony homes', href: '/communities/jupiter-inlet-colony' }],
     },
@@ -137,10 +137,10 @@ export const JUPITER_ISLAND: LocalGuide = {
       eyebrow: 'What is here',
       title: 'Oceanfront, Intracoastal and ocean-to-river lots',
       paragraphs: [
-        'The Town has 513 single-family parcels and 51 vacant residential lots, and no condominiums. Much of the rest is conservation land, the club, Town property and the federal refuge.',
+        'The Town has 513 single-family homes and 51 vacant homesites, and no condominiums. Much of the other land is conservation land, the club, Town property and the federal refuge.',
       ],
       table: {
-        label: 'Single-family parcels in the Town by frontage',
+        label: 'Single-family homes and lots in the Town by water frontage',
         head: ['Frontage', 'Homes', 'Vacant lots'],
         rows: [
           ['Atlantic only', '147', '15'],
@@ -148,10 +148,10 @@ export const JUPITER_ISLAND: LocalGuide = {
           ['Both: ocean to river', '33', '2'],
           ['Interior, no frontage', '218', '23'],
         ],
-        note: 'Our count from Martin County parcel and water layers, December 2026: a parcel within about 10 m of the water. Confirm frontage on the survey. Waterfront is not the same as a right to build a dock.',
+        note: 'Our December 2026 count from Martin County maps; a lot within about 10 m of the water counts as frontage. Confirm frontage on the survey. Waterfront is not the same as a right to build a dock.',
       },
       points: [
-        { title: 'Plats', text: 'The largest are Island Beach (Revised Plat No. 2), Bon Air Beach, Jupiter Island, Blowing Rocks, Isle Ridge and Seven Oaks Island. Listings use these names or simply “Jupiter Island.”' },
+        { title: 'Neighborhood names', text: 'The largest sections are Island Beach, Bon Air Beach, Jupiter Island, Blowing Rocks, Isle Ridge and Seven Oaks Island. Listings use these names or simply “Jupiter Island.”' },
         { title: 'Two stories', text: 'Every residential district limits homes to two stories, and floor area is capped as a share of the lot. Confirm the current numbers with the Town Building Department before you plan a rebuild.' },
       ],
       photos: [
@@ -166,9 +166,9 @@ export const JUPITER_ISLAND: LocalGuide = {
       eyebrow: 'Before you buy on the water',
       title: 'Coastal rules, flood zones and the beach district',
       points: [
-        { title: 'Flood zones', text: 'By area, 415 of 564 residential parcels are mainly zone X, 90 mainly VE (base flood 7 to 10 ft) and 34 mainly AE (4 to 5 ft). 219 lots carry some VE. Ocean lots split about evenly between VE and X; most Intracoastal lots map X. The zone is set per structure: get the elevation certificate.' },
+        { title: 'Flood zones', text: 'Of 564 residential lots, 415 are mostly in zone X by area, 90 mostly in VE (base flood 7 to 10 ft) and 34 mostly in AE (4 to 5 ft). 219 lots have some VE. Ocean lots split about evenly between VE and X, and most Intracoastal lots are mapped X. The zone depends on where the house sits, so get its elevation certificate.' },
         { title: 'Coastal construction line', text: 'Oceanfront work seaward of Martin County’s Coastal Construction Control Line needs a state permit from the Florida Department of Environmental Protection on top of the Town’s.' },
-        { title: 'Beach district tax', text: 'The Jupiter Island Beach Protection District, created in 1982, covers the whole Town and funds beach work with its own millage: 0.9593 mills of a 10-mill cap for 2025-26. Every Town property pays it.' },
+        { title: 'Beach district tax', text: 'The Jupiter Island Beach Protection District, created in 1982, covers the whole Town and pays for beach work with its own property tax: 0.9593 mills for 2025-26, out of a 10-mill cap. Every Town property pays it.' },
         { title: 'Docks and mangroves', text: 'A dock needs Town, state and federal approvals, and mangrove trimming needs a Town application. Ask the Town Building Department what an existing dock’s permits cover before you count on it.' },
         { title: 'Sea turtle lighting', text: 'Exterior lighting must meet the Town’s sea turtle rules, with limits by lot size, and docks have their own lighting ordinance.' },
         { title: 'Insurance', text: 'Price wind and flood coverage on the specific house before you write an offer. Elevation, roof age and construction move premiums more than the address.' },
@@ -185,7 +185,7 @@ export const JUPITER_ISLAND: LocalGuide = {
       eyebrow: 'Getting on and off the island',
       title: 'Bridge Road and the Intracoastal',
       points: [
-        { title: 'Bridge Road', text: 'The road link to mainland Hobe Sound at the north end of the Town is a drawbridge at Intracoastal mile 995.9, 21 ft closed (NOAA Coast Pilot). The south end connects by Beach Road into Palm Beach County.' },
+        { title: 'Bridge Road', text: 'The road link to mainland Hobe Sound at the north end of the Town is a drawbridge at Intracoastal mile 995.9, with 21 ft of clearance when closed (NOAA Coast Pilot). The south end connects by Beach Road into Palm Beach County.' },
         { title: 'Inlets', text: 'St. Lucie Inlet is about 8 miles north of Bridge Road by the waterway and Jupiter Inlet about 8 miles south. NOAA calls both dangerous and particularly hazardous to small boats not built for open water.' },
         { title: 'Depth', text: 'The federal channel is maintained to 10 ft, but that is not the depth at any dock. Ask for a depth survey at the lot.' },
         { title: 'Manatee zone', text: 'A regulated speed zone covers Indian River waters outside the channel from St. Lucie Inlet to Jupiter Inlet.' },
@@ -214,7 +214,7 @@ export const JUPITER_ISLAND: LocalGuide = {
       eyebrow: 'Membership',
       title: 'The Jupiter Island Club is separate from the house',
       paragraphs: [
-        'The Jupiter Island Club, at One Estrada Road inside the Town, is a private club. It publishes nothing about how to join, and buying a home does not make you a member. If membership matters to you, raise it before you write an offer.',
+        'The Jupiter Island Club, at One Estrada Road inside the Town, is a private club. It does not publish how to join, and buying a home does not make you a member. If membership matters to you, raise it before you write an offer.',
       ],
       inquiry: { type: 'membership-check', label: 'Ask About Club Membership' },
     },
@@ -224,7 +224,7 @@ export const JUPITER_ISLAND: LocalGuide = {
       eyebrow: 'Background',
       title: 'From the Gomez Grant to the Town',
       paragraphs: [
-        'The Town’s own history traces the island to a Spanish land grant of 1815 and a string of owners after it: a pineapple venture in the 1890s, the Hobe Sound Company, and in the 1920s the planned Olympia Beach and Bon Air Beach subdivisions, whose names survive on today’s plats. In 1933 a group that included Joseph V. Reed bought the property; from 1934 the Reed family owned it outright until 1996.',
+        'The Town’s own history traces the island to a Spanish land grant of 1815 and a string of owners after it: a pineapple venture in the 1890s, the Hobe Sound Company, and in the 1920s the planned Olympia Beach and Bon Air Beach subdivisions, names you still see today. In 1933 a group that included Joseph V. Reed bought the property; from 1934 the Reed family owned it outright until 1996.',
         'Conservation came in the late 1960s and 1970s. The Nature Conservancy dates Blowing Rocks Preserve to 1969, the Town’s history to 1968. The U.S. Fish and Wildlife Service says the Reed family conveyed refuge land in 1969; the Town’s history records 500 acres at the north end going to the Department of the Interior in 1976.',
       ],
       table: {

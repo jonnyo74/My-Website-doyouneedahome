@@ -107,8 +107,8 @@ export default function JupiterInletColonyLanding() {
             <p className={eyebrow}>Live MLS feed · Colony only</p>
             <h2 id="colony-listings-heading" className={h2}>Homes for sale in Jupiter Inlet Colony</h2>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-              Only homes inside the town limits, at any price. The MLS files some Colony homes with a
-              Jupiter mailing city; they are included. Nearby Jupiter and Tequesta homes are not.
+              Only homes inside the town limits, at any price. Some Colony homes show Jupiter as their
+              mailing city, and those are included too. Nearby Jupiter and Tequesta homes are not.
             </p>
             <ExtLink href={searchUrl} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${textLink}`}>
               Open all Colony homes in the full search →
@@ -137,15 +137,15 @@ export default function JupiterInletColonyLanding() {
             <li className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
               <p className="font-semibold text-slate-900">Oceanfront homes</p>
               <p className="mt-1.5 flex-1 text-sm leading-6 text-slate-600">
-                The search site’s oceanfront filter mislabels homes here, so we do not link to it. We check
-                each listing against the lot and send you the ones on the Atlantic.
+                The oceanfront search filter isn’t reliable here, so we check each listing against its lot
+                ourselves and send you the ones on the Atlantic.
               </p>
               <ExtLink href={INQUIRY} className={`mt-3 text-sm ${textLink}`}>Ask for oceanfront homes →</ExtLink>
             </li>
             <li className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
               <p className="font-semibold text-slate-900">Inlet &amp; Intracoastal homes</p>
               <p className="mt-1.5 flex-1 text-sm leading-6 text-slate-600">
-                No search filter picks these out reliably either. Tell us you want the waterway side and we
+                Search filters miss the mark on these too. Tell us you want the waterway side and we
                 will send matching homes, with what we know about each dock and seawall.
               </p>
               <ExtLink href={INQUIRY} className={`mt-3 text-sm ${textLink}`}>Ask for inlet &amp; Intracoastal homes →</ExtLink>
@@ -168,8 +168,8 @@ export default function JupiterInletColonyLanding() {
           <figure>
             <ColonyTownMap />
             <figcaption className="mt-3 text-xs leading-6 text-slate-500">
-              For orientation only. The outline is Palm Beach County’s municipal boundary and the streets are
-              county road centerlines, retrieved {COLONY_CHECKED}. It does not show lot lines, beach walkways
+              For orientation only. Town outline and streets are from Palm Beach County map data,
+              {COLONY_CHECKED}. It does not show lot lines, beach walkways
               or docks, and nothing on it means the public may cross private property.
             </figcaption>
           </figure>
@@ -202,7 +202,7 @@ export default function JupiterInletColonyLanding() {
           <p className={eyebrow}>Buyer guide</p>
           <h2 id="colony-types-heading" className={h2}>Three kinds of lot, three sets of questions</h2>
           <p className="mt-3 max-w-3xl leading-8 text-slate-600">
-            Every home here is single-family, and county records show {PARCELS.singleFamily} of them plus{' '}
+            Every home here is single-family: {PARCELS.singleFamily} homes, plus{' '}
             {PARCELS.vacant} vacant lots. What changes from one address to the next is the water: none, the
             ocean, or the inlet and Intracoastal.
           </p>
@@ -273,7 +273,7 @@ export default function JupiterInletColonyLanding() {
             <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
               <div>
                 <p className="leading-8 text-slate-600">
-                  County records show <strong className="text-slate-900">{sales.count} recorded sales</strong> of
+                  There were <strong className="text-slate-900">{sales.count} recorded sales</strong> of
                   single-family homes inside the town between {SALES_PERIOD.from} and {SALES_PERIOD.to}. Prices
                   ran from <strong className="text-slate-900">{usd(sales.low)}</strong> to{' '}
                   <strong className="text-slate-900">{usd(sales.high)}</strong>, with a median of{' '}
@@ -285,12 +285,11 @@ export default function JupiterInletColonyLanding() {
                   whether it was bought to be rebuilt.
                 </p>
                 <p className="mt-4 text-xs leading-6 text-slate-500">
-                  Source: Palm Beach County Property Appraiser parcel records, retrieved {COLONY_CHECKED}.
-                  Geography: parcels in the municipality of Jupiter Inlet Colony. Counted: the latest recorded
-                  sale of each single-family parcel, where the county marks it a qualified sale by warranty
-                  deed. A home that sold twice in the period appears once.
+                  Source: Palm Beach County Property Appraiser records, retrieved {COLONY_CHECKED}. We count the
+                  latest qualified warranty-deed sale of each single-family home in the town, so a home that
+                  sold twice appears once.
                   {SALES_PERIOD.excludedOtherUse > 0 &&
-                    ` Left out: ${SALES_PERIOD.excludedOtherUse} qualified sale${SALES_PERIOD.excludedOtherUse === 1 ? '' : 's'} of a parcel the county now classes as vacant land.`}{' '}
+                    ` Left out: ${SALES_PERIOD.excludedOtherUse} qualified sale${SALES_PERIOD.excludedOtherUse === 1 ? '' : 's'} of a property now classed as vacant land.`}{' '}
                   These are public records, not MLS data, and recording can lag a closing by weeks.
                 </p>
                 <ExtLink href={INQUIRY} className={`mt-6 ${btnPrimary}`}>Ask for a Colony comp review</ExtLink>

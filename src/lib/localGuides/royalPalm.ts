@@ -74,7 +74,7 @@ export const ROYAL_PALM: LocalGuide = {
   listings: {
     scope: ROYAL_PALM_SCOPE,
     noun: 'homes',
-    areaNote: 'Listings the MLS files under the Royal Palm Yacht & Country Club subdivision with a Boca Raton address. Royal Palm Polo, Royal Palm Place and Royal Palm Beach are different places and are left out.',
+    areaNote: 'These are homes listed in Royal Palm Yacht & Country Club in Boca Raton. Royal Palm Polo, Royal Palm Place and Royal Palm Beach are different places, so you will not see them here.',
     intro: 'Homes currently listed inside Royal Palm, newest first. Vacant homesites are not in this list; use the vacant-homesite search below. Water and golf position vary lot by lot, so check each address. There is no minimum price on this search.',
   },
   searches: [
@@ -97,7 +97,7 @@ export const ROYAL_PALM: LocalGuide = {
       nav: 'Water & golf',
       eyebrow: 'Choose the lot first',
       title: 'Intracoastal, canal, golf and interior homes',
-      paragraphs: ['Position matters as much as the house here. County and city maps show far more interior-canal lots than direct Intracoastal lots, and many lots touch neither water nor golf.'],
+      paragraphs: ['Position matters as much as the house here. There are far more interior-canal lots than direct Intracoastal lots, and many lots touch neither water nor golf.'],
       points: [
         { title: 'Intracoastal', text: 'Lots along the east side, including parts of Royal Palm Way, East Alexander Palm Road and East Maya Palm Drive. Wide water views, with boat traffic and wake.' },
         { title: 'Interior canals', text: 'Lots on the Buccaneer Palm, Butterfly Palm, Fishtail Palm and neighboring canals. Boating use depends on the dock, depth and bridges at that address.' },
@@ -111,8 +111,8 @@ export const ROYAL_PALM: LocalGuide = {
       eyebrow: 'What is here',
       title: 'Original, renovated and new homes',
       paragraphs: [
-        'The first homes date from 1960. The association’s own history records that many one-story Bermuda-style cottages were later replaced by two-story homes. Today you will find original houses, renovated houses, contemporary and traditional custom estates, and new construction, sometimes on the same street.',
-        'The association reviews plans before anything is built, and approval also covers exterior color, major landscaping, walls, seawalls and boathouses. Single-family homes are limited to two stories under the recorded restrictions, with City of Boca Raton zoning on top.',
+        'The first homes date from 1960. Many of the early one-story Bermuda-style cottages were later replaced by two-story homes. Today you will find original houses, renovated houses, contemporary and traditional custom estates, and new construction, sometimes on the same street.',
+        'The association reviews plans before anything is built, and approval also covers exterior color, major landscaping, walls, seawalls and boathouses. Single-family homes are limited to two stories under the neighborhood’s deed restrictions, and City of Boca Raton zoning applies too.',
       ],
       points: [
         { title: 'Buying land', text: 'On an older home, price the lot and the cost to renovate or rebuild separately.' },
@@ -127,7 +127,7 @@ export const ROYAL_PALM: LocalGuide = {
       title: 'Golf, marina and clubhouses',
       points: [
         { title: 'Golf', text: '18 holes. Robert Trent Jones, Sr. designed the 1960 course; Joe Lee redesigned it in the late 1980s, Jack Nicklaus in 2002 and 2014, and it had a full renovation in 2024.' },
-        { title: 'Marina', text: 'The club publishes more than 60 slips for yachts up to 130 feet, with a full-time dockmaster. It does not publish slip eligibility or waiting lists.' },
+        { title: 'Marina', text: 'The club lists more than 60 slips for yachts up to 130 feet, with a full-time dockmaster. Ask the club who can get a slip and whether there is a waiting list.' },
         { title: 'Clubhouses', text: 'A Yacht Club of nearly 50,000 square feet and a separate Country Club, with five dining outlets.' },
         { title: 'Racquets and wellness', text: 'Tennis, pickleball, bocce and croquet, a wellness center, spa and pool.' },
       ],
@@ -146,7 +146,7 @@ export const ROYAL_PALM: LocalGuide = {
       ],
       points: [
         { title: 'Three separate things', text: 'The subdivision is the land you buy. The Improvement Association governs it and you apply to it as a buyer. The club is a private organization with its own admission.' },
-        { title: 'Categories', text: 'The club’s inquiry form asks about golf or social interest. It does not publish categories, fees or privileges.' },
+        { title: 'Categories', text: 'The club’s inquiry form asks whether you are interested in golf or social membership. Ask the club about categories, fees and privileges.' },
         { title: 'Slips', text: 'A club slip is a club matter. A private dock at your home is a property and permit matter.' },
         { title: 'Ask for in writing', text: 'Current categories, sponsorship steps, initiation or contribution, dues, assessments, minimums and slip waiting lists.' },
       ],
@@ -162,11 +162,11 @@ export const ROYAL_PALM: LocalGuide = {
       eyebrow: 'Buyer approval and rules',
       title: 'The Royal Palm Improvement Association',
       paragraphs: [
-        'The association is a not-for-profit formed in 1959, separate from the club. It provides security and architectural review and is funded by assessments on each property. Its current applications and its published rules (by-laws revised 2005, with later recorded amendments to check) matter to your timeline:',
+        'The association is a not-for-profit formed in 1959, separate from the club. It provides security and architectural review and is funded by assessments on each property. Its current applications and its published rules matter to your timeline. The by-laws were revised in 2005, so check for later amendments too.',
       ],
       points: [
-        { title: 'Apply before you close', text: 'Buyers and tenants apply with the signed contract, and residents attend a mandatory orientation. The association does not issue the estoppel, or approve a lease, until that is done. Ask how long it takes before you set a closing date.' },
-        { title: 'Right of first refusal', text: 'The restrictions include one with a 15-day window, and the current application still refers to that article. Ask who holds it and how it is applied today.' },
+        { title: 'Apply before you close', text: 'Buyers and tenants apply with the signed contract, and residents attend a mandatory orientation. Until that is done, the association will not approve a lease or issue the estoppel, the statement of what is owed that you need to close. Ask how long it takes before you set a closing date.' },
+        { title: 'Right of first refusal', text: 'The deed restrictions include one with a 15-day window, and the current application still mentions it. Ask who holds it and how it is applied today.' },
         { title: 'Leasing', text: 'One lease term per year, at least six months.' },
         { title: 'Docks and seawalls', text: 'Seawalls, docks, slips and mooring posts need association approval, in addition to permits.' },
         { title: 'Signs and vehicles', text: 'No For Sale or For Rent signs, and no routine driveway parking of boats or trailers.' },
@@ -183,7 +183,7 @@ export const ROYAL_PALM: LocalGuide = {
       eyebrow: 'Due diligence',
       title: 'Check the water at the address, not the neighborhood',
       paragraphs: [
-        'Waterfront does not mean every boat fits. Date Palm Road crosses the Buccaneer, Butterfly and Fishtail canals on fixed bridges, so the route from a given dock matters. No official canal depths are published.',
+        'Waterfront does not mean every boat fits. Date Palm Road crosses the Buccaneer, Butterfly and Fishtail canals on fixed bridges, so the route from a given dock matters. There are no official canal depths to go by.',
         'From the Intracoastal, each route to the ocean passes two drawbridges. North: East Camino Real (9 feet closed), then the A1A bridge at Boca Raton Inlet (23 feet closed). South: Hillsboro Boulevard (21 feet closed), then the A1A bridge at Hillsboro Inlet (13 feet closed), where NOAA also lists a 64-foot power cable. Clearances are NOAA figures above mean high water and change with the tide. NOAA’s Coast Pilot warns about shoaling at Boca Raton Inlet. Have a marine professional confirm the route for your boat.',
       ],
       points: [
@@ -191,7 +191,7 @@ export const ROYAL_PALM: LocalGuide = {
         { title: 'Dock and canal', text: 'Measure depth at low tide, canal width at the lot, dock length and any neighbor’s lift or boat.' },
         { title: 'Seawall', text: 'Get a seawall inspection and ask about cap elevation, repairs and city requirements.' },
         { title: 'Rights and permits', text: 'Confirm dockage rights, lift permits and what the city and association would approve.' },
-        { title: 'Flood and insurance', text: 'On FEMA maps effective December 2024, most lot area is in zone X, but many lots have some AE on the parcel. Check where the house sits, and get an elevation certificate and insurance quotes for the address.' },
+        { title: 'Flood and insurance', text: 'On the FEMA flood maps that took effect in December 2024, most of the land is in zone X, but many lots have some higher-risk AE zone on them. Check where the house sits, and get an elevation certificate and insurance quotes for the address.' },
         { title: 'Marine survey', text: 'Have a captain or marine surveyor confirm the route before the inspection period ends.' },
       ],
       links: [
@@ -206,7 +206,7 @@ export const ROYAL_PALM: LocalGuide = {
       title: 'From resort land to Royal Palm',
       paragraphs: [
         'Addison Mizner’s company built the Boca Raton hotel that opened in 1926. Arthur Vining Davis bought the resort and more than 1,000 nearby acres in 1956, and his Arvida company developed Royal Palm on land that had served the resort, including polo grounds. The deed restrictions are dated May 1959, and the first home was finished in January 1960.',
-        'Sam Snead was the club’s first golf professional. The neighborhood takes its name from the royal palms along Camino Real. Mizner shaped the city’s early style; no Royal Palm home is documented as his work.',
+        'Sam Snead was the club’s first golf professional. The neighborhood takes its name from the royal palms along Camino Real. Mizner shaped the city’s early style; there is no record that he designed any home in Royal Palm.',
       ],
     },
     {
@@ -292,7 +292,7 @@ export const ROYAL_PALM: LocalGuide = {
     'DO Homes Group is not the Royal Palm Yacht & Country Club or the Royal Palm Improvement Association and does not sell memberships. Facts were retrieved December 2026. Rules, approvals, membership terms, bridge operations and flood maps change; confirm everything for the address before you sign.',
   map: {
     description: 'Map of the Royal Palm Yacht & Country Club subdivision in Boca Raton',
-    caption: 'Approximate outline drawn around the plat parcels. The golf course point is approximate. Bridge points are the drawbridges on the ocean routes and the fixed Date Palm Road canal crossings. Not for navigation.',
+    caption: 'The outline and golf course point are approximate. Bridge points are the drawbridges on the ocean routes and the fixed Date Palm Road canal crossings. Not for navigation.',
     attribution: 'County parcels; National Bridge Inventory',
     boundary: ROYAL_PALM_BOUNDARY,
     points: [

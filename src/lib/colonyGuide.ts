@@ -106,7 +106,7 @@ export const PROPERTY_TYPES: { id: string; title: string; where: string; body: s
     title: 'Atlantic oceanfront homes',
     where: 'Along Ocean Drive, on the Atlantic side',
     body:
-      'These lots run to the beach. They carry the most wind and surge exposure in town, and the Town’s 2026 vulnerability assessment lists the Atlantic shoreline among the assets needing attention. Work on the ocean side of a lot may also need a state coastal construction permit on top of the Town’s review.',
+      'These lots run to the beach. They carry the most wind and surge exposure in town, and a 2026 Town study lists the Atlantic shoreline among the places needing attention. Work on the ocean side of a lot may also need a state coastal construction permit on top of the Town’s review.',
     check: [
       'The surveyed lot line against today’s dune and beach',
       'Wind and flood insurance quotes for that house, before you offer',
@@ -118,7 +118,7 @@ export const PROPERTY_TYPES: { id: string; title: string; where: string; body: s
     title: 'Inlet and Intracoastal homes',
     where: 'Along Lighthouse Drive on the west side, and lots near the inlet at the south end',
     body:
-      'These lots face the Intracoastal Waterway or Jupiter Inlet. A dock, a lift and a seawall belong to the lot, not the town, so each one has to be checked on its own. The Town’s draft adaptation plan proposes surveying public and private seawalls and may lead to minimum seawall heights, which would matter to an owner with an older wall.',
+      'These lots face the Intracoastal Waterway or Jupiter Inlet. A dock, a lift and a seawall belong to the lot, not the town, so each one has to be checked on its own. A draft Town plan proposes surveying public and private seawalls and may lead to minimum seawall heights, which would matter to an owner with an older wall.',
     check: [
       'Permits and as-built drawings for the dock, lift and seawall',
       'Seawall age, cap elevation and the last inspection',
@@ -138,12 +138,12 @@ export const DUE_DILIGENCE: { title: string; body: string; link?: { label: strin
   {
     title: 'Beach Club membership',
     body:
-      'County records show the club parcel is owned by Jupiter Inlet Beach Club Inc., not by the Town. The Town does not publish the club’s membership terms, so the club is the place to ask. Ask the club, in writing, whether a buyer of that address can join, what it costs, and whether there is a wait. Do not assume a membership transfers with a house.',
+      'The club is owned by Jupiter Inlet Beach Club Inc., not by the Town, and the Town does not publish its membership terms. Ask the club, in writing, whether a buyer of that address can join, what it costs, and whether there is a wait. Do not assume a membership transfers with a house.',
   },
   {
     title: 'Elevation and insurance',
     body:
-      'Look up the flood zone for the parcel on FEMA’s map, ask the seller for an elevation certificate, and get wind and flood quotes before you offer. The Town’s July 2026 vulnerability assessment found that heavy rain can flood the interior of town, not only the shoreline, and named Lighthouse Drive and the Colony Road and Shelter Lane intersection for near-term work.',
+      'Look up the flood zone for the parcel on FEMA’s map, ask the seller for an elevation certificate, and get wind and flood quotes before you offer. A July 2026 Town study found that heavy rain can flood the middle of town, not just the shoreline, and named Lighthouse Drive and the Colony Road and Shelter Lane intersection for near-term work.',
     link: { label: 'FEMA flood map, search by address', url: FEMA_URL },
   },
   {
@@ -155,12 +155,12 @@ export const DUE_DILIGENCE: { title: string; body: string; link?: { label: strin
   {
     title: 'Docks, lifts and seawalls',
     body:
-      'Only waterfront lots on the west and south sides can have one. Ask for the permit history for each structure, and check what the Town, the county, the state and the Army Corps would each require before you plan a new dock or a larger lift. We have not verified the Town’s dock rules, so treat any size or setback you are told as something to confirm with the Town.',
+      'Only waterfront lots on the west and south sides can have one. Ask for the permit history for each structure, and check what the Town, the county, the state and the Army Corps would each require before you plan a new dock or a larger lift. If someone quotes you a dock size or setback, confirm it with the Town.',
   },
   {
     title: 'Sewer and stormwater assessment',
     body:
-      'The Town financed a sewer, stormwater and road project with a special assessment on each property. Its November 9, 2026 agenda says 153 parcels paid their balance in full by August 30, 2026, and estimates about $3,078 a year for five years for the 71 that did not. Ask which group the house is in.',
+      'The Town financed a sewer, stormwater and road project with a special assessment on each property. The Town’s November 9, 2026 agenda says 153 properties had paid in full by August 30, 2026, and 71 had not, with their balance expected to be billed over five years. Ask which group the house is in and what is still owed.',
     link: { label: 'November 9, 2026 agenda packet', url: AGENDA_NOV },
   },
 ]
@@ -170,11 +170,11 @@ export const DUE_DILIGENCE: { title: string; body: string; link?: { label: strin
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Is Jupiter Inlet Colony part of Jupiter?',
-    a: 'No. It is its own town, incorporated in 1959, with its own commission, police department and building rules. It sits at the southern tip of Jupiter Island, across the inlet from the Town of Jupiter. Listings can show either "Jupiter" or "Jupiter Inlet Colony" as the mailing city, and the ZIP code, 33469, is shared with Tequesta. The county parcel record names the municipality.',
+    a: 'No. It is its own town, incorporated in 1959, with its own commission, police department and building rules. It sits at the southern tip of Jupiter Island, across the inlet from the Town of Jupiter. Listings can show either "Jupiter" or "Jupiter Inlet Colony" as the mailing city, and the ZIP code, 33469, is shared with Tequesta. The county property record for an address shows whether it is in the town.',
   },
   {
     q: 'How many homes are in Jupiter Inlet Colony?',
-    a: `About 236. Palm Beach County Property Appraiser records checked on ${COLONY_CHECKED} show ${PARCELS.singleFamily} single-family parcels and ${PARCELS.vacant} vacant lots on eight streets. The 2020 Census counted 405 residents. Every home is single-family; there are no condominiums or townhomes.`,
+    a: `About 236. As of ${COLONY_CHECKED} there were ${PARCELS.singleFamily} single-family homes and ${PARCELS.vacant} vacant lots on eight streets. The 2020 Census counted 405 residents. Every home is single-family; there are no condominiums or townhomes.`,
   },
   {
     q: 'Is Jupiter Inlet Colony a gated community?',
@@ -186,7 +186,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Does a home come with Jupiter Inlet Beach Club membership?',
-    a: 'Do not assume so. The club is a private corporation that owns its own land at 244 Ocean Drive. Its membership terms are not published by the Town, so the club is the place to ask. Ask the club in writing before you rely on it.',
+    a: 'Do not assume so. The club is a private company that owns its own land at 244 Ocean Drive. Its membership terms are not published by the Town, so the club is the place to ask. Ask the club in writing before you rely on it.',
   },
   {
     q: 'Can I tear down and rebuild?',
