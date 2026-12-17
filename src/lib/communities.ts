@@ -4179,9 +4179,9 @@ export const neighborhoods: CommunityItem[] = [
     searchCity: 'West Palm Beach',
     metaTitle: 'Historic West Palm Beach Homes for Sale | District Map & Guide',
     metaDescription:
-      'Homes for sale inside West Palm Beach’s 19 City historic districts, with a district map, house style guide, designation rules and sourced neighborhood histories.',
+      'Homes for sale inside West Palm Beach’s 19 City historic districts, with a district map, house style guide, designation rules and neighborhood history.',
     dateModified: '2026-12-12',
-    description: 'Homes for sale in the City of West Palm Beach’s historic districts, with a district map and sourced neighborhood guide.',
+    description: 'Homes for sale in the City of West Palm Beach’s historic districts, with a district map and neighborhood guide.',
     overview:
       'A guide to the 1910s–1940s neighborhoods the City of West Palm Beach protects as historic districts: El Cid, Flamingo Park, Grandview Heights, Old Northwood, the Historic Northwest and more.',
     quickFacts: [
@@ -4261,7 +4261,7 @@ export const neighborhoods: CommunityItem[] = [
     dateModified: '2026-12-12',
     quickFacts: [
       { label: 'Homes', value: 'American Foursquare, frame vernacular and bungalows' },
-      { label: 'Built', value: 'Plats from 1913 to 1936' },
+      { label: 'Built', value: 'Laid out 1913 to 1936' },
     ],
   },
   {
@@ -4286,12 +4286,12 @@ export const neighborhoods: CommunityItem[] = [
     region: 'West Palm Beach',
     description: 'A two-street West Palm Beach historic district of 1920s Mission and Mediterranean Revival houses between South Dixie Highway and the lake.',
     overview:
-      'Belair is a locally designated historic district on Plymouth Road and Pilgrim Road, platted in 1923. Exterior changes generally need City approval.',
+      'Belair is a locally designated historic district on Plymouth Road and Pilgrim Road, laid out in 1923. Exterior changes generally need City approval.',
     searchCity: 'West Palm Beach',
     dateModified: '2026-12-12',
     quickFacts: [
       { label: 'Homes', value: 'Mission and Mediterranean Revival houses and vernacular cottages' },
-      { label: 'Built', value: 'Platted 1923; houses from the 1920s on' },
+      { label: 'Built', value: 'Laid out 1923; houses from the 1920s on' },
     ],
   },
   {
@@ -4316,7 +4316,7 @@ export const neighborhoods: CommunityItem[] = [
     region: 'West Palm Beach',
     description: 'The largest West Palm Beach historic district by house count: 1920s Mission houses and post-war homes west of Old Northwood.',
     overview:
-      'Northwood Hills is a locally designated historic district built on the Pinewood Development Company’s Northwood plats. Exterior changes generally need City approval.',
+      'Northwood Hills is a locally designated historic district that grew out of the Pinewood Development Company’s Northwood development. Exterior changes generally need City approval.',
     searchCity: 'West Palm Beach',
     dateModified: '2026-12-12',
     quickFacts: [
@@ -4396,7 +4396,7 @@ export const neighborhoods: CommunityItem[] = [
     dateModified: '2026-12-12',
     quickFacts: [
       { label: 'Homes', value: 'Ranch and Minimal Traditional houses, a few 1920s Mission' },
-      { label: 'Built', value: 'Platted 1924; most houses 1946 to 1956' },
+      { label: 'Built', value: 'Laid out in 1924; most houses 1946 to 1956' },
     ],
   },
   {

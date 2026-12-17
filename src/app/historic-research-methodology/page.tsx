@@ -36,15 +36,15 @@ const BLOCKS: Block[] = [
     id: 'boundaries',
     title: 'District boundaries',
     text: [
-      <>Boundaries are the City of West Palm Beach’s own local historic district layer, <Out href="https://wpbgisportal.wpb.org/server/rest/services/Planning/HistoricDistrict/FeatureServer/0">published in the City GIS</Out> and read on December 12, 2026. The layer holds 19 districts: 15 residential, which each have a guide, and four commercial or institutional ones, which do not because there are no homes to list.</>,
-      'City web pages state other district totals. We use the GIS count and name it. A subdivision plat, a neighborhood association area or an MLS neighborhood name is not the same thing as a district.',
+      <>We use the City of West Palm Beach’s own map of local historic districts, <Out href="https://wpbgisportal.wpb.org/server/rest/services/Planning/HistoricDistrict/FeatureServer/0">published in the City’s mapping system (GIS)</Out>, as of December 12, 2026. It shows 19 districts: 15 residential, which each have a guide, and four commercial or institutional ones, which do not because there are no homes to list.</>,
+      'Some City web pages give other totals. We use the count on the map. A subdivision plat, a neighborhood association area or an MLS neighborhood name is not the same thing as a district.',
     ],
   },
   {
     id: 'designation',
     title: 'Local designation and the National Register',
     text: [
-      'Local designation by the City is what brings design review. Listing on the National Register of Historic Places is a separate, honorary recognition with its own boundary. A page claims National Register status only for districts with a nomination we have read.',
+      'Local designation by the City is what brings design review. Listing on the National Register of Historic Places is a separate, honorary recognition with its own boundary. We say a district is on the National Register only when we have read its nomination.',
       'A house being old does not make it designated, and a house inside a district is not necessarily contributing to it. Contributing and noncontributing status comes from the City; ask the City about the specific address.',
     ],
   },
@@ -62,7 +62,7 @@ const BLOCKS: Block[] = [
     title: 'Flood mapping',
     text: [
       <>Flood zone counts place each single-family parcel’s center point on the <Out href="https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28">FEMA National Flood Hazard Layer</Out> as read in December 2026. “Shaded Zone X” is the 0.2 percent annual chance area.</>,
-      'These are district summaries, not property determinations. A parcel can span two zones, maps are revised, and homes outside a mapped high-risk zone can flood. Check the FEMA map, elevation and insurance quotes for the address.',
+      'These numbers describe a district as a whole. They do not tell you about one property. A parcel can span two zones, maps are revised, and homes outside a mapped high-risk zone can flood. Check the FEMA map, elevation and insurance quotes for the address.',
     ],
   },
   {
@@ -71,7 +71,7 @@ const BLOCKS: Block[] = [
     text: [
       <>The noise lines come from slide 12, “PBI 2024 DNL Noise Contours,” of the <Out href={PBI_NOISE_SOURCE}>April 23, 2026 presentation to the county’s Citizens Committee on Airport Noise</Out>. The airport is now President Donald J. Trump International Airport. These are modeled annual noise exposure for 2024, not sound measurements.</>,
       'DNL is the day-night average sound level: a year of noise energy, with flights from 10 p.m. to 7 a.m. counted 10 decibels louder. It does not describe how loud one aircraft is, and aircraft are heard outside the lines. The FAA treats homes below DNL 65 as compatible, which is a land-use standard and not a promise of quiet. Flight procedures at the airport changed in January 2026, after the year the map models.',
-      'No downloadable version of the contours was available to us, so we traced them. We rendered the slide at 400 dpi, fitted it to latitude and longitude (WGS 84) on six runway ends from the FAA’s runway data, with leftover error of about 40 meters or less at those points, traced the DNL 60 and 65 lines by hand, and checked the fit against road junctions. This is not survey-grade.',
+      'No downloadable version of the contours was available to us, so we traced them. We rendered the slide at 400 dpi, fitted it to latitude and longitude (WGS 84) on six runway ends from the FAA’s runway data, with leftover error of about 40 meters or less at those points, traced the DNL 60 and 65 lines by hand, and checked the fit against road junctions. It is close, but it is not a survey.',
       'A parcel is counted inside a contour when its center point is inside the traced line. In Prospect Park / Southland Park about 47 parcel centers, and in Vedado-Hillcrest about 33, lie within 40 meters of the DNL 60 line, so the counts on those pages are rounded and could differ by that order.',
     ],
   },
@@ -88,7 +88,7 @@ const BLOCKS: Block[] = [
     title: 'Historical sources and architects',
     text: [
       'We start with National Register nominations, then City preservation records and county records, then the Historical Society of Palm Beach County. Each guide lists its sources. Where sources disagree, the page says so or leaves the point out. A draft document is labelled as a draft.',
-      'An architect or builder is named for a house only when a document names them for it. A style or the influence of Addison Mizner is never treated as authorship. Private historic houses are named by street, without house numbers. We do not publish information about current residents.',
+      'We name an architect or builder for a house only when a document does. A style or the influence of Addison Mizner is never treated as authorship. Private historic houses are named by street, without house numbers. We do not publish information about current residents.',
     ],
   },
   {

@@ -14,9 +14,9 @@ that edits a page. Re-measure with `npm run audit:editorial -- <url> --out <dir>
 | 4 | Recently rebuilt luxury pages (Seven Bridges, Seagate, Delaire, Jupiter Yacht Club, Harbour Isles, Sandalwood, Boynton Gardens) | Done 2026-12-17, live | Confirm the Sandalwood roof amendment reading, JYC slip count and bridge height |
 | 5 | Golf and country club pages (13) and the club hub | Done 2026-12-17, live | "County records" wording cut from about 100 spots to 18 map credits and source lines. Confirm conflicting club-size figures |
 | 6 | PGA National hub and 42 neighborhood pages | Done 2026-12-17, live | Records-office wording cut. Confirm bedroom counts where the association and county differ (Villa D'Este, Ironwood, Glenwood, Fairway Villas) |
-| 7 | Abacoa hub and village pages | **Done 2026-12-17**, awaiting merge | Records-office wording and research notes cut; school names removed from Mallory Creek. Confirm the golf course redesign claim |
-| 8 | Historic West Palm Beach guides | **Next** | |
-| 9 | Waterfront communities | Not started | |
+| 7 | Abacoa hub and village pages | Done 2026-12-17, live | Records-office wording and research notes cut; school names removed from Mallory Creek. Confirm the golf course redesign claim |
+| 8 | Historic West Palm Beach hub and 15 district guides | **Done 2026-12-17**, awaiting merge | Records-office wording cut; review rules unchanged. Confirm Manly or Manley spelling, Old Northwood build dates and Mediterranean count |
+| 9 | Waterfront communities | **Next** | |
 | 10 | Remaining community pages | Not started | |
 | 11 | Evergreen resources | Not started | |
 | 12 | Older blog articles needing material improvement | Not started | Do not rewrite strong, search-performing articles |

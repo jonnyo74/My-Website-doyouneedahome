@@ -18,7 +18,7 @@ export const DATE_MODIFIED = '2026-12-12'
 export const META = {
   title: 'Historic West Palm Beach Homes for Sale | District Map & Guide',
   description:
-    'Homes for sale in West Palm Beach’s historic districts, from El Cid to Old Northwood, with a district map, sourced history, house styles and what designation means.',
+    'Homes for sale in West Palm Beach’s historic districts, from El Cid to Old Northwood, with a district map, local history, house styles and what designation means.',
 }
 
 /** Status of a neighborhood guide page in the historic series. */
@@ -56,7 +56,7 @@ export const DISTRICTS: District[] = [
     story:
       'Much of El Cid sits on Benjamin Lanehart’s homestead, patented in 1884 and farmed for pineapples. The Palm Beach Company, owned by the Phipps family, filed the El Cid plat in 1922, and most of the houses went up between 1923 and 1926. The name comes from the Spanish hero Rodrigo Díaz de Vivar.',
     character:
-      'Mediterranean Revival is the largest group, about 40% of the contributing buildings counted in the nomination, with Mission, nine pre-1945 Monterey houses, Colonial Revival and a few Moderne houses. It has more architect-designed houses than any other district here, including works by Harvey and Clarke, Maurice Fatio and Belford Shoumate.',
+      'Mediterranean Revival is the largest group, about 40% of the historic buildings, with Mission, nine pre-1945 Monterey houses, Colonial Revival and a few Moderne houses. It has more architect-designed houses than any other district here, including works by Harvey and Clarke, Maurice Fatio and Belford Shoumate.',
     cite: ['nrElCid', 'elCidMarker'],
   },
   {
@@ -66,9 +66,9 @@ export const DISTRICTS: District[] = [
     era: 'about 1921 to 1949',
     nr: { year: 2000, name: 'Flamingo Park Historic Residential District', ref: '00000785' },
     story:
-      'Businessman and later mayor M. E. Gruber bought the tract in April 1921 and the plat was filed that May. Lots sold slowly until Gruber auctioned the unsold ones in January 1923; then came more than forty houses in 1924 and about three times that many in 1925. The nomination describes the ground as a sandy ridge, the highest natural elevation in the area. The original deed restrictions limited ownership to white buyers; they are no longer valid.',
+      'Businessman and later mayor M. E. Gruber bought the tract in April 1921 and the plat was filed that May. Lots sold slowly until Gruber auctioned the unsold ones in January 1923; then came more than forty houses in 1924 and about three times that many in 1925. The neighborhood sits on a sandy ridge, the highest natural ground in the area. The original deed restrictions limited ownership to white buyers; they are no longer valid.',
     character:
-      'Mission Revival dominates, about 70% of the historic buildings in the nomination’s count, with 27 Mediterranean Revival houses from 1924 to 1926, frame and masonry vernacular, and Minimal Traditional houses from the late 1930s and 1940s.',
+      'Mission Revival dominates, about 70% of the historic buildings, with 27 Mediterranean Revival houses from 1924 to 1926, frame and masonry vernacular, and Minimal Traditional houses from the late 1930s and 1940s.',
     cite: ['nrFlamingo', 'nrRice'],
   },
   {
@@ -78,7 +78,7 @@ export const DISTRICTS: District[] = [
     era: 'about 1914 to 1948',
     nr: { year: 1999, name: 'Grandview Heights Historic District', ref: '99000795' },
     story:
-      'Three plats make up the district: Palm Beach Heights (July 1912), the Moss and Heisler Addition (September 1912), which introduced the Florida Avenue median, and Grandview Heights itself, filed January 28, 1920 on a former pineapple field. More than 100 lots sold at the opening sale. City directories show mostly working people: sheet metal workers, grocers, carpenters and salesmen.',
+      'Three plats make up the district: Palm Beach Heights (July 1912), the Moss and Heisler Addition (September 1912), which introduced the Florida Avenue median, and Grandview Heights itself, filed January 28, 1920 on a former pineapple field. More than 100 lots sold at the opening sale. Early residents were mostly working people: sheet metal workers, grocers, carpenters and salesmen.',
     character:
       'Mostly frame vernacular houses, often with Craftsman detail; Mission accounts for more than 20% and Craftsman bungalows about 15%. Three 1920s Mediterranean Revival houses were moved here in the 1980s from the demolished Hillcrest neighborhood.',
     cite: ['nrGrandview'],
@@ -115,7 +115,7 @@ export const DISTRICTS: District[] = [
     era: 'about 1910 to 1947',
     nr: { year: 1999, name: 'Mango Promenade Historic District', ref: '99000801' },
     story:
-      'Several small plats from 1913 to 1936 make up the district. The Delavan Lodge Addition created the Mango Promenade, a walkway with houses facing it and garages at the rear. The nomination calls the neighborhood one of the city’s earliest upper-middle-class suburbs and says no later West Palm Beach suburb copied the walkway plan. The district’s small park was an African American cemetery from 1902 to 1921, the nomination records.',
+      'Several small plats from 1913 to 1936 make up the district. The Delavan Lodge Addition created the Mango Promenade, a walkway with houses facing it and garages at the rear. This was one of the city’s earliest upper-middle-class suburbs, and no later West Palm Beach suburb copied the walkway plan. The district’s small park was an African American cemetery from 1902 to 1921.',
     character: 'American Foursquare and frame vernacular houses predominate, with Craftsman bungalows, Colonial Revival, a few Mission houses and two Monterey.',
     cite: ['nrMango'],
   },
@@ -135,8 +135,8 @@ export const DISTRICTS: District[] = [
     guide: { href: '/communities/sunshine-park', label: 'Sunshine Park neighborhood guide' },
     where: 'Beside Flamingo Park, on its eastern side.',
     story:
-      'The Rice House nomination describes Flamingo Park as developed in two additions, Sunshine Park (1920) and Flamingo Park (1921), both projects of M. E. Gruber. The City now lists Sunshine Park as a district of its own.',
-    character: 'The City’s survey records 232 buildings here, Mission Revival most often.',
+      'M. E. Gruber developed Flamingo Park in two additions, Sunshine Park (1920) and Flamingo Park (1921). Today Sunshine Park is a City district of its own.',
+    character: 'There are 232 buildings here, and Mission Revival is the most common style.',
     cite: ['nrRice', 'nrFlamingo', 'cityGis'],
   },
   {
@@ -145,7 +145,7 @@ export const DISTRICTS: District[] = [
     where: 'Between South Flagler Drive and South Dixie Highway, from Plymouth Road north to Pilgrim Road.',
     localYear: 1993,
     story:
-      'The state historical marker records an 1885 homestead grant, a pineapple plantation run by Englishman Richard Hone, and the June 1923 Belair plat by William and Sophie Ohlhaber, whose family’s house was the first one built. Houses went up through the 1920s and early 1930s; the Depression left many lots empty.',
+      'This land was an 1885 homestead grant and then a pineapple plantation run by Englishman Richard Hone. William and Sophie Ohlhaber platted Belair in June 1923, and their family’s house was the first one built. Houses went up through the 1920s and early 1930s; the Depression left many lots empty.',
     character: 'Mediterranean Revival, Mission Revival and wood-frame and masonry vernacular houses, all residential.',
     cite: ['belairMarker', 'cityGis'],
   },
@@ -154,8 +154,8 @@ export const DISTRICTS: District[] = [
     guide: { href: '/communities/northwood-hills', label: 'Northwood Hills neighborhood guide' },
     where: 'West of Old Northwood and Northboro Park.',
     story:
-      'Northwood Hills was one of the Pinewood Development Company’s Northwood projects; the Northboro Park nomination calls it the company’s third development.',
-    character: 'The largest district by building count in the City’s survey: 817 buildings, Mission Revival most often, then masonry vernacular and Minimal Traditional.',
+      'Northwood Hills was one of the Pinewood Development Company’s Northwood projects, its third development.',
+    character: 'This is the largest district by building count, with 817 buildings. Mission Revival is most common, then masonry vernacular and Minimal Traditional.',
     cite: ['nrOldNorthwood', 'nrNorthboro', 'cityGis'],
   },
   {
@@ -165,7 +165,7 @@ export const DISTRICTS: District[] = [
     era: 'about 1923 to 1956',
     nr: { year: 2007, name: 'Northboro Park Historic District', ref: '07000059' },
     story:
-      'The nomination calls it a natural northern expansion of Old Northwood, built on Northwood plats and older plats including Elbridge Gale’s 1892 Lake Worth plat. Northboro Elementary began about 1925 as a private school started by the Northwood company.',
+      'Northboro Park grew as a natural northern extension of Old Northwood, on Northwood plats and older plats including Elbridge Gale’s 1892 Lake Worth plat. Northboro Elementary began about 1925 as a private school started by the Northwood company.',
     character:
       'Vernacular and Mission Revival houses lead, with more than thirty Mission houses from 1923 to 1926. The only house known to be architect-designed is Frederick Seelman’s 1929 house on 37th Street.',
     cite: ['nrNorthboro'],
@@ -175,8 +175,8 @@ export const DISTRICTS: District[] = [
     guide: { href: '/communities/northwood-harbor', label: 'Northwood Harbor neighborhood guide' },
     where: 'From 44th Street north to 59th Street, between Flagler Drive and the Broadway commercial strip.',
     story:
-      'A 2007 City document describes most pre-war houses as vacation homes that became year-round homes after World War II, with a boulevard median on 54th Street.',
-    character: 'Mission Revival and vernacular houses first, then Minimal Traditional, Ranch, Art Moderne and bungalows. The City survey records 540 buildings.',
+      'Most pre-war houses here started as vacation homes and became year-round homes after World War II. A boulevard median runs along 54th Street.',
+    character: 'Mission Revival and vernacular houses first, then Minimal Traditional, Ranch, Art Moderne and bungalows. The district has 540 buildings.',
     cite: ['cityNorthwoodHarbor', 'cityGis'],
   },
   {
@@ -184,8 +184,8 @@ export const DISTRICTS: District[] = [
     guide: { href: '/communities/west-northwood', label: 'West Northwood neighborhood guide' },
     where: 'A few blocks between Old Northwood and Northwood Hills.',
     localYear: 1993,
-    story: 'One of the City’s smallest residential districts: the City survey records 35 buildings.',
-    character: 'Mission Revival is the style the City survey records most often.',
+    story: 'One of the City’s smallest residential districts, with 35 buildings.',
+    character: 'Mission Revival is the most common style.',
     cite: ['cityGis'],
   },
   {
@@ -251,7 +251,7 @@ export function surveyFor(d: District, top = 3): { buildings: number; contributi
 }
 
 export const QUICK_FACTS: { label: string; value: string }[] = [
-  { label: 'City historic districts', value: '19 in the City’s GIS layer, 15 of them residential' },
+  { label: 'City historic districts', value: '19, and 15 of them are residential' },
   { label: 'On the National Register', value: '11 West Palm Beach districts, listed 1992 to 2011' },
   { label: 'Main building era', value: '1910s to the 1940s, with postwar infill' },
   { label: 'What designation means', value: 'Exterior changes need City approval; interiors are not reviewed' },
@@ -309,7 +309,7 @@ export const TIMELINE: TimelineItem[] = [
   {
     when: '1926 to 1928',
     title: 'Bust and the 1928 hurricane',
-    text: 'The boom collapsed from 1925. On September 16, 1928 a hurricane struck the county; the National Register nominations put the deaths at as many as 2,000, and the National Weather Service gives estimates from about 1,800 to at least 2,500 and says the exact number will never be known. A mass grave for 674 victims was dug at 25th Street and Tamarind Avenue.',
+    text: 'The boom collapsed from 1925. On September 16, 1928 a hurricane struck the county; estimates of the dead run from about 1,800 to at least 2,500, and the exact number will never be known. A mass grave for 674 victims was dug at 25th Street and Tamarind Avenue.',
     cite: ['nrElCid', 'nws1928', 'nrMassGrave'],
   },
   {
@@ -328,7 +328,7 @@ export const TIMELINE: TimelineItem[] = [
   {
     when: '1988 to today',
     title: 'Preservation',
-    text: 'A citywide survey began in 1988 and the first preservation ordinance passed on November 26, 1990. The property tax exemption for historic improvements took effect in 1994. National Register listings followed from 1992 (Northwest) to 2011 (Prospect Park/Southland Park), and the City’s GIS now lists 19 local districts. The restored Sunset Lounge in the Northwest reopened in 2025.',
+    text: 'A citywide survey began in 1988 and the first preservation ordinance passed on November 26, 1990. The property tax exemption for historic improvements took effect in 1994. National Register listings followed from 1992 (Northwest) to 2011 (Prospect Park/Southland Park), and the City now maps 19 local districts. The restored Sunset Lounge in the Northwest reopened in 2025.',
     cite: ['cityPreservationHistory', 'cityGis', 'craSunset'],
   },
 ]
@@ -376,7 +376,7 @@ export const ARCHITECTS: Architect[] = [
   {
     name: 'Hazel Augustus',
     years: 'Active from the late 1910s; died 1925',
-    wpb: ['The city’s first Black architect, the Northwest nomination says', 'Payne Chapel A.M.E. Church on Ninth Street and houses in the Northwest; his own house on Division Avenue was demolished'],
+    wpb: ['The city’s first Black architect', 'Payne Chapel A.M.E. Church on Ninth Street and houses in the Northwest; his own house on Division Avenue was demolished'],
     cite: ['nrNorthwest'],
   },
   {
@@ -395,21 +395,21 @@ export const ARCHITECTS: Architect[] = [
 
 /** How a link between a house and an architect is described on this page. */
 export const ATTRIBUTION_LEVELS: { level: string; means: string; example: string }[] = [
-  { level: 'Documented design', means: 'A National Register nomination, City record or archive names the architect for that building.', example: 'Fatio’s Rinker House in El Cid.' },
+  { level: 'Documented design', means: 'A National Register nomination, City record or archive names the architect.', example: 'Fatio’s Rinker House in El Cid.' },
   { level: 'Documented builder or remodel', means: 'A record names who built or remodeled it, which is not the same as who designed it.', example: 'Wyeth’s 1935 redesign of the Norton House.' },
-  { level: 'Documented materials or workshop', means: 'A record says materials or fittings came from a named maker or are of a named type.', example: 'The Rice House’s Mizner-type cast-stone columns.' },
+  { level: 'Documented materials or workshop', means: 'We know the materials or fittings came from a named maker, or are of a named type.', example: 'The Rice House’s Mizner-type cast-stone columns.' },
   { level: 'Style influence', means: 'The house belongs to a style a designer made popular. Nothing more is claimed.', example: 'A Mediterranean Revival house in Flamingo Park.' },
   { level: 'Not documented', means: 'A claim with no record behind it, such as a listing that calls a house “Mizner-designed.” We do not repeat these.', example: 'Any “Mizner home” in West Palm Beach.' },
 ]
 
 export const MIZNER = {
   intro:
-    'Addison Mizner designed his famous houses on Palm Beach island, outside the West Palm Beach city limits. In our research we found no source that credits him with any building in West Palm Beach, so no house on this page, and no listing we show, is called Mizner-designed.',
+    'Addison Mizner designed his famous houses on Palm Beach island, outside the West Palm Beach city limits. We know of no record that he designed a building in West Palm Beach, so no house or listing on this page is called Mizner-designed.',
   points: [
     'Mizner came to Palm Beach with Paris Singer in 1918; the Everglades Club opened on the island in 1919.',
-    'His company, Mizner Industries, made roof tile, cast stone, ironwork, pottery and furniture. Sources place its West Palm Beach operations on Bunker Road or where Georgia Avenue runs today; they disagree on the exact site.',
-    'The clearest documented link in the city is the Clifton Rice House in Flamingo Park (1927). Rice was a tile importer who counted Mizner among his business associates. His house has a keyhole window of a type used in Mizner houses, Mizner cast-stone columns, and a fireplace copied from one in a Mizner house in Palm Beach. Its architect is recorded as unknown.',
-    'West Palm Beach’s Mediterranean Revival and Mission houses belong to the same era and style family. The National Register nominations explain the style mostly through the 1915 San Diego exposition, the railroads and Florida’s Spanish heritage.',
+    'His company, Mizner Industries, made roof tile, cast stone, ironwork, pottery and furniture. Its West Palm Beach operations were on Bunker Road or where Georgia Avenue runs today; accounts differ.',
+    'The clearest link in the city is the Clifton Rice House in Flamingo Park (1927). Rice was a tile importer who counted Mizner among his business associates. His house has a keyhole window of a type used in Mizner houses, Mizner cast-stone columns, and a fireplace copied from one in a Mizner house in Palm Beach. Its architect is unknown.',
+    'West Palm Beach’s Mediterranean Revival and Mission houses belong to the same era and style family. The style caught on here mostly through the 1915 San Diego exposition, the railroads and Florida’s Spanish heritage.',
   ],
   cite: ['pfpbMizner', 'hspbcMizner', 'nrRice', 'nrElCid', 'nrFlamingo'] as SourceKey[],
 }
@@ -450,7 +450,7 @@ export interface Material {
 }
 
 export const MATERIALS: Material[] = [
-  { name: 'Clay barrel tile', what: 'Two-piece tile: concave pans with convex covers. The federal preservation brief says clay tile can last about a century, and roofs usually fail at the fasteners, flashing and underlayment rather than the tile.', check: 'Ask how old the underlayment is, not just the tile, and get a roofer who works on tile. Insurers ask for roof age.', cite: ['npsBriefs', 'cityFaq'] },
+  { name: 'Clay barrel tile', what: 'Two-piece tile: concave pans with convex covers. Clay tile can last about a century, and roofs usually fail at the fasteners, flashing and underlayment rather than the tile.', check: 'Ask how old the underlayment is, not just the tile, and get a roofer who works on tile. Insurers ask for roof age.', cite: ['npsBriefs', 'cityFaq'] },
   { name: 'Stucco', what: 'Lime-based before the late 1800s, then portland cement, over wood or metal lath. Most damage starts with water from roofs, gutters, flashing or the foundation.', check: 'Look for cracks and patches in a different texture; hard cement patches on soft old stucco can crack.', cite: ['npsBriefs'] },
   { name: 'Cast stone', what: 'Precast concrete made to look like carved stone, used for columns, door and window surrounds and fireplaces. It is now treated as a historic material in its own right.', check: 'Rusting reinforcement can crack it; repairs are specialist work.', cite: ['npsBriefs', 'nrRice'] },
   { name: 'Pecky cypress', what: 'Cypress with pockets left by a fungus, used for ceilings, beams and doors. The Rice House and a high-style Central Park house have it.', check: 'Old stock is usually matched with reclaimed wood. Check for active insects and moisture like any wood.', cite: ['nrRice', 'nrCentralPark'] },
@@ -459,7 +459,7 @@ export const MATERIALS: Material[] = [
   { name: 'Steel casements and jalousies', what: 'Steel windows were common from 1890 to 1950; rust is the main repair problem. Central Park has steel jalousie corner windows from 1941.', check: 'Many can be repaired and weatherproofed. The City generally does not allow vinyl replacements; it names aluminum impact windows as acceptable replacements where originals are beyond repair.', cite: ['npsBriefs', 'nrCentralPark', 'cityFaq'] },
   { name: 'Wood sash windows', what: 'Original wood double-hung or casement windows.', check: 'The City asks owners to repair originals where possible and replace in kind only when they are beyond repair.', cite: ['cityFaq', 'npsBriefs'] },
   { name: 'Wrought iron', what: 'Nearly pure, forged iron for balconets, grilles and gates, softer than brittle cast iron.', check: 'Rust at the anchors can crack the stucco around them.', cite: ['npsBriefs'] },
-  { name: 'Porches and raised foundations', what: 'Frame houses in the Northwest stand on concrete block piers; porches were the living space of many early houses.', check: 'The federal brief names moisture decay and wood-eating insects as common porch problems; check posts and ledgers. Enclosing a front porch needs City approval.', cite: ['nrNorthwest', 'npsBriefs', 'cityFaq'] },
+  { name: 'Porches and raised foundations', what: 'Frame houses in the Northwest stand on concrete block piers; porches were the living space of many early houses.', check: 'Moisture and wood-eating insects are common porch problems; check posts and ledgers. Enclosing a front porch needs City approval.', cite: ['nrNorthwest', 'npsBriefs', 'cityFaq'] },
 ]
 
 export interface Person {
@@ -474,11 +474,11 @@ export const PEOPLE: Person[] = [
   { name: 'Ralph and Ann Norton', role: 'Resident', district: 'El Cid', text: 'Ralph Norton, a Chicago steel executive and art collector, bought his Barcelona Road house in 1935 and founded the Norton Gallery and School of Art in 1941. Sculptor Ann Weaver Norton married him in 1948; the house and her gardens are now the Ann Norton Sculpture Gardens.', cite: ['nrNorton', 'ansg'] },
   { name: 'Dr. Alice Frederick Mickens', role: 'Resident', district: 'Historic Northwest', text: 'Civic leader and educator who lived on Fourth Street from about 1917. Her house is on the National Register. She was a friend of Mary McLeod Bethune.', cite: ['nrNorthwest', 'nrMickens'] },
   { name: 'Clifton Rice', role: 'Resident', district: 'Flamingo Park', text: 'Engineer, contractor and tile importer who lived on Claremore Drive from 1927. His house is individually listed on the National Register for him and for its tile work.', cite: ['nrRice'] },
-  { name: 'Charles Chillingworth and Marshall Rinker', role: 'Resident', district: 'El Cid', text: 'The El Cid nomination names El Cid as home to the town’s first attorney, Charles Chillingworth, and to Rinker Materials founder Marshall Rinker, whose house Maurice Fatio designed.', cite: ['nrElCid'] },
+  { name: 'Charles Chillingworth and Marshall Rinker', role: 'Resident', district: 'El Cid', text: 'El Cid was home to the town’s first attorney, Charles Chillingworth, and to Rinker Materials founder Marshall Rinker, whose house Maurice Fatio designed.', cite: ['nrElCid'] },
   { name: 'Hubert F. Krantz', role: 'Developer or builder', district: 'Prospect Park / Southland Park', text: 'German-born developer of Prospect Park, who built his own Mediterranean Revival house on Argyle Road.', cite: ['nrProspect'] },
   { name: 'David F. Dunkle', role: 'Developer or builder', district: 'Old Northwood', text: 'Lawyer, mayor from 1920 and a principal of the Pinewood Development Company. He was convicted in 1928 over Guaranty Company funds; the Florida Supreme Court overturned the conviction in 1929.', cite: ['nrOldNorthwood', 'nrNorthboro'] },
-  { name: 'Mary McLeod Bethune, Howard Thurman and Ralph Bunche', role: 'Visitor', district: 'Historic Northwest', text: 'Among the Black leaders who visited West Palm Beach from the 1930s. The Northwest nomination says the Mickens family hosted many such visitors at a time when hotels for Black travelers were scarce; it does not say who stayed or when.', cite: ['nrNorthwest'] },
-  { name: 'Cab Calloway and Fats Waller', role: 'Performer', district: 'Historic Northwest', text: 'Named in the National Register nomination among the entertainers at the Sunset Lounge, built in 1933. City and Historical Society sources add Count Basie, Ella Fitzgerald and Louis Armstrong, without dates.', cite: ['nrNorthwest', 'craSunset'] },
+  { name: 'Mary McLeod Bethune, Howard Thurman and Ralph Bunche', role: 'Visitor', district: 'Historic Northwest', text: 'Among the Black leaders who visited West Palm Beach from the 1930s. The Mickens family hosted many such visitors at a time when hotels for Black travelers were scarce.', cite: ['nrNorthwest'] },
+  { name: 'Cab Calloway and Fats Waller', role: 'Performer', district: 'Historic Northwest', text: 'Both entertained at the Sunset Lounge, built in 1933. Count Basie, Ella Fitzgerald and Louis Armstrong are remembered there too.', cite: ['nrNorthwest', 'craSunset'] },
 ]
 
 export interface DistinctHome {
@@ -495,13 +495,13 @@ export interface DistinctHome {
 
 export const HOMES_OF_DISTINCTION: DistinctHome[] = [
   { name: 'Norton House', district: 'El Cid', location: '253 Barcelona Road (Ann Norton Sculpture Gardens, open to the public)', year: '1925; remodeled 1935', style: 'Mediterranean Revival remade as Monterey', designer: 'Remodel by Marion Sims Wyeth; built by E. B. Walton', why: 'Individually listed on the National Register in 1990.', cite: ['nrNorton', 'nrElCid'] },
-  { name: 'Clifton Rice House', district: 'Flamingo Park', location: 'Claremore Drive', year: '1927', style: 'Mediterranean Revival', designer: 'Architect recorded as unknown', why: 'Listed in 1996 for Rice and for its tile, cast stone and pecky cypress.', cite: ['nrRice'] },
-  { name: 'Alfred J. Comeau House', district: 'Flamingo Park', location: 'Flamingo Drive', year: 'About 1924', style: 'Mediterranean Revival', designer: 'Harvey and Clarke; built by E. B. Walton', why: 'Listed in 2000; the nomination calls it the only known architect-designed private house in Flamingo Park.', cite: ['nrComeauHouse'] },
+  { name: 'Clifton Rice House', district: 'Flamingo Park', location: 'Claremore Drive', year: '1927', style: 'Mediterranean Revival', designer: 'Architect unknown', why: 'Listed in 1996 for Rice and for its tile, cast stone and pecky cypress.', cite: ['nrRice'] },
+  { name: 'Alfred J. Comeau House', district: 'Flamingo Park', location: 'Flamingo Drive', year: 'About 1924', style: 'Mediterranean Revival', designer: 'Harvey and Clarke; built by E. B. Walton', why: 'Listed in 2000. It is the only known architect-designed private house in Flamingo Park.', cite: ['nrComeauHouse'] },
   { name: 'Mickens House', district: 'Historic Northwest', location: 'Fourth Street', year: '1917', style: 'Two-story house', designer: 'Built for Haley Mickens', why: 'Listed in 1985 for Dr. Alice Frederick Mickens.', cite: ['nrMickens', 'nrNorthwest'] },
   { name: 'Rinker House', district: 'El Cid', location: 'South Flagler Drive', year: '1938', style: 'Moderne', designer: 'Maurice Fatio', why: 'A rare modern design by a leading Palm Beach architect.', cite: ['nrElCid'] },
   { name: 'Dibble House', district: 'El Cid', location: 'Barcelona Road', year: '1925', style: 'Mediterranean Revival', designer: 'Harvey and Clarke', why: 'One of at least fifteen El Cid houses by the firm.', cite: ['nrElCid'] },
-  { name: 'The 32nd Street houses', district: 'Old Northwood', location: '32nd Street', year: '1925', style: 'Mediterranean Revival', designer: 'Craig-Stevens-Volk Company', why: 'Five houses the nomination calls probably John Volk’s earliest Florida work.', cite: ['nrOldNorthwood'] },
-  { name: 'Krantz House', district: 'Prospect Park / Southland Park', location: 'Argyle Road', year: 'About 1923 to 1924', style: 'Mediterranean Revival', designer: 'Not recorded', why: 'The developer’s own house.', cite: ['nrProspect'] },
+  { name: 'The 32nd Street houses', district: 'Old Northwood', location: '32nd Street', year: '1925', style: 'Mediterranean Revival', designer: 'Craig-Stevens-Volk Company', why: 'Five houses, probably John Volk’s earliest Florida work.', cite: ['nrOldNorthwood'] },
+  { name: 'Krantz House', district: 'Prospect Park / Southland Park', location: 'Argyle Road', year: 'About 1923 to 1924', style: 'Mediterranean Revival', designer: 'Architect unknown', why: 'The developer’s own house.', cite: ['nrProspect'] },
 ]
 
 export interface Guidance {
@@ -512,7 +512,7 @@ export interface Guidance {
 
 export const DESIGNATION: Guidance[] = [
   { t: 'Local district versus National Register', d: 'Local designation by the City is what controls changes: exterior work in a City district needs a Certificate of Appropriateness. National Register listing is federal recognition; on its own it does not stop a private owner from changing a house. A home can be in one, both or neither.', cite: ['cityFaq', 'cityPreservation'] },
-  { t: 'Contributing and noncontributing', d: 'Inside a district, the City’s survey classes each building as contributing (it adds to the district’s historic character) or noncontributing. Contributing buildings are generally not approved for demolition. Ask which a house is before you plan changes.', cite: ['cityFaq', 'cityGis'] },
+  { t: 'Contributing and noncontributing', d: 'Inside a district, the City labels each building as contributing (it adds to the district’s historic character) or noncontributing. Contributing buildings are generally not approved for demolition. Ask which a house is before you plan changes.', cite: ['cityFaq', 'cityGis'] },
   { t: 'What gets reviewed', d: 'Exterior changes are reviewed; interiors are not. Small additions can be approved by staff: under 10% of the footprint if visible from the front, or under 20% if not visible. Larger work goes to the Historic Preservation Board.', cite: ['cityFaq'] },
   { t: 'Specific rules owners run into', d: 'Vinyl fences are not allowed. Vinyl windows are generally not allowed. Tile roofs are replaced in kind. Additions go to the side or rear and step back from the front.', cite: ['cityFaq'] },
   { t: 'Tax exemption', d: 'The City offers an exemption on the added property tax value from qualifying improvements for up to ten years. You must apply before the work starts. The City gives no direct grants to homeowners.', cite: ['cityFaq', 'cityPreservationHistory'] },
@@ -523,7 +523,7 @@ export const DESIGNATION: Guidance[] = [
 export const INSURANCE: Guidance[] = [
   { t: 'Roof age drives insurance', d: 'Insurers ask the age of the roof covering. On a tile roof, the underlayment is usually what has aged; get the permit history.' },
   { t: 'Inspections insurers ask for', d: 'For older homes, Florida insurers commonly ask for a four-point inspection (roof, electrical, plumbing, heating and cooling) and a wind mitigation report. Old wiring or galvanized plumbing can affect coverage.' },
-  { t: 'Flood zone is set by the parcel', d: 'El Cid, Belair and Prospect Park/Southland Park run down to the lagoon, while the Flamingo Park nomination describes a ridge, the highest natural ground in the area. Check the FEMA flood zone and elevation for the address, not the neighborhood.', cite: ['nrFlamingo'] },
+  { t: 'Flood zone is set by the parcel', d: 'El Cid, Belair and Prospect Park/Southland Park run down to the lagoon, while Flamingo Park sits on a ridge, the highest natural ground in the area. Check the FEMA flood zone and elevation for the address, not the neighborhood.', cite: ['nrFlamingo'] },
   { t: 'The 50% rule and historic houses', d: 'Federal floodplain rules exclude alterations to a designated historic structure from the “substantial improvement” definition, as long as the work keeps it historic. Ask the City’s floodplain staff how this applies to the house before you plan a large renovation.', cite: ['fema'] },
   { t: 'Termites and moisture', d: 'No historic material is immune. Order a wood-destroying-organism inspection and look at crawl spaces, porches, sills and stucco around windows.' },
 ]
@@ -545,7 +545,7 @@ export const BUYING: Guidance[] = [
 ]
 
 export const SELLER_POINTS: Guidance[] = [
-  { t: 'Documented history', d: 'A house described in a nomination, or by a named architect, is worth presenting with its sources. We cite them; we never invent them.' },
+  { t: 'Documented history', d: 'If your house appears in a National Register nomination or has a known architect, that history is worth showing buyers. We back it up with the source and never invent it.' },
   { t: 'Contributing status and approvals', d: 'Buyers ask. Have the contributing status, permits and Certificates of Appropriateness ready.' },
   { t: 'Original materials in good repair', d: 'Tile, wood windows, cast stone and pecky cypress add appeal when they are sound. Recent roof and system work, with permits, reassures insurers and buyers.' },
   { t: 'The right comparable sales', d: 'A historic house should be priced against sales inside the same district and era, not the ZIP code average.' },
@@ -557,14 +557,14 @@ export interface Faq {
 }
 
 export const FAQS: Faq[] = [
-  { q: 'How many historic districts does West Palm Beach have?', a: 'The City’s GIS layer lists 19 local historic districts, 15 of them residential, plus individually designated sites. City web pages give other totals, so we use the GIS count and name the source. Eleven West Palm Beach districts are also on the National Register of Historic Places.' },
+  { q: 'How many historic districts does West Palm Beach have?', a: 'The City’s district map shows 19 local historic districts, 15 of them residential, plus individually designated sites. Eleven West Palm Beach districts are also on the National Register of Historic Places.' },
   { q: 'Is every old house in West Palm Beach in a historic district?', a: 'No. Age is not designation. Many 1920s houses sit outside any district, and districts include newer noncontributing buildings. The City’s historic district map, or its preservation staff, can confirm an address.' },
-  { q: 'Did Addison Mizner design houses in West Palm Beach?', a: 'We found no source that credits Mizner with a building in West Palm Beach. His houses are on Palm Beach island. His workshops operated in West Palm Beach, and the Clifton Rice House in Flamingo Park has documented Mizner-type cast stone and a fireplace copied from a Mizner house, but its architect is recorded as unknown.' },
+  { q: 'Did Addison Mizner design houses in West Palm Beach?', a: 'We know of no record that Mizner designed a building in West Palm Beach. His houses are on Palm Beach island. His workshops operated in West Palm Beach, and the Clifton Rice House in Flamingo Park has documented Mizner-type cast stone and a fireplace copied from a Mizner house, but its architect is unknown.' },
   { q: 'Can I renovate a house in a historic district?', a: 'Yes. Interiors are not reviewed. Exterior changes need a Certificate of Appropriateness: staff can approve small items and additions; larger work goes to the Historic Preservation Board.' },
   { q: 'Can I replace the windows or the roof?', a: 'Usually, with approval. The City asks owners to repair original wood windows where possible; approved replacements can be aluminum impact windows, and vinyl windows are generally not allowed. Tile roofs are replaced in kind.' },
   { q: 'Are there tax breaks for historic homes?', a: 'The City offers an exemption on the added taxable value from qualifying improvements for up to ten years, applied for before work starts. The federal rehabilitation tax credit applies only to income-producing buildings.' },
   { q: 'Is SoSo a historic district?', a: 'No. SoSo is a South End neighborhood name, not one of the City’s historic districts. Parts of the South End lie inside districts such as Belair and Prospect Park/Southland Park, but the name itself is not a designation.' },
-  { q: 'How do you decide which listings appear on this page?', a: 'We read every active single-family listing in the ZIP codes the districts sit in, and keep a home only when its MLS map position falls inside a City district boundary. MLS neighborhood names are not used, because the same names cover homes outside the districts. A home on a boundary street should still be confirmed with the City.' },
+  { q: 'How do you decide which listings appear on this page?', a: 'A single-family home shows here only when its MLS map location falls inside a City historic district. We don’t go by MLS neighborhood names, because they also cover homes outside the districts. For a home on a boundary street, confirm with the City.' },
   { q: 'Is a historic home harder to insure?', a: 'It can take more paperwork. Insurers commonly ask for roof age, a four-point inspection and a wind mitigation report on older homes. Get quotes for the address before you commit.' },
 ]
 

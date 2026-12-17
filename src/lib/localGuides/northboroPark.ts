@@ -36,11 +36,11 @@ export const NORTHBORO_PARK: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Northboro Park district boundary. Many MLS listings call a wider area “Northwood”; homes in Old Northwood, Northwood Hills and other neighboring districts are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Northboro Park district line, from the MLS feed. The district has under a hundred single-family houses, so there are only a few at a time.',
+      'These are homes mapped inside the City’s Northboro Park district line. Many listings call a wider area “Northwood”; homes in Old Northwood, Northwood Hills and other neighboring districts are not shown, and neither are condos.',
+    intro: 'Current single-family listings inside the Northboro Park district line. The district has under a hundred single-family houses, so there are only a few at a time.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. Year built, lot, a garage apartment and renovation quality move values more than the street does.',
+  soldNote: 'The newest closed sales inside the district line, up to twelve. Year built, lot, a garage apartment and renovation quality move values more than the street does.',
   sections: [
     {
       id: 'history',
@@ -48,9 +48,9 @@ export const NORTHBORO_PARK: LocalGuide = {
       eyebrow: 'How Northboro Park was built',
       title: 'Old Northwood’s northern edge',
       paragraphs: [
-        'The National Register nomination calls Northboro Park “a natural northern expansion” of Old Northwood. Most of it is part of two Northwood plats, No. 3 and No. 6, laid out by the Pinewood Development Company, whose principals were G. W. Bingham, David F. Dunkle and Orrin Randolph. Pinewood bought the 400 Northwood acres in early 1921, sold lots by auction every two weeks with buses running buyers to a tent on the site, and sold out in three years instead of the ten it had expected.',
-        'Three older or smaller plats fill in the rest. Elbridge Gale, an early homesteader on the west shore of Lake Worth, platted the Gale Lake Worth plat in 1892; it had no streets but set aside a parcel for a schoolhouse. Charles P. Metcalf, a carpenter whose family came to West Palm Beach in 1897, platted the Metcalf Subdivision in December 1923 and probably built its Metcalf Court houses as rentals. The Tucson Corporation added the eight-lot Tucson Addition in June 1939.',
-        'Building came in two waves. Thirty-five of the contributing houses date from the 1923 to 1925 boom, only four from 1927 to 1937, and twenty-seven from 1938 to 1940. The nomination describes the residents as skilled workers and professionals: a chiropractor whose 1923 house on 36th Street is the oldest in the district, a florist, a plasterer, builders, a physician, a restaurateur, and John Youngblood, the county’s superintendent of public instruction from 1929 to 1935.',
+        'Northboro Park grew as a natural northern extension of Old Northwood. Most of it was laid out as part of Northwood by the Pinewood Development Company, led by G. W. Bingham, David F. Dunkle and Orrin Randolph. Pinewood bought the 400 Northwood acres in early 1921, sold lots by auction every two weeks with buses running buyers to a tent on the site, and sold out in three years instead of the ten it had expected.',
+        'Three older or smaller sections fill in the rest. Elbridge Gale, an early homesteader on the west shore of Lake Worth, mapped out the first in 1892. It had no streets, but it set aside land for a schoolhouse. Charles P. Metcalf, a carpenter whose family came to West Palm Beach in 1897, laid out the Metcalf Subdivision in December 1923 and probably built its Metcalf Court houses as rentals. The Tucson Corporation added the eight-lot Tucson Addition in June 1939.',
+        'Building came in two waves. Thirty-five of the contributing houses date from the 1923 to 1925 boom, only four from 1927 to 1937, and twenty-seven from 1938 to 1940. Early residents were skilled workers and professionals: a chiropractor whose 1923 house on 36th Street is the oldest in the district, a florist, a plasterer, builders, a physician, a restaurateur, and John Youngblood, the county’s superintendent of public instruction from 1929 to 1935.',
       ],
     },
     {
@@ -59,8 +59,8 @@ export const NORTHBORO_PARK: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Mission houses and 1940s cottages',
       paragraphs: [
-        'Vernacular houses make up 24% of the contributing houses and Mission Revival 18%, the nomination counts. The more than thirty Mission houses were all built from 1923 to 1926, from plain vernacular houses with a shaped front parapet to more elaborate ones. The frame and masonry vernacular and Minimal Traditional houses mostly date from the late 1930s to the early 1950s. Most lots are 50 feet wide and 120 feet deep, and many houses have a garage behind.',
-        'DaCamara and Chace, a firm formed in 1924 by two University of Cincinnati classmates, built houses here in the 1920s; the Tucson Corporation in the 1930s; and Didler Castiglioni, of a family of West Palm Beach plasterers and builders, nine houses in 1940 and 1941. The only house the nomination knows to be architect-designed is Frederick Seelman’s 1929 house on 37th Street.',
+        'Among the contributing houses, the ones that give the district its historic character, 24% are vernacular and 18% Mission Revival. The more than thirty Mission houses were all built from 1923 to 1926, from plain vernacular houses with a shaped front parapet to more elaborate ones. The frame and masonry vernacular and Minimal Traditional houses mostly date from the late 1930s to the early 1950s. Most lots are 50 feet wide and 120 feet deep, and many houses have a garage behind.',
+        'DaCamara and Chace, a firm formed in 1924 by two University of Cincinnati classmates, built houses here in the 1920s; the Tucson Corporation in the 1930s; and Didler Castiglioni, of a family of West Palm Beach plasterers and builders, nine houses in 1940 and 1941. The only house known to be designed by an architect is Frederick Seelman’s 1929 house on 37th Street.',
       ],
       points: [
         { title: 'Mission Revival', text: 'Stucco walls and a shaped parapet across the front, all from the 1923 to 1926 boom years.' },
@@ -74,7 +74,7 @@ export const NORTHBORO_PARK: LocalGuide = {
       eyebrow: 'On the streets',
       title: 'The school and the church',
       paragraphs: [
-        'The district’s only non-residential buildings date from 1925. The Northboro Elementary School building began that year as an eight-classroom private school built by the Northwood company on the schoolhouse parcel of Gale’s 1892 plat; DaCamara and Chace built it, and it was enlarged in 1926 and 1927 with more classrooms and a cafeteria for about 600 pupils. The Northwood Methodist Church is the district’s only Romanesque Revival building.',
+        'The district’s only non-residential buildings date from 1925. The Northboro Elementary School building began that year as an eight-classroom private school built by the Northwood company on the land Gale had set aside for a schoolhouse; DaCamara and Chace built it, and it was enlarged in 1926 and 1927 with more classrooms and a cafeteria for about 600 pupils. The Northwood Methodist Church is the district’s only Romanesque Revival building.',
         'Private homes are named here by street only. Look from the street.',
       ],
     },
@@ -105,7 +105,7 @@ export const NORTHBORO_PARK: LocalGuide = {
           ['1940s frame or block cottage', 'A simpler house, often on the same size lot', 'Siding over original wood, window replacements and their approvals'],
           ['House near North Flagler Drive', 'Closest to the Intracoastal, a few hundred feet east of Flagler', 'Traffic on Flagler, and the specific lot’s drainage'],
         ],
-        note: 'Median single-family lot: about 6,000 square feet, from county parcel records. 26 of 94 houses predate 1930 by the county’s year built.',
+        note: 'Median single-family lot: about 6,000 square feet. 26 of 94 houses were built before 1930.',
       },
     },
     {
@@ -114,7 +114,7 @@ export const NORTHBORO_PARK: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Old house, careful inspection',
       paragraphs: [
-        'All 94 single-family parcels map in FEMA Zone X, outside the high-risk flood zone, and only one house dates from 1990 or later. Most houses are more than 70 years old, so framing, roofs, wiring and plumbing deserve a close look.',
+        'All 94 single-family houses are in FEMA Zone X, outside the high-risk flood zone, and only one house dates from 1990 or later. Most houses are more than 70 years old, so framing, roofs, wiring and plumbing deserve a close look.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -147,10 +147,10 @@ export const NORTHBORO_PARK: LocalGuide = {
   ],
   reading: READING,
   faqs: [
-    { q: 'Is Northboro Park part of Old Northwood?', a: 'It is a separate City historic district with its own boundary, just north of Old Northwood. It was built on Northwood plats by the same developer, which is why listings often call both “Northwood.”' },
-    { q: 'Is every house in Northboro Park historic?', a: 'Most are. The 2007 nomination counted 174 of 185 buildings as contributing. The City’s survey records the status of each building; check the specific address.' },
+    { q: 'Is Northboro Park part of Old Northwood?', a: 'It is a separate City historic district with its own boundary, just north of Old Northwood. The same developer built it as part of Northwood, which is why listings often call both “Northwood.”' },
+    { q: 'Is every house in Northboro Park historic?', a: 'Most are. As of 2007, 174 of 185 buildings counted as contributing. The City tracks the status of each building, so check the specific address.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Northboro Park in a flood zone?', a: 'All 94 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
+    { q: 'Is Northboro Park in a flood zone?', a: 'All 94 single-family houses are in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Northboro Park?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

@@ -36,15 +36,15 @@ export const EL_CID: LocalGuide = {
   },
   quickFacts: [
     { label: 'Setting', value: 'South of downtown, Dixie Highway to Flagler Drive' },
-    { label: 'Platted', value: '1920s, by the Phipps family’s Palm Beach Company and others' },
+    { label: 'Laid out', value: '1920s, by the Phipps family’s Palm Beach Company and others' },
     { label: 'Designation', value: 'Local historic district; National Register listing 1995' },
     { label: 'Home age', value: 'Median single-family year built: 1940' },
   ],
   historicDistrict: 'HD-13',
   listings: {
     noun: 'homes',
-    areaNote: 'These are single-family listings whose map position falls inside the City’s El Cid district boundary, whatever subdivision name the MLS uses. A listing with a missing or wrong map position can be left out.',
-    intro: 'Current single-family listings inside the El Cid historic district line, from the MLS. Inventory in a neighborhood this small changes quickly and can be very thin.',
+    areaNote: 'These are single-family homes inside the City’s El Cid district line. A listing with a missing or wrong map pin can be left out, so ask us if you have a certain address in mind.',
+    intro: 'Single-family homes for sale inside the El Cid historic district line. In a neighborhood this small, choices change quickly and can be very few.',
   },
   soldNoun: 'single-family homes',
   soldNote: 'A sale price alone says little here. Lot size, position, year built, designation status and renovation quality move values from one block to the next.',
@@ -56,8 +56,8 @@ export const EL_CID: LocalGuide = {
       title: 'A 1920s boom neighborhood that held together',
       paragraphs: [
         'Before there were streets here there were farms. Benjamin Lanehart arrived in December 1875, later filed on land that became much of El Cid and grew pineapples commercially. Elizabeth Wilder Moore, a widow who arrived in 1874, homesteaded the southern end. Pineapple growing on the tract had died out by about 1910.',
-        'In the Florida land boom John S. Phipps, whose father had been Andrew Carnegie’s partner, assembled the old fields. The family’s Palm Beach Company platted El Cid, filed in 1922, then El Cid Second and El Cid Park, keeping existing citrus and mango trees. Most houses went up between 1923 and 1926. The name honors the medieval Spanish hero Rodrigo Díaz de Vivar.',
-        'The district takes in more than the plats named El Cid. Parts of Pershing Park, Lafayette Park, Sunshine Park and the Almeria addition sit inside the same line, which is why an address can belong to the historic district while the deed names a different subdivision. The National Register gives the period of significance as 1921 to 1945.',
+        'In the Florida land boom John S. Phipps, whose father had been Andrew Carnegie’s partner, assembled the old fields. The family’s Palm Beach Company laid out El Cid, filed in 1922, then El Cid Second and El Cid Park, keeping existing citrus and mango trees. Most houses went up between 1923 and 1926. The name honors the medieval Spanish hero Rodrigo Díaz de Vivar.',
+        'The district is bigger than the El Cid name. Parts of Pershing Park, Lafayette Park, Sunshine Park and the Almeria addition sit inside the same line, so a home can be in the historic district even if its paperwork shows another neighborhood name. The district’s historic period runs from 1921 to 1945.',
       ],
     },
     {
@@ -66,12 +66,12 @@ export const EL_CID: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'What the houses look like',
       paragraphs: [
-        'Mediterranean Revival leads: the 1995 National Register survey counted 113 of 281 contributing buildings in that style. The firm of Harvey and Clarke designed at least 15 houses here, and Maurice Fatio, Marion Sims Wyeth, Belford Shoumate and William Manly King also worked in the district. Builders Vincent S. Hall and E. B. Walton are each credited with 14 houses.',
+        'Mediterranean Revival leads: a 1995 count found 113 of the 281 contributing buildings in that style. The firm of Harvey and Clarke designed at least 15 houses here, and Maurice Fatio, Marion Sims Wyeth, Belford Shoumate and William Manly King also worked in the district. Builders Vincent S. Hall and E. B. Walton are each credited with 14 houses.',
         'Addison Mizner arrived in Palm Beach in 1918, and his work helped make the Mediterranean look fashionable across the county. His workshops, Mizner Industries, founded in 1919, turned out roof and floor tile, furniture, wrought iron and cast stone, some of it made in West Palm Beach. That influence is not the same as authorship: ask for documentation before relying on any listing that calls an El Cid house a Mizner design.',
         'South Florida builders of the period framed and floored houses with Dade County pine, the local name for South Florida slash pine (Pinus elliottii var. densa), a dense, resin-rich wood. Pecky cypress turns up in ceilings and doors. Old pine can still rot when wet and termites can still eat it, so ask what survives in the specific house and have it inspected.',
       ],
       table: {
-        label: 'Documented architecture in the El Cid district',
+        label: 'Notable architecture in the El Cid district',
         head: ['Street', 'Built', 'Style', 'Architect'],
         rows: [
           ['Barcelona Road (Norton house, now the Ann Norton Sculpture Gardens)', '1920s, remade 1935', 'Monterey', 'Marion Sims Wyeth (remodel)'],
@@ -83,7 +83,7 @@ export const EL_CID: LocalGuide = {
           ['South Flagler Drive (Moderne, 1937)', '1937', 'Moderne', 'Belford Shoumate'],
         ],
       },
-      note: 'As recorded in the 1995 National Register nomination. These are largely private properties: view them from the street, and check what has changed since.',
+      note: 'These are largely private properties: view them from the street. Details date from 1995, so check what has changed since.',
       points: [
         { title: 'Mediterranean Revival', text: 'Stucco walls, barrel tile roofs, arched openings, wrought iron and courtyards.' },
         { title: 'Mission', text: 'Shaped parapets, simpler stucco surfaces and covered entries.' },
@@ -157,12 +157,12 @@ export const EL_CID: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Old house, careful inspection',
       paragraphs: [
-        'About half of the district’s single-family homes with a recorded year predate 1940. County year-built figures can be wrong for houses this old, so check them against permits and the city’s survey records.',
+        'About half of the district’s single-family homes with a recorded year predate 1940. Listed build years can be wrong for houses this old, so check them against permits and city records.',
       ],
       points: [
         { title: 'Plumbing and electrical', text: 'Ask what has been replaced and when. Cast iron drains and old wiring affect both safety and insurability.' },
         { title: 'Foundation, wood and termites', text: 'Order a wood-destroying organism inspection and have an inspector look at floors, framing and drainage.' },
-        { title: 'Flood', text: 'Most district parcels map outside FEMA’s high-risk zone, but some, mainly toward the water, are in Zone AE. Check the parcel and ask for an elevation certificate.' },
+        { title: 'Flood', text: 'Most of the district is outside FEMA’s high-risk zone, but some homes, mainly toward the water, are in Zone AE. Check the address and ask for an elevation certificate.' },
         { title: 'Insurance', text: 'Get a quote during your inspection period. Roof age, wiring and openings drive both price and availability.' },
         { title: 'Permits', text: 'Search city permit history for additions, windows and roofs, and ask whether a Certificate of Appropriateness was issued.' },
         { title: 'Sun and shade', text: 'Pool decks and courtyards behave very differently by orientation.' },
@@ -224,7 +224,7 @@ export const EL_CID: LocalGuide = {
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness. Interior work and paint color are not reviewed, though building permits still apply.' },
     { q: 'Can I replace the windows?', a: 'Often, with the right product. The city favors repairing original wood windows, and where replacement is justified it commonly approves impact-rated aluminum. Ask staff before ordering.' },
     { q: 'Are there waterfront homes with docks in El Cid?', a: 'No lot in the district reaches the water. Homes on Flagler Drive look across the road to the Intracoastal.' },
-    { q: 'Is El Cid in a flood zone?', a: 'Parts of it are. Most parcels map outside the high-risk zone and some are in Zone AE, so check each address.' },
+    { q: 'Is El Cid in a flood zone?', a: 'Parts of it are. Most homes are outside the high-risk zone and some are in Zone AE, so check each address.' },
     { q: 'Which schools serve El Cid?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

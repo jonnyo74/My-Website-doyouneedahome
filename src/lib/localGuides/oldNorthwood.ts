@@ -37,11 +37,11 @@ export const OLD_NORTHWOOD: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Old Northwood district boundary. Many MLS listings call a wider area “Northwood”; homes in Northboro Park, Northwood Hills and other neighboring districts are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Old Northwood district line, from the MLS feed. Inventory in one district changes quickly.',
+      'These are homes inside the City’s Old Northwood district line, based on where each listing sits on the map. Many listings use “Northwood” for a wider area, so homes in Northboro Park, Northwood Hills and other nearby districts are not shown here, and neither are condos.',
+    intro: 'Single-family homes for sale in Old Northwood right now. In a single district, the choices can change quickly.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. A garage apartment, lot position and renovation quality move values from one house to the next.',
+  soldNote: 'Up to twelve of the latest sales inside the district line. A garage apartment, where the lot sits and the quality of the renovation can all change what a house is worth.',
   sections: [
     {
       id: 'history',
@@ -50,8 +50,8 @@ export const OLD_NORTHWOOD: LocalGuide = {
       title: 'From Mangonia to a boom-time auction',
       paragraphs: [
         'The Rev. Elbridge Gale came to the west shore of Lake Worth in 1884 and named his 160-acre homestead Mangonia. In early 1921 the Pinewood Development Company, whose principals included David F. Dunkle, Orrin Randolph and G. W. Bingham, bought 400 acres that took in Gale’s land. At Gale’s request, the lot with his mango tree was sold back to him.',
-        'Clearing began in September 1921. Lots went at five to the acre, and 125 had sold by November. Pinewood advertised concrete curbs and sidewalks, city water and gas, electric lights, streets “rocked, rolled and oiled,” and a location a mile and a half from Clematis Street. Sales were by auction, and the Northboro Park nomination records that every lot sold within three years against an expected ten. Almost 100 homes stood by September 1924.',
-        'The district is made of the first three Northwood plats, filed from November 1921 to April 1923, plus part of an older plat. Early residents included attorney Sidney Catts Jr., son of the governor; Anders Anderson of a dredging company, who served as school board president; F. M. Brannan, the city’s streets and parks superintendent; and florist David Moses.',
+        'Clearing began in September 1921. Lots went at five to the acre, and 125 had sold by November. Pinewood advertised concrete curbs and sidewalks, city water and gas, electric lights, streets “rocked, rolled and oiled,” and a location a mile and a half from Clematis Street. Lots were sold at auction. Pinewood expected it to take ten years to sell them all, and it took three. Almost 100 homes stood by September 1924.',
+        'Early residents included attorney Sidney Catts Jr., son of the governor; Anders Anderson of a dredging company, who served as school board president; F. M. Brannan, the city’s streets and parks superintendent; and florist David Moses.',
       ],
     },
     {
@@ -60,12 +60,12 @@ export const OLD_NORTHWOOD: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Mediterranean Revival, Mission and the alley',
       paragraphs: [
-        'The 1994 nomination counted 126 Mediterranean Revival houses, about 35% of the district, counting Mission variants among them, plus about 50 vernacular houses, nine bungalows, six Colonial Revival houses and one Neoclassical house from 1922. The only Art Moderne building is the 1930s fire station at 3601 North Dixie Highway, the district’s one non-residential building.',
+        'When the district joined the National Register in 1994, it had 126 Mediterranean Revival houses (Mission versions included), about 35% of the district. It also had about 50 simpler vernacular houses, nine bungalows, six Colonial Revival houses and one Neoclassical house from 1922. The only Art Moderne building is the 1930s fire station at 3601 North Dixie Highway, the district’s one non-residential building.',
         'Every block was laid out east to west with a 14-foot alley down the middle, used for deliveries and trash and as a second entrance. Lots are mostly 50 by 125 feet. Many houses were built with a garage and an apartment above it on the alley.',
       ],
       points: [
         { title: 'John Volk', text: 'The Craig-Stevens-Volk Company built five speculative Mediterranean Revival houses on 32nd Street in 1925, probably Volk’s earliest Florida work. He opened his own Palm Beach practice in 1927.' },
-        { title: 'William Manley King', text: 'Consulting architect to the Northwood Construction Company. Many houses probably follow his designs, but the nomination documents only one, on 34th Street.' },
+        { title: 'William Manley King', text: 'Consulting architect to the Northwood Construction Company. Many houses probably follow his designs, though only one, on 34th Street, is documented.' },
         { title: 'Theodore B. Eissfeldt', text: 'Designed and built David Dunkle’s house on 30th Street and several others on 30th, 33rd and 34th Streets.' },
         { title: 'Builders', text: 'More than 50 contractors built at least one house, among them Cliff Ewing, DaCamara and Chace, J. C. Paty, Newlon and Stephens, and C. J. Trevail. Most houses were probably built on speculation.' },
       ],
@@ -89,7 +89,7 @@ export const OLD_NORTHWOOD: LocalGuide = {
       eyebrow: 'District map',
       title: 'Where Old Northwood starts and stops',
       paragraphs: [
-        'The line on the map is the City’s local historic district, about 81 acres. Northboro Park, a separate district, continues north from 36th Street, and the Northwood Road commercial district lies just south. Real estate listings often use “Northwood” for all of it, so check the address on the map.',
+        'The map shows the City’s local historic district, about 81 acres. Northboro Park, a separate district, continues north from 36th Street, and the Northwood Road commercial district lies just south. Real estate listings often use “Northwood” for all of it, so check the address on the map.',
       ],
       map: true,
     },
@@ -107,7 +107,7 @@ export const OLD_NORTHWOOD: LocalGuide = {
           ['Vernacular or bungalow', 'A smaller, simpler house on the same lot size', 'Wood condition, wiring and plumbing'],
           ['Blocks near Broadway or Dixie Highway', 'Edges of the district, next to commercial corridors', 'Traffic, noise and what is planned on the corridor'],
         ],
-        note: 'Median single-family lot: about 6,700 square feet, from county parcel records.',
+        note: 'A typical (median) single-family lot is about 6,700 square feet.',
       },
     },
     {
@@ -116,7 +116,7 @@ export const OLD_NORTHWOOD: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Old house, careful inspection',
       paragraphs: [
-        'Of 313 single-family houses with a county year built, 152 predate 1930 and only 10 date from 1990 or later. All 314 single-family parcels map in FEMA Zone X, outside the high-risk flood zone. Inspect the garage apartment as carefully as the main house.',
+        'Of 313 single-family houses, 152 were built before 1930 and only 10 in 1990 or later. All 314 single-family lots are in FEMA Zone X, outside the high-risk flood zone. Inspect the garage apartment as carefully as the main house.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -127,7 +127,7 @@ export const OLD_NORTHWOOD: LocalGuide = {
       eyebrow: 'Nearby historic districts',
       title: 'Old Northwood and its neighbors',
       paragraphs: [
-        'Northboro Park, north of 36th Street, takes in parts of Pinewood’s Northwood plats, and its nomination calls it a natural northern expansion of Old Northwood, with more vernacular and Mission houses. Northwood Hills, to the west, was another Pinewood development. In the south end of the city, El Cid and Flamingo Park offer houses from the same boom. Compare the specific house, its lot and its designation status rather than the district name.',
+        'Northboro Park, north of 36th Street, is a natural northern extension of Old Northwood that Pinewood also had a hand in, with more vernacular and Mission houses. Northwood Hills, to the west, was another Pinewood development. In the south end of the city, El Cid and Flamingo Park offer houses from the same boom. Compare the specific house, its lot and its designation status rather than the district name.',
       ],
       links: [
         { label: 'All West Palm Beach historic districts', href: HUB_PATH },
@@ -149,10 +149,10 @@ export const OLD_NORTHWOOD: LocalGuide = {
   reading: READING,
   faqs: [
     { q: 'Is Old Northwood the same as Northwood Village?', a: 'No. Old Northwood is a residential historic district from 26th to 35th Street. The Northwood Road commercial district is a separate City district just south of it.' },
-    { q: 'Is every house in Old Northwood historic?', a: 'No. The 1994 nomination counted 320 contributing and 115 noncontributing buildings. The City’s records show the status of a given address.' },
+    { q: 'Is every house in Old Northwood historic?', a: 'No. In 1994 the district had 320 contributing buildings (ones that add to its historic character) and 115 noncontributing ones. The City’s records show the status of a given address.' },
     { q: 'Can I rent out the garage apartment?', a: 'It depends on how the unit was permitted and on current zoning. Check City permit and zoning records for the address before you count on rental income.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City, and that includes alley garages. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Old Northwood in a flood zone?', a: 'All 314 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
+    { q: 'Is Old Northwood in a flood zone?', a: 'All 314 single-family lots are in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Old Northwood?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

@@ -18,7 +18,7 @@ export const MANGO_PROMENADE: LocalGuide = {
   eyebrow: 'West Palm Beach historic district',
   h1: 'Mango Promenade Historic Homes for Sale in West Palm Beach',
   intro:
-    'Mango Promenade is one of West Palm Beach’s smallest historic districts, just east of South Dixie Highway between El Cid and the Norton Museum of Art. Its early plats put houses facing pedestrian walkways instead of streets, and the 1999 nomination found American Foursquares and frame houses from the 1910s and 1920s along them. With fewer than fifty single-family houses, a listing here is uncommon.',
+    'Mango Promenade is one of West Palm Beach’s smallest historic districts, just east of South Dixie Highway between El Cid and the Norton Museum of Art. Here, some houses face pedestrian walkways instead of streets, and you’ll find American Foursquares and frame houses from the 1910s and 1920s. With fewer than fifty single-family houses, a listing here is uncommon.',
   meta: {
     title: 'Mango Promenade Historic Homes for Sale | West Palm Beach',
     description:
@@ -29,7 +29,7 @@ export const MANGO_PROMENADE: LocalGuide = {
   hero: illustrativeHero('Mango Promenade'),
   quickFacts: [
     { label: 'Setting', value: 'East of South Dixie Highway, just north of El Cid' },
-    { label: 'Platted', value: '1913 to 1936, in seven small plats' },
+    { label: 'Laid out', value: '1913 to 1936, in seven small sections' },
     { label: 'Designation', value: 'Local historic district; National Register listing 1999' },
     { label: 'Home age', value: 'Median single-family year built: 1923 (46 houses)' },
   ],
@@ -37,11 +37,11 @@ export const MANGO_PROMENADE: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Mango Promenade district boundary. Homes in El Cid, Flamingo Park and the rest of the city are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Mango Promenade district line, from the MLS feed. With so few houses in the district, there may be none at times.',
+      'These are homes mapped inside the City’s Mango Promenade district line. Homes in El Cid, Flamingo Park and the rest of the city are not shown, and neither are condos.',
+    intro: 'Current single-family listings inside the Mango Promenade district line. With so few houses in the district, there may be none at times.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. Sales here are few, so a single sale says little about the next one.',
+  soldNote: 'The newest closed sales inside the district line, up to twelve. Sales here are few, so a single sale says little about the next one.',
   sections: [
     {
       id: 'history',
@@ -49,9 +49,9 @@ export const MANGO_PROMENADE: LocalGuide = {
       eyebrow: 'How Mango Promenade was built',
       title: 'Walkways instead of streets',
       paragraphs: [
-        'The land was part of Benjamin Lanehart’s homestead, and by 1907 waterfront estates stood along this stretch of the lake. Seven small plats followed. Bror J. Carlberg filed Carlberg Court in November 1913 and an addition in March 1914. The Delavan Lodge Addition of Frederick M. and Sophia Delavan, with Bertha Falkenstein, is the plat the nomination credits with the Mango Promenade walkway, and Victoria and Sophia Drives are named for Sophia Delavan. Cranesnest Park (1917), Croton Park (1919), Mattham’s Park (1924), which added the narrower Orange Court walkway, and the 1936 Baldwin-Nichols plat on Queens Court completed it.',
-        'On the walkways, houses face a shared path and garages sit at the rear. The nomination calls the neighborhood one of the city’s earliest upper-middle-class suburbs and says no later West Palm Beach suburb copied the plan.',
-        'The district’s small city park, Flamingo Park, was an African American cemetery from 1902 to 1921, with about 100 burials, the nomination records. It later became a playground and is counted as a contributing site.',
+        'The land was part of Benjamin Lanehart’s homestead, and by 1907 waterfront estates stood along this stretch of the lake. Seven small developments followed. Bror J. Carlberg started Carlberg Court in November 1913 and added to it in March 1914. Frederick M. and Sophia Delavan, with Bertha Falkenstein, created the Delavan Lodge Addition, where the Mango Promenade walkway was laid out. Victoria and Sophia Drives are named for Sophia Delavan. Cranesnest Park (1917), Croton Park (1919), Mattham’s Park (1924), which added the narrower Orange Court walkway, and the Baldwin-Nichols section on Queens Court completed it in 1936.',
+        'On the walkways, houses face a shared path and garages sit at the rear. This was one of the city’s earliest upper-middle-class suburbs, and no later West Palm Beach suburb copied the plan.',
+        'The district’s small city park, Flamingo Park, was an African American cemetery from 1902 to 1921, with about 100 burials. It later became a playground and is counted as part of the district’s historic character.',
       ],
     },
     {
@@ -60,8 +60,8 @@ export const MANGO_PROMENADE: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Foursquares and frame vernacular',
       paragraphs: [
-        'American Foursquare and frame vernacular houses predominate, the 1999 nomination records, with Craftsman bungalows, Colonial Revival and masonry vernacular houses, three Mission houses, two Monterey houses, a Dutch Colonial on Wildermere Road and a single Mediterranean Revival residence. A house on Vallette Way is the district’s only brick Foursquare. The nomination also counts two Mediterranean Revival commercial buildings.',
-        'At listing the district had 125 contributing and 15 noncontributing buildings. The nomination notes the alterations it found: replacement windows, vinyl siding and enclosed porches.',
+        'Most houses are American Foursquare or frame vernacular. You’ll also see Craftsman bungalows, Colonial Revival and masonry vernacular houses, three Mission houses, two Monterey houses, a Dutch Colonial on Wildermere Road and a single Mediterranean Revival residence. A house on Vallette Way is the district’s only brick Foursquare. There are also two Mediterranean Revival commercial buildings.',
+        'When it joined the National Register in 1999, the district had 125 contributing and 15 noncontributing buildings. Some had been changed with replacement windows, vinyl siding or enclosed porches.',
       ],
       points: [
         { title: 'American Foursquare', text: 'A square, two-story house with a hipped roof, often a dormer, and a full-width front porch.' },
@@ -71,7 +71,7 @@ export const MANGO_PROMENADE: LocalGuide = {
     },
     preservationSection(
       'Mango Promenade',
-      'Mango Promenade is a locally designated historic district, and the local designation is what brings City review of exterior work. On a frame house, that includes siding and porch changes, the kinds of alterations the nomination noted. The 1999 National Register listing is a separate, honorary recognition.',
+      'Mango Promenade is a locally designated historic district, and the local designation is what brings City review of exterior work. On a frame house, that includes siding and porch changes, two changes already seen here. The 1999 National Register listing is a separate, honorary recognition.',
     ),
     {
       id: 'map',
@@ -79,7 +79,7 @@ export const MANGO_PROMENADE: LocalGuide = {
       eyebrow: 'District map',
       title: 'Where Mango Promenade starts and stops',
       paragraphs: [
-        'The line on the map is the City’s local historic district, about 24 acres. El Cid adjoins it to the south, Flamingo Park lies across South Dixie Highway to the west, and the Norton Museum of Art sits just north of the line. Of the district’s 108 parcels, only 46 are single-family homes; most of the rest are small apartment buildings and commercial parcels.',
+        'The line on the map is the City’s local historic district, about 24 acres. El Cid adjoins it to the south, Flamingo Park lies across South Dixie Highway to the west, and the Norton Museum of Art sits just north of the line. Of the district’s 108 properties, only 46 are single-family homes; most of the rest are small apartment buildings and commercial parcels.',
       ],
       map: true,
     },
@@ -94,9 +94,9 @@ export const MANGO_PROMENADE: LocalGuide = {
         rows: [
           ['House on a walkway', 'The district’s defining plan: a front door on a shared path', 'Parking and garage access from the rear, deliveries, and walkway lighting'],
           ['House on a street', 'Conventional car access', 'Lot size, designation status and traffic'],
-          ['Duplex or small apartment building', 'Rental income in a small historic district. County records class 27 parcels as small multifamily', 'Permits for each unit and City approvals for past work'],
+          ['Duplex or small apartment building', 'Rental income in a small historic district, which has 27 small multifamily properties', 'Permits for each unit and City approvals for past work'],
         ],
-        note: 'Median single-family lot: about 5,000 square feet, from county parcel records.',
+        note: 'Median single-family lot: about 5,000 square feet.',
       },
     },
     {
@@ -105,7 +105,7 @@ export const MANGO_PROMENADE: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Houses from the 1910s and 1920s',
       paragraphs: [
-        'Of the 46 single-family houses, 33 have a county year built before 1930, and the oldest record is 1910. All 46 parcels map in FEMA Zone X, outside the high-risk flood zone. Wood-frame houses this old need a close look at framing, porches, siding and termites.',
+        'Of the 46 single-family houses, 33 were built before 1930, and the oldest dates to 1910. All 46 are in FEMA Zone X, outside the high-risk flood zone. Wood-frame houses this old need a close look at framing, porches, siding and termites.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -138,10 +138,10 @@ export const MANGO_PROMENADE: LocalGuide = {
   ],
   reading: READING,
   faqs: [
-    { q: 'What is the Mango Promenade itself?', a: 'A pedestrian walkway laid out in the Delavan Lodge Addition, one of the district’s early plats, with houses facing it and garages at the rear. A second, narrower walkway, Orange Court, came with a 1924 plat.' },
-    { q: 'Is every house in Mango Promenade historic?', a: 'No. The 1999 nomination counted 125 contributing and 15 noncontributing buildings. The City’s records show the status of a given address.' },
+    { q: 'What is the Mango Promenade itself?', a: 'A pedestrian walkway laid out in the Delavan Lodge Addition, one of the district’s early sections, with houses facing it and garages at the rear. A second, narrower walkway, Orange Court, was added in 1924.' },
+    { q: 'Is every house in Mango Promenade historic?', a: 'No. In 1999 the district had 125 contributing and 15 noncontributing buildings. The City’s records show the status of a given address.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City, including siding, porches and windows. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Mango Promenade in a flood zone?', a: 'All 46 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
+    { q: 'Is Mango Promenade in a flood zone?', a: 'All 46 single-family houses are in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Why are there so few listings?', a: 'The district has only 46 single-family houses. Ask us to watch it for you, along with El Cid and Flamingo Park next door.' },
     { q: 'Which schools serve Mango Promenade?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],

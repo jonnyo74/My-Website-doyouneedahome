@@ -28,7 +28,7 @@ export const FLAMINGO_PARK: LocalGuide = {
   hero: illustrativeHero('Flamingo Park'),
   quickFacts: [
     { label: 'Setting', value: 'Parker Avenue east to Georgia Avenue and the FEC tracks, Park Place south to Avon Road' },
-    { label: 'Platted', value: 'May 1921; most houses built 1924 to 1926' },
+    { label: 'Laid out', value: 'May 1921; most houses built 1924 to 1926' },
     { label: 'Designation', value: 'Local historic district; National Register listing 2000' },
     { label: 'Home age', value: 'Median single-family year built: 1935 (294 houses)' },
   ],
@@ -36,11 +36,11 @@ export const FLAMINGO_PARK: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Flamingo Park district boundary. Homes in Sunshine Park, Grandview Heights and other neighboring districts are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Flamingo Park district line, from the MLS feed. Inventory in one district can be thin and changes quickly.',
+      'These are homes inside the City’s Flamingo Park district line. Homes in Sunshine Park, Grandview Heights and other neighboring districts are not included, and neither are condos.',
+    intro: 'Single-family homes for sale inside the Flamingo Park district line. Choices in one district can be few and change quickly.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. A price says little on its own here: lot, position on the ridge, year built, designation status and renovation quality move values from one block to the next.',
+  soldNote: 'The latest sales inside the district line, up to twelve. A price says little on its own here: lot, position on the ridge, year built, designation status and renovation quality move values from one block to the next.',
   sections: [
     {
       id: 'history',
@@ -48,8 +48,8 @@ export const FLAMINGO_PARK: LocalGuide = {
       eyebrow: 'How Flamingo Park was built',
       title: 'A ridge-top subdivision that waited for the boom',
       paragraphs: [
-        'In April 1921 businessman M. E. Gruber, a city councilman and later mayor, bought a tract of roughly 120 acres and soon resold it to the Royal Palm Realty Company. The working name High Ridge Park gave way to Flamingo Park, and the plat was filed on May 17, 1921. Lots sold slowly. By late 1922 the unsold lots were back with Gruber, who auctioned them in January 1923.',
-        'Then the boom arrived: more than forty houses in 1924, about three times that many in 1925 and about thirty in 1926, the National Register nomination records. No houses went up from 1930 to 1933 or during the war years of 1942 to 1945, which is why the district reads so strongly as one period.',
+        'In April 1921 businessman M. E. Gruber, a city councilman and later mayor, bought a tract of roughly 120 acres and soon resold it to the Royal Palm Realty Company. The working name High Ridge Park gave way to Flamingo Park, and the neighborhood was officially filed on May 17, 1921. Lots sold slowly. By late 1922 the unsold lots were back with Gruber, who auctioned them in January 1923.',
+        'Then the boom arrived: more than forty houses in 1924, about three times that many in 1925 and about thirty in 1926. No houses went up from 1930 to 1933 or during the war years of 1942 to 1945, which is why the district reads so strongly as one period.',
         'The original deed restrictions limited ownership to white buyers and set a $5,000 minimum house value. Those restrictions are no longer valid.',
       ],
     },
@@ -59,8 +59,8 @@ export const FLAMINGO_PARK: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Mission Revival, street after street',
       paragraphs: [
-        'The nomination puts Mission Revival at about 70% of the district’s historic buildings, more than 150 houses. Twenty-seven Mediterranean Revival houses date from 1924 to 1926. Frame and masonry vernacular houses and Minimal Traditional houses from the late 1930s and 1940s fill in the rest, with a few bungalows, two Monterey houses on Claremore Drive from 1940 and one Colonial Revival.',
-        'Architects and builders for most houses are not recorded. The Alfred J. Comeau House on Flamingo Drive, designed by Harvey and Clarke and built about 1924 by E. B. Walton Sr., was described in its 2000 nomination as the only known architect-designed private house in Flamingo Park.',
+        'Mission Revival makes up about 70% of the district’s historic buildings, more than 150 houses. Twenty-seven Mediterranean Revival houses date from 1924 to 1926. Frame and masonry vernacular houses and Minimal Traditional houses from the late 1930s and 1940s fill in the rest, with a few bungalows, two Monterey houses on Claremore Drive from 1940 and one Colonial Revival.',
+        'Architects and builders for most houses are not recorded. The Alfred J. Comeau House on Flamingo Drive, designed by Harvey and Clarke and built about 1924 by E. B. Walton Sr., was described in 2000 as the only known architect-designed private house in Flamingo Park.',
       ],
       points: [
         { title: 'Mission Revival', text: 'Flat roofs hidden behind shaped parapets, stucco walls and arched porch openings.' },
@@ -75,7 +75,7 @@ export const FLAMINGO_PARK: LocalGuide = {
       title: 'Two houses listed on their own',
       paragraphs: [
         'The Clifton Rice House on Claremore Drive was built in 1927, with a third story added in 1929, and was listed on the National Register in 1996. Rice was a Harvard-trained engineer who stayed in West Palm Beach in 1919, worked as a contractor and real estate broker, and from 1923 imported Cuban and Spanish tile. He lived in the house from 1927 until his death.',
-        'Its nomination names Addison Mizner among Rice’s business associates and points to Mizner-type details in the house: a keyhole window of a kind used in Mizner houses, Mizner cast-stone columns in the courtyard, and a living-room fireplace copied from one at Mizner’s La Fontana in Palm Beach. It does not credit Mizner with the design; the house’s architect is not recorded.',
+        'Addison Mizner was one of Rice’s business associates, and the house has Mizner-type details: a keyhole window of a kind used in Mizner houses, Mizner cast-stone columns in the courtyard, and a living-room fireplace copied from one at Mizner’s La Fontana in Palm Beach. That doesn’t make it a Mizner design; the house’s architect is not recorded.',
         'The Alfred J. Comeau House on Flamingo Drive was listed in 2000. Comeau, who came from Nova Scotia in 1911, built the downtown Comeau Building, completed in 1926. Both houses are private residences; view them from the street.',
       ],
     },
@@ -102,12 +102,12 @@ export const FLAMINGO_PARK: LocalGuide = {
         label: 'How Flamingo Park homes differ by type and position',
         head: ['Type', 'What you get', 'What to check'],
         rows: [
-          ['Ridge blocks between Parker and Georgia', 'Houses set above the street behind low retaining walls, as the nomination describes', 'Retaining wall condition, steps and drainage, driveway grade'],
+          ['Ridge blocks between Parker and Georgia', 'Houses set above the street behind low retaining walls', 'Retaining wall condition, steps and drainage, driveway grade'],
           ['Mission Revival house', 'The district’s defining style', 'Flat-roof condition and drainage, parapet cracks, window history'],
-          ['House with a duplex or garage apartment', 'Rental income or space for family. County records class 123 of the 430 parcels as small multifamily', 'How the second unit was permitted, and whether it can be rented'],
+          ['House with a duplex or garage apartment', 'Rental income or space for family. 123 of the district’s 430 properties are small multifamily', 'How the second unit was permitted, and whether it can be rented'],
           ['Newer or heavily renovated house', 'Modern systems and layouts', 'Permits, City approvals and an elevation certificate'],
         ],
-        note: 'Median single-family lot: about 6,260 square feet, from county parcel records.',
+        note: 'Median single-family lot: about 6,260 square feet.',
       },
     },
     {
@@ -116,7 +116,7 @@ export const FLAMINGO_PARK: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Old house, careful inspection',
       paragraphs: [
-        'Of 294 single-family houses with a county year built, 127 predate 1930 and only 15 date from 1990 or later. Flood mapping is mostly favorable: 286 of those parcels map in FEMA Zone X and 8 in Zone AE. Check the parcel you are buying all the same.',
+        'Of 294 single-family houses, 127 predate 1930 and only 15 date from 1990 or later. Flood mapping is mostly favorable: 286 of those homes are in FEMA Zone X and 8 are in Zone AE. Check the address you are buying all the same.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -152,8 +152,8 @@ export const FLAMINGO_PARK: LocalGuide = {
   faqs: [
     { q: 'Is every house in Flamingo Park historic?', a: 'No. The district has contributing buildings, noncontributing buildings and newer homes. The City’s records show which is which for a given address.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Did Addison Mizner design houses in Flamingo Park?', a: 'No source we found says so. The Clifton Rice House on Claremore Drive has Mizner-type details and its owner counted Mizner among his business associates, but its architect is not recorded.' },
-    { q: 'Is Flamingo Park in a flood zone?', a: 'Mostly not. Of 294 single-family parcels, 286 map in FEMA Zone X and 8 in Zone AE. Zone X homes can still flood; check the specific address.' },
+    { q: 'Did Addison Mizner design houses in Flamingo Park?', a: 'Don’t count on it. The Clifton Rice House on Claremore Drive has Mizner-type details and its owner was a business associate of Mizner’s, but its architect is not recorded. Ask for documentation before relying on any Mizner claim.' },
+    { q: 'Is Flamingo Park in a flood zone?', a: 'Mostly not. Of 294 single-family homes, 286 are in FEMA Zone X and 8 are in Zone AE. Zone X homes can still flood; check the specific address.' },
     { q: 'Where does Flamingo Park end?', a: 'Roughly Parker Avenue on the west, Georgia Avenue, Florida Avenue and the FEC tracks on the east, Park Place on the north, and Avon Road and Claremore Drive on the south. The map on this page shows the City’s exact line.' },
     { q: 'Which schools serve Flamingo Park?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
