@@ -73,7 +73,7 @@ export const OLD_HOUSE_POINTS: { title: string; text: string }[] = [
   { title: 'Plumbing and electrical', text: 'Ask what has been replaced and when. Cast iron drains, galvanized supply lines and old wiring affect both safety and insurability.' },
   { title: 'Wood, termites and moisture', text: 'Order a wood-destroying organism inspection. Have the inspector look at floor framing, porch posts and ledgers, sills and drainage. No material from this era is immune to rot or termites.' },
   { title: 'Insurance', text: 'Get quotes during your inspection period. Roof age, wiring, plumbing and window protection drive both the price and whether a carrier will write the policy.' },
-  { title: 'Flooding', text: 'A Zone X mapping is not a promise that a house stays dry. Check the address on FEMA’s map and ask the City’s floodplain staff. Flood insurance is generally required with a federally backed or regulated loan in a high-risk (A or V) zone, a lender may require it elsewhere, and Citizens is phasing in a flood insurance requirement for policies with wind coverage.' },
+  { title: 'Flooding', text: 'A house in flood Zone X can still flood. Check the address on FEMA’s map and ask the City’s floodplain staff. Flood insurance is generally required with a federally backed or regulated loan in a high-risk (A or V) zone, a lender may require it elsewhere, and Citizens is phasing in a flood insurance requirement for policies with wind coverage.' },
   { title: 'Permits and approvals', text: 'Search City permit history for additions, windows and roofs, and ask whether a Certificate of Appropriateness was issued for the work.' },
   { title: 'Year built', text: 'County year-built figures can be wrong for houses this old. Check them against permits and the City’s survey records.' },
 ]
@@ -108,4 +108,4 @@ export const READING: GuideLink[] = [
 ]
 
 export const DISCLAIMER =
-  'Parcel counts, ages and flood mapping come from public records retrieved December 2026 and describe the district, not any one property. Historical facts come from the documents named in the sources. Verify designation, permitted work, flood zone, insurance and school assignment for the address you are considering.'
+  'Home counts, ages and flood zones are from public records as of December 2026 and describe the district, not any one property. History comes from the sources listed. Verify designation, permitted work, flood zone, insurance and school assignment for the address you are considering.'

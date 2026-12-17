@@ -36,11 +36,11 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Northwood Harbor district boundary. Condos and apartments along the waterfront east of Flagler Drive are outside the line and not included.',
-    intro: 'Current single-family listings inside the Northwood Harbor district line, from the MLS feed.',
+      'These are homes mapped inside the City’s Northwood Harbor district line. Condos and apartments along the waterfront east of Flagler Drive are outside the line and not shown.',
+    intro: 'Current single-family listings inside the Northwood Harbor district line.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. Distance to Flagler Drive, lot size and the house’s era all move values here.',
+  soldNote: 'The newest closed sales inside the district line, up to twelve. Distance to Flagler Drive, lot size and the house’s era all move values here.',
   sections: [
     {
       id: 'history',
@@ -48,8 +48,8 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
       eyebrow: 'How Northwood Harbor was built',
       title: 'Winter homes that became a neighborhood',
       paragraphs: [
-        'Northwood Harbor grew later than the historic districts closer to downtown, the City’s 2007 district document says. Most of the houses built before World War II were vacation homes; after the war it became a year-round residential area, and building continued into the 1950s. It is a City local historic district; the 2007 document, a draft, gives designation in 2006 and a period of significance from 1925 to 1956. County parcel records date 69 of its 250 single-family houses to before 1930, and the median year built is 1949.',
-        'The City document points to one feature unique to the district: the wide, boulevard-like median along 54th Street. Streets are relatively wide, and small multifamily buildings sit mainly along Flagler Drive, with taller waterfront buildings just outside the district to the east.',
+        'Northwood Harbor grew later than the historic districts closer to downtown. Most of the houses built before World War II were vacation homes; after the war it became a year-round residential area, and building continued into the 1950s. A City draft document says it became a historic district in 2006 and that its key years run from 1925 to 1956. Of its 250 single-family houses, 69 date to before 1930, and the median year built is 1949.',
+        'One feature sets the district apart: the wide, boulevard-like median along 54th Street. Streets are relatively wide, and small multifamily buildings sit mainly along Flagler Drive, with taller waterfront buildings just outside the district to the east.',
       ],
     },
     {
@@ -58,7 +58,7 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Mission houses first, post-war cottages after',
       paragraphs: [
-        'The City document lists Mission Revival and vernacular as the early styles, and Minimal Traditional, Modern and Minimal Modern, Ranch, Art Moderne and bungalows after the war. The pre-war Mission and Mediterranean Revival houses are often larger and taller than the later ones; most houses are one story, often around 1,600 square feet. The City’s survey records 540 buildings, 367 of them contributing, with Minimal Traditional the style it lists most often, followed by frame vernacular, bungalow and Ranch.',
+        'The early styles are Mission Revival and vernacular, and Minimal Traditional, Modern and Minimal Modern, Ranch, Art Moderne and bungalows after the war. The pre-war Mission and Mediterranean Revival houses are often larger and taller than the later ones; most houses are one story, often around 1,600 square feet. The district has 540 buildings, and 367 count as contributing, meaning they add to its historic character. Minimal Traditional is the most common style, followed by frame vernacular, bungalow and Ranch.',
       ],
       points: [
         { title: 'Mission Revival', text: 'Stucco walls and shaped parapets from the 1920s, the oldest and often largest houses.' },
@@ -93,7 +93,7 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
           ['1920s Mission house', 'The district’s oldest and often largest houses', 'Flat-roof drainage, stucco cracks, wiring and plumbing'],
           ['Post-war cottage', 'A smaller one-story house, often contributing', 'Window and roof replacements and whether they were approved'],
         ],
-        note: 'Median single-family lot: about 5,250 square feet, from county parcel records.',
+        note: 'Median single-family lot: about 5,250 square feet.',
       },
     },
     {
@@ -102,7 +102,7 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Near the water, older house',
       paragraphs: [
-        'Of 250 single-family parcels, 217 map in FEMA Zone X, 31 in the shaded Zone X (moderate risk) and 2 in Zone AE, the high-risk zone. Check the zone, elevation and insurance for the specific house, and inspect framing, roofs, wiring and plumbing.',
+        'Of 250 single-family houses, 217 are in FEMA Zone X, 31 in the shaded Zone X (moderate risk) and 2 in Zone AE, the high-risk zone. Check the zone, elevation and insurance for the specific house, and inspect framing, roofs, wiring and plumbing.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -138,7 +138,7 @@ export const NORTHWOOD_HARBOR: LocalGuide = {
     { q: 'Is Northwood Harbor part of Old Northwood?', a: 'No. It is a separate City historic district farther north, from 44th to 59th Street.' },
     { q: 'Are condos on the waterfront included?', a: 'No. The multifamily buildings on the water east of the district are outside the City’s line.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Northwood Harbor in a flood zone?', a: 'Most single-family parcels map in Zone X; 31 are in the shaded Zone X and 2 in Zone AE. Zone X homes can still flood; check the specific address.' },
+    { q: 'Is Northwood Harbor in a flood zone?', a: 'Most single-family houses are in FEMA Zone X; 31 are in the shaded Zone X and 2 in Zone AE. Zone X homes can still flood; check the specific address.' },
     { q: 'Which schools serve Northwood Harbor?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

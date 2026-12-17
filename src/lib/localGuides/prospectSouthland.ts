@@ -30,7 +30,7 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
   hero: illustrativeHero('Prospect Park or Southland Park'),
   quickFacts: [
     { label: 'Setting', value: 'Monceaux Road to Monroe Drive, South Dixie Highway east to the lagoon' },
-    { label: 'Platted', value: '1920 to 1937, in several plats' },
+    { label: 'Laid out', value: '1920 to 1937, in stages' },
     { label: 'Designation', value: 'Local historic district; National Register listing 2011' },
     { label: 'Home age', value: 'Median single-family year built: 1940 (323 houses)' },
   ],
@@ -38,11 +38,11 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Prospect Park/Southland Park district boundary. Homes in El Cid, Central Park and the rest of the South End are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Prospect Park/Southland Park district line, from the MLS feed.',
+      'These are homes inside the City’s Prospect Park/Southland Park district line, based on where each listing sits on the map. Homes in El Cid, Central Park and the rest of the South End are not shown here, and neither are condos.',
+    intro: 'Single-family homes for sale in Prospect Park and Southland Park right now.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. Lot size, flood zone, position toward the water, year built and renovation quality all move values here.',
+  soldNote: 'Up to twelve of the latest sales inside the district line. Lot size, flood zone, closeness to the water, year built and the quality of the renovation all affect value here.',
   sections: [
     {
       id: 'history',
@@ -50,9 +50,9 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
       eyebrow: 'How the district was built',
       title: 'A Brooklyn plan on a Florida homestead',
       paragraphs: [
-        'The land was part of Elizabeth Wilder Moore’s homestead, which ran from the lake back to today’s Dixie Highway. The district grew from several plats: Prospect Park/Southland Park in 1920, Southland Park in 1923, each with additions, Monceaux in 1926 and El Cid Court in 1937.',
+        'The land was part of Elizabeth Wilder Moore’s homestead, which ran from the lake back to today’s Dixie Highway. The district then filled in piece by piece: Prospect Park/Southland Park in 1920, Southland Park in 1923, each with later additions, Monceaux in 1926 and El Cid Court in 1937.',
         'Hubert F. Krantz, born in Germany in 1863, in Florida from 1894 and a resident of Brooklyn, developed Prospect Park with George W. Carr laying it out. He borrowed the design of a Brooklyn subdivision of the same name, with its curving streets and English street names, and gave the neighborhood its own water and electrical systems, a pier on Lake Worth, benches, street lights and landscaping from his Royal Palm Nursery in Boynton Beach. Krantz built his own house on Argyle Road at a cost of $50,000. Southland Park was developed by the Heights Land Company.',
-        'Building came in waves. The nomination counts only six surviving buildings from 1930 to 1934, about 56 from 1934 to 1940 and 31 from 1945 to 1948.',
+        'Building came in waves. Only six surviving buildings date from 1930 to 1934, compared with about 56 from 1934 to 1940 and 31 from 1945 to 1948.',
       ],
     },
     {
@@ -61,8 +61,8 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Boom-era revival to early modern',
       paragraphs: [
-        'The nomination records frame and masonry vernacular houses, Mission from the 1920s only, Mediterranean Revival mostly from the 1920s, Craftsman bungalows, American Foursquares, Colonial and Dutch Colonial Revival, Monterey houses from the late 1930s and early 1940s, Art Moderne and International Style. A 1933 International Style house on Monroe Drive is among the early modern examples. The City’s survey counts Mission Revival and Mediterranean Revival as the two most common recorded styles. Architects for the district’s houses are not recorded.',
-        'At listing the district had 410 contributing buildings, four contributing sites and 182 noncontributing buildings. Ranch houses and other postwar homes are scattered through it.',
+        'You will find simple frame and masonry vernacular houses, Mission from the 1920s only, Mediterranean Revival mostly from the 1920s, Craftsman bungalows, American Foursquares, Colonial and Dutch Colonial Revival, Monterey houses from the late 1930s and early 1940s, Art Moderne and International Style. A 1933 International Style house on Monroe Drive is among the early modern examples. Mission Revival and Mediterranean Revival are the two most common styles.',
+        'When it joined the National Register in 2011, the district had 410 contributing buildings (ones that add to its historic character), four contributing sites and 182 noncontributing buildings. Ranch houses and other postwar homes are scattered through it.',
       ],
       points: [
         { title: 'Mediterranean Revival', text: 'Barrel tile, arched openings and stucco, mostly from the 1920s. Some of the most elaborate examples are on Marlborough Road.' },
@@ -76,7 +76,7 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
       eyebrow: 'Layout',
       title: 'Curving roads around a park',
       paragraphs: [
-        'Most of the district is a grid, but the streets curve around Marlborough, Westminster and Vincent Roads with Prospect Park at the center. The nomination counts four parks in the district: George S. Petty, Monceaux, Prospect Park/Southland Park and Westminster. Three were designed into the neighborhood and dedicated to the city by Krantz.',
+        'Most of the district is a grid, but the streets curve around Marlborough, Westminster and Vincent Roads with Prospect Park at the center. The district has four parks: George S. Petty, Monceaux, Prospect Park/Southland Park and Westminster. Three were designed into the neighborhood and dedicated to the city by Krantz.',
       ],
     },
     preservationSection(
@@ -89,7 +89,7 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
       eyebrow: 'District map',
       title: 'Where the district starts and stops',
       paragraphs: [
-        'The line on the map is the City’s local historic district, about 113 acres. El Cid adjoins it to the north and Central Park to the south. Listings often say “South End” or “near El Cid,” so check the address on the map.',
+        'The map shows the City’s local historic district, about 113 acres. El Cid adjoins it to the north and Central Park to the south. Listings often say “South End” or “near El Cid,” so check the address on the map.',
       ],
       map: true,
     },
@@ -107,7 +107,7 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
           ['1920s revival house', 'Period character on a larger lot', 'Roof, stucco, windows, plumbing and City approvals'],
           ['Postwar or newer house', 'Simpler or modern layouts', 'Elevation, how it was approved, and fit with the street'],
         ],
-        note: 'Median single-family lot: about 8,050 square feet, from county parcel records.',
+        note: 'A typical (median) single-family lot is about 8,050 square feet.',
       },
     },
     {
@@ -116,8 +116,8 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Flood zone first, then the house',
       paragraphs: [
-        'Flood mapping matters more here than in most historic districts. Of 324 single-family parcels, 96 map in FEMA Zone AE, with base flood elevations of 7 or 8 feet, 111 in the moderate-risk shaded Zone X and 117 in Zone X. Ask for an elevation certificate and an insurance quote early. Of 323 houses with a county year built, 123 predate 1930.',
-        'Aircraft noise is the other check. The line of the airport’s main east-west runway, extended east, passes over the southern part of the district. On our tracing of the airport’s map of modeled 2024 noise, the center of about 200 of the 324 single-family parcels, in the southern blocks, falls inside the DNL 60 contour, and none inside DNL 65. Parcels near the line could fall either side of it.',
+        'Flood mapping matters more here than in most historic districts. Of 324 single-family lots, 96 are in FEMA Zone AE, a high-risk zone, with base flood elevations of 7 or 8 feet. Another 111 are in the moderate-risk shaded Zone X and 117 in Zone X. Ask for an elevation certificate and an insurance quote early. Of 323 houses, 123 were built before 1930.',
+        'Aircraft noise is the other check. The line of the airport’s main east-west runway, extended east, passes over the southern part of the district. We traced the airport’s map of modeled 2024 noise over the district. By that tracing, about 200 of the 324 single-family lots, in the southern blocks, have their center inside the DNL 60 line, and none inside DNL 65. Lots near a line could fall on either side of it.',
         'DNL is the FAA’s yearly day-night average sound level: a year of modeled aircraft noise, with flights from 10 p.m. to 7 a.m. counted 10 decibels louder. It is not how loud any one plane is, and aircraft can be heard outside the lines. The FAA treats homes below DNL 65 as compatible, which is a land-use standard and not a promise of quiet. These are not measurements at any property. Visit at different times of day.',
       ],
       points: OLD_HOUSE_POINTS,
@@ -150,12 +150,12 @@ export const PROSPECT_SOUTHLAND: LocalGuide = {
   ],
   reading: READING,
   faqs: [
-    { q: 'Are Prospect Park and Southland Park separate neighborhoods?', a: 'They began as separate plats, but the City and the National Register treat them as one historic district, along with the Monceaux and El Cid Court plats.' },
-    { q: 'Is every house in the district historic?', a: 'No. At listing the nomination counted 410 contributing and 182 noncontributing buildings. The City’s records show the status of a given address.' },
-    { q: 'Is the district in a flood zone?', a: 'Parts of it are. Of 324 single-family parcels, 96 map in FEMA Zone AE and the rest in Zone X or shaded Zone X. Check each address and ask for an elevation certificate.' },
-    { q: 'Is the district under the airport’s flight path?', a: 'The southern part is near it. On our tracing of the airport’s map of modeled 2024 noise, about 200 of 324 single-family parcels have their center inside the DNL 60 contour and none inside DNL 65. These are approximate, not measurements at a property.' },
+    { q: 'Are Prospect Park and Southland Park separate neighborhoods?', a: 'They started as separate subdivisions, but the City and the National Register treat them as one historic district, along with Monceaux and El Cid Court.' },
+    { q: 'Is every house in the district historic?', a: 'No. When it joined the National Register, the district had 410 contributing and 182 noncontributing buildings. The City’s records show the status of a given address.' },
+    { q: 'Is the district in a flood zone?', a: 'Parts of it are. Of 324 single-family lots, 96 are in FEMA Zone AE and the rest in Zone X or shaded Zone X. Check each address and ask for an elevation certificate.' },
+    { q: 'Is the district under the airport’s flight path?', a: 'The southern part is near it. By our tracing of the airport’s map of modeled 2024 noise, about 200 of 324 single-family lots have their center inside the DNL 60 line and none inside DNL 65. These are estimates, not measurements at a property.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Where did the name Prospect Park come from?', a: 'Developer Hubert F. Krantz, a Brooklyn resident, borrowed the design of a Brooklyn subdivision of the same name, the nomination records.' },
+    { q: 'Where did the name Prospect Park come from?', a: 'Developer Hubert F. Krantz, a Brooklyn resident, borrowed the design of a Brooklyn subdivision of the same name.' },
     { q: 'Which schools serve the district?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

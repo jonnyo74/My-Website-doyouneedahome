@@ -41,10 +41,10 @@ export const HISTORIC_NORTHWEST: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Historic Northwest district boundary. Listings elsewhere in the wider Northwest area and the CRA district are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Historic Northwest district line, from the MLS feed. Expect a mix of older houses and new construction.',
+      'These are homes mapped inside the City’s Historic Northwest district line. Homes elsewhere in the wider Northwest area or the Community Redevelopment Agency district are not shown, and neither are condos.',
+    intro: 'Current single-family listings inside the Historic Northwest district line. Expect a mix of older houses and new construction.',
   },
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. A new house and a 1920s frame house on the same block are different markets, so compare like with like.',
+  soldNote: 'The newest closed sales inside the district line, up to twelve. A new house and a 1920s frame house on the same block are different markets, so compare like with like.',
   soldNoun: 'single-family homes',
   sections: [
     {
@@ -53,9 +53,9 @@ export const HISTORIC_NORTHWEST: LocalGuide = {
       eyebrow: 'How the Northwest was built',
       title: 'A city within a city',
       paragraphs: [
-        'Willie Melton, credited as the first Black settler in what is now Palm Beach County, arrived in 1885, the 1991 National Register nomination records. Many of the Black pioneers who followed came from the Deep South and the Bahamas, worked on farms or in the new resort trade, and lived in a settlement called the Styx on the Palm Beach side of Lake Worth. The nomination says Flagler moved the Styx across the lake in 1894. The Historical Society of Palm Beach County describes a slower removal: white landowners served eviction notices on Styx tenants in 1904, the Bradley brothers bought land there in 1910, and the remaining residents were told to leave in 1912.',
-        'In West Palm Beach, the settlement grew up north of town and west of the railroad, near Tamarind Avenue and First Street, and spread north during the 1910s. Its two plats, the Clow Addition (recorded in 1896 and 1902) and the Freshwater Addition (1914), make up the National Register district. By 1915, the nomination says, the Northwest Neighborhood was the center of the city’s Black community, with its own churches, schools, clubs and businesses, most of it Black-owned and built by Black builders: Simeon Mather, R. A. Smith, J. B. Woodside, Alfred Williams and Samuel O. Major. Hazel Augustus, whom the nomination calls the city’s first Black architect, designed many of its buildings until his death in 1925.',
-        'In November 1929 the City Commission made segregation law: an ordinance set the limits of the Black district, from the alley north of Clematis to 23rd Street and from the railroad to Clear Lake, and barred Black residents from living or doing business outside it except as live-in domestic workers. The Historical Society quotes the Palm Beach Post calling it an arrangement already “generally in force.” It was repealed in 1960. Afterward, the nomination says, many families moved to other neighborhoods, and road widenings and demolitions cut into the old district.',
+        'Willie Melton, credited as the first Black settler in what is now Palm Beach County, arrived in 1885. Many of the Black pioneers who followed came from the Deep South and the Bahamas, worked on farms or in the new resort trade, and lived in a settlement called the Styx on the Palm Beach side of Lake Worth. Accounts differ on how it ended. One says Flagler moved the Styx across the lake in 1894. The Historical Society of Palm Beach County describes a slower removal: white landowners served eviction notices on Styx tenants in 1904, the Bradley brothers bought land there in 1910, and the remaining residents were told to leave in 1912.',
+        'In West Palm Beach, the settlement grew up north of town and west of the railroad, near Tamarind Avenue and First Street, and spread north during the 1910s. Two early sections, the Clow Addition (1896 and 1902) and the Freshwater Addition (1914), make up today’s National Register district. By 1915 the Northwest Neighborhood was the center of the city’s Black community, with its own churches, schools, clubs and businesses, most of it Black-owned and built by Black builders: Simeon Mather, R. A. Smith, J. B. Woodside, Alfred Williams and Samuel O. Major. Hazel Augustus, considered the city’s first Black architect, designed many of its buildings until his death in 1925.',
+        'In November 1929 the City Commission made segregation law: an ordinance set the limits of the Black district, from the alley north of Clematis to 23rd Street and from the railroad to Clear Lake, and barred Black residents from living or doing business outside it except as live-in domestic workers. The Palm Beach Post called it an arrangement already “generally in force.” It was repealed in 1960. Afterward, many families moved to other neighborhoods, and road widenings and demolitions cut into the old district.',
       ],
     },
     {
@@ -64,8 +64,8 @@ export const HISTORIC_NORTHWEST: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Frame houses, shotgun rows and eight churches',
       paragraphs: [
-        'Frame vernacular houses of one or two stories, built from 1915 to 1941, are the district’s main type: gable or hip roofs, a porch across the front, clapboard or stucco walls, set on concrete block or brick piers. Many had no plumbing when built, and some still show the outside pipes added later. Shotgun houses, one room wide with rooms opening off a hall, once stood in long rows; the nomination points to rows on Douglass Avenue and Seventh Street. Mission style, common elsewhere in the city, is rare here.',
-        'The City’s survey records 527 buildings in the local district and counts 233 as contributing; masonry vernacular, vernacular and frame vernacular are the styles it records most often. In 1991 the nomination already noted many vacant lots after demolitions. County parcel records now show 61 of 174 single-family houses built in 1990 or later.',
+        'Frame vernacular houses of one or two stories, built from 1915 to 1941, are the district’s main type: gable or hip roofs, a porch across the front, clapboard or stucco walls, set on concrete block or brick piers. Many had no plumbing when built, and some still show the outside pipes added later. Shotgun houses, one room wide with rooms opening off a hall, once stood in long rows, including on Douglass Avenue and Seventh Street. Mission style, common elsewhere in the city, is rare here.',
+        'The local district has 527 buildings, and 233 count as contributing, meaning they add to its historic character. The most common styles are masonry vernacular, vernacular and frame vernacular. Demolitions had already left many vacant lots by 1991, and today 61 of the 174 single-family houses date from 1990 or later.',
       ],
       points: [
         { title: 'Frame vernacular', text: 'Wood houses on piers with a full-width porch, the district’s signature type.' },
@@ -79,8 +79,8 @@ export const HISTORIC_NORTHWEST: LocalGuide = {
       eyebrow: 'On the streets',
       title: 'Landmarks of the Northwest',
       paragraphs: [
-        'The Mickens House on Fourth Street, a two-story frame house built in 1917 for Dr. Alice Frederick Mickens and her family, was listed on the National Register on its own in 1985. Dr. Mickens was a civic leader and a friend of Mary McLeod Bethune. Because there were very few hotels for Black travelers, the nomination says, the family hosted many of the Black leaders who visited the city.',
-        'Robert Saunders built the Sunset Cocktail Lounge and Ballroom on Eighth Street in 1933; the nomination says it presented Cab Calloway and Fats Waller and was the community’s entertainment center through the 1950s. Tabernacle Missionary Baptist Church, built in 1925, is the district’s only Romanesque Revival building, and Payne Chapel A.M.E. Church, designed by Hazel Augustus, is one of four Gothic Revival churches.',
+        'The Mickens House on Fourth Street, a two-story frame house built in 1917 for Dr. Alice Frederick Mickens and her family, was listed on the National Register on its own in 1985. Dr. Mickens was a civic leader and a friend of Mary McLeod Bethune. Because there were very few hotels for Black travelers, the family hosted many of the Black leaders who visited the city.',
+        'Robert Saunders built the Sunset Cocktail Lounge and Ballroom on Eighth Street in 1933. It presented Cab Calloway and Fats Waller and was the community’s entertainment center through the 1950s. Tabernacle Missionary Baptist Church, built in 1925, is the district’s only Romanesque Revival building, and Payne Chapel A.M.E. Church, designed by Hazel Augustus, is one of four Gothic Revival churches.',
         'Private homes are named here by street only. Look from the street.',
       ],
     },
@@ -109,9 +109,9 @@ export const HISTORIC_NORTHWEST: LocalGuide = {
         rows: [
           ['Historic frame house', 'The district’s character, often with a front porch', 'Piers and framing, termite history, wiring and plumbing'],
           ['New infill house', 'A modern house on a historic street', 'Permits, City approvals, and how it compares to nearby sales'],
-          ['Duplex or small multifamily', '156 parcels are coded small multifamily', 'Rental history, permits and zoning for the use'],
+          ['Duplex or small multifamily', 'Rental income; the district has 156 small multifamily properties', 'Rental history, permits and zoning for the use'],
         ],
-        note: 'Median single-family lot: about 6,500 square feet, from county parcel records. 99 parcels in the district are coded vacant.',
+        note: 'Median single-family lot: about 6,500 square feet. 99 lots in the district are listed as vacant.',
       },
     },
     {
@@ -120,7 +120,7 @@ export const HISTORIC_NORTHWEST: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Old house, careful inspection',
       paragraphs: [
-        'All 174 single-family parcels map in FEMA Zone X, outside the high-risk flood zone. Many of the older houses are wood frame on piers, so the inspection should cover the piers, framing, roof, wiring and plumbing, and any earlier repairs.',
+        'All 174 single-family houses are in FEMA Zone X, outside the high-risk flood zone. Many of the older houses are wood frame on piers, so the inspection should cover the piers, framing, roof, wiring and plumbing, and any earlier repairs.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -154,7 +154,7 @@ export const HISTORIC_NORTHWEST: LocalGuide = {
     { q: 'Is Historic Northwest on the National Register?', a: 'Yes. The Northwest Historic District was listed in January 1992, the first historic district in West Palm Beach to be listed. The City’s local district is larger than the National Register district.' },
     { q: 'Can I build a new house on a vacant lot?', a: 'New houses go through City historic review for design. Ask the City’s historic preservation office about the specific lot before you buy.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Historic Northwest in a flood zone?', a: 'All 174 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
+    { q: 'Is Historic Northwest in a flood zone?', a: 'All 174 single-family houses are in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Historic Northwest?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

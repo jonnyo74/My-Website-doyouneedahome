@@ -4,7 +4,7 @@
 // the Commission agenda of April 1, 2024 (Karl Riddle House, Ordinance 5092-24),
 // the Clifton Rice House and Flamingo Park nominations, the City's historic
 // structures survey, City GIS and parcel records. Research notes:
-// docs/historic-wpb/04-*.md. The developer is attributed source by source because
+// docs/historic-wpb/04-*.md. The developer is worded as "is credited" because
 // the nominations disagree.
 
 import { DISCLAIMER, DUE_DILIGENCE_LINKS, HUB_PATH, OLD_HOUSE_POINTS, READING, SHARED_SOURCES, districtRings, illustrativeHero, preservationSection, sellPoints } from './historicWpbShared.ts'
@@ -39,11 +39,11 @@ export const SUNSHINE_PARK: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Sunshine Park district boundary. Homes in Flamingo Park and other neighboring districts are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Sunshine Park district line, from the MLS feed. The district has about 115 single-family houses, so there are only a few at a time.',
+      'These are homes inside the City’s Sunshine Park district line, based on where each listing sits on the map. Homes in Flamingo Park and other nearby districts are not shown here, and neither are condos.',
+    intro: 'Single-family homes for sale in Sunshine Park right now. The district has about 115 single-family houses, so there are only a few at a time.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. Flamingo Park sales next door are a useful second comparison.',
+  soldNote: 'Up to twelve of the latest sales inside the district line. Flamingo Park sales next door are a useful second comparison.',
   sections: [
     {
       id: 'history',
@@ -51,8 +51,8 @@ export const SUNSHINE_PARK: LocalGuide = {
       eyebrow: 'How Sunshine Park was built',
       title: 'The 1920 addition beside Flamingo Park',
       paragraphs: [
-        'Sunshine Park began as one of two boom-era additions on the ridge southwest of downtown. The National Register nomination for the Clifton Rice House describes Flamingo Park as developed in two parts, Sunshine Park in 1920 and Flamingo Park in 1921, both projects of M. E. Gruber’s Gruber-Carlberg Company; another nomination credits a different firm with the Flamingo Park plat, so the sources do not settle who did what. The Flamingo Park nomination calls Sunshine Park the area near its eastern edge.',
-        'The marker text the City Commission approved in May 2025 gives the rest. The original subdivision had 56 houses along Westwood, Sunset and Avon Roads, in the Mission style common across South Florida during the 1920 to 1926 boom. By World War II there were 168, with Craftsman, Mediterranean Revival and American Foursquare houses on Georgia Avenue and Westwood, Upland and Ardmore Roads. Florida Avenue was the business side, and today it has an art gallery section.',
+        'Sunshine Park began as one of two boom-era neighborhoods on the ridge southwest of downtown. It came first, in 1920, and Flamingo Park followed in 1921. M. E. Gruber’s Gruber-Carlberg Company is credited with developing Sunshine Park.',
+        'The original neighborhood had 56 houses along Westwood, Sunset and Avon Roads, in the Mission style common across South Florida during the 1920 to 1926 boom. By World War II there were 168, with Craftsman, Mediterranean Revival and American Foursquare houses on Georgia Avenue and Westwood, Upland and Ardmore Roads. Florida Avenue was the business side, and today it has an art gallery section.',
       ],
     },
     {
@@ -61,12 +61,12 @@ export const SUNSHINE_PARK: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Mission houses first',
       paragraphs: [
-        'The City’s survey records 232 buildings in the district and counts 188 as contributing, the same figure the approved marker gives. Mission Revival is the style the survey records most often, followed by frame vernacular, Minimal Traditional and bungalows; a share of the survey records have no style entered yet. County parcel records put 78 of 115 single-family houses before 1930 and only 11 after 1990, so most of the district dates from the boom.',
+        'The district has 232 buildings, and the City counts 188 of them as contributing, meaning they add to its historic character. Mission Revival is the most common style, followed by frame vernacular, Minimal Traditional and bungalows. Of 115 single-family houses, 78 were built before 1930 and only 11 after 1990, so most of what you see dates from the boom.',
       ],
       points: [
         { title: 'Mission', text: 'Stucco walls, flat roofs behind shaped parapets and arched porches. The district’s original style.' },
         { title: 'Craftsman and bungalow', text: 'Low-pitched roofs, wide eaves and deep front porches.' },
-        { title: 'Mediterranean Revival and Foursquare', text: 'Added by World War II along Georgia Avenue and Westwood, Upland and Ardmore Roads, the approved marker text says.' },
+        { title: 'Mediterranean Revival and Foursquare', text: 'Added by World War II along Georgia Avenue and Westwood, Upland and Ardmore Roads.' },
       ],
     },
     {
@@ -88,7 +88,7 @@ export const SUNSHINE_PARK: LocalGuide = {
       eyebrow: 'District map',
       title: 'Where Sunshine Park starts and stops',
       paragraphs: [
-        'The line on the map is the City’s local historic district, about 30 acres. Flamingo Park adjoins it, and some streets, Upland Road among them, run through both districts. A listing that says “Flamingo Park” may be in Sunshine Park, or the other way round, so check the address on the map.',
+        'The map shows the City’s local historic district, about 30 acres. Flamingo Park adjoins it, and some streets, Upland Road among them, run through both districts. A listing that says “Flamingo Park” may be in Sunshine Park, or the other way round, so check the address on the map.',
       ],
       map: true,
     },
@@ -105,7 +105,7 @@ export const SUNSHINE_PARK: LocalGuide = {
           ['Bungalow or frame house', 'Porches and wood detail on a modest lot', 'Wood condition, porch framing, foundation piers and termites'],
           ['House near Florida Avenue', 'A short walk to the shops and galleries', 'Noise, parking and the zoning of the lots next door'],
         ],
-        note: 'Median single-family lot: about 5,000 square feet, from county parcel records.',
+        note: 'A typical (median) single-family lot is about 5,000 square feet.',
       },
     },
     {
@@ -114,7 +114,7 @@ export const SUNSHINE_PARK: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Old house, careful inspection',
       paragraphs: [
-        'All 115 single-family parcels map in FEMA Zone X, outside the high-risk flood zone. With most houses nearly a century old, the house itself is the main question: framing, roof, wiring, plumbing and earlier repairs.',
+        'All 115 single-family lots are in FEMA Zone X, outside the high-risk flood zone. With most houses nearly a century old, the house itself is the main question: framing, roof, wiring, plumbing and earlier repairs.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -147,11 +147,11 @@ export const SUNSHINE_PARK: LocalGuide = {
   ],
   reading: READING,
   faqs: [
-    { q: 'Is Sunshine Park part of Flamingo Park?', a: 'It began as one of the two additions that made up the Flamingo Park area, but today it is a separate City historic district with its own boundary. The map on this page shows the line.' },
+    { q: 'Is Sunshine Park part of Flamingo Park?', a: 'It began as one of the two neighborhoods that made up the Flamingo Park area, but today it is a separate City historic district with its own boundary. The map on this page shows the line.' },
     { q: 'Is Sunshine Park on the National Register?', a: 'Not as a district of its own. It is a local historic district, and the local designation is what brings City review of exterior work.' },
-    { q: 'Is every house in Sunshine Park historic?', a: 'Most are. The City’s survey counts 188 contributing buildings. Check the status of the specific address before you plan work.' },
+    { q: 'Is every house in Sunshine Park historic?', a: 'Most are. The City counts 188 contributing buildings. Check the status of the specific address before you plan work.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Sunshine Park in a flood zone?', a: 'All 115 single-family parcels map in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
+    { q: 'Is Sunshine Park in a flood zone?', a: 'All 115 single-family lots are in FEMA Zone X, outside the mapped high-risk zone. Zone X homes can still flood, so check the specific address.' },
     { q: 'Which schools serve Sunshine Park?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

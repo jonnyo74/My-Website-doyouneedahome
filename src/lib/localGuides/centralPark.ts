@@ -37,11 +37,11 @@ export const CENTRAL_PARK: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Central Park district boundary. Homes in Prospect Park, El Cid and other neighboring districts are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Central Park district line, from the MLS feed. The district has fewer than a hundred single-family houses, so there are often only a few at a time.',
+      'These are homes inside the City’s Central Park district line. Homes in Prospect Park, El Cid and other neighboring districts are not included, and neither are condos.',
+    intro: 'Single-family homes for sale inside the Central Park district line. The district has fewer than a hundred single-family houses, so there are often only a few at a time.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. Sales here are few, so a single sale says little about the next one.',
+  soldNote: 'The latest sales inside the district line, up to twelve. Sales here are few, so a single sale says little about the next one.',
   sections: [
     {
       id: 'history',
@@ -50,8 +50,8 @@ export const CENTRAL_PARK: LocalGuide = {
       title: 'The Estates of South Palm Beach',
       paragraphs: [
         'On December 6, 1917, the Palm Beach Post announced that Associated Realty Investors of New York had bought 125 acres running from the Florida East Coast tracks to the lake, a mile south of the city limits. The company’s president, Alfred H. Wagg, a former president of the New York Association of Real Estate Boards, called it the Estates of South Palm Beach and promised paved roads, street lights, a water system, a clubhouse and a pier.',
-        'The estates were dedicated on January 15, 1918. About 2,500 people came by car and by boat from the city dock, the mayor spoke, and at least nineteen lots sold at the auction. Builder Stiles C. Hall bought lots and started houses at once, and the nomination reports a local claim that more houses went up there in the first year than in any other subdivision in the Palm Beaches.',
-        'A 1920 plat added Walton Boulevard, and Addition No. 2 followed in 1921, when Wagg sold his brokerage to the J. B. McDonald Company. In April 1922 Wagg’s new company opened the section that gave the district its name: Central Park, with Central Drive and the south side of Lake Drive, now Washington Road. By 1926 South Palm Beach was simply part of West Palm Beach.',
+        'The estates were dedicated on January 15, 1918. About 2,500 people came by car and by boat from the city dock, the mayor spoke, and at least nineteen lots sold at the auction. Builder Stiles C. Hall bought lots and started houses at once, and local lore has it that more houses went up there in the first year than in any other subdivision in the Palm Beaches.',
+        'Walton Boulevard was added in 1920, and Addition No. 2 followed in 1921, when Wagg sold his brokerage to the J. B. McDonald Company. In April 1922 Wagg’s new company opened the section that gave the district its name: Central Park, with Central Drive and the south side of Lake Drive, now Washington Road. By 1926 South Palm Beach was simply part of West Palm Beach.',
       ],
     },
     {
@@ -60,8 +60,8 @@ export const CENTRAL_PARK: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Mission houses, bungalows and garage apartments',
       paragraphs: [
-        'More than 60% of the contributing buildings went up between 1921 and 1929. Another fifth date from just before or during World War II, and the rest from 1946 to 1949, when duplexes, quadriplexes and small apartment buildings filled the remaining lots. Mission is the most common style, with more than 40 examples in the nomination, followed by frame and masonry vernacular. There are Craftsman bungalows, Minimal Traditional and American Foursquare houses, three Monterey houses and International Style buildings.',
-        'Builders rather than architects of record shaped the streets: Stiles C. Hall, Newlon and Stephens, Dr. Clarence K. Vliet’s building company, and Fred L. Paddock, who built six frame and stucco houses on Lytton Court in 1925. Many houses have their original garage or garage apartment behind.',
+        'More than 60% of the contributing buildings went up between 1921 and 1929. Another fifth date from just before or during World War II, and the rest from 1946 to 1949, when duplexes, quadriplexes and small apartment buildings filled the remaining lots. Mission is the most common style, with more than 40 examples, followed by frame and masonry vernacular. There are Craftsman bungalows, Minimal Traditional and American Foursquare houses, three Monterey houses and International Style buildings.',
+        'Local builders, more than named architects, shaped the streets: Stiles C. Hall, Newlon and Stephens, Dr. Clarence K. Vliet’s building company, and Fred L. Paddock, who built six frame and stucco houses on Lytton Court in 1925. Many houses have their original garage or garage apartment behind.',
       ],
       points: [
         { title: 'Mission', text: 'Flat roofs behind shaped or stepped parapets, rough stucco and arched porches. The district’s most common style.' },
@@ -73,15 +73,15 @@ export const CENTRAL_PARK: LocalGuide = {
       id: 'notable',
       nav: 'Notable',
       eyebrow: 'On the streets',
-      title: 'Buildings the nomination singles out',
+      title: 'Buildings that stand out',
       paragraphs: [
         'All of these are private homes. Look from the street.',
       ],
       points: [
-        { title: 'Walton Boulevard, 1929', text: 'The nomination’s high-style Mission example: a central three-story tower, a pecky cypress entry door framed in glazed tile, a wrought iron balcony and a clay tile roof, with a matching garage apartment.' },
+        { title: 'Walton Boulevard, 1929', text: 'A high-style Mission house: a central three-story tower, a pecky cypress entry door framed in glazed tile, a wrought iron balcony and a clay tile roof, with a matching garage apartment.' },
         { title: 'Central Drive, 1927', text: 'A one-story Mission house with a shaped parapet and an arched colonnade porch across the front.' },
         { title: 'Conniston Road, 1941', text: 'An International Style quadriplex with a C-shaped plan, smooth stucco and steel jalousie windows wrapping the corners under flat concrete canopies.' },
-        { title: 'Washington Road, 1923', text: 'A wood-frame Dutch Colonial Revival house with a front-facing gambrel roof, the nomination’s one example of the style here.' },
+        { title: 'Washington Road, 1923', text: 'A wood-frame Dutch Colonial Revival house with a front-facing gambrel roof, the one Dutch Colonial Revival example noted in the district.' },
       ],
     },
     preservationSection(
@@ -109,9 +109,9 @@ export const CENTRAL_PARK: LocalGuide = {
         rows: [
           ['1920s Mission or frame house', 'The district’s character on a small lot', 'Parapet and flat-roof drainage, wood condition, wiring and plumbing'],
           ['House with a garage apartment', 'A second unit behind the main house', 'How the unit was permitted, and whether it can be rented'],
-          ['Duplex or small multi-unit building', 'County records class 76 of the district’s 175 parcels as small multifamily', 'Unit permits, insurance for an older multi-unit building, and the rent history'],
+          ['Duplex or small multi-unit building', '76 of the district’s 175 properties are small multifamily', 'Unit permits, insurance for an older multi-unit building, and the rent history'],
         ],
-        note: 'Median single-family lot: about 5,100 square feet, from county parcel records.',
+        note: 'Median single-family lot: about 5,100 square feet.',
       },
     },
     {
@@ -120,7 +120,7 @@ export const CENTRAL_PARK: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Check the flood zone first',
       paragraphs: [
-        'Of 91 single-family houses with a county year built, 41 predate 1930 and only one dates from 1990 or later. Flood zones vary across this small district: 46 single-family parcels map in FEMA Zone X, 41 in the shaded Zone X (the 0.2% annual chance area) and 4 in Zone AE, a high-risk zone, where flood insurance is generally required with a federally backed or regulated loan. Look up the specific address before you make an offer.',
+        'Of 91 single-family houses, 41 predate 1930 and only one dates from 1990 or later. Flood zones vary across this small district: 46 single-family homes are in FEMA Zone X, 41 are in the shaded Zone X (the 0.2% annual chance area) and 4 are in Zone AE, a high-risk zone, where flood insurance is generally required with a federally backed or regulated loan. Look up the specific address before you make an offer.',
         'Aircraft on the line of the airport’s main runway pass just north of the district. On our tracing of the airport’s map of modeled 2024 noise, the DNL 60 contour reaches only Central Park’s northern edge. DNL is the FAA’s yearly day-night average sound level: a year of modeled aircraft noise, with flights from 10 p.m. to 7 a.m. counted 10 decibels louder. It is not how loud any one plane is, and aircraft can be heard outside the lines. The FAA treats homes below DNL 65 as compatible, which is a land-use standard and not a promise of quiet.',
       ],
       points: OLD_HOUSE_POINTS,
@@ -155,9 +155,9 @@ export const CENTRAL_PARK: LocalGuide = {
   reading: READING,
   faqs: [
     { q: 'Is Central Park the same as the Estates of South Palm Beach?', a: 'The district grew out of it. The Estates of South Palm Beach was a 125-acre development begun in 1918; Central Park was the name given to one section of it in 1922, and the City’s historic district covers only part of the original estates.' },
-    { q: 'Is every house in Central Park historic?', a: 'No. The nomination counted 155 contributing buildings, and the City’s survey records each building’s status. Check the specific address before you plan work.' },
+    { q: 'Is every house in Central Park historic?', a: 'No. The district had 155 contributing buildings when it joined the National Register, and the City tracks each building’s status. Check the specific address before you plan work.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Central Park in a flood zone?', a: 'Part of it. Of 91 single-family parcels, 4 map in the high-risk Zone AE and 41 in the shaded 0.2% annual chance zone. Zone X homes can still flood; check the FEMA map for the address.' },
+    { q: 'Is Central Park in a flood zone?', a: 'Part of it. Of 91 single-family homes, 4 are in the high-risk Zone AE and 41 are in the shaded 0.2% annual chance zone. Zone X homes can still flood; check the FEMA map for the address.' },
     { q: 'Can I rent out a garage apartment?', a: 'It depends on how the unit was permitted and on current zoning. Check City permit and zoning records for the address before you count on rental income.' },
     { q: 'Which schools serve Central Park?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],

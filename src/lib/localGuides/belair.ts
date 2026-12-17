@@ -19,7 +19,7 @@ export const BELAIR: LocalGuide = {
   eyebrow: 'West Palm Beach historic district',
   h1: 'Belair Historic Homes for Sale in West Palm Beach',
   intro:
-    'Belair is two streets, Plymouth Road and Pilgrim Road, running from South Dixie Highway toward the lake south of Southern Boulevard. It was platted in 1923 on land that had been a pineapple plantation, built up with Mission and Mediterranean Revival houses until the Depression stopped sales, and filled in after the war. At about 21 acres it is one of the City’s smallest historic districts.',
+    'Belair is two streets, Plymouth Road and Pilgrim Road, running from South Dixie Highway toward the lake south of Southern Boulevard. It was laid out in 1923 on land that had been a pineapple plantation, built up with Mission and Mediterranean Revival houses until the Depression stopped sales, and filled in after the war. At about 21 acres it is one of the City’s smallest historic districts.',
   meta: {
     title: 'Belair Historic Homes for Sale | West Palm Beach',
     description:
@@ -30,7 +30,7 @@ export const BELAIR: LocalGuide = {
   hero: illustrativeHero('Belair'),
   quickFacts: [
     { label: 'Setting', value: 'Plymouth Road and Pilgrim Road, South Dixie Highway to South Flagler Drive' },
-    { label: 'Platted', value: 'June 1923' },
+    { label: 'Laid out', value: 'June 1923' },
     { label: 'Designation', value: 'Local historic district, 1993' },
     { label: 'Home age', value: 'Median single-family year built: 1950 (70 houses)' },
   ],
@@ -38,20 +38,20 @@ export const BELAIR: LocalGuide = {
   listings: {
     noun: 'homes',
     areaNote:
-      'A home appears here only when its MLS map position falls inside the City’s Belair district boundary. Homes on nearby streets outside the line are not included, and neither are condos.',
-    intro: 'Current single-family listings inside the Belair district line, from the MLS feed. With about seventy houses on two streets, there are only a handful at a time.',
+      'These are homes inside the City’s Belair district line. Homes on nearby streets outside the line are not included, and neither are condos.',
+    intro: 'Single-family homes for sale inside the Belair district line. With about seventy houses on two streets, there are only a handful at a time.',
   },
   soldNoun: 'single-family homes',
-  soldNote: 'The newest closed sales inside the district line, up to twelve, from the MLS feed. Position on the street, toward the lake or toward Dixie Highway, matters as much as the house.',
+  soldNote: 'The latest sales inside the district line, up to twelve. Position on the street, toward the lake or toward Dixie Highway, matters as much as the house.',
   sections: [
     {
       id: 'history',
       nav: 'History',
       eyebrow: 'How Belair was built',
-      title: 'From pineapple plantation to 1923 plat',
+      title: 'From pineapple plantation to 1920s neighborhood',
       paragraphs: [
         'The state historical marker at the end of Plymouth Road tells the story. The land was part of an 1885 homestead grant to James Woods Davidson. In 1895 Col. John Huntington Jones sold it to an Englishman, Richard Hone, who built the first house there and ran a pineapple plantation; after his death the land changed hands several times.',
-        'William and Sophie Ohlhaber bought it in 1923 and filed the Belair plat that June, and the first house in the new subdivision was built for their family. Houses went up through the 1920s and early 1930s, until the Depression left many lots unsold. The City designated Belair a local historic district in 1993.',
+        'William and Sophie Ohlhaber bought it in 1923 and laid out Belair that June. The first house in the new neighborhood was built for their family. Houses went up through the 1920s and early 1930s, until the Depression left many lots unsold. The City designated Belair a local historic district in 1993.',
       ],
     },
     {
@@ -60,12 +60,12 @@ export const BELAIR: LocalGuide = {
       eyebrow: 'Architecture',
       title: 'Boom-era houses and post-war infill',
       paragraphs: [
-        'The marker names Mediterranean Revival, Mission Revival and wood-frame and masonry vernacular houses, all residential. The City’s survey records 136 buildings and counts 88 as contributing, and Mission Revival is the style it records most often. County parcel records show how the lots filled: 26 of 70 single-family houses predate 1930, and the median year built is 1950, after the empty Depression lots were built on.',
+        'The marker names Mediterranean Revival, Mission Revival and wood-frame and masonry vernacular houses, all residential. The City counts 88 of the district’s 136 buildings as contributing, and Mission Revival is the most common style. Of the 70 single-family houses, 26 predate 1930. The median year built is 1950, because many of the lots left empty in the Depression were built on later.',
       ],
       points: [
         { title: 'Mission Revival', text: 'Stucco walls, shaped parapets and arched openings from the 1920s.' },
         { title: 'Mediterranean Revival', text: 'Clay tile roofs, stucco walls and arched windows, from the 1920s boom.' },
-        { title: 'Post-war houses', text: 'Built on lots left empty in the 1930s. Some are contributing and some are not; the survey records each one.' },
+        { title: 'Post-war houses', text: 'Built on lots left empty in the 1930s. Some are contributing and some are not, so check the address with the City.' },
       ],
     },
     preservationSection(
@@ -95,7 +95,7 @@ export const BELAIR: LocalGuide = {
           ['Post-war house', 'A later house on a lot left empty in the Depression', 'Whether the City counts it as contributing, and what that allows'],
           ['House at the lake end', 'Closest to South Flagler Drive and the water', 'The specific flood zone, and wind and flood insurance quotes'],
         ],
-        note: 'Median single-family lot: about 6,000 square feet, from county parcel records.',
+        note: 'Median single-family lot: about 6,000 square feet.',
       },
     },
     {
@@ -104,7 +104,7 @@ export const BELAIR: LocalGuide = {
       eyebrow: 'Before you buy',
       title: 'Check the flood zone first',
       paragraphs: [
-        'Of 70 single-family parcels, 59 map in FEMA Zone X, 10 in the shaded Zone X (the 0.2% annual chance area) and 1 in Zone AE, a high-risk zone. Flood insurance is generally required there when the loan is federally backed or federally regulated, and a lender may require it in other zones too. Look up the specific address before you make an offer, and have an older house inspected closely.',
+        'Of 70 single-family homes, 59 are in FEMA Zone X, 10 in the shaded Zone X (the 0.2% annual chance area) and 1 in Zone AE, a high-risk zone. Flood insurance is generally required there when the loan is federally backed or federally regulated, and a lender may require it in other zones too. Look up the specific address before you make an offer, and have an older house inspected closely.',
       ],
       points: OLD_HOUSE_POINTS,
       links: DUE_DILIGENCE_LINKS,
@@ -115,7 +115,7 @@ export const BELAIR: LocalGuide = {
       eyebrow: 'Nearby historic districts',
       title: 'Belair and the south-end districts',
       paragraphs: [
-        'Central Park, north of Southern Boulevard, is a little larger and older, with more frame houses, duplexes and garage apartments. El Cid, further north along the lake, is known for its Mediterranean Revival houses. Belair is the smallest of the three and mostly single-family: county records class 70 of its 87 parcels that way. Compare the specific house, its lot and its flood zone rather than the district name.',
+        'Central Park, north of Southern Boulevard, is a little larger and older, with more frame houses, duplexes and garage apartments. El Cid, further north along the lake, is known for its Mediterranean Revival houses. Belair is the smallest of the three and mostly single-family: 70 of its 87 properties are single-family homes. Compare the specific house, its lot and its flood zone rather than the district name.',
       ],
       links: [
         { label: 'Central Park historic homes', href: '/communities/central-park-west-palm-beach' },
@@ -138,9 +138,9 @@ export const BELAIR: LocalGuide = {
   reading: READING,
   faqs: [
     { q: 'Which streets are in Belair?', a: 'Plymouth Road and Pilgrim Road, between South Dixie Highway and South Flagler Drive, plus a few lots on South Olive Avenue. The map on this page shows the line.' },
-    { q: 'Is every house in Belair historic?', a: 'No. The City’s survey counts 88 contributing buildings, and many post-war houses were built on lots left empty in the Depression. Check the status of the specific address before you plan work.' },
+    { q: 'Is every house in Belair historic?', a: 'No. The City counts 88 contributing buildings, and many post-war houses were built on lots left empty in the Depression. Check the status of the specific address before you plan work.' },
     { q: 'Do I need approval to renovate?', a: 'Exterior work generally needs a Certificate of Appropriateness from the City. Interior work and paint color are not reviewed, though building permits still apply.' },
-    { q: 'Is Belair in a flood zone?', a: 'Mostly not. Of 70 single-family parcels, 1 maps in the high-risk Zone AE and 10 in the shaded 0.2% annual chance zone. Zone X homes can still flood; check the FEMA map for the address.' },
+    { q: 'Is Belair in a flood zone?', a: 'Mostly not. Of 70 single-family homes, 1 is in the high-risk Zone AE and 10 are in the shaded 0.2% annual chance zone. Zone X homes can still flood; check the FEMA map for the address.' },
     { q: 'Which schools serve Belair?', a: 'School assignment depends on the address and can change. Use the School District of Palm Beach County lookup, linked in the schools section of this page.' },
   ],
   sources: [

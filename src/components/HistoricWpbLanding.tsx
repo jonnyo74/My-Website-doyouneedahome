@@ -168,7 +168,7 @@ export default function HistoricWpbLanding() {
               <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
                 West Palm Beach kept whole neighborhoods from the 1910s to the 1940s: Mission and Mediterranean Revival streets in El Cid and
                 Flamingo Park, alley blocks in Old Northwood, bungalows in Grandview Heights, shotgun rows in the Historic Northwest. This guide shows the homes for sale
-                inside the City’s historic districts, explains what designation means for an owner, and tells each neighborhood’s documented history, with sources.
+                inside the City’s historic districts, explains what designation means for an owner, and shares how each neighborhood came to be.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
@@ -235,7 +235,7 @@ export default function HistoricWpbLanding() {
             id="map"
             kicker="District map"
             title="Where the historic districts are"
-            intro="The colored areas are the City of West Palm Beach’s own district boundaries. Tap a district for its status. National Register boundaries come from each nomination and can differ slightly from the City lines; neighborhood association areas and subdivision plats are not drawn here and often do not match the district lines."
+            intro="The colored areas are West Palm Beach’s historic districts. Tap a district for its status. Neighborhood associations and subdivisions often don’t follow these lines, and National Register boundaries can differ slightly."
           />
           <div className="mt-8">
             <HistoricMapLazy districts={MAP_DISTRICTS} description={MAP_DESCRIPTION} />
@@ -243,7 +243,7 @@ export default function HistoricWpbLanding() {
           <p className="mt-5 text-sm leading-7 text-slate-600">
             To check one address, use the City’s{' '}
             <ExtLink href="https://www.wpb.org/Departments/Development-Services/Planning-Division/Historic-Preservation" {...ext} className={textLink}>historic preservation page and district map</ExtLink>{' '}
-            or call its preservation staff. Boundaries read from the City GIS on December 12, 2026.
+            or call its preservation staff.
           </p>
         </div>
       </section>
@@ -255,7 +255,7 @@ export default function HistoricWpbLanding() {
             id="districts"
             kicker="The neighborhoods"
             title="West Palm Beach’s residential historic districts"
-            intro="Fifteen of the City’s nineteen districts are residential. Each has its own plats, builders and character, and its own guide. The other four districts (Clematis Street, Northwood Road, St. Ann’s and Dreyfoos School of the Arts) are commercial or institutional, so there are no homes to list. Summaries come from National Register nominations where a district has one, and from City and county records."
+            intro="Fifteen of the City’s nineteen districts are residential. Each has its own plats, builders and character, and its own guide. The other four districts (Clematis Street, Northwood Road, St. Ann’s and Dreyfoos School of the Arts) are commercial or institutional, so there are no homes to list."
           />
           <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {RESIDENTIAL.map((d) => {
@@ -269,7 +269,7 @@ export default function HistoricWpbLanding() {
                   <p className="mt-3 text-sm leading-7 text-slate-700">{d.character}</p>
                   {s && (
                     <p className="mt-3 text-xs leading-5 text-slate-500">
-                      City survey: {s.buildings.toLocaleString('en-US')} buildings, {s.contributing.toLocaleString('en-US')} contributing.
+                      {s.buildings.toLocaleString('en-US')} buildings, {s.contributing.toLocaleString('en-US')} of them contributing to the district’s historic character.
                     </p>
                   )}
                   <Cite keys={d.cite} className="mt-2" />
@@ -298,7 +298,7 @@ export default function HistoricWpbLanding() {
             id="compare"
             kicker="Compare"
             title="The districts side by side"
-            intro="Building counts and styles come from the City’s historic structures survey; periods of significance and listing years come from the National Register nominations. No prices or rankings: those change, and the live listings above are the current picture."
+            intro="See how big each district is, when it was built and which styles you will find most. For prices, look at the live listings above."
           />
           <div className="mt-8">
             <ScrollTable label="Comparison of West Palm Beach residential historic districts">
@@ -307,9 +307,9 @@ export default function HistoricWpbLanding() {
                   <tr>
                     <th className={th}>District</th>
                     <th className={th}>Main building period</th>
-                    <th className={th}>City survey buildings</th>
+                    <th className={th}>Buildings</th>
                     <th className={th}>Contributing</th>
-                    <th className={th}>Styles the City records most</th>
+                    <th className={th}>Most common styles</th>
                     <th className={th}>National Register</th>
                   </tr>
                 </thead>
@@ -319,7 +319,7 @@ export default function HistoricWpbLanding() {
                     return (
                       <tr key={d.id}>
                         <th scope="row" className={`${td} font-semibold text-slate-900`}>{d.guide ? <Link href={d.guide.href} className={textLink}>{d.name}</Link> : d.name}</th>
-                        <td className={td}>{d.era ?? 'See the City survey'}</td>
+                        <td className={td}>{d.era ?? '—'}</td>
                         <td className={td}>{s ? s.buildings.toLocaleString('en-US') : '—'}</td>
                         <td className={td}>{s ? `${s.contributing.toLocaleString('en-US')} (${Math.round((s.contributing / s.buildings) * 100)}%)` : '—'}</td>
                         <td className={td}>{s ? s.styles.join(', ') : '—'}</td>
@@ -332,8 +332,7 @@ export default function HistoricWpbLanding() {
             </ScrollTable>
           </div>
           <p className="mt-4 text-xs leading-6 text-slate-500">
-            City survey counts include every surveyed building with its center inside the district, which can include garages and garage apartments. Read from the City’s
-            Historic_Structures GIS layer on December 12, 2026. Style labels are the City’s.
+            Building counts can include garages and garage apartments. Counts and style names are the City’s, as of December 2026.
           </p>
         </div>
       </section>
@@ -371,7 +370,9 @@ export default function HistoricWpbLanding() {
               <Cite keys={MIZNER.cite} className="mt-3" />
             </div>
             <div>
-              <h3 className="font-serif text-2xl font-semibold text-slate-900">How we describe an attribution</h3>
+              <details className="group">
+                <summary className={summaryCls}>Was it really designed by that architect?</summary>
+                <p className="mt-3 text-sm leading-7 text-slate-600">Listings sometimes attach a famous name to a house. Here is how we word it.</p>
               <ScrollTable label="Levels of architectural attribution" className="mt-4">
                 <table className="w-full min-w-[520px] divide-y divide-slate-200 text-left">
                   <thead className="bg-slate-50"><tr><th className={th}>Level</th><th className={th}>What it means</th><th className={th}>Example</th></tr></thead>
@@ -382,10 +383,11 @@ export default function HistoricWpbLanding() {
                   </tbody>
                 </table>
               </ScrollTable>
+              </details>
             </div>
           </div>
-          <h3 className="mt-14 font-serif text-2xl font-semibold text-slate-900">Architects with documented West Palm Beach work</h3>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Most boom-era houses were built by contractors, often on speculation, without an architect. These are the designers a nomination or archive names for specific local buildings.</p>
+          <h3 className="mt-14 font-serif text-2xl font-semibold text-slate-900">Architects who worked in West Palm Beach</h3>
+          <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Most boom-era houses were built by contractors, often on speculation, without an architect. These designers are known for specific local buildings.</p>
           <ul className="mt-6 grid gap-5 md:grid-cols-2">
             {ARCHITECTS.map((a) => (
               <li key={a.name} className={card}>
@@ -409,7 +411,7 @@ export default function HistoricWpbLanding() {
             id="styles"
             kicker="Style guide"
             title="How to recognize the house styles"
-            intro="Only styles the National Register nominations document in West Palm Beach. The drawings are schematic, made for this guide; they show the shape that identifies a style, not a particular house."
+            intro="The styles you will find in West Palm Beach’s historic neighborhoods. Our simple sketches show the shape that gives each one away, not a particular house."
           />
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {STYLES.map((s) => (
@@ -425,7 +427,7 @@ export default function HistoricWpbLanding() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-600">Tudor Revival and “Bahamian vernacular” are sometimes used in listings here, but no West Palm Beach nomination we read documents either as a district style.</p>
+          <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-600">You may see “Tudor Revival” or “Bahamian vernacular” in listings here. Neither is one of the documented district styles, so ask what the listing means.</p>
         </div>
       </section>
 
@@ -453,7 +455,7 @@ export default function HistoricWpbLanding() {
             id="people"
             kicker="People"
             title="Notable residents, builders, visitors and performers"
-            intro="Historic figures only, each labeled by the connection a source documents: someone who lived here is a resident; someone who came to town is a visitor. We do not name current owners."
+            intro="People from the neighborhoods’ past. A resident lived here; a visitor came to town. We do not name current owners."
           />
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {PEOPLE.map((p) => (
@@ -474,10 +476,10 @@ export default function HistoricWpbLanding() {
           <SectionHead
             id="homes-of-distinction"
             kicker="Homes of distinction"
-            title="Documented historic houses"
-            intro="Houses a National Register nomination describes by name. For homes that are private today we give the street, not the house number. These are listed for their history; we do not say whether any is for sale."
+            title="Notable historic houses"
+            intro="Houses with a story worth knowing. For homes that are private today we give the street, not the house number. They are here for their history, not because they are for sale."
           />
-          <ScrollTable label="Documented historic houses in West Palm Beach" className="mt-8">
+          <ScrollTable label="Notable historic houses in West Palm Beach" className="mt-8">
             <table className="w-full min-w-[960px] divide-y divide-slate-200 text-left">
               <thead className="bg-slate-50">
                 <tr><th className={th}>House</th><th className={th}>District and location</th><th className={th}>Year</th><th className={th}>Style</th><th className={th}>Designer or builder</th><th className={th}>Why it matters</th></tr>
@@ -536,7 +538,7 @@ export default function HistoricWpbLanding() {
       {/* 16. Preservation and designation. */}
       <section id="designation" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="designation-h">
         <div className={wrap}>
-          <SectionHead id="designation" kicker="Designation" title="What historic designation means for an owner" intro="The City’s rules, in plain terms. They are summarized from the City’s own pages; confirm the details for a specific house with the City before you plan work." />
+          <SectionHead id="designation" kicker="Designation" title="What historic designation means for an owner" intro="The City’s rules, in plain terms. Confirm the details for a specific house with the City before you plan work." />
           <GuidanceList items={DESIGNATION} />
         </div>
       </section>
@@ -584,7 +586,7 @@ export default function HistoricWpbLanding() {
       {/* 20. Recently sold. */}
       <section id="sold" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="sold-h">
         <div className={wrap}>
-          <SectionHead id="sold" kicker="Recently sold" title="Recent sales in the historic districts" intro="Closed single-family sales inside the City district boundaries, newest first." />
+          <SectionHead id="sold" kicker="Recently sold" title="Recent sales in the historic districts" intro="Recent single-family sales inside the historic districts, newest first." />
           <div className="mt-8"><HistoricSold names={NAMES} /></div>
           <div className="mt-6"><InquiryLink type="street-sales" className={btnOutline}>What have homes on my street sold for?</InquiryLink></div>
         </div>
@@ -605,7 +607,7 @@ export default function HistoricWpbLanding() {
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-report-gold-light">How we price it</p>
             <h3 className="mt-2 font-serif text-3xl font-semibold leading-tight">What is your historic home worth?</h3>
             <p className="mt-4 leading-8 text-white/90">
-              We price a historic house against sales in its own district and era, and present its documented history with the sources behind it.
+              We price a historic house against sales in its own district and era, and share its history, backed by real sources.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <InquiryLink type="home-valuation" className={btnPrimary}>Request your valuation</InquiryLink>
@@ -678,7 +680,7 @@ export default function HistoricWpbLanding() {
           <p className={eyebrow}>Who is behind this guide</p>
           <h2 id="authors-h" className={h2}>Local guidance from DO Homes Group</h2>
           <p className="mt-5 max-w-3xl leading-8 text-slate-600">
-            This guide is researched and kept by John Oliver and Christine Dekant of DO Homes Group, licensed Florida real estate agents with Premier Brokers International.
+            This guide is put together by John Oliver and Christine Dekant of DO Homes Group, licensed Florida real estate agents with Premier Brokers International.
             We work as buyer’s and seller’s agents across Palm Beach County. We are not affiliated with the City of West Palm Beach or any neighborhood association, and
             nothing here speaks for them. Last reviewed December 2026.
           </p>
@@ -690,7 +692,7 @@ export default function HistoricWpbLanding() {
         <div className={wrap}>
           <h2 id="sources-h" className="font-serif text-2xl font-semibold text-slate-900">Sources and references</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Every fact on this page comes from a source below, read in December 2026. Where sources disagree we say so or leave the detail out. National Register
+            Here is where the history and facts on this page come from, as of December 2026. National Register
             nominations are free to read and describe many houses street by street.
           </p>
           <p className="mt-3 text-sm">

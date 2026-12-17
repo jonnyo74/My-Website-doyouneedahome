@@ -145,8 +145,8 @@ export function HistoricListings({ names, pageSize = 6, empty, only }: { names: 
         <p className="font-serif text-2xl font-semibold text-slate-900">{failed ? 'The listing feed did not load just now' : `No homes are listed in ${where} right now`}</p>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
           {failed
-            ? `We could not read the MLS feed, so we are not showing listings rather than risk showing homes outside ${only ? 'the district' : 'the districts'}. Try again in a few minutes, or ask us and we will send what is on the market today.`
-            : `We checked the MLS feed ${retrievedLabel(view.payload.retrieved)} against the City’s district ${only ? 'boundary' : 'boundaries'}. We do not fill this space with homes from elsewhere in the city.`}
+            ? `We would rather show nothing than homes outside ${only ? 'the district' : 'the districts'}. Try again in a few minutes, or ask us and we will send what is on the market today.`
+            : `Last checked ${retrievedLabel(view.payload.retrieved)}. We only show homes inside the district ${only ? 'boundary' : 'boundaries'}, not homes from elsewhere in the city.`}
         </p>
         {hasSales && (
           <p className="mt-3 text-sm leading-7 text-slate-700">
@@ -269,7 +269,7 @@ export function HistoricSold({ names, only }: { names: Record<string, string>; o
   if (view.state === 'failed' || rows.length === 0) {
     return (
       <p role="status" className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm leading-7 text-slate-700">
-        {view.state === 'failed' ? 'Recent sales did not load just now. Try again in a few minutes, or ask us for them.' : `No closed sales inside ${only ? names[only] : 'the districts'} came through the MLS feed in the window we read. Ask us and we will pull the full sales history.`}
+        {view.state === 'failed' ? 'Recent sales did not load just now. Try again in a few minutes, or ask us for them.' : `We have no recent sales inside ${only ? names[only] : 'the districts'} to show right now. Ask us and we will pull the full sales history.`}
       </p>
     )
   }
@@ -296,7 +296,7 @@ export function HistoricSold({ names, only }: { names: Record<string, string>; o
         ))}
       </ul>
       <p className="mt-4 text-xs leading-6 text-slate-500">
-        The most recent closed single-family sales from the MLS feed whose map position falls inside {only ? `the City’s ${names[only]} district boundary` : 'a City historic district'}, read {retrievedLabel(view.payload.retrieved)}.
+        Recent closed single-family sales from the MLS inside {only ? `the ${names[only]} district` : 'a City historic district'}, updated {retrievedLabel(view.payload.retrieved)}.
         Information is deemed reliable but not guaranteed.
       </p>
     </div>
