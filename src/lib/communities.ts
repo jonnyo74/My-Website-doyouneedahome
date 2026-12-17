@@ -1,3 +1,4 @@
+import type { IsoDateTime } from './videoSchema'
 import { HOODS } from './avenirHoods/index.ts'
 import { getYlopoCitySearch, ylopoLocationParams } from './ylopoAliases'
 
@@ -22,8 +23,8 @@ export type CommunityVideoData = {
   title: string
   /** Runtime in seconds — used for the badge and the VideoObject schema. */
   durationSeconds: number
-  /** ISO date, e.g. '2025-12-18'. Required by Google for VideoObject. */
-  uploadDate: string
+  /** YouTube publish instant with timezone. See lib/videoSchema.ts. */
+  uploadDate: IsoDateTime
   description: string
 }
 
@@ -3160,7 +3161,7 @@ export const neighborhoods: CommunityItem[] = [
       id: 'UC102bsbYQM',
       title: 'Inside Sonoma Isles | Clubhouse, Pool & Fitness Center Tour in Jupiter, FL',
       durationSeconds: 70,
-      uploadDate: '2025-12-18',
+      uploadDate: '2025-12-18T13:56:10-05:00',
       description:
         'A walkthrough of the clubhouse, fitness center, and resort-style community pool inside Sonoma Isles — a DiVosta-built gated community in Jupiter, Florida.',
     },

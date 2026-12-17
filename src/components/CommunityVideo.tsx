@@ -2,19 +2,12 @@
 
 import { useState } from 'react'
 import type { CommunityVideoData } from '@/lib/communities'
+import { buildVideoSchema } from '@/lib/videoSchema'
 
 type Props = {
   video: CommunityVideoData
   communityName: string
   eyebrow?: string
-}
-
-const SITE_URL = 'https://doyouneedahome.com'
-
-function isoDuration(seconds: number) {
-  const m = Math.floor(seconds / 60)
-  const s = seconds % 60
-  return `PT${m > 0 ? `${m}M` : ''}${s}S`
 }
 
 function clockDuration(seconds: number) {
@@ -36,22 +29,7 @@ export default function CommunityVideo({ video, communityName, eyebrow }: Props)
   // maxres doesn't exist for every upload; fall back to hq (always generated).
   const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`)
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'VideoObject',
-    name: video.title,
-    description: video.description,
-    thumbnailUrl: [`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`],
-    uploadDate: video.uploadDate,
-    duration: isoDuration(video.durationSeconds),
-    embedUrl: `https://www.youtube.com/embed/${video.id}`,
-    contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
-    publisher: {
-      '@type': 'Organization',
-      name: 'DO Homes Group',
-      url: SITE_URL,
-    },
-  }
+  const schema = buildVideoSchema(video)
 
   return (
     <div>
