@@ -16,7 +16,7 @@ const SMALL_SCREEN_ROWS = 10
 const chip = (on: boolean) =>
   `rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-800 hover:border-report-gold-dark'}`
 
-const COLUMNS = ['Neighborhood', 'Recorded sales, 24 months', 'Home size (sq ft)', 'Lot (acres)', 'Golf and water', 'Gate and association', 'What sets it apart']
+const COLUMNS = ['Neighborhood', 'Sales, 24 months', 'Home size (sq ft)', 'Lot (acres)', 'Golf and water', 'Gate and association', 'What sets it apart']
 
 const cell = `${td} max-lg:block max-lg:px-4 max-lg:py-1.5`
 const label = 'block text-xs font-semibold uppercase tracking-wider text-slate-500 lg:hidden'
@@ -45,7 +45,7 @@ export default function PgaCompare({ rows, groups }: { rows: CompareRow[]; group
             <button key={g} type="button" aria-pressed={group === i} onClick={() => setGroup(group === i ? null : i)} className={chip(group === i)}>{g}</button>
           ))}
         </div>
-        <div role="group" aria-label="Filter by median recorded sale price" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter by median sale price" className="flex flex-wrap gap-2">
           <button type="button" aria-pressed={budget == null} onClick={() => setBudget(null)} className={chip(budget == null)}>Any budget</button>
           {COMPARE_BUDGETS.map((b, i) => (
             <button key={b.label} type="button" aria-pressed={budget === i} onClick={() => setBudget(budget === i ? null : i)} className={chip(budget === i)}>{b.label}</button>
@@ -65,12 +65,12 @@ export default function PgaCompare({ rows, groups }: { rows: CompareRow[]; group
 
       {shown.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-700">
-          No neighborhood of that type has a median recorded sale in that range. <button type="button" onClick={reset} className={textLink}>Clear filters</button> or try the next budget.
+          No neighborhood of that type has a median sale in that range. <button type="button" onClick={reset} className={textLink}>Clear filters</button> or try the next budget.
         </p>
       ) : (
         <div className="mt-6 lg:overflow-x-auto lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:shadow-card">
           <table className="w-full max-lg:block">
-            <caption className="sr-only">PGA National neighborhoods compared by recorded sale prices, home size, lot size, golf and water frontage, gate, association and what sets each apart</caption>
+            <caption className="sr-only">PGA National neighborhoods compared by sale prices, home size, lot size, golf and water frontage, gate, association and what sets each apart</caption>
             <thead className="bg-slate-100 max-lg:hidden">
               <tr>
                 {COLUMNS.map((c) => (<th key={c} scope="col" className={`${th} lg:px-3`}>{c}</th>))}
@@ -90,7 +90,7 @@ export default function PgaCompare({ rows, groups }: { rows: CompareRow[]; group
                       <span className="block text-xs font-normal text-slate-500">{r.homes}</span>
                     </th>
                     <td className={`${cell} lg:px-3`}>
-                      <span className={label}>Recorded sales, 24 months</span>
+                      <span className={label}>Sales, 24 months</span>
                       {r.salesRange}
                       <span className="block text-xs text-slate-500">{r.salesNote}</span>
                     </td>

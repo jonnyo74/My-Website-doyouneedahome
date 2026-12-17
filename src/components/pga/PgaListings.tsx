@@ -103,7 +103,7 @@ export default function PgaListings({
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
           {failed
             ? `We could not read the MLS feed, so we are not showing ${name} listings rather than risk showing the wrong ones. Try again in a few minutes, or ask us and we will send what is on the market today.`
-            : `That is normal for a neighborhood this size. We checked the MLS feed ${retrievedLabel(view.retrieved)} and matched it against every ${name} address in the county record. We do not fill this space with homes from other neighborhoods.`}
+            : `That is normal for a neighborhood this size. We checked the MLS feed ${retrievedLabel(view.retrieved)} and matched it against every ${name} street address. We do not fill this space with homes from other neighborhoods.`}
         </p>
         {failed && <p className="mt-4">{fallback}</p>}
         {empty}
@@ -190,8 +190,8 @@ export default function PgaListings({
         </ExtLink>
       </div>
       <p className="mt-4 text-xs leading-6 text-slate-500">
-        Active listings from the MLS feed, read {retrievedLabel(view.retrieved)} and matched to {name} by street address
-        against Palm Beach County parcel records. Homes marked coming soon and listings with a withheld address are not
+        Active listings from the MLS feed, read {retrievedLabel(view.retrieved)} and matched to {name} by street address.
+        Homes marked coming soon and listings with a withheld address are not
         shown. Information is deemed reliable but not guaranteed.
       </p>
     </div>

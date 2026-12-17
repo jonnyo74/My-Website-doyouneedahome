@@ -121,11 +121,11 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
   )
 
   const stats: { label: string; value: string; sub?: string }[] = [
-    { label: 'Sales recorded', value: String(s.n), sub: `${REVIEWED.salesFrom} to ${REVIEWED.salesTo}` },
+    { label: 'Sales', value: String(s.n), sub: `${REVIEWED.salesFrom} to ${REVIEWED.salesTo}` },
     { label: 'Median sale price', value: s.median ? money(s.median) : 'No sales', sub: small && s.n > 0 ? `Of ${s.n} ${s.n === 1 ? 'sale' : 'sales'}` : undefined },
     { label: 'Range of sale prices', value: s.n > 1 ? `${moneyShort(s.min)} to ${moneyShort(s.max)}` : s.n === 1 ? money(s.median) : 'No sales' },
-    { label: 'Median price per sq ft', value: s.medianPpsf ? money(s.medianPpsf) : 'Not available', sub: condo ? 'Of county total area' : 'Of area under air' },
-    { label: 'Latest recorded sale', value: longDate(s.latest) },
+    { label: 'Median price per sq ft', value: s.medianPpsf ? money(s.medianPpsf) : 'Not available', sub: condo ? 'Of total area' : 'Of living space' },
+    { label: 'Latest sale', value: longDate(s.latest) },
   ]
 
   return (
@@ -218,8 +218,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
               ))}
             </dl>
             <p className="mt-3 text-xs leading-6 text-slate-500">
-              Counts, sizes, years and sales are from Palm Beach County parcel and Property Appraiser records read {REVIEWED.records}. Sizes
-              show the middle 80 percent of {condo ? 'units' : 'homes'}.
+              Sizes show the middle 80 percent of {condo ? 'units' : 'homes'}.
             </p>
           </div>
         </div>
@@ -245,8 +244,8 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
                 ))}
               </ul>
               <p className="mt-4 text-xs text-slate-500">
-                Drive times to the resort, PGA Boulevard, I-95 and the beaches depend on the address and the gate you use, so we time them
-                with you on a tour instead of printing an average.
+                Drive times to the resort, PGA Boulevard, I-95 and the beaches depend on the address and the gate you use, so we will time them
+                with you on a tour.
               </p>
             </div>
             <div className={card}>
@@ -270,8 +269,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
           <p className={eyebrow}>Market overview</p>
           <h2 id="pga-n-market" className={h2}>What {n.name} homes have sold for</h2>
           <p className={lead}>
-            Recorded sales in {n.name} over the 24 months from {REVIEWED.salesFrom} to {REVIEWED.salesTo}, from the Palm Beach County Property
-            Appraiser.
+            Sales in {n.name} over the 24 months from {REVIEWED.salesFrom} to {REVIEWED.salesTo}.
           </p>
           <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {stats.map((st) => (
@@ -291,9 +289,9 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
             </p>
           )}
           <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-600">
-            How these are counted: warranty-deed sales recorded for {n.name}’s {n.homes} county parcels. Deeds far below or above the rest
-            (under 40 percent or over four times the neighborhood median), which are usually partial interests or transfers between related
-            parties, are left out. The county records a sale some weeks after closing, so the most recent closings may be missing. These
+            How we count: sales by warranty deed among {n.name}’s {n.homes} homes. We leave out prices far below or above the rest
+            (under 40 percent or over four times the neighborhood median), which are usually partial or family transfers. A sale can take
+            some weeks to show up, so the newest closings may be missing. These
             figures are not an appraisal and do not account for condition, renovation, lot or view.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -339,7 +337,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
             <div className={card}>
               <h3 className={h3}>1. {g.association.replace(/,? Inc\.?$/, '')}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                The neighborhood association, managed by {g.manager} on the master association’s list dated November 25, 2025. Its budget
+                The neighborhood association, managed by {g.manager} as of the master association’s November 2025 list. Its budget
                 sets the dues and decides what they cover. Ask for the current budget, the reserve schedule and the rules before you
                 make an offer.
               </p>
@@ -385,7 +383,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
                   <span className="font-serif text-xl font-semibold text-slate-900 group-hover:text-gold-700">{r.n.name}</span>
                   <span className="mt-2 text-sm leading-6 text-slate-600">{r.distinguishing}</span>
                   <span className="mt-auto pt-4 text-xs text-slate-500">
-                    {r.n.homes} {r.noun ?? FORMS[formOf(r)].many} · median recorded sale {r.n.sales.median ? moneyShort(r.n.sales.median) : 'n/a'}
+                    {r.n.homes} {r.noun ?? FORMS[formOf(r)].many} · median sale {r.n.sales.median ? moneyShort(r.n.sales.median) : 'n/a'}
                   </span>
                 </Link>
               </li>
@@ -484,8 +482,8 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
               <li><ExtLink href={SOURCES.poaManagers} {...ext} className={textLink}>PGA POA: management companies, November 25, 2025</ExtLink><span className="text-slate-600">. The association’s manager.</span></li>
               <li><ExtLink href={SOURCES.poaLease} {...ext} className={textLink}>PGA POA: lease application package</ExtLink><span className="text-slate-600">. Master leasing rules.</span></li>
               <li><ExtLink href={SOURCES.cityHoaList} {...ext} className={textLink}>City of Palm Beach Gardens: association list</ExtLink><span className="text-slate-600">. The association’s legal name.</span></li>
-              <li><ExtLink href={SOURCES.countyParcels} {...ext} className={textLink}>Palm Beach County parcel layer</ExtLink><span className="text-slate-600">. Home count, streets, lot sizes, golf and lake adjacency, the map outline.</span></li>
-              <li><ExtLink href={SOURCES.propertyAppraiser} {...ext} className={textLink}>Palm Beach County Property Appraiser</ExtLink><span className="text-slate-600">. Year built, {condo ? 'total area' : 'area under air'} and recorded sales.</span></li>
+              <li><ExtLink href={SOURCES.countyParcels} {...ext} className={textLink}>Palm Beach County parcel layer</ExtLink><span className="text-slate-600">. Home count, streets, lot sizes, golf and lake frontage, the map outline.</span></li>
+              <li><ExtLink href={SOURCES.propertyAppraiser} {...ext} className={textLink}>Palm Beach County Property Appraiser</ExtLink><span className="text-slate-600">. Year built, {condo ? 'total area' : 'living area'} and recorded sales.</span></li>
               <li><ExtLink href={SOURCES.resortMembership} {...ext} className={textLink}>PGA National Resort: membership</ExtLink><span className="text-slate-600">. Membership categories.</span></li>
               {g.sources?.map((x) => (
                 <li key={x.url + x.label}><ExtLink href={x.url} {...ext} className={textLink}>{x.label}</ExtLink><span className="text-slate-600">. {x.used}.</span></li>
@@ -494,7 +492,7 @@ export default function PgaNeighborhoodLanding({ slug }: { slug: string }) {
           </div>
         </div>
         <p className="mx-auto mt-10 max-w-6xl text-xs leading-6 text-slate-500">
-          Association, club and government sources were read {REVIEWED.facts}; county records {REVIEWED.records}. Association rules, fees,
+          Association, club and government sources were read {REVIEWED.facts}; property data was read {REVIEWED.records}. Association rules, fees,
           gate procedures, club terms and school assignments change and are given for information only. Verify anything that matters to
           your decision with the association, the club, the School District and the City of Palm Beach Gardens. This guide is written by
           John Oliver and Christine Dekant of DO Homes Group at Premier Brokers International, who are not affiliated with PGA National
