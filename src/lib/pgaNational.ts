@@ -180,7 +180,7 @@ export const FORMS: Record<HomeForm, { many: string; one: string; sizeLabel: str
   townhome: { many: 'townhomes', one: 'townhome', sizeLabel: 'Home size', sizeBasis: 'square feet under air', sellFrom: 'your own streets, adjusted for your floor plan, position and updates' },
   villa: { many: 'villas', one: 'villa', sizeLabel: 'Home size', sizeBasis: 'square feet under air', sellFrom: 'your own streets, adjusted for your floor plan, courtyard, position and updates' },
   cottage: { many: 'cottages', one: 'cottage', sizeLabel: 'Home size', sizeBasis: 'square feet under air', sellFrom: 'the other cottages, adjusted for your view, position and updates' },
-  condo: { many: 'condominium units', one: 'condo', sizeLabel: 'Unit size', sizeBasis: 'square feet of county-recorded total area', sellFrom: 'your own buildings, adjusted for your floor plan, floor, view and updates' },
+  condo: { many: 'condominium units', one: 'condo', sizeLabel: 'Unit size', sizeBasis: 'square feet of total area', sellFrom: 'your own buildings, adjusted for your floor plan, floor, view and updates' },
 }
 
 export const formOf = (c: { form?: HomeForm }): HomeForm => c.form ?? 'single-family'
@@ -196,17 +196,19 @@ export const bedroomMix = (n: PgaNeighborhood): string | null => {
 
 const builtPhrase = (n: PgaNeighborhood): string => {
   const y = n.yearBuilt
-  if (!y) return 'at dates the county does not record'
+  if (!y) return 'in years we do not have'
   return y.p10 === y.p90 ? `in ${y.p10}` : `between ${y.p10} and ${y.p90}`
 }
 
-/** The county-record paragraph that closes each page's overview. */
+/** The by-the-numbers paragraph that closes each page's overview. */
 export const countySummary = (n: PgaNeighborhood, form: HomeForm, noun?: string): string => {
   const f = { ...FORMS[form], many: noun ?? FORMS[form].many }
-  const size = n.livingArea ? `, with a median of ${num(n.livingArea.median)} ${f.sizeBasis}` : ''
-  const lot = n.lotAcres && form !== 'condo' ? ` on a median lot of ${n.lotAcres.median.toFixed(2)} of an acre` : ''
+  const built = n.yearBuilt ? ` Most were built ${builtPhrase(n)}.` : ''
+  const basis = f.sizeBasis.replace('under air', 'of air-conditioned living space')
+  const lot = n.lotAcres && form !== 'condo' ? `, and the median lot is ${n.lotAcres.median.toFixed(2)} of an acre` : ''
+  const size = n.livingArea ? ` The median size is ${num(n.livingArea.median)} ${basis}${lot}.` : ''
   const exposure = form === 'condo' ? '' : ` ${golfExposure(n).replace(/^./, (ch) => ch.toUpperCase())}, and ${waterExposure(n)}.`
-  return `In county records, ${n.name} has ${num(n.homes)} ${f.many}. Most were built ${builtPhrase(n)}${size}${lot}.${exposure}`
+  return `${n.name} has ${num(n.homes)} ${f.many}.${built}${size}${exposure}`
 }
 
 export interface DocSource { label: string; url: string; used: string }
@@ -277,9 +279,9 @@ export interface GuideCopy {
 
 const PBG = { city: 'Palm Beach Gardens', state: 'FL' }
 const POA_GATES =
-  'It has no gate of its own. It sits behind the PGA Property Owners Association guardhouses, where the POA says guests are registered between 9 pm and 6 am.'
+  'It has no gate of its own. It sits behind the PGA Property Owners Association guardhouses, where guests are registered between 9 pm and 6 am.'
 const EAGLETON_GATE =
-  'It is inside the Eagleton gate, which the POA lists among the gates where guests are registered 24 hours a day. The Championship Property Owners Association looks after the gatehouse, roads, landscaping and lighting shared by the Eagleton neighborhoods.'
+  'It is inside the Eagleton gate, one of the gates where guests are registered 24 hours a day. The Championship Property Owners Association looks after the gatehouse, roads, landscaping and lighting shared by the Eagleton neighborhoods.'
 
 const MASTER_RULES: DocSource = { label: 'PGA POA: rules and regulations', url: SOURCES.poaRules, used: 'Community-wide street parking, stored vehicle and pet rules' }
 const OLD_LIST: DocSource = { label: 'PGA POA: community descriptions (older document)', url: SOURCES.poaCommunitiesPdf, used: 'Amenities and home descriptions, read beside the current page' }
@@ -298,19 +300,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'Custom homes on some of the largest lots in PGA National, behind their own 24-hour gate.',
     metaTitle: 'Preston Estates at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'Preston at PGA National: live listings matched by address, lot and home sizes from county records, 24-month sales, the Preston gate and a neighborhood map.',
+      'Preston at PGA National: homes for sale now, large lots, lake and fairway views, its own gate, 24-month sales and a neighborhood map.',
     association: 'Preston Homeowners Association, Inc.',
     manager: 'Lang Management',
     hero: 'oaks',
     heroPosition: '50% 55%',
-    distinguishing: 'Largest lots of any guide here, own 24-hour gate',
-    gate: 'Preston has its own gatehouse. The POA lists the Preston gate among those where guests are registered 24 hours a day.',
-    gateShort: 'Own gate, guests registered 24 hours (POA)',
+    distinguishing: 'The largest lots of any neighborhood we cover, own 24-hour gate',
+    gate: 'Preston has its own gatehouse, where guests are registered 24 hours a day.',
+    gateShort: 'Own gate, guests registered 24 hours',
     story: [
-      'Preston sits at the southern end of PGA National, reached from Ryder Cup Boulevard. The association’s legal name is Preston Homeowners Association; the PGA Property Owners Association also calls the neighborhood Preston Estate Homes and Preston Estates, which is the name most buyers search for. All three mean the same streets.',
-      'The POA describes it as gated custom estate homes on oversized lots with fairway and lake views. County records agree on the lots: the median here is the largest of any neighborhood with a guide here. Preston Courts, a separate association of 25 zero-lot-line homes, sits inside the same gate and is not counted in the figures on this page.',
+      'Preston sits at the southern end of PGA National, reached from Ryder Cup Boulevard. You will see it called Preston, Preston Estates and Preston Estate Homes. Most buyers search for Preston Estates, and all three mean the same streets.',
+      'This is a gated neighborhood of custom estate homes on oversized lots with fairway and lake views. If yard space matters to you, start here: the typical lot is the largest of any neighborhood we cover in PGA National. Preston Courts, a separate group of 25 zero-lot-line homes, sits inside the same gate and is not counted in the figures on this page.',
     ],
-    golfNote: 'The POA describes fairway and lake views. Ask which course and hole a given lot faces.',
+    golfNote: 'Expect fairway and lake views. Ask which course and hole a given lot faces.',
     location: [
       'Southern end of PGA National, off Ryder Cup Boulevard',
       'The Northlake Boulevard entrance at Ryder Cup Boulevard is the nearest way in and out',
@@ -319,7 +321,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     faqs: [
       {
         q: 'Is it Preston or Preston Estates?',
-        a: 'Both are in use. The homeowners association is registered as Preston Homeowners Association, Inc., and MLS listings usually say “Preston at PGA National” or “PGA Resort Community of Preston”. The PGA Property Owners Association also writes Preston Estate Homes and Preston Estates. They all describe the same gated neighborhood. Preston Courts is a different association inside the same gate.',
+        a: 'Both are in use. The homeowners association is Preston Homeowners Association, Inc., and listings often say “Preston at PGA National” or “PGA Resort Community of Preston”. You will also see Preston Estate Homes and Preston Estates. They all mean the same gated neighborhood. Preston Courts is a different association inside the same gate.',
       },
     ],
     related: ['marlwood-estates-pga-national', 'grand-cay-pga-national', 'the-island-pga-national', 'burwick-pga-national', 'thurston-estates-pga-national'],
@@ -331,19 +333,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'A single street of 1990s estate homes on the lakes beside The Champion course.',
     metaTitle: 'Grand Cay at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'Grand Cay at PGA National: one gated street of estate homes by The Champion course. Live listings by address, county lot and home sizes and 24-month sales.',
+      'Grand Cay at PGA National: one gated street of estate homes by The Champion course. See homes for sale, lot and home sizes and 24-month sales.',
     association: 'Grand Cay Homeowners Association, Inc.',
     manager: 'Reef Property Management',
     hero: 'flagPond',
     heroPosition: '60% 60%',
-    distinguishing: 'One street; lake or Champion course views (POA)',
-    gate: `The POA describes Grand Cay as gated estate homes in Eagleton. ${EAGLETON_GATE}`,
-    gateShort: 'Inside the Eagleton gate, guests registered 24 hours (POA)',
+    distinguishing: 'One street; lake or Champion course views',
+    gate: `Grand Cay is a gated estate-home street in Eagleton. ${EAGLETON_GATE}`,
+    gateShort: 'Inside the Eagleton gate, guests registered 24 hours',
     story: [
-      'Grand Cay is one street, Grand Cay Drive, inside the Eagleton section of PGA National. The POA counts 42 homes and describes them as gated estate homes of roughly 2,800 to 5,000 square feet with lake or Champion course views. The county record shows 41 residential parcels, all built in the second half of the 1990s, which makes Grand Cay one of the newest single-family neighborhoods in the community.',
-      'The lots are smaller than in Preston or Marlwood Estates, and the homes are larger than the lots suggest: the median home here has more living area than in any other neighborhood in this guide. With so few homes, very few sell in a year, so any price figure for Grand Cay rests on a handful of sales.',
+      'Grand Cay is one street, Grand Cay Drive, inside the gated Eagleton section of PGA National. There are 41 estate homes, roughly 2,800 to 5,000 square feet, with lake or Champion course views. All were built in the second half of the 1990s, which makes Grand Cay one of the newest single-family neighborhoods in the community.',
+      'The lots are smaller than in Preston or Marlwood Estates, and the homes are roomier than the lots suggest: the typical home here has more living area than in any other neighborhood we cover. With so few homes, very few sell in a year, so any price figure for Grand Cay rests on a handful of sales.',
     ],
-    golfNote: 'The POA says homes have lake or Champion course views. The Champion is the course that hosts the Cognizant Classic in The Palm Beaches.',
+    golfNote: 'Homes look onto a lake or The Champion, the course that hosts the Cognizant Classic in The Palm Beaches.',
     location: [
       'Inside the Eagleton gate, in the middle of PGA National',
       'One street: Grand Cay Drive',
@@ -352,7 +354,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     faqs: [
       {
         q: 'How often does a Grand Cay home come up for sale?',
-        a: 'Rarely. There are 41 homes on one street, and the county recorded only a few sales in the last 24 months. If you want Grand Cay specifically, ask us to watch it for you: we match new listings to the street by address, so a home entered under a generic “PGA National” name is not missed.',
+        a: 'Rarely. There are 41 homes on one street, and only a few have sold in the last 24 months. If you want Grand Cay specifically, ask us to watch it for you. We check new listings by street address, so you will hear about a home even if it is listed simply as “PGA National”.',
       },
     ],
     related: ['preston-estates-pga-national', 'the-island-pga-national', 'eagleton-cove-pga-national', 'eagleton-estates-pga-national', 'diamond-head-pga-national'],
@@ -364,20 +366,20 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'The largest of PGA National’s original custom-home neighborhoods, wrapped around The Match course.',
     metaTitle: 'Marlwood Estates at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'Marlwood Estates at PGA National: live listings matched by address, county lot and home sizes, 24-month sales, The Match course and a neighborhood map.',
+      'Marlwood Estates at PGA National: homes for sale now, lot and home sizes, 24-month sales, life along The Match course and a neighborhood map.',
     association: 'Marlwood Homeowners Association, Inc.',
     manager: 'Lang Management',
     hero: 'fairwaySunset',
     heroPosition: '30% 50%',
-    distinguishing: 'The most single-family homes of any guide here; The Match course, lakes and gardens (POA)',
-    gate: `Marlwood Estates is one of the four original single-family communities the POA names (with Burwick, Glengary and Thurston). ${POA_GATES}`,
-    gateShort: 'No own gate; POA guardhouses',
+    distinguishing: 'The most single-family homes we cover; The Match course, lakes and gardens',
+    gate: `Marlwood Estates is one of the four original single-family neighborhoods, with Burwick, Glengary and Thurston. ${POA_GATES}`,
+    gateShort: 'No gate of its own; community guardhouses',
     story: [
-      'Marlwood Estates fills the northwest corner of PGA National along Ryder Cup Boulevard. The POA describes it as custom estate homes of about 2,400 to 4,700 square feet set on The Match course, lakes and gardens. It is recorded as three plats (PGA Resort Community plats 4, 5 and 6), which is why MLS listings for the same neighborhood appear under several different names.',
-      'It is the largest neighborhood in this guide by a wide margin, so it has the most homes for sale in a typical month and the deepest record of recent sales to price against. Most homes date from the 1980s; many have been rebuilt inside since, and condition explains much of the spread between the lowest and highest sale.',
-      'Marlwood Park, one of the three POA parks, is on the west side of Ryder Cup Boulevard beside the Townhomes of Marlwood, with a playground, a half basketball court and a gazebo by a preserve.',
+      'Marlwood Estates fills the northwest corner of PGA National along Ryder Cup Boulevard. These are custom estate homes of about 2,400 to 4,700 square feet set along The Match course, lakes and gardens. You may see the same neighborhood listed under a few different names.',
+      'It is by far the largest neighborhood we cover, so you usually have the most homes to choose from and plenty of recent sales to price against. Most homes date from the 1980s. Many have been redone inside since, and condition explains much of the gap between the lowest and highest sale.',
+      'Marlwood Park, one of three community parks, is on the west side of Ryder Cup Boulevard beside the Townhomes of Marlwood, with a playground, a half basketball court and a gazebo by a preserve.',
     ],
-    golfNote: 'The POA places Marlwood Estates on The Match course, the 2021 Andy Staples redesign of the former Squire course.',
+    golfNote: 'Marlwood Estates sits on The Match course, the 2021 Andy Staples redesign of the former Squire course.',
     location: [
       'Northwest corner of PGA National, along Ryder Cup Boulevard',
       'The PGA Boulevard entrance at Ryder Cup Boulevard is the nearest way in and out',
@@ -401,29 +403,29 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'Estate homes on three streets, ringed by a preserve and entered through a manned gate of their own.',
     metaTitle: 'The Island at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'The Island at PGA National: a privately gated enclave surrounded by preserve. Live listings matched by address, county home and lot sizes and 24-month sales.',
+      'The Island at PGA National: estate homes behind their own gate, surrounded by preserve. See homes for sale, home and lot sizes and 24-month sales.',
     association: 'The Islands Property Owners Association Inc',
     manager: 'FirstService Residential',
     hero: 'oaks',
     heroPosition: '50% 30%',
     distinguishing: 'Own manned gate; ringed by preserve, no golf frontage',
-    gate: 'The Island has its own manned gate, according to the POA.',
-    gateShort: 'Own manned gate (POA)',
+    gate: 'The Island has its own manned gate.',
+    gateShort: 'Own manned gate',
     story: [
-      'The Island is on the west side of PGA National. The POA describes it as private, manned-gated estate homes of about 2,600 to 4,600 square feet with lake or preserve views, surrounded by a wilderness preserve. The City’s association list gives the legal name as The Islands Property Owners Association.',
-      'The setting is what sets it apart. In the county record no lot here touches a golf course parcel: the homes back to preserve and water instead. A buyer who wants PGA National’s location and club access without living on a fairway usually ends up comparing The Island with the interior streets of Preston.',
+      'The Island is on the west side of PGA National. These are private, manned-gated estate homes of about 2,600 to 4,600 square feet, with lake or preserve views and a wilderness preserve all around. The association’s legal name is The Islands Property Owners Association, so you may see it written that way.',
+      'The setting is what sets it apart. The homes back to preserve and water instead of golf. If you want PGA National’s location and the chance to apply to the club without living on a fairway, compare The Island with the interior streets of Preston.',
       'Recent sales here have fallen in a narrower range than in the older custom-home neighborhoods, which fits a neighborhood built over a short period to a consistent standard.',
     ],
-    golfNote: 'None of the lots touches a golf course parcel in the county record. The POA describes lake or preserve views.',
+    golfNote: 'No lot here backs to golf. Expect lake or preserve views.',
     location: [
       'West side of PGA National, off Ryder Cup Boulevard',
       'Three streets: Cayman Place, Windward Isle and Martinique Cove',
-      'Surrounded by preserve, per the POA',
+      'Surrounded by preserve',
     ],
     faqs: [
       {
         q: 'Is The Island on a golf course?',
-        a: 'No. County parcel records show no lot in The Island touching a golf course parcel. The PGA Property Owners Association describes the homes as having lake or preserve views and the neighborhood as surrounded by a wilderness preserve. Owners can still apply for club membership like any other PGA National resident.',
+        a: 'No. None of the lots backs to a golf course. The homes look onto lakes or preserve, with a wilderness preserve around the neighborhood. Owners can still apply for club membership like any other PGA National resident.',
       },
     ],
     related: ['grand-cay-pga-national', 'preston-estates-pga-national', 'marlwood-estates-pga-national', 'burwick-pga-national'],
@@ -435,20 +437,20 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'One of the first neighborhoods built at PGA National, on the lakes and The Fazio course near the resort.',
     metaTitle: 'Thurston Estates at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'Thurston at PGA National: custom homes on The Fazio course near the resort. Live listings matched by address, county lot and home sizes and 24-month sales.',
+      'Thurston at PGA National: custom homes on The Fazio course near the resort. See homes for sale, lot and home sizes and 24-month sales.',
     association: 'Thurston Homeowners Association, Inc.',
     manager: 'Reef Property Management',
     hero: 'flagPond',
     heroPosition: '40% 40%',
-    distinguishing: 'The closest single-family guide to the resort; lakes and The Fazio course (POA)',
-    gate: `Thurston is one of the four original single-family communities the POA names (with Marlwood, Burwick and Glengary). ${POA_GATES}`,
-    gateShort: 'No own gate; POA guardhouses',
+    distinguishing: 'The closest single-family neighborhood we cover to the resort; lakes and The Fazio course',
+    gate: `Thurston is one of the four original single-family neighborhoods, with Marlwood, Burwick and Glengary. ${POA_GATES}`,
+    gateShort: 'No gate of its own; community guardhouses',
     story: [
-      'Thurston is at the north end of PGA National, between PGA Boulevard and the resort. The association is registered as Thurston Homeowners Association; the POA also writes Thurston Estates, and the county records the neighborhood as PGA Resort Community Plat 1, the first plat in the community. The POA describes custom estate homes on lakes and The Fazio course.',
-      'Its age shows in the record: the earliest homes date from 1980, the year the first course opened. For a buyer that means mature trees and established streets, and it also means roof, plumbing, electrical and window updates are the first things to check on any home that has not been renovated.',
-      'Of the single-family neighborhoods with a guide here, Thurston is the closest to the resort and to the Avenue of the Champions entrance on PGA Boulevard.',
+      'Thurston is at the north end of PGA National, between PGA Boulevard and the resort. It was one of the first neighborhoods here, with custom estate homes on lakes and The Fazio course. You will see it called both Thurston and Thurston Estates.',
+      'The earliest homes date from 1980, the year the first course opened. That means mature trees and established streets. It also means roof, plumbing, electrical and window updates are the first things to check on any home that has not been renovated.',
+      'Of the single-family neighborhoods we cover, Thurston is the closest to the resort and to the Avenue of the Champions entrance on PGA Boulevard.',
     ],
-    golfNote: 'The POA places Thurston on The Fazio course, which opened in 1980 as The Haig and reopened in 2012 after a Tom Fazio II renovation.',
+    golfNote: 'Thurston sits on The Fazio course, which opened in 1980 as The Haig and reopened in 2012 after a Tom Fazio II renovation.',
     location: [
       'North end of PGA National, just inside PGA Boulevard',
       'Close to the resort and to the Avenue of the Champions entrance',
@@ -457,7 +459,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     faqs: [
       {
         q: 'Is it Thurston or Thurston Estates?',
-        a: 'The homeowners association is registered as Thurston Homeowners Association, Inc. The PGA Property Owners Association also calls it Thurston Estates, and MLS listings use both, along with “PGA Resort Community 1”, the name of its recorded plat. The Villas of Burwick and Thurston is a different association of townhomes.',
+        a: 'The homeowners association is Thurston Homeowners Association, Inc. Listings use both names, and some say “PGA Resort Community 1”. The Villas of Burwick and Thurston is a different association of townhomes.',
       },
     ],
     related: ['burwick-pga-national', 'glengary-pga-national', 'marlwood-estates-pga-national', 'eagleton-estates-pga-national', 'general-pointe-pga-national'],
@@ -469,20 +471,20 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'Custom homes on quarter- to half-acre lots at the north end of PGA National.',
     metaTitle: 'Burwick at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'Burwick at PGA National: custom homes on larger lots. Live listings matched by address, lot and home sizes from county records, 24-month sales and a map.',
+      'Burwick at PGA National: custom homes on larger lots. See homes for sale now, lot and home sizes, 24-month sales and a neighborhood map.',
     association: 'Burwick Homeowners Association, Inc.',
     manager: 'Lang Management',
     hero: 'fairwaySunset',
     heroPosition: '70% 50%',
-    distinguishing: 'Custom homes on quarter- to half-acre lots (POA); newest rebuilds of any guide here',
-    gate: `Burwick is one of the four original single-family communities the POA names (with Marlwood, Glengary and Thurston). ${POA_GATES}`,
-    gateShort: 'No own gate; POA guardhouses',
+    distinguishing: 'Custom homes on quarter- to half-acre lots; the newest construction we cover',
+    gate: `Burwick is one of the four original single-family neighborhoods, with Marlwood, Glengary and Thurston. ${POA_GATES}`,
+    gateShort: 'No gate of its own; community guardhouses',
     story: [
-      'Burwick is on the north side of PGA National, west of Thurston. The POA describes it as custom single-family homes on quarter- to half-acre lots. The county records it as PGA Resort Community Plat 3, and that plat name is how many Burwick homes are entered in the MLS, alongside “Burwick at PGA National” and a few misspellings. It is the reason a name search for Burwick misses homes.',
-      'Most homes were built in the 1980s and early 1990s, but Burwick also has the most recent construction of any neighborhood with a guide here: the county shows a home completed in 2022. A custom-home street like this has no standard floor plan, so two neighbors can differ by a thousand square feet and several hundred thousand dollars.',
-      'Burwick Park, a POA park with a playground and gazebo, is at Tournament Boulevard and Medalist.',
+      'Burwick is on the north side of PGA National, west of Thurston, with custom single-family homes on quarter- to half-acre lots. Listings spell its name several ways, so a search on “Burwick” alone can miss homes.',
+      'Most homes were built in the 1980s and early 1990s, but Burwick also has the newest construction of any neighborhood we cover, with a home completed in 2022. There is no standard floor plan here, so two neighbors can differ by a thousand square feet and several hundred thousand dollars.',
+      'Burwick Park, a community park with a playground and gazebo, is at Tournament Boulevard and Medalist.',
     ],
-    golfNote: 'More than half the lots touch a golf course parcel in the county record. Check which hole a given lot faces.',
+    golfNote: 'More than half the lots back to golf. Check which hole a given lot faces.',
     location: [
       'North side of PGA National, between Marlwood Estates and Thurston',
       'The PGA Boulevard entrances are the nearest way in and out',
@@ -491,7 +493,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     faqs: [
       {
         q: 'Why do Burwick homes show up under different names in a home search?',
-        a: 'Because listing agents enter the subdivision by hand. Burwick homes we matched by address were filed as “PGA Resort Community 3” (the recorded plat), “Burwick at PGA National”, “Burwick Estates”, plain “PGA National” and at least two misspellings. A search on one name misses the rest. The listings on this page are matched to Burwick’s county addresses instead, so they do not depend on the name.',
+        a: 'Because the neighborhood name is typed in by hand on each listing. You may see “Burwick at PGA National”, “Burwick Estates”, “PGA Resort Community 3”, plain “PGA National” or a misspelling. A search on one name misses the rest. The listings on this page are matched by street address, so they do not depend on the name.',
       },
     ],
     related: ['thurston-estates-pga-national', 'marlwood-estates-pga-national', 'glengary-pga-national', 'the-island-pga-national'],
@@ -503,20 +505,20 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'An original custom-home neighborhood on the east side, with the most attainable prices of the four.',
     metaTitle: 'Glengary at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'Glengary at PGA National: original custom homes on the east side. Live listings matched by address, county lot and home sizes, 24-month sales and a map.',
+      'Glengary at PGA National: original custom homes on the east side. See homes for sale now, lot and home sizes, 24-month sales and a map.',
     association: 'Glengary Homeowners Association, Inc.',
     manager: 'FirstService Residential',
     hero: 'oaks',
     heroPosition: '30% 70%',
     distinguishing: 'East side near Fairway Drive; smallest homes and lots of the four originals',
-    gate: `Glengary is one of the four original single-family communities the POA names (with Marlwood, Burwick and Thurston). ${POA_GATES}`,
-    gateShort: 'No own gate; POA guardhouses',
+    gate: `Glengary is one of the four original single-family neighborhoods, with Marlwood, Burwick and Thurston. ${POA_GATES}`,
+    gateShort: 'No gate of its own; community guardhouses',
     story: [
-      'Glengary is on the east side of PGA National, near Fairway Drive and the Turnpike side of the community. The POA lists it as a custom single-family estate neighborhood. It is recorded as PGA Resort Community Plat 2, and like Thurston its first homes date from 1980.',
+      'Glengary is on the east side of PGA National, near Fairway Drive and the Turnpike side of the community. It is a neighborhood of custom single-family homes, and like Thurston, its first homes date from 1980.',
       'Homes and lots here run smaller than in Marlwood Estates, Burwick or Thurston, and recent sale prices have been lower to match. That makes Glengary the usual starting point for a buyer who wants a detached custom home in PGA National rather than a patio home or a townhome. As with every neighborhood of this age, the spread between an original home and a fully renovated one is wide.',
       'The Villas of Glengary, a separate association of 48 townhomes, is next door and is not counted here.',
     ],
-    golfNote: 'About three in ten lots touch a golf course parcel in the county record. Check which hole a given lot faces.',
+    golfNote: 'About three in ten lots back to golf. Check which hole a given lot faces.',
     location: [
       'East side of PGA National, near Fairway Drive',
       'The Fairway Drive entrance on PGA Boulevard is the nearest way in and out',
@@ -537,20 +539,20 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'Two streets of single-family homes inside the Eagleton gate, built in four years around 1990.',
     metaTitle: 'Eagleton Estates at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'Eagleton Estates at PGA National: 58 homes inside the Eagleton gate. Live listings matched by address, county home and lot sizes, 24-month sales and a map.',
+      'Eagleton Estates at PGA National: 58 homes inside the Eagleton gate. See homes for sale now, home and lot sizes, 24-month sales and a map.',
     association: 'Eagleton Estates Homeowners Association, Inc.',
     manager: 'Reef Property Management',
     hero: 'flagPond',
     heroPosition: '70% 70%',
     distinguishing: 'Inside the Eagleton gate; compact lots, consistent 1989 to 1992 homes',
     gate: EAGLETON_GATE,
-    gateShort: 'Inside the Eagleton gate, guests registered 24 hours (POA)',
+    gateShort: 'Inside the Eagleton gate, guests registered 24 hours',
     story: [
       'Eagleton Estates is two streets, Eagleton Estates Boulevard and Eagleton Estates Drive, in the southern part of PGA National’s gated Eagleton section. Despite the name, the lots are compact: this is a neighborhood of single-family homes on smaller homesites, not acreage.',
-      'Every home in the county record was built between 1989 and 1992. That short building period gives the streets a consistent look and makes the homes easier to compare with one another than in the custom-home neighborhoods. Recent sales have clustered more tightly as a result.',
+      'Every home was built between 1989 and 1992. That short building period gives the streets a consistent look and makes the homes easier to compare than in the custom-home neighborhoods. Recent sale prices have been closer together as a result.',
       'Eagleton is a set of separate associations sharing one gate. Besides Eagleton Estates it includes Eagleton Cove, Eagleton Lakes, Grand Cay and the Eagleton Pointe neighborhoods. Each has its own association and budget.',
     ],
-    golfNote: 'About a quarter of the lots touch a golf course parcel in the county record. Check which hole a given lot faces.',
+    golfNote: 'About a quarter of the lots back to golf. Check which hole a given lot faces.',
     location: [
       'Southern part of the gated Eagleton section',
       'Two streets: Eagleton Estates Boulevard and Eagleton Estates Drive',
@@ -559,7 +561,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     faqs: [
       {
         q: 'Are Eagleton Estates homes estate-sized?',
-        a: 'Not in the usual sense. County records put the median lot at well under a quarter acre and the median home at a little over 2,300 square feet. The name describes the neighborhood, not the lot. For larger homesites inside PGA National, look at Preston, Marlwood Estates and Burwick.',
+        a: 'Not in the usual sense. The typical lot is well under a quarter acre and the typical home is a little over 2,300 square feet. The name describes the neighborhood, not the lot. For larger homesites inside PGA National, look at Preston, Marlwood Estates and Burwick.',
       },
     ],
     related: ['eagleton-cove-pga-national', 'general-pointe-pga-national', 'augusta-pointe-pga-national', 'eagleton-lakes-pga-national', 'thurston-estates-pga-national'],
@@ -571,20 +573,20 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'Sixty-one homes on two streets inside the Eagleton gate, half of them on the water.',
     metaTitle: 'Eagleton Cove at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'Eagleton Cove at PGA National: 61 homes inside the Eagleton gate, half on the water. Live listings matched by address, county sizes and 24-month sales.',
+      'Eagleton Cove at PGA National: 61 homes inside the Eagleton gate, half on the water. See homes for sale now, home sizes and 24-month sales.',
     association: 'Eagleton Cove Homeowners Association, Inc.',
     manager: 'Reef Property Management',
     hero: 'fairwaySunset',
     heroPosition: '50% 50%',
     distinguishing: 'Inside the Eagleton gate; about half the lots touch a lake',
     gate: EAGLETON_GATE,
-    gateShort: 'Inside the Eagleton gate, guests registered 24 hours (POA)',
+    gateShort: 'Inside the Eagleton gate, guests registered 24 hours',
     story: [
       'Eagleton Cove is two streets, Eagleton Cove Way and Eagleton Cove Trace, in the middle of PGA National’s gated Eagleton section, next to Grand Cay. Homes were built through the 1990s on compact lots.',
-      'Water is the feature here. About half the lots touch a county-mapped lake, a higher share than in any other neighborhood in this guide, and roughly a quarter touch a golf course parcel. Homes are a little larger than in Eagleton Estates.',
-      'It is a small neighborhood, so sales are few: the county recorded only a handful in the last 24 months. Treat the price figures below as a description of those particular homes.',
+      'Water is the draw here. About half the lots sit on a lake, a higher share than in any other neighborhood we cover, and roughly a quarter back to golf. Homes are a little larger than in Eagleton Estates.',
+      'It is a small neighborhood, with only a handful of sales in the last 24 months. Treat the price figures below as a picture of those particular homes.',
     ],
-    golfNote: 'Roughly a quarter of the lots touch a golf course parcel in the county record. Check which hole a given lot faces.',
+    golfNote: 'Roughly a quarter of the lots back to golf. Check which hole a given lot faces.',
     location: [
       'Middle of the gated Eagleton section, beside Grand Cay',
       'Two streets: Eagleton Cove Way and Eagleton Cove Trace',
@@ -593,7 +595,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     faqs: [
       {
         q: 'How does Eagleton Cove compare with Eagleton Estates?',
-        a: 'They are neighbors inside the same gate with separate associations. In the county record Eagleton Cove’s homes are somewhat larger and newer (built through the 1990s rather than 1989 to 1992), and about half its lots touch a lake against a small share in Eagleton Estates. Lot sizes are about the same. Both see only a few sales a year.',
+        a: 'They are neighbors inside the same gate with separate associations. Eagleton Cove’s homes are somewhat larger and newer (built through the 1990s rather than 1989 to 1992), and about half its lots sit on a lake, compared with a small share in Eagleton Estates. Lot sizes are about the same. Both see only a few sales a year.',
       },
     ],
     related: ['eagleton-estates-pga-national', 'grand-cay-pga-national', 'eagleton-lakes-pga-national', 'augusta-pointe-pga-national', 'pinehurst-pga-national'],
@@ -605,20 +607,20 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     tagline: 'Eleven homes on one cul-de-sac inside the Eagleton gate, every one backing to golf.',
     metaTitle: 'General Pointe at PGA National Homes for Sale | Palm Beach Gardens',
     metaDescription:
-      'General Pointe at PGA National: eleven golf-course homes on one street inside the Eagleton gate. Live listings by address, county sizes and recent sales.',
+      'General Pointe at PGA National: eleven golf-course homes on one street inside the Eagleton gate. See what is for sale, home sizes and recent sales.',
     association: 'Eagleton Pointe Homeowners Association, Inc.',
     manager: 'Lang Management',
     hero: 'oaks',
     heroPosition: '70% 45%',
-    distinguishing: 'The smallest guide: 11 homes, every lot on golf',
+    distinguishing: 'Our smallest neighborhood: 11 homes, every lot on golf',
     gate: EAGLETON_GATE,
-    gateShort: 'Inside the Eagleton gate, guests registered 24 hours (POA)',
+    gateShort: 'Inside the Eagleton gate, guests registered 24 hours',
     story: [
-      'General Pointe is the smallest neighborhood with a guide here: eleven homes on a single street, General Pointe Trace, built in 1996 to 1998. Every lot touches a golf course parcel in the county record.',
-      'It does not have an association of its own. The City’s association list places it under Eagleton Pointe Homeowners Association, together with Augusta Pointe, Diamond Head, The Masters and Pinehurst. The Palmer course opened in 1984 as The General, and the neighborhood shares that name.',
-      'With eleven homes there is often nothing for sale and seldom more than one sale a year. A buyer set on this street should ask to be told when a home is coming, and a buyer who likes the idea should also look at Diamond Head and Augusta Pointe, which are larger neighborhoods in the same association.',
+      'General Pointe is the smallest neighborhood we cover: eleven homes on a single street, General Pointe Trace, built from 1996 to 1998. Every one backs to golf.',
+      'It shares its homeowners association, Eagleton Pointe, with Augusta Pointe, Diamond Head, The Masters and Pinehurst. The Palmer course opened in 1984 as The General, and the neighborhood shares that name.',
+      'With eleven homes, there is often nothing for sale and seldom more than one sale a year. If this street is the one you want, ask us to tell you when a home is coming. If you like the idea more than the address, look at Diamond Head and Augusta Pointe too, which are larger neighborhoods in the same association.',
     ],
-    golfNote: 'All eleven lots touch a golf course parcel in the county record.',
+    golfNote: 'All eleven lots back to golf.',
     location: [
       'Southern part of the gated Eagleton section',
       'One street: General Pointe Trace',
@@ -627,7 +629,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     faqs: [
       {
         q: 'Does General Pointe have its own homeowners association?',
-        a: 'No. The City of Palm Beach Gardens association list places General Pointe under Eagleton Pointe Homeowners Association, Inc., which also covers Augusta Pointe, Diamond Head, The Masters and Pinehurst. Ask for that association’s documents and budget, plus the Championship Property Owners Association’s and the PGA Property Owners Association’s, before you make an offer.',
+        a: 'No. General Pointe is part of Eagleton Pointe Homeowners Association, Inc., which also covers Augusta Pointe, Diamond Head, The Masters and Pinehurst. Before you make an offer, ask for that association’s documents and budget, plus those of the Championship Property Owners Association and the PGA Property Owners Association.',
       },
     ],
     related: ['augusta-pointe-pga-national', 'diamond-head-pga-national', 'eagleton-estates-pga-national', 'eagleton-cove-pga-national'],
@@ -640,19 +642,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Golf Villas at PGA National Condos for Sale',
     tagline: 'Condominiums from the early 1980s on the Brackenwood streets, with two pools and a short hop to the resort.',
     metaTitle: 'Golf Villas PGA National Condos for Sale | Palm Beach Gardens',
-    metaDescription: 'Golf Villas condos at PGA National: live listings matched by address, unit sizes and sales from county records, condo ownership questions and a map.',
+    metaDescription: 'Golf Villas condos at PGA National: live listings matched by address, unit sizes, recent sales, what to ask about condo ownership and a map.',
     association: 'Golf Villas at PGA National Association, Inc.',
     manager: 'Coastal Property Management',
     hero: 'fairwaySunset',
     heroPosition: '35% 60%',
-    distinguishing: 'Condominiums near the resort; two pools (POA)',
+    distinguishing: 'Condominiums near the resort; two pools',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'Community guardhouses; no gate of its own',
     story: [
-      'Golf Villas is a condominium community on the Brackenwood streets, in the north-western part of PGA National next to Burwick. The PGA Property Owners Association describes 340 units in buildings laid out in groups of four or six, with two swimming pools and views of lakes and fairways. An older association document describes buildings of four to twelve two-bedroom units, so check the building you are looking at.',
-      'These are early-1980s buildings and most units are modest in size, which puts Golf Villas among the lower-priced ways into PGA National. If you plan to use a unit seasonally, the questions that matter are who looks after the unit and building while you are away, what the master insurance policy covers, and what the association allows if you want to lease it.',
+      'Golf Villas is a community of 340 condos on the Brackenwood streets, in the north-western part of PGA National next to Burwick. You get two swimming pools and views of lakes and fairways. Building sizes vary, so look at the particular building as well as the unit.',
+      'These are early-1980s buildings and most units are modest in size, which makes Golf Villas one of the lower-priced ways into PGA National. If you plan to use a unit seasonally, ask who looks after the unit and building while you are away, what the master insurance policy covers and what the association allows if you want to lease it.',
     ],
-    golfNote: 'The POA describes lake and fairway views. Condominium units have no lot in the county record, so we cannot count golf frontage; the view depends on the unit.',
+    golfNote: 'Expect lake or fairway views from some units. The view depends on the unit, so see it in person.',
     location: [
       'North-western part of PGA National, on Brackenwood Lane, Road, Cove, Circle, Place and Terrace',
       'Next to Burwick, and close to Club Cottages and the resort',
@@ -661,8 +663,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Golf Villas is a condominium: you own your unit and a share of the common elements, and the association’s recorded documents decide who maintains and insures what.',
       items: [
-        item('Ownership form', 'A condominium community of 340 units, in the master association’s description, run under recorded documents by a board.'),
-        item('Pools', 'Two community swimming pools, per the POA. Ask which are open and what the guest rules are.'),
+        item('Ownership form', 'A community of 340 condos, run by a board under recorded documents.'),
+        item('Pools', 'Two community swimming pools. Ask which are open and what the guest rules are.'),
         item('Roof, exterior, water and cable', 'Get the current budget and the maintenance section of the declaration to see which of these the assessment covers.'),
         item('Insurance', 'Ask for the master policy declarations page, its deductible and what your own unit-owner policy must carry.'),
         item('Reserves and assessments', 'Ask for the reserve schedule, the last two years of minutes and any special assessment passed or discussed.'),
@@ -677,12 +679,12 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, ...STATUTES],
     faqs: [
-      { q: 'Is Golf Villas a condo or a townhome community?', a: 'It is a condominium. The PGA Property Owners Association describes a 340-unit condominium community, so ownership, insurance and maintenance follow the condominium documents rather than a lot you own.' },
+      { q: 'Is Golf Villas a condo or a townhome community?', a: 'It is a condominium with 340 units, so ownership, insurance and maintenance follow the condominium documents rather than a lot you own.' },
       { q: 'Does the Golf Villas assessment cover the roof and exterior?', a: 'Check the documents before you offer. Get the current budget and the declaration’s maintenance section, and ask who pays for roofs, exterior paint, water, cable and pest control.' },
-      { q: 'Is there a pool at Golf Villas?', a: 'Yes. The PGA Property Owners Association lists two swimming pools for the community. Pool hours and guest rules come from the condominium association.' },
+      { q: 'Is there a pool at Golf Villas?', a: 'Yes. There are two swimming pools for the community. Pool hours and guest rules come from the condominium association.' },
       { q: 'Can I lease my Golf Villas condo for the winter season?', a: 'Possibly. The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. The condominium may set a longer minimum, limit leases per year or require a waiting period after purchase. Read its current rules before counting on seasonal income.' },
       { q: 'Can I get a mortgage on a Golf Villas unit?', a: 'That depends on the lender’s review of the whole association: reserves, insurance, owner occupancy, litigation and building condition. Have your lender order the condo questionnaire early, and keep a financing deadline that allows for it.' },
-      { q: 'Golf Villas or Lexington Green?', a: 'Both are condominiums. Golf Villas is the older and larger community, north near the resort, with two pools. Lexington Green is smaller, sits in the south beside Masters Park, and the POA says its condos have attached garages.' },
+      { q: 'Golf Villas or Lexington Green?', a: 'Both are condominiums. Golf Villas is the older and larger community, north near the resort, with two pools. Lexington Green is smaller, sits in the south beside Masters Park, and its condos have attached garages.' },
     ],
     related: ['lexington-green-pga-national', 'the-lakes-pga-national', 'dunbar-woods-pga-national', 'meadow-brook-pga-national', 'legends-pga-national'],
     priceCuts: [300_000, 400_000],
@@ -694,19 +696,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Glenwood at PGA National Townhomes for Sale',
     tagline: 'Two-story townhomes from 1980 on sixteen numbered terraces, each with a fenced patio, near the north entrances.',
     metaTitle: 'Glenwood PGA National Townhomes for Sale | Palm Beach Gardens',
-    metaDescription: 'Glenwood townhomes at PGA National: live listings matched by address, county sizes and 24-month sales, patios, pool and courts, HOA questions and a map.',
+    metaDescription: 'Glenwood townhomes at PGA National: live listings matched by address, home sizes and 24-month sales, patios, pool and courts, HOA questions and a map.',
     association: 'Glenwood Homeowners Association',
     manager: 'CMC (Century) Management',
     hero: 'flagPond',
     heroPosition: '30% 50%',
-    distinguishing: '1980 townhomes with fenced patios, pool and courts (POA)',
+    distinguishing: '1980 townhomes with fenced patios, pool and courts',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'Community guardhouses; no gate of its own',
     story: [
-      'Glenwood is one of the first neighborhoods at PGA National: the county records its townhomes as built in 1980, with a single living area across them. The streets are numbered, 1st through 16th Terrace, toward the PGA Boulevard side of the community.',
-      'The master association describes Mansard-style two-story townhomes with two or three bedrooms, grouped four to a building, each with a private fenced patio. It lists a swimming pool, a park, racquetball, tennis and the neighborhood’s own walking and cycling trails. The county also records two bedrooms for each, and rolled composition roofing on most, a point to raise with your insurer early. With one recorded size, what separates one listing from another is mostly condition, position and the age of the major systems.',
+      'Glenwood is one of the first neighborhoods at PGA National. The townhomes were built in 1980, all with the same living area, on numbered streets from 1st through 16th Terrace toward the PGA Boulevard side of the community.',
+      'Picture two-story, mansard-style townhomes, four to a building, each with its own private fenced patio. Outside there is a swimming pool, a park, racquetball, tennis and the neighborhood’s own walking and cycling trails. You will see two or three bedrooms mentioned, so confirm the count for the home you like. Most roofs are rolled composition roofing, so talk to your insurer early. Since the homes are so alike in size, what sets one apart is mostly condition, position and the age of the major systems.',
     ],
-    golfNote: 'Only a handful of lots touch a golf course or water in the county record; the setting here is mainly the terraces, the patios and the park.',
+    golfNote: 'Only a handful of homes back to golf or water. The setting here is mainly the terraces, the patios and the park.',
     location: [
       'North-eastern part of PGA National, on 1st through 16th Terrace',
       'Beside Glengary and the Patio Homes',
@@ -715,9 +717,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'These are townhomes grouped four to a building, so ask exactly where your responsibility ends and the association’s begins: roofs and walls are shared structures.',
       items: [
-        item('Home layout', 'Two-story townhomes with two or three bedrooms, four to a building, each with a fenced patio (POA).'),
-        item('Amenities', 'Pool, park, racquetball, tennis and walking and cycling trails (POA). Ask which are open today.'),
-        item('Ownership form', 'The association is listed as a homeowners association. Confirm in the recorded declaration that title is to a townhome lot and not a condominium unit; the condominium inspection and reserve laws turn on that.'),
+        item('Home layout', 'Two-story townhomes with two or three bedrooms, four to a building, each with a fenced patio.'),
+        item('Amenities', 'Pool, park, racquetball, tennis and walking and cycling trails. Ask which are open today.'),
+        item('Ownership form', 'Glenwood has a homeowners association. Confirm in the recorded declaration that you would own a townhome lot and not a condominium unit, because condo inspection and reserve laws depend on it.'),
         item('Roofs, paint and exterior', 'Ask for the declaration, to see who repairs and replaces roofs and exterior walls, and for the last roof dates on your building.'),
         item('Insurance', 'Ask whether the association insures any part of the building or whether each owner insures the whole townhome, and get a quote early.'),
         item('Parking', 'Ask how spaces are assigned and where guests park. Community rules prohibit street parking from midnight to 6 am.'),
@@ -731,11 +733,11 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST],
     faqs: [
-      { q: 'Are Glenwood homes townhouses or condos?', a: 'County records classify them as townhouses and the association is listed as a homeowners association. The recorded declaration is what settles the legal form, so read it, especially because maintenance and insurance duties depend on it.' },
-      { q: 'What amenities does Glenwood have?', a: 'The PGA Property Owners Association lists a swimming pool, a park, tennis, racquetball and the neighborhood’s own walking and cycling trails. These are neighborhood amenities, separate from the optional PGA National club.' },
-      { q: 'Does each Glenwood townhome have private outdoor space?', a: 'The master association says each townhome has its own private fenced patio. Fence, screen and exterior changes need association and master architectural approval.' },
+      { q: 'Are Glenwood homes townhouses or condos?', a: 'They are townhomes with a homeowners association. The recorded declaration settles the legal form, so read it, because your maintenance and insurance duties depend on it.' },
+      { q: 'What amenities does Glenwood have?', a: 'A swimming pool, a park, tennis, racquetball and the neighborhood’s own walking and cycling trails. These belong to the neighborhood and are separate from the optional PGA National club.' },
+      { q: 'Does each Glenwood townhome have private outdoor space?', a: 'Yes, each townhome has its own private fenced patio. Fence, screen and exterior changes need approval from both the association and the master architectural review.' },
       { q: 'Can I keep a pet in Glenwood?', a: 'PGA National’s community rules leave pet limits to each neighborhood association and require leashes outside a visibly fenced lot; City ordinances apply too. Get Glenwood’s current written rule before you offer.' },
-      { q: 'How does Glenwood compare with Windermere or Prestwick Chase?', a: 'Glenwood is older, from 1980, and the POA lists a broad set of neighborhood sports amenities. Windermere and Prestwick Chase date from the mid-1980s, and far more of their lots touch golf. Compare recorded prices on each page and the dues for the specific home.' },
+      { q: 'How does Glenwood compare with Windermere or Prestwick Chase?', a: 'Glenwood is older, from 1980, and has a broad set of neighborhood sports amenities. Windermere and Prestwick Chase date from the mid-1980s, and far more of their homes back to golf. Compare recent sale prices on each page and the dues for the specific home.' },
     ],
     related: ['villas-of-glengary-pga-national', 'prestwick-chase-pga-national', 'patio-homes-pga-national', 'windermere-pga-national', 'club-cottages-pga-national'],
     priceCuts: [325_000, 375_000],
@@ -751,14 +753,14 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     manager: 'Triton',
     hero: 'oaks',
     heroPosition: '25% 50%',
-    distinguishing: 'Pastel homes with garages, community pool, lake and golf views (POA)',
+    distinguishing: 'Pastel homes with garages, community pool, lake and golf views',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'Community guardhouses; no gate of its own',
     story: [
       'Barclay Club is a single-family neighborhood in the south-eastern part of PGA National, on Dorchester Circle and the lanes and courts around it. Most homes date from the late 1980s and sit on compact lots.',
-      'The master association describes one and two-story homes with two or three bedrooms and garages, a pool for residents and their guests, water or golf views from some homes, and a consistent look: light pastel walls and white roofs. An older association document also mentions a clubhouse. County records show a meaningful share of lots on the water and a smaller share on golf, so the lot accounts for part of any price difference.',
+      'Homes are one or two stories with two or three bedrooms and garages, and they share a consistent look: light pastel walls and white roofs. There is a pool for residents and their guests. A good share of lots sit on the water and a smaller share back to golf, so the lot explains part of any price difference.',
     ],
-    golfNote: 'The POA says some homes have water or golf views. The county count is of lots that touch either, which is not the same as a view.',
+    golfNote: 'Some homes have water or golf views. Backing to either does not guarantee a view, so see it from the home.',
     location: [
       'South-eastern part of PGA National, on Dorchester Circle, Windsor, Selby, Wyndham and Elgin Lanes and nearby courts',
       'Beside Windermere, close to Ironwood and Canterbury',
@@ -767,9 +769,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'These are houses on their own lots in an association with a shared look, so exterior standards matter as much as exterior maintenance.',
       items: [
-        item('Homes', 'One and two-story homes with two or three bedrooms and garages (POA).'),
-        item('Pool', 'A pool for residents and guests (POA); an older POA document also lists a clubhouse.'),
-        item('Exterior look', 'Light pastel paint and white roofs (POA). Get approval before changing either.'),
+        item('Homes', 'One and two-story homes with two or three bedrooms and garages.'),
+        item('Pool', 'A pool for residents and guests. Ask whether there is a clubhouse in use today.'),
+        item('Exterior look', 'Light pastel paint and white roofs. Get approval before changing either.'),
         item('Maintenance and lawn', 'Get the declaration and current budget to see whether the association paints, mows or maintains roofs.'),
         item('Insurance', 'Confirm what, if anything, the association insures. Plan on insuring the whole house, and check roof age and wind mitigation.'),
         item('Rentals', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask the manager whether a new owner must wait before leasing, and get the current rule in writing.'),
@@ -783,11 +785,11 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST],
     faqs: [
-      { q: 'Do Barclay Club homes have garages?', a: 'The master association describes the neighborhood as one and two-story homes with garages. Confirm the garage size for the specific home, and note that community rules keep trailers, boats and golf carts inside a closed garage.' },
-      { q: 'Is there a Barclay Club pool?', a: 'Yes, the POA describes a pool for residents and their guests. It is a neighborhood amenity and does not depend on PGA National club membership.' },
-      { q: 'Can I paint my Barclay Club home any color?', a: 'No. The neighborhood is described as having light pastel homes with white roofs, and exterior changes need approval from the association and the master architectural review.' },
+      { q: 'Do Barclay Club homes have garages?', a: 'Yes, these one and two-story homes come with garages. Confirm the garage size for the specific home, and note that community rules keep trailers, boats and golf carts inside a closed garage.' },
+      { q: 'Is there a Barclay Club pool?', a: 'Yes, there is a pool for residents and their guests. It is a neighborhood amenity and does not depend on PGA National club membership.' },
+      { q: 'Can I paint my Barclay Club home any color?', a: 'No. Homes here are light pastel with white roofs, and exterior changes need approval from the association and the master architectural review.' },
       { q: 'What do Barclay Club HOA fees cover?', a: 'Coverage is set by the association’s budget. Ask us to request it, and check specifically for lawn care, painting, cable and the pool.' },
-      { q: 'How does Barclay Club compare with Bristol Club or Villa D’Este?', a: 'All three are compact-lot neighborhoods of detached homes. Barclay Club has a larger share of lots on water, Villa D’Este a larger share on golf and a Mediterranean design, and Bristol Club has recorded lower prices. Each page shows the county figures.' },
+      { q: 'How does Barclay Club compare with Bristol Club or Villa D’Este?', a: 'All three are compact-lot neighborhoods of detached homes. Barclay Club has a larger share of lots on water, Villa D’Este a larger share on golf and a Mediterranean design, and Bristol Club has had lower sale prices. Each page shows the figures.' },
     ],
     related: ['canterbury-pga-national', 'ironwood-pga-national', 'bristol-club-pga-national', 'villa-deste-pga-national'],
     priceCuts: [525_000, 625_000, 725_000],
@@ -799,29 +801,29 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Club Cottages at PGA National Homes for Sale',
     tagline: 'One-story cottages from 1981 beside the resort, with the neighborhood’s own heated pool and pavilion.',
     metaTitle: 'Club Cottages PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Club Cottages at PGA National: live listings matched by address, county sizes and sales, the heated pool, seasonal ownership questions and a map.',
+    metaDescription: 'Club Cottages at PGA National: live listings matched by address, cottage sizes and sales, the heated pool, seasonal ownership questions and a map.',
     association: 'PGA Club Cottages Homeowners Association, Inc.',
     manager: 'FirstService Residential',
     hero: 'fairwaySunset',
     heroPosition: '65% 55%',
-    distinguishing: 'One-story 2 bed, 2 bath cottages near the resort; own heated pool (POA)',
+    distinguishing: 'One-story 2 bed, 2 bath cottages near the resort; own heated pool',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'Community guardhouses; no gate of its own',
     story: [
-      'Club Cottages lines Club Drive, close to the PGA National resort. The master association describes 220 cottages with fairway and lake views, all with two bedrooms and two baths, and the neighborhood’s own heated pool and pavilion. County records show one-story homes of a single size, built in 1981, nearly all with composition shingle roofs.',
-      'The sameness is useful: sales here compare cleanly, and price differences come down mainly to the view and how far a cottage has been updated. The size and location can suit a part-time owner or anyone who wants the resort close by. Being near the resort does not by itself give an owner use of its pool, courts or courses.',
+      'Club Cottages lines Club Drive, close to the PGA National resort. There are 220 one-story cottages, all with two bedrooms and two baths, built in 1981 to a single size. Many look onto fairways or lakes, and the neighborhood has its own heated pool and pavilion. Nearly all have composition shingle roofs, so ask about roof age.',
+      'That sameness helps you compare: price differences come down mainly to the view and how far a cottage has been updated. The size and location can suit a part-time owner or anyone who wants the resort close by. Living near the resort does not by itself give you use of its pool, courts or courses.',
     ],
-    golfNote: 'The POA describes fairway and lake views, and the county record shows a share of lots touching each.',
+    golfNote: 'Some cottages back to fairways and some to lakes, so the view depends on the one you choose.',
     location: [
       'Club Drive, in the northern part of PGA National',
       'A short distance from the resort, beside Burwick',
       'The PGA Boulevard entrances at Ryder Cup Boulevard and Avenue of the Champions are both near',
     ],
     ownership: {
-      intro: 'County records classify the cottages as townhouse parcels under a homeowners association. Confirm the legal form and the maintenance split in the recorded documents.',
+      intro: 'The cottages have a homeowners association and are treated much like townhomes. Confirm the legal form and who maintains what in the recorded documents.',
       items: [
-        item('Homes', '220 cottages with two bedrooms and two baths (POA); one story in the county record.'),
-        item('Pool and pavilion', 'The neighborhood has its own heated pool and pavilion (POA).'),
+        item('Homes', '220 one-story cottages with two bedrooms and two baths.'),
+        item('Pool and pavilion', 'The neighborhood has its own heated pool and pavilion.'),
         item('Roofs, paint and exterior', 'Ask for the declaration to see who repairs roofs and exterior walls, and for the last roof dates and any special assessment.'),
         item('Insurance', 'Ask what the association insures and what each owner must carry.'),
         item('Rentals', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Get the neighborhood’s own rental rule in writing.'),
@@ -836,7 +838,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST],
     faqs: [
-      { q: 'Are all Club Cottages the same floor plan?', a: 'The master association says every cottage has two bedrooms and two baths, and the county records one living area. Interiors can differ a great deal after more than forty years of renovations.' },
+      { q: 'Are all Club Cottages the same floor plan?', a: 'Every cottage has two bedrooms and two baths and the same living area. Interiors can differ a great deal after more than forty years of renovations.' },
       { q: 'Does living in Club Cottages include the resort pool?', a: 'No. The neighborhood has its own heated pool and pavilion. The resort pool is for club members, their guests and hotel guests.' },
       { q: 'Can I use a Club Cottage as a short-term rental?', a: 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Do not buy here expecting nightly or weekly rentals. The neighborhood may be stricter still, so read its current rule.' },
       { q: 'Does Club Cottages suit a part-time owner?', a: 'It can: the homes are small, single-level and close to the resort. Before buying for seasonal use, check what exterior care the association handles, your insurer’s vacancy terms and the lease rules.' },
@@ -856,14 +858,14 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     manager: 'Reef Property Services',
     hero: 'flagPond',
     heroPosition: '70% 50%',
-    distinguishing: 'Condos with attached garages, private lakes and pool, by Masters Park (POA)',
+    distinguishing: 'Condos with attached garages, private lakes and pool, by Masters Park',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'POA guardhouses only',
     story: [
-      'Lexington Green is a condominium neighborhood on Lexington Lane in the south of PGA National, near the Northlake Boulevard entrance. The master association describes two and three-bedroom condominiums with attached garages, private lakes and a community pool for residents.',
-      'Two things set it apart among PGA National condos: the garage, and the park. An older association document places the neighborhood next to Masters Park, with its gardens and fitness trail, and the POA says PGA National Park is within walking distance. Units differ in plan and position, so compare stairs, garage and outlook as well as price.',
+      'Lexington Green is a condominium neighborhood on Lexington Lane in the south of PGA National, near the Northlake Boulevard entrance. You get two or three bedrooms, an attached garage, private lakes and a community pool for residents.',
+      'Two things set it apart among PGA National condos: the garage, and the park. Masters Park, with its gardens and fitness trail, is next door, and PGA National Park is within walking distance. Units differ in plan and position, so compare stairs, garage and outlook as well as price.',
     ],
-    golfNote: 'The POA describes private lakes. Ask what a particular unit looks out on.',
+    golfNote: 'There are private lakes here. Ask what a particular unit looks out on.',
     location: [
       'South part of PGA National, on Lexington Lane',
       'Beside Bristol Club and Canterbury, next to Masters Park',
@@ -872,9 +874,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'A condominium association stands behind the buildings, the grounds and the shared money, so its health matters as much as the unit’s.',
       items: [
-        item('Ownership form', 'Condominium, by the association’s registered name and the county land use.'),
-        item('Garages', 'Two and three-bedroom condos with attached garages (POA).'),
-        item('Pool and lakes', 'A community pool for residents, and private lakes (POA).'),
+        item('Ownership form', 'These are condominiums.'),
+        item('Garages', 'Two and three-bedroom condos with attached garages.'),
+        item('Pool and lakes', 'A community pool for residents, and private lakes.'),
         item('Roof, exterior and utilities', 'Get the budget and declaration from the manager to see what the assessment covers.'),
         item('Insurance', 'Ask for the master policy, its windstorm deductible and the unit-owner coverage you must buy.'),
         item('Inspections and reserve study', THREE_STORY),
@@ -888,12 +890,12 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, ...STATUTES],
     faqs: [
-      { q: 'Do Lexington Green condos have garages?', a: 'The master association describes the two and three-bedroom condos here as having attached garages. Check the individual unit, including how the garage is titled and whether the driveway holds a second car.' },
+      { q: 'Do Lexington Green condos have garages?', a: 'Yes. The two and three-bedroom condos here have attached garages. Check the individual unit, including how the garage is titled and whether the driveway holds a second car.' },
       { q: 'Are there stairs in Lexington Green units?', a: 'Some units may have them. Ask about the specific unit’s entry, floor, stairs and any elevator before you visit, particularly if you need single-level living.' },
-      { q: 'What amenities does Lexington Green have?', a: 'A community pool for residents and private lakes, according to the POA. Masters Park, a master-association park, is next door.' },
-      { q: 'Who maintains the buildings at Lexington Green?', a: 'The condominium association, managed by Reef Property Services on the master association’s list. The declaration decides which items are the association’s and which are yours, such as windows, doors and air conditioning.' },
+      { q: 'What amenities does Lexington Green have?', a: 'A community pool for residents and private lakes. Masters Park is next door.' },
+      { q: 'Who maintains the buildings at Lexington Green?', a: 'The condominium association, managed by Reef Property Services. The declaration decides which items are the association’s and which are yours, such as windows, doors and air conditioning.' },
       { q: 'What should a condo buyer here ask before offering?', a: 'Reserves, the master insurance policy, any special assessment, building inspection reports, lease and pet rules, and whether your lender will approve the association.' },
-      { q: 'How does Lexington Green compare with Bristol Club?', a: 'They sit side by side. Lexington Green is a condominium with attached garages and lower recorded prices; Bristol Club is detached homes with garages, where you own and may look after more yourself.' },
+      { q: 'How does Lexington Green compare with Bristol Club?', a: 'They sit side by side. Lexington Green is a condominium with attached garages and lower sale prices; Bristol Club is detached homes with garages, where you own and may look after more yourself.' },
     ],
     related: ['golf-villas-pga-national', 'meadow-brook-pga-national', 'the-lakes-pga-national', 'dunbar-woods-pga-national', 'legends-pga-national'],
     priceCuts: [350_000, 425_000],
@@ -904,19 +906,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Eagleton Lakes at PGA National Homes for Sale',
     tagline: 'Zero-lot-line homes from the late 1980s inside the 24-hour Eagleton gate, with lakes, golf and many private pools.',
     metaTitle: 'Eagleton Lakes PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Eagleton Lakes homes at PGA National: live listings matched by address, county sizes and sales, the 24-hour Eagleton gate, golf and lake lots, a map.',
+    metaDescription: 'Eagleton Lakes homes at PGA National: live listings matched by address, home sizes and sales, the 24-hour Eagleton gate, golf and lake lots, a map.',
     association: 'Eagleton Lakes Homeowners Association, Inc.',
     manager: 'Harbor Management',
     hero: 'bearTrap',
     heroPosition: '50% 60%',
     distinguishing: 'Inside the 24-hour Eagleton gate; zero-lot-line homes by The Champion',
     gate: EAGLETON_GATE,
-    gateShort: 'Inside the Eagleton gate, guests registered 24 hours (POA)',
+    gateShort: 'Inside the Eagleton gate, guests registered 24 hours',
     story: [
-      'Eagleton Lakes is a single-family neighborhood inside the gated Eagleton section, on Eagleton Lake Boulevard, Eagleton Golf Drive, Eagleton Court and Eagleton Lane. An older master association document describes zero-lot-line homes bordering The Champion course, many with their own pool, plus a community pool for Eagleton Lakes residents.',
+      'Eagleton Lakes is a single-family neighborhood inside the gated Eagleton section, on Eagleton Lake Boulevard, Eagleton Golf Drive, Eagleton Court and Eagleton Lane. These are zero-lot-line homes bordering The Champion course. Many have their own pool, and there is also a community pool for Eagleton Lakes residents.',
       'Zero-lot-line means the house is set to one side of its lot, which leaves a more usable yard on the other and puts a wall on or near one boundary. Owners here belong to three associations: Eagleton Lakes, the Championship Property Owners Association that looks after the shared gate and roads, and the PGA Property Owners Association.',
     ],
-    golfNote: 'An older POA document says the neighborhood borders The Champion course. The county record shows which share of lots touch a golf course parcel and which touch water.',
+    golfNote: 'The neighborhood borders The Champion course. Some lots touch golf and some touch water, so check the one you like.',
     location: [
       'Inside the Eagleton gate, southern part of PGA National',
       'Beside Eagleton Estates, near Prestwick Chase, General Pointe and The Masters',
@@ -925,8 +927,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'A house here carries a neighborhood association, the Championship association for the gate and the master association. Get all three sets of documents.',
       items: [
-        item('Homes', 'Zero-lot-line single-family homes, many with private pools (older POA document).'),
-        item('Community pool', 'A pool for Eagleton Lakes residents, listed in the association’s older community description. Ask about current hours.'),
+        item('Homes', 'Zero-lot-line single-family homes, many with private pools.'),
+        item('Community pool', 'A pool for Eagleton Lakes residents. Ask about current hours.'),
         item('Gate', 'Community rules require residents here to authorize guests at all times at the 24-hour gate.'),
         item('Three associations', 'Eagleton Lakes HOA, the Championship Property Owners Association and the PGA Property Owners Association.'),
         item('Maintenance and lawns', 'Ask who maintains lawns, paint and roofs.'),
@@ -942,10 +944,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     sources: [MASTER_RULES, OLD_LIST, { label: 'Championship Property Owners Association', url: SOURCES.championshipPoa, used: 'That Eagleton Lakes has its own association inside the gate' }],
     faqs: [
       { q: 'How does guest access work in Eagleton Lakes?', a: 'The neighborhood is behind the Championship and Eagleton gate, where community rules require residents to authorize guests at all times, day and night.' },
-      { q: 'Do Eagleton Lakes homes have private pools?', a: 'Many do, according to an older master association description, and the neighborhood also has a pool for its residents. Check the individual home, its pool equipment and its screen enclosure.' },
+      { q: 'Do Eagleton Lakes homes have private pools?', a: 'Many do, and the neighborhood also has a pool for its residents. Check the individual home, its pool equipment and its screen enclosure.' },
       { q: 'How many association fees will I pay in Eagleton Lakes?', a: 'Plan on three: the Eagleton Lakes association, the Championship Property Owners Association and the PGA Property Owners Association, plus the club only if you join. We get current amounts in writing for a specific address.' },
       { q: 'Can I play The Champion if I live in Eagleton Lakes?', a: 'Only as a club member, a member’s guest or a resort guest. Living beside the course does not include play, and owning here does not require you to join.' },
-      { q: 'Eagleton Lakes or Eagleton Estates?', a: 'Both are inside the Eagleton gate. Eagleton Lakes is the zero-lot-line neighborhood with its own community pool; Eagleton Estates has its own page here. Compare home sizes, lots and recorded sales on the two.' },
+      { q: 'Eagleton Lakes or Eagleton Estates?', a: 'Both are inside the Eagleton gate. Eagleton Lakes is the zero-lot-line neighborhood with its own community pool; Eagleton Estates has its own page here. Compare home sizes, lots and recent sales on the two.' },
     ],
     related: ['pinehurst-pga-national', 'augusta-pointe-pga-national', 'eagleton-cove-pga-national', 'eagleton-estates-pga-national', 'the-masters-pga-national'],
     priceCuts: [800_000, 950_000, 1_100_000],
@@ -956,19 +958,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Villa D’Este at PGA National Homes for Sale',
     tagline: 'A Mediterranean-style village of 1990s homes with cobblestone streets, piazzas, tile roofs and many golf lots.',
     metaTitle: 'Villa D’Este PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Villa D’Este homes at PGA National: live listings matched by address, county sizes and 24-month sales, Mediterranean design, golf lots and a map.',
+    metaDescription: 'Villa D’Este homes at PGA National: live listings matched by address, home sizes and 24-month sales, Mediterranean design, golf lots and a map.',
     association: 'Villa D’Este at PGA National HOA, Inc.',
     manager: 'Seacrest Services',
     hero: 'oaks',
     heroPosition: '75% 60%',
     distinguishing: 'Mediterranean village design; many golf-course lots',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'POA guardhouses only',
     story: [
-      'Villa D’Este is built as an Italian-style village on streets such as Via Del Corso, Via Verona, Via Aurelia and Via Sorrento. The master association’s description lists art niches, trellis entries, cobblestone streets and patios, tile roofs and small piazzas with fountains and stone benches.',
-      'It describes 202 single-family homes of one and two stories with two or three bedrooms. They date mostly from the first half of the 1990s, later than much of the community. The county records three bedrooms for them, so check how the extra room is used. County records also show a high share of lots touching a golf course. Lots are compact, so courtyards and patios do the work of a yard.',
+      'Villa D’Este is built as an Italian-style village on streets such as Via Del Corso, Via Verona, Via Aurelia and Via Sorrento. Look for art niches, trellis entries, cobblestone streets and patios, tile roofs and small piazzas with fountains and stone benches.',
+      'There are 202 single-family homes of one and two stories with two or three bedrooms. They date mostly from the first half of the 1990s, later than much of the community. You may see them counted as three bedrooms, so check how the extra room is used. A high share of lots touch a golf course. Lots are compact, so courtyards and patios do the work of a yard.',
     ],
-    golfNote: 'A large share of lots touch a golf course parcel in the county record, and the POA mentions many golf and water views. Check which course a given street faces.',
+    golfNote: 'A large share of lots touch a golf course, and many homes have golf or water views. Check which course a given street faces.',
     location: [
       'Eastern side of PGA National, on the Via streets',
       'Beside Windermere, close to Monterey Pointe, Barclay Club and Ironwood',
@@ -977,8 +979,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'A strongly designed village depends on owners keeping to it, so ask what the association maintains and what it only controls.',
       items: [
-        item('Homes', '202 single-family homes of one and two stories, two or three bedrooms (POA).'),
-        item('Design', 'Cobblestone streets and patios, tile roofs and piazzas with fountains (POA).'),
+        item('Homes', '202 single-family homes of one and two stories, two or three bedrooms.'),
+        item('Design', 'Cobblestone streets and patios, tile roofs and piazzas with fountains.'),
         item('Streets, fountains and cobblestones', 'Ask who maintains them and what the reserves hold for them.'),
         item('Roofs, paint and lawns', 'Ask how the association and owner split the work. Tile roofs are costly to replace; get the roof’s age and permit history.'),
         item('Parking and vehicles', 'Ask about driveway length and garage size for the plan. Community rules prohibit overnight street parking and commercial vehicles.'),
@@ -992,10 +994,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST],
     faqs: [
-      { q: 'What makes Villa D’Este different architecturally?', a: 'It was laid out as a Mediterranean village: tile roofs, art niches, trellised entries, cobblestone streets and patios and piazzas with fountains, in the master association’s description.' },
+      { q: 'What makes Villa D’Este different architecturally?', a: 'It was laid out as a Mediterranean village: tile roofs, art niches, trellised entries, cobblestone streets and patios and piazzas with fountains.' },
       { q: 'Is Villa D’Este at PGA National the same as Villa D’Este in Boca Raton?', a: 'No. They are unrelated communities with separate associations. Make sure any rules or fee figures you find online name Palm Beach Gardens.' },
       { q: 'Are Villa D’Este yards large?', a: 'No. Lots are compact and outdoor living centers on patios and courtyards. Check the lot line, any private pool or spa and what architectural approval allows.' },
-      { q: 'How does Villa D’Este compare with Windermere next door?', a: 'Villa D’Este is detached homes, mostly from the early 1990s. Windermere is mid-1980s townhomes, also described as Mediterranean, with a community pool, and it has recorded lower prices.' },
+      { q: 'How does Villa D’Este compare with Windermere next door?', a: 'Villa D’Este is detached homes, mostly from the early 1990s. Windermere is mid-1980s townhomes, also Mediterranean in style, with a community pool, and it has sold for less.' },
     ],
     related: ['monterey-pointe-pga-national', 'canterbury-pga-national', 'coventry-pga-national', 'barclay-club-pga-national', 'fairway-villas-pga-national'],
     priceCuts: [600_000, 700_000, 800_000],
@@ -1006,19 +1008,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Bristol Club at PGA National Homes for Sale',
     tagline: 'Compact one and two-story homes with garages from about 1989, within walking distance of the parks.',
     metaTitle: 'Bristol Club PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Bristol Club homes at PGA National: live listings matched by address, floor sizes and 24-month sales from county records, parks, HOA questions, a map.',
+    metaDescription: 'Bristol Club homes at PGA National: live listings matched by address, floor sizes and 24-month sales, parks, HOA questions, a map.',
     association: 'The Bristol Club at PGA National HOA, Inc.',
     manager: 'Reef Property Services',
     hero: 'fairwaySunset',
     heroPosition: '50% 40%',
-    distinguishing: 'Compact detached homes with garages near two parks (POA)',
+    distinguishing: 'Compact detached homes with garages near two parks',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'POA guardhouses only',
     story: [
-      'Bristol Club is a neighborhood of 154 homes on Admirals Court, Governors Court, Commodore Place and Commanders Drive, in the south of PGA National. The master association describes one and two-story homes with two or three bedrooms and garages, many with golf or canal views, within walking distance of PGA National Park and Masters Park.',
-      'County records show three recurring home sizes, all modest, on small lots. That makes Bristol Club one of the more approachable ways to own a detached house with a garage inside PGA National, and makes recent sales of the same size the most useful comparison.',
+      'Bristol Club is a neighborhood of 154 homes on Admirals Court, Governors Court, Commodore Place and Commanders Drive, in the south of PGA National. You will find one and two-story homes with two or three bedrooms and garages, many with golf or canal views. PGA National Park and Masters Park are within walking distance.',
+      'The homes come in three main sizes, all modest, on small lots. That makes Bristol Club one of the more approachable ways to own a detached house with a garage inside PGA National, and makes recent sales of the same size the most useful comparison.',
     ],
-    golfNote: 'The POA mentions numerous golf and canal views. The county record counts the lots that actually touch a golf course or water.',
+    golfNote: 'Golf and canal views are common, but not every lot touches the course or water, so check the one you like.',
     location: [
       'South part of PGA National, on Admirals Court, Governors Court, Commodore Place and Commanders Drive',
       'Beside Canterbury, Windermere and Lexington Green',
@@ -1027,8 +1029,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Associations over small detached homes differ widely in how much upkeep they take on. Establish which kind this is before you compare costs.',
       items: [
-        item('Homes', '154 one and two-story homes with two or three bedrooms and garages (POA).'),
-        item('Parks', 'Walking distance to PGA National Park and Masters Park (POA).'),
+        item('Homes', '154 one and two-story homes with two or three bedrooms and garages.'),
+        item('Parks', 'Walking distance to PGA National Park and Masters Park.'),
         item('Roofs, paint and lawns', 'Get the declaration and budget from the manager to see who maintains them.'),
         item('Pets', 'Get the written pet rule before you offer.'),
         item('Rentals', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask for the neighborhood’s own rental limits.'),
@@ -1042,10 +1044,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST],
     faqs: [
-      { q: 'What home sizes are there in Bristol Club?', a: 'County records show three recurring sizes of detached home. The figures near the top of this page give the typical range, and the Property Appraiser’s page for a specific address gives its own.' },
+      { q: 'What home sizes are there in Bristol Club?', a: 'There are three main sizes of detached home. The figures near the top of this page give the typical range, and we can check the size for any address.' },
       { q: 'Does Bristol Club allow pets?', a: 'Do not assume either way. PGA National’s community rules leave pet limits to each neighborhood association and require leashes outside a visibly fenced lot; City ordinances apply too. Get Bristol Club’s written rule before you offer.' },
-      { q: 'Do Bristol Club homes have garages?', a: 'The master association says they do. Confirm one car or two for the plan, since street parking is prohibited overnight.' },
-      { q: 'Can I walk to a park from Bristol Club?', a: 'The POA says PGA National Park and Masters Park are within walking distance. Walk your own route before relying on it.' },
+      { q: 'Do Bristol Club homes have garages?', a: 'Yes, they have garages. Confirm one car or two for the plan, since street parking is prohibited overnight.' },
+      { q: 'Can I walk to a park from Bristol Club?', a: 'Yes, PGA National Park and Masters Park are within walking distance. Walk your own route before relying on it.' },
       { q: 'How would a Bristol Club home be priced?', a: 'With a few recurring sizes, same-size sales inside the neighborhood, adjusted for view, condition and garage, are the strongest evidence. Sales in other neighborhoods are weaker comparisons.' },
     ],
     related: ['barclay-club-pga-national', 'canterbury-pga-national', 'ironwood-pga-national', 'heather-run-pga-national'],
@@ -1059,19 +1061,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Prestwick Chase at PGA National Homes for Sale',
     tagline: 'Mid-1980s patio homes and golf-side townhomes with courtyards, lanais and a residents-only pool.',
     metaTitle: 'Prestwick Chase PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Prestwick Chase at PGA National: patio homes and townhomes listed live, county sizes and sales, published pet, rental and parking rules, and a map.',
+    metaDescription: 'Prestwick Chase at PGA National: patio homes and townhomes listed live, home sizes and sales, published pet, rental and parking rules, and a map.',
     association: 'Prestwick Chase Homeowners Association, Inc.',
     manager: 'Triton',
     hero: 'flagPond',
     heroPosition: '50% 60%',
     distinguishing: 'Patio homes and townhomes by The Champion; residents’ pool',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'POA guardhouses only',
     story: [
-      'Prestwick Chase is two kinds of home in one association. Its website describes 226 units: 144 two and three-bedroom patio homes arranged in 36 groups of four, and 82 townhomes with a one-car garage and a screened lanai looking over The Champion course. The streets are Prestwick Circle and Prestwick Lane.',
-      'It also publishes its rules, which makes the pet, rental, parking and maintenance terms below more concrete than for most neighborhoods we have written about. Documents change, so read the current set before you rely on any line of it.',
+      'Prestwick Chase is two kinds of home in one association. It has 226 units: 144 two and three-bedroom patio homes arranged in 36 groups of four, and 82 townhomes with a one-car garage and a screened lanai looking over The Champion course. The streets are Prestwick Circle and Prestwick Lane.',
+      'The association also publishes its rules, so you can learn the pet, rental, parking and upkeep terms early. Rules change, so read the current set before you rely on them.',
     ],
-    golfNote: 'The POA describes Champion course views from some patios, and the association says its townhomes overlook The Champion. The county record shows which share of lots touch a golf parcel.',
+    golfNote: 'Some patios look out on The Champion, and the townhomes overlook the course. Check the view from the home you like.',
     location: [
       'West-central part of PGA National, on Prestwick Circle and Prestwick Lane',
       'Near Coventry, Eagleton Lakes, Marlwood Estates and Dunbar Woods',
@@ -1096,7 +1098,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, { label: 'Prestwick Chase Homeowners Association', url: SOURCES.prestwick, used: 'Unit mix, pool and the association’s published documents' }, { label: 'Prestwick Chase rules and regulations', url: `${SOURCES.prestwickFiles}PWC%20-%20Rules%20%20Regulations%20Triton%2007-2025.pdf`, used: 'Pets, parking, vehicles, pool and owner maintenance' }, { label: 'Prestwick Chase lease application', url: `${SOURCES.prestwickFiles}PWC%20-%20Lease%20App%20%28Triton%29%204.21.26.pdf`, used: 'Lease term and frequency limits' }],
     faqs: [
-      { q: 'Are Prestwick Chase homes townhomes?', a: 'Some are. The association describes 82 townhomes with a garage and screened lanai, and 144 patio homes grouped in fours. Know which you are looking at, because parking, outdoor space and upkeep differ.' },
+      { q: 'Are Prestwick Chase homes townhomes?', a: 'Some are. There are 82 townhomes with a garage and screened lanai, and 144 patio homes grouped in fours. Know which you are looking at, because parking, outdoor space and upkeep differ.' },
       { q: 'What pets does Prestwick Chase allow?', a: 'The published rules allow up to two dogs or cats combined, each weighing no more than 25 pounds, registered with the association with veterinary records updated yearly.' },
       { q: 'How often can I rent out a Prestwick Chase home?', a: 'The 2026 lease application allows leases of at least one month, no more than four times a year and no longer than twelve consecutive months, with approval. The master rule of at least 30 days also applies, and the application mentions an amendment you should read.' },
       { q: 'Who replaces roof tiles and windows in Prestwick Chase?', a: 'The published rules put maintenance and replacement of exterior items, including barrel roof tiles, windows, doors and garage doors, on the owner, within association standards and with prior approval.' },
@@ -1119,12 +1121,12 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heroPosition: '40% 40%',
     distinguishing: 'Mediterranean townhomes between The Fazio and The Palmer; pool',
     gate: POA_GATES,
-    gateShort: 'POA guardhouses only; no gate of its own found',
+    gateShort: 'POA guardhouses only',
     story: [
-      'Windermere has a street of its own, Windermere Way, on the eastern side of PGA National. The association describes 131 townhomes set between the Fazio and Palmer golf courses, and the master association describes Mediterranean-style homes with two or three bedrooms, private entrances with wrought-iron gates and a community pool with a lounge area.',
+      'Windermere has a street of its own, Windermere Way, on the eastern side of PGA National. Its 131 Mediterranean-style townhomes sit between the Fazio and Palmer golf courses, with two or three bedrooms, private entrances with wrought-iron gates and a community pool with a lounge area.',
       'The association publishes a few practical details worth knowing early: how touch-up painting works, where overnight parking is and is not allowed, and that new buyers contribute to reserves at closing. The governing documents themselves are behind an owner login, so request them through the seller or manager.',
     ],
-    golfNote: 'The association places the neighborhood between The Fazio and The Palmer courses. The county record shows which share of lots touch a golf parcel or water.',
+    golfNote: 'The neighborhood sits between The Fazio and The Palmer courses. Not every home has a golf or water view, so check yours.',
     location: [
       'Windermere Way, eastern side of PGA National',
       'Between Barclay Club, Villa D’Este, Ironwood and Bristol Club',
@@ -1133,13 +1135,13 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'The association’s public pages answer some ownership questions and leave the larger ones, roofs, full repainting and insurance, to the documents.',
       items: [
-        item('Homes', '131 townhomes (association), two and three bedrooms with private gated entries (POA).'),
-        item('Pool', 'A community pool with a lounge area (POA).'),
+        item('Homes', '131 townhomes with two or three bedrooms and private gated entries.'),
+        item('Pool', 'A community pool with a lounge area.'),
         item('Touch-up paint', 'The association keeps touch-up paint; residents handle touch-ups and buy paint for larger areas.'),
         item('Parking and garages', 'Residents may not park overnight in common-area spaces such as those by the pool, which are for overnight guests; garage doors stay closed except for entry and exit.'),
-        item('Reserve contribution at closing', 'The association’s site says new buyers pay a one-time amount at closing, tied to annual dues, into reserves.'),
+        item('Reserve contribution at closing', 'New buyers pay a one-time amount at closing, tied to annual dues, into reserves.'),
         item('Roofs, full repainting and insurance', 'Request the declaration and budget to see who handles each.'),
-        item('Cable and internet', 'The site lists a bulk telecom contact; ask whether service is included in the dues.'),
+        item('Cable and internet', 'There is a bulk telecom contact; ask whether service is included in the dues.'),
         item('Rentals and pets', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask for Windermere’s own rules.'),
       ],
     },
@@ -1149,11 +1151,11 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, { label: 'Windermere Homeowners Association', url: SOURCES.windermere, used: 'Home count, setting between courses, paint, parking, garage and reserve contribution notes' }],
     faqs: [
-      { q: 'Where is Windermere in relation to the golf courses?', a: 'The homeowners association describes the neighborhood as set between the PGA National Fazio and Palmer courses. Views vary by townhome.' },
-      { q: 'Is there an extra payment when you buy in Windermere?', a: 'The association’s website says new buyers make a one-time contribution to reserves at closing, calculated from annual dues. Ask for the current figure in the estoppel and settle in the contract who pays it.' },
-      { q: 'Can residents park by the Windermere pool overnight?', a: 'No. The association says common-area spaces such as those near the pool are for overnight guests, not residents.' },
-      { q: 'Does Windermere paint the townhomes?', a: 'Its public pages say the association keeps touch-up paint and residents take care of touch-ups, buying paint for larger areas. Check the documents for who handles a full repaint.' },
-      { q: 'Windermere or Prestwick Chase?', a: 'Both are mid-1980s attached homes with golf nearby and their own pool. Prestwick Chase publishes detailed pet and lease rules and mixes patio homes with townhomes; Windermere is smaller and has recorded higher prices and larger homes.' },
+      { q: 'Where is Windermere in relation to the golf courses?', a: 'It sits between the PGA National Fazio and Palmer courses. Views vary by townhome.' },
+      { q: 'Is there an extra payment when you buy in Windermere?', a: 'Yes. New buyers make a one-time contribution to reserves at closing, calculated from annual dues. Ask for the current figure in the estoppel and settle in the contract who pays it.' },
+      { q: 'Can residents park by the Windermere pool overnight?', a: 'No. Common-area spaces such as those near the pool are for overnight guests, not residents.' },
+      { q: 'Does Windermere paint the townhomes?', a: 'The association keeps touch-up paint, and residents take care of touch-ups, buying paint for larger areas. Check the documents for who handles a full repaint.' },
+      { q: 'Windermere or Prestwick Chase?', a: 'Both are mid-1980s attached homes with golf nearby and their own pool. Prestwick Chase publishes detailed pet and lease rules and mixes patio homes with townhomes; Windermere is smaller and has larger homes that have sold for more.' },
     ],
     related: ['prestwick-chase-pga-national', 'townhomes-of-marlwood-pga-national', 'villas-of-burwick-and-thurston-pga-national', 'glenwood-pga-national', 'ironwood-pga-national'],
     priceCuts: [525_000, 600_000],
@@ -1166,7 +1168,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Monterey Pointe at PGA National Homes for Sale',
     tagline: 'Mediterranean-style homes and attached villas from the 1990s, inside the 24-hour Eagleton gate.',
     metaTitle: 'Monterey Pointe PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Monterey Pointe at PGA National: homes and villas listed live, county sizes and 24-month sales, the Eagleton gate, pool, lease rules and a map.',
+    metaDescription: 'Monterey Pointe at PGA National: homes and villas listed live, home sizes and 24-month sales, the Eagleton gate, pool, lease rules and a map.',
     association: 'Monterey Pointe Homeowners Association, Inc.',
     manager: 'Seacrest Services',
     hero: 'fairwaySunset',
@@ -1175,10 +1177,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: EAGLETON_GATE,
     gateShort: 'Eagleton gate, guests registered 24 hours',
     story: [
-      'Monterey Pointe is the larger of the neighborhoods in this part of Eagleton by home count, on Monterey Pointe Drive, Spyglass Way, Porta Vista Circle and Pinnacle Cove. The master association describes a stone-paved entry leading to a roundabout with a fountain, Mediterranean-inspired homes of about 1,600 to 2,600 square feet with two to four bedrooms, and a community pool with a cabana area and air-conditioned restrooms.',
-      'It is a mix, and that matters when you compare prices. The county records some parcels as single-family homes and a little over half as townhouses, and the association’s welcome packet dated 2019 also describes individual homes and townhomes, including quad villas. Compare a detached home with detached sales and an attached villa with attached ones.',
+      'Monterey Pointe is the larger of the neighborhoods in this part of Eagleton by home count, on Monterey Pointe Drive, Spyglass Way, Porta Vista Circle and Pinnacle Cove. A stone-paved entry leads to a roundabout with a fountain. You will find Mediterranean-inspired homes of about 1,600 to 2,600 square feet with two to four bedrooms, and there is a community pool with a cabana area and air-conditioned restrooms.',
+      'It is a mix, and that matters when you compare prices. A little over half are townhomes and the rest are single-family homes. There are quad villas too. Compare a detached home with detached sales and an attached villa with attached ones.',
     ],
-    golfNote: 'The association’s 2019 welcome packet says some homes face The Palmer course and others face lakes. Check what a particular lot looks out on.',
+    golfNote: 'Some homes face The Palmer course and others face lakes. Check what a particular lot looks out on.',
     location: [
       'Inside the Eagleton gate, south of the resort',
       'Beside Augusta Pointe, The Masters, Diamond Head and Windermere',
@@ -1188,13 +1190,13 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
       intro: 'Monterey Pointe owners belong to their own homeowners association, to the Championship association that runs the Eagleton gate and shared areas, and to the PGA Property Owners Association.',
       items: [
         item('Three associations', 'Monterey Pointe Homeowners Association, the Championship Property Owners Association and the PGA Property Owners Association.'),
-        item('Pool', 'A community pool, open dawn to dusk to residents and their guests, according to the 2019 welcome packet. A pool key goes with the home.'),
-        item('Cable', 'The 2019 packet says basic cable is included in the maintenance fee. Check the current budget.'),
-        item('Maintenance and roofs', 'The packet refers to a separate sheet dividing owner and association responsibilities. Ask for the current one, and for roof dates on the home.'),
-        item('Rentals', 'The 2019 packet says a home may not be rented in the first year of ownership, and afterward for no less than 30 days with the association’s lease form. The master lease rules apply as well. Get the current rule in writing.'),
-        item('Pets', 'The 2019 packet limits pets to two in total: dogs, cats or one of each. Ask for the current rule.'),
-        item('Parking', 'The 2019 packet allows parking only on paved surfaces, bars work vehicles, trucks, panel vans, motorcycles and trailers from driveways overnight, and adds rules for the shared aprons at quad villas.'),
-        item('Exterior changes', 'Prior written approval from the neighborhood architectural committee and the PGA POA, per the packet.'),
+        item('Pool', 'A community pool, open dawn to dusk to residents and their guests, as of 2019. A pool key goes with the home.'),
+        item('Cable', 'As of 2019, basic cable is included in the maintenance fee. Check the current budget.'),
+        item('Maintenance and roofs', 'A separate sheet divides owner and association duties. Ask for the current one, and for roof dates on the home.'),
+        item('Rentals', 'Under the 2019 rules, a home may not be rented in the first year of ownership, and afterward for no less than 30 days with the association’s lease form. The master lease rules apply as well. Get the current rule in writing.'),
+        item('Pets', 'The 2019 rules limit pets to two in total: dogs, cats or one of each. Ask for the current rule.'),
+        item('Parking', 'The 2019 rules allow parking only on paved surfaces, bar work vehicles, trucks, panel vans, motorcycles and trailers from driveways overnight, and add rules for the shared aprons at quad villas.'),
+        item('Exterior changes', 'Prior written approval from the neighborhood architectural committee and the PGA POA.'),
       ],
     },
     checklist: [
@@ -1204,10 +1206,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, { label: 'Monterey Pointe HOA welcome packet, 2019', url: SOURCES.montereyPacket, used: 'Home mix, pool, cable, leasing, pets, parking and exterior approval, as of 2019' }],
     faqs: [
-      { q: 'Are Monterey Pointe homes detached or attached?', a: 'Both. County records show detached single-family parcels and townhouse parcels, and the association’s 2019 welcome packet describes individual homes and townhomes. Check the type of the specific address before comparing prices or insurance.' },
-      { q: 'Can I rent out a Monterey Pointe home right after I buy it?', a: 'The association’s 2019 welcome packet says no renting in the first year of ownership, then terms of at least 30 days with its lease form. Rules can be amended, so read the current documents before you count on rental income.' },
-      { q: 'Is cable included in the Monterey Pointe fee?', a: 'The 2019 welcome packet says everyone receives basic cable in the maintenance fee. Confirm the service and provider in the current budget.' },
-      { q: 'Monterey Pointe or Augusta Pointe?', a: 'Both sit inside the Eagleton gate. Augusta Pointe is a smaller street of larger detached homes with higher recorded prices; Monterey Pointe mixes villas with detached homes, has its own pool and starts lower.' },
+      { q: 'Are Monterey Pointe homes detached or attached?', a: 'Both. There are detached single-family homes and townhomes. Check the type of the specific address before comparing prices or insurance.' },
+      { q: 'Can I rent out a Monterey Pointe home right after I buy it?', a: 'The 2019 rules say no renting in the first year of ownership, then terms of at least 30 days with its lease form. Rules can be amended, so read the current documents before you count on rental income.' },
+      { q: 'Is cable included in the Monterey Pointe fee?', a: 'As of 2019, everyone received basic cable in the maintenance fee. Confirm the service and provider in the current budget.' },
+      { q: 'Monterey Pointe or Augusta Pointe?', a: 'Both sit inside the Eagleton gate. Augusta Pointe is a smaller street of larger detached homes with higher sale prices; Monterey Pointe mixes villas with detached homes, has its own pool and starts lower.' },
     ],
     related: ['augusta-pointe-pga-national', 'villa-deste-pga-national', 'fairway-villas-pga-national', 'the-masters-pga-national', 'canterbury-pga-national'],
     priceCuts: [650_000, 800_000],
@@ -1220,7 +1222,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Patio Homes at PGA National for Sale',
     tagline: 'Attached courtyard homes from the early 1980s on one street, most of them touching the golf course.',
     metaTitle: 'Patio Homes PGA National for Sale | Palm Beach Gardens',
-    metaDescription: 'Patio Homes at PGA National: courtyard homes on Old Meadow Way listed live, county sizes and 24-month sales, golf frontage, pool and a map.',
+    metaDescription: 'Patio Homes at PGA National: courtyard homes on Old Meadow Way listed live, home sizes and 24-month sales, golf frontage, pool and a map.',
     association: 'PGA Patio Homeowners Association, Inc.',
     manager: 'RealManage',
     hero: 'oaks',
@@ -1229,8 +1231,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Patio Homes is one street, Old Meadow Way, east of the resort beside Glengary and Glenwood. The master association describes two and three bedroom attached homes in a courtyard style: each has a private courtyard, most have an enclosed garage or storage area, and layouts vary, with fireplaces, loft main bedrooms and split floor plans among them. It also lists a community pool and tree-lined streets.',
-      'These are early-1980s homes on small lots, and the county records concrete tile on nearly all the roofs. What distinguishes them in the record is golf: a large majority of the lots share a boundary with a golf course parcel, an unusual share for an attached neighborhood at this price level.',
+      'Patio Homes is one street, Old Meadow Way, east of the resort beside Glengary and Glenwood. These are two and three bedroom attached homes in a courtyard style. Each has a private courtyard, most have an enclosed garage or storage area, and layouts vary, with fireplaces, loft main bedrooms and split floor plans among them. You also get a community pool and tree-lined streets.',
+      'These are early-1980s homes on small lots, and nearly all have concrete tile roofs. What sets them apart is golf: a large majority of the lots back up to or border a golf course, an unusual share for an attached neighborhood at this price level.',
     ],
     golfNote: 'Check which course and hole a given lot faces, and walk the courtyard side before deciding.',
     location: [
@@ -1241,8 +1243,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'These are attached homes under a homeowners association, so the declaration decides where your responsibility for walls, roof and courtyard ends.',
       items: [
-        item('Home layout', 'Two and three bedroom attached courtyard homes with private courtyards; most with an enclosed garage or storage area (POA).'),
-        item('Pool', 'A community pool, per the master association. Ask about hours, keys and guest rules.'),
+        item('Home layout', 'Two and three bedroom attached courtyard homes with private courtyards; most with an enclosed garage or storage area.'),
+        item('Pool', 'A community pool. Ask about hours, keys and guest rules.'),
         item('Roofs, paint and shared walls', 'Get the declaration and ask who repairs and replaces each, and the last roof date for the building.'),
         item('Courtyards and landscaping', 'Ask what the association maintains outside and inside the courtyard wall, and what approval a change needs.'),
         item('Insurance', 'Ask whether the association insures any part of the structure, and price your own policy early for a home of this age.'),
@@ -1256,10 +1258,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS],
     faqs: [
-      { q: 'What is a Patio Homes courtyard home like?', a: 'The master association describes attached two and three bedroom homes, each with a private courtyard, with layouts that include fireplaces, loft main bedrooms and split plans. Tour more than one, because they differ.' },
-      { q: 'Do Patio Homes have garages?', a: 'The master association says most have an enclosed garage or storage area. Confirm what a given home has, and whether an earlier owner converted it.' },
-      { q: 'Is there a pool on Old Meadow Way?', a: 'Yes, the master association lists a community pool for the Patio Homes. It is separate from the resort pool, which is for club members and hotel guests.' },
-      { q: 'Patio Homes or Glenwood?', a: 'They are neighbors from the same early years. Patio Homes are courtyard homes with far more golf frontage and higher recorded prices; Glenwood is two-story townhomes with tennis and racquetball among its amenities.' },
+      { q: 'What is a Patio Homes courtyard home like?', a: 'They are attached two and three bedroom homes, each with a private courtyard, with layouts that include fireplaces, loft main bedrooms and split plans. Tour more than one, because they differ.' },
+      { q: 'Do Patio Homes have garages?', a: 'Most have an enclosed garage or storage area. Confirm what a given home has, and whether an earlier owner converted it.' },
+      { q: 'Is there a pool on Old Meadow Way?', a: 'Yes, the Patio Homes have their own community pool. It is separate from the resort pool, which is for club members and hotel guests.' },
+      { q: 'Patio Homes or Glenwood?', a: 'They are neighbors from the same early years. Patio Homes are courtyard homes with far more golf frontage and higher sale prices; Glenwood is two-story townhomes with tennis and racquetball among its amenities.' },
     ],
     related: ['heather-run-pga-national', 'club-cottages-pga-national', 'glenwood-pga-national', 'townhomes-of-marlwood-pga-national', 'preston-courts-pga-national'],
     priceCuts: [450_000, 550_000],
@@ -1271,7 +1273,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Legends at PGA National Condos for Sale',
     tagline: 'Three-bedroom condominium villas with garages from the late 1980s, on Legendary Circle near the resort.',
     metaTitle: 'Legends PGA National Condos for Sale | Palm Beach Gardens',
-    metaDescription: 'Legends condos at PGA National: three-bedroom villas with garages listed live, county sizes and 24-month sales, pool, association questions, map.',
+    metaDescription: 'Legends condos at PGA National: three-bedroom villas with garages listed live, home sizes and 24-month sales, pool, association questions, map.',
     association: 'Legends Condominium Association',
     manager: 'Triton Community Association Management',
     hero: 'flagPond',
@@ -1280,10 +1282,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Legends is a condominium community on Legendary Circle, west of the resort between Townhomes of Marlwood and Ryder Cup Villas. The master association describes a Mediterranean flavor, three-bedroom villas with garages of about 1,900 to 2,200 square feet, many with lake or Champion course views, and a private pool and relaxation area.',
-      'The county records every unit as three bedrooms, and the sizes sit in a narrow band. That makes Legends a condominium for buyers who want house-like room without a lot to look after, and it puts view, floor position, garage and the state of renovation at the center of any price comparison.',
+      'Legends is a condominium community on Legendary Circle, west of the resort between Townhomes of Marlwood and Ryder Cup Villas. Expect a Mediterranean flavor, three-bedroom villas with garages of about 1,900 to 2,200 square feet, many with lake or Champion course views, and a private pool and relaxation area.',
+      'Every unit has three bedrooms, and the sizes are close to one another. That makes Legends a condominium for buyers who want house-like room without a lot to look after, and it puts view, floor position, garage and the state of renovation at the center of any price comparison.',
     ],
-    golfNote: 'The master association says many units look onto a lake or The Champion course. The county gives condo units no lot of their own, so judge the view unit by unit.',
+    golfNote: 'Many units look onto a lake or The Champion course. Views differ, so judge them unit by unit.',
     location: [
       'Western part of PGA National, on Legendary Circle',
       'Between Townhomes of Marlwood and Ryder Cup Villas',
@@ -1292,8 +1294,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Legends is a condominium: you own your unit and a share of the common elements, and the recorded declaration assigns maintenance and insurance.',
       items: [
-        item('Units', 'Three-bedroom villas with garages (POA). Ask how the garage and any assigned space are described in the declaration.'),
-        item('Pool', 'A private pool and relaxation area, per the master association.'),
+        item('Units', 'Three-bedroom villas with garages. Ask how the garage and any assigned space are described in the declaration.'),
+        item('Pool', 'A private pool and relaxation area.'),
         item('Roof, exterior and utilities', 'Get the budget and declaration to see what the assessment covers, including roof, paint, cable, water and pest control.'),
         item('Insurance', 'Ask for the master policy declarations page, its deductible and what your unit-owner policy must carry.'),
         item('Inspections and reserve study', THREE_STORY),
@@ -1308,11 +1310,11 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS, ...STATUTES],
     faqs: [
-      { q: 'How many bedrooms do Legends condos have?', a: 'Three. The master association describes three-bedroom villas, and the county bedroom records for the units agree.' },
-      { q: 'Do Legends villas come with a garage?', a: 'The master association says the villas have garages. Confirm its size and how it is titled for the unit you are considering.' },
-      { q: 'Do Legends condos have golf views?', a: 'Some do. The master association mentions lake and Champion course views for many homes, so ask for the unit’s exact position and stand on its patio or balcony.' },
+      { q: 'How many bedrooms do Legends condos have?', a: 'Three. Every villa here has three bedrooms.' },
+      { q: 'Do Legends villas come with a garage?', a: 'Yes, the villas have garages. Confirm its size and how it is titled for the unit you are considering.' },
+      { q: 'Do Legends condos have golf views?', a: 'Some do. Many homes have lake or Champion course views, so ask for the unit’s exact position and stand on its patio or balcony.' },
       { q: 'Is Legends a good fit for a seasonal owner?', a: 'It can be, since the association looks after the common elements. Check who watches the unit while you are away, what the master policy covers and what the lease rules allow.' },
-      { q: 'Legends or Lexington Green?', a: 'Both are condominiums with garages. Legends is smaller, with three bedrooms throughout and higher recorded prices; Lexington Green offers two and three bedroom plans further south beside Masters Park.' },
+      { q: 'Legends or Lexington Green?', a: 'Both are condominiums with garages. Legends is smaller, with three bedrooms throughout and higher sale prices; Lexington Green offers two and three bedroom plans further south beside Masters Park.' },
     ],
     related: ['ryder-cup-villas-pga-national', 'lexington-green-pga-national', 'townhomes-of-marlwood-pga-national', 'golf-villas-pga-national'],
     priceCuts: [600_000, 700_000],
@@ -1322,9 +1324,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     form: 'condo',
     dataFaqKeys: ['count', 'size', 'sold', 'gated'],
     heading: 'Dunbar Woods at PGA National Condos for Sale',
-    tagline: 'Mid-1980s condominiums on Duncan Circle beside preserve land, among the lowest recorded prices in these guides.',
+    tagline: 'Mid-1980s condominiums on Duncan Circle beside preserve land, with some of the lowest sale prices in these guides.',
     metaTitle: 'Dunbar Woods PGA National Condos for Sale | Palm Beach Gardens',
-    metaDescription: 'Dunbar Woods condos at PGA National: live listings matched by address, county unit sizes and 24-month sales, the four condo associations and a map.',
+    metaDescription: 'Dunbar Woods condos at PGA National: live listings matched by address, unit sizes and 24-month sales, the four condo associations and a map.',
     association: 'Dunbar Woods Condominium Associations No. 1 to No. 4 and the Dunbar Woods Property Owners Association',
     manager: 'Coastal Property Management (condominiums) and Hawk-Eye Management (property owners association)',
     hero: 'oaks',
@@ -1333,21 +1335,21 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Dunbar Woods is on Duncan Circle at the western side of PGA National, with Heather Run to the south. The master association describes two and three bedroom condominiums of about 1,000 to 1,350 square feet next to a 240-acre preserve. An older association description adds a community pool shared with Heather Run.',
-      'Recorded prices here are among the lowest of any neighborhood with a guide, which draws first-time, seasonal and investment buyers alike. The detail to get right is structural: there are four separate condominium associations, divided by building number, plus a property owners association. Two units that look alike can sit under different budgets and reserves.',
+      'Dunbar Woods is on Duncan Circle at the western side of PGA National, with Heather Run to the south. The condos have two or three bedrooms, about 1,000 to 1,350 square feet, next to a 240-acre preserve. There is also a community pool shared with Heather Run.',
+      'Sale prices here are among the lowest of any neighborhood with a guide, which draws first-time, seasonal and investment buyers alike. The detail to get right is structural: there are four separate condominium associations, divided by building number, plus a property owners association. Two units that look alike can sit under different budgets and reserves.',
     ],
-    golfNote: 'The setting the master association describes is preserve rather than golf. Ask what a particular unit looks out on.',
+    golfNote: 'The setting here is preserve rather than golf. Ask what a particular unit looks out on.',
     location: [
       'Western part of PGA National, on Duncan Circle',
       'Beside Heather Run, with Coventry to the south and Prestwick Chase to the east',
       'The entrances at Ryder Cup Boulevard on Northlake and PGA Boulevards serve this side',
     ],
     ownership: {
-      intro: 'Check the building number first. The master association’s management list puts buildings 24 to 26 in Condo 1, 22 and 27 in Condo 2, 21 in Condo 3 and 28 to 32 in Condo 4.',
+      intro: 'Check the building number first. Buildings 24 to 26 are in Condo 1, 22 and 27 in Condo 2, 21 in Condo 3 and 28 to 32 in Condo 4.',
       items: [
-        item('Which association', 'Four condominium associations by building number, and the Dunbar Woods Property Owners Association above them (POA management list, November 2025).'),
-        item('Managers', 'Coastal Property Management for the four condominiums and Hawk-Eye Management for the property owners association, on the same list.'),
-        item('Pool', 'An older association description gives Dunbar Woods and Heather Run a shared community pool. Ask which association runs it and what it costs you.'),
+        item('Which association', 'Four condominium associations by building number, and the Dunbar Woods Property Owners Association above them (as of November 2025).'),
+        item('Managers', 'Coastal Property Management for the four condominiums and Hawk-Eye Management for the property owners association.'),
+        item('Pool', 'Dunbar Woods and Heather Run share a community pool. Ask which association runs it and what it costs you.'),
         item('Roof, exterior and utilities', 'Read the budget and declaration of the specific condominium to see what its assessment covers.'),
         item('Insurance', 'Ask for that condominium’s master policy, deductible and your required unit-owner coverage.'),
         item('Inspections and reserve study', THREE_STORY),
@@ -1361,11 +1363,11 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, MANAGER_LIST, CITY_ASSOCIATIONS, ...STATUTES],
     faqs: [
-      { q: 'Why are there four Dunbar Woods condo associations?', a: 'The community was set up as separate condominiums. The master association’s management list assigns buildings 21 through 32 among Condo 1 to Condo 4, so budgets, reserves and rules can differ by building.' },
-      { q: 'Is Dunbar Woods an affordable way into PGA National?', a: 'By recorded sales it is at the lower end of the neighborhoods with guides. Add the dues of both associations, the master assessment and insurance before judging what a unit costs to carry.' },
-      { q: 'Does Dunbar Woods have a pool?', a: 'An older description from the master association lists a community pool shared with Heather Run. Ask the association about access before you rely on it.' },
-      { q: 'Who manages Dunbar Woods?', a: 'On the master association’s list dated November 25, 2025, Coastal Property Management manages the four condominiums and Hawk-Eye Management the property owners association. Managers change, so confirm the contact when you order documents.' },
-      { q: 'Dunbar Woods or Meadow Brook?', a: 'Both are late-1980s era condominium communities with similar recorded prices. Dunbar Woods sits by preserve on the west side under four associations; Meadow Brook is in the south on a lake under one.' },
+      { q: 'Why are there four Dunbar Woods condo associations?', a: 'The community was set up as separate condominiums. Buildings 21 through 32 are divided among Condo 1 to Condo 4, so budgets, reserves and rules can differ by building.' },
+      { q: 'Is Dunbar Woods an affordable way into PGA National?', a: 'By sale prices it is at the lower end of the neighborhoods with guides. Add the dues of both associations, the master assessment and insurance before judging what a unit costs to carry.' },
+      { q: 'Does Dunbar Woods have a pool?', a: 'Yes, a community pool shared with Heather Run. Ask the association about access before you rely on it.' },
+      { q: 'Who manages Dunbar Woods?', a: 'As of November 25, 2025, Coastal Property Management managed the four condominiums and Hawk-Eye Management managed the property owners association. Managers change, so confirm the contact when you order documents.' },
+      { q: 'Dunbar Woods or Meadow Brook?', a: 'Both are late-1980s era condominium communities with similar sale prices. Dunbar Woods sits by preserve on the west side under four associations; Meadow Brook is in the south on a lake under one.' },
     ],
     related: ['meadow-brook-pga-national', 'golf-villas-pga-national', 'lexington-green-pga-national', 'cypress-point-pga-national', 'heather-run-pga-national'],
     priceCuts: [275_000, 325_000],
@@ -1377,7 +1379,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Meadow Brook at PGA National Condos for Sale',
     tagline: 'Two and three bedroom condos from 1988 on Cypress Point Drive, overlooking a lake in the south of the community.',
     metaTitle: 'Meadow Brook PGA National Condos for Sale | Palm Beach Gardens',
-    metaDescription: 'Meadow Brook condos at PGA National: live listings matched by address, county unit sizes and 24-month sales, lake setting, pool, questions and a map.',
+    metaDescription: 'Meadow Brook condos at PGA National: live listings matched by address, unit sizes and 24-month sales, lake setting, pool, questions and a map.',
     association: 'Meadow Brook at P.G.A. Condominium Association, Inc.',
     manager: 'Reef Property Services',
     hero: 'flagPond',
@@ -1386,10 +1388,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Meadow Brook, also written Meadowbrook, is a condominium community on Cypress Point Drive near the Northlake Boulevard side of PGA National. The master association describes buildings overlooking a lake with fountains, two and three bedroom units of about 1,250 to 1,410 square feet, and a community pool.',
-      'The county records the units as built in 1988, with two bedrooms far more common than three. Because the plans repeat, recent sales within the community are a useful guide to value, adjusted for floor, lake view and how much of the unit has been replaced since the building was new.',
+      'Meadow Brook, also written Meadowbrook, is a condominium community on Cypress Point Drive near the Northlake Boulevard side of PGA National. The buildings overlook a lake with fountains. Units have two or three bedrooms, about 1,250 to 1,410 square feet, and there is a community pool.',
+      'The units were built in 1988, and two bedrooms are far more common than three. Because the plans repeat, recent sales within the community are a useful guide to value, adjusted for floor, lake view and how much of the unit has been replaced since the building was new.',
     ],
-    golfNote: 'The setting the master association describes is the lake and its wildlife. Ask what a particular unit looks out on.',
+    golfNote: 'The setting here is the lake and its wildlife. Ask what a particular unit looks out on.',
     location: [
       'Southern part of PGA National, on Cypress Point Drive',
       'Beside Cypress Point, Lexington Green, Barclay Club and Canterbury',
@@ -1398,8 +1400,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Meadow Brook is a condominium: the recorded declaration sets what the association repairs and insures and what falls to the unit owner.',
       items: [
-        item('Units', 'Two and three bedroom condominium units (POA).'),
-        item('Pool and lake', 'A community pool for residents and guests and a lake with fountains, per the master association.'),
+        item('Units', 'Two and three bedroom condominium units.'),
+        item('Pool and lake', 'A community pool for residents and guests and a lake with fountains.'),
         item('Roof, exterior and utilities', 'Get the current budget and declaration to see what is covered, including windows, doors and air conditioning.'),
         item('Insurance', 'Ask for the master policy declarations page and deductible, and quote your unit-owner policy before the inspection period ends.'),
         item('Inspections and reserve study', THREE_STORY),
@@ -1414,10 +1416,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS, ...STATUTES],
     faqs: [
-      { q: 'Is it Meadow Brook or Meadowbrook?', a: 'Both spellings are in use. The association is registered on the City’s list as Meadow Brook at P.G.A. Condominium Association, and the master association’s description writes Meadowbrook. This page matches listings by street address, so either spelling appears.' },
-      { q: 'What floor plans does Meadow Brook have?', a: 'Two and three bedroom units, about 1,250 to 1,410 square feet in the master association’s description. The county records far more two-bedroom units than three.' },
-      { q: 'Is there a lake at Meadow Brook?', a: 'Yes, the master association describes the buildings overlooking a lake with fountains and wildlife. Not every unit has the same outlook.' },
-      { q: 'Can I live in Meadow Brook year round?', a: 'Nothing in the sources used here limits it to seasonal use. If you plan to lease it instead, read the condominium’s lease rules along with the master rules.' },
+      { q: 'Is it Meadow Brook or Meadowbrook?', a: 'Both spellings are in use. The association’s legal name is Meadow Brook at P.G.A. Condominium Association, and you will also see it written Meadowbrook.' },
+      { q: 'What floor plans does Meadow Brook have?', a: 'Two and three bedroom units, about 1,250 to 1,410 square feet. There are far more two-bedroom units than three.' },
+      { q: 'Is there a lake at Meadow Brook?', a: 'Yes, the buildings overlook a lake with fountains and wildlife. Not every unit has the same outlook.' },
+      { q: 'Can I live in Meadow Brook year round?', a: 'Ask the condominium whether any rule affects how you plan to use the unit. If you plan to lease it, read the condominium’s lease rules along with the master rules.' },
     ],
     related: ['dunbar-woods-pga-national', 'cypress-point-pga-national', 'the-lakes-pga-national', 'lexington-green-pga-national', 'golf-villas-pga-national'],
     priceCuts: [300_000, 350_000],
@@ -1428,7 +1430,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Ironwood at PGA National Homes for Sale',
     tagline: 'Early-1980s single-family homes on Ironwood Way, along the edge of the Fazio course, with a neighborhood pool.',
     metaTitle: 'Ironwood PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Ironwood homes at PGA National: live listings matched by address, county sizes and 24-month sales, Fazio course setting, pool, HOA rules and a map.',
+    metaDescription: 'Ironwood homes at PGA National: live listings matched by address, home sizes and 24-month sales, Fazio course setting, pool, HOA rules and a map.',
     association: 'Ironwood No. 1 Homeowners Association, Inc.',
     manager: 'Realtime Property Management',
     hero: 'oaks',
@@ -1437,17 +1439,17 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Ironwood is a single street of detached homes on the eastern side of PGA National, between Windermere and Barclay Club. The master association describes single-family homes with private garages and individual mailboxes along the edge of the Fazio course, with a community pool, and layouts of two and three bedrooms. The county records three bedrooms for each home.',
-      'The homes were built between 1981 and 1984 in a very tight range of sizes on small lots. That uniformity is useful: recorded prices sit close together, and the spread comes mainly from golf position and renovation. A dated interior here is a straightforward project to price, because many neighbors have the same footprint.',
+      'Ironwood is a single street of detached homes on the eastern side of PGA National, between Windermere and Barclay Club. The homes have private garages and their own mailboxes along the edge of the Fazio course, plus a community pool. Plans are listed as two and three bedrooms, so check the room count on the home you like.',
+      'The homes were built between 1981 and 1984 in a very tight range of sizes on small lots. That is useful: sale prices sit close together, and the spread comes mainly from golf position and renovation. A dated interior here is a straightforward project to price, because many neighbors have the same footprint.',
     ],
-    golfNote: 'The master association places Ironwood along the edge of The Fazio, first opened as The Haig. Check which lots back to the course and which face other homes.',
+    golfNote: 'Ironwood runs along the edge of The Fazio, first opened as The Haig. Check which lots back to the course and which face other homes.',
     location: [
       'Eastern part of PGA National, on Ironwood Way',
       'Between Windermere and Barclay Club, with Glengary to the north',
       'The entrances at Fairway Drive on PGA Boulevard and Ryder Cup Boulevard on Northlake serve this side',
     ],
     ownership: {
-      intro: 'The association’s owner’s booklet, with rules adopted in 1997 and recorded with the county, puts most upkeep of a home on its owner. Rules can be amended, so ask for the current set.',
+      intro: 'The association’s owner’s booklet, with rules adopted in 1997, puts most upkeep of a home on its owner. Rules can be amended, so ask for the current set.',
       items: [
         item('Exterior and roof', 'Under the 1997 rules each owner maintains the dwelling inside and out, including walls, paint, windows, doors, roof and gutters.'),
         item('Lawn and entry', 'Owners also maintain their own lawn and landscaping, the concrete apron to the street, and the entry way, privacy wall and gate.'),
@@ -1467,8 +1469,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
       { q: 'Who replaces the roof on an Ironwood home?', a: 'The owner, under the rules adopted in 1997, which also put exterior paint, windows, doors and gutters on the owner. Check the current documents for any later change.' },
       { q: 'Can I rent an Ironwood home month to month?', a: 'Not under the 1997 rules: they allow no more than two leases a year, each at least three months, with board and PGA POA approval.' },
       { q: 'Is there room to renovate in Ironwood?', a: 'Interiors are the usual project in homes of this age. Anything that changes the exterior needs approval from the association and the master architectural review, so ask before you buy on the strength of a plan.' },
-      { q: 'Does Ironwood have its own pool?', a: 'Yes. The master association lists a community pool for residents and their guests, and the owner’s booklet sets out its rules.' },
-      { q: 'Ironwood or Glengary?', a: 'Ironwood homes are compact, uniform and close together beside The Fazio. Glengary is custom single-family homes on larger lots, with higher recorded prices.' },
+      { q: 'Does Ironwood have its own pool?', a: 'Yes. There is a community pool for residents and their guests, and the owner’s booklet sets out its rules.' },
+      { q: 'Ironwood or Glengary?', a: 'Ironwood homes are compact, uniform and close together beside The Fazio. Glengary is custom single-family homes on larger lots, with higher sale prices.' },
     ],
     related: ['barclay-club-pga-national', 'bristol-club-pga-national', 'canterbury-pga-national', 'coventry-pga-national', 'windermere-pga-national'],
     priceCuts: [550_000, 600_000],
@@ -1479,7 +1481,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Augusta Pointe at PGA National Homes for Sale',
     tagline: 'Sixty single-family homes from the mid-1990s inside the Eagleton gate, split between golf and water.',
     metaTitle: 'Augusta Pointe PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Augusta Pointe at PGA National: 60 homes in the Eagleton gate listed live, county home and lot sizes, 24-month sales, golf and lake lots, a map.',
+    metaDescription: 'Augusta Pointe at PGA National: 60 homes in the Eagleton gate listed live, home and lot sizes, 24-month sales, golf and lake lots, a map.',
     association: 'Augusta Pointe at Eagleton Pointe',
     manager: 'Lang Management',
     hero: 'fairwaySunset',
@@ -1488,10 +1490,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: EAGLETON_GATE,
     gateShort: 'Eagleton gate, guests registered 24 hours',
     story: [
-      'Augusta Pointe is one street, Augusta Pointe Drive, in the Eagleton section south of the resort, next to Monterey Pointe, The Masters and Grand Cay. The master association groups it with Masters, Pinehurst, Diamond Head and General Pointe as the Eagleton Pointe neighborhoods, which an older description places largely along the Champion course and lakes.',
-      'These are detached homes of the mid-1990s, larger than much of PGA National and in a fairly tight size range, mostly with three bedrooms and some with four. About half the lots touch golf in the county record and about half touch water, so outlook is the first thing that separates one address from another.',
+      'Augusta Pointe is one street, Augusta Pointe Drive, in the Eagleton section south of the resort, next to Monterey Pointe, The Masters and Grand Cay. It is one of the Eagleton Pointe neighborhoods, with Masters, Pinehurst, Diamond Head and General Pointe, which sit largely along the Champion course and lakes.',
+      'These are detached homes of the mid-1990s, larger than much of PGA National and in a fairly tight size range, mostly with three bedrooms and some with four. About half the lots touch golf and about half touch water, so outlook is the first thing that separates one address from another.',
     ],
-    golfNote: 'An older master association description places the Eagleton Pointe neighborhoods along The Champion and lakes. Check which hole or lake a given lot faces.',
+    golfNote: 'The Eagleton Pointe neighborhoods run along The Champion and lakes. Check which hole or lake a given lot faces.',
     location: [
       'Inside the Eagleton gate, on Augusta Pointe Drive',
       'Next to Monterey Pointe, The Masters and Grand Cay',
@@ -1500,7 +1502,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Expect more than one layer: the neighborhood association, the Championship association for Eagleton’s shared areas and the PGA Property Owners Association.',
       items: [
-        item('Which associations', 'The City’s association list carries both an Augusta Point and an Eagleton Pointe homeowners association. The estoppel letters show which of them charge a given home.'),
+        item('Which associations', 'There is both an Augusta Point and an Eagleton Pointe homeowners association. The estoppel letters show which of them charge a given home.'),
         item('Eagleton layer', 'The Championship Property Owners Association looks after the gatehouse, roads, landscaping and lighting shared by the Eagleton neighborhoods, and its assessment is in addition to the others.'),
         item('Roofs, paint and lawns', 'Ask how the association and owner split the work. Roof age and permits matter on homes of this age.'),
         item('Pool', 'Ask whether the home has a private pool and what shared pool, if any, the assessments give you.'),
@@ -1516,10 +1518,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS, { label: 'Championship Property Owners Association', url: SOURCES.championshipPoa, used: 'The Eagleton umbrella association' }],
     faqs: [
       { q: 'What extra association applies in Augusta Pointe?', a: 'Eagleton homes support the Championship Property Owners Association for the shared gate, roads, landscaping and lighting, on top of the neighborhood and master associations.' },
-      { q: 'How do visitors get in to Augusta Pointe?', a: 'Through the Eagleton gate, which the master association lists among those registering guests around the clock. Set up your guest procedure with the association after closing.' },
-      { q: 'Are Augusta Pointe homes zero lot line?', a: 'Check the survey and plat for the home you like. The county records detached single-family homes on small to mid-size lots.' },
+      { q: 'How do visitors get in to Augusta Pointe?', a: 'Through the Eagleton gate, where guests are registered around the clock. Set up your guest procedure with the association after closing.' },
+      { q: 'Are Augusta Pointe homes zero lot line?', a: 'These are detached single-family homes on small to mid-size lots. Check the survey for the home you like.' },
       { q: 'Augusta Pointe or General Pointe?', a: 'Both belong to the Eagleton Pointe group. General Pointe is a tiny street of larger homes that rarely trades; Augusta Pointe has many more homes and so more frequent sales.' },
-      { q: 'How does Augusta Pointe compare with Eagleton Lakes and Eagleton Cove?', a: 'All are detached homes inside the Eagleton gate. Eagleton Cove averages larger homes and Eagleton Lakes has its own community pool. Each page shows county sizes and recorded prices side by side.' },
+      { q: 'How does Augusta Pointe compare with Eagleton Lakes and Eagleton Cove?', a: 'All are detached homes inside the Eagleton gate. Eagleton Cove averages larger homes and Eagleton Lakes has its own community pool. Each page shows home sizes and sale prices.' },
     ],
     related: ['diamond-head-pga-national', 'general-pointe-pga-national', 'eagleton-lakes-pga-national', 'the-masters-pga-national', 'eagleton-estates-pga-national', 'monterey-pointe-pga-national'],
     priceCuts: [850_000, 1_000_000],
@@ -1530,7 +1532,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Canterbury at PGA National Homes for Sale',
     tagline: 'About a hundred Mediterranean-style single-family homes around lakes in the south, with a private pool and clubhouse.',
     metaTitle: 'Canterbury PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Canterbury homes at PGA National: live listings matched by address, county home and lot sizes, 24-month sales, lake lots, pool, clubhouse and a map.',
+    metaDescription: 'Canterbury homes at PGA National: live listings matched by address, home and lot sizes, 24-month sales, lake lots, pool, clubhouse and a map.',
     association: 'Canterbury Homeowners Association, Inc.',
     manager: 'Sea Breeze Community Management',
     hero: 'flagPond',
@@ -1539,10 +1541,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Canterbury sits on Canterbury Drive and Canterbury Circle near the Northlake Boulevard side of PGA National, between Barclay Club and Bristol Club. The master association describes a Mediterranean-inspired community of about 100 single-family homes with two to four bedrooms in one and two stories, and a private pool overlooking a lake, with a recreation center and clubhouse.',
-      'The county dates most homes to the 1990s, later than many of the neighbors, and shows plenty of lots on water and very little golf. A sixteen-unit condominium, The Lakes, sits within Canterbury and shares its pool and clubhouse; those units are a separate association and are not counted in the figures here.',
+      'Canterbury sits on Canterbury Drive and Canterbury Circle near the Northlake Boulevard side of PGA National, between Barclay Club and Bristol Club. It is a Mediterranean-inspired community of about 100 single-family homes, one and two stories with two to four bedrooms. There is a private pool overlooking a lake, plus a recreation center and clubhouse.',
+      'Most homes date to the 1990s, later than many of the neighbors. Plenty of lots are on water, with very little golf. A sixteen-unit condominium, The Lakes, sits within Canterbury and shares its pool and clubhouse; those units are a separate association and are not counted in the figures here.',
     ],
-    golfNote: 'Canterbury is a water setting more than a golf one: very few lots touch a golf course parcel.',
+    golfNote: 'Canterbury is a water setting more than a golf one: very few lots touch a golf course.',
     location: [
       'Southern part of PGA National, on Canterbury Drive and Canterbury Circle',
       'Between Barclay Club and Bristol Club, with Windermere to the north',
@@ -1551,7 +1553,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Canterbury owners belong to the Canterbury Homeowners Association and the PGA Property Owners Association.',
       items: [
-        item('Pool and clubhouse', 'A private community pool and a recreation center and clubhouse by a lake (POA), shared with The Lakes condominium.'),
+        item('Pool and clubhouse', 'A private community pool and a recreation center and clubhouse by a lake, shared with The Lakes condominium.'),
         item('Roofs, paint and lawns', 'Ask for the declaration to see what the association maintains and what is yours, and for the roof date.'),
         item('Lakes and lot lines', 'Ask where the lot ends relative to the water, and what the rules allow on the lake side.'),
         item('Insurance', 'Plan on insuring the whole house; get wind mitigation and roof information early.'),
@@ -1567,10 +1569,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS],
     faqs: [
       { q: 'Is Canterbury the same as The Lakes condominium?', a: 'No. The Lakes is a 16-unit condominium inside Canterbury with its own association. Its residents share the Canterbury pool and clubhouse.' },
-      { q: 'Are Canterbury homes one or two stories?', a: 'Both. The master association describes one and two story designs with two to four bedrooms, and the county bedroom records show three as by far the most common.' },
-      { q: 'How many Canterbury homes are on water?', a: 'The county parcel record shows a large share of lots touching a lake or canal; the figure near the top of this page gives the count. Ask which lake and what the view is from the main rooms.' },
-      { q: 'Canterbury or Monterey Pointe?', a: 'Canterbury is detached homes behind the master guardhouses with its own pool and clubhouse. Monterey Pointe mixes homes and villas inside the 24-hour Eagleton gate, with higher recorded prices.' },
-      { q: 'Canterbury, Bristol Club or Barclay Club?', a: 'All three are neighbors with detached homes. Canterbury is the later build with a clubhouse; Bristol Club has recorded lower prices; Barclay Club is the other lake-heavy choice. Compare county sizes on each page.' },
+      { q: 'Are Canterbury homes one or two stories?', a: 'Both. Homes have two to four bedrooms, and three is by far the most common.' },
+      { q: 'How many Canterbury homes are on water?', a: 'A large share of lots touch a lake or canal; the figure near the top of this page gives the count. Ask which lake and what the view is from the main rooms.' },
+      { q: 'Canterbury or Monterey Pointe?', a: 'Canterbury is detached homes behind the master guardhouses with its own pool and clubhouse. Monterey Pointe mixes homes and villas inside the 24-hour Eagleton gate, with higher sale prices.' },
+      { q: 'Canterbury, Bristol Club or Barclay Club?', a: 'All three are neighbors with detached homes. Canterbury is the later build with a clubhouse; Bristol Club has sold for less; Barclay Club is the other lake-heavy choice. Compare home sizes on each page.' },
     ],
     related: ['barclay-club-pga-national', 'bristol-club-pga-national', 'ironwood-pga-national', 'villa-deste-pga-national', 'monterey-pointe-pga-national'],
     priceCuts: [575_000, 700_000],
@@ -1583,7 +1585,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Heather Run at PGA National Villas for Sale',
     tagline: 'Single-story villas with garages on the preserve side of PGA National, built mainly in the late 1980s.',
     metaTitle: 'Heather Run PGA National Villas for Sale | Palm Beach Gardens',
-    metaDescription: 'Heather Run villas at PGA National: live listings matched by address, county sizes and 24-month sales, single-story plans, preserve setting and map.',
+    metaDescription: 'Heather Run villas at PGA National: live listings matched by address, home sizes and two years of sales, single-story plans, preserve setting and a map.',
     association: 'Heather Run Property Owners’ Association, Inc.',
     manager: 'Reef Property Services',
     hero: 'oaks',
@@ -1592,8 +1594,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Heather Run is at the western edge of PGA National on Mahogany Place, Sabal Palm Lane, Rosewood Way and Heather Run Terrace, just south of Dunbar Woods. The master association describes two and three bedroom single-story villas with garages in a quiet setting among the community’s natural preserve.',
-      'One level and a garage is the draw, and it is not common at this recorded price level inside PGA National. The county lists the parcels as townhouses, with a narrow range of sizes and small lots. No lot touches a golf course; some touch water, and the rest of the outlook is landscaping, preserve or neighbors.',
+      'Heather Run is at the western edge of PGA National on Mahogany Place, Sabal Palm Lane, Rosewood Way and Heather Run Terrace, just south of Dunbar Woods. Here you find two and three bedroom single-story villas with garages, in a quiet setting among the community’s natural preserve.',
+      'One level and a garage is the draw, and it is not common at this price point inside PGA National. These are attached homes on small lots, close to one another in size. No lot touches a golf course; some touch water, and the rest of the outlook is landscaping, preserve or neighbors.',
     ],
     golfNote: 'Heather Run is chosen for the preserve side and single-level living rather than golf frontage.',
     location: [
@@ -1604,8 +1606,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Heather Run has a property owners’ association; its declaration decides how roofs, walls and grounds are shared between owner and association.',
       items: [
-        item('Home layout', 'Two and three bedroom single-story villas with garages (POA).'),
-        item('Pool', 'An older association description gives Heather Run and Dunbar Woods a shared community pool. Ask about access and who maintains it.'),
+        item('Home layout', 'Two and three bedroom single-story villas with garages.'),
+        item('Pool', 'Ask whether Heather Run still shares a community pool with Dunbar Woods, and who maintains it.'),
         item('Roofs, paint and lawns', 'Get the declaration and budget to see what the association handles, and the roof date for the building.'),
         item('Insurance', 'Ask whether the association insures any part of the structure, and price your own policy early.'),
         item('Courtyards and patios', 'Ask which outdoor areas are yours to use and change, and what approval an enclosure needs.'),
@@ -1619,9 +1621,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS],
     faqs: [
-      { q: 'Are Heather Run villas all one level?', a: 'The master association describes single-story villas. Confirm the layout of the home itself, including any step down to the patio or garage.' },
-      { q: 'Why do Heather Run homes show as townhouses?', a: 'That is the county’s parcel class for these attached homes. The master association calls them villas, and a search that filters out townhomes can miss them.' },
-      { q: 'Is Heather Run next to a preserve?', a: 'The master association describes it as situated among PGA National’s natural preserve. Ask what lies behind a particular lot.' },
+      { q: 'Are Heather Run villas all one level?', a: 'Yes, these are single-story villas. Still, confirm the layout of the home itself, including any step down to the patio or garage.' },
+      { q: 'Why do Heather Run homes show as townhouses?', a: 'Because they are attached homes. The master association calls them villas, and a search that filters out townhomes can miss them.' },
+      { q: 'Is Heather Run next to a preserve?', a: 'It sits among PGA National’s natural preserve. Ask what lies behind a particular lot.' },
       { q: 'Heather Run or Patio Homes?', a: 'Heather Run is single-level villas from the late 1980s on the preserve side. Patio Homes are courtyard homes from the early 1980s near the resort, many with lofts and most on golf lots.' },
     ],
     related: ['patio-homes-pga-national', 'club-cottages-pga-national', 'prestwick-chase-pga-national', 'windermere-pga-national', 'preston-courts-pga-national'],
@@ -1634,7 +1636,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Townhomes of Marlwood at PGA National for Sale',
     tagline: 'Townhomes with double garages on Edinburgh Drive, between Marlwood Estates, Burwick and Legends.',
     metaTitle: 'Townhomes of Marlwood for Sale | PGA National, Palm Beach Gardens',
-    metaDescription: 'Townhomes of Marlwood at PGA National: live listings matched by address, county sizes and 24-month sales, double garages, pool and spa, and a map.',
+    metaDescription: 'Townhomes of Marlwood at PGA National: live listings matched by address, home sizes and two years of sales, double garages, pool and spa, and a map.',
     association: 'Townhomes of Marlwood',
     manager: 'GRS Community Management',
     hero: 'fairwaySunset',
@@ -1643,10 +1645,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Townhomes of Marlwood is on Edinburgh Drive, northwest of the resort. The master association describes two and three bedroom residences of about 1,700 to 1,900 square feet, some with golf views, each with a double garage and a back patio, plus a community pool and spa and the neighboring Marlwood Park.',
-      'The name invites confusion with Marlwood Estates next door. They are separate neighborhoods with separate plats and managers: the estates are custom detached homes, the townhomes an attached community built from 1982 to 1987. County sizes range more widely than the association’s description suggests, so check the plan and any additions for each address.',
+      'Townhomes of Marlwood is on Edinburgh Drive, northwest of the resort. You will find two and three bedroom homes of about 1,700 to 1,900 square feet, some with golf views, each with a double garage and a back patio, plus a community pool and spa and the neighboring Marlwood Park.',
+      'The name invites confusion with Marlwood Estates next door. They are separate neighborhoods with separate managers: the estates are custom detached homes, the townhomes an attached community built from 1982 to 1987. Sizes range more widely than the association’s description suggests, so check the plan and any additions for each address.',
     ],
-    golfNote: 'About half the lots touch a golf course parcel in the county record, and the master association says some homes have golf views. Check which hole a given patio faces.',
+    golfNote: 'About half the lots touch the golf course, and some homes have golf views. Check which hole a given patio faces.',
     location: [
       'North-western part of PGA National, on Edinburgh Drive',
       'Beside Burwick, Marlwood Estates, Legends and Golf Villas',
@@ -1655,8 +1657,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'These are townhomes with shared walls, under their own association and the PGA Property Owners Association.',
       items: [
-        item('Home layout', 'Two and three bedroom townhomes, each with a double garage and back patio (POA).'),
-        item('Pool, spa and park', 'A community pool and spa (POA), next to the master association’s Marlwood Park with its playground, half-court basketball and gazebo.'),
+        item('Home layout', 'Two and three bedroom townhomes, each with a double garage and back patio.'),
+        item('Pool, spa and park', 'A community pool and spa, next to the master association’s Marlwood Park with its playground, half-court basketball and gazebo.'),
         item('Roofs, paint and shared walls', 'Ask for the declaration to see who repairs and replaces each, and the roof date for the building.'),
         item('Lawns and patios', 'Ask who maintains the grounds and what approval a patio screen or extension needs.'),
         item('Insurance', 'Ask what the association insures and what each owner must carry on a townhome.'),
@@ -1665,15 +1667,15 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
       ],
     },
     checklist: [
-      'The association’s exact legal name on the estoppel',
+      'The association’s exact legal name on the estoppel letter',
       'Permits for any enclosed or extended patio',
     ],
     sources: [MASTER_RULES, OLD_LIST, { label: 'PGA POA: parks', url: SOURCES.poaParks, used: 'Marlwood Park beside the townhomes' }],
     faqs: [
-      { q: 'Are the Townhomes of Marlwood part of Marlwood Estates?', a: 'No. They are neighbors with similar names but separate county plats and separate managers. Marlwood Estates is custom detached homes; the Townhomes of Marlwood are attached.' },
-      { q: 'Do Marlwood townhomes have two-car garages?', a: 'The master association says each townhome has a double garage and a back patio. Confirm that an earlier owner has not converted it.' },
+      { q: 'Are the Townhomes of Marlwood part of Marlwood Estates?', a: 'No. They are neighbors with similar names, but each is its own neighborhood with its own manager. Marlwood Estates is custom detached homes; the Townhomes of Marlwood are attached.' },
+      { q: 'Do Marlwood townhomes have two-car garages?', a: 'Each townhome was built with a double garage and a back patio. Confirm that an earlier owner has not converted it.' },
       { q: 'What is next to the Townhomes of Marlwood?', a: 'Marlwood Park, a master association park with a playground, half-court basketball and a gazebo by a preserve, alongside the community’s own pool and spa.' },
-      { q: 'Marlwood townhomes, Prestwick Chase or Windermere?', a: 'All are 1980s attached homes. The Marlwood townhomes offer double garages in the north near the resort; Prestwick Chase publishes detailed rules and has one-car garages in its older description; Windermere sits between two courses further southeast.' },
+      { q: 'Marlwood townhomes, Prestwick Chase or Windermere?', a: 'All are 1980s attached homes. The Marlwood townhomes offer double garages in the north near the resort; Prestwick Chase has detailed published rules and, by an earlier account, one-car garages; Windermere sits between two courses further southeast.' },
     ],
     related: ['villas-of-burwick-and-thurston-pga-national', 'prestwick-chase-pga-national', 'windermere-pga-national', 'glenwood-pga-national', 'legends-pga-national'],
     priceCuts: [500_000, 650_000],
@@ -1684,7 +1686,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Diamond Head at PGA National Homes for Sale',
     tagline: 'Mid-1990s single-family homes on one street inside the Eagleton gate, most of them touching golf.',
     metaTitle: 'Diamond Head PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Diamond Head at PGA National: live listings matched by address, county home and lot sizes, 24-month sales, golf and water lots, Eagleton gate, a map.',
+    metaDescription: 'Diamond Head at PGA National: live listings matched by address, home and lot sizes, two years of sales, golf and water lots, Eagleton gate, a map.',
     association: 'Eagleton Pointe Homeowners Association, Inc.',
     manager: 'Lang Management',
     hero: 'bearTrap',
@@ -1693,10 +1695,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: EAGLETON_GATE,
     gateShort: 'Eagleton gate, guests registered 24 hours',
     story: [
-      'Diamond Head is a single street, Diamond Head Way, in the Eagleton section south of the resort. The county records detached homes built from 1995 to 1998 with three to five bedrooms, a wider spread of sizes than most of its Eagleton neighbors, and concrete tile roofs throughout.',
-      'The lots are compact for the size of the houses, and outlook does a lot of the work: most lots share a boundary with a golf course parcel and many also touch water. Two homes with the same floor area can sit far apart in price on view, pool and renovation, so compare them on those before comparing price per square foot.',
+      'Diamond Head is a single street, Diamond Head Way, in the Eagleton section south of the resort. The detached homes were built from 1995 to 1998, with three to five bedrooms, a wider spread of sizes than most of its Eagleton neighbors, and concrete tile roofs throughout.',
+      'The lots are compact for the size of the houses, and outlook does a lot of the work: most lots back up to the golf course and many also touch water. Two homes with the same floor area can sit far apart in price on view, pool and renovation, so compare them on those before comparing price per square foot.',
     ],
-    golfNote: 'An older master association description places the Eagleton Pointe neighborhoods largely along The Champion and lakes. Ask which hole or lake a given lot faces.',
+    golfNote: 'The Eagleton Pointe neighborhoods lie largely along The Champion and lakes. Ask which hole or lake a given lot faces.',
     location: [
       'Inside the Eagleton gate, off Championship Drive and General Drive',
       'On Diamond Head Way, near The Masters, Augusta Pointe and Pinehurst',
@@ -1707,7 +1709,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
       items: [
         item('Association', 'Eagleton Pointe Homeowners Association, shared with four other neighborhoods, plus the PGA Property Owners Association.'),
         item('Eagleton shared areas', 'The Championship Property Owners Association runs the Championship Drive gatehouse and the resident entry on General Drive, keeps the landscaping on both roads, negotiates the communities’ cable contract and arranges storm cleanup in areas outside the homeowners associations.'),
-        item('Roofs, paint and lawns', 'Ask for the declaration to see what the association maintains and what is yours. Every county roof record here reads concrete tile, so ask for its age and underlayment history.'),
+        item('Roofs, paint and lawns', 'Ask for the declaration to see what the association maintains and what is yours. Roofs here are concrete tile, so ask for the roof’s age and when the layer under the tile was last replaced.'),
         item('Pools', 'Ask whether the home has a private pool, its permit history, and what shared pool, if any, the assessments give you.'),
         item('Insurance', 'Plan on insuring the whole house; ask for wind mitigation and four-point reports early.'),
         item('Rentals and pets', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask for the association’s own lease and pet rules.'),
@@ -1720,9 +1722,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, { label: 'Championship Property Owners Association', url: SOURCES.championshipAbout, used: 'The Eagleton Pointe association and what the Eagleton umbrella association looks after' }],
     faqs: [
-      { q: 'Is Diamond Head on The Champion course?', a: 'Many Diamond Head lots touch a golf course parcel in the county record, and an older master association description places the Eagleton Pointe neighborhoods along The Champion and lakes. Confirm the course and hole for the address you are considering.' },
-      { q: 'How large are Diamond Head homes compared with the rest of Eagleton Pointe?', a: 'The county sizes spread widely here, from about 2,300 square feet at the lower end to well over 3,000. Compare the specific plan, not the street average.' },
-      { q: 'Diamond Head or The Masters?', a: 'Both are Eagleton Pointe streets with plenty of golf lots. Diamond Head is newer, larger on county sizes and recorded higher prices; The Masters is the earlier-1990s choice at a lower recorded median.' },
+      { q: 'Is Diamond Head on The Champion course?', a: 'Many Diamond Head lots touch the golf course, and the Eagleton Pointe neighborhoods run largely along The Champion and lakes. Confirm the course and hole for the address you are considering.' },
+      { q: 'How large are Diamond Head homes compared with the rest of Eagleton Pointe?', a: 'Sizes spread widely here, from about 2,300 square feet at the lower end to well over 3,000. Compare the specific plan, not the street average.' },
+      { q: 'Diamond Head or The Masters?', a: 'Both are Eagleton Pointe streets with plenty of golf lots. Diamond Head is newer and larger, and has sold at higher prices; The Masters is the earlier-1990s choice, with a lower median sale price.' },
     ],
     related: ['the-masters-pga-national', 'augusta-pointe-pga-national', 'pinehurst-pga-national', 'eagleton-estates-pga-national', 'general-pointe-pga-national'],
     priceCuts: [900_000, 1_100_000],
@@ -1733,7 +1735,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'The Masters at PGA National Homes for Sale',
     tagline: 'Early-1990s single-family homes on Masters Way, inside the Eagleton gate with golf on most lots.',
     metaTitle: 'The Masters PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'The Masters at PGA National: live listings matched by address, county home and lot sizes, 24-month sales, golf lots, Eagleton gate and a map.',
+    metaDescription: 'The Masters at PGA National: live listings matched by address, home and lot sizes, two years of sales, golf lots, Eagleton gate and a map.',
     association: 'Eagleton Pointe Homeowners Association, Inc.',
     manager: 'Lang Management',
     hero: 'fairwaySunset',
@@ -1742,8 +1744,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: EAGLETON_GATE,
     gateShort: 'Eagleton gate, guests registered 24 hours',
     story: [
-      'The Masters, recorded by the county as Masters at Eagleton, runs along Masters Way inside the Eagleton gate. The homes are detached, built from 1991 to 1993, mostly with three bedrooms, under concrete tile roofs.',
-      'Sizes here sit at the modest end of Eagleton’s single-family streets, and about two lots in three touch a golf course parcel. For a buyer who wants the 24-hour gate and a golf boundary without a very large house to run, this is one of the streets to compare first.',
+      'The Masters, also called Masters at Eagleton, runs along Masters Way inside the Eagleton gate. The homes are detached, built from 1991 to 1993, mostly with three bedrooms, under concrete tile roofs.',
+      'Sizes here sit at the modest end of Eagleton’s single-family streets, and about two lots in three touch the golf course. For a buyer who wants the 24-hour gate and a golf boundary without a very large house to run, this is one of the streets to compare first.',
     ],
     golfNote: 'Check which course and hole the lot backs to, and stand on the patio at the time of day you would use it.',
     location: [
@@ -1756,7 +1758,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
       items: [
         item('Association', 'Eagleton Pointe Homeowners Association and the PGA Property Owners Association.'),
         item('Eagleton shared areas', 'The Championship Property Owners Association runs the Championship Drive gatehouse and the resident entry on General Drive, keeps the landscaping on both roads, negotiates the communities’ cable contract and arranges storm cleanup in areas outside the homeowners associations.'),
-        item('Roofs and exterior', 'Homes from the early 1990s: ask for roof age, underlayment history, window and air-conditioner dates and the permits behind them.'),
+        item('Roofs and exterior', 'Homes from the early 1990s: ask for roof age, when the layer under the roof covering was replaced, window and air-conditioner dates and the permits behind them.'),
         item('Lawns and landscaping', 'Ask what the association cuts and trims, and what stays with the owner.'),
         item('Insurance', 'Get wind mitigation and four-point reports during the inspection period and quote the house before it ends.'),
         item('Rentals and pets', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask for the association’s own lease and pet rules.'),
@@ -1769,10 +1771,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, { label: 'Championship Property Owners Association', url: SOURCES.championshipAbout, used: 'The Eagleton Pointe association and what the Eagleton umbrella association looks after' }],
     faqs: [
-      { q: 'Is The Masters the same as Masters at Eagleton?', a: 'Yes. Masters at Eagleton is the county plat name and the one listing agents most often type; the master association calls the neighborhood Masters. This page matches homes on Masters Way by address, so the spelling does not matter.' },
+      { q: 'Is The Masters the same as Masters at Eagleton?', a: 'Yes. Masters at Eagleton is the name listing agents use most; the master association calls the neighborhood Masters. Either way, it means the homes on Masters Way.' },
       { q: 'Does The Masters have anything to do with Masters Park?', a: 'Only the name. Masters Park is a master association park open to all owners, with a jogging path, fitness stations, gardens and a gazebo.' },
       { q: 'What should I check on a Masters home of this age?', a: 'Roof, plumbing, electrical panel, windows and air conditioning. Ask for permits and dates rather than a description such as updated.' },
-      { q: 'The Masters or Pinehurst?', a: 'Both are early-1990s Eagleton Pointe streets. The Masters is rich in golf lots; the county record shows no golf boundary on Pinehurst, whose homes run somewhat larger with a higher recorded median.' },
+      { q: 'The Masters or Pinehurst?', a: 'Both are early-1990s Eagleton Pointe streets. The Masters has plenty of golf lots; no Pinehurst lot touches golf, and its homes run somewhat larger with a higher median sale price.' },
     ],
     related: ['diamond-head-pga-national', 'pinehurst-pga-national', 'augusta-pointe-pga-national', 'monterey-pointe-pga-national', 'coventry-pga-national'],
     priceCuts: [700_000, 825_000],
@@ -1783,7 +1785,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Pinehurst at PGA National Homes for Sale',
     tagline: 'Thirty single-family homes on Pinehurst Way inside the Eagleton gate, with water rather than golf along the lot lines.',
     metaTitle: 'Pinehurst PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Pinehurst at PGA National: 30 homes in the Eagleton gate listed live by address, county home and lot sizes, 24-month sales, lake lots and a map.',
+    metaDescription: 'Pinehurst at PGA National: 30 homes inside the Eagleton gate, live listings, home and lot sizes, two years of sales, lake lots and a map.',
     association: 'Eagleton Pointe Homeowners Association, Inc.',
     manager: 'Lang Management',
     hero: 'flagPond',
@@ -1792,10 +1794,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: EAGLETON_GATE,
     gateShort: 'Eagleton gate, guests registered 24 hours',
     story: [
-      'Pinehurst is one of the smaller streets in Eagleton: thirty detached homes on Pinehurst Way, built from 1992 to 1995, most with three bedrooms and all recorded with concrete tile roofs.',
-      'It differs from its neighbors in outlook. The county parcel record puts no Pinehurst lot against a golf course, while twelve of the thirty touch a lake or canal. Buyers who want the Eagleton gate and prefer water, or simply no golf balls near the pool, should put it on the list, knowing that few homes trade in a year.',
+      'Pinehurst is one of the smaller streets in Eagleton: thirty detached homes on Pinehurst Way, built from 1992 to 1995, most with three bedrooms and all with concrete tile roofs.',
+      'It differs from its neighbors in outlook. No Pinehurst lot backs up to a golf course, while twelve of the thirty touch a lake or canal. Buyers who want the Eagleton gate and prefer water, or simply no golf balls near the pool, should put it on the list, knowing that few homes trade in a year.',
     ],
-    golfNote: 'Pinehurst is a water and garden outlook in the county record.',
+    golfNote: 'Pinehurst is about water and garden views rather than golf.',
     location: [
       'Inside the Eagleton gate, off Championship Drive and General Drive',
       'On Pinehurst Way',
@@ -1819,8 +1821,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, { label: 'Championship Property Owners Association', url: SOURCES.championshipAbout, used: 'The Eagleton Pointe association and what the Eagleton umbrella association looks after' }],
     faqs: [
-      { q: 'Are any Pinehurst homes on the golf course?', a: 'The county parcel record shows no Pinehurst lot sharing a boundary with a golf course parcel. A view toward a course from a particular home is possible, so look for yourself.' },
-      { q: 'Is Pinehurst the same as Pinehurst at Eagleton?', a: 'Yes. The county plat and many listings use PGA Resort Community of Pinehurst at Eagleton, and this page matches Pinehurst Way addresses.' },
+      { q: 'Are any Pinehurst homes on the golf course?', a: 'No Pinehurst lot touches a golf course. A view toward a course from a particular home is possible, so look for yourself.' },
+      { q: 'Is Pinehurst the same as Pinehurst at Eagleton?', a: 'Yes. Many listings use the longer name, PGA Resort Community of Pinehurst at Eagleton. It is the same Pinehurst Way.' },
       { q: 'How often do Pinehurst homes sell?', a: 'Not often, with only thirty on the street. If nothing is listed, ask for alerts and look at The Masters, Diamond Head and Eagleton Lakes in the meantime.' },
       { q: 'Pinehurst or Eagleton Lakes?', a: 'Both lean toward water inside the Eagleton gate. Eagleton Lakes is much larger with its own community pool and sells more often; Pinehurst is a short single street with larger typical sizes.' },
     ],
@@ -1833,7 +1835,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Coventry at PGA National Homes for Sale',
     tagline: 'Fifty-eight single-family homes from the later 1980s on Coventry Place, about half of them touching golf.',
     metaTitle: 'Coventry PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Coventry at PGA National: live listings matched by address, county home and lot sizes, 24-month sales, golf lots, private pool and a map.',
+    metaDescription: 'Coventry at PGA National: live listings, home and lot sizes, two years of sales, golf course lots, a private pool and a map.',
     association: 'Coventry at PGA National Homeowners Association',
     manager: 'Lang Management',
     hero: 'fairwaySunset',
@@ -1842,10 +1844,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Coventry is on Coventry Place, on the western side of PGA National near Prestwick Chase and Heather Run. The master association describes 58 single-family homes of two to three bedrooms beside the course now called The Palmer, with a private community pool and relaxation area. The county records the same 58 homes, built in 1986 and 1987, mostly with three bedrooms.',
-      'Home and lot sizes are unusually consistent, so condition and golf position explain much of the price spread. One detail stands out in the county record: nearly all the roofs are asphalt or composition shingle, where many PGA National neighborhoods show tile. Roof age matters to insurers, so ask early.',
+      'Coventry is on Coventry Place, on the western side of PGA National near Prestwick Chase and Heather Run. It has 58 single-family homes of two to three bedrooms beside the course now called The Palmer, with a private community pool and relaxation area. The homes were built in 1986 and 1987, mostly with three bedrooms.',
+      'Home and lot sizes are unusually consistent, so condition and golf position explain much of the price spread. One detail stands out: nearly all the roofs are asphalt or composition shingle, where many PGA National neighborhoods show tile. Roof age matters to insurers, so ask early.',
     ],
-    golfNote: 'The master association places Coventry beside The Palmer, once called The General. Confirm which lots back to the course.',
+    golfNote: 'Coventry sits beside The Palmer, once called The General. Confirm which lots back to the course.',
     location: [
       'Western part of PGA National, on Coventry Place',
       'Near Prestwick Chase, Heather Run and Dunbar Woods',
@@ -1854,8 +1856,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Coventry owners belong to the neighborhood homeowners association and the PGA Property Owners Association.',
       items: [
-        item('Pool', 'A private community pool and relaxation area, per the master association.'),
-        item('Roofs', 'County records read asphalt or composition shingle for nearly every home. Ask for the replacement date, who pays for it and how an insurer will treat it.'),
+        item('Pool', 'A private community pool and relaxation area.'),
+        item('Roofs', 'Nearly every home has an asphalt or composition shingle roof. Ask for the replacement date, who pays for it and how an insurer will treat it.'),
         item('Paint and lawns', 'Ask for the declaration and budget to see what the association maintains.'),
         item('Insurance', 'Plan on insuring the whole house; get a wind mitigation and four-point inspection before the inspection period ends.'),
         item('Rentals and pets', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask for Coventry’s own lease and pet rules.'),
@@ -1869,10 +1871,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS],
     faqs: [
-      { q: 'Does Coventry have its own pool?', a: 'Yes, the master association lists a private community pool and relaxation area for Coventry. It is separate from the resort pool, which serves club members and hotel guests.' },
-      { q: 'Why do Coventry roofs matter to a buyer?', a: 'The county record shows shingle on nearly all of them. Shingle generally has a shorter service life than tile and insurers ask its age, so get the date and a roof inspection.' },
-      { q: 'Which golf course is Coventry on?', a: 'The master association describes it alongside The Palmer, which older descriptions call The General. About half the lots touch a golf course parcel in the county record.' },
-      { q: 'Coventry or Ironwood?', a: 'Both are 1980s single-family streets with their own pools behind the master guardhouses. Coventry homes are considerably larger and record higher prices; Ironwood is compact and sits along The Fazio.' },
+      { q: 'Does Coventry have its own pool?', a: 'Yes, Coventry has a private community pool and relaxation area. It is separate from the resort pool, which serves club members and hotel guests.' },
+      { q: 'Why do Coventry roofs matter to a buyer?', a: 'Nearly all of them are shingle. Shingle generally has a shorter service life than tile and insurers ask its age, so get the date and a roof inspection.' },
+      { q: 'Which golf course is Coventry on?', a: 'It runs alongside The Palmer, which was once called The General. About half the lots touch the golf course.' },
+      { q: 'Coventry or Ironwood?', a: 'Both are 1980s single-family streets with their own pools behind the master guardhouses. Coventry homes are considerably larger and sell for more; Ironwood is compact and sits along The Fazio.' },
     ],
     related: ['the-masters-pga-national', 'ironwood-pga-national', 'villa-deste-pga-national', 'canterbury-pga-national', 'fairway-villas-pga-national'],
     priceCuts: [700_000, 850_000],
@@ -1885,19 +1887,19 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Preston Courts at PGA National Homes for Sale',
     tagline: 'Twenty-five Mediterranean zero-lot-line homes inside the Preston gate, with irrigation and landscaping through the association.',
     metaTitle: 'Preston Courts PGA National Homes for Sale | Palm Beach Gardens',
-    metaDescription: 'Preston Courts at PGA National: 25 courtyard homes in the Preston gate, listed live by address, county sizes and recorded sales, HOA scope, map.',
+    metaDescription: 'Preston Courts at PGA National: 25 courtyard homes in the Preston gate, live listings, home sizes, past sales, HOA coverage and a map.',
     association: 'Preston Courts at PGA National HOA, Inc.',
     manager: 'Harbor Management',
     hero: 'oaks',
     heroPosition: '30% 45%',
     distinguishing: 'Small gated courtyard enclave, landscaping through the HOA',
-    gate: 'Preston Courts sits inside the Preston gated community, and the POA lists the Preston gate among those where guests are registered 24 hours a day.',
-    gateShort: 'Preston gate, guests registered 24 hours (POA)',
+    gate: 'Preston Courts sits inside the Preston gated community, where guests are registered 24 hours a day.',
+    gateShort: 'Preston gate, guests registered 24 hours',
     story: [
-      'Preston Courts is a small enclave on Woodsmuir Court inside the Preston gate, at the southern end of PGA National. The master association describes 25 zero-lot-line Mediterranean homes, a mix of single-family, attached and courtyard homes with pools, where the association takes care of irrigation and landscaping and keeps a community pool for homes without their own.',
-      'It is the lower-maintenance way into the Preston gate. The county records most parcels as single-family homes and a few as townhouses, built from 1990 to 1994, mostly with three bedrooms, and shows no lot against golf or water. Very few change hands, so treat any single recorded price as one house, not a market.',
+      'Preston Courts is a small enclave on Woodsmuir Court inside the Preston gate, at the southern end of PGA National. There are 25 Mediterranean zero-lot-line homes (built right up to one side lot line), a mix of single-family, attached and courtyard homes with pools, where the association takes care of irrigation and landscaping and keeps a community pool for homes without their own.',
+      'It is the lower-maintenance way into the Preston gate. Most are single-family homes and a few are townhouses, built from 1990 to 1994, mostly with three bedrooms, and no lot touches golf or water. Very few change hands, so treat any single sale price as one house, not a market.',
     ],
-    golfNote: 'The county record shows no Preston Courts lot sharing a boundary with a golf course. The draw is the gate and the courtyard layout.',
+    golfNote: 'No Preston Courts lot touches a golf course. The draw is the gate and the courtyard layout.',
     location: [
       'Southern end of PGA National, on Woodsmuir Court',
       'Inside the Preston gate beside the Preston estate homes',
@@ -1906,10 +1908,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Preston Courts has its own homeowners association inside the Preston gated community, which has a separate Preston association, under the PGA Property Owners Association.',
       items: [
-        item('Irrigation and landscaping', 'Included in the association’s responsibilities, per the master association.'),
+        item('Irrigation and landscaping', 'The association takes care of both.'),
         item('Pools', 'Some homes have private pools; a community pool serves those without.'),
-        item('Detached or attached', 'The mix includes single-family, attached and courtyard homes, and an older description mentions four attached duplexes. Check the type of the address.'),
-        item('Roofs', 'The county records tile on most homes and wood shake on a few. Ask who replaces the roof, its material and its date.'),
+        item('Detached or attached', 'The mix includes single-family, attached and courtyard homes, and there may also be a few attached duplexes. Check the type of home at the address.'),
+        item('Roofs', 'Most homes have tile roofs and a few have wood shake. Ask who replaces the roof, its material and its date.'),
         item('Gate and second association', 'Ask which charges come from Preston Courts and which from the Preston association for the gate.'),
         item('Insurance', 'Ask what, if anything, the association insures on attached homes, and quote your own policy early.'),
         item('Rentals and pets', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask for the neighborhood’s own lease and pet rules.'),
@@ -1917,13 +1919,13 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     },
     checklist: [
       'Estoppel letters from both Preston associations',
-      'The zero-lot-line access and maintenance easements for the home',
+      'The written rights for access and upkeep along the shared lot line (zero-lot-line easements)',
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS],
     faqs: [
       { q: 'Is Preston Courts part of Preston?', a: 'It is a separate 25-home association inside the Preston gated community. The Preston estate homes around it are a different neighborhood with much larger lots and their own page.' },
-      { q: 'Does the Preston Courts HOA cut the grass?', a: 'The master association says the HOA includes irrigation and landscaping. Get the current budget to see exactly what that covers.' },
-      { q: 'Do Preston Courts homes have pools?', a: 'Some do. The master association also lists a community pool for homes without one, so check the particular address.' },
+      { q: 'Does the Preston Courts HOA cut the grass?', a: 'Irrigation and landscaping are included through the HOA. Get the current budget to see exactly what that covers.' },
+      { q: 'Do Preston Courts homes have pools?', a: 'Some do. There is also a community pool for homes without one, so check the particular address.' },
       { q: 'Preston Courts or Preston Estates?', a: 'Preston Courts is smaller homes on small lots with landscaping handled; Preston Estates is custom homes on some of the largest lots in PGA National. Both sit behind the Preston gate.' },
       { q: 'What if no Preston Courts home is listed?', a: 'With so few homes that is common. Ask for an alert, and compare Fairway Villas, Monterey Pointe and Villa D’Este for similar low-maintenance living.' },
     ],
@@ -1937,7 +1939,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Fairway Villas at PGA National for Sale',
     tagline: 'Forty-six villas with double garages and private courtyards on Green Point Circle, most touching golf.',
     metaTitle: 'Fairway Villas PGA National for Sale | Palm Beach Gardens',
-    metaDescription: 'Fairway Villas at PGA National: live listings matched by address, county villa sizes and 24-month sales, golf and lake lots, pool and a map.',
+    metaDescription: 'Fairway Villas at PGA National: live listings matched by address, villa sizes and two years of sales, golf and lake lots, pool and a map.',
     association: 'Fairway Villas Homeowners Association, Inc.',
     manager: 'Sunrise Property & Estate Management',
     hero: 'bearTrap',
@@ -1946,10 +1948,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Fairway Villas is on Green Point Circle. The master association describes 46 homes overlooking lakes and The Palmer course, with two and three bedroom plans, a double garage, a private courtyard and a community pool. The county records them as townhouse parcels built from 1989 to 1993, with three bedrooms on record for each and a size in a narrow band.',
+      'Fairway Villas is on Green Point Circle. Its 46 homes overlook lakes and The Palmer course, with two and three bedroom plans, a double garage, a private courtyard and a community pool. They are attached homes built from 1989 to 1993, each listed with three bedrooms and close to one another in size.',
       'The combination is the point: low-upkeep lot sizes, a two-car garage and, for most addresses, a boundary on golf. Because the plans are so alike, recent sales here are a good guide to a home’s value once you adjust for the view, the courtyard and what has been renovated.',
     ],
-    golfNote: 'The master association describes lake and Palmer course views. Most lots touch a golf course parcel in the county record; check the hole and angle.',
+    golfNote: 'Views here are of lakes and The Palmer course. Most lots touch the golf course; check the hole and angle.',
     location: [
       'On Green Point Circle, along The Palmer course',
       'A small community of 46 homes with its own pool',
@@ -1958,9 +1960,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Fairway Villas owners belong to their homeowners association and the PGA Property Owners Association.',
       items: [
-        item('Home layout', 'Two and three bedroom villas with a double garage and private courtyard (POA); county records show three bedrooms.'),
-        item('Pool', 'A community pool, per the master association.'),
-        item('Roofs', 'The county records asphalt or composition shingle throughout. Ask who replaces it and when it was last done.'),
+        item('Home layout', 'Two and three bedroom villas with a double garage and private courtyard; the county lists three bedrooms.'),
+        item('Pool', 'A community pool.'),
+        item('Roofs', 'Roofs are asphalt or composition shingle throughout. Ask who replaces it and when it was last done.'),
         item('Paint, lawns and courtyards', 'Ask which of these the association handles and what approval a courtyard change needs.'),
         item('Insurance', 'Ask whether the association insures any part of the building, and quote your own policy early.'),
         item('Rentals and pets', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask for the association’s own lease and pet rules.'),
@@ -1973,10 +1975,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS],
     faqs: [
-      { q: 'Do Fairway Villas have two-car garages?', a: 'The master association says the homes have a double garage and a private courtyard. Check that neither has been converted at the address you like.' },
-      { q: 'Are Fairway Villas two or three bedrooms?', a: 'The master association describes two and three bedroom plans, while the county records three. A third bedroom may be used as a den, so check the plan.' },
-      { q: 'Do Fairway Villas look onto The Palmer?', a: 'Many do, and others face lakes. The county shows most lots on golf and a few on water; view the particular home.' },
-      { q: 'Fairway Villas or Resort Villas?', a: 'Fairway Villas are larger on county sizes, with double garages, and date from around 1990. Resort Villas are newer, next to the resort, with more of them on water.' },
+      { q: 'Do Fairway Villas have two-car garages?', a: 'Yes, they were built with a double garage and a private courtyard. Check that neither has been converted at the address you like.' },
+      { q: 'Are Fairway Villas two or three bedrooms?', a: 'There are two and three bedroom plans, though the county lists three bedrooms for each. A third bedroom may be used as a den, so check the plan.' },
+      { q: 'Do Fairway Villas look onto The Palmer?', a: 'Many do, and others face lakes. Most lots are on golf and a few are on water; view the particular home.' },
+      { q: 'Fairway Villas or Resort Villas?', a: 'Fairway Villas are larger, with double garages, and date from around 1990. Resort Villas are newer, next to the resort, with more of them on water.' },
     ],
     related: ['resort-villas-pga-national', 'preston-courts-pga-national', 'monterey-pointe-pga-national', 'patio-homes-pga-national', 'villas-of-burwick-and-thurston-pga-national'],
     priceCuts: [650_000, 850_000],
@@ -1988,7 +1990,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Villas of Burwick & Thurston at PGA National for Sale',
     tagline: 'Early-1980s townhomes with double garages beside the Burwick and Thurston estate streets.',
     metaTitle: 'Villas of Burwick & Thurston for Sale | PGA National',
-    metaDescription: 'Villas of Burwick and Thurston at PGA National: live listings by address, county sizes and 24-month sales, recorded upkeep, insurance and pet rules.',
+    metaDescription: 'Villas of Burwick and Thurston at PGA National: live listings, home sizes, two years of sales, and who handles upkeep, insurance and pet rules.',
     association: 'Villas of Burwick and Thurston Homeowners Association, Inc.',
     manager: 'Sea Breeze Community Management',
     hero: 'oaks',
@@ -1997,17 +1999,17 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'These townhomes sit along Balfour Road and Tournament Boulevard, at the edge of the Burwick and Thurston Estates single-family streets. The master association describes a small community with views of water and The Match course, two and three bedroom homes and double garages. An older description places the Thurston villas along the perimeter of Thurston Estates near the master association’s Burwick Park.',
-      'They are among the early homes of PGA National, built from 1980 to 1982. What makes them unusual is the recorded split of duties: a 2022 amendment leaves roofs and exteriors with each owner, gives exterior painting to the association and has the association insure the buildings. Read that before you compare monthly costs with another townhome.',
+      'These townhomes sit along Balfour Road and Tournament Boulevard, at the edge of the Burwick and Thurston Estates single-family streets. It is a small community with views of water and The Match course, two and three bedroom homes and double garages. The Thurston villas line the edge of Thurston Estates, near Burwick Park.',
+      'They are among the early homes of PGA National, built from 1980 to 1982. What makes them unusual is how duties are split: a 2022 amendment leaves roofs and exteriors with each owner, gives exterior painting to the association and has the association insure the buildings. Read that before you compare monthly costs with another townhome.',
     ],
-    golfNote: 'The master association mentions views of water and The Match, formerly The Squire. Only a few lots touch a golf course parcel in the county record.',
+    golfNote: 'Views take in water and The Match, formerly The Squire. Only a few lots touch the golf course.',
     location: [
       'Along Balfour Road and Tournament Boulevard',
       'Beside the Burwick and Thurston Estates single-family neighborhoods',
       'Near Burwick Park, one of the master association’s parks',
     ],
     ownership: {
-      intro: 'A recorded 2022 amendment to the declaration (Official Records Book 33400, page 1404) sets out the points below. Ask for the full, current declaration.',
+      intro: 'A 2022 amendment to the declaration sets out the points below. Ask for the full, current declaration.',
       items: [
         item('Owner maintenance', 'Each owner maintains the unit inside and out, including walls, windows, doors, garage doors, shutters, roofs, walkways, patio decks and party walls.'),
         item('Exterior paint', 'The association paints exterior walls, trim and garage doors, and may fund a painting reserve or levy an added assessment for it.'),
@@ -2022,13 +2024,13 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
       'Roof age for the unit, since the owner replaces it',
       'The current building insurance declarations page and deductible',
     ],
-    sources: [MASTER_RULES, OLD_LIST, { label: 'Villas of Burwick and Thurston recorded amendment, 2022', url: SOURCES.burwickVillasAmendment, used: 'Maintenance, painting, insurance, hurricane deductible and pets' }, { label: 'Villas of Burwick and Thurston purchase application, 2022', url: SOURCES.burwickVillasApplication, used: 'Sale approval steps' }],
+    sources: [MASTER_RULES, OLD_LIST, { label: 'Villas of Burwick and Thurston recorded amendment, 2022', url: SOURCES.burwickVillasAmendment, used: 'Maintenance, painting, insurance, hurricane deductible and pets (Official Records Book 33400, page 1404)' }, { label: 'Villas of Burwick and Thurston purchase application, 2022', url: SOURCES.burwickVillasApplication, used: 'Sale approval steps' }],
     faqs: [
-      { q: 'Who replaces the roof on a Villas of Burwick & Thurston home?', a: 'The owner. The 2022 recorded amendment lists roofs among the items each lot owner maintains, while the association handles exterior painting.' },
+      { q: 'Who replaces the roof on a Villas of Burwick & Thurston home?', a: 'The owner. The 2022 amendment lists roofs among the items each owner maintains, while the association handles exterior painting.' },
       { q: 'Does the association insure these townhomes?', a: 'The 2022 amendment requires it to insure the buildings for fire and windstorm much as a condominium association would. You still need your own policy; have an agent read both.' },
       { q: 'How many pets are allowed in the Burwick and Thurston villas?', a: 'The 2022 amendment allows up to two dogs or cats, along with small pets such as birds or fish. City and master association rules apply too.' },
       { q: 'Are these the same as Burwick or Thurston Estates?', a: 'No. Those are single-family estate neighborhoods with their own associations and pages. The villas are attached townhomes under one association of their own.' },
-      { q: 'Burwick and Thurston villas or the Townhomes of Marlwood?', a: 'Both offer double garages in the northern part of PGA National. Compare county sizes, who handles roofs and insurance, and recent sales on each page.' },
+      { q: 'Burwick and Thurston villas or the Townhomes of Marlwood?', a: 'Both offer double garages in the northern part of PGA National. Compare sizes, who handles roofs and insurance, and recent sales on each page.' },
     ],
     related: ['townhomes-of-marlwood-pga-national', 'windermere-pga-national', 'prestwick-chase-pga-national', 'fairway-villas-pga-national', 'resort-villas-pga-national'],
     priceCuts: [500_000, 575_000],
@@ -2040,7 +2042,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Villas of Glengary at PGA National for Sale',
     tagline: 'Forty-eight compact townhomes from the mid-1980s on the courts and lanes beside Glengary.',
     metaTitle: 'Villas of Glengary for Sale | PGA National, Palm Beach Gardens',
-    metaDescription: 'Villas of Glengary at PGA National: live listings matched by address, county townhome sizes and recorded sales, ownership questions and a map.',
+    metaDescription: 'Villas of Glengary at PGA National: live listings, townhome sizes, past sales, questions to ask before you buy and a map.',
     association: 'Villas of Glengary Homeowners Association, Inc.',
     manager: 'Lang Management',
     hero: 'fairwaySunset',
@@ -2049,10 +2051,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'The Villas of Glengary are on the St. Giles, Kintyre, Lochwick and Bannock courts, terraces and lane, beside the Glengary single-family neighborhood. The master association describes 48 townhomes of two and three bedrooms, many with skylights and vaulted ceilings. The county records the same 48, built from 1985 to 1987, all with two bedrooms.',
-      'Sizes are tight and modest, and recorded sales are few, which makes these some of the more approachable attached homes in PGA National and also some of the harder to price from averages. Look at each recent sale on its own: renovation, skylight and roof history and patio outlook matter more than the median.',
+      'The Villas of Glengary are on the St. Giles, Kintyre, Lochwick and Bannock courts, terraces and lane, beside the Glengary single-family neighborhood. There are 48 townhomes of two and three bedrooms, many with skylights and vaulted ceilings. They were built from 1985 to 1987, and the county lists all of them with two bedrooms.',
+      'These are smaller homes, and not many sell, which makes these some of the more approachable attached homes in PGA National and also some of the harder to price from averages. Look at each recent sale on its own: renovation, skylight and roof history and patio outlook matter more than the median.',
     ],
-    golfNote: 'This is not a golf-front neighborhood: almost no lot touches a golf course parcel in the county record.',
+    golfNote: 'This is not a golf-front neighborhood: almost no lot touches the golf course.',
     location: [
       'Eastern part of PGA National, beside Glengary',
       'On the St. Giles, Kintyre, Lochwick and Bannock streets',
@@ -2061,9 +2063,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'The villas have their own homeowners association, separate from the Glengary single-family association, under the PGA Property Owners Association.',
       items: [
-        item('Home layout', 'Townhomes of two to three bedrooms in the master association’s description; county records show two.'),
-        item('Skylights and vaulted ceilings', 'The master association mentions both. Ask who maintains skylights and when they were last sealed or replaced.'),
-        item('Roofs, paint and lawns', 'Get the declaration to see who handles each. The county records concrete tile roofs.'),
+        item('Home layout', 'Townhomes of two to three bedrooms by design; the county lists two.'),
+        item('Skylights and vaulted ceilings', 'Many homes have both. Ask who maintains skylights and when they were last sealed or replaced.'),
+        item('Roofs, paint and lawns', 'Get the declaration to see who handles each. Roofs are concrete tile.'),
         item('Pool', 'Ask which pool, if any, the assessment includes.'),
         item('Insurance', 'Ask what the association insures and what a townhome owner must carry.'),
         item('Rentals and pets', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Ask for the association’s own lease and pet rules.'),
@@ -2076,11 +2078,11 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS],
     faqs: [
-      { q: 'Are the Villas of Glengary the same as Glengary?', a: 'No. Glengary is a single-family estate neighborhood. The villas are 48 attached townhomes with their own association and street names, and this page counts only those.' },
-      { q: 'What size are the Villas of Glengary?', a: 'The county records a narrow band of about 1,200 to 1,350 square feet under air for most of them, with two bedrooms.' },
-      { q: 'Do the Glengary villas have vaulted ceilings?', a: 'The master association says many have skylights and vaulted ceilings. Look in person, and check for past leaks around the skylights.' },
+      { q: 'Are the Villas of Glengary the same as Glengary?', a: 'No. Glengary is a single-family estate neighborhood. The villas are 48 attached townhomes with their own association and street names.' },
+      { q: 'What size are the Villas of Glengary?', a: 'Most have about 1,200 to 1,350 square feet of air-conditioned space, with two bedrooms.' },
+      { q: 'Do the Glengary villas have vaulted ceilings?', a: 'Many do, along with skylights. Look in person, and check for past leaks around the skylights.' },
       { q: 'What if nothing is listed in the Villas of Glengary?', a: 'Few sell in a year. Ask for an alert and compare Glenwood, Club Cottages and Prestwick Chase, which trade far more often.' },
-      { q: 'Villas of Glengary or Glenwood?', a: 'Both are 1980s townhomes. Glenwood is much larger as a community, with frequent sales and several amenities; the Villas of Glengary are a small cluster with county sizes in a tighter range.' },
+      { q: 'Villas of Glengary or Glenwood?', a: 'Both are 1980s townhomes. Glenwood is much larger as a community, with frequent sales and several amenities; the Villas of Glengary are a small cluster with homes closer in size.' },
     ],
     related: ['glenwood-pga-national', 'club-cottages-pga-national', 'prestwick-chase-pga-national', 'windermere-pga-national'],
     priceCuts: [385_000, 450_000],
@@ -2092,7 +2094,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Resort Villas at PGA National for Sale',
     tagline: 'Late-1990s townhomes around a fountain, a short walk from the resort and club, with golf and water on many lots.',
     metaTitle: 'Resort Villas PGA National for Sale | Palm Beach Gardens',
-    metaDescription: 'Resort Villas at PGA National: 45 townhomes by the resort listed live, county sizes and 24-month sales, pool, fountain, club access rules and map.',
+    metaDescription: 'Resort Villas at PGA National: 45 townhomes by the resort, live listings, sizes and two years of sales, pool, fountain, club access and a map.',
     association: 'The Resort Villas at PGA National HOA, Inc.',
     manager: 'RealManage',
     hero: 'bearTrap',
@@ -2101,10 +2103,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses; ask about the villa entry',
     story: [
-      'Resort Villas is on Resort Lane beside the resort. The master association describes 45 townhomes in 22 buildings arranged around a large fountain with a bronze bird sculpture, brick pavements, golf or croquet court views from most homes, a community pool overlooking the first hole of The Fazio, and a walk to the resort and members’ club. An older description calls it gated, with two and three bedroom villas.',
-      'Built in 1998 and 1999, these are newer than most attached homes in PGA National by county year, and most have three bedrooms. Living beside a working resort is the attraction and the thing to test: visit in tournament week or high season, and ask what the association’s documents say about guests and leasing.',
+      'Resort Villas is on Resort Lane beside the resort. Here are 45 townhomes in 22 buildings arranged around a large fountain with a bronze bird sculpture, brick pavements, golf or croquet court views from most homes, a community pool overlooking the first hole of The Fazio, and a walk to the resort and members’ club. Plans have two and three bedrooms; ask how the villa entry works.',
+      'Built in 1998 and 1999, these are newer than most attached homes in PGA National, and most have three bedrooms. Living beside a working resort is the attraction and the thing to test: visit in tournament week or high season, and ask what the association’s documents say about guests and leasing.',
     ],
-    golfNote: 'The master association describes golf or croquet views and a pool overlooking the first hole of The Fazio. Many lots touch golf and about half touch water.',
+    golfNote: 'Many homes have golf or croquet views, and the pool overlooks the first hole of The Fazio. Many lots touch golf and about half touch water.',
     location: [
       'Beside the resort and clubhouse, on Resort Lane',
       'Overlooking The Fazio at the pool',
@@ -2113,10 +2115,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'These are townhomes with shared buildings, under The Resort Villas association and the PGA Property Owners Association.',
       items: [
-        item('Buildings and grounds', '45 townhomes in 22 buildings around a fountain, with brick pavements (POA).'),
+        item('Buildings and grounds', '45 townhomes in 22 buildings around a fountain, with brick pavements.'),
         item('Pool', 'A community pool. It is separate from the resort pool, which is for club members and hotel guests.'),
         item('Roofs, paint and shared walls', 'Ask who repairs and replaces each, and for the roof material, age and reserve.'),
-        item('Gate and access', 'An older description calls the community gated. Ask how entry works today for residents, guests and deliveries.'),
+        item('Gate and access', 'Ask whether there is a separate villa gate, and how entry works today for residents, guests and deliveries.'),
         item('Club', 'Walking distance does not include membership. Club use needs a membership bought separately.'),
         item('Insurance', 'Ask what the association insures and what each townhome owner must carry.'),
         item('Rentals and pets', 'The master association requires leases of 30 days or more, for the whole home, one lease at a time, with its approval, and does not allow subleases. Walkability draws rental interest, so read the association’s own rules before relying on income.'),
@@ -2128,7 +2130,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS],
     faqs: [
-      { q: 'Can I walk from Resort Villas to the resort?', a: 'The master association describes the villas as within walking distance of the resort and members’ club. Using the club’s facilities requires membership or resort guest status.' },
+      { q: 'Can I walk from Resort Villas to the resort?', a: 'Yes, the resort and members’ club are within walking distance. Using the club’s facilities requires membership or resort guest status.' },
       { q: 'Do Resort Villas include resort or club access?', a: 'Not by owning the home. The resort pool serves club members, their guests and hotel guests, and club membership is bought separately. The villas have their own community pool.' },
       { q: 'Can I use a Resort Villas home as a short-term rental?', a: 'Not on a nightly basis through a lease: the master association requires leases of 30 days or more with its approval. The villa association may add limits.' },
       { q: 'Resort Villas or Ryder Cup Villas?', a: 'Resort Villas are late-1990s townhomes on small lots beside the resort. Ryder Cup Villas are 1987 condominiums at the Champion course edge, where the association structure and building rules differ.' },
@@ -2143,7 +2145,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'Ryder Cup Villas at PGA National Condos for Sale',
     tagline: 'Forty-two condo villas from 1987 on Ryder Cup Circle, at the edge of The Champion course.',
     metaTitle: 'Ryder Cup Villas Condos for Sale | PGA National',
-    metaDescription: 'Ryder Cup Villas at PGA National: condos by The Champion listed live, county unit sizes and 24-month sales, water and golf views, pool and map.',
+    metaDescription: 'Ryder Cup Villas at PGA National: condos by The Champion, live listings, unit sizes and two years of sales, water and golf views, pool and map.',
     association: 'Ryder Cup Villas Condominium Association, Inc.',
     manager: 'Reef',
     hero: 'bearTrap',
@@ -2152,10 +2154,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Ryder Cup Villas is a condominium on Ryder Cup Circle. The master association places it at the edge of The Champion course, with many homes looking over water or golf, two and three bedroom plans, some with an attached garage, and a community pool. The county records the units as built in 1987, two thirds with three bedrooms.',
-      'Recorded prices here sit toward the top of the PGA National condominium range, and position is a large part of what a buyer is paying for. Unit size, floor, whether a garage is attached and exactly what the windows face separate one price from another, so compare like with like.',
+      'Ryder Cup Villas is a condominium on Ryder Cup Circle. It sits at the edge of The Champion course, with many homes looking over water or golf, two and three bedroom plans, some with an attached garage, and a community pool. The units were built in 1987, and two thirds have three bedrooms.',
+      'Sale prices here sit toward the top of the PGA National condominium range, and position is a large part of what a buyer is paying for. Unit size, floor, whether a garage is attached and exactly what the windows face separate one price from another, so compare like with like.',
     ],
-    golfNote: 'The master association describes a position at the edge of The Champion with water and golf views for many homes. The county gives condo units no lot, so judge each view in person.',
+    golfNote: 'The setting is the edge of The Champion, with water and golf views for many homes. Views vary from unit to unit, so judge each one in person.',
     location: [
       'On Ryder Cup Circle, at the edge of The Champion',
       'On the western side of the resort area',
@@ -2164,8 +2166,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'Ryder Cup Villas is a condominium: you own your unit and a share of the common elements, and the declaration assigns maintenance and insurance.',
       items: [
-        item('Units', 'Two and three bedroom condominium villas, some with attached garages (POA).'),
-        item('Pool', 'A community pool, per the master association.'),
+        item('Units', 'Two and three bedroom condominium villas, some with attached garages.'),
+        item('Pool', 'A community pool.'),
         item('Roof, exterior and utilities', 'Read the budget and declaration for roof, paint, cable, water and pest control.'),
         item('Insurance', 'Ask for the master policy declarations page and deductible, and quote your unit-owner policy.'),
         item('Inspections and reserve study', THREE_STORY),
@@ -2176,15 +2178,15 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     },
     checklist: [
       'The condo questionnaire your lender will need',
-      'Whether the garage is part of the unit or a limited common element',
+      'Whether the garage is part of the unit or a shared area reserved for your use (a limited common element)',
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS, ...STATUTES],
     faqs: [
-      { q: 'Are Ryder Cup Villas on The Champion course?', a: 'The master association describes them at the edge of The Champion, with water and golf views for many. Not every unit sees the course.' },
-      { q: 'Do Ryder Cup Villas have garages?', a: 'Some do, according to the master association. Check the unit and how the garage appears in the declaration.' },
+      { q: 'Are Ryder Cup Villas on The Champion course?', a: 'Yes, they sit at the edge of The Champion, with water and golf views for many. Not every unit sees the course.' },
+      { q: 'Do Ryder Cup Villas have garages?', a: 'Some do. Check the unit and how the garage appears in the declaration.' },
       { q: 'What is it like at Ryder Cup Villas during the golf tournament?', a: 'The PGA Tour event is played on The Champion in late winter, so expect crowds and access changes near the course. Ask the association what it arranged last year.' },
-      { q: 'How many bedrooms do Ryder Cup Villas have?', a: 'Two or three, with three bedrooms the more common on county records.' },
-      { q: 'Ryder Cup Villas or Legends?', a: 'Both are late-1980s condominiums with recorded medians in a similar bracket. Legends is three bedrooms with garages throughout; Ryder Cup Villas offers two and three bedroom plans at the Champion edge.' },
+      { q: 'How many bedrooms do Ryder Cup Villas have?', a: 'Two or three, with three bedrooms the more common.' },
+      { q: 'Ryder Cup Villas or Legends?', a: 'Both are late-1980s condominiums with similar median sale prices. Legends is three bedrooms with garages throughout; Ryder Cup Villas offers two and three bedroom plans at the Champion edge.' },
     ],
     related: ['legends-pga-national', 'resort-villas-pga-national', 'lexington-green-pga-national', 'golf-villas-pga-national'],
     priceCuts: [575_000, 700_000],
@@ -2194,9 +2196,9 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     form: 'condo',
     dataFaqKeys: ['count', 'size', 'sold', 'gated', 'rent'],
     heading: 'Cypress Point at PGA National Condos for Sale',
-    tagline: 'One and two bedroom Key West style condos from 1982, the lowest recorded median among PGA National neighborhoods.',
+    tagline: 'One and two bedroom Key West style condos from 1982, the lowest median sale price among PGA National neighborhoods.',
     metaTitle: 'Cypress Point PGA National Condos for Sale | Palm Beach Gardens',
-    metaDescription: 'Cypress Point condos at PGA National: one and two bedroom units listed live, county sizes and 24-month sales, lake views, pool, buyer checks, map.',
+    metaDescription: 'Cypress Point condos at PGA National: one and two bedroom units, live listings, sizes and two years of sales, lake views, pool, buyer tips, map.',
     association: 'Cypress Point Condominium Association, Inc.',
     manager: 'ERICHKAROLSITKO, PLLC',
     hero: 'flagPond',
@@ -2205,20 +2207,20 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'Cypress Point is on Cypress Point Drive in the south of PGA National, beside Meadow Brook. The master association describes Key West style buildings with lake views from living areas and sun porches, one and two bedroom units, and a community pool and entertainment area. The county records 90 units built in 1982, two thirds of them with one bedroom.',
-      'These are small homes, and on recorded sales the least expensive of the PGA National neighborhoods. That makes the carrying costs the real question: association dues, the master assessment and insurance weigh more heavily against a small unit, and a lender will look closely at the building’s budget and reserves.',
+      'Cypress Point is on Cypress Point Drive in the south of PGA National, beside Meadow Brook. The Key West style buildings offer lake views from living areas and sun porches, one and two bedroom units, and a community pool and entertainment area. There are 90 units, built in 1982, and two thirds have one bedroom.',
+      'These are small homes, and by past sales the least expensive of the PGA National neighborhoods. That makes the carrying costs the real question: association dues, the master assessment and insurance weigh more heavily against a small unit, and a lender will look closely at the building’s budget and reserves.',
     ],
-    golfNote: 'The master association describes lake views rather than golf. Ask what a particular unit looks out on.',
+    golfNote: 'The views here are of lakes rather than golf. Ask what a particular unit looks out on.',
     location: [
       'Southern part of PGA National, on Cypress Point Drive',
       'Beside Meadow Brook, Lexington Green and Canterbury',
       'The Northlake Boulevard entrance at Ryder Cup Boulevard is the nearest of the outer entrances',
     ],
     ownership: {
-      intro: 'Cypress Point is a condominium: the recorded declaration sets what the association repairs and insures and what falls to the unit owner.',
+      intro: 'Cypress Point is a condominium: the declaration sets what the association repairs and insures and what falls to the unit owner.',
       items: [
-        item('Units', 'One and two bedroom condominium units with sun porches (POA).'),
-        item('Pool', 'A community pool and entertainment area, per the master association.'),
+        item('Units', 'One and two bedroom condominium units with sun porches.'),
+        item('Pool', 'A community pool and entertainment area.'),
         item('Laundry', 'Ask whether the unit has its own washer and dryer or uses a shared laundry.'),
         item('Roof, exterior and utilities', 'Read the budget and declaration to see what the assessment covers, including cable, water and shutters.'),
         item('Insurance and financing', 'Ask for the master policy and deductible. Ask a lender early whether the project and the unit size qualify for the loan you want.'),
@@ -2233,11 +2235,11 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ],
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS, MANAGER_LIST, ...STATUTES],
     faqs: [
-      { q: 'How small are Cypress Point condos?', a: 'The county’s total area for most units runs from about 500 to 770 square feet, and one bedroom units outnumber two bedroom units two to one.' },
+      { q: 'How small are Cypress Point condos?', a: 'Total area for most units runs from about 500 to 770 square feet, and one bedroom units outnumber two bedroom units two to one.' },
       { q: 'Can I get a mortgage on a Cypress Point condo?', a: 'Some lenders limit loans on very small units or on projects that do not meet their condo standards. Speak with a lender and order the condo questionnaire before you rely on financing.' },
-      { q: 'Who should I contact for Cypress Point documents?', a: 'The master association’s list dated November 25, 2025 shows ERICHKAROLSITKO, PLLC, and the City’s association list shows a Reef contact dated April 2026. Ask which handles estoppels and applications now.' },
+      { q: 'Who should I contact for Cypress Point documents?', a: 'The master association’s list dated November 25, 2025 shows ERICHKAROLSITKO, PLLC, and the City’s list shows a Reef contact dated April 2026. Ask which one handles estoppel letters and applications now.' },
       { q: 'Is Cypress Point a vacation rental building?', a: 'Treat it as a residential condominium. The master association requires leases of at least 30 days with its approval, and the condominium may be stricter.' },
-      { q: 'Cypress Point or Golf Villas?', a: 'Both are entry points to PGA National condo ownership. Golf Villas units are much larger with higher recorded prices and many more sales; Cypress Point is the smaller, lower-priced choice.' },
+      { q: 'Cypress Point or Golf Villas?', a: 'Both are entry points to PGA National condo ownership. Golf Villas units are much larger, with higher sale prices and many more sales; Cypress Point is the smaller, lower-priced choice.' },
     ],
     related: ['meadow-brook-pga-national', 'dunbar-woods-pga-national', 'golf-villas-pga-national', 'lexington-green-pga-national'],
     priceCuts: [160_000, 200_000],
@@ -2249,7 +2251,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     heading: 'The Lakes at PGA National Condos for Sale',
     tagline: 'Sixteen condominiums in two buildings inside Canterbury, sharing its pool and clubhouse by the water.',
     metaTitle: 'The Lakes Condos at PGA National for Sale | Palm Beach Gardens',
-    metaDescription: 'The Lakes condos at PGA National: 16 units within Canterbury listed live, county sizes and recorded sales, shared pool and clubhouse, and a map.',
+    metaDescription: 'The Lakes condos at PGA National: 16 units within Canterbury, live listings, sizes and past sales, a shared pool and clubhouse, and a map.',
     association: 'The Lakes of PGA National Condominium Association',
     manager: 'Reef',
     hero: 'flagPond',
@@ -2258,7 +2260,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     gate: POA_GATES,
     gateShort: 'POA guardhouses only',
     story: [
-      'The Lakes is sixteen condominium units in two two-story buildings on Waterview Drive, set within the Canterbury neighborhood. The master association describes two bedroom homes with a private garage or a designated parking space, a front courtyard for downstairs units, and shared use of Canterbury’s pool and recreation center. The county records mostly two bedroom units, built in 1985.',
+      'The Lakes is sixteen condominium units in two two-story buildings on Waterview Drive, set within the Canterbury neighborhood. These are two bedroom homes with a private garage or a designated parking space, a front courtyard for downstairs units, and shared use of Canterbury’s pool and recreation center. Most units have two bedrooms, and they were built in 1985.',
       'A community this small behaves differently from a large condominium. Only a handful sell in two years, every owner’s share of a big repair is larger, and the arrangement with Canterbury for the pool and clubhouse is worth reading in the documents before you buy.',
     ],
     golfNote: 'The setting is the water and the Canterbury amenities rather than golf frontage.',
@@ -2270,8 +2272,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     ownership: {
       intro: 'The Lakes is a condominium of its own inside Canterbury, so ask how costs and use of the shared amenities are divided.',
       items: [
-        item('Units and parking', 'Mostly two bedroom units, each with a private garage or designated parking space; downstairs units have a front courtyard (POA).'),
-        item('Pool and recreation center', 'Shared with Canterbury (POA). Ask for the agreement and what it costs a Lakes owner.'),
+        item('Units and parking', 'Mostly two bedroom units, each with a private garage or designated parking space; downstairs units have a front courtyard.'),
+        item('Pool and recreation center', 'Shared with Canterbury. Ask for the agreement and what it costs a Lakes owner.'),
         item('Roof, exterior and utilities', 'Read the budget and declaration for what the condominium assessment covers.'),
         item('Reserves', 'With sixteen units, ask for the reserve schedule and any special assessment passed or under discussion.'),
         item('Insurance', 'Ask for the master policy declarations page and deductible, and quote your unit-owner policy.'),
@@ -2286,10 +2288,10 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     sources: [MASTER_RULES, OLD_LIST, CITY_ASSOCIATIONS, MANAGER_LIST, ...STATUTES],
     faqs: [
       { q: 'Is The Lakes part of Canterbury?', a: 'It sits within Canterbury and shares its pool and recreation center, but it is a separate condominium with its own association. Canterbury’s detached homes are counted on their own page.' },
-      { q: 'Do The Lakes condos have garages?', a: 'The master association says each has a private garage or a designated parking space. Check which applies to the unit.' },
-      { q: 'Upstairs or downstairs at The Lakes?', a: 'The buildings have two stories, and the master association says downstairs units have a front courtyard. Compare stair access, outlook and noise when you tour.' },
+      { q: 'Do The Lakes condos have garages?', a: 'Each has either a private garage or a designated parking space. Check which applies to the unit.' },
+      { q: 'Upstairs or downstairs at The Lakes?', a: 'The buildings have two stories, and downstairs units have a front courtyard. Compare stair access, outlook and noise when you tour.' },
       { q: 'How often does a Lakes condo come up for sale?', a: 'Seldom, with sixteen units in all. Ask for an alert and compare Meadow Brook, Lexington Green and Golf Villas while you wait.' },
-      { q: 'The Lakes or Lexington Green?', a: 'Both are southern condominiums with recorded medians in the same range. Lexington Green is far larger, with more frequent sales; The Lakes is a small group with Canterbury’s amenities.' },
+      { q: 'The Lakes or Lexington Green?', a: 'Both are southern condominiums with median sale prices in the same range. Lexington Green is far larger, with more frequent sales; The Lakes is a small group with Canterbury’s amenities.' },
     ],
     related: ['lexington-green-pga-national', 'meadow-brook-pga-national', 'golf-villas-pga-national', 'dunbar-woods-pga-national'],
     priceCuts: [325_000, 425_000],
@@ -2324,24 +2326,24 @@ function dataFaqs(n: PgaNeighborhood, c: GuideCopy): { q: string; a: string }[] 
   const all: [DataFaqKey, { q: string; a: string }][] = [
     ['count', {
       q: `How many ${condo ? 'units' : 'homes'} are in ${n.name}, and on which streets?`,
-      a: `Palm Beach County records show ${num(n.homes)} ${f.many} in ${n.name}, on ${n.streets.length === 1 ? 'one street' : `${n.streets.length} streets`}: ${streets}. That count is of residential parcels in the neighborhood’s recorded ${n.platNames.length === 1 ? 'plat' : 'plats'}, read ${REVIEWED.records}.`,
+      a: `${n.name} has ${num(n.homes)} ${f.many} on ${n.streets.length === 1 ? 'one street' : `${n.streets.length} streets`}: ${streets}.`,
     }],
     ['size', {
       q: condo ? `How big are the units in ${n.name}?` : `How big are the ${form === 'single-family' || c.noun ? 'homes' : f.many} and lots in ${n.name}?`,
-      a: `${area ? `Most ${condo ? 'units' : 'homes'} have ${area.p10 === area.p90 ? num(area.median) : `${num(area.p10)} to ${num(area.p90)}`} ${f.sizeBasis}, with a median of ${num(area.median)}, according to the Property Appraiser.` : 'The Property Appraiser records do not give a size we can summarize.'}${lot ? ` Most lots are ${lot.p10.toFixed(2)} to ${lot.p90.toFixed(2)} of an acre, with a median of ${lot.median.toFixed(2)}.` : ''}${condo ? ' The county’s total can include space such as a balcony or garage, so compare it with the living area on the floor plan.' : ''} “Most” here means the middle 80 percent, so a few fall outside those figures.`,
+      a: `${area ? `Most ${condo ? 'units' : 'homes'} have ${area.p10 === area.p90 ? num(area.median) : `${num(area.p10)} to ${num(area.p90)}`} ${f.sizeBasis.replace('under air', 'of air-conditioned living space')}, with a median of ${num(area.median)}.` : 'We do not have a typical size to quote here, so ask us about the home you like.'}${lot ? ` Most lots are ${lot.p10.toFixed(2)} to ${lot.p90.toFixed(2)} of an acre, with a median of ${lot.median.toFixed(2)}.` : ''}${condo ? ' Total area can include space such as a balcony or garage, so compare it with the living area on the floor plan.' : ''} “Most” here means the middle 80 percent, so a few fall outside those figures.`,
     }],
     ['built', {
       q: `When was ${n.name} built?`,
       a: y
-        ? `The middle 80 percent were built ${builtPhrase(n)}; the earliest year on record is ${y.min} and the latest is ${y.max}. Many homes of this age have been renovated since, so the year built says little about the kitchen and a lot about what to ask regarding the roof, plumbing, electrical panel and windows.`
-        : 'The county record does not give construction years we can summarize.',
+        ? `The middle 80 percent were built ${builtPhrase(n)}; the oldest dates to ${y.min} and the newest to ${y.max}. Many homes of this age have been renovated since, so the year built says little about the kitchen and a lot about what to ask regarding the roof, plumbing, electrical panel and windows.`
+        : 'We do not have construction years to quote here, so ask us about the home you like.',
     }],
     ['sold', {
       q: `What have ${condo ? `${n.name} condos` : `homes in ${n.name}`} sold for recently?`,
       a:
         s.n === 0
-          ? `The county recorded no arm’s-length sales in ${n.name} between ${REVIEWED.salesFrom} and ${REVIEWED.salesTo}. Ask us and we will pull the most recent sales from the MLS.`
-          : `Between ${REVIEWED.salesFrom} and ${REVIEWED.salesTo} the county recorded ${s.n} warranty-deed ${s.n === 1 ? 'sale' : 'sales'} in ${n.name}, from ${money(s.min)} to ${money(s.max)}, with a median of ${money(s.median)}${s.medianPpsf ? ` and a median of ${money(s.medianPpsf)} per ${condo ? 'square foot of county total area' : 'square foot under air'}` : ''}.${sampleNote(n)} Condition, position and view move individual prices a long way from the median.`,
+          ? `No sales were recorded in ${n.name} between ${REVIEWED.salesFrom} and ${REVIEWED.salesTo}. Ask us and we will pull the most recent sales from the MLS.`
+          : `${n.name} had ${s.n} ${s.n === 1 ? 'sale' : 'sales'} between ${REVIEWED.salesFrom} and ${REVIEWED.salesTo}, from ${money(s.min)} to ${money(s.max)}, with a median of ${money(s.median)}${s.medianPpsf ? ` and a median of ${money(s.medianPpsf)} per ${condo ? 'square foot of total area' : 'square foot of living space'}` : ''}.${sampleNote(n)} Condition, position and view move individual prices a long way from the median.`,
     }],
     ['gated', {
       q: `Is ${n.name} gated?`,
@@ -2353,7 +2355,7 @@ function dataFaqs(n: PgaNeighborhood, c: GuideCopy): { q: string; a: string }[] 
     }],
     ['exposure', {
       q: `How many ${n.name} homes are on the golf course or the water?`,
-      a: `In the county parcel record, ${golfExposure(n)} and ${waterExposure(n)}. “Touch” means the lot shares a boundary with a golf course parcel or a county-mapped lake or canal; it does not measure the view from the house. ${c.golfNote}`,
+      a: `${golfExposure(n).replace(/^./, (ch) => ch.toUpperCase())}, and ${waterExposure(n)}. “Touch” means the lot shares a property line with a golf course, lake or canal. It does not tell you what you can see from the house, so look for yourself. ${c.golfNote}`,
     }],
     ['rent', {
       q: `Can I rent out a home in ${n.name}?`,
@@ -2376,13 +2378,13 @@ function buildGuide(n: PgaNeighborhood): Guide {
   const locations: SearchLocation[] = c.mlsNames.map((m) => ({ ...m, ...PBG }))
   const beds = bedroomMix(n)
   const facts: { label: string; value: string }[] = [
-    { label: condo ? 'Units' : 'Homes', value: `${num(n.homes)} ${f.many} (county parcels)` },
+    { label: condo ? 'Units' : 'Homes', value: `${num(n.homes)} ${f.many}` },
     { label: 'Streets', value: n.streets.length <= 4 ? list(n.streets) : `${n.streets.slice(0, 3).join(', ')} and ${n.streets.length - 3} more` },
     { label: 'Built', value: `Mostly ${yearsBuilt(n)}` },
-    { label: f.sizeLabel, value: condo ? `${homeSize(n)} of county total area` : homeSize(n) },
-    ...(beds ? [{ label: 'Bedrooms on record', value: beds }] : []),
+    { label: f.sizeLabel, value: condo ? `${homeSize(n)} of total area` : homeSize(n) },
+    ...(beds ? [{ label: 'Bedrooms', value: beds }] : []),
     ...(condo ? [] : [{ label: 'Lot size', value: lotSize(n) }, { label: 'Golf and water', value: `${golfExposure(n)}; ${waterExposure(n)}` }]),
-    { label: 'Recorded sales, 24 months', value: n.sales.n === 0 ? 'None recorded' : `${n.sales.n}; median ${moneyShort(n.sales.median)}${n.sales.n > 1 ? `, ${saleRange(n)}` : ''}` },
+    { label: 'Sales, 24 months', value: n.sales.n === 0 ? 'None recorded' : `${n.sales.n}; median ${moneyShort(n.sales.median)}${n.sales.n > 1 ? `, ${saleRange(n)}` : ''}` },
     { label: 'Gate', value: c.gateShort },
     { label: 'Association', value: `${c.association}, plus the PGA Property Owners Association` },
   ]
@@ -2428,21 +2430,21 @@ export const HUB_META = {
 }
 
 export const HUB_INTRO = [
-  `PGA National is a gated golf community in Palm Beach Gardens, built around a resort and its golf courses between PGA Boulevard and Northlake Boulevard, just west of Florida’s Turnpike. The PGA Property Owners Association describes it as a 2,340-acre community made up of almost 40 individual neighborhood associations. County parcel records show ${num(TOTAL_HOMES)} homes in the ${NEIGHBORHOODS.length} neighborhoods mapped on this page, from one-bedroom condominiums to custom homes on half-acre golf lots.`,
+  `PGA National is a gated golf community in Palm Beach Gardens, built around a resort and its golf courses between PGA Boulevard and Northlake Boulevard, just west of Florida’s Turnpike. The PGA Property Owners Association describes it as a 2,340-acre community made up of almost 40 individual neighborhood associations. The ${NEIGHBORHOODS.length} neighborhoods mapped on this page hold ${num(TOTAL_HOMES)} homes, from one-bedroom condominiums to custom homes on half-acre golf lots.`,
   'That range is the thing to understand before you search. “PGA National” is an address, a master association and a club, and they are three different things. Every owner belongs to the master association and to a neighborhood association. Nobody has to join the club. And the neighborhoods differ from one another more than most buyers expect: in price, in age, in what the dues cover, and in whether there is a second gate.',
-  `This guide maps all ${NEIGHBORHOODS.length} from county records, shows what is for sale now, and gives each its own page, from custom estates to patio homes, villas, townhomes and condominiums.`,
+  `This guide maps all ${NEIGHBORHOODS.length}, shows what is for sale now, and gives each its own page, from custom estates to patio homes, villas, townhomes and condominiums.`,
 ]
 
 export interface SourcedFact { label: string; value: string; source: string; url?: string }
 
 export const HUB_FACTS: SourcedFact[] = [
   { label: 'Location', value: 'Palm Beach Gardens, between PGA Boulevard and Northlake Boulevard, west of Florida’s Turnpike. ZIP code 33418.', source: 'Palm Beach County parcels', url: SOURCES.countyParcels },
-  { label: 'Size', value: `2,340 acres by the master association’s count. The outline drawn from recorded plats covers about ${num(BOUNDARY_ACRES)} acres.`, source: 'PGA POA; county parcels', url: SOURCES.poa },
-  { label: 'Neighborhoods', value: `“Almost 40 individual neighborhood associations”, in the POA’s words. Its management list has 45 entries; ${NEIGHBORHOODS.length} residential neighborhoods are mapped here, each with its own guide.`, source: 'PGA POA', url: SOURCES.poaCommunities },
-  { label: 'Homes', value: `${num(TOTAL_HOMES)} residential parcels in the mapped neighborhoods: single-family homes, patio homes, townhomes and condominiums.`, source: 'Palm Beach County parcels', url: SOURCES.countyParcels },
-  { label: 'First homes', value: 'The earliest homes on record date from 1980, the year the first golf course opened.', source: 'Property Appraiser', url: SOURCES.propertyAppraiser },
+  { label: 'Size', value: `2,340 acres by the master association’s count. The outline on our map covers about ${num(BOUNDARY_ACRES)} acres.`, source: 'PGA POA; county parcels', url: SOURCES.poa },
+  { label: 'Neighborhoods', value: `“Almost 40 individual neighborhood associations”, in the POA’s words. ${NEIGHBORHOODS.length} residential neighborhoods are mapped here, each with its own guide.`, source: 'PGA POA', url: SOURCES.poaCommunities },
+  { label: 'Homes', value: `${num(TOTAL_HOMES)} homes in the neighborhoods on our map: single-family homes, patio homes, townhomes and condominiums.`, source: 'Palm Beach County parcels', url: SOURCES.countyParcels },
+  { label: 'First homes', value: 'The earliest homes date from 1980, the year the first golf course opened.', source: 'Property Appraiser', url: SOURCES.propertyAppraiser },
   { label: 'Master association', value: 'PGA Property Owners Association, Inc., 7100 Fairway Drive. It runs the guardhouses, security patrol, common landscaping and three parks.', source: 'PGA POA', url: SOURCES.poa },
-  { label: 'Entrances', value: 'PGA Boulevard at Avenue of the Champions, PGA Boulevard at Fairway Drive and Northlake Boulevard at Ryder Cup Boulevard are the entrances the resort and POA name. County road centerlines also show Ryder Cup Boulevard meeting PGA Boulevard.', source: 'PGA POA; county roads', url: SOURCES.poaGates },
+  { label: 'Entrances', value: 'PGA Boulevard at Avenue of the Champions, PGA Boulevard at Fairway Drive and Northlake Boulevard at Ryder Cup Boulevard are the entrances the resort and POA name. Ryder Cup Boulevard also meets PGA Boulevard.', source: 'PGA POA; county roads', url: SOURCES.poaGates },
   { label: 'Golf', value: 'Five courses and 79 holes on the resort’s list: The Champion, The Palmer, The Fazio, The Match and The Wee Bear. A sixth, off-site course is being rebuilt as a private club.', source: 'PGA National Resort', url: SOURCES.resortCourses },
   { label: 'Tournament', value: 'The Champion hosts the PGA Tour’s Cognizant Classic in The Palm Beaches, known as the Honda Classic until 2024.', source: 'PGA National Resort', url: SOURCES.resortTournament },
   { label: 'Club membership', value: 'Not tied to owning a home. The club lists Golf, Junior Executive, Sports and Resort Social memberships and does not publish prices.', source: 'PGA National Resort; PGA POA', url: SOURCES.resortMembership },
@@ -2481,7 +2483,7 @@ export const COURSES: Course[] = [
 export const GOLF_NOTES = [
   'The Bear Trap is the three-hole stretch on The Champion that decides most tournaments played here: the par-3 15th, the par-4 16th and the par-3 17th, all over or beside water. A bronze bear and a plaque stand at the 15th tee. The plaque reads, “It should be won or lost right here.”',
   'The courses are private in practice. Play is for club members, their guests and guests staying at the resort; there is no daily public tee sheet. Living in PGA National does not by itself give an owner a tee time.',
-  'Golf course frontage varies a great deal by neighborhood. The comparison table below shows, from county parcel records, how many lots in each neighborhood actually touch a golf course.',
+  'Golf course frontage varies a great deal by neighborhood. The comparison table below shows how many lots in each neighborhood actually touch a golf course.',
 ]
 
 export const MEMBERSHIP = {
@@ -2494,7 +2496,7 @@ export const MEMBERSHIP = {
     { title: 'Neighborhood association', text: 'Every home is also in one neighborhood association, and this is where costs differ most. Some cover little beyond common areas; others include lawn care, exterior paint, roofs, cable or a second gate. In Eagleton, owners also fund the Championship Property Owners Association for the shared gate and roads.' },
     { title: 'Club (optional)', text: 'The club lists four categories: Golf, Junior Executive (for members under 40), Sports and Resort Social. Each has a joining fee and annual dues. The club does not publish them and they change, so we get the current schedule for you instead of printing a figure that may be out of date.' },
   ],
-  disclaimer: `We do not print membership prices, association dues or assessment amounts on this page. The club does not publish its schedule, and association budgets change every year. Verified ${REVIEWED.facts}: the categories and structure above. Ask us for current figures for a specific home and we will request them from the club and the associations in writing.`,
+  disclaimer: `We do not print membership prices, association dues or assessment amounts on this page. The club does not publish its schedule, and association budgets change every year. The categories and structure above are current as of ${REVIEWED.facts}. Ask us for current figures for a specific home and we will request them from the club and the associations in writing.`,
 }
 
 export const AMENITIES: { name: string; who: string; text: string }[] = [
@@ -2528,7 +2530,7 @@ export const HUB_FAQS: { q: string; a: string }[] = [
     q: 'What is the most expensive neighborhood in PGA National?',
     a: (() => {
       const top = [...NEIGHBORHOODS].filter((n) => n.sales.n >= 4 && n.sales.median).sort((a, b) => b.sales.median! - a.sales.median!).slice(0, 4)
-      return `By median recorded sale price over the 24 months to ${REVIEWED.salesTo}, among neighborhoods with at least four sales: ${list(top.map((n) => `${n.name} (${moneyShort(n.sales.median)}, ${n.sales.n} sales)`))}. Small neighborhoods have few sales, so the order can change with one closing.`
+      return `By median sale price over the 24 months to ${REVIEWED.salesTo}, among neighborhoods with at least four sales: ${list(top.map((n) => `${n.name} (${moneyShort(n.sales.median)}, ${n.sales.n} sales)`))}. Small neighborhoods have few sales, so the order can change with one closing.`
     })(),
   },
   {
@@ -2545,7 +2547,7 @@ export const HUB_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Why do PGA National homes appear under so many names in a search?',
-    a: 'Listing agents type the subdivision by hand. One neighborhood can appear under its recorded plat (“PGA Resort Community 3”), its association name (“Burwick at PGA National”), a misspelling, or just “PGA National”. The listings on this site are matched to county parcel addresses, neighborhood by neighborhood, so a home is not missed because of how it was typed.',
+    a: 'Listing agents type the subdivision by hand. One neighborhood can appear under its legal subdivision name (“PGA Resort Community 3”), its association name (“Burwick at PGA National”), a misspelling, or just “PGA National”. The listings on this site are matched by street address, neighborhood by neighborhood, so a home is not missed because of how it was typed.',
   },
 ]
 

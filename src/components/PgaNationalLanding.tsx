@@ -104,7 +104,7 @@ const COMPARE_ROWS: CompareRow[] = GUIDE_GROUPS.flatMap((group, i) =>
       sales: s.n,
       sizeMedian: size?.median ?? null,
       sizeText: size ? `${size.p10.toLocaleString('en-US')} to ${size.p90.toLocaleString('en-US')}` : 'Not available',
-      sizeNote: size ? `median ${size.median.toLocaleString('en-US')}${condo ? ', county total area' : ''}` : '',
+      sizeNote: size ? `median ${size.median.toLocaleString('en-US')}${condo ? ', total area' : ''}` : '',
       lotText: lot ? `${lot.p10.toFixed(2)} to ${lot.p90.toFixed(2)}, median ${lot.median.toFixed(2)}` : 'Condominium: no lot',
       golfWater: g.n.onGolf == null ? 'Condominium: no lot' : `${golfExposure(g.n)}; ${waterExposure(g.n)}`,
       gate: g.gateShort,
@@ -179,7 +179,7 @@ export default function PgaNationalLanding() {
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-report-gold-light">Golf community · Palm Beach Gardens, Florida</p>
           <h1 className="mt-3 font-serif text-5xl font-semibold leading-[1.05] text-white sm:text-6xl">{HUB_META.heading}</h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-white/90">
-            {NEIGHBORHOODS.length} neighborhoods around five golf courses, mapped from county records, with what is for sale in each today.
+            {NEIGHBORHOODS.length} neighborhoods around five golf courses, all mapped, with what is for sale in each today.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <a href="#listings" className={btnPrimary}>View Homes for Sale</a>
@@ -222,7 +222,7 @@ export default function PgaNationalLanding() {
             </ul>
             <p className="mt-3 text-xs leading-6 text-slate-500">
               The search site finds homes by the community name the listing agent typed, so it can miss a home entered under a neighborhood
-              or plat name. The cards above are matched by address and do not have that gap.
+              or subdivision name instead. The cards above are matched by street address, so they catch those too.
             </p>
           </div>
         </div>
@@ -269,7 +269,7 @@ export default function PgaNationalLanding() {
           <p className={eyebrow}>Community map</p>
           <h2 id="pga-map-h" className={h2}>Where each neighborhood is</h2>
           <p className={lead}>
-            Drawn from Palm Beach County parcels, road centerlines and waterbodies. All {GUIDE_LIST.length} neighborhoods are outlined in gold. Tap an
+            All {GUIDE_LIST.length} neighborhoods are outlined in gold. Tap an
             outline for its name and guide, or use the labels.
           </p>
           <div className="mt-8">
@@ -284,8 +284,8 @@ export default function PgaNationalLanding() {
           <p className={eyebrow}>Neighborhood guides</p>
           <h2 id="pga-guides" className={h2}>All {GUIDE_LIST.length} PGA National neighborhoods</h2>
           <p className={lead}>
-            {TOTAL_HOMES.toLocaleString('en-US')} homes in all. Each guide has that neighborhood’s own listings, its map, home sizes from
-            county records, 24 months of recorded sales, its gate and its association. They are grouped by home type.
+            {TOTAL_HOMES.toLocaleString('en-US')} homes in all. Each guide has that neighborhood’s own listings, its map, home sizes,
+            24 months of sales, its gate and its association. They are grouped by home type.
           </p>
           <nav aria-label="Jump to a home type" className="mt-5 flex flex-wrap gap-2">
             {GUIDE_GROUPS.map((group, i) => (
@@ -302,7 +302,7 @@ export default function PgaNationalLanding() {
                       <span className="font-serif text-xl font-semibold text-slate-900 group-hover:text-gold-700 sm:text-2xl">{g.n.name}</span>
                       <span className="mt-2 hidden text-sm leading-7 text-slate-600 sm:block">{g.tagline}</span>
                       <span className="mt-1 text-xs leading-5 text-slate-500 sm:mt-auto sm:pt-4">
-                        {g.n.homes} {g.noun ?? FORMS[formOf(g)].many} · built {yearsBuilt(g.n)} · median recorded sale {g.n.sales.median ? moneyShort(g.n.sales.median) : 'n/a'}
+                        {g.n.homes} {g.noun ?? FORMS[formOf(g)].many} · built {yearsBuilt(g.n)} · median sale {g.n.sales.median ? moneyShort(g.n.sales.median) : 'n/a'}
                         {g.n.sales.n < SMALL_SAMPLE ? ` (${g.n.sales.n} ${g.n.sales.n === 1 ? 'sale' : 'sales'})` : ''}
                       </span>
                       <span className="mt-3 hidden text-sm font-semibold text-gold-600 sm:block">{g.n.name} homes and guide →</span>
@@ -313,9 +313,9 @@ export default function PgaNationalLanding() {
             </div>
           ))}
           <p className="mt-8 max-w-3xl text-xs leading-6 text-slate-500">
-            Names follow the PGA Property Owners Association’s list. Home counts are county residential parcels and can differ slightly
+            Names follow the PGA Property Owners Association’s list. Home counts come from county property data and can differ slightly
             from an association’s own count. Devonshire, a life-care campus with its own gate, and the commercial parcels are inside PGA
-            National but are not listed. Grouping is ours, from the association’s description of each neighborhood and the county land use.
+            National but are not listed. Grouping is ours, based on the association’s description of each neighborhood and the kind of homes there.
           </p>
         </div>
       </section>
@@ -326,15 +326,15 @@ export default function PgaNationalLanding() {
           <p className={eyebrow}>Side by side</p>
           <h2 id="pga-compare" className={h2}>Compare the neighborhoods</h2>
           <p className={lead}>
-            Filter by home type or budget, then sort. Budgets go by the median of warranty deeds recorded from {REVIEWED.salesFrom} to{' '}
-            {REVIEWED.salesTo}. Sizes show the middle 80 percent of homes; condominium sizes are county total area, which is not the same
-            as area under air.
+            Filter by home type or budget, then sort. Budgets go by the median sale price from {REVIEWED.salesFrom} to{' '}
+            {REVIEWED.salesTo}. Sizes show the middle 80 percent of homes; condominium sizes are total area, which is not the same
+            as air-conditioned living space.
           </p>
           <PgaCompare rows={COMPARE_ROWS} groups={GUIDE_GROUPS.map((g) => g.label)} />
           <p className="mt-4 max-w-3xl text-xs leading-6 text-slate-500">
             Source: Palm Beach County parcel and Property Appraiser records read {REVIEWED.records}; gates and associations from the PGA
-            Property Owners Association and the City of Palm Beach Gardens. “Touch” means the lot shares a boundary with a golf course parcel
-            or a county-mapped lake or canal. A median from fewer than {SMALL_SAMPLE} sales describes those sales only.
+            Property Owners Association and the City of Palm Beach Gardens. “Touch” means the lot shares a property line with a golf course,
+            lake or canal. A median from fewer than {SMALL_SAMPLE} sales describes those sales only.
           </p>
           <InquiryLink type="neighborhood-match" className={`mt-6 ${btnPrimary}`}>Help Me Choose a Neighborhood</InquiryLink>
         </div>
