@@ -313,7 +313,7 @@ export default function BallenIslesLanding() {
               <h3 className="font-serif text-xl font-semibold text-slate-900">
                 “I found a house I like. Can I get the membership I want?”
               </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">What the club’s own material settles for every home:</p>
+              <p className="mt-3 text-sm leading-7 text-slate-600">What is true for every home:</p>
               <ul className="mt-3 space-y-3 text-sm leading-6 text-slate-700">
                 {MEMBERSHIP_ANSWER.settled.map((s) => <li key={s} className="flex gap-3">{bullet}<span>{s}</span></li>)}
               </ul>
@@ -321,7 +321,7 @@ export default function BallenIslesLanding() {
             <div className={card}>
               <h3 className="font-serif text-xl font-semibold text-slate-900">Ask the membership office before you offer</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                The club’s public material leaves these open. Get the answers for the specific address, in writing:
+                These depend on the home and the timing. Get the answers for the specific address, in writing:
               </p>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700">
                 {MEMBERSHIP_ANSWER.askFirst.map((q) => <li key={q}>{q}</li>)}
@@ -356,7 +356,7 @@ export default function BallenIslesLanding() {
           <p className={eyebrow}>33 neighborhoods</p>
           <h2 id="bi-neighborhoods" className={h2}>Which BallenIsles neighborhoods to tour</h2>
           <p className={lead}>
-            The club describes nearly 1,600 residences in 33 neighborhoods. Start with the kind of home, then the
+            There are nearly 1,600 homes in 33 neighborhoods. Start with the kind of home, then the
             setting. Every neighborhood below shares the same club and the same gates.
           </p>
 
@@ -412,7 +412,7 @@ export default function BallenIslesLanding() {
             </div>
           ))}
           <p className="mt-4 text-xs leading-6 text-slate-500">
-            Home counts, settings and locations as the club describes each neighborhood, read {REVIEWED.facts}.
+            Neighborhood details come from the club, checked {REVIEWED.facts}.
             Some descriptions are dated; confirm views and lot position for the specific home.
           </p>
 

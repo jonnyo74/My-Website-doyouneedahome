@@ -149,8 +149,8 @@ export default function CountryClubHub() {
           <p className={eyebrow}>Start here</p>
           <h2 id="cc-membership" className={h2}>Do you have to join the club?</h2>
           <p className={lead}>
-            This decides your budget and your options at resale. Each community is placed from a published source
-            or our own confirmation, as of {REVIEWED.facts}. Rules change, so get the answer for your address in writing.
+            This shapes your budget and your options at resale. Here is where each community stood as of{' '}
+            {REVIEWED.facts}. Rules change, so get the answer for your address in writing.
           </p>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {MEMBERSHIP_GROUPS.filter((g) => clubsInGroup(g.key).length > 0).map((g) => (
@@ -181,8 +181,8 @@ export default function CountryClubHub() {
           <p className={eyebrow}>Side by side</p>
           <h2 id="cc-compare" className={h2}>Location, membership, golf, boating and homes</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Scroll sideways on a phone. “No marina described” reports what we read; it does not rule out water access
-            at a particular home. We print no fees; ask and we will gather current ones.
+            Scroll sideways on a phone. “No club marina listed” does not rule out water access at a particular
+            home. Ask us and we will gather current fees.
           </p>
           <ScrollTable label="Country club community comparison" className="mt-6">
             <table className="w-full min-w-[60rem] border-collapse">

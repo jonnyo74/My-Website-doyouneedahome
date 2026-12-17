@@ -176,19 +176,19 @@ export interface Fact {
 }
 
 export const QUICK_FACTS: Fact[] = [
-  { label: 'Municipality', value: 'Town of Jupiter, Palm Beach County. Every parcel is inside the town limits.', source: 'County parcel records', url: URLS.papa },
+  { label: 'Municipality', value: 'Town of Jupiter, Palm Beach County. All of Admirals Cove is inside the town limits.', source: 'County parcel records', url: URLS.papa },
   { label: 'ZIP codes', value: '33477 on the East Side, 33458 in Golf Village', source: 'Club and association addresses; MLS listings' },
   { label: 'Land', value: 'The John D. and Catherine T. MacArthur Foundation offered the 727-acre tract, “Project 57”, in 1985', source: 'Club history', url: URLS.clubAbout },
   { label: 'Original developer', value: 'Ben Frankel, in partnership with Mutual Benefit Life Insurance', source: 'Club history', url: URLS.clubAbout },
   { label: 'Development began', value: '1986', source: 'Club history', url: URLS.clubAbout },
   { label: 'First residents', value: 'The winter season of 1987–88', source: 'Club history', url: URLS.clubAbout },
-  { label: 'Size today', value: `“Nearly 1,000 acres”, per the master association. Parcels platted as Admirals Cove total about ${COUNTS.acres} acres in county records, which leaves out roads and open water.`, source: 'Master POA; county parcel records', url: URLS.mpoaAbout },
-  { label: 'Residences', value: `893 homes, per the master association. County records show ${COUNTS.residences} improved residential parcels and ${COUNTS.vacant} vacant lots.`, source: 'Master POA; county parcel records', url: URLS.mpoaAbout },
+  { label: 'Size today', value: `“Nearly 1,000 acres”, per the master association. The home sites and club land add up to about ${COUNTS.acres} acres, not counting roads or open water.`, source: 'Master POA; county parcel records', url: URLS.mpoaAbout },
+  { label: 'Residences', value: `893 homes, per the master association. We count ${COUNTS.residences} built homes and ${COUNTS.vacant} vacant lots.`, source: 'Master POA; county parcel records', url: URLS.mpoaAbout },
   { label: 'Property types', value: `${COUNTS.eastHouses + COUNTS.gvHouses} single-family houses, ${COUNTS.eastCondos} condominium residences in four associations, ${COUNTS.gvTownhomes} townhomes`, source: 'County parcel records', url: URLS.papa },
   { label: 'Golf', value: '45 holes: the 18-hole East Course and three nines in Golf Village', source: 'Club', url: URLS.clubSports },
   { label: 'Clubhouses', value: 'The main clubhouse on the East Side (completed 1989) and a second at Golf Village', source: 'Club history; county parcel records', url: URLS.clubAbout },
   { label: 'Marina', value: 'A private club marina for vessels up to 165 feet. The club does not publish a slip count.', source: 'Club', url: URLS.clubAmenities },
-  { label: 'Homes on the canals', value: `${COUNTS.waterLots.eastHouses} of the ${COUNTS.waterLots.eastHousesTotal} East Side house lots adjoin the canal system or the Intracoastal. None in Golf Village do.`, source: 'Our measurement from county parcel and water maps' },
+  { label: 'Homes on the canals', value: `${COUNTS.waterLots.eastHouses} of the ${COUNTS.waterLots.eastHousesTotal} East Side house lots are on the canals or the Intracoastal. None in Golf Village do.`, source: 'Our measurement from county parcel and water maps' },
   { label: 'Navigable waterways', value: 'The club’s pages say 5.5 miles and 6 miles; the master association says seven', source: 'Club; Master POA', url: URLS.mpoa },
   { label: 'Security', value: 'Gated, with 24-hour security staff and a marine patrol on the waterway entrance, run by the master association', source: 'Master POA', url: URLS.mpoaSecurity },
   { label: 'Club ownership', value: 'An equity club since 1988. “Full member equity ownership began in November 1999.”', source: 'Club history', url: URLS.clubAbout },
@@ -206,7 +206,7 @@ export const SIDES: { row: string; east: string; golfVillage: string }[] = [
     golfVillage: 'West of Alternate A1A and the railway, north of Frederick Small Road. It has its own security post.',
   },
   {
-    row: 'Homes in county records',
+    row: 'Number of homes',
     east: `${COUNTS.eastHouses} houses and ${COUNTS.eastCondos} condominium residences`,
     golfVillage: `${COUNTS.gvHouses} houses and ${COUNTS.gvTownhomes} townhomes`,
   },
@@ -217,7 +217,7 @@ export const SIDES: { row: string; east: string; golfVillage: string }[] = [
   },
   {
     row: 'Boat access',
-    east: `${COUNTS.waterLots.eastHouses} house lots adjoin the canals or the Intracoastal. Harbor Home condominiums have their own, shorter, boat limits.`,
+    east: `${COUNTS.waterLots.eastHouses} house lots are on the canals or the Intracoastal. Harbor Home condominiums have their own, shorter, boat limits.`,
     golfVillage: 'None. The water here is golf course lakes. Dockage would be at the club marina, if available.',
   },
   {
@@ -237,7 +237,7 @@ export const SIDES: { row: string; east: string; golfVillage: string }[] = [
   },
   {
     row: 'Club membership',
-    east: 'Required (confirmed by John Oliver, December 4, 2026). Confirm the minimum category for the specific property, in writing, with the club',
+    east: 'Required. Ask the club to confirm the minimum category for the home you want, in writing',
     golfVillage: 'Required as well. Do not assume the terms match the East Side, or the home next door.',
   },
 ]
@@ -339,7 +339,7 @@ export const BRIDGES: { name: string; where: string; type: string; clearance: st
     where: 'Mile 1004.8, between the Intracoastal and the inlet',
     type: 'Drawbridge (bascule), replaced and accepted by the state in December 2025',
     clearance: 'NOAA’s Coast Pilot lists 38 feet. Florida DOT describes the new bridge as “up to 42 feet”.',
-    opens: 'Not on a fixed schedule in the federal rule we read. Confirm with the bridge tender.',
+    opens: 'No set opening times in the federal rule. Confirm with the bridge tender.',
   },
 ]
 
@@ -387,7 +387,7 @@ export const AMENITIES: { title: string; body: string }[] = [
   },
   {
     title: 'Dining',
-    body: 'Four venues named by the club: 27 West, Latitude, Marina Café and NEXT.',
+    body: 'Four places to eat: 27 West, Latitude, Marina Café and NEXT.',
   },
   {
     title: 'Private hotel',
@@ -400,7 +400,7 @@ export const AMENITIES: { title: string; body: string }[] = [
 export const DUE_DILIGENCE: { title: string; body: string; link?: { label: string; url: string } }[] = [
   {
     title: 'Flood zone and elevation',
-    body: `On the county’s copy of FEMA’s flood layer, the centre of ${FLOOD.eastX} East Side residential parcels falls in zone X, ${FLOOD.eastShaded} in shaded X (the 0.2 percent annual chance area) and ${FLOOD.eastAE + FLOOD.eastVE} in a special flood hazard area. Every Golf Village parcel is in zone X or outside the mapped hazard area. That is the middle of the lot. A waterfront lot’s seawall, dock and rear yard can sit in a different zone from the house, and the current maps took effect December 20, 2024. Look up the address and ask the seller for an elevation certificate.`,
+    body: `On the East Side, ${FLOOD.eastX} home lots are in FEMA flood zone X at their center, ${FLOOD.eastShaded} are in shaded X (a 0.2 percent yearly chance of flooding) and ${FLOOD.eastAE + FLOOD.eastVE} are in a higher-risk flood area. Every Golf Village lot is in zone X or outside the mapped hazard area. Those readings are for the middle of each lot. A waterfront lot’s seawall, dock and rear yard can sit in a different zone from the house, and the current maps took effect December 20, 2024. Look up the address and ask the seller for an elevation certificate.`,
     link: { label: 'FEMA flood map, search by address', url: URLS.fema },
   },
   {
@@ -427,7 +427,7 @@ export const DUE_DILIGENCE: { title: string; body: string; link?: { label: strin
   },
   {
     title: 'Renovation and rebuilding',
-    body: 'The master association runs architectural design review, and the Town of Jupiter issues the permits under the Admirals Cove planned unit development. If you are buying to renovate or rebuild, read the design standards and talk to both before the inspection period ends.',
+    body: 'The master association runs architectural design review, and the Town of Jupiter issues the permits under the rules for the Admirals Cove development. If you are buying to renovate or rebuild, read the design standards and talk to both before the inspection period ends.',
   },
   {
     title: 'Leasing, guests and pets',
@@ -521,7 +521,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is club membership mandatory in Admirals Cove?',
-    a: 'Yes. Membership in The Club at Admirals Cove is required with a purchase, as John Oliver confirmed on December 4, 2026. The club’s public pages we read do not set out the minimum category, the deadline to join or any exceptions. Ask the membership office to put what applies to the specific property in writing before you sign a contract.',
+    a: 'Yes. When you buy here, you join The Club at Admirals Cove. The club’s public pages do not spell out the minimum category, the deadline to join or any exceptions, so ask the membership office to put what applies to your home in writing before you sign a contract.',
   },
   {
     q: 'How much does Admirals Cove membership cost?',
@@ -565,7 +565,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What insurance should a buyer plan for?',
-    a: 'Homeowners, windstorm and flood. Most parcels are in flood zone X at their centre, where a lender may not require flood insurance, but a waterfront lot is still beside tidal water. Get quotes during the inspection period, with a wind mitigation report and an elevation certificate in hand.',
+    a: 'Homeowners, windstorm and flood. Most home lots are in flood zone X at the middle of the lot, where a lender may not require flood insurance, but a waterfront lot is still beside tidal water. Get quotes during the inspection period, with a wind mitigation report and an elevation certificate in hand.',
   },
   {
     q: 'Can guests stay in the private hotel?',

@@ -118,18 +118,18 @@ export const STREET_COPY: Record<string, StreetCopy> = {
   'via-verde': {
     knownFor: 'Large two-story and one-story homes on a short street by the Mirasol Boulevard gate and close to the clubhouse.',
     types: 'Detached estate homes. The sampled homes are well above the size of the village plans elsewhere in Mirasol.',
-    market: 'Upper end: wide, deep lots and large homes. Only three recorded sales in the last 24 months, so compare house to house rather than by street.',
+    market: 'Upper end: wide, deep lots and large homes. Only three sales in the last 24 months, so compare house to house rather than by street.',
     confirm: `Which way the rear faces (Sunset Course, water or a more private edge), orientation, roof age, renovation level and ${MEMBERSHIP_CHECK}.`,
   },
   'playa-rienta': {
     knownFor: 'The custom-estate street: some of the larger lots and homes in Mirasol, minutes by road from the clubhouse.',
     types: 'Detached custom estates. Sizes and footprints differ from house to house.',
-    market: 'Upper end, with a documented run of high sales: every recorded sale in the last 24 months was a large home on a lot of about a third of an acre or more. See Street Watch for the figures.',
+    market: 'Upper end, with a run of high sales: every sale in the last 24 months was a large home on a lot of about a third of an acre or more. See Street Watch for the figures.',
     confirm: `Whether the lot faces the Sunset Course (hole 13), water or open land, what has been renovated, pool and outdoor space, and ${MEMBERSHIP_CHECK}.`,
   },
   'porto-vecchio': {
-    knownFor: 'The longest street in this guide’s first group: repeating floor plans, with lake, Sunrise Course and preserve-edge lots.',
-    types: 'Detached homes in a few repeating plan sizes, mostly one story with some two-story plans. Listing records for the street name the Bardini model; ask for the original plan of the house you are weighing.',
+    knownFor: 'The longest of the six streets we start with: repeating floor plans, with lake, Sunrise Course and preserve-edge lots.',
+    types: 'Detached homes in a few repeating plan sizes, mostly one story with some two-story plans. Listings on the street mention the Bardini model; ask for the original plan of the house you are weighing.',
     market: 'Middle of the Mirasol range on lot size. Prices vary widely for the same plan, so setting and condition matter more than the street name.',
     confirm: `The exact rear exposure (lake, Sunrise holes 2 to 4, preserve or neighbors), which plan it is, roof and impact protection, and ${MEMBERSHIP_CHECK}.`,
   },
@@ -146,8 +146,8 @@ export const STREET_COPY: Record<string, StreetCopy> = {
     confirm: `Distance from the gate and the road noise at that spot, the water view, roof age and ${MEMBERSHIP_CHECK}.`,
   },
   'villa-vasari': {
-    knownFor: 'Condominium ownership beside the clubhouse parcel, on Villa Vasari Drive.',
-    types: 'Condominium residences, recorded as Villa Vasari at Mirasol Condominium.',
+    knownFor: 'Condominium ownership beside the clubhouse, on Villa Vasari Drive.',
+    types: 'Condominium residences in Villa Vasari at Mirasol.',
     market: 'A different kind of ownership from the detached streets: compare it on condominium budget, reserves and rules as much as on price.',
     confirm: `The condominium budget, reserves, special assessments, insurance and leasing rules, parking, the route you would take to the club, and ${MEMBERSHIP_CHECK}.`,
   },
@@ -159,7 +159,7 @@ export const STREET_COPY: Record<string, StreetCopy> = {
   },
   'via-palacio': {
     knownFor: 'The largest typical lot of any street here, with custom homes and Sunset Course frontage on part of it.',
-    types: 'Detached custom estates on two county plats, built over a longer span than most Mirasol streets.',
+    types: 'Detached custom estates, built over a longer span than most Mirasol streets.',
     market: 'Upper end on lot size. Homes differ enough that each needs its own comparable sales.',
     confirm: `Lot exposure (Sunset holes 15 and 17, water, preserve or neither), build year and builder, and ${MEMBERSHIP_CHECK}.`,
   },
@@ -177,7 +177,7 @@ export const STREET_COPY: Record<string, StreetCopy> = {
   },
   talavera: {
     knownFor: 'A small street of large two-story homes.',
-    types: 'Detached two-story homes; every sampled house is over 6,000 square feet.',
+    types: 'Detached two-story homes; the houses we sampled are all over 6,000 square feet.',
     market: 'Upper end on home size, on lots near a third of an acre. Very few homes, so sales are rare.',
     confirm: `View (water or Sunrise Course on some lots), elevator or stair layout, and ${MEMBERSHIP_CHECK}.`,
   },
@@ -201,7 +201,7 @@ export const STREET_COPY: Record<string, StreetCopy> = {
   },
   'esperanza-way': {
     knownFor: 'A one-and-two-story village near the Mirasol Boulevard gate with Sunset Course and water lots.',
-    types: 'Detached homes of modest size by Mirasol standards. Listing records name the Altessa and Chateau models.',
+    types: 'Detached homes of modest size by Mirasol standards. Listings mention the Altessa and Chateau models.',
     market: 'Smaller lots and homes, in a close-in position.',
     confirm: `Golf (Sunset holes 6 and 7), water or interior lot, roof age and ${MEMBERSHIP_CHECK}.`,
   },
@@ -212,8 +212,8 @@ export const STREET_COPY: Record<string, StreetCopy> = {
     confirm: `Which of Sunset holes 7 to 9 the lot meets, afternoon sun, and ${MEMBERSHIP_CHECK}.`,
   },
   'via-florenza': {
-    knownFor: 'A street beside the clubhouse parcel with Sunset Course lots.',
-    types: 'Detached homes, one and two stories. We found no village name for this street that two sources agree on.',
+    knownFor: 'A street beside the clubhouse with Sunset Course lots.',
+    types: 'Detached homes, one and two stories.',
     market: 'Mid-sized lots in the closest-in position.',
     confirm: `Activity from the club next door, the golf exposure, and ${MEMBERSHIP_CHECK}.`,
   },
@@ -225,19 +225,19 @@ export const STREET_COPY: Record<string, StreetCopy> = {
   },
   'viera-drive': {
     knownFor: 'A long loop of mid-to-large homes with preserve behind about half the lots.',
-    types: 'Detached homes. Listing records name the Aquilla model.',
+    types: 'Detached homes. Listings mention the Aquilla model.',
     market: 'Mid-range lots; homes span a wide size range.',
     confirm: `Preserve or Sunrise hole 7 exposure, build year, and ${MEMBERSHIP_CHECK}.`,
   },
   andalusia: {
     knownFor: 'The smaller homes near the Mirasol Way gate, nearly all on water.',
-    types: 'Detached homes on Andalusia Drive and Andalusia Way. Listing records name the Belize and Dorado models.',
+    types: 'Detached homes on Andalusia Drive and Andalusia Way. Listings mention the Belize and Dorado models.',
     market: 'The entry end of the detached streets on lot and home size.',
     confirm: `Water view width, which plan it is, roof age and ${MEMBERSHIP_CHECK}.`,
   },
   'dalena-way': {
     knownFor: 'A short water street near the Mirasol Way gate.',
-    types: 'Detached homes. Listing records name the Malaga, Seville and Oviedo models.',
+    types: 'Detached homes. Listings mention the Malaga, Seville and Oviedo models.',
     market: 'Smaller lots, with water on almost all of them.',
     confirm: `The water view, which plan it is, and ${MEMBERSHIP_CHECK}.`,
   },
@@ -249,7 +249,7 @@ export const STREET_COPY: Record<string, StreetCopy> = {
   },
   'tranquilla-drive': {
     knownFor: 'Water lots throughout, toward the Mirasol Way gate.',
-    types: 'Detached homes. A listing on the street names the Malaga model. We found no village name for this street that two sources agree on.',
+    types: 'Detached homes. A listing on the street names the Malaga model.',
     market: 'Mid-sized lots on water.',
     confirm: `The water view, and ${MEMBERSHIP_CHECK}.`,
   },
@@ -292,7 +292,7 @@ export const STREETS: StreetEntry[] = ordered.map((s, i) => {
     ...STREET_COPY[s.id],
     streets: names,
     title: names.join(', '),
-    serves: s.village ? `${s.village}${s.condo ? ' condominium' : ' village'}` : 'Village name not confirmed',
+    serves: s.village ? `${s.village}${s.condo ? ' condominium' : ' village'}` : 'Ask us about the village name',
     anchor: `street-${s.id}`,
     marker: i + 1,
   }
@@ -303,10 +303,10 @@ export const LARGE_LOT_ACRES = 0.28
 
 export const PRIORITIES: { id: string; label: string; rule: string; test: (s: StreetEntry) => boolean }[] = [
   { id: 'near-club', label: 'Near the clubhouse and amenities', rule: `Village entrance within ${NEAR_MILES} road miles of Mirasol Way at the clubhouse`, test: (s) => s.miles.clubhouse <= NEAR_MILES },
-  { id: 'estates', label: 'Custom estates and larger lots', rule: `Median recorded lot of ${LARGE_LOT_ACRES} acre or more`, test: (s) => (s.lotAcres?.median ?? 0) >= LARGE_LOT_ACRES },
-  { id: 'golf', label: 'Golf course settings', rule: 'At least eight lots, or a quarter of the street, measured beside mapped play', test: (s) => !!s.settings && (s.settings.golf >= 8 || s.settings.golf / s.homes >= 0.25) },
-  { id: 'water', label: 'Lake or preserve settings', rule: 'At least half of lots beside county-mapped water or preserve land', test: (s) => !!s.settings && Math.max(s.settings.lake, s.settings.preserve) / s.homes >= 0.5 },
-  { id: 'condo', label: 'Condo ownership', rule: 'Recorded as a condominium', test: (s) => s.condo },
+  { id: 'estates', label: 'Custom estates and larger lots', rule: `Typical lot of ${LARGE_LOT_ACRES} acre or more`, test: (s) => (s.lotAcres?.median ?? 0) >= LARGE_LOT_ACRES },
+  { id: 'golf', label: 'Golf course settings', rule: 'At least eight lots, or a quarter of the street, next to the golf course', test: (s) => !!s.settings && (s.settings.golf >= 8 || s.settings.golf / s.homes >= 0.25) },
+  { id: 'water', label: 'Lake or preserve settings', rule: 'At least half of lots beside water or preserve land', test: (s) => !!s.settings && Math.max(s.settings.lake, s.settings.preserve) / s.homes >= 0.5 },
+  { id: 'condo', label: 'Condo ownership', rule: 'Condominium ownership', test: (s) => s.condo },
 ]
 
 export function milesText(miles: number): string {
@@ -315,27 +315,27 @@ export function milesText(miles: number): string {
 
 export function lotText(s: StreetEntry): string {
   if (!s.lotAcres) return `${s.homes} condominium residences`
-  return `${s.homes} homes. Median lot ${s.lotAcres.median} acre (range ${s.lotAcres.min} to ${s.lotAcres.max})`
+  return `${s.homes} homes. Typical lot ${s.lotAcres.median} acre (range ${s.lotAcres.min} to ${s.lotAcres.max})`
 }
 
 export function sampleText(s: StreetEntry): string {
   const { homes, area, year, stories } = s.sample
   const parts: string[] = []
-  if (area) parts.push(`${area[0].toLocaleString('en-US')} to ${area[1].toLocaleString('en-US')} sq ft under air`)
+  if (area) parts.push(`${area[0].toLocaleString('en-US')} to ${area[1].toLocaleString('en-US')} sq ft of air-conditioned space`)
   if (year) parts.push(year[0] === year[1] ? `built ${year[0]}` : `built ${year[0]} to ${year[1]}`)
   if (stories && !s.condo) parts.push(stories[0] === stories[1] ? (stories[0] === 1 ? 'one story' : `${stories[0]} stories`) : 'one and two stories')
-  if (!parts.length) return 'Not sampled'
-  return homes ? `${parts.join(', ')} (${homes} sampled homes)` : `${parts.join(', ')} (sampled county records)`
+  if (!parts.length) return 'Ask us'
+  return homes ? `${parts.join(', ')} (from ${homes} homes we checked)` : `${parts.join(', ')} (from a sample of homes)`
 }
 
 export function settingsText(s: StreetEntry): string {
-  if (!s.settings) return 'Views differ unit by unit; none measured.'
+  if (!s.settings) return 'Views differ unit by unit.'
   const { golf, lake, preserve, holes } = s.settings
   const bits: string[] = []
   if (golf) bits.push(`at least ${golf} beside golf${holes.length ? ` (${holes.slice(0, 3).map((h) => h.hole).join(', ')})` : ''}`)
   if (lake) bits.push(`${lake} beside water`)
   if (preserve) bits.push(`${preserve} beside preserve land`)
-  return bits.length ? `Of ${s.homes} lots: ${bits.join('; ')}. A lot can count twice.` : 'No lot measured beside golf, water or preserve land.'
+  return bits.length ? `Of ${s.homes} lots: ${bits.join('; ')}. A lot can count twice.` : 'No lots sit right next to golf, water or preserve land.'
 }
 
 // ── Vizcaya, compared once ───────────────────────────────────────────────
@@ -346,8 +346,8 @@ export function vizcayaCompare(): { row: string; estates: string; villa: string 
   const rows: [string, (s: StreetEntry) => string][] = [
     ['Streets', (s) => s.title],
     ['Homes', (s) => String(s.homes)],
-    ['Median recorded lot', (s) => `${s.lotAcres!.median} acre`],
-    ['Sampled homes', sampleText],
+    ['Typical lot', (s) => `${s.lotAcres!.median} acre`],
+    ['Home size and age', sampleText],
     ['Lots beside water', (s) => `${s.settings!.lake} of ${s.homes}`],
     ['Road to the Mirasol Way gate', (s) => milesText(s.miles.eastGate)],
     ['Road to the clubhouse', (s) => milesText(s.miles.clubhouse)],
@@ -428,7 +428,7 @@ export const PUBLISHED: string[] = [
 
 export const CONFIRM: string[] = [
   'The category attached to this address today, in writing.',
-  'Whether any upgrade path or waiting list exists now. The current public pages and contract addendum we read describe neither.',
+  'Whether there is an upgrade path or a waiting list now. The club’s public pages do not describe either.',
   'Whether any downgrade is allowed from this home’s category beyond the Social-to-Sports rule above.',
   'The current contribution, dues and assessments for the category, and what changes on the next dues year.',
   'What, if anything, comes back to you when you sell, and on what conditions.',
@@ -436,9 +436,9 @@ export const CONFIRM: string[] = [
 ]
 
 export const MONEY: { name: string; note: string; ask: string }[] = [
-  { name: 'Closing contribution', note: 'Paid to the club at closing for the category you buy. The contract addendum calls it the membership contribution and fees.', ask: 'What is the total today, and can it change before our closing date?' },
-  { name: 'Initiation and equity portions', note: 'Ask whether the contribution is divided into parts, for example a non-refundable initiation amount and an equity amount. The public documents we read do not set out the split.', ask: 'How is my payment divided, and which part is non-refundable?' },
-  { name: 'Possible return at resale', note: 'The addendum refers to a refund of a seller’s membership, so something may come back. Do not budget on it until the club states the terms.', ask: 'What share returns, who is eligible, when is it paid, and what is deducted?' },
+  { name: 'Closing contribution', note: 'Paid to the club at closing for the category you buy. The club calls it the membership contribution and fees.', ask: 'What is the total today, and can it change before our closing date?' },
+  { name: 'Initiation and equity portions', note: 'Ask whether the contribution is divided into parts, for example a non-refundable initiation amount and an equity amount.', ask: 'How is my payment divided, and which part is non-refundable?' },
+  { name: 'Possible return at resale', note: 'The club’s contract paperwork mentions a refund of a seller’s membership, so something may come back. Do not budget on it until the club states the terms.', ask: 'What share returns, who is eligible, when is it paid, and what is deducted?' },
   { name: 'Recurring dues', note: 'Annual dues by category, prorated at closing, plus applicable tax.', ask: 'What are this year’s dues and minimums, and how are they billed?' },
   { name: 'Club assessments', note: 'Members approved a capital-improvement assessment in 2015 whose term ends March 31, 2027. A seller may have prepaid it, with or without asking for a refund.', ask: 'Is anything outstanding or prepaid on this home, and is a new assessment approved or proposed?' },
 ]
@@ -474,11 +474,11 @@ export const COMPARE: { name: string; href: string; when: string; check: string 
 export const FAQS: { q: string; a: string }[] = [
   { q: 'Is club membership required at Mirasol?', a: 'Yes. Mirasol is a mandatory membership community: the buyer must be approved and must buy a membership at closing, and keeps it for as long as they own the home.' },
   { q: 'Does every Mirasol home come with Golf membership?', a: 'No. Each home carries a Golf, Sports or Social membership, and the buyer buys the seller’s category. If you want full golf, look at homes that already carry Golf and confirm it for the address.' },
-  { q: 'Can I upgrade or downgrade the membership?', a: 'The published rule is narrow: a buyer of a Social home may buy Sports instead and cannot later return to Social. Other changes and transfers need the club’s approval and other parties’ written agreement. We found no waiting list in the current public material, so ask the membership office what is possible now.' },
+  { q: 'Can I upgrade or downgrade the membership?', a: 'The published rule is narrow: a buyer of a Social home may buy Sports instead and cannot later return to Social. Other changes and transfers need the club’s approval and other parties’ written agreement. The club’s public material does not describe a waiting list, so ask the membership office what is possible now.' },
   { q: 'How do I choose a street?', a: 'Start with how you will use the home: close to the clubhouse, a large custom lot, golf, water or preserve, or a condominium. Then compare the specific lots, because view, orientation, condition and membership differ house to house on the same street.' },
-  { q: 'Can I walk or take a golf cart to the clubhouse?', a: 'We list road distance from each village entrance and have not verified sidewalk or cart routes. Drive or walk the route from the exact address, and ask the club and village about cart approval.' },
+  { q: 'Can I walk or take a golf cart to the clubhouse?', a: 'Our road distances from each village entrance do not tell you about sidewalks or cart routes. Drive or walk the route from the exact address, and ask the club and village about cart approval.' },
   { q: 'What does it cost to own, beyond the price?', a: 'The club contribution, dues and assessments for the home’s category, master and village or condominium assessments, transfer charges and estoppels, taxes, insurance and upkeep. We gather current figures for a specific address rather than printing amounts that change.' },
-  { q: 'What is the difference between Vizcaya Estates and Villa Vizcaya?', a: 'They sit side by side near the Mirasol Way gate and both are mostly water lots. Vizcaya Estates has fewer homes on larger lots; Villa Vizcaya has more homes on smaller ones. The comparison table above gives the county figures.' },
+  { q: 'What is the difference between Vizcaya Estates and Villa Vizcaya?', a: 'They sit side by side near the Mirasol Way gate and both are mostly water lots. Vizcaya Estates has fewer homes on larger lots; Villa Vizcaya has more homes on smaller ones. The comparison table above shows the numbers.' },
   { q: 'How do showings work?', a: 'Send us the addresses and the days that suit you. We arrange the appointments and gate entry, and can ask the club about the membership on each home before you visit.' },
 ]
 

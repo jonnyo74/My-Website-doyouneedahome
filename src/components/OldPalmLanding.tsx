@@ -232,7 +232,7 @@ export default function OldPalmLanding() {
           <p className={eyebrow}>Live MLS feed</p>
           <h2 id="op-listings" className={h2}>Old Palm homes for sale</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Limited to the community and plat names the MLS uses for Old Palm, newest listings first, so other Palm Beach
+            These are the homes the MLS lists in Old Palm, newest first. Other Palm Beach
             Gardens homes are left out.
           </p>
           <ul className="mt-5 flex flex-wrap gap-3">
@@ -288,7 +288,7 @@ export default function OldPalmLanding() {
           <p className={eyebrow}>Community map</p>
           <h2 id="op-map" className={h2}>The Old Palm community map</h2>
           <p className={lead}>
-            Lots, streets, lakes and golf-club land from county records, colored by residential collection. Pick a
+            See how the streets, lakes and golf fit together, with each residential collection in its own color. Pick a
             collection to jump to its guide.
           </p>
           <ul className="mt-5 flex flex-wrap gap-3" aria-label="Jump to a residential collection">
@@ -320,7 +320,7 @@ export default function OldPalmLanding() {
                 />
               </div>
               <figcaption className="mt-3 text-xs leading-6 text-slate-500">
-                Drawn from Palm Beach County parcel, road and water data. Approximate, not a survey; no owners or homes are
+                Drawn from Palm Beach County map data. Approximate, not a survey; no owners or homes are
                 identified. <ExtLink href={MAP.src} {...ext} className={textLink}>Open the map full screen ↗</ExtLink>
               </figcaption>
             </figure>
@@ -343,8 +343,8 @@ export default function OldPalmLanding() {
           <p className={eyebrow}>Residential collections</p>
           <h2 id="op-neighborhoods" className={h2}>Golf, Isle, Grand and Custom Estates</h2>
           <p className={lead}>
-            Lot counts and sizes are from county records. Home sizes are the club’s descriptions. No two homes are alike, so
-            treat the checklist as part of the tour.
+            Home sizes are the club’s descriptions. No two homes are alike, so bring the checklist with you on the
+            tour.
           </p>
           <div className="mt-10 space-y-12">
             {COLLECTIONS.map((c, i) => (
@@ -354,7 +354,7 @@ export default function OldPalmLanding() {
                   <h3 className={h3}>{c.name}</h3>
                   <p className="mt-3 text-sm leading-7 text-slate-700">{c.about}</p>
                   <dl className="mt-4 space-y-2 text-sm leading-6">
-                    <div><dt className="inline font-semibold text-slate-900">Lots (county): </dt><dd className="inline text-slate-600">{c.lots}, {c.countyAcres}</dd></div>
+                    <div><dt className="inline font-semibold text-slate-900">Homesites: </dt><dd className="inline text-slate-600">{c.lots}, {c.countyAcres}</dd></div>
                     <div><dt className="inline font-semibold text-slate-900">Club describes: </dt><dd className="inline text-slate-600">{c.clubSays}</dd></div>
                     <div><dt className="inline font-semibold text-slate-900">Streets (our match): </dt><dd className="inline text-slate-600">{c.streets}</dd></div>
                   </dl>
@@ -380,7 +380,7 @@ export default function OldPalmLanding() {
               <table className="w-full min-w-[40rem]">
                 <caption className="sr-only">Old Palm residential streets: collection, lot count, lot sizes and position</caption>
                 <thead className="bg-slate-100">
-                  <tr>{['Street', 'Collection', 'Lots', 'Acres (median)', 'Position'].map((x) => <th key={x} scope="col" className={th}>{x}</th>)}</tr>
+                  <tr>{['Street', 'Collection', 'Lots', 'Acres (typical)', 'Position'].map((x) => <th key={x} scope="col" className={th}>{x}</th>)}</tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 bg-white">
                   {STREETS.map((s) => (
@@ -512,7 +512,7 @@ export default function OldPalmLanding() {
                   <div key={s.size + s.who} className="py-2.5"><dt className="font-semibold text-slate-900">{s.size}</dt><dd className="text-slate-600">{s.who}</dd></div>
                 ))}
               </dl>
-              <p className="mt-2 text-xs leading-5 text-slate-500">None of them defines what is measured, so we do not pick one.</p>
+              <p className="mt-2 text-xs leading-5 text-slate-500">Each may count different space, so ask to walk through it on a tour.</p>
             </div>
           </div>
 
@@ -576,8 +576,8 @@ export default function OldPalmLanding() {
       {/* Due diligence */}
       <section id="due-diligence" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="op-diligence">
         <div className={wrap}>
-          <p className={eyebrow}>Buyer due diligence</p>
-          <h2 id="op-diligence" className={h2}>What to verify before you buy</h2>
+          <p className={eyebrow}>Before you buy</p>
+          <h2 id="op-diligence" className={h2}>What to check before you buy</h2>
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {DUE_DILIGENCE.map((d) => (
               <div key={d.group} className={card}>
@@ -590,7 +590,7 @@ export default function OldPalmLanding() {
           <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">Add each of these for the specific address before you make an offer:</p>
           <Bullets items={COST_BUDGET} className="mt-4 max-w-3xl" />
           <p className="mt-4 text-sm leading-7 text-slate-600">
-            Look up a parcel’s record on the <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>.
+            Look up any home on the <ExtLink href={URLS.papa} {...ext} className={textLink}>Property Appraiser’s site ↗</ExtLink>.
             This is a checklist, not legal, insurance, tax or financial advice.
           </p>
         </div>

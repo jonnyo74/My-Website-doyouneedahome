@@ -137,10 +137,10 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
 
 /** Stated plainly on the page: what we looked for and could not confirm. */
 export const NOT_VERIFIED: string[] = [
-  'The written terms of the membership requirement. Membership is required with an Ibis home (confirmed by John Oliver, December 4, 2026), but no club page we could read prints the rule with its exceptions. Get it in writing for the address.',
+  'The written terms of the membership requirement. Membership is required with an Ibis home (confirmed by John Oliver, December 4, 2026), but ask for the written rule and any exceptions for the address.',
   'Whether a buyer may choose any of the three categories with any home, whether there is a wait for either golf category, and the rules and cost of moving between categories. The fee schedule we read says only to check with Membership on the availability of golf memberships.',
-  'How the capital plan is paid for beyond what the fee schedule shows. The schedule effective April 1, 2026 carries a monthly capital improvement assessment line. The club’s plan brochure is published as an online flipbook that we could not read by machine, so its funding pages are not reflected here. Ask the club whether any further assessment is approved or proposed.',
-  'The Tradition Course renovation dates. The club and its January 2026 release name Nicklaus Design and the scope. One undated article gives 2027. No closing or reopening date is published.',
+  'How the capital plan is paid for beyond what the fee schedule shows. The schedule effective April 1, 2026 carries a monthly capital improvement assessment line. Ask the club whether any further assessment is approved or proposed.',
+  'The Tradition Course renovation dates. The club and its January 2026 release name Nicklaus Design and the scope. One undated article gives 2027. Ask the club when it will close and reopen.',
   'The year the Heritage Course renovation was completed.',
   'The total size of the property and the number of residences. The club says 2,000 acres. The developer’s site says 1,900 acres and 1,870 residences plus 234 apartments. County parcel records show the homes counted on this page.',
   'The clubhouse size: 120,000 square feet on the club’s awards site, about 80,000 in the club’s 2015 release, 76,000 on the contractor’s project page.',
@@ -289,7 +289,7 @@ export const MEMBERSHIP_TABLE: { row: string; cells: Record<Cat, string> }[] = [
 
 export const MEMBERSHIP_ANSWER: { settled: string[]; askFirst: string[] } = {
   settled: [
-    'Membership is required with an Ibis home. John Oliver confirmed the requirement on December 4, 2026, and listing agents mark Ibis homes “membership required” in the MLS.',
+    'Membership is required with an Ibis home, and listing agents mark Ibis homes “membership required” in the MLS.',
     'There are three categories. The difference is golf: Premier Golf includes greens fees and books a day earlier; Signature Golf pays per round; Tennis carries no member golf. Dining, fitness, spa, pools and the social calendar come with all three.',
     'There is no “social” or “sports” category on the club’s current page. Older articles and listings that mention one are out of date.',
     'The club is owned by its members, so the members vote on large projects and pay for them. That is how the current capital plan was approved.',
@@ -330,7 +330,7 @@ export const CAPITAL_PLAN = {
     { name: 'Golf', detail: 'A renovation of the Tradition Course by Nicklaus Design, described as drawing on the work of Seth Raynor' },
     { name: 'Clubhouse', detail: 'Main clubhouse interiors, the first phase under construction' },
   ],
-  earlier: 'The club also cites more than $30 million in recent improvements. It does not itemise them. On the public record: the Legend Course renovation (reopened December 2017), the Heritage Course renovation, and a 2021 project reported at $15 million that included the practice facility.',
+  earlier: 'The club also cites more than $30 million in recent improvements. Known projects include the Legend Course renovation (reopened December 2017), the Heritage Course renovation, and a 2021 project reported at $15 million that included the practice facility.',
   buyer: [
     'Construction affects daily life for a while. Ask which venues are closed or relocated this season and next.',
     'Ask when the Tradition Course closes and reopens. With one of three courses shut, tee times tighten on the other two.',
@@ -385,12 +385,12 @@ export const COURSES: Course[] = [
     yards: '7,130',
     rating: '74.8 / 139',
     character: 'A links-style course through the newer, southern neighborhoods.',
-    history: 'Scheduled for a renovation by Nicklaus Design under the capital plan. No closing or reopening date is published.',
+    history: 'Scheduled for a renovation by Nicklaus Design under the capital plan. Ask the club when it will close and reopen.',
   },
 ]
 
 export const GOLF_NOTE =
-  'The club calls itself the only private club in the world with three courses designed by three members of the Nicklaus family. That is the club’s claim; we have not checked every club in the world.'
+  'The club calls itself the only private club in the world with three courses designed by three members of the Nicklaus family. That is the club’s own claim.'
 
 export const PRACTICE = {
   facility: 'A double-ended range, three short-game areas and a fitting studio with FlightScope and SAM PuttLab, plus Toptracer on the range. The club gives its size as 20 acres; Golf Course Architecture reported 19 when Nicklaus Design built it in 2021.',
@@ -403,7 +403,7 @@ export const CLUB_LIFE: { name: string; body: string; open?: string }[] = [
   {
     name: 'Clubhouse and dining',
     body: 'Four places to eat: Panache for fine dining, The Pub and its terrace, Amici Ristorante by the pool, and The Atrium with its lounge. The plan adds a casual venue.',
-    open: 'Three sizes are in print for the clubhouse: 120,000 square feet (the club’s awards site), about 80,000 (the club’s 2015 release) and 76,000 (the contractor). We show all three.',
+    open: 'You will see three sizes for the clubhouse: 120,000 square feet (the club’s awards site), about 80,000 (the club’s 2015 release) and 76,000 (the contractor).',
   },
   {
     name: 'The CORE: fitness, spa and pools',
@@ -461,26 +461,26 @@ export const TRADE_OFFS: { title: string; body: string }[] = [
 // Everything else in a directory card is generated from county data.
 
 export const NEIGHBORHOOD_NOTES: Record<string, string> = {
-  'egret-lakes': 'Shares one association with Egret Meadows and Egret Pointe: the county roll shows a single Egret homeowners association owning the common land of all three.',
-  'egret-meadows': 'Shares one association with Egret Lakes and Egret Pointe. The MLS usually spells it “Egret Meadow”.',
-  'egret-pointe': 'Shares one association with Egret Lakes and Egret Meadows. County street records spell it “Egret Point”.',
+  'egret-lakes': 'Shares one association with Egret Meadows and Egret Pointe: a single Egret homeowners association owns the shared land of all three.',
+  'egret-meadows': 'Shares one association with Egret Lakes and Egret Pointe. Listings usually spell it “Egret Meadow”.',
+  'egret-pointe': 'Shares one association with Egret Lakes and Egret Meadows. You may also see it spelled “Egret Point”.',
   'ibis-isle': 'Often written “Ibis Isles”. It has its own homeowners association, separate from Ibis Lakes next door on the same boulevard.',
-  'eagles-isle': 'The smallest neighborhood and the largest typical lot. Written “Eagle Isle” on the association’s own records.',
+  'eagles-isle': 'The smallest neighborhood and the largest typical lot. The association writes it “Eagle Isle”.',
   'the-grande': 'The largest neighborhood by home count, on Grande Boulevard and Sand Pine Lane.',
-  'the-preserve': 'The south end, on Wildcat Run, Audubon Trace and Otter Drive, beside City of West Palm Beach preserve land. A few lots are still vacant on the county roll.',
-  'the-woodlands': 'The newest homes in the sample, some built in the 2020s.',
+  'the-preserve': 'The south end, on Wildcat Run, Audubon Trace and Otter Drive, beside City of West Palm Beach preserve land. A few lots are still vacant.',
+  'the-woodlands': 'The newest of the homes we sampled, some built in the 2020s.',
   'orchid-reserve': 'A condominium. Ask for the association’s budget, reserve study and insurance summary.',
   'orchid-hammock': 'A condominium. Ask for the association’s budget, reserve study and insurance summary.',
-  'larkspur-landing': 'Recorded as townhouses by the county. Ask what the association maintains.',
-  'sandpiper-cove': 'Recorded as townhouses by the county. Ask what the association maintains.',
+  'larkspur-landing': 'Townhouses. Ask what the association maintains.',
+  'sandpiper-cove': 'Townhouses. Ask what the association maintains.',
   herongate: 'The street is Heronwood Lane; the neighborhood is Herongate.',
 }
 
 export const TYPE_LABEL: Record<string, { label: string; plural: string; blurb: string }> = {
   estate: { label: 'Larger-lot single-family', plural: 'Larger-lot single-family neighborhoods', blurb: 'Typical lot of a third of an acre or more' },
   single: { label: 'Single-family', plural: 'Single-family neighborhoods', blurb: 'Detached homes on lots under a third of an acre' },
-  townhouse: { label: 'Townhouse', plural: 'Townhouse neighborhoods', blurb: 'Recorded as townhouses by the county' },
-  condo: { label: 'Condominium', plural: 'Condominium neighborhoods', blurb: 'Recorded as condominiums by the county' },
+  townhouse: { label: 'Townhouse', plural: 'Townhouse neighborhoods', blurb: 'Attached townhouse homes' },
+  condo: { label: 'Condominium', plural: 'Condominium neighborhoods', blurb: 'Condominium ownership' },
 }
 
 // ── Associations and cost of ownership ───────────────────────────────────
@@ -488,7 +488,7 @@ export const TYPE_LABEL: Record<string, { label: string; plural: string; blurb: 
 export const ASSOCIATIONS: { name: string; body: string }[] = [
   { name: 'The club', body: 'Owned by its members. Bills the membership contribution, dues, capital charges and what you spend there.' },
   { name: 'The Club at Ibis Property Owners’ Association', body: 'The master association for all 33 neighborhoods: gates, roads, common land and community rules. Bills its own assessment and a capital contribution when a home sells.' },
-  { name: 'Your neighborhood’s association', body: 'Each of the 33 neighborhoods has its own association contact on the POA’s sheet. What it maintains and what it charges differ from one to the next, so there is no single “Ibis HOA fee”.' },
+  { name: 'Your neighborhood’s association', body: 'Each of the 33 neighborhoods has its own association. What it maintains and what it charges differ from one to the next, so there is no single “Ibis HOA fee”.' },
   { name: 'A condominium association', body: 'Orchid Reserve and Orchid Hammock only: the building, its insurance and its reserves.' },
 ]
 
@@ -663,7 +663,7 @@ export const PHOTOS = {
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Is club membership mandatory at Ibis?',
-    a: 'Yes. Membership is required with an Ibis home, and listing agents mark Ibis homes “membership required” in the MLS. The club’s public pages do not print the rule with its exceptions, so get the membership office’s written terms for the address before you sign.',
+    a: 'Yes. Membership is required with an Ibis home, and listing agents mark Ibis homes “membership required” in the MLS. Before you sign, get the membership office’s written terms for the address, including any exceptions.',
   },
   {
     q: 'What are the membership categories at The Club at Ibis?',
@@ -683,11 +683,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How many neighborhoods are in Ibis?',
-    a: 'Thirty-three. The club’s 2025 map and the property owners’ association contact sheet both list 33, and county plat records account for every one. All 33 are in the directory on this page.',
+    a: 'Thirty-three. The club’s 2025 map and the property owners’ association contact sheet both list 33. All 33 are in the directory on this page.',
   },
   {
     q: 'How many homes are in Ibis?',
-    a: 'County parcel records show about 1,860 homes in the 33 neighborhoods: mostly single-family, with two townhouse neighborhoods and two condominiums. The developer’s site says 1,870 residences plus 234 apartments; the apartments at Ibis Reserve are outside the 33 neighborhoods.',
+    a: 'There are about 1,860 homes in the 33 neighborhoods: mostly single-family, with two townhouse neighborhoods and two condominiums. The developer’s site says 1,870 residences plus 234 apartments; the apartments at Ibis Reserve are outside the 33 neighborhoods.',
   },
   {
     q: 'Which Ibis neighborhoods are closest to the clubhouse?',
@@ -695,11 +695,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Which Ibis neighborhoods have the largest lots?',
-    a: 'By the county’s median lot size: Eagle’s Isle, The Preserve and Bay Pointe, followed by Herongate, Bent Creek and the three Egret neighborhoods. Filter the directory for larger-lot neighborhoods.',
+    a: 'By typical lot size: Eagle’s Isle, The Preserve and Bay Pointe, followed by Herongate, Bent Creek and the three Egret neighborhoods. Filter the directory for larger-lot neighborhoods.',
   },
   {
     q: 'Are there condos or townhomes in Ibis?',
-    a: 'Yes. Orchid Reserve and Orchid Hammock are condominiums. Larkspur Landing and Sandpiper Cove are recorded as townhouses by the county. Everything else is detached.',
+    a: 'Yes. Orchid Reserve and Orchid Hammock are condominiums. Larkspur Landing and Sandpiper Cove are townhouses. Everything else is detached.',
   },
   {
     q: 'Who designed the golf courses at Ibis?',
@@ -723,7 +723,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Does Ibis have pickleball and padel?',
-    a: 'Pickleball, yes, though the club’s own sites give different court counts, and the plan adds 12 courts. Padel is listed as coming soon on the club’s courts page; we have not confirmed that it is open.',
+    a: 'Pickleball, yes, though the club’s own sites give different court counts, and the plan adds 12 courts. Padel is listed as coming soon on the club’s courts page; so ask whether it is open.',
   },
   {
     q: 'How many tennis courts does Ibis have?',
@@ -743,7 +743,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Is Ibis in West Palm Beach or Palm Beach Gardens?',
-    a: 'West Palm Beach. Every home is inside the City of West Palm Beach on the county roll, in ZIP 33412, though the nearest shopping and most errands are along Northlake Boulevard toward Palm Beach Gardens.',
+    a: 'West Palm Beach. Every home is inside the City of West Palm Beach, in ZIP 33412, though the nearest shopping and most errands are along Northlake Boulevard toward Palm Beach Gardens.',
   },
   {
     q: 'How far is Ibis from the beach and the airport?',

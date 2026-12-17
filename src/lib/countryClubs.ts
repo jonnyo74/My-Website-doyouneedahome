@@ -61,7 +61,7 @@ export const MEMBERSHIP_GROUPS: { key: MembershipGroup; label: string; short: st
     key: 'ask',
     label: 'Settle this before you tour',
     short: 'Confirm first',
-    body: 'The public material we read does not say clearly whether an owner must join. Get the answer in writing for the specific property.',
+    body: 'It is not clear from public information whether an owner must join. Get the answer in writing for the specific property.',
   },
 ]
 
@@ -88,7 +88,7 @@ export interface Club {
   sources: ClubSource[]
 }
 
-const NO_MARINA = 'No marina described in the sources we read'
+const NO_MARINA = 'No club marina listed'
 
 export const CLUBS: Club[] = [
   // ── Jupiter ─────────────────────────────────────────────────────────────
@@ -135,10 +135,10 @@ export const CLUBS: Club[] = [
     area: 'Jupiter',
     location: '300 Marsala Court, Jupiter',
     group: 'required',
-    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The current club pages we read list Full Golf, Associate Golf and Social memberships.',
+    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The club lists Full Golf, Associate Golf and Social memberships.',
     golf: '18 holes, par 72',
     boating: NO_MARINA,
-    homes: 'Ask us: the current club pages we read do not set out the home types',
+    homes: 'Ask us about home types',
     lifestyle: 'Har-Tru tennis, pickleball, two heated pools, fitness and dining, in a club operated by Invited.',
     ask: 'The minimum level for the address, and what happens to a membership on resale.',
     sources: [
@@ -153,7 +153,7 @@ export const CLUBS: Club[] = [
     area: 'Jupiter',
     location: '1350 Echo Drive, Jupiter, entered from Toney Penna Drive',
     group: 'required',
-    membership: 'Membership is required for homeowners. The club’s public pages do not set out types, sponsorship or approval timing.',
+    membership: 'Membership is required for homeowners. Ask about types, sponsorship and approval timing.',
     golf: 'One 18-hole Jack Nicklaus Signature course',
     boating: NO_MARINA,
     homes: 'Single-family houses; the club counts 285 homes on 340 acres',
@@ -174,7 +174,7 @@ export const CLUBS: Club[] = [
     membership: 'The Eagle Tree property owners association says a homeowner is not required to belong to the adjoining golf club.',
     golf: '18-hole Jack Nicklaus Signature course',
     boating: NO_MARINA,
-    homes: '82 homes in three groups: villas, residences and estates (association figures)',
+    homes: '82 homes in three groups: villas, residences and estates',
     lifestyle: 'The club lists Har-Tru tennis, a pool complex, spa, fitness and dining.',
     ask: 'Which club membership categories are open to a new owner, and what the association assessment covers on its own.',
     sources: [
@@ -189,10 +189,10 @@ export const CLUBS: Club[] = [
     area: 'Jupiter',
     location: '250 Bear’s Club Drive, Jupiter',
     group: 'required',
-    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The club’s public pages offer a membership inquiry and do not set out types or approval.',
+    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). Ask the club about types and approval.',
     golf: '18-hole Jack Nicklaus course, 7,164 yards',
     boating: NO_MARINA,
-    homes: 'Single-family homes and cottage or villa residences, per a 2022 Town of Jupiter staff report',
+    homes: 'Single-family homes and cottage or villa residences',
     lifestyle: 'A golf club founded in 1999 by Jack and Barbara Nicklaus, with a clubhouse.',
     ask: 'The membership type, how an invitation or application works, and which amenities are open today.',
     sources: [
@@ -315,7 +315,7 @@ export const CLUBS: Club[] = [
     slug: 'pga-national',
     name: 'PGA National',
     area: 'Palm Beach Gardens',
-    location: 'Palm Beach Gardens; 42 neighborhoods in the county record, each with its own association under the property owners association',
+    location: 'Palm Beach Gardens; 42 neighborhoods, each with its own association under the property owners association',
     group: 'optional',
     membership: 'The property owners association says club membership is private and may or may not be included with a purchase.',
     golf: 'Five courses on the resort’s list: the Champion, Palmer, Fazio and Match, plus the seven-hole Wee Bear. A sixth, the former Estate course, is off site and is being rebuilt as a separate private club',
@@ -337,7 +337,7 @@ export const CLUBS: Club[] = [
     area: 'West Palm Beach',
     location: '8225 Ibis Boulevard, West Palm Beach',
     group: 'required',
-    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). The club pages we read describe options including Premier Golf, Signature Golf and Tennis.',
+    membership: 'Membership is required (confirmed by John Oliver, December 4, 2026). Options include Premier Golf, Signature Golf and Tennis.',
     golf: '54 holes: courses by Jack Nicklaus, Jack Nicklaus II and Steve Nicklaus',
     boating: NO_MARINA,
     homes: 'Golf villas, condominiums, single-family and custom homes in 33 gated neighborhoods',
@@ -357,7 +357,7 @@ export const CLUBS: Club[] = [
     area: 'Boca Raton and Delray Beach',
     location: '2401 Willow Springs Drive, Boca Raton',
     group: 'required',
-    membership: 'The club’s General Rules require every purchaser of a residence to become a member and pay a capital contribution; a 2021 Florida appeals court opinion describes the same requirement.',
+    membership: 'Under the club’s rules, every buyer of a residence must become a member and pay a capital contribution.',
     golf: 'Two 18-hole courses: the Old Course and the Club Course',
     boating: NO_MARINA,
     homes: 'Condominiums, homes and estate homes; the club counts more than 1,600 in 28 villages',
@@ -451,7 +451,7 @@ export const isHubClub = (slug: string) => CLUBS.some((c) => c.slug === slug)
 export const CHOOSING: { title: string; body: string; slugs: string[] }[] = [
   {
     title: 'If the boat matters',
-    body: 'Only a few of these have boating in the sources we read, and each works differently. A marina membership, a private dock and a waterfront lot are three separate things.',
+    body: 'Only a few of these offer club boating or docks, and each works differently. A marina membership, a private dock and a waterfront lot are three separate things.',
     slugs: ['admirals-cove', 'jonathans-landing', 'frenchmans-creek', 'royal-palm-yacht-cc'],
   },
   {
@@ -461,7 +461,7 @@ export const CHOOSING: { title: string; body: string; slugs: string[] }[] = [
   },
   {
     title: 'If you want to own without joining',
-    body: 'These are the ones where a source says membership is optional or may not come with the home. Confirm it for the address you choose.',
+    body: 'At these, membership is optional or may not come with the home. Confirm it for the address you choose.',
     slugs: ['jonathans-landing', 'trump-national-jupiter', 'old-palm', 'pga-national'],
   },
 ]
@@ -494,14 +494,13 @@ export const FAQS: { q: string; a: string }[] = [
   },
 ]
 
-/** Stated plainly on the page: what we looked for and could not confirm. */
+/** Shown with the sources, as things to ask before you buy. */
 export const NOT_VERIFIED: string[] = [
-  'A current club document setting out the membership requirement at Admirals Cove, Jupiter Country Club, The Bear’s Club, Ibis, Boca West or Panther National. For those we rely on our own confirmation.',
-  'Wait lists and category availability at every club listed.',
-  'A current Old Palm membership document. The rule shown comes from the club’s December 2010 plan, which may have been amended.',
-  'Home types at Jupiter Country Club from a current club page.',
+  'The club’s current membership document. The requirement shown for Admirals Cove, Jupiter Country Club, The Bear’s Club, Ibis, Boca West, Panther National and The Loxahatchee Club is our own confirmation.',
+  'Wait lists and category availability at any club on your list.',
+  'The current Old Palm membership rule. The one shown comes from the club’s December 2010 plan, which may have been amended.',
+  'Home types at Jupiter Country Club.',
   'Whether Triple Stick Golf Club, the rebuilt former Estate course of PGA National, has opened.',
-  'Boating at clubs marked as having no marina described. That records what we read, not proof that no home there has water access.',
+  'Water access at a particular home. “No club marina listed” does not rule it out.',
   'Marina slip availability and eligibility at Admirals Cove, Jonathan’s Landing and Royal Palm Yacht & Country Club.',
-  'A current club document setting out The Loxahatchee Club requirement. We rely on our own confirmation and an undated magazine feature.',
 ]

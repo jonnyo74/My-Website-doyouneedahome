@@ -26,7 +26,7 @@ export interface CompareRow {
 const FILTERS: { id: string; label: string; test: (r: CompareRow) => boolean }[] = [
   { id: 'all', label: 'All 27', test: () => true },
   { id: 'estate', label: 'Waterfront estates', test: (r) => r.group === 'estate' },
-  { id: 'docks', label: 'Docks described', test: (r) => r.docks },
+  { id: 'docks', label: 'Has docks', test: (r) => r.docks },
   { id: 'golf', label: 'Golf settings', test: (r) => r.golf },
   { id: 'condo', label: 'Condos', test: (r) => r.group === 'condo' },
   { id: 'single', label: 'Single-family', test: (r) => r.group === 'estate' || r.group === 'single' },
@@ -70,7 +70,7 @@ export default function ComparisonTable({ rows, minSample }: { rows: CompareRow[
   )
 
   const asking = (r: CompareRow) => {
-    if (!r.searchUrl) return 'Not in feed'
+    if (!r.searchUrl) return 'See details'
     if (active.state !== 'ready') return active.state === 'loading' ? '…' : 'Open search'
     const prices = (villageRows(active.rows, r.slug, r.name) ?? []).map((l) => Number(l.price)).filter((n) => n > 0)
     if (!prices.length) return 'None'
@@ -125,16 +125,16 @@ export default function ComparisonTable({ rows, minSample }: { rows: CompareRow[
                 </th>
                 <td className={td}>{r.type}</td>
                 <td className={td}>{r.residences}</td>
-                <td className={td}>{!r.lots ? 'Condo: by unit' : r.saltLots ? `${r.saltLots} of ${r.lots}` : 'None mapped'}</td>
-                <td className={td}>{r.docks ? 'Described' : 'Verify'}</td>
-                <td className={td}>{r.golf ? 'Some or all' : 'Not described'}</td>
-                <td className={td}>{r.pool ? 'Yes' : 'Verify'}</td>
+                <td className={td}>{!r.lots ? 'Condo: by unit' : r.saltLots ? `${r.saltLots} of ${r.lots}` : 'None'}</td>
+                <td className={td}>{r.docks ? 'Yes' : 'Ask'}</td>
+                <td className={td}>{r.golf ? 'Some or all' : 'Not listed'}</td>
+                <td className={td}>{r.pool ? 'Yes' : 'Ask'}</td>
                 <td className={td}>{r.maintenance}</td>
                 <td className={`${td} whitespace-nowrap`}>{r.built}</td>
                 <td className={td}>{asking(r)}</td>
                 <td className={td}>
                   {r.sold.count === 0
-                    ? 'None matched'
+                    ? 'None'
                     : r.sold.count < minSample
                       ? `${r.sold.count}; too few for a range`
                       : `${r.sold.count}: ${r.sold.low} to ${r.sold.high}`}

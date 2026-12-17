@@ -151,11 +151,11 @@ const LEGEND: { swatch: React.CSSProperties; label: string }[] = [
   { swatch: { background: '#E8B4A0', border: '1px solid #9C4F36' }, label: 'Villas, White Pelican Way' },
   { swatch: { background: '#F2DC9B', border: '1px solid #8A6D1F' }, label: 'Residences, Red Hawk Drive' },
   { swatch: { background: '#B9C8EA', border: '1px solid #35508F' }, label: 'Estates, Bald Eagle Drive' },
-  { swatch: { background: '#D9C2E8', border: '1px solid #6B4488' }, label: 'Larger lot outside the Villas plat' },
+  { swatch: { background: '#D9C2E8', border: '1px solid #6B4488' }, label: 'Larger lot on White Pelican Way' },
   { swatch: { background: '#D9EACB' }, label: 'Golf course land' },
   { swatch: { background: '#C3D5B4' }, label: 'Preserve and common area' },
   { swatch: { background: '#9CC3DF' }, label: 'Lakes and water' },
-  { swatch: { background: '#E5E7EB', border: '1px dashed #475569' }, label: 'Condominium parcels (not among the 82)' },
+  { swatch: { background: '#E5E7EB', border: '1px dashed #475569' }, label: 'Condominiums (not among the 82)' },
   { swatch: { background: '#E2E8F0' }, label: 'The Bear’s Club (separate)' },
 ]
 
@@ -297,11 +297,11 @@ export default function TrumpNationalLanding() {
       {/* Listings */}
       <section id="listings" className={`scroll-mt-32 ${section}`} aria-labelledby="tnj-listings">
         <div className={wrap}>
-          <p className={eyebrow}>Live MLS feed · community names only</p>
+          <p className={eyebrow}>Live MLS listings</p>
           <h2 id="tnj-listings" className={h2}>Trump National Jupiter and Eagle Tree homes for sale</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Active listings filed under the community’s names, newest first. Results can include the detached
-            condominium residences on Royal Tern Court, which are not among the 82 Eagle Tree homes. Check the
+            Homes for sale in the community, newest first. Results can include the detached condominium
+            residences on Royal Tern Court, which are not among the 82 Eagle Tree homes. Check the
             street: the homes are on White Pelican Way, Red Hawk Drive and Bald Eagle Drive.
           </p>
           <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all community homes in the full search →</ExtLink>
@@ -318,13 +318,12 @@ export default function TrumpNationalLanding() {
               <li key={c.key} className={`flex flex-col ${card}`}>
                 <p className="font-semibold text-slate-900">{c.name}</p>
                 <p className="mt-1.5 flex-1 text-sm leading-6 text-slate-600">{c.street}</p>
-                <ExtLink href={tnjCollectionUrl(c.key)} {...ext} className={`mt-3 text-sm ${textLink}`}>Open the plat-name search →</ExtLink>
+                <ExtLink href={tnjCollectionUrl(c.key)} {...ext} className={`mt-3 text-sm ${textLink}`}>Search this collection →</ExtLink>
               </li>
             ))}
           </ul>
           <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
-            A collection search matches the plat name agents enter, so it can miss a home filed another way; the
-            full search above is the wider one. There is no golf-front filter: the association says every home has
+            A collection search can miss a home listed under another name, so check the full search above too. There is no golf-front filter: the association says every home has
             golf views.
           </p>
         </div>
@@ -338,7 +337,6 @@ export default function TrumpNationalLanding() {
               <div key={f.label} className={card}>
                 <dt className={eyebrow}>{f.label}</dt>
                 <dd className="mt-2 text-sm leading-6 text-slate-800">{f.value}</dd>
-                <dd className="mt-3 text-xs text-slate-500">{f.source}</dd>
               </div>
             ))}
           </dl>
@@ -349,7 +347,7 @@ export default function TrumpNationalLanding() {
       {/* Sales and market */}
       <section id="sales" className={`scroll-mt-32 bg-slate-50 ${section}`} aria-labelledby="tnj-sales">
         <div className={wrap}>
-          <p className={eyebrow}>Closed sales · the three home streets</p>
+          <p className={eyebrow}>Closed sales in Eagle Tree</p>
           <h2 id="tnj-sales" className={h2}>Recently sold in Eagle Tree</h2>
           <div className="mt-7">
             <SoldListings
@@ -434,7 +432,7 @@ export default function TrumpNationalLanding() {
       {/* Map */}
       <section id="map" className={`scroll-mt-32 bg-slate-50 ${section}`} aria-labelledby="tnj-map">
         <div className={wrap}>
-          <p className={eyebrow}>County parcel records</p>
+          <p className={eyebrow}>Around the community</p>
           <h2 id="tnj-map" className={h2}>Eagle Tree community map</h2>
           <p className="mt-3 text-sm text-slate-600">Select a colored collection to jump to its section.</p>
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] [&>*]:min-w-0">
@@ -451,8 +449,7 @@ export default function TrumpNationalLanding() {
               </div>
               <ExtLink href={`${IMG}/eagle-tree-community-map.svg`} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open the map full screen →</ExtLink>
               <p className="mt-2 text-xs leading-5 text-slate-500">
-                Drawn from Palm Beach County parcel, water and road data; numbered amenity positions were read from the
-                county’s aerial. Not a survey. It identifies no resident.
+                An approximate map drawn from county data and aerial photos, not a survey.
               </p>
             </div>
             <div>
@@ -493,7 +490,7 @@ export default function TrumpNationalLanding() {
                 <h3 className={`mt-2 ${h3}`}>{c.name}</h3>
                 <p className="mt-3 leading-8 text-slate-600">{c.lead}</p>
                 <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {([['Living area', c.livingArea], ['Bedrooms', c.bedrooms], ['Lots (county)', c.lots], ['Closed sales', priceRange(c.key)]] as const).map(([k, v]) => (
+                  {([['Living area', c.livingArea], ['Bedrooms', c.bedrooms], ['Lot size', c.lots], ['Closed sales', priceRange(c.key)]] as const).map(([k, v]) => (
                     <div key={k} className="border-l-2 border-report-gold pl-4">
                       <dt className="text-sm font-semibold text-slate-900">{k}</dt>
                       <dd className="text-sm leading-6 text-slate-600">{v}</dd>
@@ -640,7 +637,7 @@ export default function TrumpNationalLanding() {
             <div className={card}>
               <h3 className="font-serif text-xl font-semibold text-slate-900">Confirm directly before you count on it</h3>
               <Bullets items={MEMBERSHIP_OPEN} />
-              <p className="mt-4 text-xs leading-5 text-slate-500">We print no fees: the club publishes none on its membership page, and older figures online are not current terms.</p>
+              <p className="mt-4 text-xs leading-5 text-slate-500">Ask us for current fees. Older figures found online may be out of date.</p>
             </div>
             <div className={card}>
               <h3 className="font-serif text-xl font-semibold text-slate-900">Reciprocal golf</h3>
@@ -735,7 +732,7 @@ export default function TrumpNationalLanding() {
           </details>
 
           <div className={`mt-8 ${card}`}>
-            <h3 className="font-serif text-xl font-semibold text-slate-900">On file with the Town of Jupiter</h3>
+            <h3 className="font-serif text-xl font-semibold text-slate-900">Plans nearby, from the Town of Jupiter</h3>
             <Bullets items={TOWN_FILINGS} />
           </div>
         </div>

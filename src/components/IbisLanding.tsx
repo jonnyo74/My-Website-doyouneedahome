@@ -201,7 +201,7 @@ export default function IbisLanding() {
   }
 
   const facts = [
-    { label: 'Homes on the county roll', value: `${homes} in the 33 neighborhoods: ${data.uses.single.toLocaleString('en-US')} single-family, ${data.uses.townhouse} townhouse, ${data.uses.condo} condominium and ${data.uses.vacant} vacant lots`, source: `Palm Beach County parcel records, ${REVIEWED.facts}` },
+    { label: 'Homes', value: `${homes} in the 33 neighborhoods: ${data.uses.single.toLocaleString('en-US')} single-family, ${data.uses.townhouse} townhouse, ${data.uses.condo} condominium and ${data.uses.vacant} vacant lots`, source: `Palm Beach County parcel records, ${REVIEWED.facts}` },
     ...QUICK_FACTS,
   ]
 
@@ -252,7 +252,7 @@ export default function IbisLanding() {
             Ibis is a gated, member-owned country club community at the west end of Northlake Boulevard: three
             Nicklaus-family golf courses and 33 neighborhoods beside Grassy Waters Preserve. A home here comes with
             a club membership, so you are choosing a neighborhood, a membership category and a set of costs together.
-            This guide covers all three, from public records and the club’s own material.
+            We walk you through all three here.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#listings" className={btnPrimary}>{CTA.homes}</a>
@@ -262,7 +262,7 @@ export default function IbisLanding() {
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4">
             {[
               ['33', 'neighborhoods'],
-              [homes, 'homes on the county roll'],
+              [homes, 'homes'],
               ['3', 'golf courses, 54 holes'],
               ['3', 'membership categories'],
             ].map(([n, label]) => (
@@ -294,10 +294,9 @@ export default function IbisLanding() {
           <p className={eyebrow}>Live MLS feed · Ibis only</p>
           <h2 id="ibis-listings" className={h2}>Homes for sale in The Club at Ibis</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Active listings inside the Ibis gates only, in all 33 neighborhoods. These are not West Palm Beach
-            listings at large: homes in Osprey Isles, Bayhill Estates, Rustic Lakes and Carleton Oaks share the ZIP
-            code and are left out. Rustic Lakes, an acreage neighborhood in Palm Beach Gardens, lies on the east side
-            of the Ibis plats and has its <Link href="/communities/rustic-lakes" className={textLink}>own guide</Link>.
+            Only homes inside the Ibis gates show here, from all 33 neighborhoods. Nearby Osprey Isles, Bayhill
+            Estates, Rustic Lakes and Carleton Oaks share the ZIP code but are not Ibis. Rustic Lakes, an acreage
+            neighborhood in Palm Beach Gardens just east of Ibis, has its <Link href="/communities/rustic-lakes" className={textLink}>own guide</Link>.
           </p>
           <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>
             Open all Ibis homes in the full search →
@@ -357,8 +356,8 @@ export default function IbisLanding() {
           <h2 id="ibis-neighborhoods" className={h2}>All 33 Ibis neighborhoods, mapped and compared</h2>
           <p className={lead}>
             Ibis runs more than three miles from Northlake Boulevard south to the preserve, and the 33 neighborhoods
-            differ in lot size, age, setting and distance to the clubhouse far more than their names suggest. Every
-            number here was counted from Palm Beach County parcel records on {REVIEWED.facts}, not taken from a brochure.
+            differ in lot size, age, setting and distance to the clubhouse far more than their names suggest. Here is
+            how they compare.
           </p>
 
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -432,9 +431,9 @@ export default function IbisLanding() {
               </ol>
               <p className="mt-6 text-sm leading-7 text-slate-600">
                 <strong className="font-semibold text-slate-900">How to read the numbers.</strong> “On a lake” and “on a
-                course” mean the county lot line touches one, with no road between. They say nothing about the view
+                course” mean the lot itself touches one, with no road between. They say nothing about the view
                 from the house. Distances follow the roads inside the gates from the middle home in each neighborhood.
-                Home size and year built come from Property Appraiser records for about six homes in each neighborhood,
+                Home size and year built come from about six homes in each neighborhood,
                 so treat them as a sample.
               </p>
             </div>
@@ -459,7 +458,7 @@ export default function IbisLanding() {
           <p className={lead}>
             The club is owned by its members and tied to owning a home here. The questions that matter are which of
             the three categories you join, whether it is open, and what it costs this year. The club answers those
-            for a specific buyer and a specific address, so this section tells you what is settled and what to ask.
+            for a specific buyer and a specific address, so here is what we know and what to ask.
           </p>
 
           <h3 className={`mt-10 ${h3}`}>The three categories</h3>
@@ -510,7 +509,7 @@ export default function IbisLanding() {
 
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
             <div className={card}>
-              <h3 className="font-serif text-xl font-semibold text-slate-900">What is settled</h3>
+              <h3 className="font-serif text-xl font-semibold text-slate-900">What we know</h3>
               <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-700">
                 {MEMBERSHIP_ANSWER.settled.map((s) => <li key={s} className="flex gap-3">{bullet}<span>{s}</span></li>)}
               </ul>
@@ -518,7 +517,7 @@ export default function IbisLanding() {
             <div className={card}>
               <h3 className="font-serif text-xl font-semibold text-slate-900">Ask the membership office before you offer</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                The club’s public material leaves these open. Get the answers for the address, in writing:
+                Get these answers for the address, in writing:
               </p>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700">
                 {MEMBERSHIP_ANSWER.askFirst.map((q) => <li key={q}>{q}</li>)}
@@ -878,8 +877,8 @@ export default function IbisLanding() {
             </table>
           </ScrollTable>
           <p className="mt-4 text-xs leading-6 text-slate-500">
-            Linked names open our own guide to that community. “Confirm with the club” means we have not verified
-            the rule from the club’s own material. Checked {REVIEWED.facts}.
+            Linked names open our own guide to that community. “Confirm with the club” means ask the club for its
+            current rule. Checked {REVIEWED.facts}.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <InquiryLink type="club-options" className={btnPrimary} />

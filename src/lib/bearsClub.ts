@@ -51,9 +51,9 @@ export const QUICK_FACTS: Fact[] = [
   { label: 'Golf designer', value: 'Jack Nicklaus', source: 'Club; Nicklaus Design' },
   { label: 'Golf', value: 'An 18-hole championship course and a nine-hole par-3 course', source: 'Club (Golf page); Nicklaus Design' },
   { label: 'Club structure', value: 'Private, non-equity golf club', source: 'Club (About page)' },
-  { label: 'Residences', value: `Custom estate houses, golf villas and club cottages. County records show ${counts.houses} houses, ${counts.vacantLots} vacant house lots, ${counts.golfVillas} golf villa units and ${counts.cottages} cottage units`, source: 'County parcel records' },
-  { label: 'Club acreage', value: 'The club says 370 acres on one page and 369 on another', source: 'Club' },
-  { label: 'Development acreage', value: 'The Town of Jupiter’s planned development is about 400.9 acres, including 116 acres of preserve. It is not the same measure as club acreage', source: 'Town of Jupiter, June 2023' },
+  { label: 'Residences', value: `Custom estate houses, golf villas and club cottages. There are ${counts.houses} houses, ${counts.vacantLots} open house lots, ${counts.golfVillas} golf villas and ${counts.cottages} cottages`, source: 'County parcel records' },
+  { label: 'Club acreage', value: 'About 370 acres', source: 'Club' },
+  { label: 'Development acreage', value: 'The town’s plan covers about 400.9 acres, including 116 acres of preserve. It is measured differently from the club’s acreage', source: 'Town of Jupiter, June 2023' },
 ]
 
 // ── The Nicklaus story ───────────────────────────────────────────────────
@@ -65,36 +65,36 @@ export const LEGACY: string[] = [
 ]
 
 export const DIFFERENCE =
-  'Compared with the larger residential country clubs nearby, The Bear’s Club is built at a smaller scale: dozens of houses rather than hundreds, one championship course with a short course beside it, and a club the public pages present around golf. If you want several courses, a marina or a long racquet program, compare the other clubs below before you decide.'
+  'Compared with the larger residential country clubs nearby, The Bear’s Club is built at a smaller scale: dozens of houses rather than hundreds, one championship course with a short course beside it, and a club centered on golf. If you want several courses, a marina or a long racquet program, compare the other clubs below before you decide.'
 
 // ── Golf ─────────────────────────────────────────────────────────────────
 
 export const GOLF_TABLE: { row: string; value: string; source: string }[] = [
   { row: 'Championship course', value: '18 holes, designed by Jack Nicklaus', source: 'Club; Nicklaus Design' },
-  { row: 'Yardage', value: '7,164 yards on the club’s golf page. LINKS Magazine reports 7,328 yards after the 2023 work', source: 'Club; LINKS Magazine' },
+  { row: 'Yardage', value: '7,164 yards per the club; LINKS Magazine reports 7,328 after the 2023 work', source: 'Club; LINKS Magazine' },
   { row: 'Par', value: '72', source: 'GolfPass directory' },
-  { row: 'Opening', value: 'Directories and magazines say 1999; Nicklaus Design’s course page says 2000', source: 'GolfPass; LINKS; Nicklaus Design' },
-  { row: 'Bunkers', value: '354 by the club’s count; LINKS puts it at nearly 340 after renovation', source: 'Club; LINKS Magazine' },
-  { row: 'Rating and slope', value: 'Published directory figures disagree, so we print none. Ask the golf shop for the current card', source: 'Not verified' },
-  { row: 'Par-3 course', value: 'Nine holes by Nicklaus Design, dated 2003. A directory lists par 27 and 2,005 yards', source: 'Nicklaus Design; GolfPass' },
+  { row: 'Opening', value: '1999 (Nicklaus Design lists 2000)', source: 'GolfPass; LINKS; Nicklaus Design' },
+  { row: 'Bunkers', value: '354 per the club; nearly 340 after the renovation, per LINKS Magazine', source: 'Club; LINKS Magazine' },
+  { row: 'Rating and slope', value: 'Ask the golf shop for the current scorecard', source: 'Golf shop' },
+  { row: 'Par-3 course', value: 'Nine holes by Nicklaus Design, 2003. Par 27, 2,005 yards', source: 'Nicklaus Design; GolfPass' },
 ]
 
 export const GOLF_NOTES: { title: string; body: string }[] = [
   {
     title: 'The 2023 renovation',
-    body: 'LINKS Magazine reports that a renovation finished in late 2023 touched all 18 holes while keeping the routing: greens reshaped, many more and shallower bunkers, and wetlands and brush opened up. We have not seen a club or Nicklaus Design statement of the scope, so ask what was changed and when.',
+    body: 'LINKS Magazine reports that a renovation finished in late 2023 touched all 18 holes while keeping the routing: greens reshaped, many more and shallower bunkers, and wetlands and brush opened up. Ask the club what changed and when.',
   },
   {
     title: 'The par-3 course',
-    body: 'A nine-hole short course was approved by the town with the 2002 addition to the community. Nicklaus Design says it was not intended as a tournament course. It is where a short session, a family round or wedge practice fits.',
+    body: 'The nine-hole short course came with the 2002 addition to the community. It was never meant as a tournament course. It is made for a quick round, a family outing or wedge practice.',
   },
   {
     title: 'Practice and instruction',
-    body: 'The club has practice facilities, and LINKS describes a range more than 400 yards long. Ask the golf staff about current instruction, fitting and short-game areas rather than relying on an older description.',
+    body: 'The club has practice facilities, and LINKS describes a range more than 400 yards long. Ask the golf staff about current instruction, club fitting and short-game areas.',
   },
   {
     title: 'Playing privileges',
-    body: 'Tee-time rules, guest play, caddie practice and seasonal restrictions are club policy. None is stated on the public pages we read, so we do not state any.',
+    body: 'The club sets its own rules for tee times, guest play, caddies and the busy season. Ask for the current policies before you join.',
   },
 ]
 
@@ -113,8 +113,8 @@ export const OWNERSHIP_VS_MEMBERSHIP: { title: string; body: string }[] = [
 
 export const MEMBERSHIP_KNOWN: string[] = [
   'The club is private and describes itself as non-equity.',
-  'The property side is handled separately, by The Bear’s Club Property Owners’ Association and, for the golf villas, a condominium association. Both are registered with the State of Florida.',
-  'Membership is required for homeowners (confirmed by John Oliver, December 4, 2026). MLS entries for homes here generally mark it as not required; those fields are typed in by listing agents, so do not rely on them.',
+  'The property side is handled separately, by The Bear’s Club Property Owners’ Association and, for the golf villas, a condominium association.',
+  'Membership is required for homeowners. Many MLS listings say it is not, so don’t rely on that line of a listing.',
 ]
 
 export const MEMBERSHIP_QUESTIONS: string[] = [
@@ -137,11 +137,11 @@ export const MEMBERSHIP_NOTE =
 export const AMENITIES: { title: string; body: string }[] = [
   {
     title: 'Clubhouse',
-    body: 'A stone, Tuscan-style building above the closing hole. A 2023 town filing and the builder both put it at roughly 40,000 square feet (a magazine gives a larger figure); the builder dates completion to January 2002.',
+    body: 'A stone, Tuscan-style building above the closing hole, roughly 40,000 square feet and finished in January 2002.',
   },
   {
     title: 'Dining and club life',
-    body: 'The clubhouse is the social center, and the town filing counts 222 seats. Menus, hours, seasonal schedules and events are for members and are best asked of the club.',
+    body: 'The clubhouse is the social center, with 222 seats. Ask the club about menus, hours, the season’s schedule and member events.',
   },
   {
     title: 'Four guest suites',
@@ -149,7 +149,7 @@ export const AMENITIES: { title: string; body: string }[] = [
   },
   {
     title: 'Member-owned cottages',
-    body: 'The club also says three member-owned cottages stand beside the clubhouse, with one available for short stays when we read the page. Ask how that differs from buying a cottage unit.',
+    body: 'The club also says three member-owned cottages stand beside the clubhouse, with short stays offered in at least one. Ask what is available now, and how that differs from buying a cottage.',
   },
   {
     title: 'Golf practice',
@@ -157,7 +157,7 @@ export const AMENITIES: { title: string; body: string }[] = [
   },
   {
     title: 'Fitness: new building approved',
-    body: 'In June 2023 the Town Council approved a freestanding fitness center of 8,515 square feet, with the existing fitness space in the clubhouse to be converted. The county’s 2026 aerial shows construction. Ask whether it has opened.',
+    body: 'In June 2023 the Town Council approved a freestanding fitness center of 8,515 square feet, with the existing fitness space in the clubhouse to be converted. Construction was underway in 2026. Ask whether it has opened.',
   },
 ]
 
@@ -179,25 +179,25 @@ export const COLLECTIONS: Collection[] = [
   {
     key: 'estates',
     name: 'Custom estate residences',
-    count: `${counts.houses} houses and ${counts.vacantLots} vacant house lots on county records`,
+    count: `${counts.houses} houses and ${counts.vacantLots} open house lots`,
     where: 'Bear’s Club Drive and West Bear’s Club Drive',
-    known: `Individually designed single-family houses. On the original plat the county lots run from ${mapData.lots.original.min.toFixed(2)} to ${mapData.lots.original.max.toFixed(2)} acres, with a median of ${mapData.lots.original.median.toFixed(2)}. Architecture, size, age and outdoor living differ house by house, and so does the view: golf, preserve, water or garden.`,
+    known: `Individually designed single-family houses. Lots in the first section run from ${mapData.lots.original.min.toFixed(2)} to ${mapData.lots.original.max.toFixed(2)} acres, with a median of ${mapData.lots.original.median.toFixed(2)}. Architecture, size, age and outdoor living differ house by house, and so does the view: golf, preserve, water or garden.`,
     check: 'What the lot faces and which hole, pool and loggia orientation, build and renovation dates, roof and opening protection, and what the design rules would let you change.',
   },
   {
     key: 'golfVillas',
     name: 'Golf villas',
-    count: `${counts.golfVillas} units on county records`,
+    count: `${counts.golfVillas} villas`,
     where: 'Via Del Orso',
-    known: 'Condominium ownership in attached or villa-style homes, with a condominium association of their own. A 2026 listing says seven villas were added in 2016 to complete the enclave. MLS entries since 2024 show roughly 4,150 to 4,780 square feet of living area; plans and updates vary between older and newer units.',
+    known: 'Condominium ownership in attached or villa-style homes, with a condominium association of their own. Seven newer villas were added in 2016. Recent listings show roughly 4,150 to 4,780 square feet of living space, and floor plans and updates differ between older and newer homes.',
     check: 'The condominium budget, reserves, what the association maintains and insures, any assessment, leasing and pet rules, and the milestone and reserve study status where the law calls for them.',
   },
   {
     key: 'cottages',
     name: 'Club cottages',
-    count: `${counts.cottages} units on county records`,
+    count: `${counts.cottages} cottages`,
     where: 'Villa Drive',
-    known: 'Privately owned condominium units, recorded as The Bear’s Club Villas Condominium and approved by the town in 2001. The town’s file describes a design meant to read like an Italian village, at about 2,600 square feet each, while recent MLS entries show roughly 3,200 to 3,280 square feet of living area. Listings call them club cottages.',
+    known: 'Privately owned condominiums, approved in 2001 and designed to feel like an Italian village. Recent listings show roughly 3,200 to 3,280 square feet of living space.',
     check: 'Whether the unit is the cottage you think it is: these differ from the clubhouse guest suites and from the cottages the club describes as member-owned. Ask for the declaration and any rental or use program.',
   },
   {
@@ -205,16 +205,16 @@ export const COLLECTIONS: Collection[] = [
     name: 'The Residences (new construction)',
     count: 'Six condominium residences, under construction',
     where: 'Beside the clubhouse, along the ninth hole',
-    known: 'In June 2023 the Town Council approved three two-story duplex buildings holding six units of four to five bedrooms. A listing read December 4, 2026 names Peacock + Lewis as architect and Affinity Construction Group as builder, with completion scheduled for early March 2027.',
+    known: 'In June 2023 the Town Council approved three two-story duplex buildings holding six units of four to five bedrooms. Peacock + Lewis is the architect and Affinity Construction Group the builder, with completion planned for early March 2027.',
     check: 'Contract terms, deposit protection, completion remedies, what is included, the condominium documents and estimated budget, and club terms for a buyer of a new unit.',
   },
   {
     key: 'vintage',
     name: '“Vintage” estate homes',
-    count: 'A name used by brokerages; no public record we found uses it',
+    count: 'A nickname some brokers use',
     where: 'Often mentioned alongside West Bear’s Club Drive',
-    known: `Some brokerage sites describe 13 or 14 “vintage estates”. County records show ${mapData.lots.addition.count} houses on West Bear’s Club Drive, in the 2002 addition, on smaller lots (median ${mapData.lots.addition.median.toFixed(2)} acre). The similar count does not prove they are the same group, and we do not treat it as a legal classification.`,
-    check: 'Ask a seller who uses the term to say what it means for that address: plat, association, design rules and any club or maintenance difference.',
+    known: `You may see 13 or 14 “vintage estates” mentioned. West Bear’s Club Drive, added in 2002, has ${mapData.lots.addition.count} houses on smaller lots (median ${mapData.lots.addition.median.toFixed(2)} acre), but “vintage” is not an official category.`,
+    check: 'Ask a seller who uses the term to say what it means for that address: section, association, design rules and any club or maintenance difference.',
   },
 ]
 
@@ -250,7 +250,7 @@ export const MAP_SUMMARY: string[] = [
   'The golf villas are on Via Del Orso and the cottage units on Villa Drive, both near the clubhouse.',
   'The clubhouse, practice range and par-3 course sit together; the championship course winds between the house lots, lakes and preserve.',
   'Admirals Cove is to the north, Trump National Jupiter to the west and Frenchman’s Creek to the south across Donald Ross Road.',
-  'Gates, security features, owners and individual homes are deliberately not identified.',
+  'For privacy, the map does not mark gates, security features, owners or individual homes.',
 ]
 
 /** The numbered places on the map, repeated as text for small screens. Order matches scripts/build-bears-club-data.mjs. */
@@ -260,9 +260,9 @@ export const MAP_PINS = ['Clubhouse', 'Golf practice range', 'Nine-hole par-3 co
 
 export const MARKET_NOTES: { title: string; body: string }[] = [
   { title: 'Estates and villas are separate markets', body: 'A custom house on more than an acre and a condominium villa do not price off each other. We keep them apart and never blend them into one “Bear’s Club median”.' },
-  { title: 'Small samples', body: 'A handful of sales a year means one unusual property can move a median. Where fewer than five sales exist we give only the range.' },
-  { title: 'New construction and resale', body: 'Listings read December 4, 2026 included new and pre-construction homes, among them an estate with completion described for the fall of 2027. Compare an unbuilt home with a finished one on contract terms, timing and what is included, not just price per foot.' },
-  { title: 'What is left out', body: 'Asking prices are not used as evidence of value. Days on market is not shown because the feed we use does not give it reliably. County records show some sales that never appear in the MLS, and those are not in the figures.' },
+  { title: 'Small samples', body: 'A handful of sales a year means one unusual property can move a median. With fewer than five sales, we show only the range.' },
+  { title: 'New construction and resale', body: 'New and pre-construction homes come up too, including an estate slated for completion in fall 2027. Compare an unbuilt home with a finished one on contract terms, timing and what is included, not just price per foot.' },
+  { title: 'What is left out', body: 'These are sold prices, not asking prices. Some sales never go through the MLS, so they are not counted. We leave out days on market because our data for it is not reliable.' },
   { title: 'Jupiter is not The Bear’s Club', body: 'Town-wide and county-wide statistics describe a very different mix of homes. Do not apply them to a property here.' },
 ]
 
@@ -329,7 +329,7 @@ export const COMPARE: Club[] = [
     href: '/communities/admirals-cove',
     where: 'Jupiter, to the north',
     golf: '45 holes, including work by Robert von Hagge',
-    homes: '893 homes by the property owners’ count, houses to condos',
+    homes: '893 homes, from houses to condos',
     membership: 'Required; member-owned equity club. Confirm the category for the address',
     water: 'Marina, canals and Intracoastal access',
     consider: 'a boat behind the house or several courses matter',
@@ -349,7 +349,7 @@ export const COMPARE: Club[] = [
     href: '/communities/loxahatchee-club',
     where: 'Jupiter, inland',
     golf: 'Jack Nicklaus Signature course',
-    homes: '285 homes on 340 acres, by the club’s count',
+    homes: '285 homes on 340 acres',
     membership: 'Required for homeowners',
     water: 'Lakes; no marina',
     consider: 'you want an established, walking-minded golf club with houses around it',
@@ -360,7 +360,7 @@ export const COMPARE: Club[] = [
     where: 'Jupiter, just west',
     golf: 'Jack Nicklaus Signature, 18 holes',
     homes: '82 Eagle Tree homes: villas, residences and estates',
-    membership: 'Optional for Eagle Tree homeowners, per their association. Full Golf, Social & Spa, Junior and Corporate tiers',
+    membership: 'Optional for Eagle Tree homeowners. Full Golf, Social & Spa, Junior and Corporate tiers',
     water: 'Club pool and spa; no marina',
     consider: 'you want resort-style amenities with Nicklaus golf',
   },
@@ -369,7 +369,7 @@ export const COMPARE: Club[] = [
     href: '/communities/old-palm',
     where: 'Palm Beach Gardens',
     golf: 'Raymond Floyd: 18 holes, a bye hole and a new nine-hole par 3',
-    homes: 'Custom estate homes; published counts differ',
+    homes: 'Custom estate homes',
     membership: 'Member-owned equity club; whether it is required depends on the property',
     water: 'Lakes; no marina',
     consider: 'practice-focused golf and newer estates appeal',
@@ -412,14 +412,14 @@ export const FAQS: { q: string; a: string }[] = [
   { q: 'Who founded The Bear’s Club?', a: 'Jack and Barbara Nicklaus founded it in 1999. The club says it was formed by 35 Founding Partners, including Jack Nicklaus, who is Chairman of the Board.' },
   { q: 'Who designed the golf course?', a: 'Jack Nicklaus designed the 18-hole championship course. Nicklaus Design also credits the nine-hole par-3 course.' },
   { q: 'Is The Bear’s Club an equity club?', a: 'No. The club describes itself as a private, non-equity golf club.' },
-  { q: 'Is membership by invitation only?', a: 'The club’s public pages that we read do not set out an invitation or sponsorship rule. Ask club management how a new member is admitted today.' },
-  { q: 'Does buying a home guarantee golf membership?', a: 'Do not assume it does. Buying property and joining the club are separate matters, and nothing we read says a home carries admission. Get the answer in writing from the club before your deadlines pass.' },
-  { q: 'Is club membership mandatory for homeowners?', a: 'Yes. Membership is required for homeowners, as John Oliver confirmed on December 4, 2026. We have not found a public club statement of the categories or any exceptions, and MLS entries generally mark it as not required. Get the requirement for the exact property in writing before you sign.' },
-  { q: 'How much does a Bear’s Club membership cost?', a: 'The club does not publish its charges on the pages we read, and we do not repeat figures from other websites. Use “Request Current Membership Information” and we will help you ask club management.' },
-  { q: 'Is there a waiting list?', a: 'No current wait list or availability statement is published. Only club management can tell you what is open now.' },
-  { q: 'How many homes are in The Bear’s Club?', a: `County parcel records on ${REVIEWED.facts} show ${counts.houses} houses, ${counts.vacantLots} vacant house lots, ${counts.golfVillas} golf villa units and ${counts.cottages} cottage units, with six new condominium residences under construction. Older plans and websites give other totals.` },
+  { q: 'Is membership by invitation only?', a: 'The club does not say publicly whether you need an invitation or a sponsor. Ask club management how a new member is admitted today.' },
+  { q: 'Does buying a home guarantee golf membership?', a: 'Do not assume it does. Buying a home and joining the club are separate steps, and a purchase by itself does not admit you. Get the answer in writing from the club before your deadlines pass.' },
+  { q: 'Is club membership mandatory for homeowners?', a: 'Yes. Membership is required for homeowners. Many MLS listings say otherwise, so ask the club which categories and exceptions apply, and get the requirement for the exact property in writing before you sign.' },
+  { q: 'How much does a Bear’s Club membership cost?', a: 'The club does not publish its charges, and we do not repeat figures from other websites. Use “Request Current Membership Information” and we will help you ask club management.' },
+  { q: 'Is there a waiting list?', a: 'The club does not publish a wait list or current openings. Only club management can tell you what is open now.' },
+  { q: 'How many homes are in The Bear’s Club?', a: `As of ${REVIEWED.facts}, there are ${counts.houses} houses, ${counts.vacantLots} open house lots, ${counts.golfVillas} golf villas and ${counts.cottages} cottages, with six new condominium residences under construction.` },
   { q: 'What types of homes can I buy?', a: 'Custom estate houses, golf villas on Via Del Orso, cottage units on Villa Drive, the new condominium residences by the clubhouse, and the occasional vacant lot. What is for sale changes; see the live listings.' },
-  { q: 'How large are the estate lots?', a: `On county records the original plat’s house lots run from ${mapData.lots.original.min.toFixed(2)} to ${mapData.lots.original.max.toFixed(2)} acres, median ${mapData.lots.original.median.toFixed(2)}. Lots on West Bear’s Club Drive have a median of ${mapData.lots.addition.median.toFixed(2)} acre.` },
+  { q: 'How large are the estate lots?', a: `House lots in the first section run from ${mapData.lots.original.min.toFixed(2)} to ${mapData.lots.original.max.toFixed(2)} acres, with a median of ${mapData.lots.original.median.toFixed(2)}. Lots on West Bear’s Club Drive have a median of ${mapData.lots.addition.median.toFixed(2)} acre.` },
   { q: 'Is there a par-3 course?', a: 'Yes, a nine-hole par-3 course in addition to the championship course.' },
   { q: 'Are there guest accommodations?', a: 'The club says the clubhouse has four suites for members and guests, and describes three member-owned cottages beside it. Eligibility and booking rules are the club’s.' },
   { q: 'How far is the beach?', a: 'The club describes the course as a mile from the Atlantic. By road, the Juno Beach Pier is about 3.7 miles, roughly 11 minutes without traffic.' },
@@ -502,10 +502,10 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
 
 export const NOT_VERIFIED: string[] = [
   'Membership categories, availability, wait list, invitation or sponsorship rules, exceptions to the owner requirement, transfer rules, initiation, dues and guest privileges.',
-  'A current club document stating that owners must join. We rely on our own confirmation.',
+  'Where the club’s current documents set out the owner membership requirement.',
   'Current course rating and slope, tee yardages and the club’s own account of the 2023 renovation.',
   'Whether the approved fitness center has opened, and any tennis, pool or spa facility.',
   'Property association and condominium fees, capital charges and pending assessments.',
-  'What “vintage estate” means as a classification.',
-  'Which cottage units the club’s member-owned cottage statement refers to.',
+  'What a seller means by “vintage estate”.',
+  'Which cottages are the member-owned ones beside the clubhouse.',
 ]

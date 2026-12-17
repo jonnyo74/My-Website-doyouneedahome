@@ -47,8 +47,8 @@ export const GROUP_LABEL: Record<VillageGroup, string> = {
   condo: 'Condominium villages',
 }
 
-const NO_DOCK = 'The association describes no docks here.'
-const FRESH = 'Freshwater settings. The association describes no docks.'
+const NO_DOCK = 'No village docks are listed.'
+const FRESH = 'Freshwater settings, with no docks listed.'
 
 export const VILLAGES: Village[] = [
   // ── Waterfront estate villages ─────────────────────────────────────────
@@ -56,7 +56,7 @@ export const VILLAGES: Village[] = [
     slug: 'barrow-island', name: 'Barrow Island', group: 'estate', residences: 22, type: 'Single-family',
     description: 'Mediterranean-style homes on navigable salt water.',
     setting: 'Salt water; a few lots toward the golf course',
-    dock: 'association', dockNote: 'The association describes private docks.', golf: false, villagePool: false,
+    dock: 'association', dockNote: 'Private docks. Check the one at the home you like.', golf: false, villagePool: false,
     manager: 'Real Time Property Management',
     check: 'The dock’s length, depth and permit, and any bridge between the lot and the Intracoastal.',
   },
@@ -64,7 +64,7 @@ export const VILLAGES: Village[] = [
     slug: 'bay-head', name: 'Bay Head', group: 'estate', residences: 6, type: 'Single-family',
     description: 'A six-home enclave on a saltwater channel to the Intracoastal, with golf views across the front.',
     setting: 'Salt water behind, golf in front',
-    dock: 'association', dockNote: 'The association describes a private dock for each home.', golf: true, villagePool: false,
+    dock: 'association', dockNote: 'A private dock for each home.', golf: true, villagePool: false,
     manager: 'Self-managed',
     check: 'With six homes, listings are rare. Ask to be told when one appears.',
   },
@@ -72,32 +72,32 @@ export const VILLAGES: Village[] = [
     slug: 'casseekey-island', name: 'Casseekey Island', group: 'estate', residences: 63, type: 'Single-family',
     description: 'A large island village on the Intracoastal, with salt water, Intracoastal and garden settings. The range of home and lot is wide.',
     setting: 'Salt water, Intracoastal or garden',
-    dock: 'verify', dockNote: 'The association does not say every home has a dock. Some lots are interior, and docks here include separately deeded ones.', golf: false, villagePool: false,
+    dock: 'verify', dockNote: 'Do not assume a dock. Some lots are interior, and some docks here are deeded separately.', golf: false, villagePool: false,
     manager: 'Sunrise Property Management',
     check: 'Whether a dock conveys with the house, is deeded separately, or does not exist.',
   },
   {
     slug: 'jonathans-island', name: 'Jonathan’s Island', group: 'estate', residences: 17, type: 'Single-family (custom)',
-    description: 'A private island of custom homes. The association says 14 sites are on navigable salt water and three face the golf course with docks nearby.',
+    description: 'A private island of custom homes. Fourteen sites are on navigable salt water, and three face the golf course with docks nearby.',
     setting: 'Salt water (14 sites) or golf (3 sites)',
-    dock: 'association', dockNote: 'The association describes navigable water for 14 sites and docks near the three golf-side sites.', golf: true, villagePool: false,
+    dock: 'association', dockNote: 'Navigable water for 14 sites, and docks near the three golf-side sites.', golf: true, villagePool: false,
     manager: 'CNE Property Management',
     check: 'For a golf-side site, get the right to a specific dock in writing.',
   },
   {
     slug: 'passage-island', name: 'Passage Island', group: 'estate', residences: 21, type: 'Single-family',
     description: 'Two small islands, north and south, with navigable water to the Intracoastal and homes with pools and private docks.',
-    setting: 'Salt water on every lot in county mapping',
-    dock: 'association', dockNote: 'The association describes private docks. Master rules limit vessel length on some Passage Island lots.', golf: false, villagePool: false,
+    setting: 'Salt water behind every lot',
+    dock: 'association', dockNote: 'Private docks. Master rules limit vessel length on some Passage Island lots.', golf: false, villagePool: false,
     poaSizes: '2,288 to 3,468+',
     manager: 'Sunrise Property Management',
-    check: 'The vessel length limit for the specific lot, the dock, the depth and the flood zone: several lots map into zone AE.',
+    check: 'The vessel length limit for the specific lot, the dock, the depth and the flood zone: several lots are in flood zone AE.',
   },
   {
     slug: 'the-harbour', name: 'The Harbour', group: 'estate', residences: 11, type: 'Single-family',
-    description: 'Eleven sites, each described by the association with a navigable saltwater dock and a water or golf view.',
+    description: 'Eleven sites, each with a navigable saltwater dock and a water or golf view.',
     setting: 'Water or golf view, with a dock per site',
-    dock: 'association', dockNote: 'The association says each of the 11 sites has a navigable saltwater dock. County mapping shows not every house lot itself touches salt water, so confirm where each dock sits and how it is held.', golf: true, villagePool: false,
+    dock: 'association', dockNote: 'Each of the 11 sites has a navigable saltwater dock. Not every house lot touches salt water, so confirm where each dock sits and how it is held.', golf: true, villagePool: false,
     manager: 'Sunrise Property Management',
     check: 'Where the dock is relative to the house, and whether it is deeded, leased or part of the lot.',
   },
@@ -105,9 +105,9 @@ export const VILLAGES: Village[] = [
   // ── Single-family villages ─────────────────────────────────────────────
   {
     slug: 'baytowne', name: 'Baytowne', group: 'single', residences: 51, type: 'Single-family and townhomes',
-    description: 'Stucco and cedar homes split between salt water with deeded docks and the golf course, with some much newer houses among the originals. County records class part of the village as townhomes.',
+    description: 'Stucco and cedar homes split between salt water with deeded docks and the golf course, with some much newer houses among the originals. Part of the village is townhomes.',
     setting: 'About half salt water, half golf',
-    dock: 'association', dockNote: 'The association describes deeded docks on the water side, not the golf side. Vessel length is limited on some lots.', golf: true, villagePool: false,
+    dock: 'association', dockNote: 'Deeded docks on the water side, not the golf side. Vessel length is limited on some lots.', golf: true, villagePool: false,
     poaSizes: '1,706 to 2,187+; newer homes about 4,084',
     manager: 'Jupiter Management',
     check: 'Which side of the village the home is on, and the deed for its dock.',
@@ -115,7 +115,7 @@ export const VILLAGES: Village[] = [
   {
     slug: 'bridgegate', name: 'Bridgegate', group: 'single', residences: 27, type: 'Single-family',
     description: 'Detached Bermuda-style homes of one and two stories, in north and south sections.',
-    setting: 'Lake and canal lots mapped as inland water',
+    setting: 'Lake and canal lots on inland water',
     dock: 'verify', dockNote: NO_DOCK, golf: false, villagePool: false,
     poaSizes: '1,869 to 2,276+',
     manager: 'Sunrise Property Management',
@@ -169,7 +169,7 @@ export const VILLAGES: Village[] = [
   {
     slug: 'longshore', name: 'Longshore', group: 'single', residences: 24, type: 'Single-family',
     description: 'Bermuda-style one and two story homes, including a courtyard plan.',
-    setting: 'Mostly inland water lots',
+    setting: 'Mostly lots on inland water',
     dock: 'verify', dockNote: NO_DOCK, golf: false, villagePool: false,
     poaSizes: '1,869 to 2,276+',
     manager: 'Sunrise Property Management',
@@ -195,9 +195,9 @@ export const VILLAGES: Village[] = [
   },
   {
     slug: 'southern-cay', name: 'Southern Cay', group: 'single', residences: 37, type: 'Single-family',
-    description: 'Larger three-bedroom homes on lake or garden sites. The association describes private docks, and county mapping shows both salt and inland water in the village.',
+    description: 'Larger three-bedroom homes on lake or garden sites. Some have private docks, and the village has both salt water and inland water.',
     setting: 'Some salt water, lake or garden',
-    dock: 'association', dockNote: 'The association describes private docks, but not on every lot. Garden and inland-water lots are not boating lots.', golf: false, villagePool: false,
+    dock: 'association', dockNote: 'Private docks, but not on every lot. Garden and inland-water lots are not boating lots.', golf: false, villagePool: false,
     poaSizes: '2,638 to 2,751+',
     manager: 'Sunrise Property Management',
     check: 'Whether this lot is on salt water, and whether its dock reaches the Intracoastal.',
@@ -235,7 +235,7 @@ export const VILLAGES: Village[] = [
     slug: 'port-dickinson', name: 'Port Dickinson', group: 'attached', residences: 20, type: 'Courtyard townhouses',
     description: 'Attached courtyard homes with private pools and three to five bedrooms, looking to the Intracoastal or the golf course.',
     setting: 'Intracoastal or golf',
-    dock: 'verify', dockNote: 'The association describes Intracoastal outlooks but no docks.', golf: true, villagePool: false,
+    dock: 'verify', dockNote: 'Intracoastal views, but no docks listed.', golf: true, villagePool: false,
     poaSizes: '2,038 to 3,018+',
     manager: 'Coastal Property Management',
     check: 'An Intracoastal view is not a dock. Ask what, if anything, may be built or used.',
@@ -255,7 +255,7 @@ export const VILLAGES: Village[] = [
     slug: 'southporte', name: 'Southporte', group: 'condo', residences: 50, type: 'High-rise condominiums',
     description: 'The community’s only high-rise: four residences to a floor, with ocean, Intracoastal, marina or golf views by position.',
     setting: 'Ocean, Intracoastal, marina or golf views',
-    dock: 'verify', dockNote: 'The association describes marina views but no dock with a residence.', golf: true, villagePool: false,
+    dock: 'verify', dockNote: 'Marina views, but no dock listed with a residence.', golf: true, villagePool: false,
     manager: 'Triton Community Association Management',
     check: 'The milestone inspection, reserve study, assessments and insurance for a high-rise of this age.',
   },
@@ -263,9 +263,9 @@ export const VILLAGES: Village[] = [
     slug: 'the-anchorage', name: 'The Anchorage', group: 'condo', residences: 48, type: 'Mid-rise condominiums',
     description: 'Two five-story buildings, north and east, looking to Dog’s Head Bay and the golf course.',
     setting: 'Bay and golf views',
-    dock: 'association', dockNote: 'The association says docks are leased through the association. A lease is not ownership; ask about availability and the waiting list.', golf: true, villagePool: false,
+    dock: 'association', dockNote: 'Docks are leased through the association. A lease is not ownership; ask about availability and the waiting list.', golf: true, villagePool: false,
     manager: 'Castle Group',
-    check: 'Dock availability, the inspection and reserve reports, and flood cover: county mapping puts these homes in zone AE.',
+    check: 'Dock availability, the inspection and reserve reports, and flood cover: these homes are in flood zone AE.',
   },
   {
     slug: 'traders-crossing', name: 'Trader’s Crossing', group: 'condo', residences: 110, type: 'Townhome-style condominiums',

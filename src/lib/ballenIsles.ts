@@ -212,10 +212,10 @@ export const MEMBERSHIP_TABLE: { row: string; cells: Record<Cat, string> }[] = [
 /** "I found a house I like. Can I get the membership I want?" What is settled club-wide, and what is not. */
 export const MEMBERSHIP_ANSWER: { settled: string[]; askFirst: string[] } = {
   settled: [
-    'Membership is not optional. The club describes itself as a mandatory membership equity club, and says every new resident becomes a member. Budget for a membership with every home here.',
+    'Membership is not optional. This is an equity club, and every new resident becomes a member. Budget for a membership with every home here.',
     'Membership is for residents. You buy the home, then apply. The club’s board approves applications.',
-    'Each membership is an equity membership: a one-time equity contribution plus a non-refundable initiation fee, then annual dues billed monthly. The club sets these by category and says they, and its refund percentages, can change at any time.',
-    'Refunds changed in 2025. The club’s 2026 schedule says a membership refunds 80% of the equity contribution at resale, except memberships bought new or upgraded on or after March 1, 2025, which get no refund when the membership is resigned and reissued. Ask the club which terms you would join under.',
+    'Each membership is an equity membership: a one-time equity contribution plus a non-refundable initiation fee, then annual dues billed monthly. The club sets these by category, and both the amounts and the refund percentages can change at any time.',
+    'Refunds changed in 2025. Under the club’s 2026 schedule, a membership refunds 80% of the equity contribution at resale, except memberships bought new or upgraded on or after March 1, 2025, which get no refund when the membership is resigned and reissued. Ask the club which terms you would join under.',
     'A category decides how you use the club, not which home you can buy. The four categories differ mainly on golf; fitness, spa, pool, dining and social events come with all four.',
   ],
   askFirst: [
@@ -381,11 +381,11 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Is club membership mandatory in BallenIsles?',
-    a: 'Yes. BallenIsles Country Club describes itself as a mandatory membership equity club, and says every new resident becomes a member. Plan on a membership with any home you buy here, and get the club’s written terms for that home before you sign.',
+    a: 'Yes. Every new resident becomes a member of BallenIsles Country Club. Plan on a membership with any home you buy here, and get the club’s written terms for that home before you sign.',
   },
   {
     q: 'Can I get a Full Golf membership with a particular home?',
-    a: 'The club’s public pages do not say that any home is limited to a category, and they publish no wait for Full Golf. They also do not rule either out. Before you make an offer, ask the membership office in writing whether Full Golf is open to you at that address. We can make that request for you.',
+    a: 'The club does not publish any home-by-home limit or a wait for Full Golf, but that does not rule either one out. Before you make an offer, ask the membership office in writing whether Full Golf is open to you at that address. We can make that request for you.',
   },
   {
     q: 'Are association fees separate from club dues?',

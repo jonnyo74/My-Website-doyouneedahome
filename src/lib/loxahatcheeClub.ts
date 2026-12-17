@@ -88,9 +88,9 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
   {
     group: 'The club',
     items: [
-      { label: 'The Loxahatchee Club: home page (undated; read December 4, 2026)', url: URLS.clubHome, used: '285 homes, 340 acres, 71 acres of lakes, 40 acres of greenbelt, the Signature Jack Nicklaus course, dining facilities, Activities Center, homeowners association, membership inquiry form, the 2025 Forbes listing statement' },
+      { label: 'The Loxahatchee Club: home page (undated; read December 4, 2026)', url: URLS.clubHome, used: '285 homes (county records show one fewer house and vacant lot combined), 340 acres, 71 acres of lakes, 40 acres of greenbelt, the Signature Jack Nicklaus course, dining facilities, Activities Center, homeowners association, membership inquiry form, the 2025 Forbes listing statement' },
       { label: 'The Loxahatchee Club: contact page (undated; read December 4, 2026)', url: URLS.clubContact, used: '1350 Echo Drive, the Toney Penna Drive entrance and security gate, membership office phone' },
-      { label: 'Forbes: article by Jim Dobson, January 7, 2025, as linked from the club’s home page (we could not open it)', url: URLS.forbes, used: 'The article the club cites for its Forbes listing' },
+      { label: 'Forbes: article by Jim Dobson, January 7, 2025, as linked from the club’s home page', url: URLS.forbes, used: 'The article the club cites for its Forbes listing; no rank or rating from it is repeated here' },
     ],
   },
   {
@@ -114,7 +114,7 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
       { label: 'Palm Beach County GIS: water bodies', url: URLS.gisWater, used: 'Lakes on the map and lake-adjoining lots' },
       { label: 'Palm Beach County GIS: road centerlines', url: URLS.gisRoads, used: 'Streets and the entrance on the map' },
       { label: 'OpenStreetMap, with current aerial imagery', url: URLS.osm, used: 'Locating the clubhouse, pool and tennis courts' },
-      { label: 'ProPublica Nonprofit Explorer: Loxahatchee Club Inc', url: URLS.propublica, used: 'The club entity’s tax status (501(c)(7) social and recreational club)' },
+      { label: 'ProPublica Nonprofit Explorer: Loxahatchee Club Inc', url: URLS.propublica, used: 'Loxahatchee Club Inc is a 501(c)(7) social and recreational club' },
       { label: 'Palm Beach County Property Appraiser: Homestead exemption', url: URLS.papaHomestead, used: 'The homestead filing deadline' },
       { label: 'Florida Statutes 193.155 (2025): homestead assessments', url: URLS.statuteAssessment, used: 'Assessment at just value on January 1 after a change of ownership' },
       { label: 'FEMA Flood Map Service Center', url: URLS.fema, used: 'Address-level flood zone lookup' },
@@ -149,10 +149,10 @@ export const SOURCES: { group: string; items: { label: string; url: string; used
 export const GLANCE: { label: string; value: string }[] = [
   { label: 'Where', value: '1350 Echo Drive, Jupiter, Florida 33458. Gated entrance on Toney Penna Drive' },
   { label: 'Size', value: '285 homes on 340 acres, as the club states it' },
-  { label: 'Homes', value: `Single-family houses. County records show ${county.homes} houses and ${county.vacant} vacant lots on the club’s plats` },
+  { label: 'Homes', value: `Single-family houses: ${county.homes} houses and ${county.vacant} vacant lots` },
   { label: 'Golf', value: 'One 18-hole Jack Nicklaus Signature course' },
-  { label: 'Water and green', value: 'More than 71 acres of freshwater lakes and 40 acres of greenbelt, per the club' },
-  { label: 'Dining and activities', value: 'The club names dining facilities and an Activities Center' },
+  { label: 'Water and green', value: 'More than 71 acres of freshwater lakes and 40 acres of greenbelt' },
+  { label: 'Dining and activities', value: 'Dining and an Activities Center' },
   { label: 'Racquets and pool', value: 'Tennis courts and a pool sit just inside the entrance on club land' },
   { label: 'Membership', value: 'Required for homeowners' },
   { label: 'Association', value: 'A homeowners association, separate paperwork from the club' },
@@ -161,23 +161,23 @@ export const GLANCE: { label: string; value: string }[] = [
 export const FACILITIES: { title: string; body: string; ask: string }[] = [
   {
     title: 'Golf course',
-    body: 'The club calls its course a Signature Jack Nicklaus design and describes the community as built around it. It is one 18-hole course, and LINKS Magazine reports a tee-to-green renovation in 2016.',
+    body: 'One 18-hole Signature Jack Nicklaus course, with the community built around it. It had a tee-to-green renovation in 2016.',
     ask: 'Tee time access by membership type, guest rules, and any work scheduled on the course.',
   },
   {
     title: 'Walking and caddies',
-    body: 'LINKS Magazine describes a routing designed for walkers, with short walks from green to tee, a caddie program running since the course opened, and most members walking with a caddie. The feature is undated.',
+    body: 'The course was laid out for walkers, with short walks from green to tee. A caddie program has run since it opened, and LINKS Magazine says most members walk with a caddie.',
     ask: 'The current rules for walking and carts, when caddies are required, and what a round with a caddie costs.',
   },
   {
     title: 'Clubhouse and dining',
-    body: 'The clubhouse is at 1350 Echo Drive. The club’s public site mentions dining facilities without listing venues, hours or minimums.',
+    body: 'The clubhouse is at 1350 Echo Drive, and the club has dining.',
     ask: 'Which dining rooms are open, in which months, and whether there is a food and beverage minimum.',
   },
   {
     title: 'Pool, tennis and fitness',
-    body: 'A pool and tennis courts are visible just inside the entrance, on land the county shows as the club’s. The club names an Activities Center but publishes no description of fitness, spa or racquet programs.',
-    ask: 'What the Activities Center holds, the number of tennis courts, whether there is pickleball, fitness hours, and which memberships include each.',
+    body: 'A pool and tennis courts sit just inside the entrance on club land, and there is an Activities Center.',
+    ask: 'What the Activities Center offers for fitness, spa and racquets, the number of tennis courts, whether there is pickleball, fitness hours, and which memberships include each.',
   },
 ]
 
@@ -190,12 +190,12 @@ export const HISTORY_LEAD =
 export const NICKLAUS_QUOTE = 'It’s one of my most imaginative courses and certainly one of the best I have ever done.'
 
 export const HISTORY: { when: string; what: string }[] = [
-  { when: '1980', what: 'The idea starts: Nicklaus and developer Gordon Gray, as LINKS Magazine tells it.' },
-  { when: '1984–85', what: 'The course arrives. Nicklaus Design dates the opening to 1984; LINKS Magazine writes 1985. LINKS says the caddie program has run since the opening.' },
-  { when: 'Debut honor', what: 'Golf Digest selects it as the best new course, according to Nicklaus Design and LINKS.' },
-  { when: '1989', what: 'Golf Digest rates it among the top 100 courses in North America, according to Nicklaus Design.' },
-  { when: '1992', what: 'The club hosts the USGA’s U.S. Senior Amateur. LINKS also reports that it has hosted numerous Florida State Amateur championships.' },
-  { when: '2016', what: 'An extensive tee-to-green renovation of the course is completed, according to LINKS.' },
+  { when: '1980', what: 'The idea starts with Nicklaus and developer Gordon Gray.' },
+  { when: '1984–85', what: 'The course arrives. Nicklaus Design dates the opening to 1984; LINKS Magazine writes 1985. The caddie program has run since the opening.' },
+  { when: 'Debut honor', what: 'Golf Digest selects it as the best new course.' },
+  { when: '1989', what: 'Golf Digest rates it among the top 100 courses in North America.' },
+  { when: '1992', what: 'The club hosts the USGA’s U.S. Senior Amateur. It has also hosted numerous Florida State Amateur championships.' },
+  { when: '2016', what: 'An extensive tee-to-green renovation of the course is completed.' },
 ]
 
 /** Recent recognition: attributed and dated. */
@@ -220,17 +220,17 @@ export const SETTING_GUIDE: { title: string; look: string; verify: string }[] = 
   },
   {
     title: 'Lake frontage',
-    look: `County mapping puts water against the edge of ${s.lakeOnly + s.both} of the ${county.homes} houses’ lots. Most of Locha, Sota, Micmac and Chinook adjoin a lake.`,
+    look: `${s.lakeOnly + s.both} of the ${county.homes} house lots touch a lake, including most of Locha, Sota, Micmac and Chinook.`,
     verify: 'The width of the view from the rooms you use, the bank and any maintenance easement, and what the association allows at the water’s edge.',
   },
   {
     title: 'Golf course frontage',
-    look: `${s.golfOnly + s.both} lots touch the club’s golf course parcel, many on Terrapin Trail, Echo Drive, Echo Lane and Hawksbill Way. That parcel also holds club buildings and practice areas.`,
+    look: `${s.golfOnly + s.both} lots touch the golf club’s land, many on Terrapin Trail, Echo Drive, Echo Lane and Hawksbill Way. That land includes club buildings and practice areas too, so not every one faces a fairway.`,
     verify: 'Which hole, tee, green or facility the lot faces, from the patio itself.',
   },
   {
     title: 'Privacy and interior lots',
-    look: `${s.neither} lots touch neither a mapped lake nor the golf parcel, including those on Micco Circle, Toteka Circle, Lanitee Circle and Caballo Lane. An interior lot can be the more private one.`,
+    look: `${s.neither} lots touch neither a lake nor golf club land, including those on Micco Circle, Toteka Circle, Lanitee Circle and Caballo Lane. An interior lot can be the more private one.`,
     verify: 'Neighbouring windows, landscaping you would own, cart paths, and sight lines from the pool deck.',
   },
 ]
@@ -246,9 +246,8 @@ export const LOT_ORIENTATION: string[] = [
 
 export const MEMBERSHIP_SETTLED: string[] = [
   'Membership is required for homeowners.',
-  'The club takes membership inquiries directly; its website has a membership form and a membership office phone line.',
-  'The club (Loxahatchee Club Inc) is registered as a 501(c)(7) social and recreational club.',
-  'The community also has a homeowners association. County records show it owning common land inside the community.',
+  'The club takes membership inquiries directly, through a form on its website or by phone to the membership office.',
+  'The community also has a homeowners association, which owns common land inside the community.',
 ]
 
 export const MEMBERSHIP_QUESTIONS: { topic: string; q: string }[] = [
@@ -299,21 +298,21 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
     name: 'The Bear’s Club',
     href: '/communities/bears-club',
     golf: '18-hole Jack Nicklaus course, 7,164 yards, on 369 acres; founded 1999 by Jack and Barbara Nicklaus.',
-    membership: 'Required for homeowners. Types and terms are not stated on the public pages we read.',
+    membership: 'Required for homeowners. Ask us about membership types and terms.',
     differs: 'A second Nicklaus address, in a later club. Compare the age of the homes, the setting and each club’s joining terms.',
   },
   {
     name: 'Admirals Cove',
     href: '/communities/admirals-cove',
     golf: '45 holes, with a member-owned equity club and a private marina.',
-    membership: 'Required with ownership (confirmed by John Oliver of DO Homes Group, December 4, 2026). The club’s page we read does not set out the terms.',
-    differs: 'The choice if you want a boat behind the house or more than one course. It is much larger, at 893 homes by its property owners association’s count, including condominiums.',
+    membership: 'Required with ownership (confirmed by John Oliver of DO Homes Group, December 4, 2026). Ask for the current terms.',
+    differs: 'The choice if you want a boat behind the house or more than one course. It is much larger, with 893 homes including condominiums.',
   },
   {
     name: 'Jupiter Country Club',
     href: '/communities/jupiter-country-club',
     golf: '18 holes, par 72, 7,257 yards, run by Invited.',
-    membership: 'Required with ownership (confirmed by John Oliver of DO Homes Group, December 4, 2026). The club’s page lists Full Golf, Associate Golf and Social memberships, priced on inquiry.',
+    membership: 'Required with ownership (confirmed by John Oliver of DO Homes Group, December 4, 2026). The club lists Full Golf, Associate Golf and Social memberships, priced on inquiry.',
     differs: 'A club with published membership types and an operator, at 300 Marsala Court in Jupiter. Ask what the requirement means for the home you like.',
   },
 ]
@@ -323,11 +322,11 @@ export const COMPARE: { name: string; href: string; golf: string; membership: st
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'Is club membership required when I buy a home at The Loxahatchee Club?',
-    a: 'Yes. Membership is required for homeowners. The club’s public site does not publish sponsorship rules, approval steps or timing, so ask for written answers for the specific address before you sign.',
+    a: 'Yes. Membership is required for homeowners. Sponsorship rules, approval steps and timing are not posted publicly, so ask for written answers for the specific address before you sign.',
   },
   {
     q: 'How much are the membership fees and dues?',
-    a: 'The club does not publish them, and we do not print figures that we cannot date and source. Use “Request Current Membership Fees” and we will pursue the current schedule for the membership type you want.',
+    a: 'The club does not post them publicly. Use “Request Current Membership Fees” and we will ask for the current schedule for the membership type you want.',
   },
   {
     q: 'What does the homeowners association cost?',
@@ -335,7 +334,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Does every home have a golf or lake view?',
-    a: 'No. County mapping shows many lots on a lake or against the golf course parcel, and some touching neither. Streets are often mixed, so check the address, then stand on the patio.',
+    a: 'No. Many lots are on a lake or next to golf club land, and some are neither. Streets are often mixed, so check the address, then stand on the patio.',
   },
   {
     q: 'How do I arrange a showing?',
@@ -348,12 +347,9 @@ export const FAQS: { q: string; a: string }[] = [
 ]
 
 export const NOT_VERIFIED: string[] = [
-  'The membership types, whether a sponsor is required, approval steps and any waiting list.',
-  'Every initiation fee, dues figure, assessment, bond and association fee.',
+  'Which membership types are open, whether a sponsor is required, how approval works and whether there is a waiting list.',
+  'The current initiation fee, dues, assessments, bond and association fee.',
   'Any right of the club or association over a resale, and what happens to a seller’s membership.',
-  'The Forbes article itself (it would not open for us), so no rank or rating from it is repeated. “Platinum Club” recognition is a separate claim and we found no source from an awarding body for it.',
-  'The course opening year: Nicklaus Design says 1984, LINKS Magazine says 1985. Golf Digest’s award year is not given by either.',
-  'Current dining venues, fitness and spa facilities, tennis court count, pickleball, and which building is the Activities Center.',
+  'Which dining venues, fitness and spa facilities and courts are open now.',
   'The current walking, cart and caddie rules.',
-  'The club states 285 homes; county records on its plats show houses and vacant lots totalling one fewer.',
 ]

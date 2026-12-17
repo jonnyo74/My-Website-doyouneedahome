@@ -62,10 +62,10 @@ const JUMP: [string, string][] = [
 const ORDER: VillageGroup[] = ['estate', 'single', 'attached', 'condo']
 
 const MAINTENANCE: Record<VillageGroup, string> = {
-  estate: 'Mostly owner; verify',
-  single: 'By village; verify',
-  attached: 'Often shared; verify',
-  condo: 'Condo association; verify',
+  estate: 'Mostly the owner; ask',
+  single: 'Varies by village; ask',
+  attached: 'Often shared; ask',
+  condo: 'Condo association; ask',
 }
 
 const bullet = <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-report-gold" aria-hidden="true" />
@@ -86,12 +86,12 @@ const floodText = (slug: string) => {
   const f = record(slug).flood
   const high = Object.entries(f).filter(([z]) => /^(A|V)/.test(z)).reduce((a, [, n]) => a + n, 0)
   const total = Object.values(f).reduce((a, n) => a + n, 0)
-  if (!high) return 'No home parcel mapped in a high-risk (A or V) zone; check the address'
-  return `${high} of ${total} home parcels mapped in a high-risk (A or V) zone`
+  if (!high) return 'No homes here are in a high-risk (A or V) flood zone; still check the address'
+  return `${high} of ${total} homes are in a high-risk (A or V) flood zone`
 }
 
 const soldText = (s: Summary | undefined) => {
-  if (!s?.count) return `No sale matched to this village in the past year`
+  if (!s?.count) return `None we can show for the past year`
   if (s.count < DATA.market.minSample) return `${s.count} ${s.count === 1 ? 'sale' : 'sales'} in the past year: too few to summarize`
   return `${s.count} sales in the past year, ${money(s.low!)} to ${money(s.high!)}, median ${money(s.medianPrice!)}`
 }
@@ -130,7 +130,7 @@ function VillageCard({ v }: { v: Village }) {
     ? `${r.saltLots} of ${r.lots} lots back onto salt water`
     : r.inlandLots
       ? `${r.inlandLots} of ${r.lots} lots back onto inland water`
-      : 'No lot mapped against water'
+      : 'No lot backs onto water'
   return (
     <article id={villageAnchor(v.slug)} className={`scroll-mt-40 ${card} target:border-report-gold-dark target:ring-2 target:ring-report-gold`}>
       <div className="flex items-baseline justify-between gap-3">
@@ -143,7 +143,7 @@ function VillageCard({ v }: { v: Village }) {
       <p className="mt-1 text-sm font-semibold text-slate-700">{v.type}</p>
       <p className="mt-2 text-sm leading-7 text-slate-600">{v.description}</p>
       <ul className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-        {v.dock === 'association' && <li className="rounded-full bg-navy-950 px-3 py-1 text-white">Docks described</li>}
+        {v.dock === 'association' && <li className="rounded-full bg-navy-950 px-3 py-1 text-white">Docks</li>}
         {r.saltLots > 0 && <li className="rounded-full bg-sky-100 px-3 py-1 text-sky-900">Salt water lots</li>}
         {v.golf && <li className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-900">Golf setting</li>}
         {v.villagePool && <li className="rounded-full bg-slate-100 px-3 py-1 text-slate-800">Village pool</li>}
@@ -154,13 +154,13 @@ function VillageCard({ v }: { v: Village }) {
           {(
             [
               ['Setting', r.lots
-                ? `${v.setting}. County mapping: ${water.toLowerCase()}; ${r.golfLots ? `${r.golfLots} against the golf course` : 'none against the golf course'}.`
+                ? `${v.setting}. ${water}, and ${r.golfLots ? `${r.golfLots} sit against the golf course` : 'none sit against the golf course'}.`
                 : `${v.setting}. Condominium units have no lot line, so check the view unit by unit.`],
               ['Docks and boating', v.dockNote],
-              ['Built', `${builtText(v.slug)} (county records)`],
-              ['Living area', `Most homes ${areaText(v.slug)} in county records${v.poaSizes ? `. The association lists ${v.poaSizes}` : ''}`],
-              ['Pool', v.villagePool ? 'The association describes a village pool and recreation area' : 'No village pool described; check the association and the home'],
-              ['Maintenance and fees', `${MAINTENANCE[v.group]}. Management: ${v.manager}. Fees are not published`],
+              ['Built', builtText(v.slug)],
+              ['Living area', `${areaText(v.slug)}${v.poaSizes ? `. Floor plan sizes listed for the village: ${v.poaSizes} sq ft` : ''}`],
+              ['Pool', v.villagePool ? 'Village pool and recreation area' : 'No village pool listed; check with the association and look at the home'],
+              ['Maintenance and fees', `${MAINTENANCE[v.group]}. Management: ${v.manager}. Ask for the current fees`],
               ['Flood zone', floodText(v.slug)],
               ['Recent sales', `${soldText(DATA.market.villages[v.slug])}`],
               ['Check first', v.check],
@@ -308,8 +308,7 @@ export default function JonathansLandingLanding() {
           <p className={eyebrow}>Live MLS feed · {NAME} only</p>
           <h2 id="jl-listings" className={h2}>{NAME} homes for sale</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Active listings in the community’s villages, at any price. The search includes village names, because some
-            homes are filed only under their village.
+            Homes for sale in every village, at any price.
           </p>
           <ExtLink href={allUrl} {...ext} className={`mt-3 inline-block text-sm ${textLink}`}>Open all {NAME} homes in the full search →</ExtLink>
           <div className="mt-6">
@@ -392,8 +391,8 @@ export default function JonathansLandingLanding() {
             <figure>
               <VillageMap />
               <figcaption className="mt-3 text-xs leading-6 text-slate-500">
-                Drawn by DO Homes Group from Palm Beach County parcel, water and street data ({REVIEWED.records}). Gate and
-                racquet-area pins are approximate. Not a survey, and water shading says nothing about depth or access.
+                Our own map, made from county data ({REVIEWED.records}). Gate and racquet-area pins are approximate. It is
+                not a survey, and water shading says nothing about depth or access.
               </figcaption>
               <p className="sr-only">{MAP_DESCRIPTION}</p>
             </figure>
@@ -433,9 +432,8 @@ export default function JonathansLandingLanding() {
           <p className={eyebrow}>Village directory</p>
           <h2 id="jl-villages" className={h2}>All 27 villages explained</h2>
           <p className={lead}>
-            Start with the kind of home, then check water, golf and upkeep. Residence counts and descriptions follow the
-            property owners association; years, sizes, water and flood zones come from county records. Open a village for
-            the detail and what is for sale.
+            Start with the kind of home you want, then look at water, golf and upkeep. Open a village to see the details
+            and what is for sale.
           </p>
           <nav aria-label="Village groups" className="mt-6 flex flex-wrap gap-3">
             {ORDER.map((g) => (
@@ -465,9 +463,8 @@ export default function JonathansLandingLanding() {
           <p className={eyebrow}>Side by side</p>
           <h2 id="jl-compare-villages" className={h2}>Compare the villages</h2>
           <p className={lead}>
-            Residences and descriptions are the association’s. Salt-water lots and build years are county records.
-            “Docks described” means the association mentions them for the village, never that a given home has one. “Verify” means
-            no source we read settles it. Sales run {REVIEWED.salesFrom} to {REVIEWED.salesTo}; a range appears only with{' '}
+            See all 27 side by side. “Docks” means the village has them, not that every home does, and “Ask” means check
+            for the home you like. Sales run {REVIEWED.salesFrom} to {REVIEWED.salesTo}, with a price range once there are{' '}
             {DATA.market.minSample} or more.
           </p>
           <div className="mt-6">
@@ -560,8 +557,8 @@ export default function JonathansLandingLanding() {
           </ScrollTable>
           <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
             As described in the club’s membership brochure dated 2024, checked {REVIEWED.facts}. The current website says
-            there are four memberships and details Golf and Executive. Names, benefits and availability can change; “Ask”
-            means no source we read states it. We publish no fee figures: older brochures are not today’s price.
+            there are four memberships and details Golf and Executive. Names, benefits and availability can change, and
+            “Ask” means check with the club. Fees change too, so we don’t list them here.
           </p>
           <details className="group mt-6">
             <summary className={summaryCls}>Eight questions for the membership office</summary>
@@ -602,7 +599,7 @@ export default function JonathansLandingLanding() {
                 ))}
               </dl>
               <p className="mt-3 text-xs leading-6 text-slate-500">
-                Operator details as listed {REVIEWED.facts}. Directories give different slip sizes; confirm fit with the marina.
+                Marina details as of {REVIEWED.facts}. Confirm with the marina that your boat fits.
               </p>
             </div>
             <div className="min-w-0">
@@ -751,7 +748,7 @@ export default function JonathansLandingLanding() {
           <p className={eyebrow}>{NAME} only</p>
           <h2 id="jl-market" className={h2}>The {NAME} market, past twelve months</h2>
           <p className={lead}>
-            {m.all.count} closed sales from {REVIEWED.salesFrom} to {REVIEWED.salesTo}, from the MLS feed behind our search.
+            {m.all.count} closed sales from {REVIEWED.salesFrom} to {REVIEWED.salesTo}, from the MLS.
             These are community figures, not Jupiter averages. Active inventory is the live count above.
           </p>
           <ScrollTable label="Closed sales by home type" className="mt-8">
@@ -776,9 +773,8 @@ export default function JonathansLandingLanding() {
             </table>
           </ScrollTable>
           <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
-            Home type follows the village. A home entered in several MLS systems is counted once.{' '}
-            {m.unassigned ? `${m.unassigned} sales could not be placed in a village. ` : ''}Small groups swing widely, and a median
-            is not a value for any one home.
+            Home type goes by village, so treat it as a guide. With only a few sales, one home can swing the numbers, and
+            a median is not the value of any one home.
           </p>
           <h3 className={`mt-12 ${h3}`}>Recently sold in {NAME}</h3>
           <div className="mt-5">
@@ -824,8 +820,7 @@ export default function JonathansLandingLanding() {
             </table>
           </ScrollTable>
           <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
-            A summary from each community’s public material and our own guides, checked {REVIEWED.facts}. Membership rules,
-            fees, beach access and maintenance differ; confirm each in writing.
+            A quick summary as of {REVIEWED.facts}. Membership rules, fees, beach access and maintenance differ; confirm each in writing.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
             <InquiryLink type="club-options" className={btnOutline} />

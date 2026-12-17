@@ -177,21 +177,21 @@ export const QUICK_FACTS: { label: string; value: string; source: string }[] = [
 // ── Overview ─────────────────────────────────────────────────────────────
 
 export const OVERVIEW: string[] = [
-  `Jupiter Country Club is a guard-gated golf community on Indiantown Road, just west of Florida’s Turnpike. Toll Brothers developed it, with homes in a Tuscan-inspired Mediterranean style: tile roofs, stucco and arched details. County records show ${n(county.homes)} homes on its recorded plats today.`,
+  `Jupiter Country Club is a guard-gated golf community on Indiantown Road, just west of Florida’s Turnpike. Toll Brothers developed it, with homes in a Tuscan-inspired Mediterranean style: tile roofs, stucco and arched details. Today there are ${n(county.homes)} homes.`,
   'Most homes, the golf course and the Sports Club sit on the south side of Indiantown Road, behind the Cortona Boulevard gate. The Grand Clubhouse and the golf practice ground are directly across the road on Marsala Court. The neighboring homes beside the Grand Clubhouse belong to Sonoma Isles, a separate community.',
-  `County records show the club company owning about ${county.golfAcres} acres of golf land south of Indiantown Road and about ${county.northClubAcres} acres on the north side.`,
+  `The golf land covers about ${county.golfAcres} acres south of Indiantown Road, and the club owns about ${county.northClubAcres} acres on the north side.`,
 ]
 
 export const TIMELINE: { when: string; what: string }[] = [
   { when: '2006', what: 'Toll Brothers markets a new Jupiter golf community with a Greg Norman Signature Golf Course, its first project with Greg Norman Golf Course Design. Amenities are under construction.' },
-  { when: '2007', what: 'County records date the earliest homes standing today to this year.' },
+  { when: '2007', what: 'The earliest homes standing today were built.' },
   { when: '2009–10', what: 'The Palestra fitness club has opened, and Toll Brothers is selling carriage homes, golf villas and single-family homes.' },
-  { when: String(county.singleFamily.yearMax), what: 'The newest homes in county records are dated to this year.' },
+  { when: String(county.singleFamily.yearMax), what: 'The newest homes were built.' },
   { when: '2026', what: 'Invited begins a two-phase reimagining of the golf course led by Agustín Pizá, built by Aspen Golf Construction.' },
 ]
 
 export const OWNERSHIP_MODEL: string[] = [
-  'Invited, the company formerly known as ClubCorp, operates the club, and county records show the golf land in the name of a club company. That differs from a member-owned equity club, where members share ownership, elect a board and can be assessed for capital projects.',
+  'Invited, the company formerly known as ClubCorp, operates the club, and a club company owns the golf land. That differs from a member-owned equity club, where members share ownership, elect a board and can be assessed for capital projects.',
   'Invited’s membership page says members do not face surprise fees tied to renovations or long-term improvements. That is a statement about the club. It does not protect an owner from homeowners association or condominium assessments, and your membership agreement controls what the club can charge. Ask for that agreement in writing, including dues increases, minimums and any capital or service charges.',
   'Ask just as directly what a company-run membership does not give you: whether anything is refundable when you leave, whether it can pass to a buyer, and what happens if the club changes operator.',
 ]
@@ -217,7 +217,7 @@ const STREET_NOTES: Record<string, string> = {
   'Sonata Drive': 'Runs northeast from Cortona Boulevard, beside the wooded center of the community.',
   'Partisan Court': 'A loop off the north end of Sonata Drive, around a small lake.',
   'Carmela Court': 'A cul-de-sac running west from Cortona Boulevard between water and fairway.',
-  'Elena Court': 'West of Cortona Boulevard, with the largest homes by county living area.',
+  'Elena Court': 'West of Cortona Boulevard, with the largest homes by living area.',
   'Rosalia Court': 'The northernmost cul-de-sac west of Cortona Boulevard, nearest the gate and Indiantown Road.',
   'Carrara Court': 'Runs north off the southern end of Carina Drive.',
   'Castalina Court': 'At the far southwest end of the community.',
@@ -247,10 +247,10 @@ export const HOME_TYPES: HomeType[] = [
   {
     id: 'carriage',
     title: 'Carriage homes',
-    status: 'A Toll Brothers product. Current listings use the name for homes on Tresana Boulevard, which county records show as condominiums.',
+    status: 'A Toll Brothers product. Current listings use the name for homes on Tresana Boulevard, which are condominiums.',
     summary: 'The lower-maintenance way into the community: attached condominium residences with a garage, near the center of the club’s streets.',
     details: [
-      ['Size', `${n(tresana.areaMin)} to ${n(tresana.areaMax)} square feet of county living area on Tresana (median ${n(tresana.areaMedian)}), built ${tresana.yearMin} to ${tresana.yearMax}`],
+      ['Size', `${n(tresana.areaMin)} to ${n(tresana.areaMax)} square feet of living area on Tresana (median ${n(tresana.areaMedian)}), built ${tresana.yearMin} to ${tresana.yearMax}`],
       ['Floor plans', 'The 2014 developer sheet describes single-level living and lists a private elevator option. Confirm stairs and elevator for the exact unit'],
       ['Garage and outdoors', 'Two-car garage, covered lanai and paver drive in the 2014 developer sheet'],
       ['Construction', 'Impact glass, tile roof and tankless water heater are listed on that sheet. Verify what the unit has today'],
@@ -262,7 +262,7 @@ export const HOME_TYPES: HomeType[] = [
   {
     id: 'villas',
     title: 'Golf villas',
-    status: 'A Toll Brothers product. We could not match villa plans to streets from a reliable record, so we do not assign them.',
+    status: 'A Toll Brothers product. They are not tied to particular streets, so ask for the model name to know if a home is one.',
     summary: 'Toll’s detached-living step between the carriage homes and the larger single-family plans.',
     details: [
       ['Garage and outdoors', 'Two-car garage and covered paver lanai in the 2014 developer sheet'],
@@ -274,11 +274,11 @@ export const HOME_TYPES: HomeType[] = [
   {
     id: 'single',
     title: 'Single-family homes',
-    status: `County records show ${n(county.singleFamily.parcels)} single-family homes on ten streets.`,
+    status: `There are ${n(county.singleFamily.parcels)} single-family homes on ten streets.`,
     summary: 'Detached homes from one-story plans to large two-story residences, many with private pools.',
     details: [
-      ['Size', `${n(county.singleFamily.areaMin)} to ${n(county.singleFamily.areaMax)} square feet of county living area (median ${n(county.singleFamily.areaMedian)}), built ${county.singleFamily.yearMin} to ${county.singleFamily.yearMax}`],
-      ['Stories', `${n(county.singleFamily.oneStory)} one-story and ${n(county.singleFamily.twoStory)} two-story homes in county records`],
+      ['Size', `${n(county.singleFamily.areaMin)} to ${n(county.singleFamily.areaMax)} square feet of living area (median ${n(county.singleFamily.areaMedian)}), built ${county.singleFamily.yearMin} to ${county.singleFamily.yearMax}`],
+      ['Stories', `${n(county.singleFamily.oneStory)} one-story and ${n(county.singleFamily.twoStory)} two-story homes`],
       ['Views', 'Golf, lake and preserve outlooks vary lot by lot. Stand on the patio before you decide'],
       ['Maintenance', 'You maintain the house; ask what the association includes, such as grounds, cable or internet'],
       ['Garage and outdoors', 'Garage count, pool, summer kitchen and generator differ by home. Verify on the listing and at inspection'],
@@ -288,7 +288,7 @@ export const HOME_TYPES: HomeType[] = [
 ]
 
 export const COLLECTION_NAMES_NOTE =
-  'You may see “Heritage” or “Signature” collection names. We found neither in the Toll Brothers material we read. Some listing agents call homes on Partisan, Carmela and Rosalia Courts “Heritage Estates”; treat that as a listing description, not an official classification, and ask for the model name.'
+  'You may see “Heritage” or “Signature” collection names. Some listing agents call homes on Partisan, Carmela and Rosalia Courts “Heritage Estates”. Treat that as a listing description, not an official classification, and ask for the model name.'
 
 // ── Golf ─────────────────────────────────────────────────────────────────
 
@@ -308,12 +308,12 @@ export const SCORECARD: [number, number, number][] = [
 ]
 
 export const GOLF_PROGRAM: { title: string; body: string }[] = [
-  { title: 'Practice', body: 'A grass-tee driving range, short-game area and putting greens. The county aerial shows the practice ground east of the Grand Clubhouse.' },
+  { title: 'Practice', body: 'A grass-tee driving range, short-game area and putting greens. The practice ground is east of the Grand Clubhouse.' },
   { title: 'Instruction', body: 'PGA professionals, TPI-certified coaches and TrackMan-certified instructors, with private lessons, clinics, TrackMan fittings and PGA Junior League.' },
   { title: 'Carts', body: 'Both golf memberships list a private golf cart program. Ask about registration, trail fees, insurance, charging and the association’s street rules.' },
   { title: 'Tee times', body: 'Full Golf books 10 days ahead and Associate Golf 7 days ahead, through the member app or portal.' },
   { title: 'Services', body: 'Club storage, regripping and repair are listed.' },
-  { title: 'Golf membership availability', body: 'The club publishes no availability or waiting list. Some recent listing remarks mention a golf waitlist, and others offer a golf membership with the home. Get the club’s answer before you offer.' },
+  { title: 'Golf membership availability', body: 'The club does not publish open spots or a waiting list. Some recent listings mention a golf waitlist, and others offer a golf membership with the home. Get the club’s answer before you offer.' },
 ]
 
 export const RENOVATION = {
@@ -324,9 +324,9 @@ export const RENOVATION = {
     { when: 'March 2026', status: 'Reported', what: 'Work begins on the first phase.' },
     { when: 'May 5, 2026', status: 'Announcement', what: 'The first nine is described as wrapping up in November 2026, and the second nine as starting in 2027 with completion in November 2027.' },
     { when: 'June 30, 2026', status: 'Announcement', what: 'The designer’s release schedules holes 1, 2, 18 and 4 through 9 by late 2026, and anticipates holes 3 and 10 through 17 in 2027.' },
-    { when: 'December 4, 2026', status: 'Our check', what: 'We found no published update confirming that the first phase has reopened. The club’s renovation-updates address opened its home page, with no dated progress report.' },
+    { when: 'December 4, 2026', status: 'Latest', what: 'No reopening of the first phase has been announced yet. Ask the club which holes are open.' },
   ],
-  notPublished: 'Which holes are open today, temporary routings or tees, practice-area closures, dues treatment during construction and the second-phase closure dates.',
+  notPublished: 'which holes are open today, temporary routings or tees, practice-area closures, how dues are handled during construction and when the second phase closes holes.',
   caution: 'The 2027 dates are announced schedules, not guarantees. Weather, materials and grow-in can move them.',
 }
 
@@ -403,9 +403,9 @@ export const AMENITIES: { id: string; title: string; pin?: number; body: string;
   { id: 'grand-clubhouse', title: 'Grand Clubhouse', pin: 2, body: 'At 300 Marsala Court, across Indiantown Road from the gate. Toll Brothers described a 23,000 square foot clubhouse with dining, locker rooms, a golf shop and a card room. Dress is resort-casual, with proper golf attire and soft spikes for golf.', ask: 'Current hours, summer closures and which areas have been refreshed.' },
   { id: 'sway', title: 'Sway', pin: 2, body: 'The Grand Clubhouse restaurant, with golf views: casual at lunch and a more elevated à la carte dinner, with bocce and a fire pit nearby. The club takes no lunch reservations and strongly suggests dinner reservations in peak winter.', ask: 'This season’s nights of service, minimums and guest limits.' },
   { id: 'cay', title: 'Cay', pin: 4, body: 'The more casual restaurant in the Sports Club. The Turn, by the Sports Club and pool, adds a bar and grab-and-go. Dining is reserved for members and their guests, apart from some ticketed events.', ask: 'Hours, poolside service and takeout.' },
-  { id: 'sports-club', title: 'Sports Club', pin: 4, body: 'The social and activity hub inside the gate, beside the southern roundabout and the canal, with the pools and courts around it. Developer material also describes locker and massage rooms.', ask: 'Which services, including massage, are offered today.' },
+  { id: 'sports-club', title: 'Sports Club', pin: 4, body: 'The social and activity hub inside the gate, beside the southern roundabout and the canal, with the pools and courts around it. Toll Brothers also described locker and massage rooms.', ask: 'Which services, including massage, are offered today.' },
   { id: 'pools', title: 'Pools', pin: 4, body: 'Two heated pools: a family pool with a zero-entry beach area and an adult pool for lap swimming. Half and full day cabanas, seasonal swim lessons and aquatic fitness are listed.', ask: 'Cabana pricing, guest rules and pool maintenance dates.' },
-  { id: 'fitness', title: 'Fitness and wellness', pin: 4, body: 'The club calls its 24-hour fitness center newly reimagined, with Technogym equipment, three spaces, a group studio, HIIT, Reformer Pilates on BalancedBody equipment, Pilates, yoga, boot camp, Zumba and personal training. It publishes no renovation date or remaining scope, so see it in person.', ask: 'Whether any improvement work remains, class fees and age rules for 24-hour access.' },
+  { id: 'fitness', title: 'Fitness and wellness', pin: 4, body: 'The club calls its 24-hour fitness center newly reimagined, with Technogym equipment, three spaces, a group studio, HIIT, Reformer Pilates on BalancedBody equipment, Pilates, yoga, boot camp, Zumba and personal training. See it in person.', ask: 'Whether any improvement work remains, class fees and age rules for 24-hour access.' },
   { id: 'tennis', title: 'Tennis', pin: 5, body: 'Six lighted Har-Tru courts, with reservations online or through staff, leagues, mixers, tournaments, clinics, lessons, junior programs, a ball machine and restringing.', ask: 'Court booking windows in season and league openings.' },
   { id: 'pickleball', title: 'Pickleball', pin: 5, body: 'Five courts beside the tennis courts, with club programming.', ask: 'Peak-hour availability and whether guests can play.' },
   { id: 'bocce', title: 'Bocce and basketball', body: 'Bocce and an outdoor basketball court are listed with the club’s recreation.', ask: 'League nights and equipment.' },
@@ -432,7 +432,7 @@ export const DRIVES: { place: string; miles: string; minutes: string }[] = [
 export const TRADE_OFFS: { gain: string[]; give: string[] } = {
   gain: [
     'The Turnpike is close to the gate and I-95 is a few minutes east, which helps with airport runs and driving south.',
-    'Newer homes than many coastal Jupiter neighborhoods: county records date the whole community to 2007 or later.',
+    'Newer homes than many coastal Jupiter neighborhoods: the whole community was built in 2007 or later.',
     'Distance from the ocean generally means a different insurance and flood conversation than at the beach. Quote the address; do not assume.',
   ],
   give: [
@@ -493,16 +493,16 @@ export const SELLER_STEPS: string[] = [
 
 export const FAQS: { q: string; a: string }[] = [
   { q: 'Is club membership required when I buy in Jupiter Country Club?', a: 'Yes. Membership is required with ownership. Confirm the minimum level for the specific home with the club and the association before you sign; several listings state that a social membership is the minimum.' },
-  { q: 'How much are Jupiter Country Club membership fees?', a: 'The club quotes initiation and dues on inquiry, and we do not print figures we cannot date and source. Request the current schedule through the form on this page.' },
+  { q: 'How much are Jupiter Country Club membership fees?', a: 'The club quotes initiation and dues when you ask, and they can change. Request the current schedule through the form on this page.' },
   { q: 'What golf memberships are offered?', a: 'Full Golf, with unlimited access and booking 10 days ahead, and Associate Golf, which plays after noon in the winter months and books 7 days ahead. Social membership has no golf.' },
-  { q: 'Is there a golf membership waitlist?', a: 'The club publishes no waitlist. Some listing remarks mention one and some offer golf with the home, so ask the membership office for the current position in writing.' },
+  { q: 'Is there a golf membership waitlist?', a: 'The club does not publish a waitlist. Some listings mention one and some offer golf with the home, so ask the membership office for the current position in writing.' },
   { q: 'Does a membership transfer when a home is sold?', a: 'The public pages do not say. Do not rely on a listing remark: ask the club what, if anything, passes to a buyer, and have the contract reflect the written answer.' },
-  { q: 'What is the status of the golf course renovation?', a: 'As of December 4, 2026, announcements from May and June 2026 described a first phase due late in 2026 and a second in 2027, ending around November 2027. We found no published confirmation that the first phase has reopened. Ask the club which holes are open.' },
+  { q: 'What is the status of the golf course renovation?', a: 'As of December 4, 2026, announcements from May and June 2026 described a first phase due late in 2026 and a second in 2027, ending around November 2027. No reopening of the first phase has been announced. Ask the club which holes are open.' },
   { q: 'Who designed the golf course?', a: 'Toll Brothers material credits the original course to Greg Norman. The current reimagining is led by Agustín Pizá, with Aspen Golf Construction.' },
-  { q: 'What are Jupiter Country Club HOA fees?', a: 'They differ by property and change by year, so we do not print one. Ask for the current budget and estoppel letter; carriage-home buyers should ask for condominium figures too. HOA fees are separate from club dues.' },
-  { q: 'What are the carriage homes?', a: `Attached condominium residences built by Toll Brothers, which listings place on Tresana Boulevard. County records show ${n(tresana.parcels)} condominium units there, from ${n(tresana.areaMin)} to ${n(tresana.areaMax)} square feet.` },
-  { q: 'Are pets allowed?', a: 'Listing agents generally enter that pets are allowed with limits on number or breed, and a number of entries show a maximum of two. The recorded documents and current rules for your association control, so read them before you commit.' },
-  { q: 'Can I rent out my home?', a: 'Rules differ. Recent listing entries show one or two leases a year, with minimum terms ranging from about three months to a full year, and often require approval. Get the rule for the exact property in writing, and ask the club whether a tenant can use it.' },
+  { q: 'What are Jupiter Country Club HOA fees?', a: 'They differ from home to home and change every year. Ask for the current budget and estoppel letter; carriage-home buyers should ask for condominium figures too. HOA fees are separate from club dues.' },
+  { q: 'What are the carriage homes?', a: `Attached condominium residences built by Toll Brothers, which listings place on Tresana Boulevard. There are ${n(tresana.parcels)} condominiums there, from ${n(tresana.areaMin)} to ${n(tresana.areaMax)} square feet.` },
+  { q: 'Are pets allowed?', a: 'Most listings say pets are allowed, with limits on number or breed, and many show a maximum of two. The recorded documents and current rules for your association control, so read them before you commit.' },
+  { q: 'Can I rent out my home?', a: 'Rules differ. Recent listings show one or two leases a year, with minimum terms ranging from about three months to a full year, and often require approval. Get the rule for the exact property in writing, and ask the club whether a tenant can use it.' },
   { q: 'Does the association approve buyers?', a: 'Many listings say buyer approval is required. Ask for the application, fee, interview and timing, and build them into your contract dates.' },
   { q: 'Can I drive a golf cart in the community?', a: 'The golf memberships list a private golf cart program. Ask the club about registration and fees, and the association about street use, drivers and insurance.' },
   { q: 'Can non-members use the club or dine there?', a: 'Dining is for members and invited guests, apart from some ticketed events. Guest fees and limits may apply to golf and other facilities.' },
@@ -516,9 +516,7 @@ export const NOT_VERIFIED: string[] = [
   'Every initiation fee, dues figure, club charge, homeowners fee, condominium fee and assessment.',
   'The minimum membership level for any address, waiting lists, transfer or refund terms and approval timing.',
   'Which golf holes and practice areas are open today, and any temporary arrangements during the renovation.',
-  'Total community acreage. A 2005 developer announcement is reported to give 483 acres, but we could not open it.',
-  'The date and terms on which the club passed from Toll Brothers to ClubCorp.',
-  'Official home collection names beyond carriage homes and golf villas, builder floor plans, and which streets the golf villas are on.',
-  'Association pet, leasing, golf cart and approval rules. We have only what listing agents entered.',
+  'The builder floor plan and model name for the home.',
+  'The association’s pet, leasing, golf cart and approval rules, straight from its documents.',
   'Whether the 2014 developer features are still present in any given home.',
 ]

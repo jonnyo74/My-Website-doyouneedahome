@@ -88,12 +88,12 @@ const FORM_LABELS: Partial<Record<ClubInquiryType, string>> = {
 const BY_HAND: { title: string; body: string }[] = [
   { title: 'Dockable homes', body: 'The feed cannot confirm dock rights, depth or what fits under the road bridge.' },
   { title: 'Golf or lake frontage', body: 'View fields are entered unevenly, so we match frontage address by address.' },
-  { title: 'Patio homes, villas or townhomes', body: 'The feed and county records do not separate the club’s home types cleanly.' },
+  { title: 'Patio homes, villas or townhomes', body: 'Listings do not always separate the club’s home types.' },
 ]
 
 const LEGEND: { swatch: React.CSSProperties; label: string }[] = [
   { swatch: { background: '#F1DFAE', border: '1px solid #B8975A' }, label: 'Home lots' },
-  { swatch: { background: '#E6B8A2', border: '1px solid #A8664A' }, label: 'Townhomes (county record)' },
+  { swatch: { background: '#E6B8A2', border: '1px solid #A8664A' }, label: 'Townhomes' },
   { swatch: { background: '#C9D3E6', border: '1px solid #4E659A' }, label: 'Lots beside the northeast canals' },
   { swatch: { background: '#D5E5C8' }, label: 'Golf course land' },
   { swatch: { background: '#9CC3DF' }, label: 'Canals and Intracoastal' },
@@ -261,7 +261,7 @@ export default function FrenchmansCreekLanding() {
       {/* Recent sales */}
       <section id="sales" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="fc-sales">
         <div className={wrap}>
-          <p className={eyebrow}>Closed sales · same search area</p>
+          <p className={eyebrow}>Closed sales</p>
           <h2 id="fc-sales" className={h2}>Recently sold in Frenchman’s Creek</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
             The newest MLS closings in the club community. Judge price from sales like the home you are weighing:
@@ -373,7 +373,7 @@ export default function FrenchmansCreekLanding() {
       {/* Map, home types, lots, docks */}
       <section id="map" className={`scroll-mt-24 ${section}`} aria-labelledby="fc-map">
         <div className={wrap}>
-          <p className={eyebrow}>County parcel records</p>
+          <p className={eyebrow}>Find your way around</p>
           <h2 id="fc-map" className={h2}>Where the golf, the water and the homes are</h2>
           <figure className="mt-7">
             {/* A scrollable region must be keyboard-focusable (WCAG 2.1.1). */}
@@ -428,7 +428,7 @@ export default function FrenchmansCreekLanding() {
               <h3 className="font-serif text-xl font-semibold text-slate-900">The map in words</h3>
               <p id="fc-map-text" className="mt-3 text-sm leading-7 text-slate-600">{MAP_DESCRIPTION}</p>
               <p className="mt-3 text-xs leading-5 text-slate-500">
-                Drawn from Palm Beach County parcel, water and road data. Course labels are approximate. It is not a
+                Map drawn from Palm Beach County maps. Course labels are approximate. It is not a
                 survey and shows no dock, depth or property right.
               </p>
             </div>
@@ -526,7 +526,7 @@ export default function FrenchmansCreekLanding() {
             ))}
           </div>
 
-          <h3 className={`mt-12 ${h3}`}>What dues covered on the last dated sheet</h3>
+          <h3 className={`mt-12 ${h3}`}>What club dues covered in 2023</h3>
           <ScrollTable label="Items included in club dues, September 2023" className="mt-5">
             <table className="w-full min-w-[30rem]">
               <caption className="sr-only">Included in annual club dues according to the club sheet dated September 7, 2023</caption>
@@ -592,7 +592,7 @@ export default function FrenchmansCreekLanding() {
             ))}
           </ul>
           <p className="mt-4 text-xs leading-6 text-slate-500">
-            Comparison facts are those on each community’s guide on this site, with its own sources and review date.
+            Each community’s guide on this site has more, with its sources.
           </p>
         </div>
       </section>
