@@ -60,7 +60,7 @@ export const SEA_OATS: LocalGuide = {
   listings: {
     scope: SEA_OATS_SCOPE,
     noun: 'condos',
-    areaNote: 'These are listings the MLS files under Sea Oats in Juno Beach, covering both condominium associations.',
+    areaNote: 'Listings for Sea Oats in Juno Beach, from both condominium associations.',
     intro: 'Condos and villas currently listed at Sea Oats. In a community this size there may be only one or two at a time, or none.',
   },
   sold: {
@@ -83,13 +83,13 @@ export const SEA_OATS: LocalGuide = {
       ],
       table: {
         label: 'Sea Oats by condominium',
-        head: ['Group', 'Addresses', 'Homes', 'Layouts in county records'],
+        head: ['Group', 'Addresses', 'Homes', 'Layouts'],
         rows: [
           ['Condo I: nine two-story buildings', '101–104 and 201–205 Sea Oats Drive', '72', '2 and 3 bedrooms, about 1,260 to 1,750 sq ft'],
           ['Condo Two: nine two-story buildings', '301–303 and 401–406 Sea Oats Drive', '72', '2 and 3 bedrooms, about 1,260 to 1,750 sq ft'],
           ['Condo Two: pool villas', '501–509, 601–603 and 701–705 Sea Oats Drive', '70', 'Mostly 2 and 3 bedrooms, about 1,280 to 1,670 sq ft'],
         ],
-        note: 'Square footage is the county’s figure and varies by unit. Condo I describes a one-car garage plus an open space for its homes. The villas are a group name; only some have private pools.',
+        note: 'Sizes come from county records and vary by unit. Condo I describes a one-car garage plus an open space for its homes. The villas are a group name; only some have private pools.',
       },
     },
     {
@@ -117,7 +117,7 @@ export const SEA_OATS: LocalGuide = {
       title: 'Leasing and pet rules',
       paragraphs: ['These are the headline rules in the property owners’ association documents revised in May 2025. Condominium rules apply on top, and boards amend them.'],
       points: [
-        { title: 'New owners and leasing', text: 'An amendment recorded May 13, 2025 bars leasing for two years after an owner takes title; the rules booklet gives the date as May 19. Some transfers are exempt, including to immediate family, by inheritance and to or from an estate-planning trust. If a lease is already running when you buy, the tenant may finish it, up to one year, and the two years start when it ends.' },
+        { title: 'New owners and leasing', text: 'A May 2025 amendment bars leasing for two years after an owner takes title. Some transfers are exempt, including to immediate family, by inheritance and to or from an estate-planning trust. If a lease is already running when you buy, the tenant may finish it, up to one year, and the two years start when it ends.' },
         { title: 'Lease length', text: 'Leases run at least three months, no more than once in a 12-month period.' },
         { title: 'Pets', text: 'One dog of 30 pounds or less, or one cat. Condo I also allows a small bird.' },
         { title: 'Get it in writing', text: 'Ask for the current declaration, bylaws, rules and approval application before you write an offer, especially if you plan to rent.' },
@@ -136,7 +136,7 @@ export const SEA_OATS: LocalGuide = {
         { title: 'Special assessments', text: 'Anything levied, approved or under discussion, and who pays it at closing.' },
         { title: 'Insurance', text: 'What the master policy covers, its wind deductible, and what your own HO-6 policy needs to carry.' },
         { title: 'Roof, windows and pipes', text: 'Roof age for your building, whether openings are impact rated, and any plumbing history.' },
-        { title: 'Flood', text: 'Buildings here map outside FEMA’s high-risk zones, some in the shaded moderate-risk zone. Check your building and ask about flood coverage.' },
+        { title: 'Flood', text: 'On FEMA’s maps the buildings are outside the high-risk flood zones, though some are in the shaded moderate-risk zone. Check your building and ask about flood coverage.' },
         { title: 'Access', text: 'Ask how entry, gate or guest access works today.' },
       ],
       links: [
@@ -179,8 +179,8 @@ export const SEA_OATS: LocalGuide = {
   ],
   faqs: [
     { q: 'Is Sea Oats on the water with boat docks?', a: 'It is built around a lake. It is not a canal-front community and homes do not include boat docks.' },
-    { q: 'How many homes are there?', a: 'County records show 214 homes in 35 two-story buildings, built from 1984 to 1988.' },
-    { q: 'Can I rent out a Sea Oats condo?', a: 'Under an amendment recorded in May 2025, an owner who takes title after it cannot lease for two years, with limited exemptions. Leases run at least three months, once in a 12-month period. Confirm how the rules apply to the home before you buy.' },
+    { q: 'How many homes are there?', a: 'There are 214 homes in 35 two-story buildings, built from 1984 to 1988.' },
+    { q: 'Can I rent out a Sea Oats condo?', a: 'Under a May 2025 amendment, an owner who takes title after it cannot lease for two years, with limited exemptions. Leases run at least three months, once in a 12-month period. Confirm how the rules apply to the home before you buy.' },
     { q: 'Are dogs allowed?', a: 'One dog of 30 pounds or less, or one cat, under the property owners’ association rules.' },
     { q: 'What is the difference between Condo I and Condo Two?', a: 'They are separate condominium associations with their own budgets and rules. Both belong to the Sea Oats Property Owners’ Association.' },
   ],

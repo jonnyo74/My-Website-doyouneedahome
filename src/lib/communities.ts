@@ -2928,20 +2928,20 @@ export const cities: CommunityItem[] = [
     metaTitle: 'Ocean Ridge, FL Homes for Sale & Town Guide',
     metaDescription: "Ocean Ridge homes and condos for sale, plus a town guide: where the town limits run, beach access points, services, and how a 33435 address differs from Boynton Beach.",
     overview:
-      "Ocean Ridge is a town of about 635 acres that sits entirely on the barrier island, with the Atlantic on the east and the Intracoastal on the west. It runs from the county parkland at the Boynton Inlet south to Briny Breezes, and it has no commercial or industrial land. The town's long-range plan allows only homes and recreation, with no more than three single-family homes per acre. The 2020 Census counted 1,557 housing units, a mix of single-family homes on streets such as Old Ocean Boulevard, Eleuthera Drive and Tropical Drive and condominiums along North Ocean Boulevard (A1A).\n\nThe town was created in 1931 as the Town of Boynton Beach and later took the name Ocean Ridge. Its addresses read Ocean Ridge, FL 33435, but that ZIP mostly covers the City of Boynton Beach on the mainland, so the ZIP alone does not tell you which town a home is in. The Property Appraiser's record for the home does. Ocean Ridge has its own police department, and Boynton Beach provides fire rescue under contract. Groceries, dining and I-95 are a short drive west over the Ocean Avenue bridge.",
-    lifestyle: "The beach is the center of daily life. The town counts ten public beach access points: three parks and seven street ends at Sailfish Lane, Beachway Drive and Porter, Thompson, Corrine, Anna and Edith streets. Ocean Inlet Park at the north end and Ocean Ridge Hammock Park are Palm Beach County parks, and Boynton Beach Oceanfront Park, inside the town, is owned by the City of Boynton Beach. The town and county also share two natural areas, including a mangrove preserve on the Intracoastal side. Sea turtles nest on this beach, and the town code includes a sea turtle lighting ordinance for beachfront properties.",
+      "Ocean Ridge is a town of about 635 acres that sits entirely on the barrier island, with the Atlantic on the east and the Intracoastal on the west. It runs from the county parkland at the Boynton Inlet south to Briny Breezes, and it has no commercial or industrial land. The town is set aside for homes and recreation, with no more than three single-family homes per acre. It has 1,557 homes and condos (2020 Census), a mix of single-family homes on streets such as Old Ocean Boulevard, Eleuthera Drive and Tropical Drive and condominiums along North Ocean Boulevard (A1A).\n\nThe town was created in 1931 as the Town of Boynton Beach and later took the name Ocean Ridge. Its addresses read Ocean Ridge, FL 33435, but that ZIP mostly covers the City of Boynton Beach on the mainland, so the ZIP alone does not tell you which town a home is in. To be sure, look up the address on the county Property Appraiser's website. Ocean Ridge has its own police department, and Boynton Beach provides fire rescue under contract. Groceries, dining and I-95 are a short drive west over the Ocean Avenue bridge.",
+    lifestyle: "The beach is the center of daily life. There are ten public beach access points: three parks and seven street ends at Sailfish Lane, Beachway Drive and Porter, Thompson, Corrine, Anna and Edith streets. Ocean Inlet Park at the north end and Ocean Ridge Hammock Park are Palm Beach County parks, and Boynton Beach Oceanfront Park, inside the town, is owned by the City of Boynton Beach. The town and county also share two natural areas, including a mangrove preserve on the Intracoastal side. Sea turtles nest on this beach, so beachfront homes have to follow the town's sea turtle lighting rules.",
     faqs: [
       {
         q: "Is Ocean Ridge part of Boynton Beach?",
-        a: "No. Ocean Ridge is a separate town on the barrier island with its own government and police department. It shares the 33435 ZIP code with the City of Boynton Beach on the mainland, which is why the two get confused. To check a home, look it up on the Palm Beach County Property Appraiser's site. A parcel number that starts with 46 is in Ocean Ridge.",
+        a: "No. Ocean Ridge is a separate town on the barrier island with its own government and police department. It shares the 33435 ZIP code with the City of Boynton Beach on the mainland, which is why the two get confused. To check which town a home is in, look up the address on the Palm Beach County Property Appraiser's website.",
       },
       {
         q: "Where does Ocean Ridge begin and end along A1A?",
-        a: "The north end is the county parkland at the Boynton Inlet, which is not inside the town. To the south the town meets Briny Breezes at about 5000 North Ocean Boulevard; roughly 5001 to 6970 North Ocean Boulevard is in Ocean Ridge. South of Briny Breezes the road continues into Gulf Stream. For any address near the line, check the Property Appraiser's record.",
+        a: "The north end is the county parkland at the Boynton Inlet, which is not inside the town. To the south the town meets Briny Breezes at about 5000 North Ocean Boulevard; roughly 5001 to 6970 North Ocean Boulevard is in Ocean Ridge. South of Briny Breezes the road continues into Gulf Stream. For any address near the line, look it up on the county Property Appraiser's website.",
       },
       {
         q: "Is there any commercial development in Ocean Ridge?",
-        a: "No. The town's long-range plan has no commercial or industrial land, only homes and recreation. Single-family areas are limited to three homes per acre, and condo and multifamily areas to ten.",
+        a: "No. There is no commercial or industrial land, only homes and recreation. Single-family areas are limited to three homes per acre, and condo and multifamily areas to ten.",
       },
       {
         q: "Where are the public beach accesses in Ocean Ridge?",
@@ -2975,12 +2975,12 @@ export const cities: CommunityItem[] = [
     metaTitle: 'Manalapan, FL Homes & Town Guide',
     metaDescription: "Manalapan, FL town guide: which streets are inside the town limits, how it differs from Lantana, services, recent sales, and what oceanfront buyers check.",
     overview:
-      "Manalapan is a town of less than half a square mile of land, with 306 housing units in the 2020 Census. It was incorporated in 1931 and comes in two pieces that connect only by water. The first is a strip of South Ocean Boulevard (A1A) between the Lantana public beach and the South Lake Worth (Boynton) Inlet, with the ocean on one side and the Lake Worth Lagoon on the other; most of the town's oceanfront estates sit here, between roughly 100 and 4020 South Ocean Boulevard. The second is the southern third of Hypoluxo Island, which the town shares with Lantana: Lands End Road, Audubon Causeway, Spoonbill and Curlew roads and the Point Manalapan area.\n\nThe town runs its own police department and water utility, and Palm Beach County Fire Rescue serves it from Station 38. Its zoning is almost entirely single-family residential, with one commercial district for the resort at 100 South Ocean Boulevard. Addresses read Manalapan, FL 33462, a ZIP shared with Lantana, Hypoluxo, Atlantis and unincorporated county land. The Manalapan-Lantana line runs through the middle of Lands End Road, so check the Property Appraiser's record for any Hypoluxo Island home.",
-    listingsNote: "Our listing search currently files Manalapan homes under Lantana, the neighboring town that shares the 33462 ZIP and Hypoluxo Island, and it cannot tell the two apart. A search box here would either come up empty or mix in Lantana homes, so we leave it out. Ask us for the current Manalapan listings and we will send them, checked against the town limits.",
+      "Manalapan is a town of less than half a square mile of land, with 306 homes (2020 Census). It was incorporated in 1931 and comes in two separate pieces. The first is a strip of South Ocean Boulevard (A1A) between the Lantana public beach and the South Lake Worth (Boynton) Inlet, with the ocean on one side and the Lake Worth Lagoon on the other; most of the town's oceanfront estates sit here, between roughly 100 and 4020 South Ocean Boulevard. The second is the southern third of Hypoluxo Island, which the town shares with Lantana: Lands End Road, Audubon Causeway, Spoonbill and Curlew roads and the Point Manalapan area.\n\nThe town runs its own police department and water utility, and Palm Beach County Fire Rescue serves it from Station 38. Almost all of the town is zoned for single-family homes, with one commercial area for the resort at 100 South Ocean Boulevard. Addresses read Manalapan, FL 33462, a ZIP shared with Lantana, Hypoluxo, Atlantis and unincorporated county land. The Manalapan-Lantana line runs through the middle of Lands End Road, so for any Hypoluxo Island home, look up the address on the county Property Appraiser's website.",
+    listingsNote: "Our home search currently lists Manalapan homes under Lantana, the neighboring town that shares the 33462 ZIP and Hypoluxo Island, and it cannot tell the two apart. A search box here would either come up empty or mix in Lantana homes, so we leave it out. Ask us for the current Manalapan listings and we will send them, checked against the town limits.",
     faqs: [
       {
         q: "Is Manalapan part of Lantana?",
-        a: "No. Manalapan is a separate town incorporated in 1931. It shares the 33462 ZIP code and Hypoluxo Island with the Town of Lantana, and the line between them runs through the middle of Lands End Road, where neighboring houses can sit in different towns. Atlantic Drive and Marbella Lane on the island are in Lantana. To check a home, look up its parcel number on the Property Appraiser's site: numbers starting with 42 are Manalapan and 40 are Lantana.",
+        a: "No. Manalapan is a separate town incorporated in 1931. It shares the 33462 ZIP code and Hypoluxo Island with the Town of Lantana, and the line between them runs through the middle of Lands End Road, where neighboring houses can sit in different towns. Atlantic Drive and Marbella Lane on the island are in Lantana. To check which town a home is in, look up the address on the county Property Appraiser's website.",
       },
       {
         q: "Which streets are in the Town of Manalapan?",
@@ -2988,11 +2988,11 @@ export const cities: CommunityItem[] = [
       },
       {
         q: "Why is there no live listings search for Manalapan?",
-        a: "Our listing search files Manalapan homes under Lantana and cannot tell the two towns apart. A search would either show nothing or mix in Lantana homes. We would rather tell you that than show a wrong list, so ask us and we will send the current Manalapan listings.",
+        a: "Our home search lists Manalapan homes under Lantana and cannot tell the two towns apart. A search would either show nothing or mix in Lantana homes. We would rather tell you that than show a wrong list, so ask us and we will send the current Manalapan listings.",
       },
       {
         q: "What should an oceanfront buyer in Manalapan check?",
-        a: "Start with the Property Appraiser's record to confirm the town. Then look at the FEMA flood zone, whether the home sits seaward of Florida's Coastal Construction Control Line (which affects what you can build), any dune, seawall or dock permits on file, and the beach alerts the town posts on its website after storms. A current survey ties these together.",
+        a: "First, confirm which town the home is in. Then look at the FEMA flood zone, whether the home sits seaward of Florida's Coastal Construction Control Line (which affects what you can build), any dune, seawall or dock permits on file, and the beach alerts the town posts on its website after storms. A current survey ties these together.",
       },
       {
         q: "Who provides police and fire service in Manalapan?",
@@ -3102,10 +3102,10 @@ export const neighborhoods: CommunityItem[] = [
     heroHeading: 'Jupiter Inlet Colony Homes for Sale',
     description: 'Its own town of about 236 single-family homes at the southern tip of Jupiter Island, incorporated in 1959, with the Atlantic, Jupiter Inlet and the Intracoastal Waterway on three sides.',
     overview:
-      'Jupiter Inlet Colony is a separate municipality, not a Jupiter neighborhood. It was incorporated in 1959 and covers about 0.18 square miles at the southern tip of Jupiter Island, with about 236 single-family homes on eight streets. Interior, Atlantic oceanfront, and inlet or Intracoastal lots each raise different questions about beach access, flood exposure, permits and docks.',
+      'Jupiter Inlet Colony is its own town, not a Jupiter neighborhood. It was incorporated in 1959 and covers about 0.18 square miles at the southern tip of Jupiter Island, with about 236 single-family homes on eight streets. Interior, Atlantic oceanfront, and inlet or Intracoastal lots each raise different questions about beach access, flood exposure, permits and docks.',
     quickFacts: [
       { label: 'Municipality', value: 'Town of Jupiter Inlet Colony, Palm Beach County. Incorporated 1959. Not part of the Town of Jupiter.' },
-      { label: 'Homes', value: 'About 236, all single-family, on eight streets (county parcel records, November 2026)' },
+      { label: 'Homes', value: 'About 236, all single-family, on eight streets' },
       { label: 'Location', value: 'Southern tip of Jupiter Island: Atlantic to the east, Jupiter Inlet to the south, Intracoastal Waterway to the west' },
       { label: 'Nearby landmark', value: 'Jupiter Inlet Lighthouse, across the Intracoastal Waterway in Jupiter' },
     ],
@@ -3180,7 +3180,7 @@ export const neighborhoods: CommunityItem[] = [
     // The Town of Jupiter Island, Martin County. The page is the local guide in
     // lib/localGuides/jupiterIsland.ts, listed under Hobe Sound (its mailing city).
     region: 'Treasure Coast',
-    description: 'The Town of Jupiter Island, a Martin County municipality of about 500 single-family homes on the barrier island between the Atlantic and the Intracoastal. No condominiums.',
+    description: 'The Town of Jupiter Island, a Martin County town of about 500 single-family homes on the barrier island between the Atlantic and the Intracoastal. No condominiums.',
     overview:
       'The Town of Jupiter Island runs about nine miles north from the Palm Beach County line. It is separate from the Town of Jupiter, Jupiter Inlet Colony and mainland Hobe Sound, and has its own building department and beach district.',
     photos: [
