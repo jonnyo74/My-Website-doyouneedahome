@@ -1,6 +1,7 @@
 # Panther National images
 
-All photographs are stills from video John Oliver shot at Panther National
+Except `entry-logo-wall.jpg` (a photo John Oliver took in December 2026,
+resized with metadata stripped), all photographs are stills from video John Oliver shot at Panther National
 (originals: `Website Folders/Doyouneedvideos/Panther National/Vertical/`,
 1080x1920). Cropped only. No AI editing, retouching or generated content.
 The shoot date is not asserted anywhere.
