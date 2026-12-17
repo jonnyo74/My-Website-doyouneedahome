@@ -10,6 +10,8 @@ import Reveal from './Reveal'
 import SellerCta from './SellerCta'
 import StickyBar from './StickyBar'
 import VideoTour from './VideoTour'
+import VideoJsonLd from '@/components/VideoJsonLd'
+import { SKYWARD_VIDEO } from './video'
 import './skyward.css'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -259,6 +261,7 @@ export default function SkywardStreetPage() {
     <div className="sky-root">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <VideoJsonLd video={SKYWARD_VIDEO} />
 
       <StickyBar />
       <Lightbox />

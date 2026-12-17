@@ -7,6 +7,7 @@ import { bedsLabel, bedsUnit, getListingBySlug, getListingPaths, priceDisplay, s
 import { getCommunityBySlug } from '@/lib/communities'
 import OpenHouseBanner from './OpenHouseBanner'
 import ListingVideo from './ListingVideo'
+import VideoJsonLd from '@/components/VideoJsonLd'
 import YlopoInit from '@/components/YlopoInit'
 import ListingSunShade from '@/components/ListingSunShade'
 import SandalwoodMap from '@/components/SandalwoodMap'
@@ -185,6 +186,7 @@ export default async function ListingPage({ params }: Props) {
     <div className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      {listing.video && <VideoJsonLd video={listing.video} />}
 
       {/* ── Hero ──────────────────────────────────────────────────── */}
       {heroPhoto ? (
@@ -427,12 +429,12 @@ export default async function ListingPage({ params }: Props) {
             <div className="space-y-14">
 
               {/* Video tour */}
-              {listing.videoId && (
+              {listing.video && (
                 <div>
                   <h2 className="mb-4 font-serif text-2xl font-semibold text-slate-900">
                     Video Tour of {listing.address}
                   </h2>
-                  <ListingVideo videoId={listing.videoId} address={listing.address} slug={listing.slug} />
+                  <ListingVideo videoId={listing.video.id} address={listing.address} slug={listing.slug} />
                 </div>
               )}
 

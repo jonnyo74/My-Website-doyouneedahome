@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { trackEvent } from '@/lib/analytics'
+import { SKYWARD_VIDEO } from './video'
 
-const VIDEO_ID = 'tkkg5nKqoys'
+const VIDEO_ID = SKYWARD_VIDEO.id
 
 /**
  * Click-to-play video tour. Shows the YouTube poster until clicked, so the

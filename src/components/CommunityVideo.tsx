@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import type { CommunityVideoData } from '@/lib/communities'
-import { buildVideoSchema } from '@/lib/videoSchema'
+import VideoJsonLd from '@/components/VideoJsonLd'
 
 type Props = {
   video: CommunityVideoData
@@ -29,11 +29,9 @@ export default function CommunityVideo({ video, communityName, eyebrow }: Props)
   // maxres doesn't exist for every upload; fall back to hq (always generated).
   const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`)
 
-  const schema = buildVideoSchema(video)
-
   return (
     <div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <VideoJsonLd video={video} />
 
       <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-gold-600">
         {eyebrow ?? `Video Tour of ${communityName}`}
