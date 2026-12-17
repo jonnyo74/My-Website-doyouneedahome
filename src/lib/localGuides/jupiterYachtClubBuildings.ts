@@ -79,7 +79,7 @@ export const JYC_BUILDINGS: JycBuilding[] = [
     milestone25: 'December 31, 2027',
     websiteRule: 'Applies (48 units)',
     notes: [
-      'The westernmost of the five buildings, closest to the Intracoastal, on the far side of the marina basin from US-1.',
+      'The closest of the five to the Intracoastal, across the marina basin from US-1.',
       'Eight homes on each of six floors; units 603 to 606 are the four largest in the community, 3,582 to 3,969 sq ft.',
     ],
     photos: [
@@ -113,7 +113,7 @@ export const JYC_BUILDINGS: JycBuilding[] = [
     milestone25: 'December 31, 2028',
     websiteRule: 'Ask the association (23 homes plus 5 commercial units)',
     notes: [
-      'Five ground-floor commercial condominium units, one of them the marina association’s dockmaster office.',
+      'Homes above five ground-floor business spaces, one of which is the dockmaster’s office for the marina.',
       'Four homes a floor on floors one to five and three on the sixth.',
     ],
     photos: [
@@ -142,7 +142,7 @@ export const JYC_BUILDINGS: JycBuilding[] = [
     milestone30: 'December 31, 2033',
     milestone25: 'December 31, 2028',
     websiteRule: 'Not required (23 units)',
-    notes: ['Four homes a floor on floors one to five and three on the sixth.'],
+    notes: ['A smaller building, with four homes a floor on floors one to five and three on the sixth.'],
     photos: [],
   },
   {
@@ -169,7 +169,7 @@ export const JYC_BUILDINGS: JycBuilding[] = [
     milestone25: 'December 31, 2030',
     websiteRule: 'Applies (56 units in the shared condominium)',
     notes: [
-      'One condominium and one association with the 700 building. Unit numbers here run x07 to x10.',
+      'Shares one association with the 700 building next door. Unit numbers here end in 07 to 10.',
       'Brokerage copy gives 33 homes here; the roll shows 22.',
     ],
     photos: [],
@@ -200,7 +200,7 @@ export const JYC_BUILDINGS: JycBuilding[] = [
     milestone25: 'December 31, 2030',
     websiteRule: 'Applies (56 units in the shared condominium)',
     notes: [
-      'Southernmost building. Six homes a floor on floors one to five and four on the sixth.',
+      'The southern end of the community, with six homes a floor on floors one to five and four on the sixth.',
       'One condominium and one association with the 600 building.',
     ],
     photos: [],

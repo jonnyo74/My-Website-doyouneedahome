@@ -43,13 +43,13 @@ export const HARBOUR_ISLES: LocalGuide = {
   eyebrow: 'North Palm Beach waterfront homes',
   h1: 'Harbour Isles Homes for Sale in North Palm Beach',
   intro:
-    'Harbour Isles is a canal-front neighborhood of 98 single-family homes in the Village of North Palm Beach, built between 2000 and 2004 on its own network of canals that meets the North Palm Beach Waterway at the northeast corner. Nearly every lot backs onto water.',
+    'In Harbour Isles, the water is usually right out back. This North Palm Beach neighborhood has 98 single-family homes, built from 2000 to 2004 along its own canals, which meet the North Palm Beach Waterway at the northeast corner. Nearly every lot backs onto water.',
   meta: {
     title: 'Harbour Isles North Palm Beach Homes for Sale | Guide',
     description:
       'Harbour Isles homes for sale in North Palm Beach: 98 canal-front houses built 2000 to 2004, boating route and bridges, flood zones, the HOA and recent sales.',
   },
-  dateModified: '2026-12-12',
+  dateModified: '2026-12-17',
   reviewedLabel: 'December 2026',
   hero: {
     src: '/images/harbour-isles/harbour-isles-aerial.jpg',
@@ -69,7 +69,7 @@ export const HARBOUR_ISLES: LocalGuide = {
     scope: HARBOUR_ISLES_SCOPE,
     noun: 'homes',
     areaNote:
-      'These are listings the MLS files under Harbour Isles, kept to the recorded plat. The MLS gives the mailing city as West Palm Beach; the homes are in the Village of North Palm Beach.',
+      'These are MLS listings inside Harbour Isles. The MLS may show West Palm Beach as the city, but the homes are in the Village of North Palm Beach.',
     intro: 'Homes currently listed in Harbour Isles. With 98 houses, there may be only a few for sale at a time, or none.',
   },
   searches: [
@@ -89,31 +89,46 @@ export const HARBOUR_ISLES: LocalGuide = {
     {
       id: 'homes',
       nav: 'The homes',
-      eyebrow: 'What is here',
-      title: '98 houses on one recorded plat',
+      eyebrow: 'The neighborhood',
+      title: '98 houses built around the water',
       paragraphs: [
-        'The whole neighborhood is one plat, Harbour Isles, recorded at Plat Book 86, Page 111. County records show 98 single-family homes and one vacant lot on about 76 acres, along Harbour Isles Place, Harbour Isles Court and Harbour Isles Way. About a third of that area is the canals themselves.',
-        'Every house went up in a short window: three in 2000, then 41 in 2001, 35 in 2002, 11 in 2003 and 8 in 2004. That makes the housing stock unusually even in age, so roof, air-conditioning and seawall timelines tend to line up across the street.',
+        'Picture a small neighborhood of three streets, Harbour Isles Place, Court and Way, winding between canals. About a third of its roughly 76 acres is water, so water is a big part of the daily picture.',
+        'The houses went up in a short window, mostly in 2001 and 2002, with the last finished in 2004. They are close in age, so ask about roofs, air conditioners and seawalls on every home you tour. Those big-ticket items can come due around the same time.',
       ],
       table: {
-        label: 'Harbour Isles in county records',
-        head: ['Street', 'Homes', 'Lots'],
+        label: 'Harbour Isles street by street',
+        head: ['Street', 'Homes', 'Setting'],
         rows: [
           ['Harbour Isles Place', '55, plus the vacant lot at 861', 'Canal and waterway lots'],
           ['Harbour Isles Court', '28', 'Canal lots, with the east side on the North Palm Beach Waterway'],
           ['Harbour Isles Way', '15', 'Canal lots near the entrance'],
         ],
-        note: 'Lots run from about 0.25 to 0.9 acre, with most near 0.3 acre. Palm Beach County Property Appraiser parcel data, December 2026.',
+        note: 'Lots run from about 0.25 to 0.9 acre, with most near 0.3 acre.',
       },
+      panels: [
+        {
+          title: 'Plat and county records',
+          paragraphs: [
+            'The whole neighborhood is one plat, Harbour Isles, recorded at Plat Book 86, Page 111. County records show 98 single-family homes and one vacant lot on about 76 acres.',
+            'Year built on the county roll: three in 2000, 41 in 2001, 35 in 2002, 11 in 2003 and 8 in 2004. Street counts and lot sizes are from Palm Beach County Property Appraiser parcel data, December 2026.',
+          ],
+        },
+      ],
     },
     {
       id: 'history',
       nav: 'History',
       eyebrow: 'How it came together',
-      title: 'Platted and built out in about five years',
+      title: 'From first lots to finished neighborhood',
       paragraphs: [
-        'Lots were selling by mid-2000: the county’s sale history for one Place lot shows a deed in July 2000 for $525,000, and that same parcel sold with a house on it for $2.6 million in 2006. The wetland, landscape and canal tracts were deeded to the Homeowners Association of Harbour Isles in July 2001, and the last houses were finished in 2004.',
-        'The streets are not association land. The roadway tract was deeded in 2016 to the Northern Palm Beach County Improvement District, a public special district, while the association still owns the canals, the wetland and landscape tracts and the entrance parcel at 700 Harbour Isles Drive.',
+        'Lots were already selling by mid-2000. One lot on Harbour Isles Place shows a sale that July for $525,000, and by 2006 the same property, now with a house on it, sold for $2.6 million. By 2004 the last homes were done.',
+        'Who looks after what has a history too. The canals, wetland and landscaped areas went to the homeowners association in 2001. The streets did not: since 2016 they have belonged to the Northern Palm Beach County Improvement District, a public special district.',
+      ],
+      panels: [
+        {
+          title: 'Deed history',
+          paragraphs: ['The wetland, landscape and canal tracts were deeded to the Homeowners Association of Harbour Isles in July 2001. The roadway tract was deeded to the improvement district in 2016. The association also holds the entrance parcel at 700 Harbour Isles Drive.'],
+        },
       ],
     },
     {
@@ -122,31 +137,37 @@ export const HARBOUR_ISLES: LocalGuide = {
       eyebrow: 'On the water',
       title: 'Canals to the Intracoastal',
       paragraphs: [
-        'Federal hydrography maps show the community’s canals joining the North Palm Beach Waterway at the northeast corner, and that water runs on to the Intracoastal. The National Bridge Inventory lists no road bridge between that corner and the Intracoastal channel.',
-        'Which bridges matter depends on where you head. South toward the Lake Worth Inlet, the route passes the US-1 drawbridge and then the fixed Blue Heron Bridge, listed at 19.8 meters, about 65 feet, of navigation clearance. North, the first crossings are the PGA Boulevard drawbridges.',
+        'You can leave the neighborhood canals at the northeast corner, into the North Palm Beach Waterway, and keep going to the Intracoastal. The federal bridge inventory shows no road bridge between that corner and the Intracoastal channel.',
+        'What you pass next depends on where you are headed. South to the Lake Worth Inlet, you go by the US-1 drawbridge and then the fixed Blue Heron Bridge, at about 65 feet. North, the first crossings are the PGA Boulevard drawbridges.',
       ],
       table: {
-        label: 'Bridges near Harbour Isles in the National Bridge Inventory',
-        head: ['Bridge', 'Type', 'Listed vertical clearance'],
+        label: 'Bridges near Harbour Isles',
+        head: ['Bridge', 'Type', 'Listed clearance'],
         rows: [
-          ['US-1 over the Intracoastal', 'Drawbridge (bascule)', '7.6 m, about 25 ft, closed'],
-          ['PGA Boulevard over the Intracoastal', 'Drawbridge (bascule)', '6.2 to 6.4 m, about 20 to 21 ft, closed'],
-          ['Blue Heron Bridge (A1A) over the Intracoastal', 'Fixed', '19.8 m, about 65 ft'],
+          ['US-1 over the Intracoastal', 'Drawbridge', 'About 25 ft, closed'],
+          ['PGA Boulevard over the Intracoastal', 'Drawbridge', 'About 20 to 21 ft, closed'],
+          ['Blue Heron Bridge (A1A) over the Intracoastal', 'Fixed', 'About 65 ft'],
         ],
-        note: 'The inventory covers public road bridges only. Clearance at any given moment depends on the tide.',
+        note: 'Clearance changes with the tide.',
       },
       points: [
-        { title: 'Ask the association', text: 'Whether any crossing inside the community limits height, and what the rules say about boat size, lifts and docking.' },
-        { title: 'Ask for the lot', text: 'Dock and seawall condition and permits, water depth at the dock at low tide, and how far the canal is from the open waterway.' },
-        { title: 'One lot is dry', text: 'County maps put 98 of the 99 lots against water. 700 Harbour Isles Way is the exception.' },
+        { title: 'Ask the association', text: 'Does any crossing inside the community limit height? What are the rules on boat size, lifts and docking?' },
+        { title: 'Check the lot', text: 'Ask about dock and seawall condition and permits, water depth at the dock at low tide, and how far you are from the open waterway.' },
+        { title: 'One lot is dry', text: 'Of the 99 lots, 98 touch water on county maps. 700 Harbour Isles Way is the exception.' },
+      ],
+      panels: [
+        {
+          title: 'Map and bridge data',
+          paragraphs: ['The canal connection comes from the USGS National Hydrography Dataset. The FHWA National Bridge Inventory covers public road bridges only and lists US-1 at 7.6 m, PGA Boulevard at 6.2 to 6.4 m and Blue Heron at 19.8 m of navigation clearance.'],
+        },
       ],
     },
     {
       id: 'map',
       nav: 'Map',
-      eyebrow: 'The plat',
+      eyebrow: 'Location',
       title: 'Where Harbour Isles sits',
-      paragraphs: ['The outline is the recorded plat. Prosperity Farms Road and the Village Community Center are on the west side, Sanctuary Cove to the north and the North Palm Beach Waterway on the east.'],
+      paragraphs: ['Prosperity Farms Road and the Village Community Center are on the west side, Sanctuary Cove is to the north and the North Palm Beach Waterway runs along the east. The outline on the map is the neighborhood’s recorded plat.'],
       map: true,
     },
     {
@@ -155,14 +176,20 @@ export const HARBOUR_ISLES: LocalGuide = {
       eyebrow: 'Read before you offer',
       title: 'Flood zones, insurance and the house itself',
       paragraphs: [
-        'FEMA’s current map for the area (panel 12099C0379G, effective December 20, 2024) puts most Harbour Isles lots partly or wholly in Zone AE, the coastal high-risk zone, mostly with a base flood elevation of 7 feet; a few lots on the northeast edge reach the 8-foot zone. Some lots sit mostly in the moderate-risk shaded X zone.',
-        'A lot’s zone is not the house’s rating. Insurers and lenders go by where the building sits and how high its floor is, so ask the seller for the elevation certificate early.',
+        'Living on the water means doing your insurance homework early. FEMA puts most Harbour Isles lots partly or wholly in Zone AE, a higher-risk coastal flood zone. Some sit mostly in the moderate-risk shaded X zone.',
+        'The zone for a lot is not the rating for the house. Insurers and lenders look at where the building sits and how high its floor is, so ask the seller for the elevation certificate right away.',
       ],
       points: [
-        { title: 'Elevation certificate', text: 'The finished-floor height against the base flood elevation sets the flood premium.' },
-        { title: 'Wind mitigation', text: 'Roof shape, roof-to-wall connections and impact-rated openings, documented on a current wind mitigation report.' },
-        { title: 'Roof and systems', text: 'With homes from 2000 to 2004, ask for the roof’s age and permit, and the age of the air conditioning and water heater.' },
-        { title: 'Seawall and dock', text: 'Seawall condition and any repairs, and whether the dock and lift were permitted.' },
+        { title: 'Elevation certificate', text: 'It shows how high the floor sits compared with expected flood water, which shapes the flood premium.' },
+        { title: 'Wind mitigation', text: 'A current report on roof shape, roof-to-wall connections and impact-rated windows and doors.' },
+        { title: 'Roof and systems', text: 'Ask for the roof’s age and permit, and the age of the air conditioning and water heater.' },
+        { title: 'Seawall and dock', text: 'Seawall condition and repairs, and whether the dock and lift were permitted.' },
+      ],
+      panels: [
+        {
+          title: 'FEMA map details',
+          paragraphs: ['Panel 12099C0379G, effective December 20, 2024. The AE areas mostly carry a base flood elevation of 7 feet, and a few lots on the northeast edge reach the 8-foot zone.'],
+        },
       ],
       links: [
         { label: 'Palm Beach County home insurance rates', href: '/blog/palm-beach-county-home-insurance-rates-2026' },
@@ -172,21 +199,21 @@ export const HARBOUR_ISLES: LocalGuide = {
     {
       id: 'association',
       nav: 'Association',
-      eyebrow: 'Governance',
+      eyebrow: 'Ownership',
       title: 'The Homeowners Association of Harbour Isles',
       paragraphs: [
-        'The Homeowners Association of Harbour Isles, Inc. is the recorded owner of the canals, wetland and landscape tracts. Its declaration and rules govern what owners can build and how the canals are used.',
-        'Before an offer, ask for the declaration, bylaws, rules, budget, the assessment for the year and any special assessment, and what the association’s approval covers on a sale or a renovation.',
+        'The Homeowners Association of Harbour Isles owns the canals and the wetland and landscaped areas. Its documents set out what owners can build and how the canals are used.',
+        'Before an offer, ask for the declaration, bylaws, rules and budget, this year’s assessment and any special assessment, and what needs association approval when a home sells or is renovated.',
       ],
     },
     {
       id: 'village',
       nav: 'The Village',
       eyebrow: 'Living here',
-      title: 'Village of North Palm Beach services',
+      title: 'Everyday life in North Palm Beach',
       paragraphs: [
-        'Harbour Isles is inside the Village of North Palm Beach, which runs its own police and fire rescue, a library on Anchorage Drive and a Village-owned golf course and country club on US-1, about half a mile away, straight line. The Village Community Center at 1200 Prosperity Farms Road sits on the parcel next door.',
-        'US-1 is about half a mile east and I-95 at PGA Boulevard about two miles away, both straight line. Ocean Reef Park on Singer Island is about 3.4 miles and Juno Beach Park about 4.3 miles, also straight line, so drive the route at the hour you would use it.',
+        'Harbour Isles is part of the Village of North Palm Beach, which has its own police and fire rescue, a library on Anchorage Drive and a Village-owned golf course and country club on US-1 about half a mile away. The Village Community Center at 1200 Prosperity Farms Road is right next door.',
+        'US-1 is about half a mile east and I-95 at PGA Boulevard about two miles off. For the beach, Ocean Reef Park on Singer Island is about 3.4 miles and Juno Beach Park about 4.3 miles. Those are straight-line distances, so try the drive at the hour you would make it.',
       ],
       links: [
         { label: 'Village of North Palm Beach', href: 'https://www.village-npb.org/' },
@@ -199,13 +226,13 @@ export const HARBOUR_ISLES: LocalGuide = {
   sell: {
     title: 'Selling a Harbour Isles home',
     paragraphs: [
-      'Buyers here compare a short list of sales on the same plat, and the water a lot sits on drives much of the difference. Being ready on paperwork helps a buyer who is also lining up insurance.',
+      'Buyers here look closely at the few recent sales in the neighborhood, and the water behind your home makes a big difference. Having your paperwork ready helps them line up insurance and say yes.',
     ],
     points: [
       { title: 'Water and dock', text: 'Frontage, dock and lift, water depth at low tide and the route to the Intracoastal.' },
       { title: 'Documents', text: 'Elevation certificate, wind mitigation report, permits for the roof, dock and seawall, and the association’s documents.' },
       { title: 'Updates', text: 'Roof, impact windows and doors, air conditioning, kitchen and baths, with dates.' },
-      { title: 'Comparable sales', text: 'Sales from the same plat, adjusted for frontage, lot size and condition.' },
+      { title: 'Comparable sales', text: 'Harbour Isles sales, adjusted for water frontage, lot size and condition.' },
     ],
   },
   related: [
@@ -219,12 +246,12 @@ export const HARBOUR_ISLES: LocalGuide = {
     { label: 'Pros and cons of living in North Palm Beach', href: '/blog/pros-and-cons-of-living-in-north-palm-beach-florida' },
   ],
   faqs: [
-    { q: 'How many homes are in Harbour Isles?', a: 'County records show 98 single-family homes and one vacant lot on one recorded plat, built from 2000 to 2004.' },
+    { q: 'How many homes are in Harbour Isles?', a: 'County records show 98 single-family homes and one vacant lot. The homes were built from 2000 to 2004.' },
     { q: 'Is Harbour Isles in North Palm Beach or West Palm Beach?', a: 'It is inside the Village of North Palm Beach. The MLS and some mailing addresses use West Palm Beach or Palm Beach Gardens because the ZIP code, 33410, crosses town lines.' },
     { q: 'Do the homes have water access?', a: 'County maps put 98 of the 99 lots against water, mostly on the community’s own canals, which join the North Palm Beach Waterway. Check dock rights, depth and the route for the specific lot.' },
-    { q: 'Are there fixed bridges between Harbour Isles and the ocean?', a: 'The National Bridge Inventory lists no road bridge between the community and the Intracoastal. Heading south to the Lake Worth Inlet means passing the fixed Blue Heron Bridge, listed at about 65 feet; the closest crossings north are drawbridges. Check every span on your route against your boat’s height.' },
+    { q: 'Are there fixed bridges between Harbour Isles and the ocean?', a: 'The federal bridge inventory lists no road bridge between the community and the Intracoastal. Heading south to the Lake Worth Inlet means passing the fixed Blue Heron Bridge, listed at about 65 feet; the closest crossings north are drawbridges. Check every span on your route against your boat’s height.' },
     { q: 'What flood zone is Harbour Isles in?', a: 'Most lots are mapped partly or wholly in FEMA Zone AE, with some in the shaded X zone. The rating for a home depends on its elevation certificate, so ask for it early.' },
-    { q: 'Is there a homeowners association?', a: 'Yes. The Homeowners Association of Harbour Isles, Inc. owns the canals and common tracts. Ask for its declaration, rules, budget and current assessment before you make an offer.' },
+    { q: 'Is there a homeowners association?', a: 'Yes. The Homeowners Association of Harbour Isles, Inc. owns the canals and common areas. Ask for its declaration, rules, budget and current assessment before you make an offer.' },
   ],
   sources: [
     { label: 'Palm Beach County recorded plats: Harbour Isles, Plat Book 86, Page 111', url: 'https://services1.arcgis.com/ZWOoUZbtaYePLlPw/ArcGIS/rest/services/Plats/FeatureServer/0' },

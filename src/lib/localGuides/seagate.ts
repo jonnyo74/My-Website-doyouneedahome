@@ -71,13 +71,13 @@ export const SEAGATE: LocalGuide = {
   eyebrow: 'Beach neighborhood · City of Delray Beach',
   h1: 'Seagate Delray Beach Homes for Sale',
   intro:
-    'Seagate is a neighborhood of 143 single-family homes on the barrier island south of Atlantic Avenue, between the Intracoastal Waterway and A1A, a short walk from the beach. Nearly a third of the lots are on the Intracoastal or a canal. It has no gate and no homeowners association, and it is not the Seagate hotel or its clubs.',
+    'Seagate is a beach neighborhood in Delray Beach, south of Atlantic Avenue, with the Intracoastal Waterway on one side and A1A on the other, a short walk from the ocean. It has 143 single-family homes, from 1950s houses to brand-new ones, and nearly a third of the lots are on the Intracoastal or a canal. There is no gate and no homeowners association, and it is not the Seagate hotel or its clubs.',
   meta: {
     title: 'Seagate Delray Beach Homes for Sale | Intracoastal Homes',
     description:
       'Seagate Delray Beach homes for sale: live listings, recent sales, waterfront lots, flood and seawall rules, history, map and how it differs from the Seagate clubs.',
   },
-  dateModified: '2026-12-12',
+  dateModified: '2026-12-17',
   reviewedLabel: 'December 2026',
   hero: {
     src: '/images/seagate/seagate-aerial.jpg',
@@ -97,8 +97,8 @@ export const SEAGATE: LocalGuide = {
     scope: SEAGATE_SCOPE,
     noun: 'homes',
     areaNote:
-      'Listings the MLS files under the three Seagate plats with a Delray Beach address, kept to homes whose map position is inside the City’s Seagate neighborhood. Seagate-named condominiums, the hotel and the clubs are left out.',
-    intro: 'Homes currently listed in Seagate, newest first. There is no minimum price on this search.',
+      'These are Delray Beach listings filed under the Seagate plats and located inside the City’s Seagate neighborhood. Condominiums with Seagate in the name, the hotel and the clubs are left out.',
+    intro: 'Homes for sale in Seagate right now, newest first, at every price.',
   },
   sold: {
     id: 'seagate',
@@ -118,13 +118,13 @@ export const SEAGATE: LocalGuide = {
       eyebrow: 'Get the name right',
       title: 'The neighborhood, not the hotel or the clubs',
       paragraphs: [
-        'The City of Delray Beach maps a residential neighborhood called Seagate, made up of three recorded plats: Seagate Section A, Seagate Section B and Seagate Extension. Several other properties nearby use the same name and are not part of it.',
+        'Search for “Seagate” in Delray Beach and you will find a hotel, a beach club, a golf club and several condominiums. This page is about something else: the neighborhood of single-family homes the City maps as Seagate.',
       ],
       table: {
         label: 'Places named Seagate',
         head: ['Name', 'What it is', 'Part of this neighborhood?'],
         rows: [
-          ['Seagate Sec A, Sec B and Extension', 'Single-family plats between the Intracoastal and A1A', 'Yes'],
+          ['Seagate Sec A, Sec B and Extension', 'The single-family streets between the Intracoastal and A1A', 'Yes'],
           ['The Seagate hotel, 1000 E Atlantic Ave', 'Hotel', 'No'],
           ['Seagate Beach Club, 401 S Ocean Blvd', 'Membership beach club, east of A1A', 'No'],
           ['Seagate golf club, 3600 Hamlet Dr', 'Membership golf club in west Delray, formerly The Hamlet Country Club', 'No'],
@@ -141,23 +141,28 @@ export const SEAGATE: LocalGuide = {
       eyebrow: 'What is here',
       title: 'Homes, lots and the water',
       paragraphs: [
-        'County records show 155 parcels: 143 single-family homes, 7 vacant lots and 5 townhouses on two small replats. Homes run from 1950s originals to new construction; 66 of them were built in 2000 or later, and most new homes are two stories. Nearly all are concrete block and stucco. The median home has about 4,400 sq ft of living area on a lot of about a third of an acre.',
-        'Only 47 lots touch the water. Thirty-three face the Intracoastal or its coves, mostly along the west side of Seasage Drive, Melaleuca Road and Oleander Lane. Fourteen sit on a single dead-end canal at the south end between Poinsettia Road and Lewis Cove Road, which opens west onto the Intracoastal. The other 108 lots are inland, on Azalea, Bauhinia, Bucida, Tamarind, Seagate Drive and the east side of Seasage Drive.',
+        'Walk these streets and you will see old and new side by side. A 1950s house may sit next to a brand-new two-story home. 66 of the homes were built in 2000 or later, and nearly all are concrete block and stucco. A typical home has about 4,400 square feet of living area on about a third of an acre.',
+        'Then there is the water. 47 lots touch it. Thirty-three face the Intracoastal or its coves, mostly along the west side of Seasage Drive, Melaleuca Road and Oleander Lane. Fourteen sit on one dead-end canal at the south end, between Poinsettia Road and Lewis Cove Road, which opens west onto the Intracoastal.',
+        'The other 108 lots are inland, on streets such as Azalea, Bauhinia, Bucida, Tamarind, Seagate Drive and the east side of Seasage Drive.',
       ],
-      table: {
-        label: 'Seagate parcels by recorded plat',
-        head: ['Plat', 'Plat book / page', 'Single-family', 'Vacant'],
-        rows: [
-          ['Seagate Section A', '20 / 48', '43', '2'],
-          ['Seagate Section B', '21 / 56', '22', '1'],
-          ['Seagate Extension', '24 / 67', '78', '4'],
-        ],
-        note: 'Palm Beach County parcel and plat records, December 2026. The five townhouses are on the Seagate Villas and Michaels Way replats inside Section A.',
-      },
       points: [
         { title: 'No oceanfront', text: 'The S Ocean Boulevard homes in Seagate are on the west side of A1A. The oceanfront lots across the road are not part of the neighborhood.' },
-        { title: 'Zoning', text: 'Mostly R-1-AAA, with R-1-AA along S Ocean Boulevard, Seagate Drive and Lewis Cove Road. Confirm on the City zoning map.' },
+        { title: 'What you can build', text: 'City zoning sets what a lot can hold, and it is not the same on every street. Check the City zoning map for the address.' },
         { title: 'Beach access', text: 'Anchor Park lies just north of the neighborhood and Atlantic Dunes Park just south, both City parks.' },
+      ],
+      panels: [
+        {
+          title: 'Parcel, plat and zoning details',
+          paragraphs: [
+            'County records show 155 parcels: 143 single-family homes, 7 vacant lots and 5 townhouses on the Seagate Villas and Michaels Way replats inside Section A.',
+            'Zoning is mostly R-1-AAA, with R-1-AA along S Ocean Boulevard, Seagate Drive and Lewis Cove Road. Source: Palm Beach County parcel and plat records, December 2026.',
+          ],
+          points: [
+            { title: 'Seagate Section A', text: 'Plat Book 20, page 48: 43 single-family homes, 2 vacant lots.' },
+            { title: 'Seagate Section B', text: 'Plat Book 21, page 56: 22 single-family homes, 1 vacant lot.' },
+            { title: 'Seagate Extension', text: 'Plat Book 24, page 67: 78 single-family homes, 4 vacant lots.' },
+          ],
+        },
       ],
       inquiry: { type: 'boat-fit', label: 'Find a Waterfront Home That Fits Your Boat' },
     },
@@ -167,12 +172,13 @@ export const SEAGATE: LocalGuide = {
       eyebrow: 'On the water',
       title: 'Docks, bridges and the inlets',
       paragraphs: [
-        'Seagate’s shoreline sits on the Intracoastal between the Atlantic Avenue and Linton Boulevard drawbridges. Every route to the ocean passes through drawbridges: north to the Boynton (South Lake Worth) Inlet under Atlantic Avenue, George Bush Boulevard, Woolbright Road and Ocean Avenue, or south to the Boca Raton Inlet under Linton, Spanish River and Palmetto Park. There is no fixed bridge on either route, but the low bridges north mean most boats need openings.',
+        'If you are bringing a boat, plan on drawbridges. Seagate sits on the Intracoastal between the Atlantic Avenue and Linton Boulevard bridges, and every route to the ocean passes through drawbridges.',
+        'Head north to the Boynton (South Lake Worth) Inlet and you pass Atlantic Avenue, George Bush Boulevard, Woolbright Road and Ocean Avenue. Head south to the Boca Raton Inlet and you pass Linton, Spanish River and Palmetto Park. There is no fixed bridge on either route, but the bridges to the north are low, so most boats will need them opened.',
       ],
       points: [
-        { title: 'Openings', text: 'Atlantic Avenue opens on the quarter and three-quarter hour; Linton, Spanish River and Palmetto Park on the hour and half hour, under federal rules (33 CFR 117.261). Check the current schedule before you plan a run.' },
-        { title: 'Clearances', text: 'Published closed clearances for these bridges disagree. Check the NOAA chart and Coast Pilot for each bridge against your boat’s air draft.' },
-        { title: 'Depth', text: 'No official depth exists for the canal or the lots. Get a sounding at the dock at low tide.' },
+        { title: 'Openings', text: 'Atlantic Avenue opens on the quarter and three-quarter hour. Linton, Spanish River and Palmetto Park open on the hour and half hour. Check the current schedule before you head out.' },
+        { title: 'Clearances', text: 'Check the NOAA chart and Coast Pilot for each bridge against your boat’s air draft, its height above the water.' },
+        { title: 'Depth', text: 'Do not assume a depth for the canal or any lot. Get a sounding at the dock at low tide.' },
         { title: 'Docks and lifts', text: 'Dock size, lifts and permits vary by lot. Ask for the permits and any survey of the dock.' },
         { title: 'Seawalls', text: 'Delray Beach sets minimum seawall heights for new and substantially repaired walls. Have the wall inspected and ask what work it would need.' },
         { title: 'Boynton Inlet', text: 'Inlet conditions change with weather and tide. Ask a local captain before you rely on either inlet.' },
@@ -186,13 +192,25 @@ export const SEAGATE: LocalGuide = {
       nav: 'Coastal checks',
       eyebrow: 'Before you buy',
       title: 'Flood, seawall and building rules',
+      paragraphs: [
+        'Living this close to the water is the draw, and it comes with homework. Do these checks early, before you write an offer.',
+      ],
       points: [
-        { title: 'Flood zone', text: '150 of the 155 parcels are mainly in FEMA zone AE, with base flood elevations of 7 or 8 feet; the rest are in shaded zone X. Every lot has some AE area. Get an elevation certificate and a flood quote before you make an offer.' },
-        { title: 'Building and renovating', text: 'Substantial work on a home below base flood elevation may require raising it to current standards. Ask the City what a planned renovation would trigger.' },
-        { title: 'Beach design review', text: 'The City’s Beach Property Owners Design Manual covers Seagate. Projects go through Beach Overlay District review before a building permit.' },
-        { title: 'Coastal Construction Control Line', text: 'The state line runs through the oceanfront lots east of A1A, not through Seagate, so the state coastal permit program should not normally apply. Confirm for your project.' },
-        { title: 'Insurance', text: 'Roof age, openings and elevation all move wind and flood premiums. Get quotes early.' },
-        { title: 'Sun and shade', text: 'West-facing Intracoastal lots take the afternoon sun on the pool and dock.' },
+        { title: 'Flood zone', text: 'Almost every lot is mainly in FEMA zone AE, a higher-risk flood zone. Get an elevation certificate and a flood quote before you make an offer.' },
+        { title: 'Building and renovating', text: 'Substantial work on a home below the base flood elevation may require raising it to current standards. Ask the City what your plans would trigger.' },
+        { title: 'Beach design review', text: 'The City’s Beach Property Owners Design Manual covers Seagate, so projects are reviewed before a building permit.' },
+        { title: 'State coastal permit', text: 'The state’s Coastal Construction Control Line runs through the oceanfront lots east of A1A, not through Seagate, so that permit should not normally apply. Confirm it for your project.' },
+        { title: 'Insurance', text: 'Roof age, windows and doors, and elevation all move wind and flood premiums. Get quotes early.' },
+        { title: 'Sun and shade', text: 'On west-facing Intracoastal lots, the pool and dock take the afternoon sun.' },
+      ],
+      panels: [
+        {
+          title: 'Flood map and design review details',
+          paragraphs: [
+            '150 of the 155 parcels are mainly in FEMA zone AE, with base flood elevations of 7 or 8 feet; the rest are in shaded zone X. Every lot has some AE area.',
+            'Design review is handled as Beach Overlay District review.',
+          ],
+        },
       ],
       links: [
         { label: 'Check sun and shade for a Seagate address', href: '/sun-shade?address=Seagate%2C+Delray+Beach&lat=26.4492&lng=-80.0628' },
@@ -205,8 +223,8 @@ export const SEAGATE: LocalGuide = {
       eyebrow: 'Background',
       title: 'How Seagate grew',
       paragraphs: [
-        'Seagate was laid out on three recorded plats, Section A in Plat Book 20, Section B in Plat Book 21 and the Extension in Plat Book 24. The county’s surviving homes show the first wave of building in the 1950s and 1960s, when 46 of today’s homes went up, mostly one-story concrete block houses. Many of the street names are plants: Bucida, Bauhinia, Melaleuca, Tamarind, Azalea, Poinsettia, Oleander.',
-        'Since 2000, owners have replaced older homes steadily: 66 of the dated homes are from 2000 or later, almost all two stories, and new houses were still going up in 2025. The neighborhood is not in any of Delray Beach’s designated historic districts; the Marina and Nassau Street districts are nearby across the water and to the north. The Seagate hotel on Atlantic Avenue has its own history, separate from these plats.',
+        'Seagate’s first big wave of building came in the 1950s and 1960s, mostly one-story concrete block houses, and 46 of today’s homes date from those years. Many of the streets are named for plants: Bucida, Bauhinia, Melaleuca, Tamarind, Azalea, Poinsettia, Oleander.',
+        'Since 2000, owners have steadily replaced older homes, almost all with two-story ones, and new houses were still going up in 2025. That is why you see such a mix today. Seagate is not in any of Delray Beach’s historic districts; the Marina and Nassau Street districts are nearby, across the water and to the north.',
       ],
       table: {
         label: 'Seagate homes by decade built',
@@ -215,8 +233,17 @@ export const SEAGATE: LocalGuide = {
           ['1950s and earlier', '26'], ['1960s', '23'], ['1970s', '12'], ['1980s', '7'], ['1990s', '8'],
           ['2000s', '23'], ['2010s', '29'], ['2020s', '14'],
         ],
-        note: 'Palm Beach County Property Appraiser year built for 142 dated single-family homes, December 2026. A year built on the roll is not proof of a home’s history.',
+        note: 'County year-built records, December 2026. A year on the tax roll is not the full story of a house.',
       },
+      panels: [
+        {
+          title: 'Plat records and how homes were counted',
+          paragraphs: [
+            'Seagate was laid out on three recorded plats: Section A in Plat Book 20, Section B in Plat Book 21 and the Extension in Plat Book 24. The decade table counts the 142 single-family homes with a year built on the Palm Beach County Property Appraiser’s roll.',
+            'The Seagate hotel on Atlantic Avenue has its own history, separate from these plats.',
+          ],
+        },
+      ],
     },
     {
       id: 'map',
@@ -249,7 +276,7 @@ export const SEAGATE: LocalGuide = {
     { label: 'Palm Beach County and Treasure Coast relocation guide', href: '/palm-beach-county-treasure-coast-relocation-guide' },
   ],
   faqs: [
-    { q: 'Does buying a home in Seagate include the Seagate Beach Club?', a: 'No. The Seagate beach and golf clubs are separate membership clubs. No published source ties membership to owning a home in the neighborhood.' },
+    { q: 'Does buying a home in Seagate include the Seagate Beach Club?', a: 'No. The Seagate beach and golf clubs are separate membership clubs. Owning a home in the neighborhood does not include them.' },
     { q: 'Is Seagate gated or does it have an HOA?', a: 'No. Seagate has no gate and no mandatory homeowners association; ask for the seller’s disclosure to confirm for a given house. City beach design review applies to building projects.' },
     { q: 'Are Seagate homes on the ocean?', a: 'No. Seagate is west of A1A. Some homes face the Intracoastal or a canal; the oceanfront lots across A1A are not part of it.' },
     { q: 'How many Seagate homes are on the water?', a: 'Forty-seven of 155 lots: 33 on the Intracoastal or its coves and 14 on the canal at the south end.' },

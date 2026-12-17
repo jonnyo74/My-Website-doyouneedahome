@@ -59,7 +59,7 @@ const sunShade = (address: string, [lng, lat]: LngLat) =>
 const buildingEntries: GuideDirectoryEntry[] = JYC_BUILDINGS.map((b) => ({
   name: `${b.name} · ${b.address.split(',')[0]}`,
   type: b.nameSource === 'recorded' ? 'Own association' : 'Shared association (600 and 700)',
-  details: `${b.recordedCondo}. ${b.notes[0]}`,
+  details: b.notes[0],
   facts: [
     { label: 'Homes', value: b.commercialUnits ? `${b.residentialUnits} plus ${b.commercialUnits} commercial` : String(b.residentialUnits) },
     { label: 'Built', value: String(b.yearBuilt) },
@@ -81,13 +81,13 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
   eyebrow: 'Waterfront condominiums · Town of Jupiter',
   h1: 'Jupiter Yacht Club Condos for Sale',
   intro:
-    'Jupiter Yacht Club is five six-story condominium buildings with 150 homes around a private 79-slip marina on the Intracoastal, just west of US-1 and south of Indiantown Road, on the Jupiter Riverwalk. Slips are sold separately from the homes.',
+    'At Jupiter Yacht Club you can live above the boats. Five six-story condo buildings hold 150 homes around a private 79-slip marina on the Intracoastal, on the Jupiter Riverwalk, just west of US-1 and south of Indiantown Road. One thing to know up front: boat slips are sold separately from the homes.',
   meta: {
     title: 'Jupiter Yacht Club Condos for Sale | Jupiter, FL',
     description:
       'Jupiter Yacht Club condos for sale: live listings, recent sales, the five buildings compared, the 79-slip marina, bridges, condo inspections and a buyer checklist.',
   },
-  dateModified: '2026-12-12',
+  dateModified: '2026-12-17',
   reviewedLabel: 'December 2026',
   inquiryTypes: ['condo-checklist', 'boat-fit'],
   hero: {
@@ -102,13 +102,13 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
     { label: 'Homes', value: `${JYC_TOTALS.homes} condominiums in ${JYC_TOTALS.buildings} buildings` },
     { label: 'Built', value: '2002 to 2005, six floors each' },
     { label: 'Marina', value: `${JYC_TOTALS.slips} slips, each its own condominium unit` },
-    { label: 'Living area', value: '1,990 to 3,969 sq ft (county roll)' },
+    { label: 'Living area', value: '1,990 to 3,969 sq ft' },
   ],
   listings: {
     scope: JYC_SCOPE,
     noun: 'condos',
     areaNote:
-      'Listings the MLS files under Jupiter Yacht Club or one of its building condominiums, kept to the five buildings at 340 to 700 S US Highway 1. Neighboring condominiums such as Jupiter Bay are left out. Boat slips are not in this feed.',
+      'These are homes in the five Jupiter Yacht Club buildings, 340 to 700 S US Highway 1. Neighbors such as Jupiter Bay are not included, and boat slips do not show in this feed.',
     intro: 'Condos currently listed in the five Jupiter Yacht Club buildings, newest first. There is no minimum price on this search.',
   },
   sold: {
@@ -121,22 +121,33 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
     fullSearchUrl: guideSearchUrl('Jupiter', JYC_LOCATIONS, { sold: true }),
   },
   soldNoun: 'condos',
-  soldNote: 'Floor, view and size move prices most. Compare a unit with others in the same building and stack first.',
+  soldNote: 'Floor, view and size move prices most. Start by comparing a home with others in the same building, in the same spot on the floor.',
   sections: [
     {
       id: 'buildings',
       nav: 'Buildings',
-      eyebrow: 'Building directory',
+      eyebrow: 'The buildings',
       title: 'The five Jupiter Yacht Club buildings',
       paragraphs: [
-        'Four condominiums hold the 150 homes. The Pointe, the Mariner and the Admiral each have their own association. The 600 and 700 buildings, marketed as the Commodore and the Anchorage, are one condominium with one association. A master association owns the roads, common areas and submerged land, and the marina is a fifth condominium of slips only.',
+        'Picture coming home to masts and fishing towers outside, and a brick promenade that runs along the water. The five buildings sit around the marina, so which one you choose changes what you see from the balcony.',
+        'There are four residential associations for the five buildings. The Pointe, the Mariner and the Admiral each have their own. The 600 and 700 buildings, often called the Commodore and the Anchorage, share one. A master association also looks after the roads and common areas.',
       ],
       directory: {
         noun: 'building',
         typeLabel: 'association',
         entries: buildingEntries,
-        note: 'Unit counts, years and living area are the 2026 county tax roll; floors from unit numbering. The names Commodore (600) and Anchorage (700) come from brokerage materials: the county and the state record one Commodore-Anchorage condominium for both buildings, so confirm the building by address.',
+        note: 'Commodore (600) and Anchorage (700) are marketing names for what is officially one condominium, so go by the address.',
       },
+      panels: [
+        {
+          title: 'How the condominiums are recorded',
+          points: [
+            ...JYC_BUILDINGS.map((b) => ({ title: b.address.split(',')[0], text: `${b.recordedCondo}.` })),
+            { title: 'Master association', text: 'Owns the roads, common areas and submerged land. The marina is a fifth condominium, made up of slips only.' },
+            { title: 'Sources', text: 'Unit counts, years built and living area come from the 2026 county tax roll, and floor counts from unit numbering. The names Commodore and Anchorage come from brokerage materials; the county and the state record one Commodore-Anchorage condominium.' },
+          ],
+        },
+      ],
       inquiry: { type: 'private-showing', label: 'Request a Private Showing' },
     },
     {
@@ -150,15 +161,21 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
         rows: [
           ['Address', ...JYC_BUILDINGS.map((b) => b.address.split(',')[0])],
           ['Homes', ...JYC_BUILDINGS.map((b) => String(b.residentialUnits))],
-          ['Built (roll)', ...JYC_BUILDINGS.map((b) => String(b.yearBuilt))],
+          ['Year built', ...JYC_BUILDINGS.map((b) => String(b.yearBuilt))],
           ['Living area, sq ft', ...JYC_BUILDINGS.map((b) => `${fmt(b.livingSqft.min)} to ${fmt(b.livingSqft.max)}`)],
           ['Median size, sq ft', ...JYC_BUILDINGS.map((b) => fmt(b.livingSqft.median))],
           ['Association', ...JYC_BUILDINGS.map((b) => (b.nameSource === 'recorded' ? 'Its own' : 'Shared, 600 and 700'))],
-          ['Association website required', ...JYC_BUILDINGS.map((b) => b.websiteRule)],
           ['30-year milestone due', ...JYC_BUILDINGS.map((b) => b.milestone30)],
         ],
-        note: 'Milestone dates run from the tax-roll year built; the statute runs from the certificate of occupancy, and the building official may require the inspection at 25 years instead. Ask the Town of Jupiter Building Department for the date that applies.',
+        note: 'The milestone dates are estimates from the year built. Ask the Town of Jupiter Building Department for the date that applies to each building.',
       },
+      panels: [
+        {
+          title: 'How the milestone dates are figured',
+          paragraphs: ['The dates run from the year built on the tax roll. The statute counts from the certificate of occupancy, and the building official may require the inspection at 25 years instead of 30.'],
+          points: JYC_BUILDINGS.map((b) => ({ title: `${b.name} association website rule`, text: b.websiteRule })),
+        },
+      ],
     },
     {
       id: 'sun',
@@ -166,7 +183,7 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
       eyebrow: 'Light and outlook',
       title: 'Check the sun for each building',
       paragraphs: [
-        'The buildings face the marina basin and the Intracoastal to the west and US-1 to the east. A west-facing balcony gets the sunset over the water and the hottest afternoon sun; an east-facing one is shaded in the afternoon. Floor and stack decide what you see. Open the Sun & Shade tool for the building you are considering and check the balcony direction at the time of year you will use it.',
+        'The water is to the west and US-1 is to the east. A west-facing balcony gets the sunset over the water, and the hottest afternoon sun with it. An east-facing one is shaded in the afternoon. What you actually see depends on the floor and where the home sits in the building. Our Sun & Shade tool lets you check a building at the time of year you will be there.',
       ],
       links: JYC_BUILDINGS.map((b) => ({ label: `Sun & Shade: ${b.name}, ${b.address.split(',')[0]}`, href: sunShade(b.address, b.centroid) })),
     },
@@ -174,16 +191,24 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
       id: 'marina',
       nav: 'Marina',
       eyebrow: 'The slips',
-      title: 'The marina is its own condominium',
+      title: 'Keeping a boat here',
       paragraphs: [
-        `The marina is the Jupiter Yacht Club Marina Condominium: ${JYC_MARINA.slips} slips, each a separate condominium unit with its own county parcel number, run by its own association. Buying a home does not include a slip. You buy or rent one from a slip owner, as a separate transaction.`,
-        'The Town of Jupiter’s Riverwalk page describes an 89-slip marina; the county roll and the marina association both show 79.',
+        `If you boat, this is the part to read closely. The marina has ${JYC_MARINA.slips} slips, and it is its own condominium with its own association. Buying a home does not include a slip. You buy or rent one from a slip owner, as a separate deal.`,
       ],
       points: [
-        { title: 'Separate purchase', text: 'A slip has its own deed, its own closing and its own association dues. Ask a seller whether a slip is offered with the home, and price it on its own.' },
-        { title: 'Size', text: 'Slip lengths and widths vary widely. Ask for the specific slip’s dimensions, depth at low tide and any vessel limit before you buy a boat for it.' },
-        { title: 'Approval', text: 'The marina association approves vessels for sale or rental. Ask for its rules, including whether anyone may live aboard.' },
-        { title: 'Public access', text: 'The Riverwalk runs along the marina, the Town lists free public parking here, and public day slips exist for visiting boats. Expect foot traffic on the promenade.' },
+        { title: 'Separate purchase', text: 'A slip has its own deed, closing and dues. Ask a seller whether one is offered with the home, and price it on its own.' },
+        { title: 'Will your boat fit', text: 'Slips vary a lot. Ask for the length, width, depth at low tide and any size limit for the exact slip before you buy a boat for it.' },
+        { title: 'Approval', text: 'The marina association approves boats when a slip is sold or rented. Ask for its rules, including whether anyone may live aboard.' },
+        { title: 'Visitors', text: 'The Riverwalk runs along the marina, with free public parking and public day slips for visiting boats. Expect people strolling by.' },
+      ],
+      panels: [
+        {
+          title: 'Marina records and slip count',
+          paragraphs: [
+            'The recorded name is the Jupiter Yacht Club Marina Condominium, and each slip is a separate condominium unit with its own county parcel number.',
+            'The Town of Jupiter’s Riverwalk page describes an 89-slip marina; the county roll and the marina association both show 79.',
+          ],
+        },
       ],
       photos: JYC_MARINA.photos.slice(0, 4),
       inquiry: { type: 'boat-fit', label: 'Find a Home and Slip That Fit Your Boat' },
@@ -194,20 +219,29 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
       eyebrow: 'Route to the ocean',
       title: 'Two drawbridges to Jupiter Inlet',
       paragraphs: [
-        'From the marina it is about two miles by water north to Jupiter Inlet, under two drawbridges. Both open for boats taller than their closed clearance.',
+        'Heading for the ocean, you run about two miles north to Jupiter Inlet and pass under two drawbridges. If your boat fits under them closed, you just go. If it is taller, you wait for an opening.',
       ],
       table: {
         label: 'Bridges between Jupiter Yacht Club and Jupiter Inlet',
-        head: ['Bridge', 'ICW mile', 'Closed clearance', 'Openings'],
+        head: ['Bridge', 'Closed clearance', 'Openings'],
         rows: [
-          ['Indiantown Road', '1006.2', '35 ft at center', 'On the hour and half hour (33 CFR 117.261)'],
-          ['US-1 (Jupiter Federal bridge)', '1004.8', 'About 38 ft at center (NOAA Coast Pilot)', 'On signal (33 CFR 117.5)'],
+          ['Indiantown Road', '35 ft at center', 'On the hour and half hour'],
+          ['US-1 (Jupiter Federal bridge)', 'About 38 ft at center', 'On signal'],
         ],
-        note: 'NOAA Coast Pilot 4, December 2026 edition. FDOT describes the rebuilt US-1 bridge, accepted in December 2025, as up to 42 ft; use the chart figure and confirm on the water. Bridgetenders monitor VHF channel 16.',
+        note: 'Check the clearance on the water before you pass. Bridgetenders monitor VHF channel 16.',
       },
       points: [
-        { title: 'Jupiter Inlet', text: 'NOAA calls the inlet dangerous and particularly hazardous, with strong currents and breaking seas over the bar, worst on an ebb tide with an easterly wind. Know it before you run it.' },
-        { title: 'Air draft', text: 'A boat under 35 ft can pass both bridges closed. Taller boats wait for openings at Indiantown Road.' },
+        { title: 'Respect the inlet', text: 'NOAA calls Jupiter Inlet dangerous and particularly hazardous, with strong currents and breaking seas, worst on an outgoing tide with an east wind. Learn it before you run it.' },
+        { title: 'Your boat’s height', text: 'A boat under 35 ft can pass both bridges closed. Taller boats wait for openings at Indiantown Road.' },
+      ],
+      panels: [
+        {
+          title: 'Bridge references',
+          paragraphs: [
+            'Indiantown Road is at ICW mile 1006.2 and opens under 33 CFR 117.261. US-1 is at ICW mile 1004.8 and opens on signal under 33 CFR 117.5.',
+            'Clearances are from NOAA Coast Pilot 4, December 2026 edition. FDOT describes the rebuilt US-1 bridge, accepted in December 2025, as up to 42 ft; use the chart figure of about 38 ft.',
+          ],
+        },
       ],
       links: [
         { label: 'NOAA Coast Pilot 4, chapter 12', href: 'https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C12_WEB.pdf' },
@@ -217,18 +251,27 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
     {
       id: 'condo-law',
       nav: 'Condo law',
-      eyebrow: 'Florida condominium rules',
-      title: 'Inspections, reserves and records',
+      eyebrow: 'Before you buy',
+      title: 'Inspections, reserves and dues',
       paragraphs: [
-        'Florida’s post-2022 condominium laws apply to every Jupiter Yacht Club building, since all are three or more habitable stories. Results are not published, so ask each association for its milestone inspection status and its latest structural integrity reserve study before you make an offer.',
+        'Florida tightened its condo rules after 2022, and all five buildings are tall enough to be covered. In plain terms, buildings need periodic structural inspections and associations need a plan to pay for big repairs. Results are not published, so ask each association for its inspection status and latest reserve study before you make an offer.',
       ],
       points: [
-        { title: 'Milestone inspection', text: 'Due by December 31 of the year a building turns 30, counted from its certificate of occupancy, then every 10 years. By roll year that is 2032 for the Pointe, 2033 for the Mariner and Admiral, and 2035 for the 600 and 700 buildings. The local building official may require it at 25 years instead.' },
-        { title: 'Structural integrity reserve study', text: 'Each residential association that existed on July 1, 2022 had to complete one by December 31, 2025, and file a completion statement with the state within 45 days. Ask for the study and how reserves are being funded.' },
-        { title: 'Association website', text: 'Associations with 25 or more units must post their official documents online. That covers the Pointe and the Commodore-Anchorage condominium.' },
-        { title: 'State account', text: 'Every condominium association had to open an online account with the state by October 1, 2025.' },
+        { title: 'Milestone inspection', text: 'A structural check due when a building turns 30, then every 10 years. Estimated from the year built, that is 2032 for the Pointe, 2033 for the Mariner and Admiral, and 2035 for the 600 and 700 buildings. The Town can require it at 25 years.' },
+        { title: 'Reserve study', text: 'A look at what the big structural items will cost and how the money is being saved. Ask for it and for the funding plan.' },
         { title: 'Two layers of dues', text: 'Each home pays its building association and the master association. A slip adds the marina association.' },
-        { title: 'Insurance', text: 'The building’s master policy and your unit (HO-6) policy cover different things. Ask for the master policy declarations and the elevation certificate.' },
+        { title: 'Insurance', text: 'The building’s policy and your own unit policy cover different things. Ask for the building’s coverage pages and its elevation certificate.' },
+      ],
+      panels: [
+        {
+          title: 'The state requirements in detail',
+          points: [
+            { title: 'Milestone inspection', text: 'Due by December 31 of the year a building turns 30, counted from its certificate of occupancy, then every 10 years. The local building official may require it at 25 years instead.' },
+            { title: 'Structural integrity reserve study', text: 'Each residential association that existed on July 1, 2022 had to complete one by December 31, 2025, and file a completion statement with the state within 45 days.' },
+            { title: 'Association website', text: 'Associations with 25 or more units must post their official documents online. That covers the Pointe and the Commodore-Anchorage condominium.' },
+            { title: 'State account', text: 'Every condominium association had to open an online account with the state by October 1, 2025.' },
+          ],
+        },
       ],
       inquiry: { type: 'condo-checklist', label: 'Request the Condo Buyer Checklist' },
       links: [
@@ -250,7 +293,7 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
         { title: 'Insurance', text: 'Master policy declarations, flood coverage and the building’s elevation certificate.' },
         { title: 'Slip, if any', text: 'The slip deed, the marina declaration and rules, dues and the slip’s dimensions.' },
       ],
-      note: 'Pets and rentals: listing sites contradict each other. Read the building’s own rules.',
+      note: 'Have a pet, or plan to rent the home out? Listing sites disagree, so read the building’s own rules.',
     },
     {
       id: 'flood',
@@ -258,29 +301,37 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
       eyebrow: 'Storm and flood',
       title: 'Flood zone and evacuation',
       points: [
-        { title: 'Flood zone', text: 'All five buildings map to FEMA zone AE, base flood elevation 6 ft NAVD88 (panel 12099C0187G, effective December 20, 2024).' },
-        { title: 'Evacuation', text: 'Palm Beach County hurricane evacuation zone B.' },
+        { title: 'Flood zone', text: 'All five buildings are in FEMA zone AE, a higher-risk flood zone.' },
+        { title: 'Evacuation', text: 'Palm Beach County hurricane evacuation zone B, so plan on where you would go.' },
         { title: 'What it means', text: 'Lenders may require flood insurance on the building. Ask the association what flood coverage it carries and what your unit policy must add.' },
       ],
+      panels: [{ title: 'Flood map reference', paragraphs: ['FEMA panel 12099C0187G, effective December 20, 2024: zone AE, base flood elevation 6 ft NAVD88.'] }],
     },
     {
       id: 'history',
       nav: 'History',
-      eyebrow: 'Background',
+      eyebrow: 'How it started',
       title: 'How Jupiter Yacht Club came together',
       paragraphs: [
-        'The land is platted as Jupiter Yacht Club (Plat Book 94, page 49) and Jupiter Yacht Club Plat No. 1 (Plat Book 106, page 161). The master association was incorporated in May 1998. The buildings went up from 2002 to 2005: the Pointe in 2002, the Mariner and the Admiral in 2003, and the 600 and 700 buildings in 2005. The marina condominium dates from 2002.',
-        'The plats set aside tracts for public access, recreation and conservation, some of them owned by the Town of Jupiter. That is why the Riverwalk runs through the community: the Town lists free public parking here, and its pedestrian and bicycle bridge reaches the southern tip of the marina.',
+        'Jupiter Yacht Club took shape in a few busy years. The master association was formed in 1998. The Pointe and the marina came first in 2002, the Mariner and the Admiral followed in 2003, and the 600 and 700 buildings finished things off in 2005.',
+        'Land was also set aside for public access, recreation and conservation, some of it owned by the Town of Jupiter. That is why the Riverwalk runs right through the community, with a pedestrian and bicycle bridge reaching the southern tip of the marina.',
+      ],
+      panels: [
+        {
+          title: 'Plats and filings',
+          paragraphs: [`The land is platted as Jupiter Yacht Club (Plat Book 94, page 49) and Jupiter Yacht Club Plat No. 1 (Plat Book 106, page 161). The master association was incorporated in May 1998 (${JYC_MASTER.documentNumber}).`],
+        },
       ],
       table: {
         label: 'Jupiter Yacht Club timeline',
-        head: ['Date', 'Event', 'Source'],
+        head: ['Year', 'What happened'],
         rows: [
-          ['May 1998', `Master association incorporated (${JYC_MASTER.documentNumber})`, 'Florida Division of Corporations'],
-          ['2002', 'The Pointe and the marina condominium', 'Palm Beach County tax roll; Sunbiz'],
-          ['2003', 'The Mariner and the Admiral', 'Palm Beach County tax roll'],
-          ['2005', 'The 600 and 700 buildings', 'Palm Beach County tax roll'],
+          ['1998', 'Master association formed'],
+          ['2002', 'The Pointe and the marina'],
+          ['2003', 'The Mariner and the Admiral'],
+          ['2005', 'The 600 and 700 buildings'],
         ],
+        note: 'Palm Beach County tax roll and Florida Division of Corporations records.',
       },
       photos: JYC_MARINA.photos.slice(4),
     },
@@ -290,7 +341,7 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
       eyebrow: 'Site map',
       title: 'Where the buildings sit',
       paragraphs: [
-        'The five buildings run north to south between the Intracoastal and US-1: the Pointe, the Mariner, the Admiral, then the 600 and 700 buildings. The marina basin sits between the Pointe and the Mariner. Harbourside Place is across Indiantown Road to the north.',
+        'From north to south you have the Pointe, the Mariner, the Admiral, then the 600 and 700 buildings, all between the Intracoastal and US-1. The marina basin sits between the Pointe and the Mariner, and Harbourside Place is across Indiantown Road to the north.',
       ],
       map: true,
       links: [{ label: 'Jupiter Riverwalk guide', href: '/blog/jupiter-riverwalk-florida' }],
@@ -298,9 +349,9 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
   ],
   sell: {
     title: 'Selling a Jupiter Yacht Club condo',
-    paragraphs: ['Buyers compare your unit with the same stack in the same building, then weigh the association’s finances. Have both ready.'],
+    paragraphs: ['Buyers will compare your home with the ones above and below it, then ask how healthy the association is. We help you have both answers ready.'],
     points: [
-      { title: 'Building and stack', text: 'Name the building, floor and exposure, and show the view from the balcony.' },
+      { title: 'Building and view', text: 'Name the building, floor and direction, and show off the view from the balcony.' },
       { title: 'Association health', text: 'Have the reserve study, budget, inspection status and any assessment ready before you list.' },
       { title: 'Slip', text: 'If you own a slip, decide whether to sell it with the home or on its own, and price it separately.' },
       { title: 'Updates', text: 'Kitchen, baths, flooring and impact glass, with dates and permits.' },
@@ -320,8 +371,8 @@ export const JUPITER_YACHT_CLUB: LocalGuide = {
     { q: 'Does a Jupiter Yacht Club condo come with a boat slip?', a: 'No. The 79 slips are separate condominium units with their own deeds and association. A slip is bought or rented on its own.' },
     { q: 'How many buildings and homes are there?', a: 'Five buildings with 150 homes: the Pointe (48), the Mariner (23), the Admiral (23) and the 600 and 700 buildings (22 and 34), which share one association.' },
     { q: 'Is Jupiter Yacht Club east or west of US-1?', a: 'West. The buildings sit between US-1 and the Intracoastal, just south of Indiantown Road.' },
-    { q: 'How tall are the bridges between the marina and the inlet?', a: 'Indiantown Road is 35 ft closed and opens on the hour and half hour; the US-1 bridge is about 38 ft closed per NOAA and opens on signal.' },
-    { q: 'When are the milestone inspections due?', a: 'By the 30-year rule, 2032 for the Pointe, 2033 for the Mariner and Admiral and 2035 for the 600 and 700 buildings, counted from the certificate of occupancy. The Town can require them at 25 years. Ask each association.' },
+    { q: 'How tall are the bridges between the marina and the inlet?', a: 'Indiantown Road is 35 ft closed and opens on the hour and half hour. The US-1 bridge is about 38 ft closed, per NOAA, and opens on signal.' },
+    { q: 'When are the milestone inspections due?', a: 'Under the 30-year rule, about 2032 for the Pointe, 2033 for the Mariner and Admiral and 2035 for the 600 and 700 buildings, estimated from the year built. The Town can require them at 25 years, so ask each association.' },
     { q: 'Are pets and rentals allowed?', a: 'Each building sets its own rules, and listing sites disagree. Read the declaration and rules for the building.' },
   ],
   sources: [
