@@ -36,7 +36,7 @@ const steps = [
   {
     number: '04',
     title: 'Make an Offer',
-    body: 'We negotiate on your behalf with a strategy built on current market data, comparable sales, and your goals — maximizing value and minimizing stress.',
+    body: 'We look at recent comparable sales, talk through what matters most to you, and negotiate on your behalf.',
   },
   {
     number: '05',
@@ -56,8 +56,8 @@ export default function BuyPage() {
             Find Your Home in Palm Beach County
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-            Whether you're relocating, upsizing, or investing, DO Homes Group guides you through every
-            step of the buying process with local expertise and direct communication.
+            Whether you're relocating, upsizing, or investing, we'll walk you through each step, share
+            what we know about the area and talk with you directly along the way.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <ExtLink
@@ -126,8 +126,8 @@ export default function BuyPage() {
               Not Sure Where You Want to Live Yet?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-              Almost every buyer we work with starts with the same question, and it is not about a
-              house. It is about which town. This free guide puts every area we serve side by side —
+              A lot of home searches start with a question that is not about a house at all. It is
+              about which town. This free guide puts every area we serve side by side —
               price, water access, golf, 55+, HOAs, hospitals and commute — so you can narrow it down
               before you start touring.
             </p>
@@ -176,7 +176,7 @@ export default function BuyPage() {
               Orientation is the one thing about a house you cannot renovate. Enter any Florida
               address and watch estimated sunlight and building shadows move across the lot through
               the day — then compare the summer and winter solstices to see what the pool, patio, or
-              balcony actually gets in January. No sign-up, nothing gated.
+              balcony actually gets in January. It is free, with no sign-up.
             </p>
             <Link
               href="/sun-shade"

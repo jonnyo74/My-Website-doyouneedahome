@@ -18,7 +18,7 @@ const steps = [
   {
     number: '01',
     title: 'Free Home Valuation',
-    body: "We analyze comparable sales, current market conditions, and your home's unique features to determine the right list price — one that attracts buyers and maximizes your return.",
+    body: "We analyze comparable sales, current market conditions, and your home's unique features to determine the right list price — one that draws buyers without leaving money on the table.",
   },
   {
     number: '02',
@@ -33,7 +33,7 @@ const steps = [
   {
     number: '04',
     title: 'Negotiation',
-    body: 'Our agents negotiate with your best interests at the forefront — protecting your equity, managing contingencies, and pushing for the strongest possible terms.',
+    body: 'We negotiate for you: protecting your equity, keeping contingencies on track, and pushing for strong terms.',
   },
   {
     number: '05',
@@ -56,8 +56,8 @@ export default function SellPage() {
             Sell Your Home With Confidence
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-            DO Homes Group delivers a proven marketing strategy, honest pricing guidance, and
-            hands-on service from listing day to closing day — so you get top dollar without the stress.
+            We give you honest pricing advice, market your home with care and stay hands-on from
+            listing day to closing day, so you always know where things stand.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <a
@@ -117,7 +117,7 @@ export default function SellPage() {
           <div className="rounded-3xl border border-slate-200 bg-white p-10 shadow-card">
             <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gold-600">Why DO Homes Group</p>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-slate-900">
-              Local Knowledge. Proven Results.
+              Local Knowledge. Hands-On Help.
             </h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {[

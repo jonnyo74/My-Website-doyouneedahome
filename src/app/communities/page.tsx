@@ -38,7 +38,7 @@ export default function CommunitiesPage() {
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-gold-600">Cities</p>
               <h2 className="mt-1 font-serif text-2xl font-semibold text-slate-900 sm:text-3xl">
-                {cities.length} Markets, Deep Local Knowledge
+                {cities.length} Cities to Explore
               </h2>
             </div>
             <p className="text-sm text-slate-500">Each city page includes neighborhoods, pricing, and lifestyle details.</p>

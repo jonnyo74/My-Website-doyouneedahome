@@ -23,7 +23,7 @@ export default function BearsClubGuidePage() {
       <section className="px-6 py-16 sm:px-8">
         <div className="mx-auto max-w-4xl">
           <h2 className="font-serif text-2xl font-semibold text-slate-900 sm:text-3xl">The residence types, briefly</h2>
-          <p className="mt-3 leading-8 text-slate-600">Counts and names as checked {REVIEWED.facts}.</p>
+          <p className="mt-3 leading-8 text-slate-600">Home counts and names are current as of {REVIEWED.facts}.</p>
           <ul className="mt-6 grid gap-5 sm:grid-cols-2">
             {COLLECTIONS.map((c) => (
               <li key={c.key} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">

@@ -75,7 +75,7 @@ export default function CountyMarketTables({
           {data.county}, {data.dataMonth} vs. {data.priorMonth}
         </h2>
         <p className="mt-4 max-w-3xl leading-8 text-slate-600">
-          Every figure below is as reported for {data.county}. Percent change is year over year.
+          These are countywide figures for {data.county}, with the change from a year earlier.
           {' '}{localLine}
         </p>
 

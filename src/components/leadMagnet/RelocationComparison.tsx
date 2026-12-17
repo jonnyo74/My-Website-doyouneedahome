@@ -51,8 +51,8 @@ export default function RelocationComparison() {
             All {areas.length} Areas at a Glance
           </h2>
           <p className="mt-4 max-w-3xl leading-8 text-slate-600">
-            Entry price is the bottom of the lowest property-type range published on that area&rsquo;s
-            community page — a starting point for orientation, not a median sale price.
+            Entry price is the low end of the most affordable home type on that area&rsquo;s community
+            page. Use it to get your bearings; it is not a median sale price.
           </p>
 
           <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 shadow-card">

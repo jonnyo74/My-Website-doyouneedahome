@@ -129,7 +129,7 @@ export const paddleCommunities: PaddleCommunity[] = [
     town: 'Tequesta',
     area: 'north',
     tier: 'shared',
-    openTo: 'Members — $200/yr plus $250 ramp key',
+    openTo: 'Members, with an annual fee and a ramp key fee',
     water: 'Loxahatchee main stem',
     route: 'open',
     sourcing: 'confirmed',

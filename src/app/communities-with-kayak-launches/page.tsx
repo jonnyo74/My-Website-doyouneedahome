@@ -91,7 +91,7 @@ export default function CommunitiesWithKayakLaunchesPage() {
             Which communities let you launch from home
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-            {paddleCommunities.length} neighbourhoods with resident water access, sorted by the only
+            {paddleCommunities.length} neighborhoods with resident water access, sorted by the only
             question that matters: can <em>you</em> use it, or does it belong to the person who
             bought the waterfront lot? Plus the {excludedCommunities.length} that market “waterfront”
             and deliver a retention pond.
@@ -152,8 +152,8 @@ export default function CommunitiesWithKayakLaunchesPage() {
             The public launches that carry this market
           </h2>
           <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-600">
-            Very few HOAs down here built a launch, and this is why. Several communities’ “kayak
-            access” claims resolve to one of these on inspection.
+            Very few HOAs down here built a launch, and this is why. When you look closely, several communities’ “kayak
+            access” claims turn out to be one of these.
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {southernPublicAnchors.map((anchor) => (
@@ -203,12 +203,11 @@ export default function CommunitiesWithKayakLaunchesPage() {
               <strong className="text-navy-900">
                 Azure Palm Beaches does not have a kayak launch either.
               </strong>{' '}
-              A major listing portal shows one on its building page; on inspection it resolves to
+              A major listing portal shows one on its building page; it turns out to be
               Bert Winters Park, a public county facility down the road.
             </p>
             <p>
-              Both errors are live on the internet right now. Knowing them is a two-sentence
-              demonstration that you read past the marketing copy.
+              You may still see both claims online, so it pays to ask before you count on a launch.
             </p>
           </div>
         </section>

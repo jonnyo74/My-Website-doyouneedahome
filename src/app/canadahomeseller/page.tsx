@@ -101,11 +101,10 @@ export default function CanadaHomeSellerPage() {
             This Isn't a Standard Home Sale
           </h2>
           <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">
-            Most Florida agents handle the transaction side — but Canadian sellers face layers that
-            most agents aren't equipped for: US federal withholding requirements, Canadian capital
-            gains reporting, remote execution of closing documents, and coordinating across time zones.
+            Selling from Canada adds a few things to plan for: US federal withholding, Canadian capital
+            gains reporting, signing closing documents from a distance, and working across time zones.
             We're not tax attorneys, but we know what questions to ask, which professionals to bring in,
-            and how to keep the process moving so nothing surprises you at the closing table.
+            and how to keep the process moving so you are not caught off guard at the closing table.
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-3">
             {[
@@ -194,7 +193,7 @@ export default function CanadaHomeSellerPage() {
                 <p className="font-serif text-5xl font-semibold text-gold-600">Free</p>
                 <p className="mt-2 text-sm text-slate-500">No cost, no catch</p>
                 <p className="mt-4 text-sm leading-6 text-slate-600">
-                  Real answers from an agent<br />who knows this market cold.
+                  Real answers from our team,<br />right here in Florida.
                 </p>
               </div>
             </div>
