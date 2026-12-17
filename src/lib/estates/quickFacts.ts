@@ -6,10 +6,15 @@
 // is left off, never shown as "unknown". Wording rules carried from earlier rulings:
 //  * golf `requirement: 'none'` means no course inside the outline. It says so, and
 //    never "no membership required".
-//  * equestrian is the City's use table: "a listed use" or "not a listed use", never
-//    "horses are banned".
+//  * equestrian is the City's use table, in one plain phrase shared with the hub and
+//    comparison tables: "allowed with conditions" or "not among the uses its zoning
+//    lists", never "horses are banned" (final wave M-5).
 //  * a fact dated before DATE_IN_COPY_BEFORE carries its year in the row.
 //  * an `approximate` lot set (Rustic Lakes) reads "About".
+//  * a gate with one recorded entrance (Bay Hill Estates) is singular and names it;
+//    "entrances" only where no single gate is recorded (Task C3, H19).
+//  * 'mixed' water is what Health Department records show, not service-area
+//    availability (Task C3, H18).
 
 import { getEstate, renderable, type EstateCommunity, type EstateFacts } from './facts.ts'
 import { SOURCES, type SourceId } from './sources.ts'
@@ -68,7 +73,8 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
       const v = f.value
       const about = v.approximate ? 'About ' : ''
       // `vacant` is the build's: a lot with no recorded year built (ruling R30).
-      const homes = `${plural(v.homes, 'home', 'homes')}${v.vacant ? ` and ${plural(v.vacant, 'lot', 'lots')} with no recorded home` : ''}`
+      const counted = v.uncounted ? plural(v.homes, 'single-family home', 'single-family homes') + ` (${v.uncounted} not counted)` : plural(v.homes, 'home', 'homes')
+      const homes = `${counted}${v.vacant ? ` and ${plural(v.vacant, 'lot', 'lots')} with no recorded home` : ''}`
       const span = v.minAcres !== undefined ? `${acres(v.minAcres)} to ${acres(v.maxAcres)} overall` : `up to ${acres(v.maxAcres)}`
       return [
         { label: 'Homes', value: `${about}${homes}` },
@@ -85,7 +91,12 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
     case 'gate': {
       const f = renderable(c, 'gate')
       if (!f) return []
-      const value = { guard: 'Guard-gated entrances', gate: 'Gated entrances', none: 'No gate' }[f.value]
+      const at = f.entrance
+      const value = {
+        guard: at ? `Guard-gated entrance (${at})` : 'Guard-gated entrances',
+        gate: at ? `Gated entrance (${at})` : 'Gated entrances',
+        none: 'No gate',
+      }[f.value]
       return [{ label: 'Gate', value: `${value}${dated(f.asOf)}` }]
     }
     case 'association': {
@@ -108,9 +119,9 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
       const f = renderable(c, 'equestrian')
       if (!f) return []
       const value = {
-        allowed: 'A private stable is a permitted use in its zoning district',
+        allowed: 'A private stable is allowed with conditions',
         restricted: 'Horses allowed with restrictions; ask for the rules',
-        'not-allowed': 'A private stable is not a listed use in its zoning district',
+        'not-allowed': 'A private stable is not among the uses its zoning lists',
       }[f.value]
       return [{ label: 'Horses', value }]
     }
@@ -125,7 +136,7 @@ function rows(c: EstateCommunity, key: keyof EstateFacts): QuickFact[] {
       const value = {
         public: `Public water${utility ? ` from ${utility}` : ''}`,
         well: 'Private wells',
-        mixed: `Private wells and public water${utility ? ` (${utility} service area)` : ''}`,
+        mixed: `Private wells at some homes and public water at others, by Health Department records${utility ? `; in the ${utility} service area` : ''}`,
       }[f.value]
       return [{ label: 'Water', value: `${value}${dated(f.asOf)}` }]
     }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import EstatesHub from '@/components/estates/EstatesHub'
 import { HUB_PATH } from '@/lib/estates/hub'
 
-const title = 'Palm Beach County Estates & Acreage Communities | Gated, Equestrian & Large-Lot Homes'
+const title = 'Palm Beach County Estates & Acreage Communities | Gated, Large-Lot & Horse-Zoned Homes'
 const description =
   'Compare estate and acreage communities in Palm Beach County: guard-gated estates, private-stable zoning, large-lot golf, lot sizes, water and homes for sale now.'
 

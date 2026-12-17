@@ -13,6 +13,7 @@ import { HUB_PATH } from '@/lib/countryClubs'
 export default function ReviewedBy({
   community,
   reviewed,
+  authorNote,
   quotes,
   /** Off on the comparison page itself. */
   compareLink = true,
@@ -22,6 +23,8 @@ export default function ReviewedBy({
   community: string
   /** Leave out to drop the "last reviewed" sentence. */
   reviewed?: string
+  /** A line about the author, in small type under the review sentence. Leave out for none. */
+  authorNote?: string
   /** Each agent's own words about the community, shown on their card. */
   quotes?: AgentQuotes
   compareLink?: boolean
@@ -37,6 +40,7 @@ export default function ReviewedBy({
         {clubNote ? ' We are not affiliated with the club or the associations, and nothing here speaks for them.' : ''}
         {reviewed ? ` Last reviewed ${reviewed}.` : ''}
       </p>
+      {authorNote && <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">{authorNote}</p>}
       {compareLink && (
         <p className="mt-4 text-sm">
           <Link href={HUB_PATH} className="font-semibold text-gold-600 underline-offset-4 hover:underline">

@@ -5,7 +5,7 @@ import { btnGhostDark, btnOutline, btnPrimary, card, eyebrow, h2, lead, section,
 import EstatesShortlistInquiry from '@/components/estates/EstatesShortlistInquiry'
 import EstatesTable from '@/components/estates/EstatesTable'
 import { HUB_PATH as CLUBS_HUB_PATH } from '@/lib/countryClubs'
-import { HUB_ASK_ID, HUB_LEAD_NAME, HUB_PATH, LIFESTYLES } from '@/lib/estates/hub'
+import { HUB_ASK_ID, HUB_LEAD_NAME, HUB_PATH, HUB_STARTS, hubIntro, LIFESTYLES, numberWord } from '@/lib/estates/hub'
 import { comparisonPath, publishedComparisons } from '@/lib/estates/comparisons'
 import { COLUMNS, hubRows, hubSourceGroups, rowsIn } from '@/lib/estates/table'
 import { SITE_URL } from '@/lib/site'
@@ -17,47 +17,18 @@ import { SITE_URL } from '@/lib/site'
 
 export const HUB_TITLE = 'Palm Beach County Estates & Acreage'
 /** Sources re-read (web, city and utility records). */
-const REVIEWED = { text: 'December 15, 2026', iso: '2026-12-15' }
+const REVIEWED = { text: 'December 16, 2026', iso: '2026-12-16' }
 /** County parcel layer, last edited (facts.ts PARCELS). */
 const RECORDS = 'December 14, 2026'
 
 const PAGE = `${SITE_URL}${HUB_PATH}`
 
-const STARTS: { want: string; text: string; slugs: string[] }[] = [
-  {
-    want: 'I want to keep horses',
-    text: 'Look at Rustic Lakes. Its zoning permits private stables under certain conditions, and individual property rules still matter.',
-    slugs: ['rustic-lakes'],
-  },
-  {
-    want: 'I want a guard gate and about an acre',
-    text: 'Compare Steeplechase and Bay Hill Estates. The big difference between them is the golf course running through Bay Hill, which is being rebuilt.',
-    slugs: ['steeplechase', 'bay-hill-estates'],
-  },
-  {
-    want: 'I want a bigger acre lot and no course',
-    text: 'Horseshoe Acres has larger lots than Steeplechase next door, and older first homes. Ask how its entrances work.',
-    slugs: ['horseshoe-acres'],
-  },
-  {
-    want: 'I want less yard to look after',
-    text: 'The Preserve at Bay Hill Estates has lots of about half an acre and homes close in age.',
-    slugs: ['preserve-at-bay-hill-estates'],
-  },
-  {
-    want: 'I want a club to be part of it',
-    text: 'The Bear’s Club in Jupiter requires membership, so weigh the club as carefully as the house.',
-    slugs: ['bears-club'],
-  },
-  {
-    want: 'I want to build',
-    text: 'Bay Hill Estates, Steeplechase and Rustic Lakes have lots without a recorded home. That does not mean a lot is for sale, so check the land listings.',
-    slugs: ['bay-hill-estates', 'steeplechase', 'rustic-lakes'],
-  },
-]
+/** How many lifestyle categories there are, in words: the heading and the filter note count them. */
+const CATEGORY_COUNT = numberWord(LIFESTYLES.length)
+const KINDS = `${CATEGORY_COUNT.charAt(0).toUpperCase()}${CATEGORY_COUNT.slice(1)} kinds of estate living`
 
 const JUMP: [string, string][] = [
-  ['#lifestyles', 'Six kinds of estate living'],
+  ['#lifestyles', KINDS],
   ['#start', 'Where to start'],
   ['#compare', 'Comparison table'],
   ['#more', 'More to compare'],
@@ -116,11 +87,7 @@ export default function EstatesHub() {
             Northlake Boulevard · Palm Beach Gardens · Jupiter
           </p>
           <h1 className="mt-3 max-w-4xl font-serif text-4xl font-semibold leading-[1.08] text-white sm:text-6xl">{HUB_TITLE}</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">
-            Want more room around your home? Maybe an acre behind a guard gate, land where a private stable is
-            permitted, or a golf community with space between neighbors. We put {rows.length} communities side by side
-            so you can see which ones fit, and what is for sale in each right now.
-          </p>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">{hubIntro(rows.length)}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a href="#compare" className={btnPrimary}>Compare the communities</a>
             <a href={`#${HUB_ASK_ID}`} className={btnGhostDark}>Ask about a community</a>
@@ -137,14 +104,14 @@ export default function EstatesHub() {
         </div>
       </section>
 
-      {/* The six categories */}
+      {/* The lifestyle categories */}
       <section id="lifestyles" className={`scroll-mt-24 ${section}`} aria-labelledby="ea-lifestyles">
         <div className={wrap}>
           <p className={eyebrow}>Start here</p>
-          <h2 id="ea-lifestyles" className={h2}>Six kinds of estate living</h2>
+          <h2 id="ea-lifestyles" className={h2}>{KINDS}</h2>
           <p className={lead}>
             Start with how you want to live. Many communities fit more than one of these, and the table below filters
-            on the same six.
+            on the same {CATEGORY_COUNT}.
           </p>
           <details className="group mt-4">
             <summary className={summaryCls}>How a community gets into a category</summary>
@@ -187,7 +154,7 @@ export default function EstatesHub() {
           <p className={eyebrow}>A shortcut</p>
           <h2 id="ea-start" className={h2}>Where we would start looking</h2>
           <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {STARTS.map((s) => (
+            {HUB_STARTS.map((s) => (
               <li key={s.want} className={`flex flex-col ${card}`}>
                 <h3 className="font-serif text-xl font-semibold text-slate-900">{s.want}</h3>
                 <p className="mt-2 flex-1 text-sm leading-7 text-slate-600">{s.text}</p>
@@ -214,9 +181,9 @@ export default function EstatesHub() {
           <p className={eyebrow}>Side by side</p>
           <h2 id="ea-compare" className={h2}>Gates, golf, horses, lots, water and listings</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">
-            Tick what matters to you and the table keeps only the communities that match all of it. Scroll sideways on
-            a phone. Where you see “Ask us”, the answer depends on the home you are considering; tap it to send us the
-            question.
+            Tick what matters to you and the table keeps only the communities that match all of it.
+            Where you see “Ask us”, that is a question worth asking about the community or the home you like; tap it
+            to send it to us.
           </p>
           <div className="mt-6">
             <EstatesTable rows={rows} columns={COLUMNS} />
@@ -226,7 +193,7 @@ export default function EstatesHub() {
             <p className="mt-3 max-w-3xl text-xs leading-6 text-slate-500">
               Lot sizes and vacant lots: Palm Beach County Property Appraiser parcel records ({RECORDS}). Horses: the
               City of Palm Beach Gardens use table for each zoning district, not a promise about any one lot. Water:
-              utility service records and maps. Listing counts are read live from the MLS feed with the same rules as
+              utility service records and maps, and Health Department records. Listing counts are read live from the MLS feed with the same rules as
               each community’s page. Each source is listed at the bottom of the page.
             </p>
           </details>
@@ -243,8 +210,8 @@ export default function EstatesHub() {
               <li className={`flex flex-col ${card}`}>
                 <h3 className="font-serif text-xl font-semibold text-slate-900">{theme.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-7 text-slate-600">
-                  Want land without a golf course in the neighborhood? See who each of these suits, and where golf
-                  membership is still a question.
+                  Want land without a golf course in the neighborhood? See how the {numberWord(theme.members?.length ?? 0)}{' '}
+                  differ, and where golf is still a question to ask.
                 </p>
                 <Link href={comparisonPath(theme.slug)} className={`mt-4 text-sm ${textLink}`}>Read the comparison →</Link>
               </li>

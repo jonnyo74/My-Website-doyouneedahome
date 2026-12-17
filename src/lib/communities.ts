@@ -4480,7 +4480,7 @@ export const neighborhoods: CommunityItem[] = [
     region: 'Palm Beach Gardens',
     description: 'A neighborhood of single-family homes on lots of about five acres in the City of Palm Beach Gardens, with a West Palm Beach mailing address, just south of Northlake Boulevard.',
     overview:
-      'Rustic Lakes is a neighborhood of single-family homes on lots of about five acres in the City of Palm Beach Gardens, with a West Palm Beach mailing address. The City zones it in agricultural districts where a private stable is a permitted use.',
+      'Rustic Lakes is a neighborhood of single-family homes on lots of about five acres in the City of Palm Beach Gardens, with a West Palm Beach mailing address. Its agricultural zoning allows a private stable under the City’s conditions.',
     quickFacts: [
       { label: 'Homes', value: 'Single-family homes on lots of about five acres' },
       { label: 'Municipality', value: 'City of Palm Beach Gardens (West Palm Beach mailing address)' },

@@ -16,6 +16,7 @@ import {
   GATED_ESTATE_MIN_MEDIAN_ACRES,
   LAND_CUSTOM_MIN_VACANT,
   LARGE_LOT_MIN_MEDIAN_ACRES,
+  NEWER_MIN_FIRST_BUILT,
   RURAL_MIN_MEDIAN_ACRES,
   deriveLifestyles,
   getEstate,
@@ -59,7 +60,7 @@ function strings(value: unknown, out: string[] = []): string[] {
 }
 
 describe('estates hub constants', () => {
-  it('fixes the hub path, lead name and the six lifestyle labels', () => {
+  it('fixes the hub path, lead name and the seven lifestyle labels (existing labels unchanged; they are CRM tags)', () => {
     assert.equal(HUB_PATH, '/palm-beach-county-estates-and-acreage')
     assert.equal(HUB_LEAD_NAME, 'Palm Beach County Estates & Acreage')
     assert.deepEqual(
@@ -70,6 +71,7 @@ describe('estates hub constants', () => {
         ['equestrian', 'Equestrian properties'],
         ['large-lot-golf', 'Large-lot golf communities'],
         ['established-acreage', 'Established residential acreage'],
+        ['newer-large-lot', 'Newer homes on half-acre-plus lots'],
         ['land-custom', 'Vacant land and custom home opportunities'],
       ],
     )
@@ -198,6 +200,16 @@ describe('estates fact table', () => {
       assert.ok(derived({ lots: lotsOf(2.0) }).includes('rural-acreage'))
       assert.ok(!derived({ lots: lotsOf(3), gate: { ...T, value: 'guard' } }).includes('rural-acreage'))
     })
+    it('newer-large-lot: a first home built in 2000 qualifies, 1999 does not; median 0.49 acre does not, 0.5 does', () => {
+      assert.equal(NEWER_MIN_FIRST_BUILT, 2000)
+      const yb = (min: number): NonNullable<EstateFacts['yearBuilt']> => ({ ...T, value: { min, max: 2020 } })
+      assert.ok(derived({ lots: lotsOf(0.5), yearBuilt: yb(2000) }).includes('newer-large-lot'))
+      assert.ok(!derived({ lots: lotsOf(0.5), yearBuilt: yb(1999) }).includes('newer-large-lot'))
+      assert.ok(!derived({ lots: lotsOf(0.49), yearBuilt: yb(2008) }).includes('newer-large-lot'))
+      assert.ok(!derived({ yearBuilt: yb(2008) }).includes('newer-large-lot'), 'no lots fact, no category')
+      const got = deriveLifestyles({ lots: lotsOf(0.5), yearBuilt: yb(2000) }).find((l) => l.key === 'newer-large-lot')
+      assert.equal(got?.because, 'yearBuilt')
+    })
     it('established-acreage: a first home built in 1990 qualifies, 1991 does not', () => {
       const yb = (min: number): NonNullable<EstateFacts['yearBuilt']> => ({ ...T, value: { min, max: 2020 } })
       assert.ok(derived({ lots: lotsOf(1), yearBuilt: yb(1990) }).includes('established-acreage'))
@@ -229,16 +241,48 @@ describe('estates fact table', () => {
     assert.deepEqual(keys('steeplechase'), ['established-acreage', 'gated-estate', 'land-custom'])
     assert.deepEqual(keys('horseshoe-acres'), ['established-acreage'])
     assert.deepEqual(keys('bay-hill-estates'), ['established-acreage', 'gated-estate', 'land-custom', 'large-lot-golf'])
-    assert.deepEqual(keys('preserve-at-bay-hill-estates'), [])
+    assert.deepEqual(keys('preserve-at-bay-hill-estates'), ['newer-large-lot'])
     assert.deepEqual(keys('rustic-lakes'), ['equestrian', 'established-acreage', 'land-custom', 'rural-acreage'])
     assert.deepEqual(keys('bears-club'), ['large-lot-golf'])
   })
 
+  it('newer-large-lot: deriveLifestyles on The Preserve row includes it; no other row meets the rule', () => {
+    const preserve = getEstate('preserve-at-bay-hill-estates')!
+    assert.ok(deriveLifestyles(preserve.facts).some((l) => l.key === 'newer-large-lot'))
+    // The actual set, from the data: only The Preserve (first home 2008, median 0.54 acre).
+    // The Bear's Club's county first home is 2001, but its club row carries no yearBuilt fact.
+    assert.deepEqual(
+      ESTATES.filter((c) => c.lifestyles.some((l) => l.key === 'newer-large-lot')).map((c) => c.slug),
+      ['preserve-at-bay-hill-estates'],
+    )
+    for (const c of ESTATES.filter((c) => c.lifestyles.some((l) => l.key === 'newer-large-lot'))) {
+      assert.ok(c.facts.yearBuilt && c.facts.yearBuilt.value.min >= NEWER_MIN_FIRST_BUILT, c.slug)
+      assert.ok(c.facts.lots && c.facts.lots.value.medianAcres >= LARGE_LOT_MIN_MEDIAN_ACRES, c.slug)
+    }
+  })
+
+  it('every flagship is in at least one lifestyle category', () => {
+    for (const slug of FLAGSHIPS) assert.ok(getEstate(slug)!.lifestyles.length > 0, slug)
+  })
+
+  it('the new lifestyle sits right after established-acreage, in LIFESTYLES and in each row', () => {
+    const order = LIFESTYLES.map((l) => l.key)
+    assert.equal(order.indexOf('newer-large-lot'), order.indexOf('established-acreage') + 1)
+    for (const c of ESTATES) {
+      const ks = c.lifestyles.map((l) => order.indexOf(l.key))
+      assert.deepEqual(ks, [...ks].sort((a, b) => a - b), `${c.slug}: lifestyles out of hub order`)
+    }
+  })
+
+  it('no lifestyle label or blurb speaks of mandatory golf', () => {
+    for (const l of LIFESTYLES) assert.doesNotMatch(`${l.label} ${l.blurb}`, /mandatory golf/i, l.key)
+  })
+
   it('acreage categories require lots of at least half an acre', () => {
     for (const c of ESTATES) {
-      for (const l of c.lifestyles.filter((l) => l.key === 'rural-acreage' || l.key === 'established-acreage')) {
+      for (const l of c.lifestyles.filter((l) => l.key === 'rural-acreage' || l.key === 'established-acreage' || l.key === 'newer-large-lot')) {
         assert.ok(c.facts.lots && c.facts.lots.value.medianAcres >= 0.5, `${c.slug}: ${l.key} on small lots`)
-        if (l.key === 'established-acreage') assert.equal(l.because, 'yearBuilt', c.slug)
+        if (l.key === 'established-acreage' || l.key === 'newer-large-lot') assert.equal(l.because, 'yearBuilt', c.slug)
       }
     }
   })

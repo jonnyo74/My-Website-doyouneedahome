@@ -42,6 +42,7 @@ describe('estateInterestAnswers', () => {
       'Lifestyle: Equestrian properties',
       'Lifestyle: Large-lot golf communities',
       'Lifestyle: Established residential acreage',
+      'Lifestyle: Newer homes on half-acre-plus lots',
       'Lifestyle: Vacant land and custom home opportunities',
     ])
   })
@@ -66,6 +67,10 @@ describe('estateInterestAnswers', () => {
     assert.doesNotMatch(src, /from '\.\/facts(\.ts)?'/)
     // hub.ts stays self-contained, so LIFESTYLES adds nothing heavy to the route.
     assert.doesNotMatch(readFileSync(new URL('./hub.ts', import.meta.url), 'utf8'), /^import /m)
+  })
+
+  it('the new lifestyle key becomes its fixed tag', () => {
+    assert.deepEqual(tags(HUB_LEAD_NAME, { lifestyles: 'newer-large-lot' }), ['Lifestyle: Newer homes on half-acre-plus lots'])
   })
 
   it('ignores unknown slugs, unknown keys, HTML and prototype names (Review Focus 4)', () => {

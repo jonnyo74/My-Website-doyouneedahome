@@ -75,13 +75,25 @@ describe('estateQuickFacts', () => {
     }
   })
 
-  it('states the zoning as a listed use, never as a ban', () => {
+  it('states the zoning in plain words, never as a ban, and carries the conditions where a stable is allowed (C3 round 1)', () => {
     for (const slug of RE_PAGES) {
       const horses = estateQuickFacts(slug).find((r) => r.label === 'Horses')!
-      assert.match(horses.value, /not a listed use/)
+      assert.equal(horses.value, 'A private stable is not among the uses its zoning lists')
       assert.doesNotMatch(horses.value, OVERREACH)
     }
-    assert.match(estateQuickFacts('rustic-lakes').find((r) => r.label === 'Horses')!.value, /permitted use/)
+    assert.equal(estateQuickFacts('rustic-lakes').find((r) => r.label === 'Horses')!.value, 'A private stable is allowed with conditions')
+  })
+
+  it('gives Pod 3 no platting year, which no source records', () => {
+    for (const s of strings(getLocalGuide('bay-hill-estates'))) assert.doesNotMatch(s, /platted (as lots )?in 2005|were platted in 2005/i, s)
+  })
+
+  it('Bay Hill: no claim the course is a construction site today, and no septic assumed (C2 re-review A, B)', () => {
+    for (const s of strings(getLocalGuide('bay-hill-estates'))) {
+      assert.doesNotMatch(s, /construction site/i, s)
+      assert.doesNotMatch(s, /\bseptic records\b/i, s)
+    }
+    assert.ok(strings(getLocalGuide('bay-hill-estates')).some((s) => /any septic or wastewater records for the house/.test(s)))
   })
 
   it('carries the year of an old fact in the copy (the City’s 2017 sewer slide)', () => {
@@ -219,12 +231,8 @@ describe('flagship pages', () => {
 
   it('quote the hub category names mid-sentence', () => {
     for (const slug of PAGES) {
-      // Only The Preserve's facts support no hub category; it alone has no category line.
-      if (getEstate(slug)!.lifestyles.length === 0) {
-        assert.equal(slug, 'preserve-at-bay-hill-estates', `${slug} is the only page allowed no hub category`)
-        assert.ok(!strings(guide(slug)).some((s) => s.startsWith('On our estates and acreage hub')), `${slug}: no category line`)
-        continue
-      }
+      // Every flagship has a category (The Preserve's is "Newer homes on half-acre-plus lots").
+      assert.ok(getEstate(slug)!.lifestyles.length > 0, `${slug} has a hub category`)
       const line = strings(guide(slug)).find((s) => s.startsWith('On our estates and acreage hub'))
       assert.ok(line, `${slug} category line`)
       for (const l of getEstate(slug)!.lifestyles) assert.ok(line.includes(`“${lifestyleLabel(l.key)}”`), `${slug}: ${line}`)
@@ -407,7 +415,7 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     for (const s of text) assert.doesNotMatch(s, /course is (now )?open|now open|open for play|playable|tee times?|play the course today/i, s)
     const opening = text.filter((s) => /late fall 2026/i.test(s))
     assert.ok(opening.length > 0, 'states the operator’s opening date')
-    for (const s of opening) assert.match(s, /December 15, 2026|December 2026/, `dated: ${s}`)
+    for (const s of opening) assert.match(s, /December 16, 2026/, `dated: ${s}`)
   })
 
   it('Bay Hill renders the county lot record as it is, names no owner of the vacant block, and leaves Vintage Oaks out', () => {
@@ -452,6 +460,14 @@ describe('Bay Hill Estates and The Preserve (Task 6)', () => {
     assert.ok(!pre().quickFacts.some((r) => r.label === 'Gate' || r.label === 'Sewer'))
   })
 
+  it('The Preserve states its golf clause no stronger than §11.1 (no vested right, not "no right"; final wave I-1)', () => {
+    for (const s of strings(pre())) assert.doesNotMatch(s, /gives (you )?no right/i, s)
+    const text = strings(pre()).join('\n')
+    assert.match(text, /does not by itself give you a vested right or easement to use the golf and sports properties it names/)
+    const faq = pre().faqs.find((f) => /golf course/i.test(f.q))!
+    assert.match(faq.a, /does not by itself give you a vested right or easement to use the golf and sports properties it names/)
+  })
+
   it('mention Avenir only as a nearby development, through its page here', () => {
     assert.ok(readFileSync('src/lib/communities.ts', 'utf8').includes("slug: 'avenir'"))
     assert.ok(hrefs(bay()).includes('/communities/avenir'))
@@ -470,7 +486,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
   const pre = () => guide('preserve-at-bay-hill-estates')
   /** Rendered copy only: the scope objects carry internal evidence notes that never render. */
   const copy = (g: LocalGuide) => strings({ ...g, listings: { ...g.listings, scope: undefined }, land: g.land && { ...g.land, scope: undefined }, sold: undefined })
-  const OFFICIAL = /^https:\/\/(www\.)?(pbcpao\.gov|discover\.pbc\.gov|gis\.pbcgov\.org|services\d?\.arcgis\.com|pbgfl\.gov|lf\.pbgfl\.com|palmbeachgardensfl-energovweb\.tylerhost\.net|search\.sunbiz\.org|maps\.floridahealth\.gov|library\.municode\.com|swagit-attachments\.granicus\.com|router\.project-osrm\.org)\//
+  const OFFICIAL = /^https:\/\/(www\.)?(pbcpao\.gov|discover\.pbc\.gov|gis\.pbcgov\.org|services\d?\.arcgis\.com|pbgfl\.gov|lf\.pbgfl\.com|palmbeachgardensfl-energovweb\.tylerhost\.net|search\.sunbiz\.org|maps\.floridahealth\.gov|library\.municode\.com|swagit-attachments\.granicus\.com|router\.project-osrm\.org|erec\.mypalmbeachclerk\.com)\//
 
   it('keeps the template order: sections from the map through history, homes, golf, Pod 3, zoning and utilities to the comparisons', () => {
     assert.deepEqual(bay().sections.map((s) => s.id), ['location', 'history', 'homes', 'triple-stick', 'membership', 'preserve', 'pod-3', 'zoning', 'utilities', 'buying', 'compare'])
@@ -480,7 +496,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
 
   it('states the corrected counts: 297 homesites, 254 homes, 43 vacant, 1.36 acres at most', () => {
     const text = copy(bay()).join('\n')
-    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 vacant/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
+    for (const x of [/297 homesites/, /254 (with a home|homes)/, /43 (vacant|with no recorded home)/, /43 with no recorded home/, /1\.36 acres/, /194 of the 297/]) assert.match(text, x)
     assert.equal(bay().quickFacts.find((r) => r.label === 'Homes')?.value, '254 homes and 43 lots with no recorded home')
     assert.match(bay().quickFacts.find((r) => r.label === 'Lot sizes')!.value, /0\.99 to 1\.36 overall/)
   })
@@ -505,7 +521,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
       assert.doesNotMatch(s, /course (is|has) (now )?open|now open|open for play|playable|tee times?|is open\b/i, s)
       for (const sentence of sentences(s)) {
         if (!/\b(open|opens|opened|opening)\b/i.test(sentence) || !/course|Triple Stick|club/i.test(sentence)) continue
-        assert.match(sentence, /December 15, 2026/, sentence)
+        assert.match(sentence, /December 16, 2026/, sentence)
         assert.match(sentence, /late fall 2026/i, sentence)
       }
     }
@@ -552,7 +568,7 @@ describe('Bay Hill Estates rebuild from the deep-dive ledger (Task 6c)', () => {
       assert.ok(bay().sources.includes(SOURCES[id]), `cites ${id}`)
     }
     assert.equal(new Set(bay().sources.map((s) => s.url)).size, bay().sources.length, 'source urls are unique (they key the list)')
-    assert.match(bay().disclaimer, /^Last verified December 15, 2026\./)
+    assert.match(bay().disclaimer, /^Last verified December 16, 2026\./)
   })
 
   it('links only to verified internal pages, and to none of the batch-2 places', () => {

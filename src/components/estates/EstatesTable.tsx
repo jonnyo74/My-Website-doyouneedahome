@@ -1,10 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { useId, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import ScrollTable from '@/components/clubCommunity/ScrollTable'
 import { td, textLink, th } from '@/components/clubCommunity/ui'
-import ListingCounts from '@/components/estates/ListingCounts'
+import ListingCounts, { useListingCounts } from '@/components/estates/ListingCounts'
+import type { PagedOutcome } from '@/lib/abacoaScopes'
 import { NO_MATCH, availableToggles, matches, type Filters } from '@/lib/estates/filters'
 import { HUB_ASK_ID, LIFESTYLES, lifestyleLabel, type Lifestyle } from '@/lib/estates/hub'
 import { sortRows, type SortDir, type SortKey } from '@/lib/estates/sort'
@@ -21,8 +22,26 @@ import type { Cell, ColumnKey, HubRow } from '@/lib/estates/table'
 // column headers (buttons, aria-sort on the sorted one). Rows keep their React
 // key, so a sort only moves them: nothing unmounts and no count is read again.
 // Sorting and filtering compose: the sorted order, with non-matching rows hidden.
+//
+// Phones: below Tailwind's sm breakpoint (640px) the same rows render as
+// a list of cards and the table is hidden; from sm up, the table only. Both read
+// one filter state, one sort and the same HubRow cells, so they cannot disagree.
+// The cards have their own sort menu, since the table's sort headers are hidden.
+// Listing counts are read once per row for both (useListingCounts, below), never
+// once per layout. The status line and its "Reset filters" button sit above both.
 
 const EMPTY: Filters = { lifestyles: [] }
+
+/** The phone sort menu: the same sorts the table's headers offer. */
+const SORT_OPTIONS: { value: string; label: string }[] = [
+  { value: '', label: 'Our order' },
+  { value: 'name-asc', label: 'Community name, A to Z' },
+  { value: 'name-desc', label: 'Community name, Z to A' },
+  { value: 'medianAcres-asc', label: 'Median lot, smallest first' },
+  { value: 'medianAcres-desc', label: 'Median lot, largest first' },
+  { value: 'vacant-asc', label: 'Vacant lots, fewest first' },
+  { value: 'vacant-desc', label: 'Vacant lots, most first' },
+]
 
 /** The sortable headers: what each sorts by, said to a screen reader. */
 const SORTABLE: Partial<Record<ColumnKey | 'community', { key: SortKey; by: string }>> = {
@@ -70,9 +89,23 @@ const chip = (on: boolean) =>
     on ? 'border-navy-950 bg-navy-950 text-white' : 'border-slate-300 bg-white text-slate-800 hover:border-slate-900'
   }`
 
-function CellBody({ row, column, cell }: { row: HubRow; column: { key: ColumnKey; label: string }; cell: Cell }) {
+function CellBody({
+  row,
+  column,
+  cell,
+  counts,
+  card = false,
+}: {
+  row: HubRow
+  column: { key: ColumnKey; label: string }
+  cell: Cell
+  counts: Record<string, PagedOutcome>
+  /** In a phone card: the listing links may wrap. */
+  card?: boolean
+}) {
   if (column.key === 'listings' && row.scopes) {
-    return <ListingCounts homes={row.scopes.homes} land={row.scopes.land} href={row.href} />
+    const land = row.scopes.land
+    return <ListingCounts homes={counts[row.scopes.homes.slug] ?? null} land={land ? (counts[land.slug] ?? null) : undefined} href={row.href} wrap={card} />
   }
   if (cell.links?.length) {
     return (
@@ -95,13 +128,26 @@ function CellBody({ row, column, cell }: { row: HubRow; column: { key: ColumnKey
   return <>{cell.text}</>
 }
 
-export default function EstatesTable({ rows, columns }: { rows: HubRow[]; columns: { key: ColumnKey; label: string }[] }) {
-  const [filters, setFilters] = useState<Filters>(EMPTY)
+export default function EstatesTable({
+  rows,
+  columns,
+  initialFilters = EMPTY,
+}: {
+  rows: HubRow[]
+  columns: { key: ColumnKey; label: string }[]
+  /** The filters on first render (the hub starts with none). */
+  initialFilters?: Filters
+}) {
+  const [filters, setFilters] = useState<Filters>(initialFilters)
+  // One read per scope for the whole table, shared by the cards and the table rows.
+  const scopes = useMemo(() => rows.flatMap((r) => (r.scopes ? [r.scopes.homes, ...(r.scopes.land ? [r.scopes.land] : [])] : [])), [rows])
+  const counts = useListingCounts(scopes)
   const [sort, setSort] = useState<{ key: SortKey; dir: SortDir } | null>(null)
   // A new column sorts ascending; the same column again flips the direction.
   const onSort = (key: SortKey) => setSort((s) => (s?.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }))
   const ordered = sort ? sortRows(rows, sort.key, sort.dir) : rows
   const statusId = useId()
+  const cardsId = useId()
   const toggles = availableToggles(rows.map((r) => r.keys))
   const shown = rows.filter((r) => matches(r.keys, filters))
   const active = filters.lifestyles.length > 0 || toggles.some((t) => filters[t.key] !== undefined)
@@ -122,6 +168,12 @@ export default function EstatesTable({ rows, columns }: { rows: HubRow[]; column
     })
 
   const isOn = (t: (typeof toggles)[number]) => filters[t.key] !== undefined && filters[t.key] === t.set[t.key]
+  const sortValue = sort ? `${sort.key}-${sort.dir}` : ''
+  const onSortMenu = (value: string) => {
+    if (!value) return setSort(null)
+    const [key, dir] = value.split('-') as [SortKey, SortDir]
+    setSort({ key, dir })
+  }
 
   return (
     <div>
@@ -164,19 +216,65 @@ export default function EstatesTable({ rows, columns }: { rows: HubRow[]; column
             Showing {shown.length} of {rows.length} communities{active ? ' that match everything ticked' : ''}.
           </span>
         )}
+        {/* One reset for every filtered state, the no-match line included. */}
         {active && (
           <button
             type="button"
             onClick={() => setFilters(EMPTY)}
             className="rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-semibold text-slate-900 transition hover:border-slate-900"
           >
-            Clear filters
+            Reset filters
           </button>
         )}
       </div>
 
-      <ScrollTable label="Estate and acreage community comparison" className="mt-5">
-        <table className="w-full min-w-[84rem] border-collapse">
+      {/* Phones: the sort menu and one card per community. */}
+      <div className="mt-5 sm:hidden">
+        <label className="flex items-center gap-3 text-sm text-slate-700">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Sort by</span>
+          <select
+            value={sortValue}
+            onChange={(e) => onSortMenu(e.target.value)}
+            aria-controls={cardsId}
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+          >
+            {SORT_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <ul id={cardsId} data-estates-cards="" aria-label="Estate and acreage communities" className="mt-4 flex flex-col gap-4 sm:hidden">
+        {ordered.map((r) => (
+          <li key={r.slug} data-card={r.slug} hidden={!matches(r.keys, filters)}>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <h3 className="font-serif text-lg font-semibold leading-snug text-slate-900">
+                <Link href={r.href} className={textLink}>{r.name}</Link>
+              </h3>
+              <p className="mt-1 text-xs text-slate-500">{r.place}</p>
+              {r.keys.lifestyles.length > 0 && (
+                <p className="mt-2 text-xs leading-5 text-slate-600">{r.keys.lifestyles.map((l) => lifestyleLabel(l)).join(' · ')}</p>
+              )}
+              <dl className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
+                {columns.map((c) => (
+                  <div key={c.key} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 py-2.5 text-sm leading-6">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-slate-600">{c.label}</dt>
+                    <dd className="min-w-0 break-words text-slate-700">
+                      <CellBody row={r} column={c} cell={r.cells[c.key]} counts={counts} card />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {/* From sm up: the table. Its wrapper is hidden on phones too, so no empty frame shows. */}
+      <ScrollTable label="Estate and acreage community comparison" className="mt-5 hidden sm:block">
+        <table className="hidden w-full min-w-[84rem] border-collapse sm:table">
           <thead className="border-b border-slate-200 bg-white">
             <tr>
               <SortHeader label="Community" col="community" sort={sort} onSort={onSort} className={`${th} sticky left-0 z-10 bg-white`} />
@@ -187,20 +285,19 @@ export default function EstatesTable({ rows, columns }: { rows: HubRow[]; column
           </thead>
           <tbody className="divide-y divide-slate-100">
             {ordered.map((r) => (
-              <tr key={r.slug} hidden={!matches(r.keys, filters)}>
+              <tr key={r.slug} data-row={r.slug} hidden={!matches(r.keys, filters)}>
                 <th scope="row" className={`${td} sticky left-0 z-10 w-32 bg-slate-50 text-left sm:w-52`}>
                   <Link href={r.href} className={textLink}>{r.name}</Link>
                   <span className="mt-1 block text-xs font-normal text-slate-500">{r.place}</span>
                   {r.keys.lifestyles.length > 0 && (
-                    // Left off on a phone: the sticky column is narrow and the chips above say the same.
-                    <span className="mt-2 hidden text-xs font-normal leading-5 text-slate-600 sm:block">
+                    <span className="mt-2 block text-xs font-normal leading-5 text-slate-600">
                       {r.keys.lifestyles.map((l) => lifestyleLabel(l)).join(' · ')}
                     </span>
                   )}
                 </th>
                 {columns.map((c) => (
                   <td key={c.key} className={`${td} min-w-[9rem]`}>
-                    <CellBody row={r} column={c} cell={r.cells[c.key]} />
+                    <CellBody row={r} column={c} cell={r.cells[c.key]} counts={counts} />
                   </td>
                 ))}
               </tr>

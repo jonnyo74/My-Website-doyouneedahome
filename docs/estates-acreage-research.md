@@ -872,7 +872,10 @@ looks the names up and drops anything else. No new automation.
 - One `Lifestyle: <label>` per ticked category: `Lifestyle: Rural and flexible acreage`,
   `Lifestyle: Luxury gated estate communities`, `Lifestyle: Equestrian properties`,
   `Lifestyle: Large-lot golf communities`, `Lifestyle: Established residential acreage`,
+  `Lifestyle: Newer homes on half-acre-plus lots`,
   `Lifestyle: Vacant land and custom home opportunities`.
+  (`Lifestyle: Newer homes on half-acre-plus lots` was added 2026-12-16 with the seventh category:
+  first recorded home 2000 or later, median lot half an acre or more. It is the one new tag.)
 - Every hub submission also carries what any community form carries: `Website Inquiry`,
   `Community Inquiry`, the topic's tag (`Listing Alert Request`, `Private Consultation Request`
   or `Showing Request`), `Palm Beach County Estates & Acreage — <topic>`, the attribution

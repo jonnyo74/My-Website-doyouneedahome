@@ -56,6 +56,8 @@ export interface GuideSection {
   title: string
   paragraphs?: string[]
   points?: { title: string; text: string }[]
+  /** A small heading directly above `points` ("What to check"). Leave out for none: the points render as before. */
+  pointsHeading?: string
   /** Reference material in tap-to-open panels, after the section's points. Closed by default. */
   panels?: { title: string; paragraphs?: string[]; points?: { title: string; text: string }[] }[]
   table?: { label: string; head: string[]; rows: string[][]; note?: string }
@@ -127,6 +129,13 @@ export interface LocalGuide {
   meta: { title: string; description: string }
   dateModified: string
   reviewedLabel: string
+  /** One line about the author, printed in small type beside the review date. Leave out for none. */
+  authorNote?: string
+  /**
+   * A compact facts strip in the hero, under the intro and above the buttons: 2 to 4
+   * short pairs, two columns on a phone and four from `sm`. Leave out for none.
+   */
+  heroFacts?: { label: string; value: string }[]
   hero: GuidePhoto
   quickFacts: { label: string; value: string }[]
   /**
