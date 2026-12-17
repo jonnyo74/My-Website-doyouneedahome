@@ -97,7 +97,7 @@ export const SEAGATE: LocalGuide = {
     scope: SEAGATE_SCOPE,
     noun: 'homes',
     areaNote:
-      'These are Delray Beach listings filed under the Seagate plats and located inside the City’s Seagate neighborhood. Condominiums with Seagate in the name, the hotel and the clubs are left out.',
+      'These are Delray Beach listings filed under the Seagate section names and located inside the City’s Seagate neighborhood. Condominiums with Seagate in the name, the hotel and the clubs are left out.',
     intro: 'Homes for sale in Seagate right now, newest first, at every price.',
   },
   sold: {
@@ -233,7 +233,7 @@ export const SEAGATE: LocalGuide = {
           ['1950s and earlier', '26'], ['1960s', '23'], ['1970s', '12'], ['1980s', '7'], ['1990s', '8'],
           ['2000s', '23'], ['2010s', '29'], ['2020s', '14'],
         ],
-        note: 'County year-built records, December 2026. A year on the tax roll is not the full story of a house.',
+        note: 'County year-built records, December 2026. A year built is not the full story of a house.',
       },
       panels: [
         {

@@ -44,7 +44,7 @@ export const STEEPLECHASE: LocalGuide = {
   eyebrow: 'Palm Beach Gardens estate homes',
   h1: 'Steeplechase Homes for Sale in Palm Beach Gardens',
   intro:
-    'Steeplechase is a guard-gated neighborhood in Palm Beach Gardens where most homes sit on a little more than an acre. The houses come from five decades, from 1981 to 2025, and county records show 10 lots with no recorded home. Here is what it is like, what to ask before you buy and what is for sale now.',
+    'Steeplechase is a guard-gated neighborhood in Palm Beach Gardens where most homes sit on a little more than an acre. The houses come from five decades, from 1981 to 2025, and 10 lots have no home. Here is what it is like, what to ask before you buy and what is for sale now.',
   meta: {
     title: 'Steeplechase Palm Beach Gardens Homes for Sale | Estate Guide',
     description:
@@ -79,7 +79,7 @@ export const STEEPLECHASE: LocalGuide = {
   land: {
     scope: SCOPES.land,
     noun: 'lots',
-    intro: 'Vacant lots listed for sale inside the plat line. County records show 10 of the 324 lots with no recorded home, and a lot without one is not necessarily for sale, so a lot listing is the exception.',
+    intro: 'Vacant lots listed for sale inside the plat line. 10 of the 324 lots have no home, and a lot without one is not necessarily for sale, so a lot listing is the exception.',
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',

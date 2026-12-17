@@ -21,7 +21,7 @@
 //    under certain conditions"), never a zoning name (final wave M-5). Bay Hill Estates and The Preserve
 //    are a question for the City under a PUD approval. The Bay Hill course is under
 //    construction, its opening dated to the operator's page (OPERATOR_CHECKED). Lots
-//    with no recorded home are never "land to build on": the 34 Pod 3 lots carry the
+//    with no home are never "land to build on": the 34 Pod 3 lots carry the
 //    new-plat condition wherever the copy counts them. Only
 //    Steeplechase and Bay Hill Estates are called gated. Pre-2020 facts carry their
 //    year. Rustic Lakes figures read "about". The City's PUD name for Bay Hill and
@@ -212,7 +212,7 @@ export const COMPARISONS: Comparison[] = [
         ],
         records: [
           'The City created the Steeplechase Neighborhood Improvement District in 1989 so the roads, about 34,000 feet of them, could be owned privately and gated. The district itself recorded no revenue or spending in fiscal 2023-24, by the state-contracted review published in August 2025.',
-          'The 24-hour staffing comes from an April 2026 entry in the City’s association list. County records put the Bay Hill gate tract under a former name, The Estates Property Owners Association. The City’s 2025 approval for the newest section requires an emergency entrance gate on 120th Avenue North.',
+          'The 24-hour staffing comes from an April 2026 entry in the City’s association list. The Bay Hill gate tract is listed under a former name, The Estates Property Owners Association. The City’s 2025 approval for the newest section requires an emergency entrance gate on 120th Avenue North.',
         ],
       },
       {
@@ -220,7 +220,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `You will not feel much difference in lot size. Steeplechase’s ${S.lots} lots have a median of ${S.median} acres and Bay Hill Estates’ ${B.lots} lots a median of ${B.median} acre. Compare the house, where it sits and, in Bay Hill, whether it touches the course.`,
           `Both have older and newer homes side by side, built from ${S.from} to ${S.to} in Steeplechase and ${B.from} to ${B.to} in Bay Hill Estates. You can renovate, buy something newer or, where a lot is for sale and approved for a home, build. Whichever you choose, ask what building rules each association’s documents set, and check the septic system first.`,
-          `Thinking of building? By county records, Steeplechase has ${S.vacant} lots with no recorded home. Bay Hill Estates has ${B.vacant}, and ${BAY_HILL_NEW_SECTION_VACANT} of those are in its newest section, held by one developer and its principals since 2023. Those lots are already platted, but none of them has a home. In July 2025 the City approved a new layout for that section: 34 homesites, each at least an acre, with a planned water and sewer system. A new plat must be approved there before any building permit. Outside that section, ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} lots have no recorded home. None of this means a lot is for sale or ready to build on, so check the land listings and ask what approvals a lot needs.`,
+          `Thinking of building? By county records, Steeplechase has ${S.vacant} lots with no home. Bay Hill Estates has ${B.vacant}, and ${BAY_HILL_NEW_SECTION_VACANT} of those are in its newest section, held by one developer and its principals since 2023. Those lots are already platted, but none of them has a home. In July 2025 the City approved a new layout for that section: 34 homesites, each at least an acre, with a planned water and sewer system. A new plat must be approved there before any building permit. Outside that section, ${B.vacant - BAY_HILL_NEW_SECTION_VACANT} lots have no recorded home. None of this means a lot is for sale or ready to build on, so check the land listings and ask what approvals a lot needs.`,
         ],
       },
       {
@@ -304,7 +304,7 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `Horseshoe Acres is the roomier of the two on the whole. Its median lot is ${H.median} acres against Steeplechase’s ${S.median}, half of its lots measure ${H.p25} to ${H.p75} acres against ${S.p25} to ${S.p75}, and its largest is ${H.max} acres against ${S.max}. Steeplechase’s lots are more alike from one to the next. It is also the bigger neighborhood, with ${S.lots} lots to Horseshoe Acres’ ${H.lots}.`,
           `Horseshoe Acres got started earlier. Its first recorded home was built in ${H.from}, ${yearsPhrase(S.from - H.from)} before Steeplechase’s first in ${S.from}, and the newest homes in both date from ${S.to === H.to ? S.to : `${H.to} and ${S.to}`}. With an older house on an acre or more, you will likely be weighing whether to renovate or rebuild. Check any recorded rules, the zoning and the septic system either way.`,
-          `If you hope to build from scratch, county records show ${S.vacant} Steeplechase lots and ${H.vacant} in Horseshoe Acres with no recorded home. That does not mean any of them is for sale or ready to build on, so check the land listings and ask what approvals a lot needs.`,
+          `If you hope to build from scratch, there are ${S.vacant} Steeplechase lots and ${H.vacant} in Horseshoe Acres with no home. That does not mean any of them is for sale or ready to build on, so check the land listings and ask what approvals a lot needs.`,
         ],
       },
       {
@@ -326,7 +326,7 @@ export const COMPARISONS: Comparison[] = [
         ],
         records: [
           'Every lot in both communities is zoned RE (Residential Estate) on the City’s map. In the City Code’s use table (Sec. 78-159, Table 21), a private stable is not a listed use in the RE district; it is permitted in AR and AE, note 75(b), and a use that is neither listed for a district nor recognized as a similar use may not be established there (Sec. 78-159(d)).',
-          'On the county roll, none of the Horseshoe Acres parcels is classed as agricultural or equestrian. Rustic Lakes is zoned AR and AE.',
+          'None of the Horseshoe Acres lots is classed as agricultural or equestrian. Rustic Lakes is zoned AR and AE.',
         ],
         links: [{ label: 'Rustic Lakes', href: '/communities/rustic-lakes', note: RUSTIC_NOTE }],
       },
@@ -371,9 +371,9 @@ export const COMPARISONS: Comparison[] = [
     meta: {
       title: 'Bay Hill Estates vs The Preserve at Bay Hill Estates',
       description:
-        'Bay Hill Estates or The Preserve next door? Separate plats and associations compared: acre lots and a golf course rebuild against half-acre lots and newer homes.',
+        'Bay Hill Estates or The Preserve next door? Separate associations compared: acre lots and a golf course rebuild against half-acre lots and newer homes.',
     },
-    intro: `These two are easy to mix up. They share part of a name and a boundary, and listings for both show up under the same names. Living in them is another matter. Bay Hill Estates has lots with a median of ${B.median} acre and a golf course being rebuilt through it; the operator’s page, checked ${OPERATOR_CHECKED}, gives late fall 2026 for the course’s opening. It also has ${B.vacant} lots with no recorded home, ${BAY_HILL_NEW_SECTION_VACANT} of them in a developer-held section approved in 2025 for 34 homesites. The Preserve has lots with a median of ${P.median} acre, homes close in age and no course running through it. Here is how to tell which one suits you, and which one a listing is in.`,
+    intro: `These two are easy to mix up. They share part of a name and a boundary, and listings for both show up under the same names. Living in them is another matter. Bay Hill Estates has lots with a median of ${B.median} acre and a golf course being rebuilt through it; the operator’s page, checked ${OPERATOR_CHECKED}, gives late fall 2026 for the course’s opening. It also has ${B.vacant} lots with no home, ${BAY_HILL_NEW_SECTION_VACANT} of them in a developer-held section approved in 2025 for 34 homesites. The Preserve has lots with a median of ${P.median} acre, homes close in age and no course running through it. Here is how to tell which one suits you, and which one a listing is in.`,
     takeaways: [
       {
         title: 'Want more yard? Bay Hill',
@@ -381,15 +381,15 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         title: 'Want homes of a similar age? The Preserve',
-        text: `Every Preserve home was built from ${P.from} to ${P.to}. Bay Hill’s run from ${B.from} to ${B.to}. Bay Hill has ${B.vacant} lots with no recorded home, ${BAY_HILL_NEW_SECTION_VACANT} of them in a developer-held section approved for 34 homesites; every Preserve lot has a home.`,
+        text: `Every Preserve home was built from ${P.from} to ${P.to}. Bay Hill’s run from ${B.from} to ${B.to}. Bay Hill has ${B.vacant} lots with no home, ${BAY_HILL_NEW_SECTION_VACANT} of them in a developer-held section approved for 34 homesites; every Preserve lot has a home.`,
       },
       {
         title: 'Golf beside the lot, or not',
-        text: `A course runs through Bay Hill Estates and is being rebuilt; per the operator’s page, checked ${OPERATOR_CHECKED}, it opens in late fall 2026. Of Bay Hill’s ${B.lots} lots, ${BAY_HILL_GOLF_LOTS} touch the golf land. The Preserve has a separately owned golf parcel of about 12 acres inside its outline that borders none of its lots.`,
+        text: `A course runs through Bay Hill Estates and is being rebuilt; per the operator’s page, checked ${OPERATOR_CHECKED}, it opens in late fall 2026. Of Bay Hill’s ${B.lots} lots, ${BAY_HILL_GOLF_LOTS} touch the golf land. The Preserve has a separately owned golf property of about 12 acres inside its outline that borders none of its lots.`,
       },
       {
         title: 'Check the address, not the listing name',
-        text: 'A listing named Bay Hill Estates can be in either community. The plat line decides which association, documents and entrance arrangements come with the home.',
+        text: 'A listing named Bay Hill Estates can be in either community. The boundary line decides which association, documents and entrance arrangements come with the home.',
       },
     ],
     suits: [
@@ -406,7 +406,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Two neighborhoods, two associations',
         paragraphs: [
-          'The City and County treat The Preserve as the second phase of the development Bay Hill Estates began. For you as a buyer, they are separate neighborhoods, each with its own plats, association and recorded declaration, and no lot belongs to both. They are not entirely independent, though: The Preserve’s 2008 declaration has its owners pay a share of the Bay Hill association’s costs for general common areas.',
+          'The City and County treat The Preserve as the second phase of the development Bay Hill Estates began. For you as a buyer, they are separate neighborhoods, each with its own plats, association and declaration, and no lot belongs to both. They are not entirely independent, though: The Preserve’s 2008 declaration has its owners pay a share of the Bay Hill association’s costs for general common areas.',
           'Bay Hill Estates Property Owners Association, Inc. holds Bay Hill’s gate tract and common areas, and every record owner of a lot subject to the declaration is a member. The Preserve at Bay Hill Estates Homeowners Association, Inc. holds The Preserve’s common areas. Both are professionally managed. Ask both associations how The Preserve’s share of those Bay Hill costs is billed today, and read the documents for the lot you want.',
         ],
         records: [
@@ -420,15 +420,15 @@ export const COMPARISONS: Comparison[] = [
         paragraphs: [
           `The Preserve’s ${P.lots} lots have a median of ${P.median} acre, with half between ${P.p25} and ${P.p75} and the largest at ${P.max} acres. It suits you if you want a yard without an acre to look after. Bay Hill Estates’ ${B.lots} lots have a median of ${B.median} acre, with half between ${B.p25} and ${B.p75} and the largest at ${B.max} acres.`,
           `In The Preserve the houses were all built between ${P.from} and ${P.to}. In Bay Hill they span ${B.from} to ${B.to}, so you can choose between an older house to renovate and a newer one.`,
-          `Only Bay Hill Estates has lots without a home. It has ${B.vacant}, and ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023. Its lots are already on a recorded plat, and none of them has a home. In July 2025 the City approved a new layout of 34 homesites there, each at least an acre, and a new plat must be approved before any building permit. That does not make any lot for sale or ready to build on, so ask what will be built, and when. All ${P.lots} homesites in The Preserve have homes.`,
+          `Only Bay Hill Estates has lots without a home. It has ${B.vacant}, and ${BAY_HILL_NEW_SECTION_VACANT} of them are in its newest section, held by one developer and its principals since 2023. Its lots are already platted, and none of them has a home. In July 2025 the City approved a new layout of 34 homesites there, each at least an acre, and a new plat must be approved before any building permit. That does not make any lot for sale or ready to build on, so ask what will be built, and when. All ${P.lots} homesites in The Preserve have homes.`,
         ],
       },
       {
-        heading: 'The golf course, and the golf parcel',
+        heading: 'The golf course, and the golf land inside The Preserve',
         paragraphs: [
           `In Bay Hill Estates, ${BAY_HILL_GOLF_LOTS} of the ${B.lots} lots sit against the golf land. The course is being rebuilt as Triple Stick Golf Club, a private club run by PGA National Members Club. On ${OPERATOR_CHECKED}, the operator’s page gave late fall 2026 as the course’s opening and 2028 as the year the clubhouse is anticipated.`,
           'The operator says nothing about homeowners, so ask the club and the association the same thing: does owning a home bring any right, priority or obligation to join? Then check on a current survey where the lot meets the golf land, and ask how the holes and paths will run beside it.',
-          'No course runs through The Preserve. There is one golf-course parcel of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for. The Preserve’s 2008 declaration says owning a home there gives no vested right or easement over the golf and sports properties it names, so if golf matters to you, ask the club directly. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
+          'No course runs through The Preserve. There is one golf-course property of about 12 acres inside its outline, owned by someone other than the association, and it borders none of The Preserve’s lots. Ask what it is for. The Preserve’s 2008 declaration says owning a home there gives no vested right or easement over the golf and sports properties it names, so if golf matters to you, ask the club directly. Behind a Preserve lot, look to see whether you have water, wetland or another house.',
         ],
         records: [
           'Golf frontage is counted from county parcel lines.',
@@ -460,7 +460,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'Water, sewer and location',
         paragraphs: [
-          `The Health Department’s inventory lists every home in both on public water from Palm Beach County Water Utilities: all ${B.homes} in Bay Hill Estates, from records dated 2014 and 2017, and all ${P.homes} in The Preserve.`,
+          `The Health Department lists every home in both on public water from Palm Beach County Water Utilities: all ${B.homes} in Bay Hill Estates, from records dated 2014 and 2017, and all ${P.homes} in The Preserve.`,
           'Sewer is a question in both. For any home, ask whether it is on county sewer or septic, ask for the account or permit that shows it, and have a septic system inspected.',
           `Both are inside the City of Palm Beach Gardens with West Palm Beach mailing addresses, ZIP 33412. Bay Hill Estates reaches Northlake Boulevard at its north end, and Orange Boulevard is The Preserve’s nearest major road. Without traffic, City Hall is about ${B.miles} miles and ${B.minutes} minutes from Bay Hill Estates and ${P.miles} miles and ${P.minutes} minutes from The Preserve.`,
         ],
@@ -496,7 +496,7 @@ export const COMPARISONS: Comparison[] = [
     takeaways: [
       {
         title: 'What gets a community on this list',
-        text: `A community is listed only when no golf course lies inside it, even one with optional membership. The county’s parcel records show none inside any of these ${numberWord(NO_GOLF_MEMBERS.length)}.`,
+        text: `A community is listed only when no golf course lies inside it, even one with optional membership. We find none inside any of these ${numberWord(NO_GOLF_MEMBERS.length)}.`,
       },
       {
         title: 'Golf as a question, next door',
@@ -525,7 +525,7 @@ export const COMPARISONS: Comparison[] = [
       {
         heading: 'What “without an on-site golf course” means here',
         paragraphs: [
-          'We list a community here only when the county’s parcel records show no golf course inside it.',
+          'We list a community here only when there is no golf course inside it.',
           'Where a course lies inside the community, it stays off the list, whatever the club’s rules. If you are considering one of those, find out the club’s terms for joining before you make an offer.',
           'With no golf course inside, there is no course inside the community to back up to. A lot on the edge can still border a neighbor’s land, so look at what lies behind it. Any recorded documents still govern the lot, so ask whether a club membership, social membership or other charge comes with it.',
         ],
@@ -553,7 +553,7 @@ export const COMPARISONS: Comparison[] = [
           `Thinking about bringing horses? Start here. Rustic Lakes has about ${R.lots} lots with a median of about five acres and homes built from ${R.from} to ${R.to}. The City’s zoning permits a private stable under certain conditions, though individual property rules still matter. Health Department records show private wells at some homes and public water at others, and the City’s 2017 review described the area as wells with septic. Ask for the well, utility and septic records for the address.`,
         ],
         records: [
-          `The City zones the lots AR and AE; under note 75(b), a private stable is permitted in both districts as an accessory to a single-family home, up to 12 stalls. Rustic Lakes has no recorded plat, so its outline is drawn from county parcel records. Its median lot is about ${R.median} acres. The City’s 2017 review recorded the area on septic.`,
+          `The City zones the lots AR and AE; under note 75(b), a private stable is permitted in both districts as an accessory to a single-family home, up to 12 stalls. Rustic Lakes has no recorded plat, so its outline on our map is approximate. Its median lot is about ${R.median} acres. The City’s 2017 review recorded the area on septic.`,
         ],
         links: [link('rustic-lakes')],
       },

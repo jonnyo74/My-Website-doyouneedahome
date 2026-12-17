@@ -86,7 +86,7 @@ export const VENUES: Venue[] = [
     reservations: 'Call to ask about reservations.',
     tip: 'Listings say there are five boat slips to the north for arriving by water, and that a golf cart shuttles guests between the parking lot and the bar. Confirm slip rules and parking before you go. Live music frequency varies by source, from daily to nightly, so check the schedule.',
     tags: ['waterfront', 'seafood', 'music', 'casual'],
-    sourceLabel: 'WPTV Hidden Gems',
+    sourceLabel: 'WPTV feature',
     sourceUrl: 'https://www.wptv.com/lifestyle/hidden-gems/blue-pointe-bar-and-grill',
     confirm: 'Hours, music schedule, slip and visitor rules, and municipal location. The address points to Martin County, not the Village.',
     featured: true,

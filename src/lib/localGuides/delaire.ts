@@ -89,7 +89,7 @@ export const DELAIRE: LocalGuide = {
     scope: DELAIRE_SCOPE,
     noun: 'homes',
     areaNote:
-      'These are listings the MLS files under Delaire Country Club or its plat names, located inside the community. Bocaire, the Polo Club and other "Del Aire" addresses are left out.',
+      'These are listings the MLS files under Delaire Country Club or its section names, located inside the community. Bocaire, the Polo Club and other "Del Aire" addresses are left out.',
     intro: 'Homes for sale in Delaire right now, newest first, at every price.',
   },
   sold: {
@@ -122,7 +122,7 @@ export const DELAIRE: LocalGuide = {
       panels: [
         {
           title: 'Homes by recorded plat',
-          paragraphs: ['County records show 326 residential lots on three recorded plats: 323 with homes and 3 vacant. The club counts 325 residences; the small difference is vacant lots and how homes are counted. Source: Palm Beach County parcel and plat records, December 2026.'],
+          paragraphs: ['There are 326 residential lots on three plats: 323 with homes and 3 vacant. The club counts 325 residences; the small difference is vacant lots and how homes are counted. Source: Palm Beach County parcel and plat records, December 2026.'],
           points: [
             { title: 'Del-Aire Golf Club', text: 'Plat Book 35, page 1: 98 homes, 2 vacant lots.' },
             { title: 'Del-Aire Golf Club First Addition', text: 'Plat Book 37, page 163: 197 homes, 1 vacant lot.' },
@@ -148,7 +148,7 @@ export const DELAIRE: LocalGuide = {
       panels: [
         {
           title: 'Course land records',
-          paragraphs: ['The golf and club parcel covers about 208 acres and is owned by Delaire Golf Club, Inc., per the Property Appraiser. The county roll dates the original course to 1979.'],
+          paragraphs: ['The golf and club parcel covers about 208 acres and is owned by Delaire Golf Club, Inc., per the Property Appraiser. The original course dates to 1979.'],
         },
       ],
     },
@@ -307,7 +307,7 @@ export const DELAIRE: LocalGuide = {
     'DO Homes Group is not Delaire Country Club and does not sell memberships. Counts come from Palm Beach County records and the club, retrieved December 2026. Membership terms, family and guest rules, fees and amenity details change; confirm everything with the club and the property owners’ association before you sign.',
   map: {
     description: 'Map of Delaire Country Club in Delray Beach with the community outline, the clubhouse and the Military Trail entrance',
-    caption: 'The outline follows the county’s records for the community. The entrance position is approximate. Tap a point for its name.',
+    caption: 'The outline shows the community. The entrance position is approximate. Tap a point for its name.',
     attribution: 'Palm Beach County parcel and plat records',
     boundary: [DELAIRE_BOUNDARY],
     points: [

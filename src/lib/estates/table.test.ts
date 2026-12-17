@@ -282,17 +282,17 @@ describe('estates hub table: cells', () => {
   })
 
   it('custom building: lots with no recorded home, in the build’s own terms (R30); hidden tract counts are "Ask us"', () => {
-    assert.equal(cell(est('steeplechase'), 'customBuild').text, '10 lots with no recorded home')
-    assert.equal(cell(est('preserve-at-bay-hill-estates'), 'customBuild').text, 'Every lot has a recorded home')
-    assert.equal(cell(est('rustic-lakes'), 'customBuild').text, 'About 9 lots with no recorded home')
+    assert.equal(cell(est('steeplechase'), 'customBuild').text, '10 lots with no home')
+    assert.equal(cell(est('preserve-at-bay-hill-estates'), 'customBuild').text, 'Every lot has a home')
+    assert.equal(cell(est('rustic-lakes'), 'customBuild').text, 'About 9 lots with no home')
     // The 34 developer-held Pod 3 lots are flagged with the new-plat condition (C3: H15, A14, C12).
     assert.equal(
       cell(est('bay-hill-estates'), 'customBuild').text,
-      '43 lots with no recorded home; 34 of them in a developer-held section approved in 2025 for 34 homesites, where a new plat is needed before any building permit',
+      '43 lots with no home; 34 of them in a developer-held section approved in 2025 for 34 homesites, where a new plat is needed before any building permit',
     )
     const c = est('steeplechase')
     const one: EstateCommunity = { ...c, facts: { ...c.facts, lots: { ...c.facts.lots!, value: { ...c.facts.lots!.value, vacant: 1 } } } }
-    assert.equal(cell(one, 'customBuild').text, '1 lot with no recorded home')
+    assert.equal(cell(one, 'customBuild').text, '1 lot with no home')
     for (const x of ESTATES) assert.doesNotMatch(cell(x, 'customBuild').text, /county roll|vacant/i, x.slug)
     assert.equal(cell(est('bears-club'), 'customBuild').askUs, true)
   })
@@ -300,7 +300,7 @@ describe('estates hub table: cells', () => {
   it('the Vacant lots column is always the county count: a custom-build fact never replaces it', () => {
     const c = est('steeplechase')
     const custom: EstateCommunity = { ...c, facts: { ...c.facts, customBuild: { value: true, source: 'pao-parcels', asOf: '2026-12-14' } } }
-    assert.equal(cell(custom, 'customBuild').text, '10 lots with no recorded home')
+    assert.equal(cell(custom, 'customBuild').text, '10 lots with no home')
     assert.equal(cell(custom, 'customBuild').source, 'pao-parcels')
     assert.equal(COLUMNS.find((col) => col.key === 'customBuild')?.label, 'Vacant lots')
   })

@@ -85,7 +85,7 @@ export const GARDEN_LAKES: LocalGuide = {
   },
   soldNoun: 'townhomes',
   soldNote:
-    'County records show 20 sales from December 2025 through summer 2026, from $349,000 to $450,000, with a middle price of $412,000. With one shared design, the differences usually come down to condition, updates and where the home sits.',
+    'There were 20 sales from December 2025 through summer 2026, from $349,000 to $450,000, with a middle price of $412,000. With one shared design, the differences usually come down to condition, updates and where the home sits.',
   sections: [
     {
       id: 'living',
@@ -156,7 +156,7 @@ export const GARDEN_LAKES: LocalGuide = {
         },
       ],
       paragraphs: [
-        'These are roomy two-story townhomes. County records put every one at 1,596 square feet of living area with two full baths and a half bath, and all but one have two bedrooms. That shared design makes shopping simple: you are comparing condition, updates and setting more than floor plans. You may see a listing advertise a third bedroom. If so, ask how the extra room was created and whether the work was permitted and approved.',
+        'These are roomy two-story townhomes. Every one is listed at 1,596 square feet of living area with two full baths and a half bath, and all but one have two bedrooms. That shared design makes shopping simple: you are comparing condition, updates and setting more than floor plans. You may see a listing advertise a third bedroom. If so, ask how the extra room was created and whether the work was permitted and approved.',
         'These are fee-simple homes, which means you own the home and the ground under it. The association looks after the shared property. Each home has two assigned parking spaces.',
         'Because the homes date to 1978, two that look alike from the street can be very different inside. One may have a newer kitchen, baths and impact windows. Another may be close to original and priced with that in mind. When you tour, look at the age of the air conditioner, the electrical panel, the plumbing, and the windows and sliding doors.',
       ],
@@ -290,7 +290,7 @@ export const GARDEN_LAKES: LocalGuide = {
     { label: 'Pros and cons of living in Palm Beach Gardens', href: '/blog/pros-and-cons-of-living-in-palm-beach-gardens-florida' },
   ],
   faqs: [
-    { q: 'How big are Garden Lakes townhomes?', a: 'County records put all 584 at 1,596 square feet of living area, on two stories, with two full baths and a half bath. All but one are recorded with two bedrooms. Some listings advertise three, so ask how the extra room was created and whether it was permitted. Each home also has a private courtyard.' },
+    { q: 'How big are Garden Lakes townhomes?', a: 'All 584 are listed at 1,596 square feet of living area, on two stories, with two full baths and a half bath. All but one are recorded with two bedrooms. Some listings advertise three, so ask how the extra room was created and whether it was permitted. Each home also has a private courtyard.' },
     {
       q: 'What does the Garden Lakes association payment cover?',
       a: 'Property insurance on parts of each building (roof, mansard, unfinished structural walls and ceilings, and balcony), landscaping, irrigation, lake care, pest control, shared-area upkeep and reserves. You insure your interior, belongings, doors, windows, sliders, fences, wiring and plumbing. Ask for the current amount before you buy.',

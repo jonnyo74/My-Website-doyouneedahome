@@ -80,7 +80,7 @@ export const HORSESHOE_ACRES: LocalGuide = {
   land: {
     scope: SCOPES.land,
     noun: 'lots',
-    intro: 'Vacant lots listed for sale inside Horseshoe Acres. County records show only 2 of the 152 lots with no recorded home, and a lot without one is not necessarily for sale.',
+    intro: 'Vacant lots listed for sale inside Horseshoe Acres. Only 2 of the 152 lots have no home, and a lot without one is not necessarily for sale.',
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',

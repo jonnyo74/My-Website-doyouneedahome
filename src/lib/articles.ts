@@ -821,7 +821,7 @@ This is a checklist, not legal, insurance or financial advice. Confirm each item
 
 ## Settling in
 
-Start with the five places above, walk the historic loop once, and learn the turtle habits before nesting season. For more, see the [Juno Beach community guide](/communities/juno-beach), [things to do in Juno Beach](/blog/best-things-to-do-in-juno-beach-florida), [hidden gems](/blog/hidden-gems-in-juno-beach-florida) and [Juno Beach neighborhoods](/blog/best-neighborhoods-in-juno-beach-florida).`,
+Start with the five places above, walk the historic loop once, and learn the turtle habits before nesting season. For more, see the [Juno Beach community guide](/communities/juno-beach), [things to do in Juno Beach](/blog/best-things-to-do-in-juno-beach-florida), [local favorites](/blog/hidden-gems-in-juno-beach-florida) and [Juno Beach neighborhoods](/blog/best-neighborhoods-in-juno-beach-florida).`,
     faqs: [
       { q: "What is the Juno Beach Pier and how do I check current access?", a: "It's a 990-foot pier at Juno Beach Park, a Palm Beach County park, managed by Loggerhead Marinelife Center. Access, fees, hours and construction change; a refurbishment began June 1, 2026. Check the center's Juno Beach Pier page before you go." },
       { q: "What is the Juno Dunes Natural Area?", a: "A 569-acre county natural area in Juno Beach that runs from the Atlantic Ocean to the Intracoastal Waterway. The oceanfront tract sits atop an ancient dune, and the west tract has several miles of trails, a boardwalk through a sawgrass wetland, an observation tower and floating docks. It's open sunrise to sunset." },
@@ -1212,7 +1212,7 @@ How long any of these takes to reach depends on where you start and the traffic.
 - [ ] **Programs.** Check the center's Plan Your Visit page, and reserve where a program asks you to.
 - [ ] **Turtle-safe habits.** In nesting season, leave marked nests alone, fill in holes, take your gear and trash with you, and avoid lights and flash photography on the beach after dark.
 
-For more, see the [Juno Beach community guide](/communities/juno-beach), our [local's guide](/blog/local-guide-to-juno-beach-florida), [hidden gems](/blog/hidden-gems-in-juno-beach-florida) and [where to eat and drink](/blog/best-places-to-eat-drink-hang-out-in-juno-beach-florida).`,
+For more, see the [Juno Beach community guide](/communities/juno-beach), our [local's guide](/blog/local-guide-to-juno-beach-florida), [lesser-known spots](/blog/hidden-gems-in-juno-beach-florida) and [where to eat and drink](/blog/best-places-to-eat-drink-hang-out-in-juno-beach-florida).`,
     faqs: [
       { q: "What can you do at Loggerhead Marinelife Center?", a: "Learn about sea turtles and the center's research, rehabilitation, education and conservation work, including its sea turtle hospital. Programs, tours and visiting details change, so check the center's Plan Your Visit page for what's on." },
       { q: "How do I check Juno Beach Pier access and current fees?", a: "On Loggerhead Marinelife Center's Juno Beach Pier page. The center manages the 990-foot county pier, and walking and fishing have separate fees. Fees, hours, access and construction status change; a refurbishment began on June 1, 2026." },
@@ -1681,14 +1681,14 @@ Juno Beach can carry meaningful ownership-cost tradeoffs, but the right answer c
     slug: 'hidden-gems-in-juno-beach-florida',
     citySlug: 'juno-beach',
     cityName: 'Juno Beach',
-    type: 'Hidden Gems In',
+    type: 'Local Favorites In',
     order: 8,
-    seoTitle: 'Hidden Gems in Juno Beach, FL: Local Finds Beyond the Pier',
-    metaTitle: 'Hidden Gems in Juno Beach, FL: Local Finds Beyond the Pier',
+    seoTitle: 'Local Favorites in Juno Beach, FL: Finds Beyond the Pier',
+    metaTitle: 'Local Favorites in Juno Beach, FL: Finds Beyond the Pier',
     metaDescription: 'Discover local Juno Beach experiences beyond the pier, including natural areas, town history, water access, conservation, and practical visitor tips.',
-    primaryKeyword: 'hidden gems in Juno Beach Florida',
+    primaryKeyword: 'local favorites in Juno Beach Florida',
     secondaryKeywords: ['Discover Juno Beach Tour', 'Juno Dunes Natural Area', 'Juno Park boat ramp', 'things to do in Juno Beach besides the beach'],
-    h1: 'Hidden Gems in Juno Beach, Florida',
+    h1: 'Local Favorites in Juno Beach, Florida',
     heroImage: '/images/juno-beach/town-center-lawn-sunset-hero.webp',
     heroImageAlt: 'Palm trees and a lawn crossed by curving paths at the Juno Beach Town Center at sunset, with benches and path lights at left',
     heroImageCredit: 'Photo by John Oliver',
@@ -1709,7 +1709,7 @@ Juno Beach can carry meaningful ownership-cost tradeoffs, but the right answer c
       // A local guide: no report offer in or after the body.
       magnetPlacement: 'none',
     },
-    body: `**In Juno Beach, "hidden" means overlooked, not secret.** The town is compact, and its best finds aren't private spots or local-only shortcuts. They're public places and programs that many visitors simply miss: a self-guided history tour, a natural area that runs from the ocean to the Intracoastal, a working conservation center, and a county boat ramp.
+    body: `**In Juno Beach, the best finds are overlooked, not secret.** The town is compact, and its best finds aren't private spots or local-only shortcuts. They're public places and programs that many visitors simply miss: a self-guided history tour, a natural area that runs from the ocean to the Intracoastal, a working conservation center, and a county boat ramp.
 
 The other local skill is knowing where to check current conditions, hours and fees before you go, because beaches, programs and construction schedules change. Here's where to start.
 
@@ -2132,7 +2132,7 @@ A meal here pairs easily with time outside:
 - **Loggerhead Marinelife Center,** across U.S. 1 from Plaza La Mer, for a visit before or after gelato. Check the [Center's site](https://marinelife.org/) for current hours and programs.
 - **Pelican Lake** at the Town Center, which has a lakeside path and a patio with picnic tables.
 
-Our [Juno Beach local guide](/blog/local-guide-to-juno-beach-florida) covers the beach and pier in more detail, and the [hidden gems guide](/blog/hidden-gems-in-juno-beach-florida) adds Juno Dunes and the town's self-guided history tour.
+Our [Juno Beach local guide](/blog/local-guide-to-juno-beach-florida) covers the beach and pier in more detail, and the [local favorites guide](/blog/hidden-gems-in-juno-beach-florida) adds Juno Dunes and the town's self-guided history tour.
 
 ## Nearby options
 
@@ -2254,7 +2254,7 @@ Each housing type here comes with its own ownership responsibilities.
 
 **Residential areas farther from downtown.** Expect more driving, and for a planned community, read the HOA's documents, rules, fees and any pending assessments. Confirm whether the parcel is in the city or in unincorporated county.
 
-**For every property, check:** City permit history for past work, the roof and openings, insurance quotes during the inspection period, the FEMA flood zone, parking (a driveway, an assigned space or the street), the HOA or condominium documents, and the jurisdiction on the parcel record.
+**For every property, check:** City permit history for past work, the roof and openings, insurance quotes during the inspection period, the FEMA flood zone, parking (a driveway, an assigned space or the street), the HOA or condominium documents, and the jurisdiction, which the Property Appraiser lists.
 
 ## What surprises buyers
 
@@ -2341,7 +2341,7 @@ They have separate governments, regulations and property markets. When you read 
 
 **West of I-95.** The city continues west, taking in residential areas and, at its western end, Grassy Waters Preserve, the City's water catchment area. Out here the city boundary is irregular, and many addresses that say "West Palm Beach" are in unincorporated county, so check the parcel.
 
-**Confirm the name.** Neighborhood names in listings are often shorthand. When a name matters to you, whether it's a historic district, a homeowners' association or a City service area, check it against the City's maps or the parcel record. The [neighborhood guide](/blog/best-neighborhoods-in-west-palm-beach-florida) covers the areas in more depth.
+**Confirm the name.** Neighborhood names in listings are often shorthand. When a name matters to you, whether it's a historic district, a homeowners' association or a City service area, check it against the City's maps or the Property Appraiser's page for that address. The [neighborhood guide](/blog/best-neighborhoods-in-west-palm-beach-florida) covers the areas in more depth.
 
 ## First resources to save
 
@@ -2408,7 +2408,7 @@ These are prompts for your own diligence, not legal, insurance, financial or eme
 
 **Before closing**
 
-- [ ] Confirm jurisdiction on the parcel record: the City of West Palm Beach (74) or unincorporated county (00), and not the Town of Palm Beach.
+- [ ] Confirm jurisdiction by parcel number: the City of West Palm Beach (74) or unincorporated county (00), and not the Town of Palm Beach.
 - [ ] Check historic status, and what design review would mean for your plans, with the City's Historic Preservation staff.
 - [ ] Pull the City permit history for past work, and ask what the insurer will require (four-point and wind-mitigation reports are common for older homes).
 - [ ] Look up the FEMA flood zone, ask about elevation, and get insurance quotes during the inspection period.
@@ -2431,7 +2431,7 @@ These are prompts for your own diligence, not legal, insurance, financial or eme
 
 ## Settling in
 
-The rest of this series goes deeper: the [neighborhood guide](/blog/best-neighborhoods-in-west-palm-beach-florida), [things to do](/blog/best-things-to-do-in-west-palm-beach-florida), [hidden gems](/blog/hidden-gems-in-west-palm-beach-florida), the [cost of living](/blog/cost-of-living-in-west-palm-beach-florida) and [West Palm Beach vs nearby cities](/blog/west-palm-beach-vs-nearby-cities). When you're ready to look at homes, start from the [West Palm Beach community page](/communities/west-palm-beach) or [search homes for sale](/buy). For downtown condominium buildings, our sister site [CondoWPB.com](https://www.condowpb.com) covers them one by one.`,
+The rest of this series goes deeper: the [neighborhood guide](/blog/best-neighborhoods-in-west-palm-beach-florida), [things to do](/blog/best-things-to-do-in-west-palm-beach-florida), [quieter finds](/blog/hidden-gems-in-west-palm-beach-florida), the [cost of living](/blog/cost-of-living-in-west-palm-beach-florida) and [West Palm Beach vs nearby cities](/blog/west-palm-beach-vs-nearby-cities). When you're ready to look at homes, start from the [West Palm Beach community page](/communities/west-palm-beach) or [search homes for sale](/buy). For downtown condominium buildings, our sister site [CondoWPB.com](https://www.condowpb.com) covers them one by one.`,
     faqs: [
       { q: "Is West Palm Beach the same as Palm Beach?", a: "No. West Palm Beach is the mainland city and the county seat. Palm Beach is the Town of Palm Beach, a separate municipality on the barrier island across the Lake Worth Lagoon, with its own government, rules and services. They also have separate property markets, so check which one a listing or statistic refers to." },
       { q: "How is West Palm Beach laid out?", a: "Downtown runs from the Flagler Drive waterfront through the Clematis Street district to CityPlace. Older neighborhoods, including the City's historic districts, sit north and south of downtown, with Northwood Village to the north and Antique Row along South Dixie Highway to the south. The city continues west of I-95. Many \"West Palm Beach\" mailing addresses are actually in unincorporated county, so confirm the parcel." },
@@ -2505,7 +2505,7 @@ Where each area is, and whether it's an official designation:
 | Northwood area | North of downtown | Several City districts |
 | West of I-95 | West of the interstate | No City districts |
 
-What the county's records show, and what to check first:
+What to know, and what to check first:
 
 | Area | Houses on record | Check first |
 |---|---|---|
@@ -2524,7 +2524,7 @@ The counts are single-family parcels inside each City district, from the City's 
 
 **What's documented.** El Cid is a City of West Palm Beach historic district, and the National Park Service listed the El Cid Historic District on the National Register on August 31, 1995. It describes the district as roughly bounded by Flamingo Drive, South Flagler Drive, Dyer Road and South Dixie Highway. The listing records its architecture as late 19th- and 20th-century revivals, early 20th-century American movements and the modern movement, so the district isn't one single style.
 
-**Housing on record.** The City's parcel data shows 216 single-family parcels inside the local district. Among those with a recorded year built, the median is 1940 and 63% were built before 1950. The median lot is about 9,400 square feet, the largest of the districts in this guide.
+**Housing on record.** There are 216 single-family parcels inside the local district. Among those with a recorded year built, the median is 1940 and 63% were built before 1950. The median lot is about 9,400 square feet, the largest of the districts in this guide.
 
 **Location.** South of downtown, along South Flagler Drive and the lagoon. No lot in the district reaches the water: Flagler Drive runs between the easternmost homes and the lagoon. Check the flood zone, elevation and insurance for any house near that edge.
 
@@ -2570,7 +2570,7 @@ The counts are single-family parcels inside each City district, from the City's 
 
 The Northwood area, north of downtown, holds several separate City historic districts: Old Northwood, Northwood Hills, Northwood Harbor, Northboro Park and West Northwood, with the Northwood Road commercial district alongside. Old Northwood (listed April 14, 1994) and Northboro Park (listed February 20, 2007) are also on the National Register.
 
-On the City's parcel data, Northwood Hills is the largest of the districts, with 566 single-family parcels and a median recorded year built of 1949. Old Northwood has 315, with a median of 1937.
+By our count, Northwood Hills is the largest of the districts, with 566 single-family parcels and a median year built of 1949. Old Northwood has 315, with a median of 1937.
 
 Which district a house sits in matters for design review, so check the City's map for the specific parcel. Our [Northwood Village neighborhood guide](/blog/northwood-village-west-palm-beach-neighborhood-guide) covers the area in depth.
 
@@ -2679,7 +2679,7 @@ For the rest of the city, see [what it's really like living in West Palm Beach](
     heroImagePosition: '10% 50%',
     body: `West Palm Beach combines a public waterfront downtown, cultural institutions, parks and preserves, and rail stations with regional service. This guide covers how residents and new arrivals can use them on an ordinary week, organized by type of activity rather than ranked.
 
-Hours, tickets, programming and parking change, so each section points to the official source for current details. For lower-profile places and local history, see [hidden gems](/blog/hidden-gems-in-west-palm-beach-florida). For restaurants and bars, see [where to eat, drink and hang out](/blog/best-places-to-eat-drink-hang-out-in-west-palm-beach-florida).
+Hours, tickets, programming and parking change, so each section points to the official source for current details. For lower-profile places and local history, see [local favorites](/blog/hidden-gems-in-west-palm-beach-florida). For restaurants and bars, see [where to eat, drink and hang out](/blog/best-places-to-eat-drink-hang-out-in-west-palm-beach-florida).
 
 ## Art and performing arts
 
@@ -2800,7 +2800,7 @@ The useful question isn't who belongs here. It's whether the city's housing, tra
 
 ## What the housing looks like
 
-The City's parcel layer, which carries Palm Beach County Property Appraiser attributes, counts these parcels inside city limits (retrieved September 23, 2026):
+Here is what sits inside city limits, counted from City and Property Appraiser data on September 23, 2026:
 
 ::: gallery
 ![Aerial dusk view of a waterfront downtown district with a mid-rise Mediterranean-style office building, restaurant terrace, marina and high-rise skyline](/images/west-palm-beach/wpb-an-aerial-view-of-the-waterfront-downtown-distri.webp "An aerial view of the waterfront downtown district at dusk. || Photo: Leo Diaz / Discover The Palm Beaches")
@@ -2887,7 +2887,7 @@ Whether any of these fit depends on the address and the trips you make. Check ea
 
 When you're ready to look at homes, start from the [West Palm Beach community page](/communities/west-palm-beach) or [search homes for sale](/buy).`,
     faqs: [
-      { q: "What types of housing are in West Palm Beach?", a: "The City's parcel data shows about 18,400 single-family homes, about 14,900 condominium units and about 5,100 townhouses inside city limits, plus small multifamily buildings. The single-family homes have a median recorded year built of 1970, and roughly 2,800 are in the City's local historic districts." },
+      { q: "What types of housing are in West Palm Beach?", a: "There are about 18,400 single-family homes, about 14,900 condominium units and about 5,100 townhouses inside city limits, plus small multifamily buildings. The single-family homes have a median recorded year built of 1970, and roughly 2,800 are in the City's local historic districts." },
       { q: "Is West Palm Beach on the ocean?", a: "No. The city's shoreline faces the Lake Worth Lagoon, part of the Intracoastal Waterway. The ocean beaches are across the bridges on Palm Beach island, and each beach's operator sets its parking and access rules." },
       { q: "Can I use rail from West Palm Beach?", a: "Yes. Brightline has a downtown station with service to Boca Raton, Fort Lauderdale, Aventura, Miami and Orlando, and Tri-Rail stops at 203 South Tamarind Avenue. Whether rail fits your routine depends on where you live and travel, so check current schedules and fares." },
       { q: "What should I check before buying an older home in West Palm Beach?", a: "Historic-district status and any review your plans would need, the roof, electrical, plumbing and windows, the City's permit history, the FEMA flood zone and elevation, insurance quotes and parking. These are prompts for inspections and official checks, not advice." },
@@ -2974,7 +2974,7 @@ Condos offer a different form of ownership, with building-level obligations. Flo
 
 ### Varied housing
 
-The City's parcel data shows about 18,400 single-family homes with a median recorded year built of 1970, about 14,900 condominium units and about 5,100 townhouses. That range means condition, systems and past work vary from one property to the next, so check the year built, the permit history and the inspection results for each house you consider.
+The city has about 18,400 single-family homes with a median year built of 1970, about 14,900 condominium units and about 5,100 townhouses. That range means condition, systems and past work vary from one property to the next, so check the year built, the permit history and the inspection results for each house you consider.
 
 ### Bridges to the island
 
@@ -3109,7 +3109,7 @@ Premiums, coverage, underwriting and availability are decided policy by policy. 
 
 ## Condominium costs
 
-A condo's ownership cost depends heavily on the building. The City's parcel data counts about 14,900 condominium units inside city limits, and they vary widely in age, size and association structure. For any unit, get:
+A condo's ownership cost depends heavily on the building. The city has about 14,900 condominium units, and they vary widely in age, size and association structure. For any unit, get:
 
 - **The association budget and dues**, and what they cover.
 - **Reserve funding and any special assessments**, past, pending or planned.
@@ -3141,7 +3141,7 @@ We don't publish West Palm Beach figures for groceries, fuel or dining. Your spe
 
 ## Run your real number before you offer
 
-- [ ] **Jurisdiction and location:** confirm city or county on the parcel record (a parcel number starting with 74 is in the City of West Palm Beach).
+- [ ] **Jurisdiction and location:** confirm city or county by parcel number (one starting with 74 is in the City of West Palm Beach).
 - [ ] **Property tax:** run the Property Appraiser's calculator with your price and homestead plans.
 - [ ] **Insurance and flood:** get homeowners and flood quotes for the address, and ask about required inspections.
 - [ ] **Utilities:** review a recent year of bills and the City's and FPL's current rates.
@@ -3172,14 +3172,14 @@ For the rest of the decision, see the [pros and cons of living in West Palm Beac
     slug: 'hidden-gems-in-west-palm-beach-florida',
     citySlug: 'west-palm-beach',
     cityName: 'West Palm Beach',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in West Palm Beach, Florida: Lower-Profile Places and Local History",
-    metaTitle: "Hidden Gems in West Palm Beach, FL: Local History & Trails",
+    seoTitle: "Local Favorites in West Palm Beach, Florida: Lower-Profile Places and History",
+    metaTitle: "Local Favorites in West Palm Beach, FL: History & Trails",
     metaDescription: "Lower-profile places in West Palm Beach: the Sunset Lounge, Clear Lake and Apoxee trails, public art, Antique Row, historic streets and two nearby stops.",
-    primaryKeyword: "hidden gems in West Palm Beach Florida",
+    primaryKeyword: "local favorites in West Palm Beach Florida",
     secondaryKeywords: ["West Palm Beach local history", "Sunset Lounge West Palm Beach", "Clear Lake Trail West Palm Beach", "Antique Row West Palm Beach"],
-    h1: "Hidden Gems in West Palm Beach, Florida",
+    h1: "Local Favorites in West Palm Beach, Florida",
     heroImage: '/images/west-palm-beach/sunglasses-mural-hero.webp',
     heroImageAlt: "A large black-and-white mural of a man in sunglasses, his lenses reflecting a colorful palm-lined skyline, painted on a pale blue wall in downtown West Palm Beach",
     heroImageCaption: "Mural by Anthony Hernandez, downtown West Palm Beach.",
@@ -3187,7 +3187,7 @@ For the rest of the decision, see the [pros and cons of living in West Palm Beac
     heroImageWidth: 2048,
     heroImageHeight: 1152,
     heroImagePosition: '55% 50%',
-    body: `"Hidden gems" here means lower-profile public places, local history, public art and walking routes. None of them is secret or off-limits, and all of them are publicly accessible.
+    body: `"Local favorites" here means lower-profile public places, local history, public art and walking routes. None of them is secret or off-limits, and all of them are publicly accessible.
 
 The city's larger attractions, including the Norton Museum, the Kravis Center, the Ann Norton Sculpture Gardens, Manatee Lagoon, Mounts Botanical Garden and Grassy Waters Preserve's nature center, are covered in our [things-to-do guide](/blog/best-things-to-do-in-west-palm-beach-florida). For restaurants, see [where to eat, drink and hang out](/blog/best-places-to-eat-drink-hang-out-in-west-palm-beach-florida).
 
@@ -3241,7 +3241,7 @@ Each entry below says where it is. Places outside city limits are grouped at the
 
 **What it is.** The City maintains 18 locally designated historic districts, and several are also on the National Register. For example, the National Park Service lists the Old Northwood Historic District (listed in 1994), roughly bounded by Broadway, North Dixie Highway and 26th and 35th Streets, and the El Cid Historic District (listed in 1995), roughly bounded by Flamingo Drive, South Flagler Drive, Dyer Road and South Dixie Highway. Walking the public sidewalks is a way to see early 20th-century residential architecture across the city.
 
-**Before you go:** these are residential streets, so stay on the public right-of-way and respect private property. The [neighborhood guide](/blog/best-neighborhoods-in-west-palm-beach-florida) lists the districts and what the City's data shows about them.
+**Before you go:** these are residential streets, so stay on the public right-of-way and respect private property. The [neighborhood guide](/blog/best-neighborhoods-in-west-palm-beach-florida) lists the districts and what sets each one apart.
 
 ### Howard Park
 
@@ -3482,7 +3482,7 @@ For more on West Palm Beach itself, see [what it's really like living in West Pa
       secondaryCta: { label: 'See things to do', href: '/blog/best-things-to-do-in-west-palm-beach-florida' },
       guide: {
         heading: "Where to eat, drink and hang out",
-        intro: "West Palm Beach's restaurants and bars are spread across downtown, the Nora District, Northwood Village, South Dixie Highway, Clare Avenue and other corridors, so the useful question is what setting and occasion you want, not which area is best. These are editorially selected places, not a complete directory. Each was checked on its own website on the review date shown, and its address against the City of West Palm Beach's parcel data. Listings are grouped by area and occasion, not ranked. Hours, menus, reservations, accessibility, parking and events change, so confirm them with the venue before you go.",
+        intro: "West Palm Beach's restaurants and bars are spread across downtown, the Nora District, Northwood Village, South Dixie Highway, Clare Avenue and other corridors, so the useful question is what setting and occasion you want, not which area is best. These are editorially selected places, not a complete directory. Each was checked on its own website on the review date shown, and its address against City of West Palm Beach maps. Listings are grouped by area and occasion, not ranked. Hours, menus, reservations, accessibility, parking and events change, so confirm them with the venue before you go.",
         lastReviewed: '2026-09-24',
         categories: [
           {
@@ -3872,11 +3872,11 @@ Hours, menus and booking systems vary from place to place. Several of the listin
 
 ## How this list was put together
 
-We started from the Downtown Development Authority and CityPlace directories, the Northwood Village, Nora District, Antique Row and Caroline Station sites, and the MICHELIN Guide's West Palm Beach listings. We kept only places whose own website showed current operation: posted hours, live ordering or reservations, or dated 2026 menus or events. The one exception is Isla & Co., whose current hours come from the Caroline Station directory. We checked every address against the City of West Palm Beach's parcel data, and left out restaurants whose websites were for sale, parked, or showed a closure notice. There are no rankings, ratings or paid placements here.
+We started from the Downtown Development Authority and CityPlace directories, the Northwood Village, Nora District, Antique Row and Caroline Station sites, and the MICHELIN Guide's West Palm Beach listings. We kept only places whose own website showed current operation: posted hours, live ordering or reservations, or dated 2026 menus or events. The one exception is Isla & Co., whose current hours come from the Caroline Station directory. We checked every address against City of West Palm Beach maps, and left out restaurants whose websites were for sale, parked, or showed a closure notice. There are no rankings, ratings or paid placements here.
 
 ## Next steps
 
-- **More to do:** our [things to do guide](/blog/best-things-to-do-in-west-palm-beach-florida) and the [hidden gems guide](/blog/hidden-gems-in-west-palm-beach-florida).
+- **More to do:** our [things to do guide](/blog/best-things-to-do-in-west-palm-beach-florida) and the [guide to lesser-known spots](/blog/hidden-gems-in-west-palm-beach-florida).
 - **Settling in:** the [local guide](/blog/local-guide-to-west-palm-beach-florida) covers services, parking and transit, and the [neighborhood guide](/blog/best-neighborhoods-in-west-palm-beach-florida) covers the historic districts near these restaurants.
 - **Northwood:** our [Northwood Village guide](/blog/northwood-village-west-palm-beach-neighborhood-guide) looks at the neighborhood's homes.
 - **Deciding on a move:** read [what it's really like living in West Palm Beach](/blog/what-its-really-like-living-in-west-palm-beach-florida), the [Palm Beach County relocation guide](/palm-beach-county-treasure-coast-relocation-guide), and current listings on the [West Palm Beach community page](/communities/west-palm-beach).`,
@@ -3887,7 +3887,7 @@ We started from the Downtown Development Authority and CityPlace directories, th
       { q: "Where can I hear live music in West Palm Beach?", a: "The City holds Clematis by Night, an outdoor concert series, on Thursday evenings from 6 to 9 on the Great Lawn at 100 N. Clematis Street. It posts each week's lineup and skips some holidays. Several bars and taprooms also post event calendars, including Garden District Taproom downtown." },
       { q: "Do I need reservations at West Palm Beach restaurants?", a: "It depends on the venue. Many sit-down restaurants in this guide take reservations through OpenTable, Resy or Tock, and others are counter-service. Check the venue's own site, since booking systems and hours change." },
       { q: "Does West Palm Beach have a farmers market?", a: "The City runs the West Palm Beach GreenMarket on Saturdays in season on the downtown waterfront at 100 N. Clematis Street. The City says the 2026–27 season returns on October 3, 2026. Check its page for hours, parking and closed dates." },
-      { q: "How current is this dining list?", a: "Each place was checked on its own website on the review date shown on the page, and its address against the City of West Palm Beach's parcel data. Restaurants open, close and change hours, so confirm details before a visit." },
+      { q: "How current is this dining list?", a: "Each place was checked on its own website on the review date shown on the page, and its address against City of West Palm Beach maps. Restaurants open, close and change hours, so confirm details before a visit." },
     ],
     internalLinks: ["best-things-to-do-in-west-palm-beach-florida", "hidden-gems-in-west-palm-beach-florida", "local-guide-to-west-palm-beach-florida", "northwood-village-west-palm-beach-neighborhood-guide"],
     funFact: "If you're heading out without a car, look at the City's new West Palm MOVE fixed route before you choose a restaurant. It runs between the Norton Museum of Art and Northwood Village, with stops at Clematis Street and CityPlace, for $1 a ride. The catch is the hours: as of September 2026 it stops at 9 p.m. Monday through Saturday and 8 p.m. on Sunday, so plan the ride home before you book a late table.",
@@ -3915,7 +3915,7 @@ We started from the Downtown Development Authority and CityPlace directories, th
       'West Palm Beach historic homes for sale',
     ],
     h1: 'Northwood and Northwood Village, West Palm Beach: A House-Buyer Guide',
-    body: `This guide is for researching a **house** in the Northwood area of West Palm Beach. It explains what the local names mean, what City records show about the housing stock, how historic review works, and what to check before you tour or make an offer. It doesn't rank the area or suggest who it suits.
+    body: `This guide is for researching a **house** in the Northwood area of West Palm Beach. It explains what the local names mean, what the homes are like, how historic review works, and what to check before you tour or make an offer. It doesn't rank the area or suggest who it suits.
 
 For condominiums, our sister site [CondoWPB.com](https://www.condowpb.com/) covers West Palm Beach condo buildings. This page covers houses only.
 
@@ -3927,11 +3927,11 @@ These three names are often used loosely. They mean different things, and none o
 - **Northwood Village** is the commercial core around Northwood Road and nearby blocks of North Dixie Highway. The City's Community Redevelopment Agency (CRA) maps it as one of five subareas of its [Northwood/Pleasant City CRA District](https://www.wpb.org/Departments/Community-Redevelopment-Agency/NorthwoodPleasant-City), which the City says covers about 459 acres in the northern part of the city. The other four subareas are Pleasant City, the Broadway Corridor, the Currie Corridor and an industrial area.
 - **The Nora District** is a separately branded dining and retail district along North Railroad Avenue, north of downtown. In the City's GIS, its restaurant block at 840 N. Railroad Avenue falls inside the Downtown Development Authority boundary, and neither that block nor the Nora Hotel site at 1135 N. Railroad Avenue is in the Northwood/Pleasant City CRA District. It is about a mile south of Northwood Road in a straight line.
 
-To confirm where a specific house sits, use its parcel record and the City's maps, not a listing's neighborhood label.
+To confirm where a specific house sits, use the Property Appraiser's page for the address and the City's maps, not a listing's neighborhood label.
 
 ## Area summary
 
-| Topic | Records show | Check |
+| Topic | What to know | Check |
 |---|---|---|
 | Setting | North of downtown | Parcel map |
 | Houses | Mostly pre-1950 | Year built |
@@ -3943,15 +3943,15 @@ To confirm where a specific house sits, use its parcel record and the City's map
 What each row means, and what to verify before touring or offering:
 
 - **Setting:** the area sits north of downtown West Palm Beach. On the [Palm Beach County Property Appraiser](https://www.pbcpao.gov/) site, a parcel control number starting with **74** is in the City of West Palm Beach.
-- **Houses:** in each of the five residential historic districts, most single-family houses in the City's parcel data were built before 1950. The details are in the next section. Check the year built and the permit history for the specific house.
+- **Houses:** in each of the five residential historic districts, most single-family houses were built before 1950. The details are in the next section. Check the year built and the permit history for the specific house.
 - **Review:** exterior work on a property in a local historic district goes through the City's Certificate of Appropriateness (COA) process. What's reviewed, and by whom, depends on the property and the work.
-- **Shops:** the Northwood Road historic district is commercial. In the City's parcel data, 27 of its 40 parcels are classified as stores.
+- **Shops:** the Northwood Road historic district is commercial. Of its 40 parcels, 27 are classified as stores.
 - **Transit:** the City's West Palm MOVE fixed route runs between Northwood Village and the Norton Museum of Art.
 - **Water:** Northwood Harbor and Northboro Park include parcels on North Flagler Drive, the road along the Lake Worth Lagoon. Check the flood zone and elevation for the specific parcel.
 
 ## The housing stock, by the numbers
 
-The City's parcel layer carries the Property Appraiser's property-use class and year built. We counted single-family parcels whose centers fall inside each district, using data retrieved on September 23, 2026.
+City data includes the Property Appraiser's property-use class and year built. We counted single-family parcels whose centers fall inside each district, using data retrieved on September 23, 2026.
 
 | District | Houses | Median built |
 |---|---|---|
@@ -3983,7 +3983,7 @@ The City says it has 18 locally designated historic districts and 46 individuall
 | West Northwood | 20 | 13 |
 | Northwood Road | 27 | 11 |
 
-These counts are existing structures in the City's layer that touch each district, excluding sheds and canopies, retrieved September 24, 2026. A single parcel can have more than one structure. Look up a specific property on the City's [Historic Property Search map](https://map.viewprogis.com/ecp/wpb-fl?widget=95e563c4-5dec-4eb5-8e83-bed85e3304f6).
+These counts are existing structures on the City's map that touch each district, excluding sheds and canopies, retrieved September 24, 2026. A single parcel can have more than one structure. Look up a specific property on the City's [Historic Property Search map](https://map.viewprogis.com/ecp/wpb-fl?widget=95e563c4-5dec-4eb5-8e83-bed85e3304f6).
 
 What the City's own guidance says, as of September 2026:
 
@@ -4066,7 +4066,7 @@ Parcel counts, years built and lot sizes come from the City of West Palm Beach's
 - Current listings are on the [West Palm Beach community page](/communities/west-palm-beach).`,
     faqs: [
       { q: "What is the difference between Northwood, Northwood Village and the Nora District?", a: "Northwood is an informal name for the older residential area north of downtown West Palm Beach. The City doesn't map it as one neighborhood, but it does map six local historic districts there. Northwood Village is the commercial core around Northwood Road, and one of five subareas of the City's Northwood/Pleasant City CRA District. The Nora District is a separate commercial district along North Railroad Avenue, about a mile to the south and outside that CRA district." },
-      { q: "What kinds of houses are in Northwood?", a: "In City parcel data for the five residential historic districts, most single-family houses were built before 1950, with median years built from 1937 to 1949 and some houses built since 2000. Median lots run from about 5,250 to 6,700 square feet. Mission Revival, Minimal Traditional and Masonry Vernacular are the most common style labels in the City's records, and no single style is a majority. Check the specific house's record, survey and inspection." },
+      { q: "What kinds of houses are in Northwood?", a: "In the five residential historic districts, most single-family houses were built before 1950, with median years built from 1937 to 1949 and some houses built since 2000. Median lots run from about 5,250 to 6,700 square feet. Mission Revival, Minimal Traditional and Masonry Vernacular are the most common style labels the City uses there, and no single style is a majority. Check the specific house's record, survey and inspection." },
       { q: "Which parts of Northwood are historic districts?", a: "Six City historic districts are in the area: Old Northwood, Northwood Hills, Northwood Harbor, Northboro Park, West Northwood and Northwood Road. Old Northwood and Northboro Park also have National Register listings. Many nearby properties are outside all six, so check the specific address on the City's Historic Property Search map." },
       { q: "Do I need City approval to change a house in a Northwood historic district?", a: "Exterior changes need a Certificate of Appropriateness. Depending on the scope, that means permit review, staff review or Historic Preservation Board approval. The City doesn't review interior remodeling or regulate paint colors. Material rules depend on the building's style, so talk to the City's Planner on Call at (561) 822-1461 about the specific plan." },
       { q: "What transit serves Northwood Village?", a: "The City's West Palm MOVE fixed route runs between Northwood Village and the Norton Museum of Art, with stops at downtown/Clematis and CityPlace. As of September 2026, rides cost $1 and run about every 10 minutes, with shorter hours on weekends. Check wpbmove.com for current schedules." },
@@ -4080,7 +4080,7 @@ Parcel counts, years built and lot sizes come from the City of West Palm Beach's
       'cost-of-living-in-west-palm-beach-florida',
       'west-palm-beach-vs-nearby-cities',
     ],
-    funFact: "Before you plan a renovation here, open the City's Historic Property Search map and click the building itself. The City marks each structure in its historic districts as contributing or noncontributing, and a contributing building is generally not approved for demolition. In Old Northwood, the City's layer lists 465 contributing structures and 100 noncontributing.",
+    funFact: "Before you plan a renovation here, open the City's Historic Property Search map and click the building itself. The City marks each structure in its historic districts as contributing or noncontributing, and a contributing building is generally not approved for demolition. In Old Northwood, the City lists 465 contributing structures and 100 noncontributing.",
     author: 'john',
     published: true,
     publishedDate: '2026-09-24',
@@ -4908,18 +4908,18 @@ Compare current, like-for-like properties by exact location, condition, ownershi
     slug: 'hidden-gems-in-delray-beach-florida',
     citySlug: 'delray-beach',
     cityName: 'Delray Beach',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
     heroImage: '/public/Delray Beach/delray-beach-silverball-museum.JPEG',
     heroImageAlt: 'Exterior of Silverball Retro Pub & Arcade in Delray Beach — a black building covered in white line-art murals, with an "Arcade & Pub" sign, red railings and pizza umbrellas',
     heroImageWidth: 2048,
     heroImageHeight: 1536,
-    seoTitle: "Hidden Gems in Delray Beach: Lesser-Known History, Nature and Local Spots",
-    metaTitle: "Hidden Gems in Delray Beach, FL: Lesser-Known Local Spots",
+    seoTitle: "Local Favorites in Delray Beach: Lesser-Known History, Nature and Spots",
+    metaTitle: "Local Favorites in Delray Beach, FL: Lesser-Known Spots",
     metaDescription: "Lesser-known places in Delray Beach, FL — the Spady Museum, the Historical Society, Wakodahatchee Wetlands, Delray Oaks, Atlantic Dunes Park, Sandoway and more, with official links to check before you go.",
-    primaryKeyword: "hidden gems in Delray Beach Florida",
+    primaryKeyword: "local favorites in Delray Beach Florida",
     secondaryKeywords: ["Delray Beach secret spots", "lesser-known things to do in Delray Beach", "Wakodahatchee Wetlands", "Spady Museum Delray Beach"],
-    h1: "Hidden Gems in Delray Beach: Lesser-Known History, Nature and Local Spots",
+    h1: "Local Favorites in Delray Beach: Lesser-Known History, Nature and Spots",
     body: `The headline attractions are covered in [our guide to what's worth doing](/blog/best-things-to-do-in-delray-beach-florida) — the beach, the Japanese gardens, the downtown.
 
 This is a shorter list of lesser-known places: local history, natural areas, and a few spots off the main street. Each entry names the operator and links to its official page. Hours, admission, reservations and closures change, so check before you go.
@@ -6525,14 +6525,14 @@ What decides whether it works for you isn't the list price — it's the club. Ge
     slug: 'hidden-gems-in-boca-raton-florida',
     citySlug: 'boca-raton',
     cityName: 'Boca Raton',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Boca Raton, Florida",
-    metaTitle: "Hidden Gems in Boca Raton, Florida",
-    metaDescription: "Beyond Mizner Park — local hidden gems in Boca Raton, Florida, from Gumbo Limbo and the tunnels at Spanish River Park to historic Old Floresta.",
-    primaryKeyword: "hidden gems in Boca Raton Florida",
+    seoTitle: "Local Favorites in Boca Raton, Florida",
+    metaTitle: "Local Favorites in Boca Raton, Florida",
+    metaDescription: "Beyond Mizner Park — local favorites in Boca Raton, Florida, from Gumbo Limbo and the tunnels at Spanish River Park to historic Old Floresta.",
+    primaryKeyword: "local favorites in Boca Raton Florida",
     secondaryKeywords: ["Boca Raton secret spots", "things locals do in Boca Raton", "free things to do in Boca Raton", "Spanish River Park", "Gumbo Limbo Nature Center"],
-    h1: "Hidden Gems in Boca Raton, Florida",
+    h1: "Local Favorites in Boca Raton, Florida",
     heroImage: '/images/boca-raton/boca-raton-quiet-shoreline-wide.webp',
     heroImageAlt: 'Aerial view of a quiet stretch of beach, with a dune line and dense coastal hammock between the sand and low-rise condominium buildings',
     heroImageCredit: 'Photo by Nigel Sarrag / Unsplash',
@@ -6712,7 +6712,7 @@ The places on this list — a lagoon-side park with tunnels to the beach, a hamm
 
 If you've just moved here and you're wondering whether Boca has anything underneath the polish, spend a morning at Spanish River and an afternoon at Daggerwing. That answers it.`,
     faqs: [
-      { q: "What are the hidden gems in Boca Raton?", a: "Some of the less obvious places worth finding are Spanish River Park's lagoon side and the tunnels under A1A to the beach, Gumbo Limbo Nature Center's hammock boardwalk and observation tower, Daggerwing Nature Center's wetland boardwalk, the Red Reef Park snorkel trail, the Boca Raton Museum of Art at Mizner Park, a walk through the Old Floresta historic district, the inlet, and Florida Atlantic University's public programming." },
+      { q: "Which places in Boca Raton are easy to miss?", a: "Some of the less obvious places worth finding are Spanish River Park's lagoon side and the tunnels under A1A to the beach, Gumbo Limbo Nature Center's hammock boardwalk and observation tower, Daggerwing Nature Center's wetland boardwalk, the Red Reef Park snorkel trail, the Boca Raton Museum of Art at Mizner Park, a walk through the Old Floresta historic district, the inlet, and Florida Atlantic University's public programming." },
       { q: "What are the tunnels at Spanish River Park?", a: "Tunnels running underneath A1A that connect the park's shaded inland picnic areas to the beach, so you can walk from the lagoon side to the sand without crossing traffic. At least one has been closed for maintenance, so check the City of Boca Raton's closures list before planning your route." },
       { q: "Can you snorkel from the beach in Boca Raton?", a: "Red Reef Park has a snorkel trail that the City describes as a jetty and 20 artificial reefs just offshore, reachable from the beach. It's open-ocean swimming, so check the City's beach conditions and lifeguard coverage first, and skip it when the surf is up." },
       { q: "What is Daggerwing Nature Center?", a: "A Palm Beach County nature center inside Burt Aaronson South County Regional Park, west of the City of Boca Raton, with an elevated boardwalk through swamp habitat. The boardwalk is generally open sunrise to sunset while the nature center building keeps shorter hours — check the County's page before visiting." },
@@ -7500,7 +7500,7 @@ The honest position is still: watch it at the source, and don't assume a build d
       { q: 'Has the North Park skatepark been approved and funded?', a: 'The design is approved and a construction contract of roughly $3 million was awarded to American Ramp Company in May 2026, conditioned on permitting and City approvals. On the funding split, the District says the City committed to two-thirds of construction cost. Ask for the council vote or executed interlocal agreement before treating that as settled.' },
       { q: 'Has construction started on the North Park skatepark?', a: 'No. The District broke ground at North Park on September 3, 2026, but that was for the east-side trails, dog park and playground — a separate phase. No permit issuance, construction start or opening date for the skatepark is on the record.' },
       { q: "Who manages Boca Raton's parks?", a: "The Greater Boca Raton Beach & Park District, an independently elected special taxing district with its own board, budget and millage rate — separate from City Council and Palm Beach County. It owns North Park, which it bought as a defunct golf course in 2018. The City of Boca Raton is the land-use and permitting authority for projects on District land, which is why approvals for this project happen at both." },
-      { q: 'Where is North Park located in Boca Raton?', a: 'It is the former Ocean Breeze golf course property in the Boca Teeca area. City records identify the site as roughly 69.49 acres of a 74.72-acre property at 5800 NW 2nd Avenue, with the skatepark on the southern portion. A separate address for the skatepark itself has not been published.' },
+      { q: 'Where is North Park located in Boca Raton?', a: 'It is the former Ocean Breeze golf course property in the Boca Teeca area. The City identifies the site as roughly 69.49 acres of a 74.72-acre property at 5800 NW 2nd Avenue, with the skatepark on the southern portion. A separate address for the skatepark itself has not been published.' },
       { q: 'How do I check the current status of the project?', a: "Use the District's North Park project page and its board agendas and minutes, since the District owns the land and approves the design and contracts. City agendas cover the permitting and land-use steps. Both are linked in the 'How to follow updates' section of this article." },
     ],
     internalLinks: ['best-things-to-do-in-boca-raton-florida', 'best-neighborhoods-in-boca-raton-florida', 'boca-raton-downtown-civic-area-memorial-park-master-plan'],
@@ -8664,7 +8664,7 @@ Our [comparison with nearby cities](/blog/boynton-beach-vs-nearby-cities) covers
     slug: 'hidden-gems-in-boynton-beach-florida',
     citySlug: 'boynton-beach',
     cityName: 'Boynton Beach',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
     heroImage: '/images/boynton-beach/loxahatchee-refuge-marsh-sunset.webp',
     heroImageAlt: 'The sun low on the horizon over a water channel through tall marsh grass, its reflection running down the water, under streaked clouds at the Arthur R. Marshall Loxahatchee National Wildlife Refuge',
@@ -8673,13 +8673,13 @@ Our [comparison with nearby cities](/blog/boynton-beach-vs-nearby-cities) covers
     heroImageWidth: 2048,
     heroImageHeight: 1152,
     heroImagePosition: '50% 50%',
-    seoTitle: "Hidden Gems in Boynton Beach, Florida: Quiet Nature, History and Waterfront Spots",
-    metaTitle: "Hidden Gems in Boynton Beach, FL: Quiet Local Spots",
-    metaDescription: "Hidden gems in Boynton Beach, FL: scrub natural areas, quieter Intracoastal parks, the inlet, a 1913 schoolhouse and a Mizner-designed landmark, with official links to check.",
-    primaryKeyword: "hidden gems in Boynton Beach Florida",
+    seoTitle: "Local Favorites in Boynton Beach, Florida: Quiet Nature, History and Waterfront Spots",
+    metaTitle: "Local Favorites in Boynton Beach, FL: Quiet Spots",
+    metaDescription: "Quieter Boynton Beach, FL spots: scrub natural areas, quieter Intracoastal parks, the inlet, a 1913 schoolhouse and a Mizner-designed landmark, with official links to check.",
+    primaryKeyword: "local favorites in Boynton Beach Florida",
     secondaryKeywords: ["Boynton Beach secret spots", "lesser-known things to do in Boynton Beach", "Boynton Beach nature areas", "historic Boynton Beach"],
-    h1: "Hidden Gems in Boynton Beach, Florida",
-    body: `The headline attractions — the beach, the marina, the Green Cay boardwalk — are covered in [our guide to things to do in Boynton Beach](/blog/best-things-to-do-in-boynton-beach-florida). This guide to hidden gems in Boynton Beach, Florida is the quieter list: small natural areas, waterfront parks off the main routes, and a few historic buildings with stories behind them.
+    h1: "Local Favorites in Boynton Beach, Florida",
+    body: `The headline attractions — the beach, the marina, the Green Cay boardwalk — are covered in [our guide to things to do in Boynton Beach](/blog/best-things-to-do-in-boynton-beach-florida). This guide to local favorites in Boynton Beach, Florida is the quieter list: small natural areas, waterfront parks off the main routes, and a few historic buildings with stories behind them.
 
 Each entry names who runs the place and links to an official page. Hours, fees, rules and closures change, so check before you go. And a Boynton Beach mailing address doesn't always mean a place is inside City limits — several of these are run by Palm Beach County or the federal government, and some sit in neighboring towns.
 
@@ -8782,7 +8782,7 @@ The same places feel different across the year. Summer brings heat and afternoon
 
 For the practical side of settling in, our [local guide to Boynton Beach](/blog/local-guide-to-boynton-beach-florida) covers the logistics, and the [Boynton Beach community guide](/communities/boynton-beach) is the place to start looking at homes.`,
     faqs: [
-      { q: "What are some hidden gems in Boynton Beach?", a: "Quieter, lesser-known places include Palm Beach County's Rosemary Scrub and Seacrest Scrub natural areas, the City's Promenade Park on the Intracoastal, Jaycee Park and Intracoastal Park, the 1913 schoolhouse that now houses the Schoolhouse Children's Museum, and the Mizner-designed Historic Woman's Club of Boynton Beach. Check each official page for current hours and rules." },
+      { q: "What are some lesser-known places in Boynton Beach?", a: "Quieter, lesser-known places include Palm Beach County's Rosemary Scrub and Seacrest Scrub natural areas, the City's Promenade Park on the Intracoastal, Jaycee Park and Intracoastal Park, the 1913 schoolhouse that now houses the Schoolhouse Children's Museum, and the Mizner-designed Historic Woman's Club of Boynton Beach. Check each official page for current hours and rules." },
       { q: "Are there nature areas in Boynton Beach besides Green Cay?", a: "Yes. Palm Beach County's Rosemary Scrub (14 acres, 2901 N. Seacrest Boulevard) and Seacrest Scrub (54 acres, 3400 S. Seacrest Boulevard) preserve Florida scrub habitat with short trails, open sunrise to sunset. Wakodahatchee Wetlands is nearby on Jog Road with a Delray Beach address, and the Loxahatchee National Wildlife Refuge is farther west in Palm Beach County." },
       { q: "Is the Loxahatchee National Wildlife Refuge in Boynton Beach?", a: "Its visitor center at 10216 Lee Road has a Boynton Beach mailing address, but the refuge is a major federal refuge farther west in Palm Beach County, not a City park. The U.S. Fish and Wildlife Service charges a per-vehicle entrance fee and posts hours and trail closures; check its page before you go." },
       { q: "Is the Boynton Inlet worth visiting without a boat?", a: "Many people enjoy watching boats and the water at Palm Beach County's Ocean Inlet Park, beside the inlet in Ocean Ridge. The County lists the park as open sunrise to sunset, with a guarded beach and a jetty open 24 hours for recreational fishing. Follow the posted park rules and lifeguard instructions." },
@@ -9035,7 +9035,7 @@ Come to Boynton for the water at the marina, and stay for the variety along the 
 
 Weeknights are often the easiest time to try somewhere new, and exploring a few new places near home each month is the fastest way to find your own favorites.
 
-For more on daily life, see [what it's really like living in Boynton Beach](/blog/what-its-really-like-living-in-boynton-beach-florida) and our [local guide](/blog/local-guide-to-boynton-beach-florida). For things to do between meals, see our guides to [things to do in Boynton Beach](/blog/best-things-to-do-in-boynton-beach-florida) and [Boynton's hidden gems](/blog/hidden-gems-in-boynton-beach-florida), and to start looking at homes, the [Boynton Beach community guide](/communities/boynton-beach).`,
+For more on daily life, see [what it's really like living in Boynton Beach](/blog/what-its-really-like-living-in-boynton-beach-florida) and our [local guide](/blog/local-guide-to-boynton-beach-florida). For things to do between meals, see our guides to [things to do in Boynton Beach](/blog/best-things-to-do-in-boynton-beach-florida) and [Boynton's local favorites](/blog/hidden-gems-in-boynton-beach-florida), and to start looking at homes, the [Boynton Beach community guide](/communities/boynton-beach).`,
     faqs: [
       { q: "Where can I eat on the water in Boynton Beach?", a: "Several restaurants sit on the Intracoastal, including Two Georges Waterfront Grille at Boynton Harbor Marina (728 Casa Loma Blvd), Banana Boat (739 E. Ocean Ave.) and Prime Catch (700 E. Woolbright Rd.). Check each restaurant's own site for current hours and reservations." },
       { q: "What kinds of food can I find in Boynton Beach?", a: "A wide mix. Beyond the waterfront seafood restaurants, independent restaurants along Federal Highway, Congress Avenue, Boynton Beach Boulevard and Gateway Boulevard cover many cuisines — for example Colombian at El Atico, Greek at Chris' Taverna and ramen at Ramen Lab Eatery. Check that a place is still open before you go." },
@@ -9215,7 +9215,7 @@ None of that is a verdict on the city. It's about matching the housing and the d
 
 ## Buyer due-diligence checklist
 
-- **Jurisdiction:** City of Lake Worth Beach or unincorporated Palm Beach County, confirmed on the parcel record.
+- **Jurisdiction:** City of Lake Worth Beach or unincorporated Palm Beach County, confirmed on the Property Appraiser's page for the address.
 - **Historic district status**, and what a Certificate of Appropriateness would require for your plans.
 - **Inspections:** a full inspection, plus the four-point and wind-mitigation reports your insurer wants.
 - **Systems:** the age of the roof, windows, electrical, plumbing and sewer lateral, and the permit history.
@@ -9281,7 +9281,7 @@ Run these checks on the specific property, not the neighborhood:
 - **Flood zone, evacuation zone and insurance.** Look up the flood zone on [FEMA's Flood Map Service Center](https://msc.fema.gov/portal/home) and the evacuation zone with Palm Beach County's [Know Your Zone](https://discover.pbc.gov/oem/pages/know-your-zone.aspx) tool. They're different maps and can give different answers. Get a property-specific insurance quote during your inspection period.
 - **Parking and access.** Check the survey for a driveway or off-street space. Ask the City's Parking Division whether the block has residential permit parking or metered spaces nearby.
 - **Schools.** Check the address with the School District of Palm Beach County's [Find My School tool](https://www.palmbeachschools.org/district-b8/find-my-school). Boundaries can change, so don't rely on a listing.
-- **Property tax and homestead.** Look at the current exemptions on the parcel record. A seller's homestead exemption doesn't carry over to a buyer, so budget on what the taxes would be without it and ask the Property Appraiser's office if you're unsure.
+- **Property tax and homestead.** Look at the current exemptions on the Property Appraiser's page for the home. A seller's homestead exemption doesn't carry over to a buyer, so budget on what the taxes would be without it and ask the Property Appraiser's office if you're unsure.
 
 ## Who handles what
 
@@ -9421,7 +9421,7 @@ The Atlantic hurricane season runs June 1 through November 30. Official guidance
     heroImagePosition: '50% 50%',
     seoTitle: "Best Neighborhoods in Lake Worth Beach, FL: How the Areas Compare",
     metaTitle: "Best Neighborhoods in Lake Worth Beach, FL: How They Compare",
-    metaDescription: "Lake Worth Beach neighborhoods compared on location, housing age and type, historic review and what to verify, using the City's own map and parcel data.",
+    metaDescription: "Lake Worth Beach neighborhoods compared on location, housing age and type, historic review and what to verify, using the City's own map and housing figures.",
     primaryKeyword: "best neighborhoods in Lake Worth Beach Florida",
     secondaryKeywords: ["where to live in Lake Worth Beach", "Lake Worth Beach historic districts", "Lake Worth Beach neighborhood map", "Lake Worth Beach older homes"],
     h1: "Best Neighborhoods in Lake Worth Beach, Florida: How the Areas Compare",
@@ -9444,13 +9444,13 @@ For daily life, see [what it's really like living in Lake Worth Beach](/blog/wha
 The comparisons below use two City of Lake Worth Beach GIS layers, retrieved in September 2026:
 
 - **Neighborhood boundaries.** The City maps 18 neighborhood areas, most tied to a neighborhood association. They're association areas, not zoning districts or legal subdivisions, and their edges can change.
-- **Parcel data.** For each parcel, the City's layer carries the property-use category and the year built, as recorded in county property records. Parcel counts include each condominium unit as its own parcel, so condo buildings inflate counts.
+- **Housing figures.** For each parcel, City data carries the property-use category and the year built from the county Property Appraiser. Parcel counts include each condominium unit as its own parcel, so condo buildings inflate counts.
 
 Treat the figures as a description of the housing stock, not a valuation. There's no neighborhood-level price, appreciation or sales data here, because we don't have a sample large enough to support it.
 
 ## The areas at a glance
 
-| Area | Where | Housing (City data) |
+| Area | Where | Housing |
 |---|---|---|
 | Downtown Jewel, Old Town | Dixie to Federal, Lake Ave to 6th Ave S | Mixed uses; single-family median 1930; mostly in districts |
 | Mango Groves, Parrot Cove | North of Lucerne, Dixie to the lagoon | Mostly single-family; medians 1942, 1948; mostly in districts |
@@ -9460,7 +9460,7 @@ Treat the figures as a description of the housing stock, not a valuation. There'
 | Tropical Ridge, Royal Poinciana, Memorial Park, Whispering Palms, Sunset Ridge | West of Dixie | Mostly single-family; medians 1954–1957; no district |
 | ROLO, Murray Hills, Commerce Park Village, Lake Cove, Vernon Heights | Far west | Mixed, with condo and HOA areas; Lake Cove median 2019 |
 
-"Median" means the median year built for single-family parcels in that area, from the City's parcel layer. "In districts" refers to the City's six local historic districts.
+"Median" means the median year built for single-family parcels in that area, from City parcel figures. "In districts" refers to the City's six local historic districts.
 
 ## Downtown: Downtown Jewel and Old Town
 
@@ -9512,13 +9512,13 @@ The western neighborhoods include most of what's newer in Lake Worth Beach:
 - **ROLO:** mid-century single-family houses (median 1959) and condominium parcels.
 - **Commerce Park Village:** mostly condo, townhouse and commercial parcels.
 
-*Verify:* the HOA or condo documents, fees and rules, and the jurisdiction on the parcel record.
+*Verify:* the HOA or condo documents, fees and rules, and the jurisdiction, which the Property Appraiser lists.
 
 ## The barrier island isn't a residential submarket here
 
-Buyers often picture beachside homes. Within Lake Worth Beach city limits, the City's parcel data shows only municipal property on the barrier island: the beach, the Casino Building complex and its related parcels. There's no residential beachside neighborhood inside the city.
+Buyers often picture beachside homes. Within Lake Worth Beach city limits, the only property on the barrier island is municipal: the beach, the Casino Building complex and its related parcels. There's no residential beachside neighborhood inside the city.
 
-Residential buildings you can see up and down the coast from the City beach are in other municipalities, with their own rules, taxes and services. If a listing near the beach says "Lake Worth," check the parcel record.
+Residential buildings you can see up and down the coast from the City beach are in other municipalities, with their own rules, taxes and services. If a listing near the beach says "Lake Worth," confirm which town it is really in.
 
 ## Historic districts: how review actually works
 
@@ -9554,7 +9554,7 @@ A step-by-step method using official sources:
 2. **Cross-check the City's maps.** The City's [GIS map library](https://lakeworthbeachfl.gov/maps) includes ZIP code, neighborhood-association and historic-district maps with address search.
 3. **Don't rely on the utility or ZIP code.** The City's utility service area extends beyond city limits, and the City's beach-permit rules cover ZIP code 33460 plus only part of 33461.
 
-What changes with jurisdiction: local government, permitting and zoning, code enforcement, and eligibility for City resident programs such as beach parking permits. For taxes, compare the actual tax bills on the parcel records rather than a general rule.
+What changes with jurisdiction: local government, permitting and zoning, code enforcement, and eligibility for City resident programs such as beach parking permits. For taxes, compare the actual tax bill for each home rather than a general rule.
 
 ## Choosing: a practical framework
 
@@ -9568,12 +9568,12 @@ Next: see what ownership costs in the [cost of living guide](/blog/cost-of-livin
       { q: "What are the neighborhoods in Lake Worth Beach?", a: "The City maps 18 neighborhood areas, most tied to a neighborhood association: Bryant Park, College Park, Commerce Park Village, Downtown Jewel, Eden Place, Lake Cove, Mango Groves, Memorial Park, Murray Hills, Parrot Cove, Pineapple Beach, ROLO, Royal Poinciana, South Palm Park, Sunset Ridge, Tropical Ridge, Vernon Heights and Whispering Palms. They're association areas, not legal subdivisions." },
       { q: "Which Lake Worth Beach neighborhoods are in historic districts?", a: "By the City's GIS data, most of Parrot Cove, Mango Groves and Downtown Jewel fall in the Lucerne or Old Town districts, and parts of Bryant Park, South Palm Park and College Park fall in the South Palm Park or College Park districts. Neighborhoods west of Dixie Highway are essentially outside them. Check the specific parcel on the City's historic districts map." },
       { q: "Do I need approval to change the outside of a historic house in Lake Worth Beach?", a: "Often. The City says a Certificate of Appropriateness is required before exterior work begins, and before a building permit is issued, for property in a historic district or an individually designated landmark, and that most exterior improvements need one. Requirements depend on the property and the work, so meet with the City's Historic Preservation Division first." },
-      { q: "Can I buy a beachfront home in Lake Worth Beach?", a: "Not inside the city. The City's parcel data shows only municipal property, including the beach and Casino complex, on the barrier island within city limits. Nearby beachside residences are in other municipalities, so check the parcel record for jurisdiction." },
-      { q: "Are there newer homes in Lake Worth Beach?", a: "A few areas. In the City's parcel data, Lake Cove's single-family homes have a median year built of 2019 and Vernon Heights' 1992, and the City flags both as having an HOA. Most of the city's single-family housing is older; the citywide median year built is 1955." },
+      { q: "Can I buy a beachfront home in Lake Worth Beach?", a: "Not inside the city. The only property on the barrier island within city limits is municipal, including the beach and Casino complex. Nearby beachside residences are in other municipalities, so confirm jurisdiction for each address." },
+      { q: "Are there newer homes in Lake Worth Beach?", a: "A few areas. Lake Cove's single-family homes have a median year built of 2019 and Vernon Heights' 1992, and the City flags both as having an HOA. Most of the city's single-family housing is older; the citywide median year built is 1955." },
       { q: "How do I confirm a Lake Worth address is in the city?", a: "Search the parcel on the Palm Beach County Property Appraiser's site and read the municipality on the record, then cross-check the City's GIS maps. Don't rely on a ZIP code or utility bill, since the City's utility service area extends beyond city limits." },
     ],
     internalLinks: ["what-its-really-like-living-in-lake-worth-beach-florida", "local-guide-to-lake-worth-beach-florida", "cost-of-living-in-lake-worth-beach-florida", "pros-and-cons-of-living-in-lake-worth-beach-florida", "lake-worth-beach-vs-nearby-cities"],
-    funFact: "In the City's own parcel data, the median single-family home in Lake Worth Beach was built in 1955. By neighborhood, though, it ranges from 1929 in Bryant Park to 2019 in Lake Cove, a spread of ninety years within one small city. That's why the house matters more than the neighborhood name.",
+    funFact: "The median single-family home in Lake Worth Beach was built in 1955. By neighborhood, though, it ranges from 1929 in Bryant Park to 2019 in Lake Cove, a spread of ninety years within one small city. That's why the house matters more than the neighborhood name.",
     author: 'john',
     published: true,
     publishedDate: '2026-06-01',
@@ -9681,7 +9681,7 @@ If you're weighing a move, a sequence that covers the city in a weekend:
 - **Morning on the water:** the pier or beach, or the Snook Islands boardwalk.
 - **Midday downtown:** a mural walk and the Lake and Lucerne storefronts.
 - **An evening out:** a Playhouse performance or a City event.
-- **The smaller discoveries** in our [hidden gems guide](/blog/hidden-gems-in-lake-worth-beach-florida).
+- **The smaller discoveries** in our [local favorites guide](/blog/hidden-gems-in-lake-worth-beach-florida).
 
 Then ask whether that routine fits your life. [What it's really like living in Lake Worth Beach](/blog/what-its-really-like-living-in-lake-worth-beach-florida) covers the trade-offs, the [local guide](/blog/local-guide-to-lake-worth-beach-florida) covers services and logistics, and the [Lake Worth Beach community page](/communities/lake-worth-beach) has current homes for sale.`,
     faqs: [
@@ -9727,7 +9727,7 @@ For the broad picture, start with [what it's really like living in Lake Worth Be
 
 ## What the housing stock looks like
 
-In the City's parcel data (retrieved September 2026), there are about 7,055 single-family homes with a recorded year built:
+As of September 2026, there are about 7,055 single-family homes with a recorded year built:
 
 - **68%** were built before 1960.
 - **27%** were built before 1950.
@@ -9798,7 +9798,7 @@ This guide doesn't cover rental demand or returns. What does apply to buyers is 
 
 - **Visit the blocks and the property** at more than one time of day, including a weekday and a weekend evening.
 - **Walk or ride the routes** you'd use: to downtown, the beach, transit, or work.
-- **Review public records.** Confirm city or county jurisdiction on the [Palm Beach County Property Appraiser](https://www.pbcpao.gov/) parcel record, and check the City's historic district and flood zone maps.
+- **Review public records.** Confirm city or county jurisdiction on the [Palm Beach County Property Appraiser](https://www.pbcpao.gov/) site, and check the City's historic district and flood zone maps.
 - **Get inspections and insurance quotes** before you commit.
 - **Read the documents**: association documents for a condo or HOA property, and any prior historic-review approvals.
 
@@ -9810,14 +9810,14 @@ This guide doesn't cover rental demand or returns. What does apply to buyers is 
 - **See what's for sale:** the [Lake Worth Beach community page](/communities/lake-worth-beach), with current listings.`,
     faqs: [
       { q: "Who should move to Lake Worth Beach?", a: "It depends on priorities, not on who you are. Lake Worth Beach tends to suit buyers who want older housing character, a traditional street grid near a downtown, and access to a City beach and lagoon parks, and who will check each property's condition, historic status, flood zone and insurance individually." },
-      { q: "Is Lake Worth Beach a good fit if I want a newer home?", a: "Possibly, but choice is limited. In the City's parcel data, about 8% of single-family homes were built in 2000 or later, and 68% before 1960. If new construction and a builder's warranty are must-haves, filter for year built first and compare other areas too." },
+      { q: "Is Lake Worth Beach a good fit if I want a newer home?", a: "Possibly, but choice is limited. About 8% of single-family homes were built in 2000 or later, and 68% before 1960. If new construction and a builder's warranty are must-haves, filter for year built first and compare other areas too." },
       { q: "What should I check before buying an older home in Lake Worth Beach?", a: "Roof, electrical, plumbing and sewer lateral, the City's permit history, historic-district status, the flood zone and any elevation certificate, wind-mitigation features, and property-specific insurance quotes during the inspection period. Findings are specific to each house." },
       { q: "Can I commute by train from Lake Worth Beach?", a: "Tri-Rail's Lake Worth Beach Station is at 1703 Lake Worth Road, with registered parking and Palm Tran routes 61 and 62. Brightline's nearest station is in West Palm Beach. Whether it works for you depends on your schedule and destination, so test the trip at the hour you'd travel." },
       { q: "Can I rent out a home in Lake Worth Beach short-term?", a: "Check with the City first. Its short-term rental page says the City Commission reached consensus in 2023 to keep the zoning rule that rentals be for no less than 60 days, and that most residential rental licenses restrict terms to 60 days or more. Confirm current rules for the specific property." },
-      { q: "How should I evaluate a specific Lake Worth Beach property?", a: "Visit the block at different times, walk or ride your usual routes, confirm city or county jurisdiction on the Property Appraiser's parcel record, check the City's historic and flood maps, get inspections and insurance quotes, and read any association or historic-review documents before you commit." },
+      { q: "How should I evaluate a specific Lake Worth Beach property?", a: "Visit the block at different times, walk or ride your usual routes, confirm city or county jurisdiction with the Property Appraiser, check the City's historic and flood maps, get inspections and insurance quotes, and read any association or historic-review documents before you commit." },
     ],
     internalLinks: ["what-its-really-like-living-in-lake-worth-beach-florida", "best-neighborhoods-in-lake-worth-beach-florida", "local-guide-to-lake-worth-beach-florida", "pros-and-cons-of-living-in-lake-worth-beach-florida", "cost-of-living-in-lake-worth-beach-florida", "lake-worth-beach-vs-nearby-cities"],
-    funFact: "In the City's own parcel data, only about 8% of single-family homes in Lake Worth Beach were built in 2000 or later. If new construction is non-negotiable, filter by year built before you fall for a street. If it isn't, the older stock is where most of the choice is, and the inspection is where you'll learn what you're buying.",
+    funFact: "Only about 8% of single-family homes in Lake Worth Beach were built in 2000 or later. If new construction is non-negotiable, filter by year built before you fall for a street. If it isn't, the older stock is where most of the choice is, and the inspection is where you'll learn what you're buying.",
     author: 'john',
     published: true,
     publishedDate: '2026-06-01',
@@ -9908,7 +9908,7 @@ For any single house, these usually matter more than anything above. They're pro
 - **Insurance quotes:** property-specific, and early.
 - **Parking and access:** driveway, off-street space, alley access and any permit zone.
 - **Condo or HOA documents**, where relevant: budget, reserves, rules and any assessments.
-- **Jurisdiction:** city or county, on the parcel record.
+- **Jurisdiction:** city or county, confirmed with the Property Appraiser.
 
 ## How to weigh the trade-offs
 
@@ -9919,7 +9919,7 @@ For any single house, these usually matter more than anything above. They're pro
 
 ## Next steps
 
-- **Where to look:** the [best neighborhoods in Lake Worth Beach](/blog/best-neighborhoods-in-lake-worth-beach-florida), compared on the City's data.
+- **Where to look:** the [best neighborhoods in Lake Worth Beach](/blog/best-neighborhoods-in-lake-worth-beach-florida), compared side by side.
 - **Whether it fits:** [is Lake Worth Beach a fit for you?](/blog/who-should-move-to-lake-worth-beach-florida)
 - **How it compares:** [Lake Worth Beach vs. nearby cities](/blog/lake-worth-beach-vs-nearby-cities).
 - **How services work:** the [local guide](/blog/local-guide-to-lake-worth-beach-florida).
@@ -9929,11 +9929,11 @@ For any single house, these usually matter more than anything above. They're pro
       { q: "What are the main cons or trade-offs?", a: "Older homes whose systems and condition vary, design review for exterior work in the six historic districts, street parking that can tighten near downtown and on event days, a drive or ride over the bridge to the beach, and flood, wind and insurance questions that need property-specific answers." },
       { q: "Does Lake Worth Beach flood?", a: "It varies by parcel, so there's no single answer for the city. Check the property's FEMA flood zone, ask whether an elevation certificate exists, look up the evacuation zone with Palm Beach County, and get insurance quotes for that specific property." },
       { q: "Is it noisy near downtown Lake Worth Beach?", a: "It varies by block and by night. Downtown has restaurants, bars and venues, and the City closes streets for events. Visit the specific block on a weekend evening and check the City's events calendar before deciding." },
-      { q: "Is a \"Lake Worth\" address the same as Lake Worth Beach?", a: "Not necessarily. The City notes a home can have a Lake Worth Beach mailing address without being inside the city. Confirm the municipality on the Palm Beach County Property Appraiser's parcel record and in title work before relying on city services, rules or taxes." },
+      { q: "Is a \"Lake Worth\" address the same as Lake Worth Beach?", a: "Not necessarily. The City notes a home can have a Lake Worth Beach mailing address without being inside the city. Confirm the municipality on the Palm Beach County Property Appraiser site and in title work before relying on city services, rules or taxes." },
       { q: "How should I weigh the pros and cons for a specific house?", a: "Separate what you'd use daily from what you'd use occasionally, and constraints a different house could solve from ones that come with the city. Then confirm jurisdiction, flood zone, insurance, inspection findings, permits and historic status before your deadlines." },
     ],
     internalLinks: ["what-its-really-like-living-in-lake-worth-beach-florida", "local-guide-to-lake-worth-beach-florida", "best-neighborhoods-in-lake-worth-beach-florida", "who-should-move-to-lake-worth-beach-florida", "cost-of-living-in-lake-worth-beach-florida", "lake-worth-beach-vs-nearby-cities"],
-    funFact: "In the City's own parcel data, about 23% of parcels fall inside one of the six historic districts. So design review is a daily reality on some streets and doesn't apply at all on others. Before you weigh the historic-district trade-off, look the specific parcel up on the City's historic districts map.",
+    funFact: "About 23% of parcels fall inside one of the six historic districts. So design review is a daily reality on some streets and doesn't apply at all on others. Before you weigh the historic-district trade-off, look the specific parcel up on the City's historic districts map.",
     author: 'christine',
     published: true,
     publishedDate: '2026-06-01',
@@ -9964,7 +9964,7 @@ For any single house, these usually matter more than anything above. They're pro
 - **Cost to own:** property tax, insurance, utilities, upkeep and any association fees.
 - **Monthly cost to live:** ownership costs plus the way you actually live, such as driving, parking and dining.
 
-Citywide averages hide big differences between properties. In the City's parcel data, about 68% of single-family homes were built before 1960, so the age and condition of the specific house, whether it's in a historic district, its flood zone, and your own eligibility for tax exemptions can all move the total. This guide shows what drives each cost and what to get before you decide. It isn't tax, insurance, lending or legal advice; for property-specific answers, go to the public authority or licensed professional named in each section.
+Citywide averages hide big differences between properties. About 68% of single-family homes were built before 1960, so the age and condition of the specific house, whether it's in a historic district, its flood zone, and your own eligibility for tax exemptions can all move the total. This guide shows what drives each cost and what to get before you decide. It isn't tax, insurance, lending or legal advice; for property-specific answers, go to the public authority or licensed professional named in each section.
 
 ## The cost components
 
@@ -10046,7 +10046,7 @@ We don't publish Lake Worth Beach-specific figures for groceries, fuel or dining
 
 ## Run your real number before you offer
 
-- **Jurisdiction and location:** confirm city or county, and the exact location, on the parcel record.
+- **Jurisdiction and location:** confirm city or county, and the exact location, on the Property Appraiser's page.
 - **Property tax:** run the Property Appraiser's calculator with your price and homestead plans.
 - **Insurance:** get homeowners and flood quotes for the address, and ask about required inspections.
 - **Utilities:** review a recent year of bills and the City's current rate schedules.
@@ -10076,7 +10076,7 @@ For the rest of the decision, see the [pros and cons of living in Lake Worth Bea
     slug: 'hidden-gems-in-lake-worth-beach-florida',
     citySlug: 'lake-worth-beach',
     cityName: 'Lake Worth Beach',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
     heroImage: '/images/lake-worth-beach/street-painting-carpenter-bee-hero.webp',
     heroImageAlt: "A detailed 3D chalk drawing of a carpenter bee on the asphalt of a downtown Lake Worth Beach street during the Street Painting Festival",
@@ -10085,13 +10085,13 @@ For the rest of the decision, see the [pros and cons of living in Lake Worth Bea
     heroImageWidth: 2048,
     heroImageHeight: 1152,
     heroImagePosition: '40% 50%',
-    seoTitle: "Hidden Gems in Lake Worth Beach, FL: Local History and Lower-Profile Places",
-    metaTitle: "Hidden Gems in Lake Worth Beach, FL: Local History & Places",
+    seoTitle: "Local Favorites in Lake Worth Beach, FL: History and Lower-Profile Places",
+    metaTitle: "Local Favorites in Lake Worth Beach, FL: History & Places",
     metaDescription: "Lower-profile Lake Worth Beach, FL: the Casino and Playhouse histories, a downtown architecture walk, the Jewell mural, the Wall of Unity and Finnish history.",
-    primaryKeyword: "hidden gems in Lake Worth Beach Florida",
+    primaryKeyword: "local favorites in Lake Worth Beach Florida",
     secondaryKeywords: ["Lake Worth Beach history", "Lake Worth Beach historic buildings", "Lake Worth Beach Casino history", "free things to do in Lake Worth Beach"],
-    h1: "Hidden Gems in Lake Worth Beach, Florida: Local History and Lower-Profile Places",
-    body: `"Hidden gems" is a loose phrase, so here's what this guide means by it: lower-profile public places, historic buildings you can appreciate from the sidewalk, and local history that explains why the city looks the way it does. None of it is secret, and all of it is public or viewable from a public right-of-way.
+    h1: "Local Favorites in Lake Worth Beach, Florida: History and Lower-Profile Places",
+    body: `"Local favorites" is a loose phrase, so here's what this guide means by it: lower-profile public places, historic buildings you can appreciate from the sidewalk, and local history that explains why the city looks the way it does. None of it is secret, and all of it is public or viewable from a public right-of-way.
 
 The big-ticket activities, meaning the beach, pier, Snook Islands, murals and golf, are in our [things to do guide](/blog/best-things-to-do-in-lake-worth-beach-florida). Much of the history below comes from the City of Lake Worth Beach's own historic-site records. Programming, hours and events change, so check the official source before you go.
 
@@ -10101,7 +10101,7 @@ The big-ticket activities, meaning the beach, pier, Snook Islands, murals and go
 
 ![The yellow Lake Worth Casino Building with green-and-white awnings and its bell tower, seen from A1A between palms](/images/lake-worth-beach/inline-casino-building.jpg "The Casino Building from A1A. The current building opened in 2013.")
 
-**Why it's distinctive:** the City's historic-site records say it opened in 1922 as the "Lake Worth Casino and Baths," with a saltwater pool, a tunnel under Ocean Boulevard to the beach, and an upstairs ballroom. The same records say it may have housed slot machines in the 1920s, and that it was damaged in the 1928 hurricane and remodeled. The building you see today is a rebuild that opened on March 1, 2013. The City says it stays true to the original 1920s architecture, and it kept the name "Casino" as a reminder of the building's history, with no gambling today.
+**Why it's distinctive:** the City says it opened in 1922 as the "Lake Worth Casino and Baths," with a saltwater pool, a tunnel under Ocean Boulevard to the beach, and an upstairs ballroom. The City also says it may have housed slot machines in the 1920s, and that it was damaged in the 1928 hurricane and remodeled. The building you see today is a rebuild that opened on March 1, 2013. The City says it stays true to the original 1920s architecture, and it kept the name "Casino" as a reminder of the building's history, with no gambling today.
 
 **Practical context:** it's open to the public, with shops and restaurants on the ground floor, and the second-floor ballroom is rented for events. See the City's [beach and pier page](https://lakeworthbeachfl.gov/casino-and-beach-complex/beach-pier-parking).
 
@@ -10122,17 +10122,17 @@ Several downtown buildings are listed in the City's historic-site records. All o
 - **414 Lake Avenue:** built as a school in 1914, repurposed as City Hall in 1925, redesigned after hurricane damage in 1929, and converted to the City Hall Annex in 1972.
 - **7 North Dixie Highway:** today's City Hall, built in 1934 with federal Depression-era relief funds as a community auditorium, and reconfigured as City offices in 1973.
 - **15 North M Street:** the City library, built in 1940 with community funds and including an art gallery.
-- **1 Lake Avenue:** the Gulfstream Hotel. The City's records say it was built in 1924 with support from community stock sales and provided an officers' club during World War II. The City's resource page says it opened in 1925 and describes it as long vacant, so view it from the street.
+- **1 Lake Avenue:** the Gulfstream Hotel. The City says it was built in 1924 with support from community stock sales and provided an officers' club during World War II. The City's resource page says it opened in 1925 and describes it as long vacant, so view it from the street.
 
 ## The history museum
 
-The City's historic-site records say a museum was added to the City Hall Annex at 414 Lake Avenue in 1982. Hours are limited and can change, so call the City Hall Annex at 561-480-2283 before you go.
+The City says a museum was added to the City Hall Annex at 414 Lake Avenue in 1982. Hours are limited and can change, so call the City Hall Annex at 561-480-2283 before you go.
 
 ## The Community of Jewell mural
 
 **What it is:** a mural at 1050 South Lakeside Drive.
 
-**Why it's distinctive:** the City's historic-site records say it commemorates Samuel and Fannie James, African American homesteaders who settled here in 1885 and were leading citizens of Jewell, the community that predates Lake Worth. Fannie James served as postmaster in 1889. It's a reminder that the city's history begins before its 1912 platting.
+**Why it's distinctive:** the City says it commemorates Samuel and Fannie James, African American homesteaders who settled here in 1885 and were leading citizens of Jewell, the community that predates Lake Worth. Fannie James served as postmaster in 1889. It's a reminder that the city's history begins before its 1912 platting.
 
 **Practical context:** view it from the public right-of-way.
 
@@ -10182,15 +10182,15 @@ The City's Special Events page lists a winter Bonfires & Night Market series, wi
 
 If you're considering a move, this kind of exploring is a good test of whether the city's history and texture appeal to you day to day. Read [what it's really like living in Lake Worth Beach](/blog/what-its-really-like-living-in-lake-worth-beach-florida) and browse current listings on the [Lake Worth Beach community page](/communities/lake-worth-beach).`,
     faqs: [
-      { q: "What is the history of the Lake Worth Beach Casino?", a: "The City's historic-site records say it opened in 1922 as the \"Lake Worth Casino and Baths,\" with a saltwater pool, a tunnel under Ocean Boulevard and an upstairs ballroom, and was damaged in the 1928 hurricane and remodeled. The current rebuilt building opened on March 1, 2013. There is no gambling; the City kept the name for its history." },
+      { q: "What is the history of the Lake Worth Beach Casino?", a: "The City says it opened in 1922 as the \"Lake Worth Casino and Baths,\" with a saltwater pool, a tunnel under Ocean Boulevard and an upstairs ballroom, and was damaged in the 1928 hurricane and remodeled. The current rebuilt building opened on March 1, 2013. There is no gambling; the City kept the name for its history." },
       { q: "When was the Lake Worth Playhouse built?", a: "According to the City's historic-site records, it was built in 1924 as the Oakley Theatre, rebuilt in Art Deco style after the 1928 hurricane, and bought by the Lake Worth Playhouse in 1975. Check the Playhouse's website for current programming." },
-      { q: "Is there a history museum in Lake Worth Beach?", a: "The City's historic-site records say a museum was added to the City Hall Annex at 414 Lake Avenue in 1982. Hours are limited and can change, so call the City Hall Annex at 561-480-2283 before visiting." },
-      { q: "What is the Wingfield Wall of Unity?", a: "A mural wall in the 1400 block of Wingfield Street. The City's records say it was built in 1954 to separate a white neighborhood from the Black Osborne community, dedicated as the \"Wall of Unity\" with its first mural in 1994, and renewed in 2021 with local history and community leaders." },
+      { q: "Is there a history museum in Lake Worth Beach?", a: "The City says a museum was added to the City Hall Annex at 414 Lake Avenue in 1982. Hours are limited and can change, so call the City Hall Annex at 561-480-2283 before visiting." },
+      { q: "What is the Wingfield Wall of Unity?", a: "A mural wall in the 1400 block of Wingfield Street. The City says it was built in 1954 to separate a white neighborhood from the Black Osborne community, dedicated as the \"Wall of Unity\" with its first mural in 1994, and renewed in 2021 with local history and community leaders." },
       { q: "What is Lake Worth Beach's Finnish connection?", a: "WLRN reported in 2023 that Finnish immigrants came to the area in the early 1900s, that the Midnight Sun Festival was founded by former mayor David Hinsa about four decades earlier, and that Bryant Park holds two Finnish stone monuments donated in the mid-1980s." },
       { q: "Where can I find current events in Lake Worth Beach?", a: "Use the City's events calendar and Special Events page, which list seasonal City events such as the winter Bonfires & Night Market series, and check each venue's own website for its programming. Dates and schedules change each year." },
     ],
     internalLinks: ["best-things-to-do-in-lake-worth-beach-florida", "best-places-to-eat-drink-hang-out-in-lake-worth-beach-florida", "local-guide-to-lake-worth-beach-florida", "what-its-really-like-living-in-lake-worth-beach-florida"],
-    funFact: "Today's City Hall at 7 North Dixie Highway wasn't built as City Hall. The City's historic records say it was built in 1934 with federal Depression-era relief funds as a community auditorium, with a two-story meeting hall and theater space, and only became City Hall in 1973.",
+    funFact: "Today's City Hall at 7 North Dixie Highway wasn't built as City Hall. The City says it was built in 1934 with federal Depression-era relief funds as a community auditorium, with a two-story meeting hall and theater space, and only became City Hall in 1973.",
     author: 'christine',
     published: true,
     publishedDate: '2026-06-04',
@@ -10234,7 +10234,7 @@ Why it matters:
 
 **How to verify a parcel before you tour:**
 
-- **Search it** on the [Palm Beach County Property Appraiser](https://www.pbcpao.gov/) site, and read the municipality on the parcel record.
+- **Search it** on the [Palm Beach County Property Appraiser](https://www.pbcpao.gov/) site, and read the municipality listed for the address.
 - **Check the county's** [municipal boundary maps](https://discover.pbcgov.org/pzb/Maps/Boundary-Maps.aspx), or the City of Lake Worth Beach's [GIS maps](https://lakeworthbeachfl.gov/maps).
 - **Confirm it in title work** before you're committed.
 
@@ -10245,7 +10245,7 @@ The options buyers weigh most often, compared on each place's jurisdiction and t
 | Area | Government and setting | Check first |
 |---|---|---|
 | Lake Worth Beach | City; older coastal street grid, downtown, City beach across the lagoon | Historic status, flood zone, parking |
-| "Lake Worth" address outside the city | Usually Palm Beach County, not a city; inland; varies widely | Municipality on the parcel record |
+| "Lake Worth" address outside the city | Usually Palm Beach County, not a city; inland; varies widely | Municipality listed by the Property Appraiser |
 | Atlantis | City (1959); gated golf-course community, about six miles inland | Gate, HOA and club rules |
 | Palm Springs | Village (1957); inland; grown by annexation | Utility providers; Village permits |
 | Greenacres | City (1926; again in 1947); inland | City services; HOA or condo documents |
@@ -10253,7 +10253,7 @@ The options buyers weigh most often, compared on each place's jurisdiction and t
 
 Sources: each municipality's official website, the City of Lake Worth Beach's parking page, and the Property Appraiser. The detail behind each row is below.
 
-**Lake Worth Beach.** An older coastal city on a street grid first platted in 1912, with a downtown along Lake and Lucerne Avenues. It sits on the mainland shore of the Lake Worth Lagoon, and its City beach is across the Intracoastal. In the City's parcel data, about 68% of single-family homes were built before 1960, and about 8% in 2000 or later. There are six local historic districts, where exterior work needs design review. See the [neighborhood guide](/blog/best-neighborhoods-in-lake-worth-beach-florida).
+**Lake Worth Beach.** An older coastal city on a street grid first platted in 1912, with a downtown along Lake and Lucerne Avenues. It sits on the mainland shore of the Lake Worth Lagoon, and its City beach is across the Intracoastal. About 68% of single-family homes were built before 1960, and about 8% in 2000 or later. There are six local historic districts, where exterior work needs design review. See the [neighborhood guide](/blog/best-neighborhoods-in-lake-worth-beach-florida).
 
 **Unincorporated "Lake Worth" areas.** These are governed by Palm Beach County, not a city. Development patterns, housing types and association structures vary widely from one area to the next, so treat each subdivision on its own terms. Check for HOA or condo documents, which utilities serve the address, and the county zoning.
 
@@ -10263,7 +10263,7 @@ Sources: each municipality's official website, the City of Lake Worth Beach's pa
 
 **Greenacres.** The City of Greenacres was first incorporated in 1926 and reincorporated in 1947. It says its land area has grown from 263 acres to about 3,725 acres. Check the City's services and any association documents for the property. [City of Greenacres](https://www.greenacresfl.gov/584/Greenacres-Historical-Events)
 
-**Lantana.** The Town of Lantana, just south of Lake Worth Beach, was incorporated in 1921 and covers about 3 square miles. It describes itself as a coastal community that keeps the character of its origins as an old Florida fishing village. The Town runs its own Municipal Beach Park at 100 North Ocean Boulevard, which it lists with 750 feet of beach, open sunrise to sundown. It has its own town government, so zoning, permits and services follow the Town for a Lantana parcel. Check the jurisdiction on the parcel record, the flood zone, and the Town's current beach rules. [Town of Lantana](https://www.lantana.org/238/About-Us) · [Lantana Municipal Beach Park](https://www.lantana.org/Facilities/Facility/Details/Municipal-Beach-Park-6)
+**Lantana.** The Town of Lantana, just south of Lake Worth Beach, was incorporated in 1921 and covers about 3 square miles. It describes itself as a coastal community that keeps the character of its origins as an old Florida fishing village. The Town runs its own Municipal Beach Park at 100 North Ocean Boulevard, which it lists with 750 feet of beach, open sunrise to sundown. It has its own town government, so zoning, permits and services follow the Town for a Lantana parcel. Check the jurisdiction for the address, the flood zone, and the Town's current beach rules. [Town of Lantana](https://www.lantana.org/238/About-Us) · [Lantana Municipal Beach Park](https://www.lantana.org/Facilities/Facility/Details/Municipal-Beach-Park-6)
 
 ## When Lake Worth Beach is being compared with inland alternatives
 
@@ -10286,7 +10286,7 @@ Frame the decision by priority, not by city label:
   - *Investigate:* FEMA's flood map, insurance quotes, and the actual drive.
 - **Services and utilities.**
   - *Ask:* which government and which utilities serve this address?
-  - *Investigate:* the parcel record and recent utility bills.
+  - *Investigate:* the Property Appraiser's page and recent utility bills.
 
 ## Coastal and urban alternatives
 
@@ -10302,7 +10302,7 @@ Tri-Rail has stations in Lake Worth Beach, Boynton Beach, Delray Beach and West 
 
 ## Compare properties, not city labels
 
-- **Jurisdiction and location:** confirm both on the parcel record and a map.
+- **Jurisdiction and location:** confirm both with the Property Appraiser and a map.
 - **The property itself:** type, age, condition, lot, access and parking.
 - **Obligations:** HOA, condo or club documents and costs.
 - **Utilities:** the providers for the address, and recent bills.
@@ -10319,11 +10319,11 @@ For Lake Worth Beach itself, read [what it's really like living there](/blog/wha
       { q: "What's the difference between Lake Worth Beach and Greenacres?", a: "They're separate cities with separate governments. Lake Worth Beach is an older coastal city with a downtown and a City beach across the lagoon. Greenacres, first incorporated in 1926 and reincorporated in 1947, is inland. Compare specific properties on jurisdiction, age, association documents, utilities, flood zone and your routes." },
       { q: "What's the difference between Lake Worth Beach and Atlantis?", a: "Atlantis is a separate city, chartered in 1959, that describes itself as a gated golf-course municipality of about 1.5 square miles, roughly six miles from the ocean. Lake Worth Beach is a coastal city on an older street grid. For an Atlantis property, review the City's rules and any association or club requirements." },
       { q: "What's the difference between Lake Worth Beach and Palm Springs?", a: "The Village of Palm Springs is a separate municipality, incorporated in 1957 and expanded by annexation since the late 1990s. Parts of it are served by the City of Lake Worth Beach's electric utility, so confirm the utility providers and the jurisdiction for the specific address." },
-      { q: "What's the difference between Lake Worth Beach and Lantana?", a: "They're separate municipalities. The Town of Lantana, incorporated in 1921, covers about 3 square miles and runs its own Municipal Beach Park at 100 North Ocean Boulevard. Lake Worth Beach is a larger city with a downtown on Lake and Lucerne Avenues and its own City beach. Zoning, permits and services follow whichever government the parcel is in, so check the parcel record." },
+      { q: "What's the difference between Lake Worth Beach and Lantana?", a: "They're separate municipalities. The Town of Lantana, incorporated in 1921, covers about 3 square miles and runs its own Municipal Beach Park at 100 North Ocean Boulevard. Lake Worth Beach is a larger city with a downtown on Lake and Lucerne Avenues and its own City beach. Zoning, permits and services follow whichever government the parcel is in, so confirm it for each address." },
       { q: "Which nearby places have a municipal beach?", a: "Lake Worth Beach runs a City beach on the barrier island, and the Town of Lantana runs a municipal beach. Boynton Beach's City beach park, Oceanfront Park, is in Ocean Ridge. Delray Beach has a municipal beach. Check each government's site for current parking and access rules." },
     ],
     internalLinks: ["what-its-really-like-living-in-lake-worth-beach-florida", "local-guide-to-lake-worth-beach-florida", "best-neighborhoods-in-lake-worth-beach-florida", "cost-of-living-in-lake-worth-beach-florida", "pros-and-cons-of-living-in-lake-worth-beach-florida"],
-    funFact: "A City of Lake Worth Beach utility account doesn't mean a home is in Lake Worth Beach. The City's electric utility also serves parts of the Village of Palm Springs and unincorporated Palm Beach County, according to a 2025 Moody's summary published by the Florida Municipal Electric Association. The parcel record, not the power bill, tells you the jurisdiction.",
+    funFact: "A City of Lake Worth Beach utility account doesn't mean a home is in Lake Worth Beach. The City's electric utility also serves parts of the Village of Palm Springs and unincorporated Palm Beach County, according to a 2025 Moody's summary published by the Florida Municipal Electric Association. The Property Appraiser, not the power bill, tells you the jurisdiction.",
     author: 'john',
     published: true,
     publishedDate: '2026-06-01',
@@ -10352,7 +10352,7 @@ For Lake Worth Beach itself, read [what it's really like living there](/blog/wha
       secondaryCta: { label: 'See things to do', href: '/blog/best-things-to-do-in-lake-worth-beach-florida' },
       guide: {
         heading: "Where to eat, drink and hang out",
-        intro: "Each place below was checked on its own website, and its address against the City's parcel data, on the review date shown. Listings are grouped by setting, not ranked, and restaurants open, close and change hours, so confirm current details before a visit.",
+        intro: "Each place below was checked on its own website, and its address against City maps, on the review date shown. Listings are grouped by setting, not ranked, and restaurants open, close and change hours, so confirm current details before a visit.",
         lastReviewed: '2026-09-23',
         categories: [
           {
@@ -10586,7 +10586,7 @@ We started from local sources, including the Lake Worth Beach CRA's dining listi
 
 ## Next steps
 
-- **More to do:** our [things to do guide](/blog/best-things-to-do-in-lake-worth-beach-florida) and the [hidden gems guide](/blog/hidden-gems-in-lake-worth-beach-florida).
+- **More to do:** our [things to do guide](/blog/best-things-to-do-in-lake-worth-beach-florida) and the [guide to quieter spots](/blog/hidden-gems-in-lake-worth-beach-florida).
 - **Settling in:** the [local guide](/blog/local-guide-to-lake-worth-beach-florida) covers services, parking and transit.
 - **Deciding on a move:** read [what it's really like living in Lake Worth Beach](/blog/what-its-really-like-living-in-lake-worth-beach-florida), then browse current listings on the [Lake Worth Beach community page](/communities/lake-worth-beach).`,
     faqs: [
@@ -10595,7 +10595,7 @@ We started from local sources, including the Lake Worth Beach CRA's dining listi
       { q: "Where can I get coffee in downtown Lake Worth Beach?", a: "Options on and near Lake Avenue include South Beach Coffee Co. and Common Grounds Brew & Roastery, and Vincent's French Bakery on Lucerne Avenue. Hours vary, so check each one's own site." },
       { q: "What kinds of food can I find in Lake Worth Beach?", a: "Among the places we verified: coastal American, Italian, seafood and raw bar, Asian grill, Filipino-rooted Asian street food, pizza, subs, a French bakery, a Cuban bakery, Indian and Dominican restaurants. The list is a sample, not a complete directory." },
       { q: "Do I need reservations for restaurants in Lake Worth Beach?", a: "It depends on the venue and the night. Some list reservations on their sites, such as Oceano, Paradiso Ristorante, Off The Clock and Benny's on the Beach through OpenTable. Check the venue's own site before you go." },
-      { q: "How current is this dining list?", a: "Each place was checked against its own website on the review date shown on the page, and its address against the City's parcel data. Restaurants change, so confirm hours and details before a visit." },
+      { q: "How current is this dining list?", a: "Each place was checked against its own website on the review date shown on the page, and its address against City maps. Restaurants change, so confirm hours and details before a visit." },
     ],
     internalLinks: ["best-things-to-do-in-lake-worth-beach-florida", "hidden-gems-in-lake-worth-beach-florida", "local-guide-to-lake-worth-beach-florida", "what-its-really-like-living-in-lake-worth-beach-florida"],
     funFact: "The beach restaurants sit inside a City-owned building. The City lists Benny's on the Beach and Mamma Mia's on the Beach among the shops and dining at its Casino Building complex, which it rebuilt and reopened in 2013. So a meal there is also a visit to one of the city's civic landmarks.",
@@ -10703,7 +10703,7 @@ Wellington Regional Medical Center is at 10101 Forest Hill Boulevard, on the nor
 
 The Wellington Environmental Preserve at Section 24 is the Village's largest public natural area. The Village describes it as a 410-acre rainwater storage area with trails, a boardwalk, learning areas and a six-story observation tower ([Village preserve page](https://www.wellingtonfl.gov/facilities/facility/details/wellingtonenvironmentalpreservesection24-57)). The Village also lists Peaceful Waters Sanctuary among its [nature preserves](https://www.wellingtonfl.gov/649/Nature-Preserves).
 
-For walking, the Village says it has maintained more than 100 miles of public and private bridle trails since 1999 ([FAQ](https://www.wellingtonfl.gov/FAQ.aspx?QID=175)), though other Village pages cite different figures that appear to count different things. Trail access and rules vary by trail, so use the Village's [Equestrian Trails page](https://www.wellingtonfl.gov/582/Equestrian-Trails) and posted signs. The [hidden gems guide](/blog/hidden-gems-in-wellington-florida) covers these places in more detail.
+For walking, the Village says it has maintained more than 100 miles of public and private bridle trails since 1999 ([FAQ](https://www.wellingtonfl.gov/FAQ.aspx?QID=175)), though other Village pages cite different figures that appear to count different things. Trail access and rules vary by trail, so use the Village's [Equestrian Trails page](https://www.wellingtonfl.gov/582/Equestrian-Trails) and posted signs. The [local favorites guide](/blog/hidden-gems-in-wellington-florida) covers these places in more detail.
 
 ## Polo season, show jumping and what they do to the community
 
@@ -10796,7 +10796,7 @@ If it helps, we can organize an address-by-address checklist from your answers. 
 - [Best Neighborhoods in Wellington](/blog/best-neighborhoods-in-wellington-florida)
 - [Pros and Cons of Living in Wellington](/blog/pros-and-cons-of-living-in-wellington-florida)
 - [Is Wellington Right for You?](/blog/who-should-move-to-wellington-florida)
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida)
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida)
 - [Cost of Living in Wellington](/blog/cost-of-living-in-wellington-florida)
 - [Wellington vs Nearby Areas](/blog/wellington-vs-nearby-cities)
 - [Palm Beach County and Treasure Coast relocation guide](/palm-beach-county-treasure-coast-relocation-guide)`,
@@ -10908,7 +10908,7 @@ Wellington is spread out, and most trips are by car. The east-west roads that cr
 | State Road 7 / US 441 | North-south along the Village's eastern side | The Village describes its major commercial centers, including Wellington Green, along this corridor |
 | South Shore Boulevard | A north-south spine road | Meets Forest Hill Boulevard at the Veterans Memorial (11848 Forest Hill). Equestrian Village is at 13500 South Shore |
 | Lake Worth Road | An east-west road | Palm Tran Route 62 runs along it between the Mall at Wellington Green and Lake Worth Beach Park |
-| Southern Boulevard (State Road 80) | East-west road on the south side of the Village | County records place properties on Southern Boulevard south of the Village core |
+| Southern Boulevard (State Road 80) | East-west road on the south side of the Village | Properties on Southern Boulevard sit south of the Village core |
 | Big Blue Trace | A north-south collector road | The Village lists it among its main thoroughfares. Its wide paths carry bike and pedestrian traffic |
 | Greenview Shores Boulevard | North-south, serving the Greenview Shores area | Greenview Shores Park is at 2163 Greenview Shores Boulevard |
 | Pierson Road | A road in the equestrian area | Village Park (11700 Pierson) and Wellington International's administrative offices (14440) are on it |
@@ -10929,7 +10929,7 @@ This is the best place to see how the Village organizes itself, and it is the fi
 
 ## Parks, preserves and public places
 
-All of these are run by the Village unless noted. Hours, fees and rules change, so use each Village page before you go. This section is for orientation. For ideas on what to do, see [best things to do in Wellington](/blog/best-things-to-do-in-wellington-florida) and the [hidden gems guide](/blog/hidden-gems-in-wellington-florida).
+All of these are run by the Village unless noted. Hours, fees and rules change, so use each Village page before you go. This section is for orientation. For ideas on what to do, see [best things to do in Wellington](/blog/best-things-to-do-in-wellington-florida) and the [guide to lesser-known spots](/blog/hidden-gems-in-wellington-florida).
 
 - **[Wellington Environmental Preserve at Section 24](https://www.wellingtonfl.gov/facilities/facility/details/wellingtonenvironmentalpreservesection24-57).** At 3491 Flying Cow Ranch Road, per the Village. The Village lists no admission fee, a butterfly garden, walking trails, learning areas, an observation tower, restrooms and an equestrian trail. It is also a stormwater facility. It is the largest public natural area in the Village.
 - **[Village Park](https://www.wellingtonfl.gov/facilities/facility/details/Village-Park-Athletics-Complex-45).** At 11700 Pierson Road. The Village lists a 2.5-mile walking trail with exercise stations, athletic fields and courts, a playground and a skate park, and the Parks and Recreation offices are here. It is one of the Village's main athletic complexes.
@@ -10985,7 +10985,7 @@ If you are visiting as a prospective buyer, drive between the stops yourself, at
 - [What It's Really Like Living in Wellington](/blog/what-its-really-like-living-in-wellington-florida) for the lifestyle and the decision.
 - [Best Neighborhoods in Wellington](/blog/best-neighborhoods-in-wellington-florida) for how to compare communities.
 - [Best Things to Do in Wellington](/blog/best-things-to-do-in-wellington-florida) for events and activities.
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida) for public preserves and trails.
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida) for public preserves and trails.
 - [Where to Eat, Drink and Hang Out in Wellington](/blog/best-places-to-eat-drink-hang-out-in-wellington-florida).
 - [Wellington vs Nearby Areas](/blog/wellington-vs-nearby-cities).
 - [Is Wellington Right for You?](/blog/who-should-move-to-wellington-florida)`,
@@ -11161,7 +11161,7 @@ Equestrian neighborhoods are defined by what the land is zoned and approved for,
 - **Palm Beach Little Ranches.** Described as a non-gated neighborhood of acreage parcels, described as ranging from about two acres to more than ten, with no central association.
 - **Rustic Ranches.** Described as an equestrian-area neighborhood where lot size and existing homes vary widely. Verify its zoning with the Village.
 
-For all of them, check which trails are public and which are private easements using the Village's [Equestrian Trails page](https://www.wellingtonfl.gov/582/Equestrian-Trails), what structures and animal counts the zoning allows, and who maintains the road and the drainage. The [local guide](/blog/local-guide-to-wellington-florida) covers trail rules and venue access, and the [hidden gems guide](/blog/hidden-gems-in-wellington-florida) covers public places. Buyers' costs for animals and land are in the [cost guide](/blog/cost-of-living-in-wellington-florida).
+For all of them, check which trails are public and which are private easements using the Village's [Equestrian Trails page](https://www.wellingtonfl.gov/582/Equestrian-Trails), what structures and animal counts the zoning allows, and who maintains the road and the drainage. The [local guide](/blog/local-guide-to-wellington-florida) covers trail rules and venue access, and the [local favorites guide](/blog/hidden-gems-in-wellington-florida) covers public places. Buyers' costs for animals and land are in the [cost guide](/blog/cost-of-living-in-wellington-florida).
 
 ## Non-gated and lower-maintenance options
 
@@ -11223,7 +11223,7 @@ Check the claims about new development carefully. Related Ross announced in Augu
 - [A Local's Guide to Wellington](/blog/local-guide-to-wellington-florida)
 - [Cost of Living in Wellington](/blog/cost-of-living-in-wellington-florida)
 - [Best Things to Do in Wellington](/blog/best-things-to-do-in-wellington-florida)
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida)
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida)
 - [Is Wellington Right for You?](/blog/who-should-move-to-wellington-florida)
 - [Wellington vs Nearby Areas](/blog/wellington-vs-nearby-cities)
 - [Palm Beach County and Treasure Coast relocation guide](/palm-beach-county-treasure-coast-relocation-guide)
@@ -11402,7 +11402,7 @@ For scale, a study commissioned by the Palm Beach County Sports Commission estim
 You don't need any interest in horses to fill a weekend here. The Village runs most of it, and its pages are the place to confirm hours and rules.
 
 - **[Wellington Amphitheater](https://www.wellingtonfl.gov/603/Amphitheater)** at 12100 Forest Hill Boulevard hosts concerts and community events, including [Thursday Nights in Wellington](https://www.wellingtonfl.gov/2183/Thursday-Nights-in-Wellington) with live music and food trucks. Use the Village's [events page](https://www.wellingtonfl.gov/392/Events) for the current line-up, which this guide deliberately doesn't list.
-- **[Wellington Environmental Preserve at Section 24](https://www.wellingtonfl.gov/facilities/facility/details/wellingtonenvironmentalpreservesection24-57)**, at 3491 Flying Cow Ranch Road, is a 410-acre public preserve with walking trails, a boardwalk, learning areas and a six-story observation tower, and the Village lists no admission fee. Check the Village page for hours and conditions. Our [hidden gems guide](/blog/hidden-gems-in-wellington-florida) covers this and the Village's other lesser-known places.
+- **[Wellington Environmental Preserve at Section 24](https://www.wellingtonfl.gov/facilities/facility/details/wellingtonenvironmentalpreservesection24-57)**, at 3491 Flying Cow Ranch Road, is a 410-acre public preserve with walking trails, a boardwalk, learning areas and a six-story observation tower, and the Village lists no admission fee. Check the Village page for hours and conditions. Our [guide to quieter spots](/blog/hidden-gems-in-wellington-florida) covers this and the Village's other lesser-known places.
 - **[Village Park](https://www.wellingtonfl.gov/facilities/facility/details/Village-Park-Athletics-Complex-45)**, at 11700 Pierson Road, has a 2.5-mile walking trail, athletic fields and courts, a playground and a skate park. [Tiger Shark Cove](https://www.wellingtonfl.gov/facilities/facility/details/Tiger-Shark-Cove-44) and [Scott's Place](https://www.wellingtonfl.gov/facilities/facility/details/Scotts-Place-BarrierFree-Playground-23), a barrier-free playground beside the amphitheater, are other family stops, and the Village's [parks list](https://www.wellingtonfl.gov/312/Parks-Playgrounds) has the rest.
 - **[Aquatics Center](https://www.wellingtonfl.gov/230/Aquatics-Center)**. The Village operates a public pool facility with a competition pool and a recreation pool, with paid daily admission and passes ([fees](https://www.wellingtonfl.gov/631/Admission-Passes)). Hours and prices have changed between pages, so confirm by phone or on the Village page.
 - **Trails.** The Village says it maintains more than 100 miles of public and private bridle trails, and some are private. Check the Village's [Equestrian Trails page](https://www.wellingtonfl.gov/582/Equestrian-Trails) and map before you go, treat any trail you are not sure about as off limits, and note that the Village prohibits motorized micromobility devices, including e-bikes, on public bridle trails ([ordinance page](https://www.wellingtonfl.gov/2415/Micromobility-Devices-in-Wellington)). The [local guide](/blog/local-guide-to-wellington-florida) covers trail rules.
@@ -11453,7 +11453,7 @@ Go to the show grounds on a free-admission day, walk to a rail, and watch for tw
 - [What It's Really Like Living in Wellington](/blog/what-its-really-like-living-in-wellington-florida)
 - [A Local's Guide to Wellington](/blog/local-guide-to-wellington-florida)
 - [Best Neighborhoods in Wellington](/blog/best-neighborhoods-in-wellington-florida)
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida)
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida)
 - [Where to Eat, Drink and Hang Out in Wellington](/blog/best-places-to-eat-drink-hang-out-in-wellington-florida)
 - [Is Wellington Right for You?](/blog/who-should-move-to-wellington-florida)
 - [Cost of Living in Wellington](/blog/cost-of-living-in-wellington-florida)
@@ -11680,7 +11680,7 @@ Do not compare these places on a ranking. Compare the property in each against y
 - [A Local's Guide to Wellington](/blog/local-guide-to-wellington-florida)
 - [Best Neighborhoods in Wellington](/blog/best-neighborhoods-in-wellington-florida)
 - [Best Things to Do in Wellington](/blog/best-things-to-do-in-wellington-florida)
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida)
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida)
 - [Pros and Cons of Living in Wellington](/blog/pros-and-cons-of-living-in-wellington-florida)
 - [Cost of Living in Wellington](/blog/cost-of-living-in-wellington-florida)
 - [Where to Eat, Drink and Hang Out in Wellington](/blog/best-places-to-eat-drink-hang-out-in-wellington-florida)`,
@@ -11912,7 +11912,7 @@ In each pair, the cheaper listing can be the more expensive home to own, or the 
 - [A Local's Guide to Wellington](/blog/local-guide-to-wellington-florida)
 - [Best Neighborhoods in Wellington](/blog/best-neighborhoods-in-wellington-florida)
 - [Best Things to Do in Wellington](/blog/best-things-to-do-in-wellington-florida)
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida)
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida)
 - [Is Wellington Right for You?](/blog/who-should-move-to-wellington-florida)
 - [Cost of Living in Wellington](/blog/cost-of-living-in-wellington-florida)
 - [Wellington vs. Nearby Cities](/blog/wellington-vs-nearby-cities)`,
@@ -12124,7 +12124,7 @@ Use the calculator above for monthly figures. For the rest, collect these for ea
 | Cost category | What to verify for this property |
 |---|---|
 | Purchase and financing | Price, loan structure and closing costs, from a licensed lender |
-| Property taxes | The parcel record and a Property Appraiser estimate for your price and homestead scenario |
+| Property taxes | The Property Appraiser's page and estimate for your price and homestead scenario |
 | Non-ad valorem assessments | The Acme Improvement District and any other assessment, from the tax notice and the District |
 | Insurance | Written quotes, deductibles, wind and flood needs for the exact address |
 | Association costs | Dues, reserves and pending or recent assessments for each association |
@@ -12145,7 +12145,7 @@ Only matched figures are compared. Redfin city pages reported these median sale 
 - [A Local's Guide to Wellington](/blog/local-guide-to-wellington-florida)
 - [Best Neighborhoods in Wellington](/blog/best-neighborhoods-in-wellington-florida)
 - [Best Things to Do in Wellington](/blog/best-things-to-do-in-wellington-florida)
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida)
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida)
 - [Is Wellington Right for You?](/blog/who-should-move-to-wellington-florida)
 - [Pros and Cons of Living in Wellington](/blog/pros-and-cons-of-living-in-wellington-florida)
 - [Where to Eat, Drink and Hang Out in Wellington](/blog/best-places-to-eat-drink-hang-out-in-wellington-florida)`,
@@ -12196,12 +12196,12 @@ Only matched figures are compared. Redfin city pages reported these median sale 
     slug: "hidden-gems-in-wellington-florida",
     citySlug: "wellington",
     cityName: "Wellington",
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Wellington, Florida: Boardwalks, Preserves, Playgrounds & Quiet Public Spaces",
-    metaTitle: "Hidden Gems in Wellington, FL: Boardwalks, Preserves & Parks",
-    metaDescription: "Hidden gems in Wellington, FL: the Peaceful Waters boardwalk, Environmental Preserve tower, Tiger Shark Cove, dog park and more, plus what to check first.",
-    primaryKeyword: "hidden gems in Wellington Florida",
+    seoTitle: "Local Favorites in Wellington, Florida: Boardwalks, Preserves, Playgrounds & Quiet Public Spaces",
+    metaTitle: "Local Favorites in Wellington, FL: Boardwalks, Preserves & Parks",
+    metaDescription: "Lesser-known Wellington, FL: the Peaceful Waters boardwalk, Environmental Preserve tower, Tiger Shark Cove, dog park and more, plus what to check first.",
+    primaryKeyword: "local favorites in Wellington Florida",
     secondaryKeywords: [
       "Peaceful Waters Sanctuary Wellington",
       "Wellington Environmental Preserve",
@@ -12210,7 +12210,7 @@ Only matched figures are compared. Redfin city pages reported these median sale 
       "free things to do in Wellington FL",
       "Wellington nature boardwalk"
     ],
-    h1: "Hidden Gems in Wellington, Florida",
+    h1: "Local Favorites in Wellington, Florida",
     heroImage: "/images/wellington/polo-field-gems-hero.webp",
     heroImageAlt: "A wide polo field with riders and horses at the far side under a blue sky, with a covered grandstand and palm trees",
     heroImageCaption: "A polo match seen from the spectator side of the field. Wellington's famous events get the attention. This guide is about the quieter public places we do not yet have our own photographs of.",
@@ -12220,7 +12220,7 @@ Only matched figures are compared. Redfin city pages reported these median sale 
     showMarketTrends: true,
     marketTrendsCaption: "Live list-market data from the local MLS, shown as the data provider publishes it. It describes current market conditions, not what any one property costs to own.",
     editorial: {
-      eyebrow: "Wellington · Hidden Gems",
+      eyebrow: "Wellington · Local Favorites",
       deck: "The overlooked public places in Wellington: a wetland boardwalk, a preserve with an observation tower, a shark-and-submarine playground, a dog park and quieter parks, with what to check before you go.",
       heroLayout: "split",
       heroTone: "guide",
@@ -12254,9 +12254,9 @@ Only matched figures are compared. Redfin city pages reported these median sale 
         }
       }
     },
-    body: `**The hidden gems in Wellington, Florida** are mostly public places that sit in plain sight: a 30-acre wetland park with an elevated boardwalk inside Village Park, a large preserve with a six-story observation tower, an ocean-themed playground with a submarine and a pirate ship, a fenced dog park and a handful of smaller parks. "Hidden" here means overlooked, not secret and not private. Every place below is public and run by the Village, and the guide says where to confirm access, because hours, closures and rules change. It also flags what to confirm before you go, and it does not guarantee any wildlife sighting. For the headline attractions and events, see [best things to do in Wellington](/blog/best-things-to-do-in-wellington-florida). Facts were last checked against Village pages on October 8, 2026.
+    body: `**The local favorites in Wellington, Florida** are mostly public places that sit in plain sight: a 30-acre wetland park with an elevated boardwalk inside Village Park, a large preserve with a six-story observation tower, an ocean-themed playground with a submarine and a pirate ship, a fenced dog park and a handful of smaller parks. "Hidden" here means overlooked, not secret and not private. Every place below is public and run by the Village, and the guide says where to confirm access, because hours, closures and rules change. It also flags what to confirm before you go, and it does not guarantee any wildlife sighting. For the headline attractions and events, see [best things to do in Wellington](/blog/best-things-to-do-in-wellington-florida). Facts were last checked against Village pages on October 8, 2026.
 
-| Hidden gem | Why visit | Access | Check before you go |
+| Place | Why visit | Access | Check before you go |
 |---|---|---|---|
 | [Peaceful Waters Sanctuary](https://www.wellingtonfl.gov/facilities/facility/details/Peaceful-Waters-Sanctuary-56) | An elevated wetland boardwalk and trails | No admission fee, closes at dusk | The monthly maintenance closure, no dogs or bicycles |
 | [Wellington Environmental Preserve](https://www.wellingtonfl.gov/facilities/facility/details/Wellington-Environmental-Preserve-Sectio-57) | Learning areas, a butterfly garden and a six-story tower | No admission fee | Hours, rules and the address |
@@ -12346,7 +12346,7 @@ Public parks and preserves are part of how a location lives, but the proximity o
 - [Wellington vs. Nearby Cities](/blog/wellington-vs-nearby-cities)`,
     faqs: [
       {
-        q: "What are the hidden gems in Wellington, Florida?",
+        q: "What are the lesser-known places in Wellington, Florida?",
         a: "Overlooked public places run by the Village: Peaceful Waters Sanctuary and its wetland boardwalk, the Wellington Environmental Preserve with its observation tower, Tiger Shark Cove's ocean-themed playground, the fenced Wellington Dog Park and quieter parks. Hours and rules change, so confirm with the Village."
       },
       {
@@ -12480,7 +12480,7 @@ An inland address and a waterfront address are different locations. Inland commu
 Wellington's identity is the combination of a planned residential village and a protected equestrian area. The Village's [charter](https://www.wellingtonfl.gov/2117/Village-of-Wellington-Charter) makes preserving the equestrian community a priority, and the area is mapped as the Equestrian Preserve Area, governed by an overlay zoning district adopted in 2003 ([Village FAQ](https://www.wellingtonfl.gov/Faq.aspx?QID=142)). It is a zoning district, not a park, so what a property permits depends on the parcel.
 
 - **Housing.** The Village's [budget summary](https://www.wellingtonfl.gov/DocumentCenter/View/5458/Wellington-Fiscal-Year-2026-Budget-in-Brief) reports that about 90 percent of its roughly 23,000 parcels are residential. Housing ranges from attached homes and villas to gated single-family neighborhoods to equestrian estates. Our [neighborhood guide](/blog/best-neighborhoods-in-wellington-florida) goes street by street.
-- **Public amenities.** The Village runs a [parks and recreation system](https://www.wellingtonfl.gov/2289/Parks-Recreation). The [Mall at Wellington Green](https://shopwellingtongreen.com/dining/) is the largest shopping center, and the winter calendar at [Wellington International](https://www.wellingtoninternational.com/plan-your-visit/winter-equestrian-festival/event-schedule/) and the [National Polo Center](https://www.nationalpolocenter.com/) shapes traffic and events for part of the year. See [Things to Do](/blog/best-things-to-do-in-wellington-florida) and [Hidden Gems](/blog/hidden-gems-in-wellington-florida).
+- **Public amenities.** The Village runs a [parks and recreation system](https://www.wellingtonfl.gov/2289/Parks-Recreation). The [Mall at Wellington Green](https://shopwellingtongreen.com/dining/) is the largest shopping center, and the winter calendar at [Wellington International](https://www.wellingtoninternational.com/plan-your-visit/winter-equestrian-festival/event-schedule/) and the [National Polo Center](https://www.nationalpolocenter.com/) shapes traffic and events for part of the year. See [Things to Do](/blog/best-things-to-do-in-wellington-florida) and [Local Favorites](/blog/hidden-gems-in-wellington-florida).
 - **Drainage.** Much of the Village is served by the Acme Improvement District, which funds drainage through non-ad valorem assessments ([district page](https://acme.wellingtonfl.gov/what-is-the-acme-improvement-district)).
 
 What sets Wellington apart in this comparison: it is the only one of the five with a mapped equestrian preserve and a large inventory of planned, association-governed neighborhoods. Compare it on the same property type with each neighbor, not as a whole.
@@ -12592,7 +12592,7 @@ These are hypothetical examples. They are not real transactions or recommendatio
 - [A Local's Guide to Wellington](/blog/local-guide-to-wellington-florida)
 - [Best Neighborhoods in Wellington](/blog/best-neighborhoods-in-wellington-florida)
 - [Cost of Living in Wellington](/blog/cost-of-living-in-wellington-florida)
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida)
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida)
 - [Where to Eat, Drink and Hang Out in Wellington](/blog/best-places-to-eat-drink-hang-out-in-wellington-florida)`,
     faqs: [
       {
@@ -12609,7 +12609,7 @@ These are hypothetical examples. They are not real transactions or recommendatio
       },
       {
         q: "Is The Acreage an incorporated city?",
-        a: "No. The Acreage is an unincorporated community and a Census-designated place in Palm Beach County, not a city or town. Confirm the governing and drainage jurisdictions for any parcel from the County's records."
+        a: "No. The Acreage is an unincorporated community and a Census-designated place in Palm Beach County, not a city or town. Confirm the governing and drainage jurisdictions for any parcel with the County."
       },
       {
         q: "Is Wellington or West Palm Beach closer to coastal amenities?",
@@ -12970,7 +12970,7 @@ We checked each of the 17 places against its own page, or the Village's, on Octo
 - [What It's Really Like Living in Wellington](/blog/what-its-really-like-living-in-wellington-florida)
 - [A Local's Guide to Wellington](/blog/local-guide-to-wellington-florida)
 - [Best Things to Do in Wellington](/blog/best-things-to-do-in-wellington-florida)
-- [Hidden Gems in Wellington](/blog/hidden-gems-in-wellington-florida)
+- [Local Favorites in Wellington](/blog/hidden-gems-in-wellington-florida)
 - [Best Neighborhoods in Wellington](/blog/best-neighborhoods-in-wellington-florida)`,
     faqs: [
       {
@@ -13220,14 +13220,14 @@ Here is how the roads fit together on an ordinary Saturday. Start with a walk at
 
 A few things the road names will not: the Village's mailing addresses do not always match its boundaries. The Palm Beach County Property Appraiser lists municipality for every parcel, so check an address before assuming it is inside the Village. And a number of places that locals associate with Royal Palm Beach are not in it: Wellington, Lion Country Safari and Okeeheelee Park are all outside the Village limits.
 
-Once you know the roads, the rest follows. For things to do, see [Royal Palm Beach things to do](/blog/best-things-to-do-in-royal-palm-beach-florida). For quieter finds, [hidden gems in Royal Palm Beach](/blog/hidden-gems-in-royal-palm-beach-florida). For where to eat, [the dining guide](/blog/best-places-to-eat-drink-hang-out-in-royal-palm-beach-florida). And for what living here is like day to day, read [the lifestyle guide](/blog/what-its-really-like-living-in-royal-palm-beach-florida).`,
+Once you know the roads, the rest follows. For things to do, see [Royal Palm Beach things to do](/blog/best-things-to-do-in-royal-palm-beach-florida). For quieter finds, [local favorites in Royal Palm Beach](/blog/hidden-gems-in-royal-palm-beach-florida). For where to eat, [the dining guide](/blog/best-places-to-eat-drink-hang-out-in-royal-palm-beach-florida). And for what living here is like day to day, read [the lifestyle guide](/blog/what-its-really-like-living-in-royal-palm-beach-florida).`,
     faqs: [
       { q: "What are the main roads in Royal Palm Beach?", a: "Royal Palm Beach Boulevard, Okeechobee Boulevard, Southern Boulevard, State Road 7 (US 441) and Crestwood Boulevard organize most of the Village." },
       { q: "Where is the center of Royal Palm Beach?", a: "The Village's civic cluster, with Village Hall, Veterans Park and the Saturday Green Market, is at Okeechobee and Royal Palm Beach Boulevards." },
       { q: "Is Wellington part of Royal Palm Beach?", a: "No. Wellington is a separate village that borders Royal Palm Beach to the south." },
     ],
     internalLinks: ["best-things-to-do-in-royal-palm-beach-florida","hidden-gems-in-royal-palm-beach-florida","best-places-to-eat-drink-hang-out-in-royal-palm-beach-florida","what-its-really-like-living-in-royal-palm-beach-florida"],
-    funFact: "County parcel data sometimes labels parcels in plainly Royal Palm Beach subdivisions as West Palm Beach. If an address looks wrong, confirm the municipality with the Property Appraiser.",
+    funFact: "The county sometimes labels parcels in plainly Royal Palm Beach subdivisions as West Palm Beach. If an address looks wrong, confirm the municipality with the Property Appraiser.",
     author: 'john',
     published: true,
     updated: '2026-10-15',
@@ -13282,13 +13282,13 @@ Once you know the roads, the rest follows. For things to do, see [Royal Palm Bea
         cta: { label: 'Talk with our team', href: '/contact' },
       },
     },
-    body: `Stand at the corner of Okeechobee and Royal Palm Beach Boulevards and you are at the center of the Village. Drive ten minutes in one direction and you are on streets named for birds, in a neighborhood the county's records show was being built in the early 1970s. Drive ten minutes the other way and you are at the north end of Crestwood Boulevard, at a gated community that did not have a first resident until December 2018.
+    body: `Stand at the corner of Okeechobee and Royal Palm Beach Boulevards and you are at the center of the Village. Drive ten minutes in one direction and you are on streets named for birds, in a neighborhood that was being built in the early 1970s. Drive ten minutes the other way and you are at the north end of Crestwood Boulevard, at a gated community that did not have a first resident until December 2018.
 
 That range is the real story of Royal Palm Beach. It is a more attainable corner of Palm Beach County for buyers who want a house, usable space and parks, and it offers those things in several quite different packages. This guide is organized around the places themselves, not around decades, because the decision you are actually making is which of these communities fits the way you live.
 
 ## Established central communities: The Willows, La Mancha, Counterpoint Estates
 
-These are the neighborhoods that make Royal Palm Beach feel like a place with a history. The Village was incorporated in 1959, and the county's parcel records show homes in The Willows from the early 1970s and in La Mancha and Counterpoint Estates from the mid-1970s through the early 1990s.
+These are the neighborhoods that make Royal Palm Beach feel like a place with a history. The Village was incorporated in 1959, and homes in The Willows date from the early 1970s and in La Mancha and Counterpoint Estates from the mid-1970s through the early 1990s.
 
 ### The Willows
 
@@ -13314,13 +13314,13 @@ Crestwood Boulevard runs north from Southern Boulevard along the Village's west 
 
 ### Crestwood, Units 1 to 4
 
-The long-standing Crestwood neighborhood sits along the middle stretch of the boulevard, between the Southern and Okeechobee ends. Its streets have English names, Cambridge, Nottingham, Kings Way, and a cluster named for painters, Van Gogh Way and Picasso Court. County records show homes from the early 1980s into the 2000s. Crestwood Park North, at 900 Crestwood Boulevard North, has a fishing dock, tennis, a volleyball court and a pavilion.
+The long-standing Crestwood neighborhood sits along the middle stretch of the boulevard, between the Southern and Okeechobee ends. Its streets have English names, Cambridge, Nottingham, Kings Way, and a cluster named for painters, Van Gogh Way and Picasso Court. Homes here date from the early 1980s into the 2000s. Crestwood Park North, at 900 Crestwood Boulevard North, has a fishing dock, tennis, a volleyball court and a pavilion.
 
 **Start here if** you want Crestwood's location in an established neighborhood. **Skip this if** you are sensitive to boulevard traffic.
 
 ### Madison Green and Saratoga at Royal Palm
 
-Madison Green is the Crestwood corridor's planned community, centered on the Okeechobee, Crestwood and Saratoga Boulevard area on the Village's west side. County records put its homes in the early 2000s. Madison Green Country Club, at 2001 Crestwood Boulevard North, describes itself as open to the public.
+Madison Green is the Crestwood corridor's planned community, centered on the Okeechobee, Crestwood and Saratoga Boulevard area on the Village's west side. Its homes date to the early 2000s. Madison Green Country Club, at 2001 Crestwood Boulevard North, describes itself as open to the public.
 
 Saratoga at Royal Palm is next door, around Saratoga Boulevard, with horse-racing street names, Lexington Drive, Churchill Drive, Pimlico Way, Derby Lane. It was platted in five sections, with homes from the late 1980s into the early 2000s. It is a quieter, mid-era pocket on the west side.
 
@@ -13328,7 +13328,7 @@ Saratoga at Royal Palm is next door, around Saratoga Boulevard, with horse-racin
 
 ### BellaSera
 
-BellaSera is the corridor's newest community, at 980 Crestwood Boulevard North. It is Lennar's marketing name for the plat the county and the MLS call Crestwood North, so a listing may carry either name, and they are the same place. The Village's planning records show 385 single-family units on 154 acres, with a clubhouse and recreation pod, and Lennar announced it in 2018 as a gated, master-planned community. The site was a Village wastewater plant before it was a neighborhood.
+BellaSera is the corridor's newest community, at 980 Crestwood Boulevard North. It is Lennar's marketing name for the plat the county and the MLS call Crestwood North, so a listing may carry either name, and they are the same place. The Village's plans show 385 single-family units on 154 acres, with a clubhouse and recreation pod, and Lennar announced it in 2018 as a gated, master-planned community. The site was a Village wastewater plant before it was a neighborhood.
 
 **Start here if** you want the newest construction in the Village in a gated setting. **Skip this if** you want to be central. It is the farthest community from the Village's civic core.
 
@@ -13468,7 +13468,7 @@ The Village runs summer camps, youth athletics and early childhood programs, and
 
 Three outings close to the Village are not in it: Lion Country Safari, in Loxahatchee, Okeeheelee Park, in West Palm Beach, and everything in Wellington. They are worth the drive but are not Royal Palm Beach, and each has its own hours and rules.
 
-For the Village's geography, see [the local guide](/blog/local-guide-to-royal-palm-beach-florida). For quieter finds, [hidden gems in Royal Palm Beach](/blog/hidden-gems-in-royal-palm-beach-florida), and for dining, [the food guide](/blog/best-places-to-eat-drink-hang-out-in-royal-palm-beach-florida).`,
+For the Village's geography, see [the local guide](/blog/local-guide-to-royal-palm-beach-florida). For quieter finds, [local favorites in Royal Palm Beach](/blog/hidden-gems-in-royal-palm-beach-florida), and for dining, [the food guide](/blog/best-places-to-eat-drink-hang-out-in-royal-palm-beach-florida).`,
     faqs: [
       { q: "What is the best park in Royal Palm Beach?", a: "Commons Park & Sporting Center at 11600 Poinciana Boulevard is the Village's flagship, built around a 19-acre lake with about three miles of paved trail, a kayak launch, a splash fountain, disc golf and a dog park." },
       { q: "Is there a farmers market in Royal Palm Beach?", a: "Yes. The Royal Palm Beach Green Market sets up on Saturdays at Village Hall during the season. It is run by a private events company, so check its own site for dates." },
@@ -13844,14 +13844,14 @@ For how the communities differ, see [the neighborhood guide](/blog/best-neighbor
     slug: "hidden-gems-in-royal-palm-beach-florida",
     citySlug: 'royal-palm-beach',
     cityName: 'Royal Palm Beach',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Royal Palm Beach, FL: Pine Trails, Cricket and a Skate Arena",
-    metaTitle: "Hidden Gems in Royal Palm Beach, FL | Pine Trails, Cricket Fields, Kayak Launch",
+    seoTitle: "Local Favorites in Royal Palm Beach, FL: Pine Trails, Cricket and a Skate Arena",
+    metaTitle: "Local Favorites in Royal Palm Beach, FL | Pine Trails, Cricket Fields, Kayak Launch",
     metaDescription: "Under-the-radar Royal Palm Beach, FL: the county's Pines Natural Area, a Village skate arena, cricket fields, bocce courts, and fishing docks most people drive past.",
-    primaryKeyword: "hidden gems Royal Palm Beach FL",
+    primaryKeyword: "local favorites Royal Palm Beach FL",
     secondaryKeywords: ["Royal Palm Beach Pines Natural Area trails", "Royal Palm Beach skate arena", "cricket fields Royal Palm Beach", "Homeplace Park Royal Palm Beach", "things to do Royal Palm Beach quiet"],
-    h1: "Hidden Gems in Royal Palm Beach, Florida",
+    h1: "Local Favorites in Royal Palm Beach, Florida",
     heroImage: '/images/royal-palm-beach/pines-flatwoods-hero.webp',
     heroImageAlt: 'Slash pine flatwoods with saw palmetto and grass under a partly cloudy sky',
     heroImageCaption: 'Slash pine flatwoods at Royal Palm Beach Pines Natural Area, a Palm Beach County preserve.',
@@ -14680,7 +14680,7 @@ It is not the right fit for someone who wants walkable nightlife, a packed downt
 
 ## See What Acreage Living in Loxahatchee Looks Like
 
-If your ideal weekend starts with a trail, a gate and a wide sky, take a look at the [Loxahatchee community page](/communities/loxahatchee). For the quirkier side of the area, our [hidden gems in Loxahatchee](/blog/hidden-gems-in-loxahatchee-florida) is the next read.`,
+If your ideal weekend starts with a trail, a gate and a wide sky, take a look at the [Loxahatchee community page](/communities/loxahatchee). For the quirkier side of the area, our [local favorites in Loxahatchee](/blog/hidden-gems-in-loxahatchee-florida) is the next read.`,
     faqs: [
       { q: "What are the best outdoor things to do in Loxahatchee?", a: "Start with Acreage Pines Natural Area in Loxahatchee, which has a boardwalk, a paved nature trail and a sandy hiking trail. Loxahatchee Groves Park has a one-mile equestrian trail, picnic areas and a playground. For bigger outings, the Arthur R. Marshall Loxahatchee National Wildlife Refuge, Hungryland Slough and Loxahatchee Slough are all a drive away." },
       { q: "Where can I walk or hike near Loxahatchee?", a: "Acreage Pines Natural Area, at 6405 140th Ave. N., is open sunrise to sunset every day. Hungryland Slough Natural Area, north of Loxahatchee off Seminole Pratt Whitney Road, has a 3.75-mile hiking-only loop. Loxahatchee Slough Natural Area in Palm Beach Gardens has a paved hiking trail and longer natural-surface trails." },
@@ -15029,14 +15029,14 @@ For the everyday picture, read [what it is really like to live in Loxahatchee](/
     slug: 'hidden-gems-in-loxahatchee-florida',
     citySlug: 'loxahatchee',
     cityName: 'Loxahatchee',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Loxahatchee, Florida: Quiet Trails, Horse Country & Big Sky",
-    metaTitle: "Hidden Gems in Loxahatchee, Florida: Quiet Trails, Horse Country & Big Sky",
+    seoTitle: "Local Favorites in Loxahatchee, Florida: Quiet Trails, Horse Country & Big Sky",
+    metaTitle: "Local Favorites in Loxahatchee, Florida: Quiet Trails, Horse Country & Big Sky",
     metaDescription: "Discover Loxahatchee beyond the usual list: Acreage Pines, local horse-country culture, quiet parks, and the rural moments that make the area memorable.",
-    primaryKeyword: "hidden gems in Loxahatchee Florida",
+    primaryKeyword: "local favorites in Loxahatchee Florida",
     secondaryKeywords: ["Acreage Pines Natural Area","Loxahatchee Groves Park","Loxahatchee horse country","quiet things to do in Loxahatchee","Loxahatchee local guide"],
-    h1: "Hidden Gems in Loxahatchee, Florida: Quiet Trails, Horse Country & Big Sky",
+    h1: "Local Favorites in Loxahatchee, Florida: Quiet Trails, Horse Country & Big Sky",
     heroImage: '/images/loxahatchee/loxahatchee-hidden-gems-farm-path-hero.webp',
     heroImageAlt: "Close view of red flower spikes in sharp focus beside a mown green path on a working farm, with palms, a farm building and a blue sky softly blurred behind",
     heroImageCaption: "A flowering plant beside a mown path on a working farm in Loxahatchee Groves, photographed on a USDA conservation visit in February 2021. Photo: Preston Keres / USDA.",
@@ -15073,7 +15073,7 @@ If you only visit one place from this page, make it Acreage Pines Natural Area. 
 
 Away from the boardwalk, there is a paved nature trail and a sandy hiking trail that winds through slash pines and saw palmettos. The county even tells visitors to keep an eye out for the acrobatic displays of common nighthawks. Whether any particular bird shows up on your visit is up to the day.
 
-Here is why it belongs on a page about hidden gems. It is small enough to feel like a neighborhood place, not a programmed attraction. It gives you a real wetland-and-pine setting inside Loxahatchee. And it works as a short reset rather than an expedition: an hour on the boardwalk, a slow loop on a trail, then back to your day.
+Here is why it belongs on a page about local favorites. It is small enough to feel like a neighborhood place, not a programmed attraction. It gives you a real wetland-and-pine setting inside Loxahatchee. And it works as a short reset rather than an expedition: an hour on the boardwalk, a slow loop on a trail, then back to your day.
 
 The county lists it as open sunrise to sunset, 365 days a year. For current conditions, use the [official Acreage Pines Natural Area page](https://discover.pbc.gov/erm/NaturalAreas/Acreage-Pines.aspx).
 
@@ -15111,7 +15111,7 @@ If you want the broader country-weekend map, including the refuge, our guide to 
 
 ## What Makes These Places Feel Hidden
 
-Loxahatchee's hidden gems are not about collecting attractions. They are reminders that a place can feel richer when it leaves room for people to notice it.
+Loxahatchee's quiet favorites are not about collecting attractions. They are reminders that a place can feel richer when it leaves room for people to notice it.
 
 That is also the quiet argument for living here. Not that the area has more to do, but that it leaves more space to pay attention. If that sounds like the pace you want, start with [what it is really like to live in Loxahatchee](/blog/what-its-really-like-living-in-loxahatchee-florida), and if you are weighing the lifestyle itself, see [who should move to Loxahatchee](/blog/who-should-move-to-loxahatchee-florida).`,
     faqs: [
@@ -15312,7 +15312,7 @@ Hanging out in Loxahatchee is mostly small and repeatable:
 
 - Local live music and recurring event calendars, like the ones Boonies and Ray's post on their own sites.
 - Casual restaurants where people linger over a meal, a beer or a second round.
-- County parks with green space and picnic areas, such as Loxahatchee Groves Park. Our guide to the [best things to do in Loxahatchee](/blog/best-things-to-do-in-loxahatchee-florida) covers the trails and parks, and the [hidden gems in Loxahatchee](/blog/hidden-gems-in-loxahatchee-florida) covers the quieter side.
+- County parks with green space and picnic areas, such as Loxahatchee Groves Park. Our guide to the [best things to do in Loxahatchee](/blog/best-things-to-do-in-loxahatchee-florida) covers the trails and parks, and the [quieter finds in Loxahatchee](/blog/hidden-gems-in-loxahatchee-florida) covers the quieter side.
 
 For some households, the home itself is the hangout, which is part of the lifestyle that draws people to the area.
 
@@ -15754,7 +15754,7 @@ Our [cost of living guide](/blog/cost-of-living-in-westlake-florida) explains ea
 - [ ] Check which way the rear and sides face, and how sun falls on them at different times.
 - [ ] Identify the adjacent parcels that are built, approved or still undeveloped.
 - [ ] Review the city's development orders and planning materials.
-- [ ] Ask the builder for written documentation, and check it against official city and county records.
+- [ ] Ask the builder for written documentation, and check it with the city and county.
 - [ ] Look at completed homes and current construction in the same section where you can.
 
 ## New construction or resale
@@ -15985,7 +15985,7 @@ Several activities need permits, fees, reservations, equipment or a provider's a
 
 Check the forecast, the heat index and the lightning risk, and look at the official page for closures or event changes before you leave. Bring water, and plan outdoor time around the conditions on the day.
 
-For more, read the [Westlake local guide](/blog/local-guide-to-westlake-florida), [hidden gems in and around Westlake](/blog/hidden-gems-in-westlake-florida), [places to eat, drink and hang out](/blog/best-places-to-eat-drink-hang-out-in-westlake-florida) and [what living in Westlake is really like](/blog/what-its-really-like-living-in-westlake-florida).`,
+For more, read the [Westlake local guide](/blog/local-guide-to-westlake-florida), [local favorites in and around Westlake](/blog/hidden-gems-in-westlake-florida), [places to eat, drink and hang out](/blog/best-places-to-eat-drink-hang-out-in-westlake-florida) and [what living in Westlake is really like](/blog/what-its-really-like-living-in-westlake-florida).`,
     faqs: [
       { q: 'What is there to do inside Westlake?', a: "Inside Westlake there are city-hosted events and public meetings, listed on the city's calendar, and the Adventure Park, a community amenity center whose access is set by the Westlake Residences Master Homeowners Association. Walking and cycling conditions vary by neighborhood, so try your own route. Many larger outings, such as parks, wildlife areas and equestrian events, are nearby in western Palm Beach County rather than in the city." },
       { q: 'Is Adventure Park open to the public?', a: "No. A 2023 agreement between the City of Westlake and the Westlake Residences Master Homeowners Association describes the Adventure Park Amenity Center as an association common area, and access is set by the association. Buyers and renters should check the association documents for eligibility, guest rules, hours and access cards for the specific home." },
@@ -16447,22 +16447,22 @@ For more, read [what living in Westlake is really like](/blog/what-its-really-li
     slug: 'hidden-gems-in-westlake-florida',
     citySlug: 'westlake',
     cityName: 'Westlake',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: 'Hidden Gems in and Around Westlake, Florida',
-    metaTitle: 'Hidden Gems in and Around Westlake, Florida',
+    seoTitle: 'Local Favorites in and Around Westlake, Florida',
+    metaTitle: 'Local Favorites in and Around Westlake, Florida',
     metaDescription:
       "Public nature areas, wildlife refuges, equestrian events and city events in and around Westlake, Florida, with what to check about permits, passes and access before you go.",
-    primaryKeyword: 'hidden gems in Westlake Florida',
+    primaryKeyword: 'local favorites in Westlake Florida',
     secondaryKeywords: ['J.W. Corbett Wildlife Management Area', 'Hungryland Boardwalk', 'Loxahatchee National Wildlife Refuge', 'Wellington International spectators', 'Westlake city events'],
-    h1: 'Hidden Gems in and Around Westlake, Florida',
+    h1: 'Local Favorites in and Around Westlake, Florida',
     heroImage: '/images/westlake/model-lanai-lake-dusk-hero.webp',
     heroImageAlt: 'A screened pool and spa with a light stone deck and two lounge chairs at a Minto model home in Westlake, looking past palms to a lake and a row of houses under an evening sky',
     heroImageCredit: 'Photo by John Oliver, 2018',
     heroImageWidth: 2048,
     heroImageHeight: 1152,
     editorial: {
-      eyebrow: 'Westlake · Hidden Gems',
+      eyebrow: 'Westlake · Local Favorites',
       deck: 'A short list of public nature areas, refuge trails, equestrian events and city events in and around Westlake, with what to check before you go.',
       heroLayout: 'split',
       heroTone: 'guide',
@@ -16878,7 +16878,7 @@ Florida's Live Local Act creates an approval pathway for qualifying affordable m
 
 Current law generally prevents a municipality from restricting a qualifying project below density and height thresholds tied to development already allowed nearby, subject to exceptions and conditions. That has created real concern in communities like this one, where the development pattern has historically been controlled through lower height and density limits.
 
-It does not mean every parcel in Stuart or Martin County can become a high-rise apartment project. Whether the law applies depends on the property's location, its existing land use, the proposed use, affordable-housing commitments, the surrounding development, the statutory requirements, any changes to state law and the specific application. Buyers concerned about future development should review current city and county records rather than relying on generalized statements that local growth controls have either disappeared or remain absolute.
+It does not mean every parcel in Stuart or Martin County can become a high-rise apartment project. Whether the law applies depends on the property's location, its existing land use, the proposed use, affordable-housing commitments, the surrounding development, the statutory requirements, any changes to state law and the specific application. Buyers concerned about future development should check current city and county filings rather than relying on generalized statements that local growth controls have either disappeared or remain absolute.
 
 ## Downtown Stuart Is a Genuine Community Center
 
@@ -17499,7 +17499,7 @@ Halpatiokee is Martin County's largest park: roughly 65 acres of active recreati
 
 Hiking, genuine mountain-biking trails, paddling, disc golf, tennis, pickleball, baseball, softball, soccer and football fields, picnicking and primitive camping by reservation, across pine flatwoods, oak hammock, scrub, wetlands and river habitat. It is consistently under-visited relative to how good it is, and it is the answer for anyone who wants Stuart's outdoors without a boat.
 
-Stay on the marked trails, keep away from wildlife, carry water, use insect protection, check trail conditions, wear a helmet on the bike trails, avoid flooded or closed trails and watch the storms. The mountain-bike trails are unsupervised, with roots, bridges, sudden grade changes and other obstacles. Our [hidden gems guide](/blog/hidden-gems-in-stuart-florida) covers more in this vein.
+Stay on the marked trails, keep away from wildlife, carry water, use insect protection, check trail conditions, wear a helmet on the bike trails, avoid flooded or closed trails and watch the storms. The mountain-bike trails are unsupervised, with roots, bridges, sudden grade changes and other obstacles. Our [local favorites guide](/blog/hidden-gems-in-stuart-florida) covers more in this vein.
 
 ### Paddle the South Fork
 
@@ -18138,14 +18138,14 @@ A property can be affordable at closing and expensive to keep. The question is n
     slug: 'hidden-gems-in-stuart-florida',
     citySlug: 'stuart',
     cityName: 'Stuart',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Stuart, Florida",
-    metaTitle: "Hidden Gems in Stuart, Florida",
+    seoTitle: "Local Favorites in Stuart, Florida",
+    metaTitle: "Local Favorites in Stuart, Florida",
     metaDescription: "Stuart, Florida's quieter side — the 500 acres of preserve behind Halpatiokee's ball fields, Seabranch's rare scrub, the public paddling trail on the South Fork, and the riverfront most visitors drive straight past.",
-    primaryKeyword: "hidden gems in Stuart Florida",
+    primaryKeyword: "local favorites in Stuart Florida",
     secondaryKeywords: ["Stuart secret spots", "free things to do in Stuart", "House of Refuge Stuart"],
-    h1: "Hidden Gems in Stuart, Florida",
+    h1: "Local Favorites in Stuart, Florida",
     heroImage: '/images/stuart/local-open-water.jpg',
     body: `Stuart's headline attractions are genuinely good, which is a problem for a list like this. The historic downtown, the beaches, the fishing and the waterfront are popular for real reasons.
 
@@ -18239,7 +18239,7 @@ Two honest qualifications. These are not formal public parks — there are no gu
 
 The etiquette is straightforward: use updated charts, follow posted navigation rules, avoid seagrass, anchor with adequate space, keep the music at a level your neighbors can talk over, secure your trash, watch the depth under you, designate a sober operator and give other boaters room. Our [local's guide](/blog/local-guide-to-stuart-florida) covers the wider water etiquette.
 
-One more thing, and it matters more than it sounds. Some of these shallow areas are widely known locally and are easily damaged by traffic. Avoid publishing precise coordinates for sensitive seagrass, nesting areas or narrow waterways that are not established public destinations, and follow current Florida Fish and Wildlife Conservation Commission, Coast Guard and local navigation rules. A hidden gem should still be healthy after people find it.
+One more thing, and it matters more than it sounds. Some of these shallow areas are widely known locally and are easily damaged by traffic. Avoid publishing precise coordinates for sensitive seagrass, nesting areas or narrow waterways that are not established public destinations, and follow current Florida Fish and Wildlife Conservation Commission, Coast Guard and local navigation rules. A favorite spot should still be healthy after people find it.
 
 ## The Shoreline by the House of Refuge
 
@@ -18291,7 +18291,7 @@ Worth being straight about three things. Bathtub Beach is one of the best-known 
 
 Go early: mornings are cooler and calmer, and nearly everything here is better at one end of the day. Check official alerts for park closures, trail conditions, beach status, museum hours, weather, water quality and tides before you drive over. Bring water and insect protection, because preserves and natural trails are hot, exposed and buggy. Wear proper shoes, since rocky shore, wet trail and deep sand all ask more than sandals. Observe wildlife from a distance and never feed, touch or pursue it. Stay off the dunes, avoid seagrass, keep to marked trails and take your trash out. And do not assume facilities exist — a small park or beach access may have no restroom, no lifeguard, no shade and almost no parking.
 
-### A Low-Effort Hidden-Gem Day
+### A Low-Effort Local-Favorites Day
 
 Walk Riverwalk shortly after sunrise. Mid-morning, visit the Stuart Heritage Museum or wander downtown. Late morning, stop at Shepard Park for a river view or a picnic. In the afternoon, take the Elliott Museum if it is hot or raining, or walk part of Seabranch if conditions are comfortable. Then finish at a public waterfront park for sunset.
 
@@ -18299,11 +18299,11 @@ That is a full day of the quieter Stuart without a boat and without a whole day 
 
 ## The Bottom Line
 
-Stuart's hidden gems are mostly not unknown places. They are overlooked parts of familiar ones: the natural trails behind Halpatiokee's ball fields, Seabranch's rare scrub, Riverwalk at first light, Shepard Park outside peak boating hours, a public paddling route on the South Fork, a smaller Hutchinson Island access, the rocky shoreline by the House of Refuge when conditions allow, and a local museum during a summer storm.
+Stuart's best-loved quiet spots are mostly not unknown places. They are overlooked parts of familiar ones: the natural trails behind Halpatiokee's ball fields, Seabranch's rare scrub, Riverwalk at first light, Shepard Park outside peak boating hours, a public paddling route on the South Fork, a smaller Hutchinson Island access, the rocky shoreline by the House of Refuge when conditions allow, and a local museum during a summer storm.
 
 The way to find this side of town is to slow down, check current access and go a little past whatever appears first in a visitor guide. The reward is not guaranteed solitude. It is a better understanding of the river, the shoreline and the natural areas that shape daily life here.`,
     faqs: [
-      { q: "What are the hidden gems in Stuart, Florida?", a: "The preserve behind Halpatiokee Regional Park's athletic fields, with hiking and a natural-surface mountain-bike network; Seabranch Preserve State Park for rare sand pine scrub and quiet hiking; the downtown Riverwalk shortly after sunrise; Shepard Park and the other small riverfront parks most people use only as boat ramps; the public paddling trail on the South Fork; the rocky shoreline by the House of Refuge; and the Elliott and Stuart Heritage museums." },
+      { q: "What are the lesser-known places in Stuart, Florida?", a: "The preserve behind Halpatiokee Regional Park's athletic fields, with hiking and a natural-surface mountain-bike network; Seabranch Preserve State Park for rare sand pine scrub and quiet hiking; the downtown Riverwalk shortly after sunrise; Shepard Park and the other small riverfront parks most people use only as boat ramps; the public paddling trail on the South Fork; the rocky shoreline by the House of Refuge; and the Elliott and Stuart Heritage museums." },
       { q: "Where can you go mountain biking near Stuart, Florida?", a: "Halpatiokee Regional Park, at 8303 SW Lost River Road, has roughly 7.5 miles of natural-surface trail with roots, bridges, narrow sections and uneven terrain — unusual for ground this flat. Martin County describes the mountain-biking area as an unsupervised facility and warns that the activity carries a significant risk of injury, so wear a helmet, ride within your ability, avoid wet or closed trails, and check the county's current waiver requirements if you are under eighteen." },
       { q: "What wildlife can you see at Seabranch Preserve State Park?", a: "Seabranch protects rare sand pine scrub along with scrubby flatwoods, pine flatwoods, baygall and mangrove habitat, and species recorded there include gopher tortoises, Florida scrub-jays, sandhill cranes, bald eagles, swallow-tailed kites, herons and egrets, wood storks and bobcats. Sightings are never guaranteed. The preserve is known for its scrub and scrub-jays rather than for painted buntings, so if you are traveling for one particular species, check recent local observations first." },
       { q: "How big is Halpatiokee Regional Park?", a: "It is Martin County's largest park: about 65 acres of active parkland — ball fields, tennis and pickleball, disc golf, picnic areas and a roller-hockey rink — surrounded by roughly 500 acres of wetland preserve, including about four miles of frontage along the west side of the South Fork of the St. Lucie River. The county records habitat there for at least thirteen state-listed endangered or threatened species. The name is the Seminole word for \"alligator water.\"" },
@@ -18625,7 +18625,7 @@ The calendar changes annually — confirm dates with the City, Stuart Main Stree
 
 Social life here isn't only restaurants. **Riverwalk**, the public boardwalk and event area behind City Hall. **Flagler Park**, home of Market on Main. **The Lyric Theatre**. **Terra Fermata** for outdoor music. The public marinas and boat ramps — functional boating facilities rather than entertainment areas, so follow the parking and dock rules. And the beaches, parks, community markets and festivals.
 
-Turning up doesn't guarantee you'll meet anyone, but showing up repeatedly is how people here actually build a circle. More on the quieter corners in our [hidden gems guide](/blog/hidden-gems-in-stuart-florida).
+Turning up doesn't guarantee you'll meet anyone, but showing up repeatedly is how people here actually build a circle. More on the quieter corners in our [guide to lesser-known spots](/blog/hidden-gems-in-stuart-florida).
 
 ## A Practical Food-and-Drink Weekend
 
@@ -19832,14 +19832,14 @@ This article can't tell you whether a property fits your budget. It can tell you
     slug: 'hidden-gems-in-singer-island-florida',
     citySlug: 'singer-island',
     cityName: 'Singer Island',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems on Singer Island, FL | Local Guide",
-    metaTitle: "Hidden Gems on Singer Island, FL | Local Guide",
+    seoTitle: "Local Favorites on Singer Island, FL | Guide",
+    metaTitle: "Local Favorites on Singer Island, FL | Guide",
     metaDescription: "A local-minded guide to quieter Singer Island moments and nearby public places, with practical access, safety, and seasonal details.",
-    primaryKeyword: "hidden gems on Singer Island Florida",
+    primaryKeyword: "local favorites on Singer Island Florida",
     secondaryKeywords: ["Singer Island local guide", "Munyon Island", "MacArthur Beach State Park", "Phil Foster Park", "Singer Island sea turtle walks"],
-    h1: "Hidden Gems on Singer Island, Florida",
+    h1: "Local Favorites on Singer Island, Florida",
     heroImage: '/images/singer-island/beach-dusk-lifeguard-stand-hero.webp',
     heroImageAlt: "A Singer Island beach at dusk under an orange sky, with a lifeguard stand, a teal-roofed beach pavilion and condominium towers at the right",
     heroImageCaption: "A Singer Island public beach at dusk",
@@ -20349,7 +20349,7 @@ Make ONA Coastal Cuisine, inside the Palm Beach Marriott Singer Island Beach Res
 
 ## More than seven
 
-This isn't a complete list. There are other cafés, bars and resort restaurants on and near the island, and places open and close. For the practical side of living here, see our [local guide to Singer Island](/blog/local-guide-to-singer-island-florida), [things to do](/blog/best-things-to-do-in-singer-island-florida) and [hidden gems](/blog/hidden-gems-in-singer-island-florida), or start from the [Singer Island community guide](/communities/singer-island).`,
+This isn't a complete list. There are other cafés, bars and resort restaurants on and near the island, and places open and close. For the practical side of living here, see our [local guide to Singer Island](/blog/local-guide-to-singer-island-florida), [things to do](/blog/best-things-to-do-in-singer-island-florida) and [lesser-known spots](/blog/hidden-gems-in-singer-island-florida), or start from the [Singer Island community guide](/communities/singer-island).`,
     faqs: [
       { q: "Where are the restaurants on Singer Island?", a: "They gather in a few places: the marina end of Palm Beach Shores at the south tip, where Sailfish Marina and The Buccaneer are on Lake Drive; the stretch of Ocean Avenue by Riviera Beach Municipal Beach, with Johnny Longboats, Castaway's, Two Drunken Goats and Ocean Ave Bar & Kitchen; and resort restaurants on the oceanfront, such as ONA Coastal Cuisine." },
       { q: "Is ONA Coastal Cuisine open to the public?", a: "Yes. ONA Coastal Cuisine is inside the Palm Beach Marriott Singer Island Beach Resort & Spa, and the restaurant says it is open to the public, with on-site valet parking. The restaurant being public doesn't mean the resort's pool or beach services are, so ask before assuming." },
@@ -20445,7 +20445,7 @@ Palm City was a stable, mostly built-out community for a long time. That is endi
 
 Around 450 of those acres are the Kiplinger Conservancy, with a trail system for hiking, cycling and horseback riding, and a **170-acre working farm**, Newfield Farm, serves the community and is open to the public.
 
-Published descriptions of the ultimate residential count vary between about **4,000 and 4,200 homes**. The county's development agreement, approved under the project's earlier name Pineland Prairie, allows 4,200; the builder's materials describe 4,000. Plans can be amended and totals get described differently, so confirm the current approved entitlement through Martin County records and Newfield's current offering materials rather than any article, including this one.
+Published descriptions of the ultimate residential count vary between about **4,000 and 4,200 homes**. The county's development agreement, approved under the project's earlier name Pineland Prairie, allows 4,200; the builder's materials describe 4,000. Plans can be amended and totals get described differently, so confirm the current approved entitlement with Martin County and Newfield's current offering materials rather than any article, including this one.
 
 ### Rosette Park and Current Newfield Development
 
@@ -21015,7 +21015,7 @@ Seasonal residents leave for parts of the summer, and the courses, parks and riv
 
 ## If You Only Do Two Things
 
-Paddle a public section of the South Fork at sunrise, and play Hammock Creek or walk Hawks Hammock. The river reveals the natural landscape hidden behind the bridges and residential roads, the landscape most residents drive past without seeing. A round at Hammock Creek or a morning in the preserve shows why outdoor recreation is a meaningful part of living here. Our [hidden gems guide](/blog/hidden-gems-in-palm-city-florida) covers the quieter end of the list.
+Paddle a public section of the South Fork at sunrise, and play Hammock Creek or walk Hawks Hammock. The river reveals the natural landscape hidden behind the bridges and residential roads, the landscape most residents drive past without seeing. A round at Hammock Creek or a morning in the preserve shows why outdoor recreation is a meaningful part of living here. Our [local favorites guide](/blog/hidden-gems-in-palm-city-florida) covers the quieter end of the list.
 
 ## The Bottom Line
 
@@ -21531,17 +21531,17 @@ The important question is not whether Palm City is generally more or less expens
     slug: 'hidden-gems-in-palm-city-florida',
     citySlug: 'palm-city',
     cityName: 'Palm City',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Palm City, Florida",
-    metaTitle: "Hidden Gems in Palm City, Florida",
+    seoTitle: "Local Favorites in Palm City, Florida",
+    metaTitle: "Local Favorites in Palm City, Florida",
     metaDescription: "Palm City, Florida's quieter side — the blackwater upper South Fork, Hawks Hammock Preserve, the rural grid of Palm City Farms at golden hour, Old Palm City's new public spaces, and the parks residents drive past every day.",
-    primaryKeyword: "hidden gems in Palm City Florida",
+    primaryKeyword: "local favorites in Palm City Florida",
     secondaryKeywords: ["Palm City secret spots", "free things to do in Palm City", "Halpatiokee Regional Park"],
-    h1: "Hidden Gems in Palm City, Florida",
+    h1: "Local Favorites in Palm City, Florida",
     heroImage: '/images/palm-city/stock-mangrove-tunnel.jpg',
     heroImageCredit: 'Photo by Alexander Bücker / Unsplash',
-    body: `A hidden gems list for a residential community is a hard brief, and pretending otherwise is how these articles get padded with the local mall. Palm City's hidden gems are not large tourist attractions. They are natural areas, quiet stretches of river, rural landscapes, neighborhood gathering places and public spaces that residents pass for years without exploring, because the people who live here drive the same three roads and rarely turn off them.
+    body: `A local favorites list for a residential community is a hard brief, and pretending otherwise is how these articles get padded with the local mall. Palm City's local favorites are not large tourist attractions. They are natural areas, quiet stretches of river, rural landscapes, neighborhood gathering places and public spaces that residents pass for years without exploring, because the people who live here drive the same three roads and rarely turn off them.
 
 Most are inexpensive or free, but they are spread across Palm City and the surrounding area. Enjoying them usually means driving, checking current access and occasionally crossing the river. Here are the quieter and less obvious places to explore.
 
@@ -21641,11 +21641,11 @@ Palm City becomes quieter through parts of the summer as the seasonal population
 
 The crossings between Palm City and Stuart give broad views of the South Fork and the surrounding waterways, and on a clear evening the light over the water and the mangrove line is the best view in the community. Nobody should slow down, stop or try to photograph it while driving across a bridge. Take it in from an established park, public walkway or waterfront area where parking and pedestrian access are permitted. The public improvements in Old Palm City and the riverfront parks, Charlie Leighton among them, are the safe way to enjoy the water views rather than through a windscreen at 45 mph.
 
-## What Is Not a Palm City Hidden Gem
+## What Does Not Belong on a Palm City List
 
-Two honest notes. Downtown Stuart is an important part of the Palm City lifestyle, but it belongs to Stuart. Its restaurants, Riverwalk, shops and cultural venues deserve their own guide rather than filling out a list of Palm City attractions, and our [Stuart hidden gems guide](/blog/hidden-gems-in-stuart-florida) covers that side of the bridge properly. And the shopping plazas are where you buy groceries. Any list that dresses up a shopping center as a local secret has run out of material.
+Two honest notes. Downtown Stuart is an important part of the Palm City lifestyle, but it belongs to Stuart. Its restaurants, Riverwalk, shops and cultural venues deserve their own guide rather than filling out a list of Palm City attractions, and our [guide to Stuart's local favorites](/blog/hidden-gems-in-stuart-florida) covers that side of the bridge properly. And the shopping plazas are where you buy groceries. Any list that dresses up a shopping center as a local secret has run out of material.
 
-Palm City's real hidden gems are the South Fork, Hawks Hammock Preserve, Old Palm City's public spaces, the western landscape, the nearby paddling and trail access, and Newfield's public events. Those places reveal the community more accurately than its commercial corridors do.
+Palm City's real standouts are the South Fork, Hawks Hammock Preserve, Old Palm City's public spaces, the western landscape, the nearby paddling and trail access, and Newfield's public events. Those places reveal the community more accurately than its commercial corridors do.
 
 ## How to Explore Responsibly
 
@@ -21657,9 +21657,9 @@ Paddle an approved section of the South Fork and visit Hawks Hammock Preserve. T
 
 ## The Bottom Line
 
-Palm City's hidden gems are quiet, natural and widely dispersed. The South Fork provides paddling and fishing. Hawks Hammock offers hiking, equestrian trails and birdwatching. Old Palm City has developing public spaces and a more established neighborhood character. Newfield is adding markets, farm activities and community events to the western side. These are not marquee tourist attractions. They are places that make everyday life more interesting for residents willing to leave the main roads and explore responsibly.`,
+Palm City's best finds are quiet, natural and widely dispersed. The South Fork provides paddling and fishing. Hawks Hammock offers hiking, equestrian trails and birdwatching. Old Palm City has developing public spaces and a more established neighborhood character. Newfield is adding markets, farm activities and community events to the western side. These are not marquee tourist attractions. They are places that make everyday life more interesting for residents willing to leave the main roads and explore responsibly.`,
     faqs: [
-      { q: "What are the hidden gems in Palm City, Florida?", a: "The sheltered upper South Fork of the St. Lucie River, reached from public launches at Delaplane Preserve, the Kiplinger Nature Preserve and the rebuilt Charlie Leighton Park; the 432-acre Hawks Hammock Preserve with its hiking and equestrian trails; the rural landscape of Palm City Farms at golden hour; the Patio at Palm City Place and the improved Mapp Road corridor in Old Palm City; the mountain-bike trails at Halpatiokee; and Newfield’s public farm events and markets." },
+      { q: "What are the lesser-known places in Palm City, Florida?", a: "The sheltered upper South Fork of the St. Lucie River, reached from public launches at Delaplane Preserve, the Kiplinger Nature Preserve and the rebuilt Charlie Leighton Park; the 432-acre Hawks Hammock Preserve with its hiking and equestrian trails; the rural landscape of Palm City Farms at golden hour; the Patio at Palm City Place and the improved Mapp Road corridor in Old Palm City; the mountain-bike trails at Halpatiokee; and Newfield’s public farm events and markets." },
       { q: "Where can you paddle in Palm City?", a: "Head upstream on the South Fork of the St. Lucie River rather than downstream. The river narrows into mangrove-lined, tea-colored blackwater with wading birds and far less traffic than the open estuary at Stuart. Launch from Delaplane Preserve’s canoe and kayak launch, the Kiplinger Nature Preserve’s floating dock, the Preserve at Halpatiokee or the accessible floating launch at Charlie Leighton Park, after the park has opened. Early morning with no wind is best, and tide, current and boat traffic vary by route." },
       { q: "Is golf cheaper in Palm City than Palm Beach County?", a: "Often, and tee times are often easier to get, but do not assume it in every season. Hammock Creek Golf Club is a semi-private Jack Nicklaus Legacy Design with public tee times; the other Palm City courses have different membership structures and may not be open to public play. Verify public access, current rates and availability directly. The real advantage is proximity to several options rather than a guaranteed bargain." },
       { q: "What free things are there to do in Palm City?", a: "Walking and fishing at Charlie Leighton Park, hiking or birdwatching at Hawks Hammock Preserve, walking the Mapp Road corridor and the Patio at Palm City Place, the trails at Halpatiokee and Pal-Mar East, shore fishing from the public docks with the right Florida license and permits, and driving the public roads of Palm City Farms at golden hour. Paddling the South Fork costs only a kayak rental and is the best hour available locally." },
@@ -23105,7 +23105,7 @@ Hobe Sound does not try to offer everything. For many residents, that is precise
     h1: "Pros and Cons of Living in Hobe Sound, Florida",
     heroImage: '/images/hobe-sound/local-atlantic-surf.jpg',
     showMarketTrends: true,
-    body: `Hobe Sound is often described as a hidden gem, but that phrase does not tell prospective residents very much.
+    body: `Hobe Sound is often described as undiscovered, but that phrase does not tell prospective residents very much.
 
 The community's real appeal is easier to explain: protected natural surroundings, a quieter pace, uncrowded coastal areas and convenient access to both Jupiter and Stuart.
 
@@ -23271,7 +23271,7 @@ Condition varies widely too, which makes direct comparison harder, and comparabl
 
 Atlantic Fields, a private residential club community on roughly 1,500 acres off Bridge Road, brings a type and scale of high-end club living the established mainland has not had.
 
-New development brings amenities, jobs, investment and attention. It also brings a construction period, more traffic and a shifting market. Whether that reads as a pro or a con depends on what you wanted from a quiet town — and if you are buying near proposed or active development, review county records and approved plans rather than early announcements or rumors.
+New development brings amenities, jobs, investment and attention. It also brings a construction period, more traffic and a shifting market. Whether that reads as a pro or a con depends on what you wanted from a quiet town — and if you are buying near proposed or active development, review county filings and approved plans rather than early announcements or rumors.
 
 ## How the Pros and Cons Balance Out
 
@@ -23472,14 +23472,14 @@ Whichever you're shopping, build the monthly number from a **reset tax estimate,
     slug: 'hidden-gems-in-hobe-sound-florida',
     citySlug: 'hobe-sound',
     cityName: 'Hobe Sound',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Hobe Sound, Florida",
-    metaTitle: "Hidden Gems in Hobe Sound, Florida",
+    seoTitle: "Local Favorites in Hobe Sound, Florida",
+    metaTitle: "Local Favorites in Hobe Sound, Florida",
     metaDescription: "Hobe Sound, Florida's quieter side — Peck Lake's walk-across beach, the scrub trails almost nobody uses, the Intracoastal at first light, and the free stretches of sand most visitors drive past.",
-    primaryKeyword: "hidden gems in Hobe Sound Florida",
+    primaryKeyword: "local favorites in Hobe Sound Florida",
     secondaryKeywords: ["Hobe Sound secret spots", "Hobe Mountain", "Trapper Nelson", "Peck Lake"],
-    h1: "Hidden Gems in Hobe Sound, Florida",
+    h1: "Local Favorites in Hobe Sound, Florida",
     heroImage: '/images/hobe-sound/local-blowing-rocks-blowhole-hero.jpg',
     body: `Hobe Sound's best-known attractions are hard to miss.
 
@@ -23581,7 +23581,7 @@ The trade is heat, humidity and frequent afternoon thunderstorms. Go early, carr
 
 Some residents prefer these months. It is Hobe Sound at its most relaxed.
 
-## What Is Not a Hidden Gem
+## What Does Not Belong on This List
 
 Jonathan Dickinson State Park is not a secret, and it does not need to be. It is the largest state park in Southeast Florida and one of the most important recreational and environmental resources in the region — [our things-to-do guide](/blog/best-things-to-do-in-hobe-sound-florida) covers it properly. What is hidden is inside it: the quieter trails, the less-visited areas, the different hours.
 
@@ -23599,7 +23599,7 @@ Most of all, slow down.
 
 These are not large attractions designed to fill a day. They are quiet walks, uncrowded stretches of shoreline, early mornings on the water and protected land that gives up more the longer you stand in it — which is a fair description of [what living here is actually like](/blog/what-its-really-like-living-in-hobe-sound-florida).`,
     faqs: [
-      { q: "What are the hidden gems in Hobe Sound, Florida?", a: "Peck Lake, where boats anchor in the Intracoastal and you can walk across the barrier island to an undeveloped ocean beach; the sand pine scrub trails at Jonathan Dickinson and the wildlife refuge mainland tract; the Loxahatchee River at first light by kayak; the quieter refuge shoreline; the Bridge Road district on a weekday morning; and sunrise over the Intracoastal." },
+      { q: "What are the lesser-known places in Hobe Sound, Florida?", a: "Peck Lake, where boats anchor in the Intracoastal and you can walk across the barrier island to an undeveloped ocean beach; the sand pine scrub trails at Jonathan Dickinson and the wildlife refuge mainland tract; the Loxahatchee River at first light by kayak; the quieter refuge shoreline; the Bridge Road district on a weekday morning; and sunrise over the Intracoastal." },
       { q: "What is Peck Lake in Hobe Sound?", a: "A stretch of the Intracoastal Waterway where boats anchor off the spoil islands, and where you can go ashore and walk directly across the barrier island to an undeveloped ocean beach — undeveloped because the land behind it is protected. There is decent nearshore snorkelling by local standards. It is busy on good weekends and often near-empty midweek." },
       { q: "When should you visit Blowing Rocks Preserve?", a: "At high tide with an easterly swell running, water forces up through the blowholes in the limestone. At low tide the ledges, pools and undercuts are exposed and the rock formations are best seen. Arriving at slack water on a flat day and concluding the site is overrated is the standard first-visit mistake — check a tide table first." },
       { q: "Where can you hike in Hobe Sound away from crowds?", a: "The sand pine scrub trails on the drier side of Jonathan Dickinson State Park, and the mainland tract of the Hobe Sound National Wildlife Refuge. Florida scrub is among the more threatened habitats in the country and holds species found nowhere else, but it looks unremarkable to an untrained eye, which is why the trails stay empty. Go early, carry water and expect little shade." },
@@ -25939,7 +25939,7 @@ Travel time varies significantly depending on whether the home sits near I-95, F
 
 Port St. Lucie reads as a suburban city, but it also holds riverfront parks, preserves and natural areas. The North Fork of the St. Lucie River offers paddling, fishing and wildlife watching on water that is genuinely wild and permanently protected from development.
 
-The Port District includes public riverfront access, the Oxbow Eco-Center protects 225 acres along the North Fork, and the Port St. Lucie Botanical Gardens occupies another 21 acres on the river. Together they are a different city from the residential and commercial corridors — see our [hidden gems guide](/blog/hidden-gems-in-port-st-lucie-florida).
+The Port District includes public riverfront access, the Oxbow Eco-Center protects 225 acres along the North Fork, and the Port St. Lucie Botanical Gardens occupies another 21 acres on the river. Together they are a different city from the residential and commercial corridors — see our [guide to quieter spots](/blog/hidden-gems-in-port-st-lucie-florida).
 
 ## Growth Creates Opportunities and Trade-Offs
 
@@ -26342,7 +26342,7 @@ Public access points and parks let you explore stretches by kayak or canoe. Depe
 
 Before paddling, confirm current launch access, park hours, weather and water conditions, required safety equipment, distance and current, and the fishing and boating rules. Early mornings are cooler and usually calmer.
 
-Covered in more depth in our [hidden gems guide](/blog/hidden-gems-in-port-st-lucie-florida), along with the rest of the city's nature.
+Covered in more depth in our [local favorites guide](/blog/hidden-gems-in-port-st-lucie-florida), along with the rest of the city's nature.
 
 ## Visit The Port District
 
@@ -27006,14 +27006,14 @@ The useful comparison is between the complete monthly and annual cost of specifi
     slug: 'hidden-gems-in-port-st-lucie-florida',
     citySlug: 'port-st-lucie',
     cityName: 'Port St. Lucie',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Port St. Lucie, Florida",
-    metaTitle: "Hidden Gems in Port St. Lucie, Florida",
-    metaDescription: "Beyond the subdivisions — local hidden gems in Port St. Lucie, Florida, from the North Fork aquatic preserve and the Riverwalk Boardwalk to Savannas Preserve and the Botanical Gardens.",
-    primaryKeyword: "hidden gems in Port St. Lucie Florida",
+    seoTitle: "Local Favorites in Port St. Lucie, Florida",
+    metaTitle: "Local Favorites in Port St. Lucie, Florida",
+    metaDescription: "Beyond the subdivisions — local favorites in Port St. Lucie, Florida, from the North Fork aquatic preserve and the Riverwalk Boardwalk to Savannas Preserve and the Botanical Gardens.",
+    primaryKeyword: "local favorites in Port St. Lucie Florida",
     secondaryKeywords: ["Port St. Lucie secret spots", "free things to do in PSL", "Savannas Preserve State Park"],
-    h1: "Hidden Gems in Port St. Lucie, Florida",
+    h1: "Local Favorites in Port St. Lucie, Florida",
     heroImage: '/images/port-st-lucie/stock-mangrove-boardwalk.jpg',
     heroImageCredit: 'Photo by Sebastian Jacobsen / Unsplash',
     body: `Port St. Lucie is usually associated with subdivisions, new construction and large commercial corridors. That is not wrong, but it misses the rivers, wetlands, preserves, trails and smaller public spaces spread through the city and the land around it.
@@ -27140,7 +27140,7 @@ The river, the wetlands, the preserves, the gardens and the smaller public parks
 
 Most are free or close to it, but access, programmes and conditions change. Check current information, respect protected habitat, and leave each place as you found it.`,
     faqs: [
-      { q: "What are the hidden gems in Port St. Lucie?", a: "The North Fork of the St. Lucie River and its aquatic preserve, the 4,300-foot Riverwalk Boardwalk, The Preserve at The Port District, Savannas Preserve State Park, the Oxbow Eco-Center, the Botanical Gardens, Pioneer Park and Veterans Park at Rivergate. Most are free or close to it, and most are invisible from the main roads." },
+      { q: "What are the lesser-known places in Port St. Lucie?", a: "The North Fork of the St. Lucie River and its aquatic preserve, the 4,300-foot Riverwalk Boardwalk, The Preserve at The Port District, Savannas Preserve State Park, the Oxbow Eco-Center, the Botanical Gardens, Pioneer Park and Veterans Park at Rivergate. Most are free or close to it, and most are invisible from the main roads." },
       { q: "Can you kayak in Port St. Lucie?", a: "Yes — the North Fork of the St. Lucie River is the main draw, reached through public launches and parks. Confirm launch access, park hours, weather and water conditions, tide and current, your intended distance, required safety equipment and the boating and fishing rules before going. Early mornings are cooler and usually calmer. Note that a canal behind a house is not automatically navigable or publicly accessible." },
       { q: "What is Savannas Preserve State Park?", a: "More than 6,000 acres of freshwater marsh, wet prairie and surrounding habitat running more than 10 miles from the Fort Pierce area toward Jensen Beach — the largest and most intact remaining portion of Florida's historic east coast savannas. It offers hiking, cycling, horseback riding, paddling and wildlife watching, though it has had construction-related closures, so check current alerts first." },
       { q: "Are there free things to do in Port St. Lucie?", a: "Most of the city's best natural places are free or inexpensive: the Riverwalk Boardwalk, the parks and boardwalks of The Port District, the smaller riverfront access points, and the city's trail network. Tradition Square's markets and events are generally free to attend. Access and programmes change, so check current information." },
@@ -27346,7 +27346,7 @@ It matters because Port St. Lucie has historically had very little waterfront di
 
 The Port District officially opened as a public destination in 2024 and already holds Pioneer Park, the Riverwalk Boardwalk, an event lawn, an overwater stage, kayak access, conservation areas and riverfront gathering space. Development within it continues.
 
-Until The Grove opens you can still walk the river, use the parks and boardwalks, and go to public events — covered in our [hidden gems guide](/blog/hidden-gems-in-port-st-lucie-florida). Distinguish between what is open today and what is still under construction.
+Until The Grove opens you can still walk the river, use the parks and boardwalks, and go to public events — covered in our [guide to lesser-known spots](/blog/hidden-gems-in-port-st-lucie-florida). Distinguish between what is open today and what is still under construction.
 
 ## St. Lucie West
 
@@ -28301,7 +28301,7 @@ We do not promise drive times, parking, water conditions, hours or business avai
 
 Tequesta's best outdoor life is not one headline attraction. It is the ability to choose between sunset water, a beach-and-limestone morning, a small Village park, and real wild Florida without losing the Village rhythm.
 
-If you are wondering what that looks like day to day, start with [what it is really like to live in Tequesta](/blog/what-its-really-like-living-in-tequesta-florida), the [local guide to Tequesta](/blog/local-guide-to-tequesta-florida) and our look at [hidden gems in Tequesta](/blog/hidden-gems-in-tequesta-florida).
+If you are wondering what that looks like day to day, start with [what it is really like to live in Tequesta](/blog/what-its-really-like-living-in-tequesta-florida), the [local guide to Tequesta](/blog/local-guide-to-tequesta-florida) and our look at [local favorites in Tequesta](/blog/hidden-gems-in-tequesta-florida).
 
 > **Thinking about Tequesta?** [See the Tequesta community guide and homes](/communities/tequesta), or talk with our team about which part of the village fits your routine.`,
     faqs: [
@@ -28605,7 +28605,7 @@ What matters for cost is the type of home:
 
 ## Property Taxes in Tequesta: The Palm Beach–Martin County Distinction
 
-Start with the parcel's county. A Tequesta postal address and the incorporated Village of Tequesta are not always the same. Some properties with Tequesta in the address sit in Martin County, which changes the Property Appraiser, the taxing authorities and the millage. The [Palm Beach County Property Appraiser](https://pbcpao.gov/) and the [Martin County Property Appraiser](https://www.pamartinfl.gov/) each publish parcel records and millage data.
+Start with the parcel's county. A Tequesta postal address and the incorporated Village of Tequesta are not always the same. Some properties with Tequesta in the address sit in Martin County, which changes the Property Appraiser, the taxing authorities and the millage. The [Palm Beach County Property Appraiser](https://pbcpao.gov/) and the [Martin County Property Appraiser](https://www.pamartinfl.gov/) each publish property details and millage data.
 
 **Millage is a total, not a single rate.** Your bill adds the rates of every taxing authority for the parcel's tax district. For the Village of Tequesta's own operating rate, the Palm Beach County Property Appraiser's 2025 table lists 6.4595 mills (the rate the Village adopted in Resolution 18-25 for the fiscal year ending September 30, 2026), and its 2026 proposed-rate file shows the same figure as a proposal. That is only the Village's share. County, school and other district rates are added to reach the total, so use the Property Appraiser's [millage tables](https://pbcpao.gov/trim/hearings.htm) for the exact parcel. We have not printed an all-in Tequesta total because it depends on the tax district.
 
@@ -28713,14 +28713,14 @@ Retirees weighing the cost often point to Florida's lack of a state income tax. 
     slug: "hidden-gems-in-tequesta-florida",
     citySlug: 'tequesta',
     cityName: 'Tequesta',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in Tequesta, Florida: Local Favorites | DYNA",
-    metaTitle: "Hidden Gems in Tequesta, Florida: Local Favorites | DYNA",
+    seoTitle: "Local Favorites in Tequesta, Florida | DYNA",
+    metaTitle: "Local Favorites in Tequesta, Florida | DYNA",
     metaDescription: "Local favorites in and around Tequesta, Florida: arts, coffee, quiet parks, waterfront spots and nearby natural areas, with what to know before you go.",
-    primaryKeyword: "hidden gems in Tequesta Florida",
+    primaryKeyword: "local favorites in Tequesta Florida",
     secondaryKeywords: ["secret spots in Tequesta","Tequesta local favorites","unique things to do in Tequesta","Tequesta hidden beaches","Tequesta art galleries","quiet parks near Tequesta"],
-    h1: "Hidden Gems in Tequesta, Florida: Local Favorites Worth Discovering",
+    h1: "Local Favorites in Tequesta, Florida Worth Discovering",
     heroImage: '/images/jupiter/jupiter-lighthouse-dock-dusk-hero.webp',
     heroImageAlt: "The Jupiter Inlet Lighthouse on its point at dusk, across the water at the mouth of the Loxahatchee River",
     heroImageCaption: "The Jupiter Inlet Lighthouse at dusk, at the mouth of the Loxahatchee River in Jupiter, near Tequesta.",
@@ -28735,7 +28735,7 @@ One thing to sort out first, because it trips people up: "Tequesta" on a map or 
 
 Hours, fees and access change. Every entry says what to confirm before you go.
 
-## Quick-Reference Hidden Gems Table
+## Quick-Reference Table of Local Favorites
 
 | Place | Area | Best for |
 | --- | --- | --- |
@@ -28983,7 +28983,7 @@ Where a place sits affects how it fits into daily life. Homes near the village c
 
 *Hours, fees, access and operating status change. This guide is for general information, is not an endorsement of any business, and was checked on October 15, 2026. Confirm details with the operator or agency before you go.*`,
     faqs: [
-      { q: "What are the hidden gems in Tequesta, Florida?", a: "Local favorites include the Lighthouse ArtCenter on Tequesta Drive, independent cafés and restaurants, small Village parks such as Remembrance Park, Coral Cove Park on Beach Road, and nearby natural areas like Blowing Rocks Preserve, Riverbend Park and Hobe Mountain. Some are outside the Village, and this guide labels each one." },
+      { q: "Which places in Tequesta do locals love?", a: "Local favorites include the Lighthouse ArtCenter on Tequesta Drive, independent cafés and restaurants, small Village parks such as Remembrance Park, Coral Cove Park on Beach Road, and nearby natural areas like Blowing Rocks Preserve, Riverbend Park and Hobe Mountain. Some are outside the Village, and this guide labels each one." },
       { q: "Where is Blowing Rocks Preserve?", a: "On Jupiter Island in Martin County, north of Tequesta. It is a Nature Conservancy preserve, so it is not inside the Village. The Conservancy lists daily hours, free parking, and no lifeguards. Check its page for current hours, admission and conditions." },
       { q: "Is Coral Cove Park in Tequesta?", a: "Yes. Coral Cove Park is a Palm Beach County park at 1600 Beach Road in Tequesta. The County lists beach and Intracoastal frontage, parking, restrooms, showers and a snorkeling listing. Check beach conditions and follow lifeguard guidance before you go." },
       { q: "Are Blue Pointe and Tiki 52 in the Village of Tequesta?", a: "They use Tequesta mailing addresses, but their SE Federal Highway addresses point to Martin County rather than the incorporated Village. Confirm the municipality for any specific parcel, and confirm hours before visiting." },
@@ -29021,7 +29021,7 @@ Where a place sits affects how it fits into daily life. Homes near the village c
       { kind: 'tequesta-fit-selector', beforeSection: 'Five Things to Verify Before Choosing' },
       { kind: 'inline-magnet', beforeSection: 'Five Things to Verify Before Choosing' },
     ],
-    body: `Anyone shopping Tequesta is probably shopping its neighbors too, and the neighbors are not the same kind of place. Tequesta is an incorporated village. Jupiter is a town, Palm Beach Gardens is a city, Hobe Sound is not a municipality at all, and some of the names buyers use, such as Jupiter Island and Jupiter Inlet Colony, are separate towns that are easy to confuse. That structure matters because it decides who provides services, who issues permits and which county's records apply.
+    body: `Anyone shopping Tequesta is probably shopping its neighbors too, and the neighbors are not the same kind of place. Tequesta is an incorporated village. Jupiter is a town, Palm Beach Gardens is a city, Hobe Sound is not a municipality at all, and some of the names buyers use, such as Jupiter Island and Jupiter Inlet Colony, are separate towns that are easy to confuse. That structure matters because it decides who provides services, who issues permits and which county's rules apply.
 
 This page is a decision guide, not a set of city profiles. It compares by what changes your search, and it ends with what to verify on a specific home. We do not print prices, drive times or rankings, because they depend on the property and change over time.
 
@@ -29076,7 +29076,7 @@ For a Tequesta buyer, the comparison comes down to county and coastline: Jupiter
 
 ## Tequesta vs. Stuart and Palm City
 
-Stuart is a city and the Martin County seat, with a historic downtown, around the St. Lucie River. Palm City is an unincorporated community beside it, not a municipality. Both are in Martin County, so a move from Tequesta changes the county records, Property Appraiser and service providers, and it moves your daily center of gravity north.
+Stuart is a city and the Martin County seat, with a historic downtown, around the St. Lucie River. Palm City is an unincorporated community beside it, not a municipality. Both are in Martin County, so a move from Tequesta changes the county, Property Appraiser and service providers, and it moves your daily center of gravity north.
 
 The comparison is largely about setting: the St. Lucie River and a walkable historic downtown in Stuart, versus Tequesta's Intracoastal and lower Loxahatchee frame. Verify county-specific items rather than assuming they match. See the [Stuart community guide](/communities/stuart), the [Palm City community guide](/communities/palm-city), and [Stuart vs. nearby cities](/blog/stuart-vs-nearby-cities).
 
@@ -29120,7 +29120,7 @@ If you are narrowing between the village and its neighbors, our [neighborhood gu
 *Boundaries, rules and costs change. This guide is for general information, is not tax, legal, insurance or financial advice, and was checked on October 16, 2026. Verify jurisdiction and county, tax, exemption and portability specifics with the relevant Property Appraiser, and insurance and flood details with a licensed agent.*`,
     faqs: [
       { q: "Tequesta or Jupiter: which is better?", a: "Neither is better in general. Jupiter is a larger town with a bigger commercial base, and Tequesta is a smaller village with its own services. Costs and conditions vary by parcel, so compare specific homes rather than assuming one town is cheaper." },
-      { q: "How does Hobe Sound compare to Tequesta?", a: "Hobe Sound is an unincorporated community in Martin County, not a municipality, so county records, the Property Appraiser and services differ from Palm Beach County. The separate Town of Jupiter Island is next to it. Confirm the jurisdiction for any property." },
+      { q: "How does Hobe Sound compare to Tequesta?", a: "Hobe Sound is an unincorporated community in Martin County, not a municipality, so the Property Appraiser and services differ from Palm Beach County. The separate Town of Jupiter Island is next to it. Confirm the jurisdiction for any property." },
       { q: "What is the difference between Jupiter Island and Jupiter Inlet Colony?", a: "They are separate towns in different counties. Jupiter Island is in Martin County, and Jupiter Inlet Colony is a very small town in Palm Beach County beside Jupiter Inlet. Neither is the same as Jupiter or Hobe Sound." },
       { q: "Is a Tequesta address always in the Village of Tequesta?", a: "No. A Tequesta mailing address and the incorporated Village boundary are not necessarily the same, and some properties are in Martin County. Check the Property Appraiser records for the parcel." },
       { q: "How does Palm Beach Gardens compare to Tequesta?", a: "Palm Beach Gardens is a larger city of many master-planned and golf communities with community-level associations, while Tequesta is a smaller village where structures vary by property. Compare actual listings rather than assuming one gives more for the money." },
@@ -29265,7 +29265,7 @@ Where Blue Pointe is about the pool and the crowd, Tiki 52 is about the marina. 
 
 ## Breakfast, Coffee, and Casual Lunch
 
-The Tequesta Drive area around Gallery Square North is where the morning happens. Pair any of these with the Lighthouse ArtCenter, which we cover in our [hidden gems guide](/blog/hidden-gems-in-tequesta-florida).
+The Tequesta Drive area around Gallery Square North is where the morning happens. Pair any of these with the Lighthouse ArtCenter, which we cover in our [local favorites guide](/blog/hidden-gems-in-tequesta-florida).
 
 ### Gallery Grille
 
@@ -29730,7 +29730,7 @@ Before comparing neighborhoods, settle which government the property is in. The 
 | Village of Tequesta | A separate municipality north of the Town. | Its own council, police, zoning and permitting. |
 | Town of Jupiter Inlet Colony | A separate municipality at the south end of Jupiter Island, per [its website](https://www.jupiterinletcolony.gov/). | Its own commission, police, permitting and beach rules. |
 
-To check a parcel, use the Town's [2025 Zoning Map](https://www.jupiter.fl.us/DocumentCenter/View/17996/2025-Zoning-Map), the County's [boundary maps](https://discover.pbc.gov/pzb/Maps/Boundary-Maps.aspx), or the parcel record at the [Palm Beach County Property Appraiser](https://pbcpao.gov/index.htm), which lists its taxing authorities. The Town's [Neighborhoods Map](https://www.jupiter.fl.us/DocumentCenter/View/35826/Neighborhoods-Map-2025-Centennial), published for its 2025 centennial, is a good orientation to named areas inside the Town, and only that. "Verify the jurisdiction for this address" is the first line of every section below, because taxes, services, permits, flood programs and rules all follow from it.
+To check a parcel, use the Town's [2025 Zoning Map](https://www.jupiter.fl.us/DocumentCenter/View/17996/2025-Zoning-Map), the County's [boundary maps](https://discover.pbc.gov/pzb/Maps/Boundary-Maps.aspx), or the property search at the [Palm Beach County Property Appraiser](https://pbcpao.gov/index.htm), which lists its taxing authorities. The Town's [Neighborhoods Map](https://www.jupiter.fl.us/DocumentCenter/View/35826/Neighborhoods-Map-2025-Centennial), published for its 2025 centennial, is a good orientation to named areas inside the Town, and only that. "Verify the jurisdiction for this address" is the first line of every section below, because taxes, services, permits, flood programs and rules all follow from it.
 
 ## Abacoa
 
@@ -30023,7 +30023,7 @@ These are outside the Town of Jupiter. We give no travel times; each is in a dif
 - **[Loggerhead Marinelife Center](https://marinelife.org/)**, Juno Beach. A sea turtle hospital and education center with exhibits and guided tours, on its own schedule.
 - **[Jonathan Dickinson State Park](https://www.floridastateparks.org/parks-and-trails/jonathan-dickinson-state-park)**, Hobe Sound, Martin County. The largest state park in southeast Florida, with trails, paddling on the river and ranger programs. Fees and hours are on the state parks site.
 
-For more Jupiter, read [what living in Jupiter is really like](/blog/what-its-really-like-living-in-jupiter-florida), the [local guide](/blog/local-guide-to-jupiter-florida) and our [hidden gems](/blog/hidden-gems-in-jupiter-florida).`,
+For more Jupiter, read [what living in Jupiter is really like](/blog/what-its-really-like-living-in-jupiter-florida), the [local guide](/blog/local-guide-to-jupiter-florida) and our [quieter finds](/blog/hidden-gems-in-jupiter-florida).`,
     faqs: [
       {
         q: "Where is Jupiter's designated dog-friendly beach area?",
@@ -30511,7 +30511,7 @@ A full budget for one property is more useful than any citywide cost-of-living a
       { q: "Can a listing's current property-tax bill predict my future bill?", a: "Not reliably. The bill reflects the current owner's assessment and exemptions. The Palm Beach County Property Appraiser's tax calculator estimates a bill from the price you are contemplating and whether you intend to homestead; confirm the result and your eligibility with the Appraiser and a qualified tax professional." },
       { q: 'How do Homestead Exemption and Save Our Homes work?', a: 'An owner who makes a property a permanent residence may be eligible for a homestead exemption that reduces its taxable value, with an application deadline of March 1. Once a homestead is established, Save Our Homes limits annual increases in assessed value under Florida law. Eligibility, amounts and timing are set by the state and county; the Florida Department of Revenue and the Property Appraiser are the sources.' },
       { q: 'Is flood coverage included in a standard homeowners policy?', a: 'Generally not. Flood coverage is usually a separate policy. Whether it is required depends on the property and the lender, and whether it is appropriate is a question for a licensed insurance professional. The FEMA Map Service Center gives the flood zone for the parcel.' },
-      { q: 'What association and condo documents should I review before making an offer?', a: 'The current budget and fee schedule, what the dues include and exclude, reserve funding and any current or pending assessments, insurance responsibility and deductible allocation, the rules on rentals, pets, parking, exterior changes, docks, boats and generators, any club obligations the documents identify, and any CDD assessment on the parcel record.' },
+      { q: 'What association and condo documents should I review before making an offer?', a: 'The current budget and fee schedule, what the dues include and exclude, reserve funding and any current or pending assessments, insurance responsibility and deductible allocation, the rules on rentals, pets, parking, exterior changes, docks, boats and generators, any club obligations the documents identify, and any CDD assessment on the tax bill.' },
       { q: 'When should I request insurance quotes for a Jupiter property?', a: 'During the inspection period, for the exact property, with the roof, wind-mitigation and four-point documentation the insurer asks for. Written quotes in hand before the contingency expires let you decide on real numbers rather than estimates.' },
     ],
     internalLinks: ['pros-and-cons-of-living-in-jupiter-florida', 'best-neighborhoods-in-jupiter-florida', 'jupiter-vs-nearby-cities', 'what-its-really-like-living-in-jupiter-florida'],
@@ -30525,13 +30525,13 @@ A full budget for one property is more useful than any citywide cost-of-living a
     slug: 'hidden-gems-in-jupiter-florida',
     citySlug: 'jupiter',
     cityName: 'Jupiter',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: 'Hidden Gems in Jupiter, Florida: Lesser-Known Parks, Trails & Waterfront Stops',
-    metaTitle: 'Hidden Gems in Jupiter, Florida: Lesser-Known Parks, Trails & Waterfront Stops',
+    seoTitle: 'Local Favorites in Jupiter, Florida: Lesser-Known Parks, Trails & Waterfront Stops',
+    metaTitle: 'Local Favorites in Jupiter, Florida: Lesser-Known Parks, Trails & Waterfront Stops',
     metaDescription:
       'Explore lesser-known public places in and near Jupiter, Florida, with practical notes on access, trail conditions, wildlife, history, and official resources.',
-    primaryKeyword: 'hidden gems in Jupiter Florida',
+    primaryKeyword: 'local favorites in Jupiter Florida',
     secondaryKeywords: [
       'Jupiter Florida parks and trails',
       'Jupiter Ridge Natural Area',
@@ -30539,7 +30539,7 @@ A full budget for one property is more useful than any citywide cost-of-living a
       'Riverbend Park Jupiter',
       'things to do near Jupiter Florida',
     ],
-    h1: 'Hidden Gems in Jupiter, Florida',
+    h1: 'Local Favorites in Jupiter, Florida',
     heroImage: '/images/jupiter/jupiter-sea-grape-path-hero.webp',
     heroImageAlt: 'A sandy footpath between tall sea grape hedges opening onto the blue water of the Jupiter Inlet, with the red Jupiter Inlet Lighthouse small on the far shore under a partly cloudy sky',
     heroImageCaption: 'A sea grape path to the water near the Jupiter Inlet, the lighthouse on the far shore.',
@@ -30659,7 +30659,7 @@ Manatees, dolphins, wading birds and sea turtles use the inlet, the river and th
 Six of these eight are in Jupiter or carry a Jupiter address; Coral Cove and Blowing Rocks are neighbors worth the short drive. For the areas around them, see the [neighborhood guide](/blog/best-neighborhoods-in-jupiter-florida); for how the town fits together, the [local guide](/blog/local-guide-to-jupiter-florida); and for what living here is like day to day, [what living in Jupiter is really like](/blog/what-its-really-like-living-in-jupiter-florida).`,
     faqs: [
       { q: 'What are some lesser-known public places in Jupiter, Florida?', a: 'Jupiter Ridge Natural Area, the DuBois Pioneer Home at DuBois Park, Sawfish Bay Park, Riverbend Park, the River Center at Burt Reynolds Park, and the trails of the Jupiter Inlet Lighthouse Outstanding Natural Area. Each has an official page with hours, rules and conditions to check before visiting.' },
-      { q: 'Which hidden-gem stops are in Jupiter versus nearby?', a: 'Jupiter Ridge, DuBois Park, Sawfish Bay Park, Burt Reynolds Park and the lighthouse natural area are in Jupiter; Riverbend Park carries a Jupiter address in unincorporated Palm Beach County. Coral Cove Park is in Tequesta, and Blowing Rocks Preserve is on Jupiter Island in Hobe Sound, Martin County.' },
+      { q: 'Which of these stops are in Jupiter versus nearby?', a: 'Jupiter Ridge, DuBois Park, Sawfish Bay Park, Burt Reynolds Park and the lighthouse natural area are in Jupiter; Riverbend Park carries a Jupiter address in unincorporated Palm Beach County. Coral Cove Park is in Tequesta, and Blowing Rocks Preserve is on Jupiter Island in Hobe Sound, Martin County.' },
       { q: 'Where can I find current beach and water conditions near Jupiter?', a: "Palm Beach County Parks publishes daily beach conditions and lifeguard information for its beaches, including Coral Cove, and flies condition flags from the lifeguard towers. Check the County's beach conditions page before you go and the flag and conditions board when you arrive." },
       { q: 'What should I know before visiting Jupiter Ridge Natural Area?', a: "It is a Palm Beach County natural area on US-1 in Jupiter with a short paved trail, two longer sandy trails, a boardwalk and an observation platform. Shade is limited, trail conditions change after rain, and hours and access are set by the County's Environmental Resources Management department, so check its page first." },
       { q: 'Can I see manatees near Jupiter?', a: 'Manatees use the inlet, the river and the Intracoastal, and they are sometimes visible from docks and shorelines, but sightings are never guaranteed. If you see one, observe from a distance and do not touch, feed, pursue or disturb it. The Florida Fish and Wildlife Conservation Commission publishes viewing guidelines.' },
@@ -30849,7 +30849,7 @@ Condominium documents, reserves and assessments where the property is a condomin
 
 ### What changes with the exact address
 
-The Village of Tequesta sits across the Loxahatchee River and the inlet from much of Jupiter, with its own government, code and permitting. Some addresses north of the river carry Jupiter mail and some carry Tequesta mail, under different governments; the parcel record settles it. The Village's residential areas run along the river and the Intracoastal, with a small commercial core.
+The Village of Tequesta sits across the Loxahatchee River and the inlet from much of Jupiter, with its own government, code and permitting. Some addresses north of the river carry Jupiter mail and some carry Tequesta mail, under different governments; the Property Appraiser settles it. The Village's residential areas run along the river and the Intracoastal, with a small commercial core.
 
 ### What to test in person
 
@@ -31014,7 +31014,7 @@ Whichever places are on your list, the decision is made at one address in each, 
     },
     body: `Jupiter does not have one traditional downtown where the restaurants line up. Its food and drink are spread across several distinct areas: Love Street and the Jupiter Inlet; Harbourside Place and the Riverwalk; the A1A corridor through Inlet Village, with its casual seafood; Abacoa; and Indiantown Road and inland Jupiter. Knowing which district you are heading to matters more than any single name on the list.
 
-This guide is built on what each operator says about itself, with its official link. Hours, events, reservations, parking, dockage, menus, age policies and pet rules change, so use the link before you go rather than the sentence here. It makes no claims about waits, crowds, views or what any place is like on a given night. For the rest of a day out, see the [things to do guide](/blog/best-things-to-do-in-jupiter-florida); for the parks and trails, the [hidden gems guide](/blog/hidden-gems-in-jupiter-florida).
+This guide is built on what each operator says about itself, with its official link. Hours, events, reservations, parking, dockage, menus, age policies and pet rules change, so use the link before you go rather than the sentence here. It makes no claims about waits, crowds, views or what any place is like on a given night. For the rest of a day out, see the [things to do guide](/blog/best-things-to-do-in-jupiter-florida); for the parks and trails, the [guide to quieter spots](/blog/hidden-gems-in-jupiter-florida).
 
 ## Love Street and the Jupiter Inlet
 
@@ -31922,7 +31922,7 @@ A lot of the public side of daily life here is municipal, and the City's own pag
 - **[Sandhill Crane Golf Club](https://www.pbgfl.com/506/Golf).** The City's public course, with a par-3 course and a restaurant open to the public.
 - **[Special events](https://www.pbgfl.com/events)** and the Recreation Department's program listings, for what is scheduled in a given month.
 
-For a fuller list of places, see the [things to do](/blog/best-things-to-do-in-palm-beach-gardens-florida) and [hidden gems](/blog/hidden-gems-in-palm-beach-gardens-florida) guides.
+For a fuller list of places, see the [things to do](/blog/best-things-to-do-in-palm-beach-gardens-florida) and [local favorites](/blog/hidden-gems-in-palm-beach-gardens-florida) guides.
 
 ## The seasons, as the weather service defines them
 
@@ -32089,7 +32089,7 @@ Ninety-five is the number to hold onto. Most homes in Frenchman's Creek are not 
 
 ## Newer master-planned housing: Alton
 
-[Alton](/communities/alton), south of Donald Ross Road and east of I-95, is the City's newest large neighborhood. City records describe it as a 681-acre planned community development with residential neighborhoods, a Town Center District and a Biotech District, and its builder, Kolter Homes, describes a walkable street layout with townhomes and single-family homes, parks, courts and a resident club, with [Alton Town Center](https://www.altontowncenter.com/location-and-contact), 5320 Donald Ross Road, at its edge. The housing is recent, which is a fact about construction date, not a promise about insurance pricing; the insurer prices the roof, the openings and the parcel, and the quote is the only number that counts.
+[Alton](/communities/alton), south of Donald Ross Road and east of I-95, is the City's newest large neighborhood. The City describes it as a 681-acre planned community development with residential neighborhoods, a Town Center District and a Biotech District, and its builder, Kolter Homes, describes a walkable street layout with townhomes and single-family homes, parks, courts and a resident club, with [Alton Town Center](https://www.altontowncenter.com/location-and-contact), 5320 Donald Ross Road, at its edge. The housing is recent, which is a fact about construction date, not a promise about insurance pricing; the insurer prices the roof, the openings and the parcel, and the quote is the only number that counts.
 
 Whether a specific Alton parcel carries a non-ad valorem assessment is answered by its tax record, not by this page. The Property Appraiser explains [non-ad valorem assessments](https://pbcpao.gov/non-ad-valorem.htm), and each parcel's Notice of Proposed Property Taxes lists any that apply.
 
@@ -32279,7 +32279,7 @@ The open land that surrounds the City is mostly Palm Beach County's, run by its 
 - **[Karen T. Marcus Sandhill Crane Access Park](https://discover.pbc.gov/erm/NaturalAreas/Loxahatchee-Slough.aspx)**, 8175 PGA Boulevard, is the Slough's eastern gateway, with an observation tower and the Jeaga Wildways multi-use trail along the C-18 Canal. The **kayak and canoe launch** at 8311 PGA Boulevard puts paddlers on a two-mile one-way trail through the natural area.
 - **[Frenchman's Forest Natural Area](https://discover.pbc.gov/erm/NaturalAreas/Frenchmans-Forest.aspx)**, 12201 Prosperity Farms Road, on the City's eastern side, is 172 acres with a paved 0.4-mile trail, three sandy trails, a boardwalk through cypress swamp and an observation platform over tidal swamp, open sunrise to sunset.
 
-Two cautions. Hours, trail closures and water levels are on each County page, and these are natural areas rather than parks: no lifeguards, no concessions, and the Slough's paddle trail depends on water conditions. And a Palm Beach Gardens address on a County site does not settle whether the parcel is inside the City line; for an activities guide it does not need to, since the County runs them either way. The [hidden gems guide](/blog/hidden-gems-in-palm-beach-gardens-florida) goes further into each.
+Two cautions. Hours, trail closures and water levels are on each County page, and these are natural areas rather than parks: no lifeguards, no concessions, and the Slough's paddle trail depends on water conditions. And a Palm Beach Gardens address on a County site does not settle whether the parcel is inside the City line; for an activities guide it does not need to, since the County runs them either way. The [local favorites guide](/blog/hidden-gems-in-palm-beach-gardens-florida) goes further into each.
 
 ## Scenes from Palm Beach Gardens
 
@@ -32608,7 +32608,7 @@ None of those is better than the others. One of them is yours. If it is the firs
           { label: 'What is the full monthly and annual carrying cost beyond principal and interest?', detail: 'Property taxes as they will be assessed for you, homeowners and flood insurance quotes, association dues, any club obligation, district assessments, utilities and the maintenance this particular house needs.' },
           { label: 'Which association documents, budgets, reserves, rules and assessments apply?', detail: 'Declaration, bylaws, rules, current budget, reserve study, recent minutes, pending or recent special assessments and any litigation. A master association may sit above the neighborhood one.' },
           { label: 'Is membership required, optional, transferable or subject to approval?', detail: 'Where a community has a club: the category attached to this property, joining and annual costs, minimums, capital or transfer charges, and what happens on resale.' },
-          { label: 'Which municipality, utilities, service providers and taxing authorities apply to this parcel?', detail: 'A Palm Beach Gardens mailing address does not settle it. Confirm from the parcel record and the County boundary maps.' },
+          { label: 'Which municipality, utilities, service providers and taxing authorities apply to this parcel?', detail: 'A Palm Beach Gardens mailing address does not settle it. Confirm with the Property Appraiser and the County boundary maps.' },
           { label: 'What does the route feel like at the times I will actually use it?', detail: 'Work, school, errands, medical appointments, the airport and the beach, driven at your hours, with the gate and guest-entry procedure included.' },
           { label: 'What are the current roof, opening-protection, flood, drainage and insurance facts?', detail: 'Roof age and type, wind-mitigation documentation, the FEMA flood zone and any elevation information, how the lot drains, and written quotes obtained during the inspection period.' },
           { label: 'Which amenities are included, optional, restricted or governed by separate agreements?', detail: 'Pools, fitness, courts, marinas, golf and dining can each sit under a different owner, a different fee and a different set of access rules.' },
@@ -32856,7 +32856,7 @@ For a condominium building of three or more habitable stories, add the milestone
 
 The tax figure on a listing reflects that parcel's current tax record: the current owner's assessed value, exemptions and the millage for that year. It is a historical fact about the seller's bill, not a reliable forecast of the next owner's.
 
-For a forecast, use the official tool. The Palm Beach County Property Appraiser publishes a [property tax calculator](https://pbcpao.gov/Property/TaxCalculator) for exactly this. Search for the property, open the calculator from its record, enter the price you intend to pay and whether you expect to homestead it, and it returns an estimate built on current millage. The Appraiser's [residential guidance](https://pbcpao.gov/departments/residential.htm) explains how residential property is valued. Non-ad valorem assessments, including district charges where a community has them, appear on the same bill and should be read from the parcel record rather than assumed.
+For a forecast, use the official tool. The Palm Beach County Property Appraiser publishes a [property tax calculator](https://pbcpao.gov/Property/TaxCalculator) for exactly this. Search for the property, open the calculator from its record, enter the price you intend to pay and whether you expect to homestead it, and it returns an estimate built on current millage. The Appraiser's [residential guidance](https://pbcpao.gov/departments/residential.htm) explains how residential property is valued. Non-ad valorem assessments, including district charges where a community has them, appear on the same bill and should be read from the tax bill rather than assumed.
 
 Three terms you will meet, each rule-based and eligibility-dependent:
 
@@ -32923,7 +32923,7 @@ Fill one of these in for each property you are comparing, from documents and quo
 | Cost category | What to verify for this property |
 |---|---|
 | Purchase and financing | Price, loan structure and closing costs, from a licensed lender |
-| Property taxes | The official parcel record and a County calculator estimate for your price and homestead scenario |
+| Property taxes | The official Property Appraiser page and a County calculator estimate for your price and homestead scenario |
 | Insurance | Actual written quotes, deductibles, and wind and flood needs for the exact address |
 | Association costs | HOA, condominium and master-association dues, reserves, and pending or recent assessments |
 | Club costs | Membership status, transfer terms, dues, required spending and assessments, where a club applies |
@@ -32970,13 +32970,13 @@ The useful question is not "What does Palm Beach Gardens cost?" It is "What will
     slug: 'hidden-gems-in-palm-beach-gardens-florida',
     citySlug: 'palm-beach-gardens',
     cityName: 'Palm Beach Gardens',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: 'Hidden Gems in Palm Beach Gardens, Florida: Trails, Natural Areas & Public Recreation',
-    metaTitle: 'Hidden Gems in Palm Beach Gardens, Florida: Trails, Natural Areas & Public Recreation',
+    seoTitle: 'Local Favorites in Palm Beach Gardens, Florida: Trails, Natural Areas & Public Recreation',
+    metaTitle: 'Local Favorites in Palm Beach Gardens, Florida: Trails, Natural Areas & Public Recreation',
     metaDescription:
       'A location-accurate guide to Palm Beach Gardens natural areas, public recreation and seasonal civic events, with the official County and City sources for access, conditions and rules.',
-    primaryKeyword: 'hidden gems in Palm Beach Gardens Florida',
+    primaryKeyword: 'local favorites in Palm Beach Gardens Florida',
     secondaryKeywords: [
       'Palm Beach Gardens natural areas',
       'Loxahatchee Slough Natural Area',
@@ -32984,7 +32984,7 @@ The useful question is not "What does Palm Beach Gardens cost?" It is "What will
       'Palm Beach Gardens trails',
       'Palm Beach Gardens recreation',
     ],
-    h1: 'Hidden Gems in Palm Beach Gardens, Florida',
+    h1: 'Local Favorites in Palm Beach Gardens, Florida',
     heroImage: '/images/palm-beach-gardens/gardens-mirasol-lake-reeds-hero.webp',
     heroImageAlt: 'A jet fountain in a lake with marsh grass along the far bank, live oaks and cabbage palms behind it and a mown lawn in the foreground, under a blue sky with scattered clouds, at Mirasol in Palm Beach Gardens',
     heroImageCaption: 'A lake at Mirasol, a planned community inside the City of Palm Beach Gardens. It is not one of the County natural areas described below.',
@@ -32994,7 +32994,7 @@ The useful question is not "What does Palm Beach Gardens cost?" It is "What will
     showMarketTrends: true,
     marketTrendsCaption: 'Live list-market data from the local MLS, shown as the data provider publishes it. It describes current market conditions, not what any park or trail is like.',
     editorial: {
-      eyebrow: 'Palm Beach Gardens · Hidden Gems',
+      eyebrow: 'Palm Beach Gardens · Local Favorites',
       deck: 'A location-accurate guide to Palm Beach Gardens natural areas, public recreation, seasonal civic events, and nearby outdoor options, with official sources for access, conditions, and rules.',
       heroLayout: 'split',
       heroTone: 'guide',
@@ -33014,7 +33014,7 @@ The useful question is not "What does Palm Beach Gardens cost?" It is "What will
     },
     body: `Palm Beach Gardens is widely associated with golf communities, retail, and master-planned development, but Palm Beach County manages several natural areas within the city and nearby. The useful question is not which place is "secret." It is which setting, trail condition, access point, and recreation option fits the day you have planned.
 
-"Hidden gems" here means underexplored public places and practical local resources, not private knowledge. Every place below is public, every claim about it comes from the County or the City, and each section links to the official page, because access, trail conditions, closures and hours change. The County's [natural-areas page](https://discover.pbc.gov/erm/pages/natural-areas.aspx) explains how its preserves are managed and the rules that apply on them. For how the city is laid out, read the [local guide](/blog/local-guide-to-palm-beach-gardens-florida); for the wider list of things to do, read [best things to do in Palm Beach Gardens](/blog/best-things-to-do-in-palm-beach-gardens-florida).
+"Local favorites" here means underexplored public places and practical local resources, not private knowledge. Every place below is public, every claim about it comes from the County or the City, and each section links to the official page, because access, trail conditions, closures and hours change. The County's [natural-areas page](https://discover.pbc.gov/erm/pages/natural-areas.aspx) explains how its preserves are managed and the rules that apply on them. For how the city is laid out, read the [local guide](/blog/local-guide-to-palm-beach-gardens-florida); for the wider list of things to do, read [best things to do in Palm Beach Gardens](/blog/best-things-to-do-in-palm-beach-gardens-florida).
 
 ## Loxahatchee Slough Natural Area
 
@@ -33261,7 +33261,7 @@ Each area below is examined with those same questions. None is ranked, and nothi
 
 ## Palm Beach Gardens and Jupiter
 
-Start with the boundary. A Palm Beach Gardens mailing address can sit in the City or in unincorporated Palm Beach County, and a Jupiter mailing area can include the Town of Jupiter, Tequesta, Jupiter Inlet Colony and unincorporated Palm Beach County. The parcel record and the County's boundary maps settle which applies, and the answer decides the taxing authorities, the permitting office and the service providers.
+Start with the boundary. A Palm Beach Gardens mailing address can sit in the City or in unincorporated Palm Beach County, and a Jupiter mailing area can include the Town of Jupiter, Tequesta, Jupiter Inlet Colony and unincorporated Palm Beach County. The Property Appraiser and the County's boundary maps settle which applies, and the answer decides the taxing authorities, the permitting office and the service providers.
 
 Then compare the property formats by address. Both places include detached homes, attached homes, condominiums and community-governed neighborhoods, and the governing documents differ by community rather than by town. In Palm Beach Gardens, many communities have their own association and some attach a club, so the [neighborhoods guide](/blog/best-neighborhoods-in-palm-beach-gardens-florida) sorts them by structure. In Jupiter, the same questions apply to the association or club attached to a specific home.
 
@@ -33349,7 +33349,7 @@ So before you compare Palm Beach Gardens with anywhere else, compare the Gardens
 Do not compare citywide costs. Build the same list for each specific property, and compare the lists:
 
 - [ ] Purchase and financing structure
-- [ ] The current parcel record and an official property-tax estimate. For Palm Beach County parcels, the Property Appraiser's [tax calculator](https://pbcpao.gov/Property/TaxCalculator) is the official tool; for a Martin County parcel, use that county's own property appraiser
+- [ ] The current Property Appraiser page and an official property-tax estimate. For Palm Beach County parcels, the Property Appraiser's [tax calculator](https://pbcpao.gov/Property/TaxCalculator) is the official tool; for a Martin County parcel, use that county's own property appraiser
 - [ ] Homeowners, wind, flood and condominium insurance quotes, in writing, for the exact property
 - [ ] HOA, condominium, master-association, club or CDD documents, fees and any pending assessments
 - [ ] Reserves, assessments and maintenance responsibility: who maintains what
@@ -33357,7 +33357,7 @@ Do not compare citywide costs. Build the same list for each specific property, a
 - [ ] Road, bridge, parking and route testing at the times you would travel
 - [ ] Property condition: roof, drainage, flood zone, dock and seawall, and the inspection findings where they apply. The [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home) gives the flood zone for a parcel
 
-The [cost of living in Palm Beach Gardens](/blog/cost-of-living-in-palm-beach-gardens-florida) guide walks the same list for a Gardens address, and the [hidden gems guide](/blog/hidden-gems-in-palm-beach-gardens-florida) covers the County natural areas and public recreation inside the City. Nothing on this page is tax, insurance, legal or lending advice; confirm each item with the appropriate licensed professional.
+The [cost of living in Palm Beach Gardens](/blog/cost-of-living-in-palm-beach-gardens-florida) guide walks the same list for a Gardens address, and the [guide to lesser-known spots](/blog/hidden-gems-in-palm-beach-gardens-florida) covers the County natural areas and public recreation inside the City. Nothing on this page is tax, insurance, legal or lending advice; confirm each item with the appropriate licensed professional.
 
 ## The bottom line
 
@@ -33370,14 +33370,14 @@ The best comparison is not "Which city wins?" It is "Which specific property has
 - [Best Neighborhoods in Palm Beach Gardens](/blog/best-neighborhoods-in-palm-beach-gardens-florida)
 - [Pros and Cons of Living in Palm Beach Gardens](/blog/pros-and-cons-of-living-in-palm-beach-gardens-florida)
 - [Cost of Living in Palm Beach Gardens](/blog/cost-of-living-in-palm-beach-gardens-florida)
-- [Hidden Gems in Palm Beach Gardens](/blog/hidden-gems-in-palm-beach-gardens-florida)`,
+- [Local Favorites in Palm Beach Gardens](/blog/hidden-gems-in-palm-beach-gardens-florida)`,
     faqs: [
       { q: 'How should I compare Palm Beach Gardens with nearby areas?', a: 'Compare specific properties, not city names. For each address, confirm the municipality and service providers, the property type and its governing documents, the daily routes you would test at your own times, the outdoor and water access you expect, the insurance and flood information, and the full carrying cost. The same list, run for each address, makes the comparison.' },
       { q: 'Is Singer Island a city?', a: 'No. Singer Island is a geographic label, not a municipality. An address on the island may be in Riviera Beach, Palm Beach Shores or another applicable jurisdiction, so confirm the parcel’s municipality, and request each building’s own condominium documents, reserve and insurance information instead of assuming one structure for the island.' },
       { q: 'Why do municipal boundaries matter when comparing homes?', a: 'A parcel’s municipality can determine its taxing authorities, permitting office, service providers, zoning and local rules, and a mailing address does not settle it. Palm Beach County publishes municipal boundary resources, and Hobe Sound is an unincorporated community in Martin County, so cross-county comparisons need separate parcel-level verification.' },
       { q: 'How should I compare the carrying cost of homes in different areas?', a: 'Build the same address-level list for each property: financing, an official parcel property-tax estimate, written insurance quotes, association, condominium, club or district charges, utilities, maintenance and the routes you would drive. Do not compare citywide figures or sticker prices.' },
     ],
-    funFact: "A mailing address is not a municipality. A parcel's municipality, taxing authorities and service providers come from the County's boundary maps and the parcel record, so confirm them for each address before you compare homes in different towns.",
+    funFact: "A mailing address is not a municipality. A parcel's municipality, taxing authorities and service providers come from the County's boundary maps and the Property Appraiser, so confirm them for each address before you compare homes in different towns.",
     author: 'john',
     published: true,
     publishedDate: '2026-06-01',
@@ -33602,7 +33602,7 @@ Palm Beach Gardens dining is best explored by district and occasion: PGA Commons
 
 - [Best Things to Do in Palm Beach Gardens](/blog/best-things-to-do-in-palm-beach-gardens-florida)
 - [A Local's Guide to Palm Beach Gardens](/blog/local-guide-to-palm-beach-gardens-florida)
-- [Hidden Gems in Palm Beach Gardens](/blog/hidden-gems-in-palm-beach-gardens-florida)
+- [Local Favorites in Palm Beach Gardens](/blog/hidden-gems-in-palm-beach-gardens-florida)
 - [Cost of Living in Palm Beach Gardens](/blog/cost-of-living-in-palm-beach-gardens-florida)
 - [Palm Beach Gardens vs Nearby Areas](/blog/palm-beach-gardens-vs-nearby-cities)`,
     faqs: [
@@ -33730,7 +33730,7 @@ Settle these before you tour:
 5. **What will you use weekly?** Anchorage Park, the club, US-1 errands and your work route are all different points on the map.
 6. **Which address?** Confirm it is in the Village, then compare properties on the same type.
 
-Our [who should move guide](/blog/who-should-move-to-north-palm-beach-florida) and [nearby cities comparison](/blog/north-palm-beach-vs-nearby-cities) work through the fit question, and the [Local's Guide](/blog/local-guide-to-north-palm-beach-florida) and [hidden gems](/blog/hidden-gems-in-north-palm-beach-florida) cover the Village once you are settled.
+Our [who should move guide](/blog/who-should-move-to-north-palm-beach-florida) and [nearby cities comparison](/blog/north-palm-beach-vs-nearby-cities) work through the fit question, and the [Local's Guide](/blog/local-guide-to-north-palm-beach-florida) and [lesser-known spots](/blog/hidden-gems-in-north-palm-beach-florida) cover the Village once you are settled.
 
 > **Thinking about living in North Palm Beach?** Explore [available homes](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[minPrice]=400000), compare [waterfront properties](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[amenities][0]=sa_waterfront&s[minPrice]=400000), see the [North Palm Beach community page](/communities/north-palm-beach) or [ask DO Homes Group](/contact) to help you narrow your search. No sign-up needed.
 
@@ -33952,7 +33952,7 @@ Addresses, amenities and access rules come from the Village of North Palm Beach,
 
 - [What It's Really Like Living in North Palm Beach](/blog/what-its-really-like-living-in-north-palm-beach-florida)
 - [Best Things to Do in North Palm Beach](/blog/best-things-to-do-in-north-palm-beach-florida)
-- [Hidden Gems in North Palm Beach](/blog/hidden-gems-in-north-palm-beach-florida)
+- [Local Favorites in North Palm Beach](/blog/hidden-gems-in-north-palm-beach-florida)
 - [Best Neighborhoods in North Palm Beach](/blog/best-neighborhoods-in-north-palm-beach-florida)
 - [Where to Eat, Drink and Hang Out in North Palm Beach](/blog/best-places-to-eat-drink-hang-out-in-north-palm-beach-florida)`,
     faqs: [
@@ -34021,7 +34021,7 @@ Addresses, amenities and access rules come from the Village of North Palm Beach,
     marketTrendsCaption: 'Live list-market data from the local MLS, shown as the data provider publishes it. It describes current market conditions, not what any one property costs to own.',
     editorial: {
       eyebrow: "North Palm Beach · Neighborhoods",
-      deck: "How the Village of North Palm Beach breaks down by community and property type, which named communities to check on the parcel record before assuming they are inside the Village, and what to verify on each.",
+      deck: "How the Village of North Palm Beach breaks down by community and property type, which named communities to check with the Property Appraiser before assuming they are inside the Village, and what to verify on each.",
       heroLayout: 'split',
       heroTone: 'guide',
       panelImage: { src: "/images/north-palm-beach/npb-neighborhoods-panel.webp", width: 960, height: 1200 },
@@ -34050,7 +34050,7 @@ Addresses, amenities and access rules come from the Village of North Palm Beach,
 
 A neighborhood name and a mailing address do not tell you the municipality. The Village publishes an official [zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF), Palm Beach County publishes a [municipal boundary layer](https://discover.pbc.gov/pzb/Maps/Boundary-Maps.aspx), and the County's [zoning FAQ](https://discover.pbc.gov/pzb/FAQPages/Zoning.aspx) says a parcel number starting with 00 is unincorporated. Palm Beach Gardens borders the Village to the north, and Northlake Boulevard marks much of the line with Lake Park ([overview](https://en.wikipedia.org/wiki/Northlake_Boulevard)).
 
-The Village itself shows how fuzzy this is. A November 2023 [council agenda](https://www.village-npb.org/AgendaCenter/ViewFile/Agenda/_11152023-971) describes annexation work on nearby unincorporated areas, including Portage Landing (North and South) and Hidden Key, and a separate ordinance covering Pirate's Cove and adjacent properties on Canal Road and Easy Street. Ask the Village or check the parcel record for where each one stands now. The practical rule is the same everywhere: before you compare two homes, confirm the municipality of each on the parcel record. It sets your zoning, permits, services and recreation rates. For the broader map, see our [local guide](/blog/local-guide-to-north-palm-beach-florida).
+The Village itself shows how fuzzy this is. A November 2023 [council agenda](https://www.village-npb.org/AgendaCenter/ViewFile/Agenda/_11152023-971) describes annexation work on nearby unincorporated areas, including Portage Landing (North and South) and Hidden Key, and a separate ordinance covering Pirate's Cove and adjacent properties on Canal Road and Easy Street. Ask the Village or look up the address to see where each one stands now. The practical rule is the same everywhere: before you compare two homes, confirm the municipality of each with the Property Appraiser. It sets your zoning, permits, services and recreation rates. For the broader map, see our [local guide](/blog/local-guide-to-north-palm-beach-florida).
 
 ## Named Residential Communities
 
@@ -34069,7 +34069,7 @@ Both are gated communities widely marketed with North Palm Beach addresses. **Do
 
 ### Unincorporated areas near the Village
 
-Hidden Key and Portage Landing are examples of areas that sit near the Village and may carry its mailing address but were still being studied for annexation in 2023 (see above). Treat any address in an area like these as unincorporated until the parcel record says otherwise.
+Hidden Key and Portage Landing are examples of areas that sit near the Village and may carry its mailing address but were still being studied for annexation in 2023 (see above). Treat any address in an area like these as unincorporated until the Property Appraiser shows otherwise.
 
 ## Canal-Front Residential Areas
 
@@ -34137,7 +34137,7 @@ Compare homes of the same type. A median that mixes condominiums and waterfront 
 
 ## How We Checked This Guide
 
-Facts come from the Village of North Palm Beach, Palm Beach County, the Florida Statutes and DBPR, the Coast Guard and the clubs' own pages, reviewed October 10, 2026. Check the parcel record for Lost Tree Village and Harbour Isles before relying on a municipality. We publish no association fees or price rankings. Spot an error? [Tell us](/contact).
+Facts come from the Village of North Palm Beach, Palm Beach County, the Florida Statutes and DBPR, the Coast Guard and the clubs' own pages, reviewed October 10, 2026. Check the Property Appraiser for Lost Tree Village and Harbour Isles before relying on a municipality. We publish no association fees or price rankings. Spot an error? [Tell us](/contact).
 
 ## Continue exploring North Palm Beach
 
@@ -34177,7 +34177,7 @@ Facts come from the Village of North Palm Beach, Palm Beach County, the Florida 
       },
       {
             "q": "Are all North Palm Beach addresses inside Village limits?",
-            "a": "No. Some communities and unincorporated areas carry a North Palm Beach mailing address without being in the Village. Confirm the municipality on the parcel record or the County boundary layer."
+            "a": "No. Some communities and unincorporated areas carry a North Palm Beach mailing address without being in the Village. Confirm the municipality with the Property Appraiser or the County boundary map."
       },
       {
             "q": "How do fixed bridges affect waterfront properties?",
@@ -34371,7 +34371,7 @@ Winter and spring are the busiest months for events, clubs and parks. Summer aft
 
 > **Looking at North Palm Beach?** Explore [available homes](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[minPrice]=400000), compare [waterfront properties](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[amenities][0]=sa_waterfront&s[minPrice]=400000), see the [community page](/communities/north-palm-beach) or [ask DO Homes Group](/contact). Our MLS searches follow the listing's city field, and a North Palm Beach listing is not automatically inside the Village, so we help you confirm the municipality. No sign-up needed.
 
-For more of the Village, see the [hidden gems guide](/blog/hidden-gems-in-north-palm-beach-florida), the [dining guide](/blog/best-places-to-eat-drink-hang-out-in-north-palm-beach-florida) and our [guide to who the Village suits](/blog/who-should-move-to-north-palm-beach-florida).`,
+For more of the Village, see the [local favorites guide](/blog/hidden-gems-in-north-palm-beach-florida), the [dining guide](/blog/best-places-to-eat-drink-hang-out-in-north-palm-beach-florida) and our [guide to who the Village suits](/blog/who-should-move-to-north-palm-beach-florida).`,
     faqs: [
       {
             "q": "What are the best things to do in North Palm Beach?",
@@ -34559,7 +34559,7 @@ Answer these for yourself before you shop:
 9. What is my real commuting pattern?
 10. Does the property fall inside the incorporated Village?
 
-**How to read your answers.** There is no score. If your answers to 1, 7 and 9 point strongly toward the beach, walking and a short commute, compare other areas first. If 2 through 6 point toward water, space and an older home you are willing to maintain, the Village is worth a closer look. If the answer to 10 is "I do not know," confirm it on the [Village zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF) or the County's records first, since a North Palm Beach mailing address is not automatically inside the Village.
+**How to read your answers.** There is no score. If your answers to 1, 7 and 9 point strongly toward the beach, walking and a short commute, compare other areas first. If 2 through 6 point toward water, space and an older home you are willing to maintain, the Village is worth a closer look. If the answer to 10 is "I do not know," confirm it on the [Village zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF) or with the County first, since a North Palm Beach mailing address is not automatically inside the Village.
 
 ## How to Test Whether the Village Fits
 
@@ -34705,7 +34705,7 @@ These are the items that change a purchase after the showing:
 - **Seawall.** On waterfront lots, find out who owns and maintains the seawall and what condition it is in. Costs vary widely with length, condition, construction method and permits, so we publish no minimum. The Village's [seawall and dock ordinance](http://village-npb.org/DocumentCenter/View/6015/Ordinance-2019-07-Seawall-and-Dock-Regulations) sets permit and design rules, and the [Building Division](https://www.village-npb.org/149/Building-Division) can tell you what applies. Get an inspection and property-specific contractor estimates.
 - **Dock, lift and permit limits.** Boat-lift eligibility, dock permits and renovation limits depend on the lot and the rules.
 - **Association costs** for condos and any community with a homeowners association, covered below.
-- **Municipal jurisdiction.** Confirm that the property is inside the Village on the [zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF) or the County's records, because permit rules, services and recreation access differ if it is not.
+- **Municipal jurisdiction.** Confirm that the property is inside the Village on the [zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF) or with the County, because permit rules, services and recreation access differ if it is not.
 
 ## Waterfront Living: A Major Advantage With Important Conditions
 
@@ -34804,7 +34804,7 @@ If questions 1, 2 and 10 are unresolved, settle them first, because they can dis
 
 > **Considering a home in North Palm Beach?** Compare waterfront access, home condition, insurance, association obligations and location before making a decision. DO Homes Group can help you evaluate the details that matter. Explore [available homes](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[minPrice]=400000), compare [waterfront properties](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[amenities][0]=sa_waterfront&s[minPrice]=400000) or [ask us](/contact). Our MLS searches follow the listing's city field, and a North Palm Beach listing is not automatically inside the Village, so we help you confirm the municipality. No sign-up needed.
 
-See also: [what it's like living here](/blog/what-its-really-like-living-in-north-palm-beach-florida), the [local guide](/blog/local-guide-to-north-palm-beach-florida) and [hidden gems](/blog/hidden-gems-in-north-palm-beach-florida).`,
+See also: [what it's like living here](/blog/what-its-really-like-living-in-north-palm-beach-florida), the [local guide](/blog/local-guide-to-north-palm-beach-florida) and [quieter finds](/blog/hidden-gems-in-north-palm-beach-florida).`,
     faqs: [
       {
             "q": "What are the biggest advantages of living in North Palm Beach?",
@@ -35032,7 +35032,7 @@ We make no universal price hierarchy. Ownership cost depends on housing age, wat
 9. Compare properties using the same methodology.
 10. Consult qualified tax, insurance and lending professionals.
 
-Confirm the property is inside the incorporated Village on the [zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF) or the County's records first, because the Village's millage and services apply only there.
+Confirm the property is inside the incorporated Village on the [zoning map](https://www.village-npb.org/DocumentCenter/View/49/North-Palm-Beach-Zoning-Map-PDF) or with the County first, because the Village's millage and services apply only there.
 
 > **Want to know what a North Palm Beach home will actually cost you?** DO Homes Group can help you compare available properties, association information and ownership considerations while you obtain verified tax, insurance and financing estimates from the appropriate professionals. Explore [available homes](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[minPrice]=400000), [waterfront properties](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[amenities][0]=sa_waterfront&s[minPrice]=400000) or [waterfront condominiums](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[propertyTypes][0]=condo&s[amenities][0]=sa_waterfront&s[minPrice]=400000), or [ask us](/contact). Our MLS searches follow the listing's city field, and a North Palm Beach listing is not automatically inside the Village, so we help you confirm the municipality. No sign-up needed.
 
@@ -35097,14 +35097,14 @@ Confirm the property is inside the incorporated Village on the [zoning map](http
     slug: 'hidden-gems-in-north-palm-beach-florida',
     citySlug: 'north-palm-beach',
     cityName: 'North Palm Beach',
-    type: "Hidden Gems In",
+    type: "Local Favorites In",
     order: 8,
-    seoTitle: "Hidden Gems in North Palm Beach, FL: Local Parks & Discoveries",
-    metaTitle: "Hidden Gems in North Palm Beach, FL: Local Parks & Discoveries",
+    seoTitle: "Local Favorites in North Palm Beach, FL: Parks & Discoveries",
+    metaTitle: "Local Favorites in North Palm Beach, FL: Parks & Discoveries",
     metaDescription: "Discover overlooked spots in North Palm Beach, including waterfront parks, local recreation, community programs and lesser-known places worth exploring.",
-    primaryKeyword: "hidden gems in North Palm Beach Florida",
-    secondaryKeywords: ["North Palm Beach hidden gems","Lakeside Park North Palm Beach","free things to do in North Palm Beach","Veterans Memorial Park North Palm Beach","lesser-known parks North Palm Beach"],
-    h1: "Hidden Gems in North Palm Beach, Florida",
+    primaryKeyword: "local favorites in North Palm Beach Florida",
+    secondaryKeywords: ["North Palm Beach local favorites","Lakeside Park North Palm Beach","free things to do in North Palm Beach","Veterans Memorial Park North Palm Beach","lesser-known parks North Palm Beach"],
+    h1: "Local Favorites in North Palm Beach, Florida",
     heroImage: "/images/north-palm-beach/npb-gems-hero.webp",
     heroImageAlt: "A waterfront terrace overlooking a wide waterway with a distant shoreline of high-rise buildings under a blue sky",
     heroImageCaption: "A waterfront terrace overlooking the waterway. The photograph illustrates the waterside setting this guide discusses. It is not a public park.",
@@ -35114,14 +35114,14 @@ Confirm the property is inside the incorporated Village on the [zoning map](http
     showMarketTrends: true,
     marketTrendsCaption: 'Live list-market data from the local MLS, shown as the data provider publishes it. It describes current market conditions, not what any one property costs to own.',
     editorial: {
-      eyebrow: "North Palm Beach · Hidden Gems",
+      eyebrow: "North Palm Beach · Local Favorites",
       deck: "Small public parks, free programs and overlooked corners of the Village of North Palm Beach, with the access rules you need before you go.",
       heroLayout: 'split',
       heroTone: 'guide',
       panelImage: { src: "/images/north-palm-beach/npb-gems-panel.webp", width: 960, height: 1200 },
       mobileImage: { src: "/images/north-palm-beach/npb-gems-mobile.webp", width: 1200, height: 800 },
       primaryCta: { label: 'Explore North Palm Beach', href: '/communities/north-palm-beach' },
-      secondaryCta: {"label":"Hidden gems at a glance","href":"#hidden-gems-at-a-glance"},
+      secondaryCta: {"label":"Local favorites at a glance","href":"#local-favorites-at-a-glance"},
       tableOfContents: true,
       tocAfterIntro: true,
       magnetPlacement: 'after-expert-note',
@@ -35129,7 +35129,7 @@ Confirm the property is inside the incorporated Village on the [zoning map](http
     },
     body: `**Some of the best discoveries in North Palm Beach are modest public spaces and everyday local programs, not headline attractions.** This guide skips the big names (for golf, boating and the main parks, see our [things-to-do guide](/blog/best-things-to-do-in-north-palm-beach-florida)) and focuses on small places and experiences that are easy to overlook: a neighborhood waterside park, a quiet memorial green, a free weekly card game, and a few features inside bigger parks that most visitors never use. Every place below is labeled **inside the Village** or **nearby**, with access rules from official sources. We include no private marinas or residential streets, because they are not for visitors.
 
-## Hidden Gems at a Glance
+## Local Favorites at a Glance
 
 | Gem | Where and access | Why go |
 |---|---|---|
@@ -35188,7 +35188,7 @@ The [North Palm Beach Library](https://www.village-npb.org/1079/Library) (303 An
 
 Library card eligibility differs for residents and nonresidents, and several children's programs require registration, so check the library's current calendar and call (561) 841-3383.
 
-## Nearby Hidden Gems Worth the Short Trip
+## Nearby Favorites Worth the Short Trip
 
 These are **outside the Village** and run by other operators. We give no drive times.
 
@@ -35219,7 +35219,7 @@ For restaurants, see our [dining guide](/blog/best-places-to-eat-drink-hang-out-
 For more, see [what living here is like](/blog/what-its-really-like-living-in-north-palm-beach-florida), our [local guide](/blog/local-guide-to-north-palm-beach-florida) and the [neighborhoods guide](/blog/best-neighborhoods-in-north-palm-beach-florida).`,
     faqs: [
       {
-            "q": "What are the best hidden gems in North Palm Beach?",
+            "q": "What are the best lesser-known spots in North Palm Beach?",
             "a": "Small public places and programs: Lakeside Park, Veterans Memorial Park, the fishing piers and dog parks at Anchorage Park, free Friday open play, library programs and the Osborne Park community garden. Nearby, the guided programs at MacArthur Beach State Park and Loggerhead Marinelife Center in Juno Beach are worth the trip."
       },
       {
@@ -35251,7 +35251,7 @@ For more, see [what living here is like](/blog/what-its-really-like-living-in-no
             "a": "Veterans Memorial Park, Lakeside Park on a quiet morning and the Anchorage Park trail are public options. Avoid driving residential streets for sightseeing, since they are private neighborhoods."
       },
       {
-            "q": "Are there hidden gems near Singer Island?",
+            "q": "Are there quiet favorites near Singer Island?",
             "a": "Loggerhead Marinelife Center and the Juno Beach Pier are to the north, and MacArthur Beach State Park's guided programs are nearby. All are outside the Village, each with its own rules and fees."
       },
       {
@@ -35656,7 +35656,7 @@ We give no drive times, which change with traffic and bridges.
 
 > **Love the North Palm Beach lifestyle?** Explore homes near the Village's waterfront, parks, restaurants and recreation facilities, and DO Homes Group can help you compare neighborhoods and available properties. Explore [available homes](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[minPrice]=400000), compare [waterfront properties](https://search.doyouneedahome.com/search?s[orderBy]=sourceCreationDate%2Cdesc&s[page]=1&s[locations][0][city]=North%20Palm%20Beach&s[locations][0][state]=FL&s[amenities][0]=sa_waterfront&s[minPrice]=400000) or [ask us](/contact). We do not imply any property is walking distance to a restaurant without checking the address, and our searches follow the listing's city field, so a North Palm Beach listing is not automatically inside the Village. No sign-up needed.
 
-For more, see our [local guide](/blog/local-guide-to-north-palm-beach-florida), [things to do](/blog/best-things-to-do-in-north-palm-beach-florida), [hidden gems](/blog/hidden-gems-in-north-palm-beach-florida) and [what living here is like](/blog/what-its-really-like-living-in-north-palm-beach-florida).`,
+For more, see our [local guide](/blog/local-guide-to-north-palm-beach-florida), [things to do](/blog/best-things-to-do-in-north-palm-beach-florida), [local favorites](/blog/hidden-gems-in-north-palm-beach-florida) and [what living here is like](/blog/what-its-really-like-living-in-north-palm-beach-florida).`,
     faqs: [
       {
             "q": "What are the best restaurants in North Palm Beach?",

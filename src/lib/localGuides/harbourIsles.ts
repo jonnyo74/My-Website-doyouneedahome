@@ -109,8 +109,8 @@ export const HARBOUR_ISLES: LocalGuide = {
         {
           title: 'Plat and county records',
           paragraphs: [
-            'The whole neighborhood is one plat, Harbour Isles, recorded at Plat Book 86, Page 111. County records show 98 single-family homes and one vacant lot on about 76 acres.',
-            'Year built on the county roll: three in 2000, 41 in 2001, 35 in 2002, 11 in 2003 and 8 in 2004. Street counts and lot sizes are from Palm Beach County Property Appraiser parcel data, December 2026.',
+            'The whole neighborhood is one plat, Harbour Isles, recorded at Plat Book 86, Page 111. There are 98 single-family homes and one vacant lot on about 76 acres.',
+            'Year built: three in 2000, 41 in 2001, 35 in 2002, 11 in 2003 and 8 in 2004. Street counts and lot sizes are from Palm Beach County Property Appraiser parcel data, December 2026.',
           ],
         },
       ],
@@ -246,7 +246,7 @@ export const HARBOUR_ISLES: LocalGuide = {
     { label: 'Pros and cons of living in North Palm Beach', href: '/blog/pros-and-cons-of-living-in-north-palm-beach-florida' },
   ],
   faqs: [
-    { q: 'How many homes are in Harbour Isles?', a: 'County records show 98 single-family homes and one vacant lot. The homes were built from 2000 to 2004.' },
+    { q: 'How many homes are in Harbour Isles?', a: 'There are 98 single-family homes and one vacant lot. The homes were built from 2000 to 2004.' },
     { q: 'Is Harbour Isles in North Palm Beach or West Palm Beach?', a: 'It is inside the Village of North Palm Beach. The MLS and some mailing addresses use West Palm Beach or Palm Beach Gardens because the ZIP code, 33410, crosses town lines.' },
     { q: 'Do the homes have water access?', a: 'County maps put 98 of the 99 lots against water, mostly on the community’s own canals, which join the North Palm Beach Waterway. Check dock rights, depth and the route for the specific lot.' },
     { q: 'Are there fixed bridges between Harbour Isles and the ocean?', a: 'The federal bridge inventory lists no road bridge between the community and the Intracoastal. Heading south to the Lake Worth Inlet means passing the fixed Blue Heron Bridge, listed at about 65 feet; the closest crossings north are drawbridges. Check every span on your route against your boat’s height.' },

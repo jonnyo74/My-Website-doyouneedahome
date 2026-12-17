@@ -113,17 +113,17 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     scope: SCOPES.homes,
     noun: 'homes',
     areaNote:
-      'These are listings the MLS files under the Bay Hill Estates and Stonewall Estates names, kept to the line of the four Stonewal Estates plats, Pod 3 included. The Preserve at Bay Hill Estates is filed under the same names; its homes are not shown here.',
+      'These are listings the MLS files under the Bay Hill Estates and Stonewall Estates names, kept to Bay Hill Estates’ boundary, Pod 3 included. The Preserve at Bay Hill Estates is filed under the same names; its homes are not shown here.',
     intro: 'Homes for sale in Bay Hill Estates. If none of them is right for you today, ask us to send you new ones as they come up.',
   },
   land: {
     scope: SCOPES.land,
     noun: 'lots',
-    intro: 'Lots listed for sale in Bay Hill Estates show up here. County records show 43 lots with no recorded home on the county roll as of December 14, 2026. Of those, 34 are in Pod 3, held by one developer and its principals since 2023, and the City requires a new plat there before any house can be permitted. The other 9 are in the original sections. A lot without a home is not necessarily for sale, so check the listing and ask what design review applies before you plan a house.',
+    intro: 'Lots listed for sale in Bay Hill Estates show up here. As of December 14, 2026, there were 43 lots with no home. Of those, 34 are in Pod 3, held by one developer and its principals since 2023, and the City requires a new plat there before any house can be permitted. The other 9 are in the original sections. A lot without a home is not necessarily for sale, so check the listing and ask what design review applies before you plan a house.',
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',
-  soldNote: 'No two of these homes compare exactly. Look at the lot, whether it touches the golf course land, and the age of the house: recorded years built run from 1984 to 2024, with a median of 1997.',
+  soldNote: 'No two of these homes compare exactly. Look at the lot, whether it touches the golf course land, and the age of the house: years built run from 1984 to 2024, with a median of 1997.',
   sections: [
     {
       id: 'location',
@@ -132,7 +132,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       title: 'In Palm Beach Gardens, with a West Palm Beach 33412 mailing address',
       paragraphs: [
         'Bay Hill Estates meets Northlake Boulevard at its north end, and its guard gate is at 9100 Bay Hill Drive. Its neighbors include The Preserve at Bay Hill Estates and Rustic Lakes. Across Northlake to the north, west of Bay Hill Drive, is Avenir.',
-        'The address can be confusing at first. You will see West Palm Beach, ZIP 33412, on mail and on county property records, but every homesite is inside the City of Palm Beach Gardens.',
+        'The address can be confusing at first. You will see West Palm Beach, ZIP 33412, on mail and on county paperwork, but every homesite is inside the City of Palm Beach Gardens.',
         'For a sense of distance, Palm Beach Gardens City Hall is about 10.6 miles away, roughly 24 minutes by car without traffic. We suggest driving your own regular routes at the hour you would actually make them.',
       ],
       map: true,
@@ -158,7 +158,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       title: 'It started as Stonewal Estates',
       paragraphs: [
         'The Bay Hill Estates story starts in 1983, when Palm Beach County approved a planned community here with a first phase of 253 lots. The approval also allowed land to be cleared for a golf course.',
-        'If you have ever wondered why “Stonewal Estates” shows up in the property records for a Bay Hill Estates home, here is why. Stonewal Estates was the community’s first name. The lots were recorded under it, spelled with one L, and legal descriptions still use it. The association started out as the Stonewal Property Owners Association, became The Estates Property Owners Association, and is now Bay Hill Estates Property Owners Association. Even the main road changed: Stonewal Drive is now Bay Hill Drive.',
+        'If you have ever wondered why “Stonewal Estates” shows up on the paperwork for a Bay Hill Estates home, here is why. Stonewal Estates was the community’s first name. The lots were laid out under it, spelled with one L, and legal descriptions still use it. The association started out as the Stonewal Property Owners Association, became The Estates Property Owners Association, and is now Bay Hill Estates Property Owners Association. Even the main road changed: Stonewal Drive is now Bay Hill Drive.',
         'Homes went up over the decades that followed. A second phase got a revised plan in 2004 and is now The Preserve at Bay Hill Estates, next door.',
         'For most of that time it was in unincorporated Palm Beach County, outside any city. A referendum in March 2018 brought the area into Palm Beach Gardens, effective that same month.',
       ],
@@ -182,10 +182,10 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       title: '297 homesites, nearly all one-acre lots',
       paragraphs: [
         'Space is the big difference here. The typical homesite is one acre, and the lots are very consistent in size: half of them measure between 1.00 and 1.05 acres, and 289 of the 297 measure 1.00 acre or more. An acre gives you room for a yard and some breathing space from the neighbors, and space for a pool, subject to the association’s design review.',
-        'The homes are not all of one era. Recorded years built run from 1984 to 2024, with most from the 1990s, so you may tour an older house that is ready for your ideas and then a much newer one.',
-        'County records show 297 homesites: 254 with a home and 43 with no recorded home. Of those 43, 34 are in Pod 3, the newest section, where the City approved a new 34-homesite layout in 2025. You can read more about Pod 3 below.',
+        'The homes are not all of one era. Years built run from 1984 to 2024, with most from the 1990s, so you may tour an older house that is ready for your ideas and then a much newer one.',
+        'There are 297 homesites: 254 with a home and 43 without one. Of those 43, 34 are in Pod 3, the newest section, where the City approved a new 34-homesite layout in 2025. You can read more about Pod 3 below.',
         'A typical home has about 3,600 square feet of living area, and sizes run from about 2,400 to about 6,600. Most are a single story, and most have a pool: of the 254 homes, 225 are one story and 234 have a pool.',
-        `On our estates and acreage hub, Bay Hill Estates is listed under ${list(CATEGORIES)}. The “${lifestyleLabel('land-custom')}” group counts lots with no recorded home, most of them in Pod 3, and does not mean any lot is for sale.`,
+        `On our estates and acreage hub, Bay Hill Estates is listed under ${list(CATEGORIES)}. The “${lifestyleLabel('land-custom')}” group counts lots with no home, most of them in Pod 3, and does not mean any lot is for sale.`,
       ],
       panels: [
         {
@@ -235,9 +235,9 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       paragraphs: [
         'There are two separate things to understand here. The first is the property owners association. For a lot subject to the declaration, membership is mandatory and goes with the lot.',
         'The second is the golf club. It is private, and the course land is not part of the association. Do not assume a home here comes with a membership.',
-        'The association’s recorded declaration keeps the golf course separate. The course is not part of the association’s common property, the course owner is not a member, and nothing in the declaration ties a lot to club membership or gives lot owners a right to use the course. If golf matters to you, ask the club about its terms and whether owning a home brings any right, priority or obligation to join. The association can answer the same question from its side.',
+        'The association’s declaration keeps the golf course separate. The course is not part of the association’s common property, the course owner is not a member, and nothing in the declaration ties a lot to club membership or gives lot owners a right to use the course. If golf matters to you, ask the club about its terms and whether owning a home brings any right, priority or obligation to join. The association can answer the same question from its side.',
         'For a lot under the Bay Hill Estates declaration, plan on design review. Before you build, add on, put up a fence or a pool, or even repaint in a new color, the association’s architectural review committee has to approve your plans in writing. If it does not decide within 30 days, the plans count as approved. The board appoints the committee and can overrule it. Looking at a Pod 3 lot? Ask which association will review your plans there.',
-        'The architectural guidelines recorded in 2004 set a minimum home size of 3,000 square feet of air-conditioned space for a one-story home and 3,700 for a two-story home. For lots under the declaration, they also set deep setbacks: 50 feet from the front lot line and 20 feet from the sides. They call for at least a two-car garage, and rule out asphalt-shingle and wood-shake roofs and above-ground pools, with tight limits on fences. Ask the association for the current guidelines before you plan a house or an addition.',
+        'The 2004 architectural guidelines set a minimum home size of 3,000 square feet of air-conditioned space for a one-story home and 3,700 for a two-story home. For lots under the declaration, they also set deep setbacks: 50 feet from the front lot line and 20 feet from the sides. They call for at least a two-car garage, and rule out asphalt-shingle and wood-shake roofs and above-ground pools, with tight limits on fences. Ask the association for the current guidelines before you plan a house or an addition.',
         'Thinking about renting the home out? Under the association’s 2016 declaration, a home may be rented only under an approved lease, for the whole house, for at least 120 days, and directly between the owner and the tenants. Tenants must be people, not companies, and subleasing is not allowed. The board can also adopt leasing rules.',
         'Please read the declaration and its amendments before you write an offer. They can govern what you build, add or keep on a lot, and can set rules of their own on top of the City’s zoning.',
       ],
@@ -270,9 +270,9 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Next door',
       title: 'Bay Hill Estates and The Preserve at Bay Hill Estates',
       paragraphs: [
-        'The names are close, and it is easy to mix them up. The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but it has its own recorded plat and its own homeowners association.',
+        'The names are close, and it is easy to mix them up. The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but it has its own plat and its own homeowners association.',
         'The homes differ too. The Preserve was built from 2008 to 2016, on lots with a median of about 0.54 acre, about half the size of Bay Hill’s, and its median living area is about 4,100 square feet. If you want a newer house and less yard, look there too. It has its own guide.',
-        'One recorded tie is worth knowing: under The Preserve’s declaration, its owners pay a share of the Bay Hill Estates association’s costs for its general common areas. Ask both associations what that share covers and whether it brings any use of those areas.',
+        'One tie is worth knowing: under The Preserve’s declaration, its owners pay a share of the Bay Hill Estates association’s costs for its general common areas. Ask both associations what that share covers and whether it brings any use of those areas.',
       ],
       panels: [
         {
@@ -322,7 +322,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       title: 'Horses, barns and outbuildings',
       paragraphs: [
         'An acre lot can make you wonder about a horse, a barn or a detached garage. Do not assume. A private stable is not among the uses the City’s zoning here lists, and the lots also fall under a planned unit development with its own approval.',
-        'The association’s rules matter too. They let owners keep normal household pets, under rules the board can set, and the board can require a pet that becomes a nuisance to be removed. They do not mention horses or livestock, so ask before you plan on them. Outbuildings need the review committee’s approval, and the guidelines recorded in 2004 discourage a detached garage (though one can be approved) and rule out prefabricated buildings.',
+        'The association’s rules matter too. They let owners keep normal household pets, under rules the board can set, and the board can require a pet that becomes a nuisance to be removed. They do not mention horses or livestock, so ask before you plan on them. Outbuildings need the review committee’s approval, and the 2004 guidelines discourage a detached garage (though one can be approved) and rule out prefabricated buildings.',
         'Commercial trucks, RVs and trailers cannot be parked on a lot or the common areas, except a work vehicle while it is doing a job. Pickups, vans and SUVs without business lettering are fine. On the community’s lakes, power boats are not allowed except small electric-motor boats, a length limit applies, boats cannot be stored along the water, and docks are not allowed. The rules do not separately cover a boat kept in a garage, so ask.',
         'Before you fall for a plan, ask the City what the development’s approval allows on the specific lot, and check the declaration. That goes for horses and other animals, a guest house, a workshop, or boat and RV storage.',
         'If horses are the main reason you are moving, look next door at Rustic Lakes. Its zoning allows a private stable with conditions, and each property’s own restrictions still matter.',
@@ -379,7 +379,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
       ],
       pointsHeading: 'What to check',
       points: [
-        { title: 'The declaration', text: 'The recorded covenants and every amendment, for building, outbuildings, animals, rentals and vehicles, and the architectural guidelines the association applies today.' },
+        { title: 'The declaration', text: 'The covenants and every amendment, for building, outbuildings, animals, rentals and vehicles, and the architectural guidelines the association applies today.' },
         { title: 'The course', text: 'Where the rebuilt course runs beside the lot, and the club’s answer on any right, priority or obligation to join.' },
         { title: 'The house', text: 'Permits, any septic or wastewater records, roof, windows, air conditioning and a full inspection.' },
       ],
@@ -431,7 +431,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in Bay Hill Estates?',
-      a: 'There are 254 homes. County records show 297 homesites in all: 254 with a home, built from 1984 to 2024, and 43 with no recorded home as of December 14, 2026. Of those 43, 34 are in Pod 3, the newest section, which one developer and its principals hold; the other 9 are in the original sections.',
+      a: 'There are 254 homes on 297 homesites in all: 254 with a home, built from 1984 to 2024, and 43 without one as of December 14, 2026. Of those 43, 34 are in Pod 3, the newest section, which one developer and its principals hold; the other 9 are in the original sections.',
     },
     {
       q: 'How big are the lots in Bay Hill Estates?',
@@ -443,15 +443,15 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'When will the Triple Stick course be finished?',
-      a: 'The operator’s page, checked December 16, 2026, says the rebuilt course opens in late fall 2026 and that the clubhouse opening is anticipated in 2028, and it does not describe the course as open. The City’s records on December 15, 2026 showed an amendment to the clubhouse site plan still in review.',
+      a: 'The operator’s page, checked December 16, 2026, says the rebuilt course opens in late fall 2026 and that the clubhouse opening is anticipated in 2028, and it does not describe the course as open. As of December 15, 2026, an amendment to the clubhouse site plan was still in review with the City.',
     },
     {
       q: 'Does owning a Bay Hill Estates home come with a Triple Stick membership?',
-      a: 'Please do not assume so. The association’s recorded declaration does not tie a lot to club membership or give lot owners a right to use the course, and neither the operator’s page nor Salamander Hotels & Resorts’ September 16, 2026 release says anything about Bay Hill homeowners. Ask the club and the association whether owning a home brings any right, priority or obligation to join.',
+      a: 'Please do not assume so. The association’s declaration does not tie a lot to club membership or give lot owners a right to use the course, and neither the operator’s page nor Salamander Hotels & Resorts’ September 16, 2026 release says anything about Bay Hill homeowners. Ask the club and the association whether owning a home brings any right, priority or obligation to join.',
     },
     {
       q: 'Who owns the golf course land?',
-      a: 'The county records the course land, about 105 acres inside the neighborhood, to HP Palm Beach Investment LP, by a deed recorded January 27, 2025. PGA National Members Club runs the club.',
+      a: 'HP Palm Beach Investment LP owns the course land, about 105 acres inside the neighborhood, by a deed recorded January 27, 2025. PGA National Members Club runs the club.',
     },
     {
       q: 'Is membership in the Bay Hill Estates association mandatory?',
@@ -459,15 +459,15 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is Bay Hill Estates gated?',
-      a: 'Yes. The City’s list of associations, in an entry updated in April 2026, records a guard gate at 9100 Bay Hill Drive, staffed around the clock. Ask how guests and contractors are admitted.',
+      a: 'Yes. The City’s list of associations, in an entry updated in April 2026, lists a guard gate at 9100 Bay Hill Drive, staffed around the clock. Ask how guests and contractors are admitted.',
     },
     {
       q: 'Is Bay Hill Estates in Palm Beach Gardens or West Palm Beach?',
-      a: 'Every homesite is in the City of Palm Beach Gardens. The mailing address is West Palm Beach, ZIP 33412, which is why county property records show that city. The area joined Palm Beach Gardens on March 24, 2018.',
+      a: 'Every homesite is in the City of Palm Beach Gardens. The mailing address is West Palm Beach, ZIP 33412, which is why county paperwork shows that city. The area joined Palm Beach Gardens on March 24, 2018.',
     },
     {
       q: 'When was Bay Hill Estates built?',
-      a: 'The County approved the community in 1983, with a first phase of 253 lots recorded as Stonewal Estates. Homes went up over the following decades: recorded years built run from 1984 to 2024, and 176 of the 254 homes date from the 1990s.',
+      a: 'The County approved the community in 1983, with a first phase of 253 lots named Stonewal Estates. Homes went up over the following decades: years built run from 1984 to 2024, and 176 of the 254 homes date from the 1990s.',
     },
     {
       q: 'What are the homes in Bay Hill Estates like?',
@@ -479,11 +479,11 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Can I build a new home in Bay Hill Estates?',
-      a: 'Check before you count on it. Outside Pod 3, county records show 9 lots with no recorded home; whether any is for sale is a question for the listing. Pod 3’s 34 lots are held by one developer and its principals, and the City requires a new plat there before any house can be permitted. Outside Pod 3, a new home needs written approval from the association’s architectural review committee, and you should ask the City what is allowed on the lot. Pod 3 has its own design guidelines and review, and whether its homesites come under the association’s declaration is a question to ask.',
+      a: 'Check before you count on it. Outside Pod 3, there are 9 lots with no home; whether any is for sale is a question for the listing. Pod 3’s 34 lots are held by one developer and its principals, and the City requires a new plat there before any house can be permitted. Outside Pod 3, a new home needs written approval from the association’s architectural review committee, and you should ask the City what is allowed on the lot. Pod 3 has its own design guidelines and review, and whether its homesites come under the association’s declaration is a question to ask.',
     },
     {
       q: 'Do I need the association’s approval to build or renovate?',
-      a: 'For a lot under the Bay Hill Estates declaration, yes. Before you build, add on, put up a fence or a pool, or repaint in a new color, the association’s architectural review committee must approve the plans in writing. The architectural guidelines recorded in 2004 set a minimum of 3,000 square feet of air-conditioned space for a one-story home and 3,700 for a two-story home; ask the association for the current guidelines. For a Pod 3 lot, ask which association reviews plans, since Pod 3 has its own design guidelines.',
+      a: 'For a lot under the Bay Hill Estates declaration, yes. Before you build, add on, put up a fence or a pool, or repaint in a new color, the association’s architectural review committee must approve the plans in writing. The 2004 architectural guidelines set a minimum of 3,000 square feet of air-conditioned space for a one-story home and 3,700 for a two-story home; ask the association for the current guidelines. For a Pod 3 lot, ask which association reviews plans, since Pod 3 has its own design guidelines.',
     },
     {
       q: 'Can I rent out a home in Bay Hill Estates?',
@@ -499,7 +499,7 @@ export const BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is The Preserve part of Bay Hill Estates?',
-      a: 'The City and the County treat The Preserve as Phase II of the same planned unit development, but it has its own recorded plat and its own homeowners association, and it has its own guide. Under The Preserve’s declaration, its owners pay a share of the Bay Hill Estates association’s costs for its general common areas.',
+      a: 'The City and the County treat The Preserve as Phase II of the same planned unit development, but it has its own plat and its own homeowners association, and it has its own guide. Under The Preserve’s declaration, its owners pay a share of the Bay Hill Estates association’s costs for its general common areas.',
     },
   ],
   sources: unique([
@@ -537,8 +537,8 @@ export const BAY_HILL_ESTATES: LocalGuide = {
   disclaimer:
     'Last verified December 16, 2026. Counts, lot sizes, years built, living areas, roads and utility records are from public records retrieved in December 2026; the parcel layer was last edited December 14, 2026. The covenant details are from the recorded documents named in the sources, read December 16, 2026. The course and club details are the operator’s, as its page read on December 16, 2026, and can change; the course land’s area and the golf frontage are measured from parcel outlines. The drive time is a free-flow estimate. Association rules, assessments and security arrangements are set by the association and its recorded documents, and zoning by the City: review them for the home you are considering.',
   map: {
-    description: 'Map of the Bay Hill Estates plat boundary in Palm Beach Gardens, with the neighboring Preserve at Bay Hill Estates and Rustic Lakes outlines shaded',
-    caption: 'The outline is the four recorded Stonewal Estates plats, which are Bay Hill Estates, Pod 3 included. The shaded areas are The Preserve at Bay Hill Estates, on its own plat, and Rustic Lakes.',
+    description: 'Map of the Bay Hill Estates boundary in Palm Beach Gardens, with the neighboring Preserve at Bay Hill Estates and Rustic Lakes outlines shaded',
+    caption: 'The outline is Bay Hill Estates, Pod 3 included. The shaded areas are The Preserve at Bay Hill Estates, with its own plat, and Rustic Lakes.',
     attribution: 'Boundaries: Palm Beach County plat outlines',
     boundary: BAY_HILL_ESTATES_BOUNDARY,
     zones: [

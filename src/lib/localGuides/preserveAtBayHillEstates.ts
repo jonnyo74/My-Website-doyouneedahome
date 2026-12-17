@@ -90,7 +90,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     scope: SCOPES.homes,
     noun: 'homes',
     areaNote:
-      'These are listings the MLS files under The Preserve at Bay Hill Estates and Bay Hill Estates names, kept to The Preserve’s plat line. Bay Hill Estates is filed under the same names; its homes are not shown here.',
+      'These are listings the MLS files under The Preserve at Bay Hill Estates and Bay Hill Estates names, kept to The Preserve’s boundary. Bay Hill Estates is filed under the same names; its homes are not shown here.',
     intro: 'Homes for sale inside The Preserve. With 194 homes in all, there may be none for sale at a given moment, so ask us to send you new ones as they come up.',
   },
   land: {
@@ -100,7 +100,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   },
   sold: SCOPES.sold,
   soldNoun: 'homes',
-  soldNote: 'When you compare a sale, look at the lot, what is behind it and the condition of the house. Recorded years built here run from 2008 to 2016.',
+  soldNote: 'When you compare a sale, look at the lot, what is behind it and the condition of the house. Years built here run from 2008 to 2016.',
   sections: [
     {
       id: 'homes',
@@ -136,7 +136,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
         'Design review here is The Preserve’s own, not Bay Hill’s. Ask for its standards before you plan a pool, fence or addition, and how long a review takes.',
         'Thinking about renting the home out? Leases must cover the whole house and run at least six months. A home can have no more than two leases in any 12 months, transient renters and subleasing are not allowed, and the association must approve a lease in writing first.',
         'Commercial vehicles, boats, trailers and campers have to be kept in the garage. One exception: a boat or boat trailer can stay in a fenced yard if the fence fully hides it from view.',
-        'Before you write an offer, read the association’s recorded documents. They can govern what you build, add or keep on a lot, and can set rules of their own on top of the City’s zoning.',
+        'Before you write an offer, read the association’s documents. They can govern what you build, add or keep on a lot, and can set rules of their own on top of the City’s zoning.',
       ],
       pointsHeading: 'What to check',
       points: [
@@ -166,7 +166,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'What the land allows',
       title: 'Golf, horses and what to ask',
       paragraphs: [
-        'There is a golf-course parcel of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. The Preserve’s recorded declaration is plain about golf: owning a home here, or belonging to the association, does not by itself give you a vested right or easement to use the golf and sports properties it names. It also warns that views can change as trees grow and course features change. Ask what the parcel is used for, and ask any club that uses it about membership terms.',
+        'There is a golf-course property of about 12 acres inside The Preserve, with a separate owner, not the association. No home lot here touches it. The Preserve’s declaration is plain about golf: owning a home here, or belonging to the association, does not by itself give you a vested right or easement to use the golf and sports properties it names. It also warns that views can change as trees grow and course features change. Ask what that land is used for, and ask any club that uses it about membership terms.',
         'The declaration lets owners keep up to three domestic pets, as County rules allow, and no animals may be raised, bred or kept for commercial purposes. Thinking about horses or anything larger? The neighborhood is a planned unit development, and the City’s approval for it governs what is allowed, so ask the City about that approval, and ask the association.',
       ],
       panels: [
@@ -213,8 +213,8 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       eyebrow: 'Utilities',
       title: 'County water, and what to ask about sewer',
       paragraphs: [
-        'Water here comes under Palm Beach County Water Utilities’ service area, and the utility’s own records list every home on county water.',
-        'For the house you like, ask whether it is connected to county sewer or has a septic system, and for the records that show it.',
+        'Water here comes under Palm Beach County Water Utilities’ service area, and the utility itself lists every home on county water.',
+        'For the house you like, ask whether it is connected to county sewer or has a septic system, and for paperwork that shows it.',
       ],
       pointsHeading: 'What to check',
       points: [
@@ -248,7 +248,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
       title: 'The Preserve or Bay Hill Estates',
       paragraphs: [
         'Want newer homes and a smaller yard? Start with The Preserve, where homes date from 2008 to 2016 on lots with a median of 0.54 acre. Want a full acre? Look at Bay Hill Estates, where the median lot is 1.00 acre, homes date from 1984 to 2024 and a golf course is being rebuilt through the neighborhood.',
-        'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but each has its own recorded plat and its own association. Our comparison sets them side by side.',
+        'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but each has its own plat and its own association. Our comparison sets them side by side.',
       ],
       links: [
         { label: 'Bay Hill Estates vs The Preserve at Bay Hill Estates', href: `${HUB_PATH}/bay-hill-estates-vs-preserve-at-bay-hill-estates` },
@@ -281,7 +281,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   faqs: [
     {
       q: 'How many homes are in The Preserve at Bay Hill Estates?',
-      a: 'County records show 194 homes, built from 2008 to 2016. All 194 homesites in The Preserve have homes, so buyers are generally shopping for existing homes rather than building lots.',
+      a: 'There are 194 homes, built from 2008 to 2016. All 194 homesites in The Preserve have homes, so buyers are generally shopping for existing homes rather than building lots.',
     },
     {
       q: 'How big are the lots in The Preserve?',
@@ -289,11 +289,11 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is The Preserve part of Bay Hill Estates?',
-      a: 'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but it has its own recorded plat and its own homeowners association, and it has its own guide. Under The Preserve’s declaration, its owners also pay a share of the Bay Hill Estates association’s costs for its general common areas, so ask what that share covers.',
+      a: 'The City and the County treat The Preserve as Phase II of the same planned unit development as Bay Hill Estates, but it has its own plat and its own homeowners association, and it has its own guide. Under The Preserve’s declaration, its owners also pay a share of the Bay Hill Estates association’s costs for its general common areas, so ask what that share covers.',
     },
     {
       q: 'Is there a golf course in The Preserve?',
-      a: 'There is a golf-course parcel of about 12 acres inside the neighborhood, held by a separate owner, and no Preserve lot touches it. The Preserve’s declaration says owning a home here does not by itself give you a vested right or easement to use the golf and sports properties it names. Ask the club about any membership terms.',
+      a: 'There is a golf-course property of about 12 acres inside the neighborhood, held by a separate owner, and no Preserve lot touches it. The Preserve’s declaration says owning a home here does not by itself give you a vested right or easement to use the golf and sports properties it names. Ask the club about any membership terms.',
     },
     {
       q: 'Can I keep horses in The Preserve?',
@@ -305,7 +305,7 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
     },
     {
       q: 'Is The Preserve on public water and sewer?',
-      a: 'Palm Beach County Water Utilities’ own records list every home on county water. Ask for the utility account, and whether the home you are considering is on county sewer or septic.',
+      a: 'Palm Beach County Water Utilities itself lists every home on county water. Ask for the utility account, and whether the home you are considering is on county sewer or septic.',
     },
     {
       q: 'What amenities does The Preserve have?',
@@ -342,8 +342,8 @@ export const PRESERVE_AT_BAY_HILL_ESTATES: LocalGuide = {
   disclaimer:
     'Counts, lot sizes, years built, roads and utility records are from public records retrieved in December 2026; the parcel layer was last edited December 14, 2026. The covenant details are from the recorded declaration, read December 16, 2026. Features seen from the air are from the county’s 2026 photography. The drive time is a free-flow estimate. Association rules and assessments are set by the association and its recorded documents, and zoning by the City: review them for the home you are considering.',
   map: {
-    description: 'Map of The Preserve at Bay Hill Estates plat boundary in Palm Beach Gardens, with the neighboring Bay Hill Estates and Rustic Lakes outlines shaded',
-    caption: 'The outline is the recorded Bayhill Estates PUD plat, which is The Preserve. The shaded areas are Bay Hill Estates, on its own plats, and Rustic Lakes.',
+    description: 'Map of The Preserve at Bay Hill Estates boundary in Palm Beach Gardens, with the neighboring Bay Hill Estates and Rustic Lakes outlines shaded',
+    caption: 'The outline is The Preserve. The shaded areas are Bay Hill Estates, on its own plats, and Rustic Lakes.',
     attribution: 'Boundaries: Palm Beach County plat outlines',
     boundary: PRESERVE_AT_BAY_HILL_ESTATES_BOUNDARY,
     zones: [

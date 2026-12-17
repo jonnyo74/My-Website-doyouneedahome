@@ -451,8 +451,8 @@ describe('final fix wave (ruling R30)', () => {
       assert.doesNotMatch(s, /county roll shows/i, s)
     }
     const sb = prose(getComparison('steeplechase-vs-bay-hill-estates')!)
-    assert.match(sb, new RegExp(`Steeplechase has ${lots('steeplechase').vacant} lots with no recorded home`))
-    assert.match(prose(getComparison('steeplechase-vs-horseshoe-acres')!), /with no recorded home/)
+    assert.match(sb, new RegExp(`Steeplechase has ${lots('steeplechase').vacant} lots with no home`))
+    assert.match(prose(getComparison('steeplechase-vs-horseshoe-acres')!), /with no home/)
   })
 
   it('states Sec. 78-159(d) in full wherever it cites the use table', () => {
@@ -470,7 +470,7 @@ describe('final fix wave (ruling R30)', () => {
     const text = prose(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!)
     const water = text.split(/(?<=\.)\s+/).filter((x) => /county water|public water/i.test(x))
     assert.ok(water.length > 0)
-    for (const x of water) assert.match(x, /Health Department’s inventory lists/, x)
+    for (const x of water) assert.match(x, /Health Department lists/, x)
     assert.match(water.join(' '), /2014 and 2017/)
     assert.doesNotMatch(text, /every home in each is on county water/)
   })
@@ -543,7 +543,7 @@ describe('accuracy pass, Task C3 (findings-hub-comparisons.md)', () => {
       assert.doesNotMatch(mainProse(c), /before you count on it\./, c.slug)
     }
     const bp = mainProse(getComparison('bay-hill-estates-vs-preserve-at-bay-hill-estates')!)
-    assert.match(bp, /each with its own plats, association and recorded declaration/)
+    assert.match(bp, /each with its own plats, association and declaration/)
     assert.match(bp, /gives no vested right or easement over the golf and sports properties it names/)
     assert.match(mainProse(getComparison('steeplechase-vs-bay-hill-estates')!), /approved a new layout for that section: 34 homesites, each at least an acre/)
   })
