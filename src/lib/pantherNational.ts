@@ -77,6 +77,12 @@ export const PHOTOS = {
       height: 1440,
     },
   ],
+  logoWall: {
+    src: '/images/panther-national/entry-logo-wall.jpg',
+    alt: 'The black Panther National mark mounted on a tall coral-stone wall, with a modern white building behind it',
+    width: 1600,
+    height: 1200,
+  },
   golf: {
     src: `${PHOTO_DIR}/golf-course-bunker-and-lake.jpg`,
     alt: 'A sand bunker, fairway and lake on the Panther National golf course',

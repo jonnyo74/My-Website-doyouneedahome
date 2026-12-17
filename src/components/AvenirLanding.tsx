@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
 import AvenirHeroPhoto from '@/components/AvenirHeroPhoto'
+import { AVENIR_PLACES, AVENIR_SIGNS, type AvenirPhoto } from '@/lib/avenirPhotos'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import AbacoaListings from '@/components/AbacoaListings'
 import AvenirMapSection from '@/components/avenirMap/AvenirMapSection'
@@ -123,6 +124,16 @@ function HoodName({ n }: { n: Neighborhood }) {
   )
 }
 
+
+function Figure({ photo, caption }: { photo: AvenirPhoto; caption: string }) {
+  return (
+    <figure>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+      <figcaption className="mt-2 text-xs leading-5 text-slate-600">{caption} {photo.credit}</figcaption>
+    </figure>
+  )
+}
 
 export default function AvenirLanding() {
   const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, '\\u003c') })
@@ -307,6 +318,12 @@ export default function AvenirLanding() {
         </div>
       </section>
 
+      <div className={`${wrap} pb-12`}>
+        <div className="mx-auto max-w-3xl">
+          <Figure photo={AVENIR_PLACES.lake} caption="One of the lakes inside Avenir." />
+        </div>
+      </div>
+
       {/* Neighborhood directory */}
       <section id="neighborhoods" className={`scroll-mt-24 bg-slate-50 ${section}`} aria-labelledby="av-hoods">
         <div className={wrap}>
@@ -355,6 +372,10 @@ export default function AvenirLanding() {
                     const c = countyOf(n.key)
                     return (
                       <li key={n.key} className={`${card} flex flex-col`}>
+                        {AVENIR_SIGNS[n.key] && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={AVENIR_SIGNS[n.key].src} alt={AVENIR_SIGNS[n.key].alt} width={AVENIR_SIGNS[n.key].width} height={AVENIR_SIGNS[n.key].height} loading="lazy" decoding="async" className="mb-4 aspect-[4/3] w-full rounded-2xl object-cover" />
+                        )}
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h4 className="font-serif text-xl font-semibold text-slate-900"><HoodName n={n} /></h4>
                           <Pill cls={n.status === 'approved' ? DEV_CLS.Approved : n.status === 'selling' ? DEV_CLS['Under construction'] : DEV_CLS.Open}>{STATUS_LABELS[n.status]}</Pill>
@@ -375,6 +396,7 @@ export default function AvenirLanding() {
               </div>
             )
           })}
+          <p className="mt-6 text-xs leading-5 text-slate-600">Neighborhood entrance photos: John Oliver, December 2026.</p>
         </div>
       </section>
 
@@ -480,6 +502,11 @@ export default function AvenirLanding() {
         <div className={wrap}>
           <p className={eyebrow}>Amenities</p>
           <h2 id="av-amenities" className={h2}>Two open master clubhouses, and what each neighborhood can use</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <Figure photo={AVENIR_PLACES.blueHeron} caption="Blue Heron Clubhouse, 12255 Avenir Drive." />
+            <Figure photo={AVENIR_PLACES.blueHeronLawn} caption="Blue Heron Clubhouse from the lawn." />
+            <Figure photo={AVENIR_PLACES.greatEgret} caption="The entrance sign for Great Egret Clubhouse." />
+          </div>
           <div className="mt-8 space-y-10">
             {AMENITY_GROUPS.map((g) => (
               <div key={g.heading}>

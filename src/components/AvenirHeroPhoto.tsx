@@ -1,8 +1,7 @@
 import Image from 'next/image'
 
-// The one real Avenir photograph in the repository: the main-entrance monument,
-// photographed by John Oliver in April 2026 (EXIF stripped, 1200x1600).
-// Shared by the hub and the neighborhood guides. It is the entrance to the whole
+// The Avenir main-entrance monument, photographed by John Oliver in April 2026 (EXIF stripped, 1200x1600).
+// Shared by the hub and the neighborhood guides that have no photo of their own. It is the entrance to the whole
 // community, so on a neighborhood page the caption says so and does not pass it
 // off as a photo of that neighborhood.
 export const AVENIR_ENTRANCE = {

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { publicSourceNote } from '@/lib/publicSources'
 import YlopoInit from '@/components/YlopoInit'
 import AvenirHeroPhoto from '@/components/AvenirHeroPhoto'
+import { AVENIR_SIGNS } from '@/lib/avenirPhotos'
 import DeferredContactCta from '@/components/DeferredContactCta'
 import AbacoaListings from '@/components/AbacoaListings'
 import AvenirMapSection from '@/components/avenirMap/AvenirMapSection'
@@ -38,6 +39,7 @@ const Pill = ({ cls, children }: { cls: string; children: React.ReactNode }) => 
 )
 
 export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
+  const photo = page.photo ?? AVENIR_SIGNS[page.key]
   const reg = getNeighborhood(page.key)!
   const county = countyOf(page.key)
   const url = `${SITE_URL}/communities/${page.slug}`
@@ -155,11 +157,11 @@ export default function AvenirHoodLanding({ page }: { page: HoodPage }) {
               </ul>
             </nav>
           </div>
-          {page.photo ? (
+          {photo ? (
             <figure className="mx-auto w-full max-w-xl lg:max-w-none">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={page.photo.src} alt={page.photo.alt} width={page.photo.width} height={page.photo.height} fetchPriority="high" decoding="async" className="aspect-[4/3] w-full rounded-3xl object-cover" />
-              <figcaption className="mt-2 text-xs leading-5 text-slate-600">{page.photo.credit}</figcaption>
+              <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchPriority="high" decoding="async" className="aspect-[4/3] w-full rounded-3xl object-cover" />
+              <figcaption className="mt-2 text-xs leading-5 text-slate-600">{photo.credit}</figcaption>
             </figure>
           ) : (
             <AvenirHeroPhoto neighborhood={page.fullName} />

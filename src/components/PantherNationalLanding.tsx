@@ -503,6 +503,7 @@ export default function PantherNationalLanding() {
               ))}
             </ul>
             <div className="space-y-6">
+              <Photo photo={PHOTOS.logoWall} className="aspect-[4/3]" caption="The Panther National mark on a coral-stone wall. Photo: John Oliver, December 2026." />
               <Photo photo={PHOTOS.golf} className="aspect-[4/3]" caption={`The golf course. ${PHOTO_CREDIT}`} />
               <div className={card}>
                 <h3 className="font-serif text-lg font-semibold text-slate-900">New ownership in 2026</h3>
