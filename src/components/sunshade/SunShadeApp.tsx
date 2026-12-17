@@ -15,7 +15,7 @@ import {
   MAX_SHADOW_BUILDINGS,
 } from '@/lib/sunshade/config'
 import { estimateExposure } from '@/lib/sunshade/exposure'
-import { featuresUrl, parcelUrl } from '@/lib/sunshade/endpoints'
+import { featuresUrl, parcelUrl, poolsUrl } from '@/lib/sunshade/endpoints'
 import {
   findContainingBuilding,
   findNearestBuilding,
@@ -67,6 +67,8 @@ interface FeatureData {
   buildings: BuildingFootprint[]
   pools: PoolFootprint[]
   note: string | null
+  /** The lookup itself failed, so it is worth offering another go. */
+  failed: boolean
 }
 
 interface ParcelData {
@@ -80,7 +82,8 @@ interface ParcelData {
 }
 
 /**
- * Building footprints and pools for one location.
+ * Building footprints for one location (plus pools, when the server had to
+ * fall back to OpenStreetMap for the buildings).
  *
  * Kept as plain functions outside the component, with no `setState` in them, so
  * an effect can start one and update React only in the async continuation.
@@ -89,8 +92,10 @@ interface ParcelData {
  */
 async function fetchFeatures(lat: number, lng: number): Promise<FeatureData> {
   try {
-    const data = await fetch(featuresUrl(lat, lng)).then((r) => r.json())
+    const res = await fetch(featuresUrl(lat, lng))
+    const data = await res.json()
     return {
+      failed: !res.ok,
       buildings: data.buildings ?? [],
       pools: data.pools ?? [],
       note: data.note ?? null,
@@ -100,7 +105,18 @@ async function fetchFeatures(lat: number, lng: number): Promise<FeatureData> {
       buildings: [],
       pools: [],
       note: 'Building data could not be loaded, so shadows are not shown.',
+      failed: true,
     }
+  }
+}
+
+/** Mapped pools. Optional detail: a failure just means none are shown. */
+async function fetchPools(lat: number, lng: number): Promise<PoolFootprint[]> {
+  try {
+    const data = await fetch(poolsUrl(lat, lng)).then((r) => r.json())
+    return data.pools ?? []
+  } catch {
+    return []
   }
 }
 
@@ -110,7 +126,7 @@ async function fetchFeatures(lat: number, lng: number): Promise<FeatureData> {
  * The Florida statewide cadastral service is free and unmetered, and it is
  * correspondingly erratic — the same query has taken anywhere from 3 to 55
  * seconds. Bundling it with the footprint request meant the map sat empty
- * behind it. Now the shadows draw as soon as OpenStreetMap answers, and the
+ * behind it. Now the shadows draw as soon as the footprints arrive, and the
  * parcel merely improves two things when it eventually lands: the height
  * estimate for the subject building, and the lot outline used for yard sampling.
  */
@@ -195,12 +211,40 @@ export default function SunShadeApp({ initial }: { initial: SunShadeInitialState
   )
 
   // -- Data loading --------------------------------------------------------
-  const applyFeatures = useCallback((data: FeatureData) => {
-    setBuildings(data.buildings)
-    setPools(data.pools)
-    setFeatureNote(data.note)
-    setLoadingFeatures(false)
+  const [featuresFailed, setFeaturesFailed] = useState(false)
+  /** Only the newest area request may write state: a slow answer for the last
+   *  address must not land on top of the current one. */
+  const areaRequest = useRef(0)
+
+  /** Only starts the fetches, with no synchronous state change, so the
+   *  shared-link effect can call it (its initial state is already "loading"). */
+  const startArea = useCallback((lat: number, lng: number) => {
+    const request = ++areaRequest.current
+    const isCurrent = () => areaRequest.current === request
+
+    void fetchFeatures(lat, lng).then((data) => {
+      if (!isCurrent()) return
+      setBuildings(data.buildings)
+      setFeatureNote(data.note)
+      setFeaturesFailed(data.failed)
+      setLoadingFeatures(false)
+      if (data.pools.length > 0) setPools(data.pools)
+    })
+    void fetchPools(lat, lng).then((found) => {
+      if (isCurrent() && found.length > 0) setPools(found)
+    })
   }, [])
+
+  const loadArea = useCallback(
+    (lat: number, lng: number) => {
+      setLoadingFeatures(true)
+      setFeaturesFailed(false)
+      setFeatureNote(null)
+      setPools([])
+      startArea(lat, lng)
+    },
+    [startArea]
+  )
 
   /**
    * Applies the parcel record, and moves the pin onto it when the county roll
@@ -225,27 +269,22 @@ export default function SunShadeApp({ initial }: { initial: SunShadeInitialState
       setProperty((current) =>
         current ? { ...current, lat: snap.lat, lng: snap.lng, precision: 'rooftop' } : current
       )
-      setLoadingFeatures(true)
-      void fetchFeatures(snap.lat, snap.lng).then(applyFeatures)
+      loadArea(snap.lat, snap.lng)
     },
-    [applyFeatures]
+    [loadArea]
   )
 
   /** Event-handler entry point. The two requests are started together and
    *  applied independently, so neither blocks the other. */
   const loadSite = useCallback(
     (lat: number, lng: number, query = '') => {
-      setLoadingFeatures(true)
       setLoadingParcel(true)
-      setFeatureNote(null)
       setParcelNote(null)
-      void fetchFeatures(lat, lng).then(applyFeatures)
+      loadArea(lat, lng)
       void fetchParcel(lat, lng, query).then((data) => applyParcel(data, { lat, lng }))
     },
-    [applyFeatures, applyParcel]
+    [loadArea, applyParcel]
   )
-
-
 
   const search = useCallback(
     async (query: string) => {
@@ -315,9 +354,7 @@ export default function SunShadeApp({ initial }: { initial: SunShadeInitialState
     if (lat === null || lng === null) return
 
     let cancelled = false
-    void fetchFeatures(lat, lng).then((data) => {
-      if (!cancelled) applyFeatures(data)
-    })
+    startArea(lat, lng)
     void fetchParcel(lat, lng, initial.address).then((data) => {
       if (!cancelled) applyParcel(data, { lat, lng })
     })
@@ -327,7 +364,7 @@ export default function SunShadeApp({ initial }: { initial: SunShadeInitialState
     // `initial` is the server-parsed query string and never changes identity
     // in a way that matters here; the ref guard is the real gate.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initial.lat, initial.lng, applyFeatures, applyParcel])
+  }, [initial.lat, initial.lng, startArea, applyParcel])
 
   const moveProperty = useCallback(
     (lat: number, lng: number) => {
@@ -520,6 +557,21 @@ export default function SunShadeApp({ initial }: { initial: SunShadeInitialState
               <p className="absolute left-3 top-3 z-[500] rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-navy-900 shadow">
                 Loading building data…
               </p>
+            )}
+            {featuresFailed && !loadingFeatures && property && (
+              <div
+                role="alert"
+                className="absolute inset-x-3 top-14 z-[500] mx-auto flex max-w-sm items-center justify-between gap-3 rounded-2xl bg-white/95 px-4 py-3 text-sm font-medium text-navy-900 shadow-lg"
+              >
+                <span>Building data didn&apos;t load, so there is no shade to show.</span>
+                <button
+                  type="button"
+                  onClick={() => loadArea(property.lat, property.lng)}
+                  className="min-h-11 shrink-0 rounded-full bg-navy-950 px-4 text-sm font-semibold text-white"
+                >
+                  Retry
+                </button>
+              </div>
             )}
           </div>
 

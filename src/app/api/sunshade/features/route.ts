@@ -4,18 +4,24 @@ import { RequestCache } from '@/lib/sunshade/serverCache'
 import type { BuildingFootprint, LngLat, PoolFootprint, SiteFeatures } from '@/lib/sunshade/types'
 
 /**
- * Building footprints and pools around a property, from OpenStreetMap.
+ * Building footprints and pools around a property.
  *
- * Overpass is a shared volunteer service with no SLA and an active fair-use
- * policy, so this route is built to lean on it as lightly as possible: the
- * bounding box is capped, the response is aggressively cached at the edge, and
- * the query asks for the two tags we actually draw rather than everything in
- * the box.
+ * Buildings come from FEMA / Oak Ridge "USA Structures", a free national
+ * footprint layer that answers in under 2 seconds with no key. They used to
+ * come from OpenStreetMap's public Overpass mirrors, which on 2026-12-15 took
+ * 10-40 seconds or failed outright — no buildings means no shadows at all.
  *
- * Coverage note, measured before building this: a single residential bounding
- * box in Jupiter, FL returned 686 footprints — so coverage is good — but not
- * one of them carried a `height` tag. See `lib/sunshade/heights.ts`.
+ * Overpass is still used for the two things FEMA cannot give: swimming pools
+ * (requested separately, `layer=pools`, so a slow mirror never holds up the
+ * shade) and buildings in areas FEMA has nothing for, where it is the fallback.
+ *
+ * Neither source carries heights in practice around here. See
+ * `lib/sunshade/heights.ts`.
  */
+
+const FEMA_URL =
+  'https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0/query'
+const FEMA_TIMEOUT_MS = 6_000
 
 /**
  * Overpass mirrors, raced rather than tried in turn.
@@ -36,7 +42,7 @@ const OVERPASS_ENDPOINTS = [
   'https://overpass.kumi.systems/api/interpreter',
 ]
 
-/** Two race rounds plus the pause stay under ~21s; 30s leaves headroom. */
+/** FEMA timeout plus two Overpass rounds stays under ~28s. */
 export const maxDuration = 30
 
 const FIRST_ROUND_MS = 12_000
@@ -55,6 +61,14 @@ const MAX_BBOX_DEGREES = 0.02
  * Overpass answers those with 429 and a cool-off period.
  */
 const featureCache = new RequestCache<SiteFeatures>(60 * 60 * 1000)
+
+interface FemaFeature {
+  properties: { OBJECTID: number; HEIGHT: number | null }
+  geometry:
+    | { type: 'Polygon'; coordinates: LngLat[][] }
+    | { type: 'MultiPolygon'; coordinates: LngLat[][][] }
+    | null
+}
 
 interface OverpassElement {
   type: string
@@ -142,38 +156,63 @@ async function queryOverpass(query: string, ceilingMs: number): Promise<Overpass
   }
 }
 
-/**
- * The Overpass round trip for one bounding box, key = "west,south,east,north".
- *
- * Kept out of the route handler so it can be wrapped in the persistent data
- * cache below. A thrown error is never cached, so an Overpass outage is retried
- * on the next request instead of being remembered.
- */
-async function loadFeatures(key: string): Promise<SiteFeatures> {
+async function queryFema(key: string): Promise<BuildingFootprint[]> {
+  const params = new URLSearchParams({
+    geometry: key,
+    geometryType: 'esriGeometryEnvelope',
+    inSR: '4326',
+    outSR: '4326',
+    spatialRel: 'esriSpatialRelIntersects',
+    outFields: 'OBJECTID,HEIGHT',
+    geometryPrecision: '6',
+    f: 'geojson',
+  })
+  const res = await fetch(`${FEMA_URL}?${params.toString()}`, {
+    signal: AbortSignal.timeout(FEMA_TIMEOUT_MS),
+  })
+  if (!res.ok) throw new Error(`USA Structures returned ${res.status}`)
+  const data = (await res.json()) as { features?: FemaFeature[] }
+  // ArcGIS reports query errors as a 200 with an `error` body and no features.
+  if (!Array.isArray(data.features)) throw new Error('USA Structures rejected the query')
+
+  return data.features.flatMap((feature) => {
+    const geometry = feature.geometry
+    if (!geometry) return []
+    // Outer ring of each part; holes (courtyards) do not change a shadow much.
+    const rings =
+      geometry.type === 'Polygon'
+        ? [geometry.coordinates[0]]
+        : geometry.coordinates.map((part) => part[0])
+    const tags: Record<string, string> = { building: 'yes' }
+    // Metres, which is what the height parser expects. Usually null.
+    if (feature.properties.HEIGHT) tags.height = String(feature.properties.HEIGHT)
+    return rings.map((ring, part) => ({
+      id: `building-fema-${feature.properties.OBJECTID}-${part}`,
+      ring,
+      tags,
+    }))
+  })
+}
+
+/** Everything (or only pools) in one bbox from Overpass, with one retry. */
+async function loadFromOverpass(key: string, poolsOnly: boolean): Promise<SiteFeatures> {
   const [west, south, east, north] = key.split(',').map(Number)
   const box = `${south},${west},${north},${east}`
 
   // `out geom` inlines each way's coordinates, which saves a second round trip
   // for node resolution. Multipolygon relations are deliberately not requested:
   // they are rare for detached housing and cost a much heavier query to
-  // assemble. Their buildings simply do not cast a shadow here. `qt` skips the
-  // sort Overpass would otherwise do, which we have no use for.
+  // assemble. `qt` skips the sort Overpass would otherwise do.
   const query = `[out:json][timeout:25];
 (
-  way["building"](${box});
+  ${poolsOnly ? '' : `way["building"](${box});`}
   way["leisure"="swimming_pool"](${box});
 );
 out geom qt;`
 
   // All mirrors failing inside a couple of seconds means they are erroring, not
-  // slow (seen on the audit day: 500 / 502 / DB-socket errors at once). One
-  // short pause and a second round recovers most of those without the visitor
-  // ever seeing a failure.
-  //
-  // Budgets are deliberately short: 12s for the first round and 8s for the
-  // retry, so a visitor hears "unavailable" in about 21s at worst rather than
-  // waiting 40s for an upstream that is plainly down. (A healthy answer for the
-  // 250 m box takes a few seconds.)
+  // slow (seen: 500 / 502 / DB-socket errors at once), so one short pause and a
+  // second round recovers most of those. 12s + 8s at worst.
   const elements = await queryOverpass(query, FIRST_ROUND_MS).catch(async () => {
     await new Promise((resolve) => setTimeout(resolve, 1_000))
     return queryOverpass(query, RETRY_ROUND_MS)
@@ -193,27 +232,41 @@ out geom qt;`
     }
   }
 
+  return { buildings, pools }
+}
+
+/** FEMA first; Overpass when FEMA is down or has nothing mapped there. A thrown
+ *  error is never cached, so an outage is retried on the next request. */
+async function loadBuildings(key: string): Promise<SiteFeatures> {
+  try {
+    const buildings = await queryFema(key)
+    if (buildings.length > 0) return { buildings, pools: [] }
+  } catch (error) {
+    console.error('Sun & Shade USA Structures failure:', error)
+  }
+
+  const fallback = await loadFromOverpass(key, false)
   return {
-    buildings,
-    pools,
+    ...fallback,
     note:
-      buildings.length === 0
+      fallback.buildings.length === 0
         ? 'No mapped building footprints here yet, so no shadows can be drawn.'
         : undefined,
   }
 }
 
+async function loadPools(key: string): Promise<SiteFeatures> {
+  return loadFromOverpass(key, true)
+}
+
 /**
- * Footprints change on the scale of months, so the answer is kept in Next's
- * persistent data cache for a week. Unlike the edge cache (per region, evicted
- * freely) and the in-process cache (per instance, gone on redeploy), this one is
- * shared by every region and survives deploys: once ANY visitor has loaded an
- * area, nobody pays the 10-20 second Overpass round trip for it again. Stale
- * entries are served while a fresh one is fetched in the background.
+ * Kept in Next's persistent data cache for a week: shared by every region and
+ * surviving deploys, so once ANY visitor has loaded an area nobody waits on an
+ * upstream for it again. Stale entries are served while refreshing.
  */
-const loadFeaturesPersisted = unstable_cache(loadFeatures, ['sunshade-features-v1'], {
-  revalidate: 7 * 24 * 60 * 60,
-})
+const CACHE_OPTIONS = { revalidate: 7 * 24 * 60 * 60 }
+const loadBuildingsPersisted = unstable_cache(loadBuildings, ['sunshade-buildings-v2'], CACHE_OPTIONS)
+const loadPoolsPersisted = unstable_cache(loadPools, ['sunshade-pools-v1'], CACHE_OPTIONS)
 
 export async function GET(req: NextRequest) {
   const bbox = parseBBox(req.nextUrl.searchParams.get('bbox'))
@@ -225,12 +278,14 @@ export async function GET(req: NextRequest) {
   }
 
   const key = bbox.join(',')
+  const layer = req.nextUrl.searchParams.get('layer') === 'pools' ? 'pools' : 'buildings'
+  const load = layer === 'pools' ? loadPoolsPersisted : loadBuildingsPersisted
 
   let body: SiteFeatures
   try {
-    body = await featureCache.fetch(key, () => loadFeaturesPersisted(key))
+    body = await featureCache.fetch(`${layer}:${key}`, () => load(key))
   } catch (error) {
-    console.error('Sun & Shade Overpass failure:', error)
+    console.error(`Sun & Shade ${layer} failure:`, error)
     return NextResponse.json(
       {
         buildings: [],
@@ -244,7 +299,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(body, {
     headers: {
       // Footprints change on the timescale of months. A day at the edge with a
-      // week of stale-while-revalidate keeps Overpass essentially untouched for
+      // week of stale-while-revalidate keeps the upstreams essentially untouched for
       // any property that has been looked at once.
       'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
     },

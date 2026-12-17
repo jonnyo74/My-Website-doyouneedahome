@@ -141,7 +141,7 @@ export default function SummaryPanel({
           </li>
           <li>
             <span className="font-semibold text-navy-900">Footprints:</span> {buildingCount} mapped
-            {buildingCount === 1 ? ' building' : ' buildings'} nearby (OpenStreetMap)
+            {buildingCount === 1 ? ' building' : ' buildings'} nearby
           </li>
           <li>
             <span className="font-semibold text-navy-900">County records:</span>{' '}

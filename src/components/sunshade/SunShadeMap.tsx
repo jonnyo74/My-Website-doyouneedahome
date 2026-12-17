@@ -142,7 +142,7 @@ export default function SunShadeMap({
       maxZoom: 21,
       maxNativeZoom: 20,
       attribution:
-        'Imagery courtesy of USGS / USDA NAIP (public domain) — buildings © OpenStreetMap contributors',
+        'Imagery courtesy of USGS / USDA NAIP (public domain) — buildings: FEMA / ORNL USA Structures (CC BY 4.0); pools © OpenStreetMap contributors',
     })
     aerial.addTo(map)
 
