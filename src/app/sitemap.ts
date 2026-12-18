@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/private-schools`, lastModified: PRIVATE_SCHOOLS.verifiedOn, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/sell`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/team`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/team/john-oliver`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/contact`, changeFrequency: 'monthly', priority: 0.7 },
     // The analyzer is a tool, not a content page — its value is the interaction,
     // and every property view lives on a query string that must not be indexed.

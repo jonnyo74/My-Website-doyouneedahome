@@ -46,12 +46,10 @@ const agents = [
     email: 'john@doyouneedahome.com',
     photo: '/images/Event-81.jpg',
     photoPosition: 'object-[center_25%]',
+    bioHref: '/team/john-oliver',
     bio: [
-      'John Oliver brings a practical, consultative approach to real estate, helping buyers and sellers understand not only the opportunities in front of them, but also the details that can influence a smart decision.',
-      'After relocating to South Florida from Connecticut in 2007, John developed extensive familiarity with Palm Beach County and surrounding South Florida markets. His experience includes condominiums, waterfront properties, investment opportunities, new construction, resale homes, and second-home purchases.',
-      'Clients appreciate John’s patience, responsiveness, and willingness to explain the process clearly, whether they are seasoned property owners or purchasing in South Florida for the first time.',
-      'His approach is straightforward: provide honest guidance, communicate clearly, evaluate the options carefully, and help clients make decisions that fit their goals rather than pushing them toward a transaction.',
-      'John is also the Co-Founder of DoYouNeedAHome.com and CondoWPB.com, two real estate resources created to give buyers and sellers better access to local market information, community insight, property research, and practical guidance before making a move.',
+      'John Oliver grew up in Wolcott, Connecticut, a small New England town he remembers having just two traffic lights. The energy, diversity and pace of South Florida are a world away from his childhood surroundings, and he wouldn’t have it any other way.',
+      'His journey to Florida began in an unlikely place: Maui. A Hawaii trip in 2003 led to a chance meeting with a couple from Palm Beach Gardens, and on June 1, 2007, John crossed the Florida state line for good.',
       'John was recognized as a Platinum Producer at Premier Brokers International in 2018 and 2020.',
     ],
   },
@@ -118,6 +116,14 @@ export default function TeamPage() {
                         {paragraph}
                       </p>
                     ))}
+                    {'bioHref' in agent && agent.bioHref && (
+                      <Link
+                        href={agent.bioHref}
+                        className="inline-block text-sm font-semibold text-gold-600 transition hover:text-gold-700"
+                      >
+                        Read {agent.name.split(' ')[0]}’s full story →
+                      </Link>
+                    )}
                   </div>
 
                   <div>
