@@ -496,9 +496,11 @@ export default function Home() {
                 <h2 className="font-serif text-3xl font-semibold text-slate-900">Meet the Team</h2>
               </div>
               <p className="leading-7 text-slate-600">
-                We&apos;re Christine Dekant and John Oliver, licensed REALTORS® with Premier Brokers
-                International. Christine has served residential clients in Palm Beach County since 2012, and
-                John has lived here since June 2007. Buying or selling, you can talk with either of us directly.
+                We&apos;re Christine Dekant and John Oliver, the REALTORS® behind DO Homes Group at Premier
+                Brokers International. With more than two decades of combined real estate experience, we bring
+                firsthand knowledge of Palm Beach County&apos;s neighborhoods, communities and housing market.
+                Whether you&apos;re buying or selling, you&apos;ll work directly with us from the first conversation
+                through closing.
               </p>
               <Link
                 href="/team"
