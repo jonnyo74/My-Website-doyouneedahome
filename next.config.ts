@@ -74,7 +74,6 @@ const nextConfig: NextConfig = {
       // /team is canonical; /team-page is the old Squarespace duplicate
       { source: '/team-page', destination: '/team', permanent: true },
       // Old Squarespace agent sub-pages — no /team/[slug] route in new build
-      { source: '/team/john-oliver', destination: '/team', permanent: true },
       { source: '/team/christine-dekant', destination: '/team', permanent: true },
 
       // ── CONTACT ───────────────────────────────────────────────────────
@@ -155,7 +154,7 @@ const nextConfig: NextConfig = {
       { source: '/heatmap', destination: '/buy', permanent: true },
       { source: '/condos', destination: '/buy', permanent: true },
       // Former agent profile pages
-      { source: '/team/:agent', destination: '/team', permanent: true },
+      { source: '/team/:agent((?!john-oliver$).+)', destination: '/team', permanent: true },
       { source: '/blog/find-your-dream-home-in-palm-beach-county-why-you-should-choose-doyouneedahome-com', destination: '/', permanent: true },
       { source: '/blog/category/:category*', destination: '/blog', permanent: true },
       // 2023 monthly market recaps were not carried over — the county report replaces them
