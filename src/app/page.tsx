@@ -506,12 +506,13 @@ export default function Home() {
                 href="/team"
                 className="inline-flex rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
               >
-                Meet the Team
+                Get to Know Christine &amp; John
               </Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <AgentCard
                 name="Christine Dekant"
+                photo="/images/christine.jpg"
                 credentials="RENE · GRI · CLA · CPRES"
                 phone="(561) 778-7042"
                 phoneHref="tel:+15617787042"
@@ -519,6 +520,7 @@ export default function Home() {
               />
               <AgentCard
                 name="John Oliver"
+                photo="/images/john.jpg"
                 credentials="ABR · RENE · RSPS · SRS"
                 phone="(561) 786-3630"
                 phoneHref="tel:+15617863630"
@@ -673,12 +675,20 @@ function CtaCard({
 }
 
 function AgentCard({
-  name, credentials, phone, phoneHref, email,
+  name, photo, credentials, phone, phoneHref, email,
 }: {
-  name: string; credentials: string; phone: string; phoneHref: string; email: string
+  name: string; photo: string; credentials: string; phone: string; phoneHref: string; email: string
 }) {
   return (
     <div className="space-y-3 rounded-2xl bg-slate-50 p-5">
+      <Image
+        src={photo}
+        alt={`Portrait of ${name}, REALTOR® with DO Homes Group`}
+        width={96}
+        height={96}
+        sizes="96px"
+        className="h-24 w-24 rounded-full object-cover object-[center_28%] ring-2 ring-white shadow-sm"
+      />
       <div>
         <p className="font-semibold text-slate-900">{name}</p>
         <p className="mt-0.5 text-xs font-medium text-gold-600">REALTOR®</p>
