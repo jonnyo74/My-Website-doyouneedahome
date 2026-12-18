@@ -10,7 +10,7 @@ const SUN_SHADE_VIDEO: CommunityVideoData = {
   id: 's_hwnz0lfSg',
   title: 'Florida Home Buyers: Is the Pool in Sun or Shade? Check Before You Offer',
   durationSeconds: 31,
-  uploadDate: '2026-10-15',
+  uploadDate: '2026-10-15T14:35:51-04:00',
   description:
     'A 30-second walkthrough of the Florida Sun & Shade Analyzer: check how much sun a pool, patio or backyard gets before you make an offer.',
 }

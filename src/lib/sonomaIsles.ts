@@ -61,7 +61,7 @@ export const VIDEO = {
   id: 'UC102bsbYQM',
   title: 'Inside Sonoma Isles | Clubhouse, Pool & Fitness Center Tour in Jupiter, FL',
   durationSeconds: 70,
-  uploadDate: '2025-12-18',
+  uploadDate: '2025-12-18T13:56:10-05:00' as const,
   description:
     'A walkthrough of the clubhouse, fitness center, and resort-style community pool inside Sonoma Isles, a DiVosta-built gated community in Jupiter, Florida.',
 }

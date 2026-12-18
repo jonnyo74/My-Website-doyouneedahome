@@ -1,3 +1,5 @@
+import type { VideoSchemaInput } from './videoSchema'
+
 export type ListingStatus = 'Active' | 'Active Under Contract' | 'Pending' | 'Coming Soon' | 'Sold'
 
 export interface RoomDimension {
@@ -171,7 +173,8 @@ export interface Listing {
 
   virtualTourUrl?: string
   // YouTube video ID for a click-to-play video tour above the photo gallery.
-  videoId?: string
+  /** YouTube tour: drives the player and the VideoObject schema. */
+  video?: VideoSchemaInput
   heroPhoto?: ListingPhoto
   // Pre-cropped 1200x630 image for social/link previews (Facebook, LinkedIn, etc.)
   // — falls back to heroPhoto if not set, but that risks an odd crop since hero
@@ -908,7 +911,14 @@ export const listings: Listing[] = [
     financingTermsAccepted: ['Cash', 'Conventional', 'FHA', 'VA Loan'],
 
     virtualTourUrl: 'https://www.propertypanorama.com/6145-SE-Audubon-Lane-Hobe-Sound-FL-33455/unbranded',
-    videoId: 'aI05W92hSfs',
+    video: {
+      id: 'aI05W92hSfs',
+      title: 'Pool Home in Hobe Sound, FL | 2 Bed + Den, 10,000 Sq Ft Lot',
+      description:
+        'Video tour of 6145 SE Audubon Lane, a single-story pool home with two bedrooms plus a den on a 10,000 sq ft lot in Hobe Sound, Florida.',
+      durationSeconds: 60,
+      uploadDate: '2026-10-15T13:13:25-04:00',
+    },
 
     heroPhoto: {
       src: '/images/listings/6145-se-audubon-lane/01-exterior-front-twilight.jpg',
