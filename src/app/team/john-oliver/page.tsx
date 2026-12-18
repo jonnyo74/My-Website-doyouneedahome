@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   description:
     'John Oliver, Co-Founder of DO Homes Group and REALTOR® with Premier Brokers International: from a Connecticut town with two traffic lights to Palm Beach Gardens, Singer Island and the rest of South Florida.',
   alternates: { canonical: '/team/john-oliver' },
+  openGraph: {
+    title: 'John Oliver | REALTOR® | DO Homes Group',
+    url: '/team/john-oliver',
+    images: [{ url: '/images/john-oliver-og.jpg', width: 1200, height: 630, alt: 'John Oliver, REALTOR® and Co-Founder of DO Homes Group' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/images/john-oliver-og.jpg'] },
 }
 
 const link =
