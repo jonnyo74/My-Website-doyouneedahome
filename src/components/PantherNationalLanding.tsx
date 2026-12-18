@@ -54,6 +54,7 @@ import {
   META,
   OWNERSHIP,
   PHOTOS,
+  HERO_CREDIT,
   PHOTO_CREDIT,
   REVIEWED,
   SETTINGS,
@@ -224,7 +225,7 @@ export default function PantherNationalLanding() {
               decoding="async"
               className="aspect-[4/5] w-full rounded-3xl object-cover"
             />
-            <figcaption className="mt-2 text-xs leading-5 text-white/75">{PHOTO_CREDIT}</figcaption>
+            <figcaption className="mt-2 text-xs leading-5 text-white/75">{HERO_CREDIT}</figcaption>
           </figure>
         </div>
       </section>
@@ -503,7 +504,7 @@ export default function PantherNationalLanding() {
               ))}
             </ul>
             <div className="space-y-6">
-              <Photo photo={PHOTOS.logoWall} className="aspect-[4/3]" caption="The Panther National mark on a coral-stone wall. Photo: John Oliver, December 2026." />
+              <Photo photo={PHOTOS.poolPatio} className="aspect-[4/3]" caption={`A pool and covered patio at a Panther National home. ${PHOTO_CREDIT}`} />
               <Photo photo={PHOTOS.golf} className="aspect-[4/3]" caption={`The golf course. ${PHOTO_CREDIT}`} />
               <div className={card}>
                 <h3 className="font-serif text-lg font-semibold text-slate-900">New ownership in 2026</h3>

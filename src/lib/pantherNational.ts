@@ -42,6 +42,12 @@ export const PHOTO_DIR = '/images/panther-national'
 /** Stills John Oliver shot on video at Panther National. Cropped only. */
 export const PHOTOS = {
   hero: {
+    src: `${PHOTO_DIR}/entry-logo-wall.jpg`,
+    alt: 'The black Panther National mark mounted on a tall coral-stone wall, with a modern white building behind it',
+    width: 1600,
+    height: 1200,
+  },
+  poolPatio: {
     src: `${PHOTO_DIR}/pool-and-covered-patio.jpg`,
     alt: 'Rectangular pool beside a covered patio with a wood-lined ceiling at a modern flat-roofed home in Panther National',
     width: 1080,
@@ -77,12 +83,6 @@ export const PHOTOS = {
       height: 1440,
     },
   ],
-  logoWall: {
-    src: '/images/panther-national/entry-logo-wall.jpg',
-    alt: 'The black Panther National mark mounted on a tall coral-stone wall, with a modern white building behind it',
-    width: 1600,
-    height: 1200,
-  },
   golf: {
     src: `${PHOTO_DIR}/golf-course-bunker-and-lake.jpg`,
     alt: 'A sand bunker, fairway and lake on the Panther National golf course',
@@ -96,6 +96,8 @@ export const PHOTOS = {
     alt: 'The Panther National golf course: bunker, fairway and lake',
   },
 } as const
+
+export const HERO_CREDIT = 'The Panther National mark on a coral-stone wall. Photo: John Oliver, December 2026.'
 
 export const PHOTO_CREDIT = 'Photo: John Oliver, still from video taken at Panther National. Cropped, not retouched.'
 

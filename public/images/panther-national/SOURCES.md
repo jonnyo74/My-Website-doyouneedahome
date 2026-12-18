@@ -1,14 +1,14 @@
 # Panther National images
 
-Except `entry-logo-wall.jpg` (a photo John Oliver took in December 2026,
-resized with metadata stripped), all photographs are stills from video John Oliver shot at Panther National
+`entry-logo-wall.jpg` (the hero) is a photo John Oliver took in December 2026,
+resized with metadata stripped. All other photographs are stills from video John Oliver shot at Panther National
 (originals: `Website Folders/Doyouneedvideos/Panther National/Vertical/`,
 1080x1920). Cropped only. No AI editing, retouching or generated content.
 The shoot date is not asserted anywhere.
 
 | File | Source clip | Time | Used as |
 |---|---|---|---|
-| pool-and-covered-patio.jpg | IMG_0211 | 5.8s | Hero |
+| pool-and-covered-patio.jpg | IMG_0211 | 5.8s | Amenities section |
 | living-room-sliding-doors.jpg | IMG_0214 | 5.0s | Gallery |
 | dining-room.jpg | IMG_0214 | 0.4s | Gallery |
 | kitchen-island.jpg | IMG_0222 | 5.0s | Gallery |
