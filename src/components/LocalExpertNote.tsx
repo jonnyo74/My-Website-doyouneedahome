@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { AUTHORS, type AuthorId } from '@/lib/authors'
 
 interface Props {
@@ -27,7 +28,7 @@ export default function LocalExpertNote({ author, funFact }: Props) {
         </p>
         <p className="text-sm leading-relaxed text-slate-700">{funFact}</p>
         <p className="mt-2 text-xs font-medium text-slate-500">
-          — {person.name}, {person.title}
+          — <Link href={person.bioHref} data-bio-cta="article-byline" data-bio-agent={author} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{person.name}</Link>, {person.title}
         </p>
       </div>
     </aside>

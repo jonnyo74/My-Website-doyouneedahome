@@ -10,6 +10,7 @@ import SiteLeadMagnets from '@/components/leadMagnet/SiteLeadMagnets'
 import LeadMagnetProvider from '@/components/leadMagnet/LeadMagnetProvider'
 import { clientLeadMagnets } from '@/lib/leadMagnets'
 import ContactClickTracker from '@/components/ContactClickTracker'
+import BioClickTracker from '@/components/BioClickTracker'
 import SchoolsClickTracker from '@/components/SchoolsClickTracker'
 import ThirdPartyFrameTitles from '@/components/ThirdPartyFrameTitles'
 import MetaPixel from '@/components/MetaPixel'
@@ -88,6 +89,7 @@ export default function RootLayout({
         </SiteChrome>
         <SiteLeadMagnets />
         <ContactClickTracker />
+        <BioClickTracker />
         <SchoolsClickTracker />
         <ThirdPartyFrameTitles />
         <MetaPixel />

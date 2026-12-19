@@ -44,7 +44,7 @@ const agents = [
     phone: '(561) 786-3630',
     phoneHref: 'tel:+15617863630',
     email: 'john@doyouneedahome.com',
-    photo: '/images/Event-81.jpg',
+    photo: '/images/john.jpg',
     photoPosition: 'object-[center_25%]',
     bioHref: '/team/john-oliver',
     bio: [
@@ -119,6 +119,7 @@ export default function TeamPage() {
                     {'bioHref' in agent && agent.bioHref && (
                       <Link
                         href={agent.bioHref}
+                        data-bio-cta="team-card-bio"
                         className="inline-block text-sm font-semibold text-gold-600 transition hover:text-gold-700"
                       >
                         Read {agent.name.split(' ')[0]}’s full story →

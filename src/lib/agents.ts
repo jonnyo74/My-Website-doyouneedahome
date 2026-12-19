@@ -59,7 +59,7 @@ export const agents: Agent[] = [
     phone: '(561) 786-3630',
     phoneHref: 'tel:+15617863630',
     email: 'john@doyouneedahome.com',
-    photo: '/images/Event-81.jpg',
+    photo: '/images/john.jpg',
     photoPosition: 'object-[center_25%]',
     crmTag: 'Agent: John Oliver',
     fubAssignedTo: 'John Oliver',

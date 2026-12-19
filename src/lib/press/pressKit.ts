@@ -68,10 +68,10 @@ export const pressKit: PressKit = {
       shortBio: 'PLACEHOLDER_JOHN_OLIVER_SHORT_BIO',
       headshot: {
         // The same headshots the article bylines use (src/lib/authors.ts).
-        src: '/images/john-professional.jpg',
+        src: '/images/john.jpg',
         downloadName: 'john-oliver-do-homes-group.jpg',
-        width: 3472,
-        height: 3935,
+        width: 887,
+        height: 974,
         alt: 'John Oliver',
       },
     },

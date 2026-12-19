@@ -86,7 +86,7 @@ export default function BlogPage() {
                 <div className="h-32 w-32 overflow-hidden rounded-full border-4 border-white/20 shadow-xl sm:h-40 sm:w-40">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/john-professional.jpg"
+                    src="/images/john.jpg"
                     alt="John Oliver"
                     className="h-full w-full object-cover object-top"
                   />

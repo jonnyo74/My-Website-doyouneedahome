@@ -2,7 +2,7 @@ import ExtLink from '@/components/ExtLink'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { SITE_URL } from '@/lib/site'
+import { SITE_URL, SISTER_SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'John Oliver | REALTOR® | DO Homes Group',
@@ -25,12 +25,32 @@ const p = 'mt-5 text-base leading-8 text-slate-700'
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${SITE_URL}/team/john-oliver#person`,
   name: 'John Oliver',
   jobTitle: 'REALTOR®, Co-Founder of DO Homes Group',
+  description:
+    'REALTOR® and Co-Founder of DO Homes Group in Palm Beach Gardens, Florida, serving Palm Beach Gardens, Jupiter, Singer Island and the rest of Palm Beach County.',
+  image: `${SITE_URL}/images/john.jpg`,
   worksFor: { '@type': 'Organization', name: 'Premier Brokers International' },
   url: `${SITE_URL}/team/john-oliver`,
   telephone: '+1-561-786-3630',
   email: 'john@doyouneedahome.com',
+  colleague: { '@type': 'Person', name: 'Christine Dekant', url: `${SITE_URL}/team` },
+  knowsAbout: [
+    'Palm Beach Gardens real estate',
+    'Jupiter real estate',
+    'Golf and country club communities',
+    'Luxury homes',
+    'Waterfront condominiums',
+    'Palm Beach County history',
+  ],
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'ABR', name: "Accredited Buyer's Representative" },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'SRS', name: 'Seller Representative Specialist' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'RENE', name: 'Real Estate Negotiation Expert' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'RSPS', name: 'Resort and Second-Home Property Specialist' },
+  ],
+  sameAs: ['https://www.zillow.com/profile/johnoliverpbg', `${SISTER_SITE_URL}/about/john-oliver`],
 }
 
 export default function JohnOliverPage() {
@@ -42,11 +62,11 @@ export default function JohnOliverPage() {
         <div className="mx-auto grid max-w-4xl items-center gap-10 md:grid-cols-[260px_1fr]">
           <div className="relative mx-auto aspect-square w-56 overflow-hidden rounded-3xl bg-slate-100 shadow-card md:w-full">
             <Image
-              src="/images/Event-81.jpg"
+              src="/images/john.jpg"
               alt="John Oliver"
               fill
               priority
-              className="object-cover object-[center_25%]"
+              className="object-cover object-[center_30%]"
               sizes="(max-width: 768px) 224px, 260px"
             />
           </div>
@@ -108,7 +128,7 @@ export default function JohnOliverPage() {
             On June 1, 2007, John left East Haven, Connecticut, and crossed the Florida state line for good.
             He purchased his townhome in{' '}
             <Link href="/communities/garden-lakes" className={link}>Garden Lakes</Link> in Palm Beach Gardens
-            in 2009.
+            in 2009, and he knows that neighborhood the way only a longtime resident can.
           </p>
           <p className={p}>
             In 2020, John had the opportunity to experience another side of South Florida, spending two years
@@ -120,6 +140,21 @@ export default function JohnOliverPage() {
           <p className={p}>
             Nearly two decades after making the move to South Florida, John still finds himself looking around
             and thinking, <em>&ldquo;I can&rsquo;t believe I get to live here.&rdquo;</em>
+          </p>
+
+          <h2 className={h2}>Palm Beach Gardens and Jupiter, Up Close</h2>
+          <p className={p}>
+            Palm Beach Gardens is where John&rsquo;s South Florida story began, and{' '}
+            <Link href="/communities/jupiter" className={link}>Jupiter</Link> is the other half of it: the
+            inlet, the lighthouse and the small businesses that have been part of the town for decades. Those
+            two cities are his home ground, and they are where much of his local knowledge comes from.
+          </p>
+          <p className={p}>
+            That includes the luxury homes and{' '}
+            <Link href="/palm-beach-county-country-clubs" className={link}>golf and country club communities</Link>{' '}
+            the area is known for. John plays the game himself, so he can talk about what a round there is
+            really like, and he helps buyers look past the brochure to how each club fits the way they
+            actually want to spend their weekends.
           </p>
 
           <h2 className={h2}>A Career Built on Personal Service</h2>
@@ -177,8 +212,12 @@ export default function JohnOliverPage() {
           <h2 className={h2}>Bringing Local Knowledge Online</h2>
           <p className={p}>
             After years of working with traditional, template-based real estate websites, John felt the online
-            experience fell short of what he and his business partner, Christine Dekant, could offer their
+            experience fell short of what he and his business partner, <Link href="/team" className={link}>Christine Dekant</Link>, could offer their
             clients.
+          </p>
+          <p className={p}>
+            Christine and John&rsquo;s partnership is the heart of DO Homes Group. She brings an analytical,
+            numbers-first approach; he brings the local stories and the concierge touch. Clients get both.
           </p>
           <p className={p}>
             With more than a decade of original content, local research and firsthand experience to draw upon,
@@ -193,7 +232,8 @@ export default function JohnOliverPage() {
           </p>
           <p className={p}>
             His time living at the Tiara brings an especially personal perspective to CondoWPB.com and the
-            considerations that come with choosing an oceanfront or downtown condominium.
+            considerations that come with choosing an oceanfront or downtown condominium.{' '}
+            <ExtLink href={`${SISTER_SITE_URL}/about/john-oliver`} data-bio-cta="condowpb-bio" className={link}>Read John&rsquo;s CondoWPB story</ExtLink>.
           </p>
           <p className={p}>
             John was recognized as a Platinum Producer by Premier Brokers International in 2018 and 2020 and has
@@ -226,6 +266,21 @@ export default function JohnOliverPage() {
             For John, understanding how a community came to be is part of appreciating what makes it special
             today.
           </p>
+
+          <div className="mt-14 grid grid-cols-2 gap-4">
+            <figure>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-slate-100">
+                <Image src="/images/john-golf-tee.jpg" alt="John Oliver lining up a tee shot on a Florida golf course" fill className="object-cover" sizes="(max-width: 768px) 50vw, 330px" />
+              </div>
+              <figcaption className="mt-2 text-sm text-slate-500">Lining up a tee shot.</figcaption>
+            </figure>
+            <figure>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-slate-100">
+                <Image src="/images/john-golf-backswing.jpg" alt="John Oliver at the top of his backswing on a Florida golf course" fill className="object-cover" sizes="(max-width: 768px) 50vw, 330px" />
+              </div>
+              <figcaption className="mt-2 text-sm text-slate-500">Top of the backswing.</figcaption>
+            </figure>
+          </div>
 
           <h2 className={h2}>Life in Paradise</h2>
           <p className={p}>
@@ -260,18 +315,21 @@ export default function JohnOliverPage() {
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/contact"
+              data-bio-cta="contact"
               className="inline-flex rounded-full bg-gold-500 px-8 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
             >
               Contact John
             </Link>
             <Link
               href="/sell/john"
+              data-bio-cta="valuation"
               className="inline-flex rounded-full border border-slate-300 px-8 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
             >
               Free Home Valuation
             </Link>
             <Link
               href="/testimonials"
+              data-bio-cta="reviews"
               className="inline-flex rounded-full border border-slate-300 px-8 py-3 text-sm font-semibold text-slate-700 transition hover:border-gold-500 hover:text-gold-600"
             >
               Read Client Reviews
