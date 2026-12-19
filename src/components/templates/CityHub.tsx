@@ -76,7 +76,7 @@ export default function CityHub({
         <div className="mx-auto max-w-4xl px-6 sm:px-8">
           <div className="flex flex-col sm:flex-row gap-8 items-start sm:items-center">
             <img
-              src="/images/john-professional.jpg"
+              src="/images/john.jpg"
               alt="John Oliver"
               className="w-24 h-24 rounded-full object-cover flex-shrink-0 border-2 border-white/20"
             />

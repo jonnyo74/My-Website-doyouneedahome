@@ -339,7 +339,7 @@ export default async function ArticlePage({ params }: Props) {
       ? {
           '@type': 'Person',
           name: AUTHORS[article.author].name,
-          url: `${SITE}/team`,
+          url: `${SITE}${AUTHORS[article.author].bioHref}`,
           worksFor: { '@type': 'Organization', name: 'DO Homes Group' },
         }
       : { '@type': 'Organization', name: 'DO Homes Group' },

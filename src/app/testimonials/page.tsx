@@ -16,8 +16,6 @@ const christinePhotos = [
 
 const johnPhotos = [
   '/images/john.jpg',
-  '/images/john-professional.jpg',
-  '/images/headshot2018.jpg',
 ]
 
 const christineReviews = [
